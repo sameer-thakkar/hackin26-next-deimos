@@ -3975,4 +3975,76 @@ export const IT = {
 			'<gradient>{0} milioni di ospiti</gradient> scelgono Headout per prenotare oltre <gradient>10.000 esperienze</gradient>',
 		FOR_YOUR_NEXT_EXPERIENCE: 'La tua prossima esperienza ti aspetta',
 	},
+	RAFFLE_TERMS: {
+		TITLE: 'Lotteria di Natale – Termini e condizioni',
+		LAST_UPDATED: '15 dicembre 2025',
+		DISCLAIMER: 'Avvertenza:',
+		DISCLAIMER_NOTE:
+			'Questa traduzione è stata generata tramite traduzione automatica. È fornita solo a scopo informativo. In caso di discrepanze o ambiguità, prevarrà la versione originale in inglese. Solo la versione inglese è legalmente vincolante.',
+		INTRODUCTION:
+			'Partecipando alla Lotteria di Natale («Promozione»), accetti di essere vincolato dai presenti Termini e condizioni.',
+		SECTIONS: [
+			{
+				title: 'Idoneità e partecipazione',
+				items: [
+					{
+						text: 'La Promozione è aperta a coloro che:',
+						subItems: [
+							'hanno almeno diciotto (18) anni al momento della partecipazione.',
+							'accedono all’app Headout durante il Periodo promozionale.',
+						],
+					},
+					'Non è richiesto alcun acquisto o pagamento.',
+					'I dipendenti di Headout e i loro familiari non sono idonei.',
+					'La partecipazione non è valida dove proibita dalla legge.',
+				],
+			},
+			{
+				title: 'Periodo promozionale',
+				items: [
+					'La Promozione inizia il 15 dicembre 2025 e termina il 7 gennaio 2026.',
+				],
+			},
+			{
+				title: 'Criteri di selezione',
+				items: [
+					'Headout ha piena discrezione nella selezione degli utenti.',
+					'Le decisioni di Headout sono definitive.',
+					'Nessun ricorso sarà accettato.',
+				],
+			},
+			{
+				title: 'Premio',
+				items: [
+					'Tre (3) utenti riceveranno 500 € in crediti Headout.',
+					'I vincitori saranno informati il 10 gennaio 2026.',
+					'I crediti sono validi per 3 mesi.',
+					'I crediti non sono trasferibili o convertibili in denaro.',
+				],
+			},
+			{
+				title: 'Squalifica',
+				items: [
+					'Headout può squalificare utenti per comportamenti fraudolenti.',
+				],
+			},
+			{
+				title: 'Limitazione di responsabilità',
+				items: [
+					'Headout non è responsabile per eventuali danni.',
+					'La partecipazione è volontaria.',
+					'Nessun rapporto contrattuale aggiuntivo è creato.',
+					'Headout può annullare la Promozione.',
+					'Non è una lotteria o gioco d’azzardo.',
+				],
+			},
+			{
+				title: 'Varie',
+				items: [
+					'I dati personali sono trattati in conformità al GDPR.',
+					'Si applica la legge dello Stato di New York.',
+				],
+			},
+		],
+	},
 };

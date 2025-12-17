@@ -2543,4 +2543,76 @@ export const PL = {
 			'<gradient>{0} miliony osób</gradient> zaufało Headout, rezerwując ponad <gradient>10 000 wycieczek</gradient>',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Twoja następna wycieczka czeka',
 	},
+	RAFFLE_TERMS: {
+		TITLE: 'Loteria świąteczna – Warunki i zasady',
+		LAST_UPDATED: '15 grudnia 2025',
+		DISCLAIMER: 'Zastrzeżenie:',
+		DISCLAIMER_NOTE:
+			'Niniejsze tłumaczenie zostało wygenerowane przy użyciu tłumaczenia maszynowego. Ma ono charakter wyłącznie informacyjny. W przypadku jakichkolwiek rozbieżności lub niejasności, pierwszeństwo ma oryginalna wersja angielska. Jedynie wersja angielska ma moc prawną.',
+		INTRODUCTION:
+			'Biorąc udział w Loterii świątecznej („Promocja”), wyrażasz zgodę na przestrzeganie niniejszych Warunków i zasad.',
+		SECTIONS: [
+			{
+				title: 'Kwalifikowalność i udział',
+				items: [
+					{
+						text: 'W Promocji mogą wziąć udział osoby, które:',
+						subItems: [
+							'w momencie zgłoszenia mają ukończone osiemnaście (18) lat.',
+							'zalogują się do aplikacji mobilnej Headout w okresie trwania Promocji.',
+						],
+					},
+					'Nie jest wymagany żaden zakup ani opłata.',
+					'Pracownicy Headout, jej podmiotów stowarzyszonych, agencji oraz członkowie ich najbliższych rodzin nie mogą brać udziału w Promocji.',
+					'Promocja nie jest otwarta dla osób, których udział jest nieważny lub zabroniony przez prawo.',
+				],
+			},
+			{
+				title: 'Okres trwania Promocji',
+				items: [
+					'Promocja rozpoczyna się 15 grudnia 2025 r. i kończy 7 stycznia 2026 r. („Okres promocyjny”).',
+				],
+			},
+			{
+				title: 'Kryteria wyboru',
+				items: [
+					'Headout zastrzega sobie wyłączne i absolutne prawo do określenia, którzy uprawnieni użytkownicy zostaną wybrani do otrzymania Nagrody.',
+					'Headout jest ostateczną instancją decyzyjną w sprawach związanych z niniejszą Promocją lub z nią związanych.',
+					'Wszystkie decyzje podjęte przez Headout są ostateczne, rozstrzygające i wiążące oraz nie podlegają żadnemu zaskarżeniu ani odwołaniu.',
+				],
+			},
+			{
+				title: 'Nagroda',
+				items: [
+					'Trzech (3) wybranych użytkowników otrzyma po 500 EUR (pięćset euro) w postaci kredytów Headout, które zostaną przelane bezpośrednio na ich konta na platformie Headout.',
+					'Wybrani użytkownicy zostaną powiadomieni pocztą elektroniczną i/lub powiadomieniem w aplikacji w dniu 10 stycznia 2026 r.',
+					'Kredyty Headout będą ważne przez 3 miesiące od daty wydania, a wszelkie niewykorzystane kredyty wygasną automatycznie po upływie tego terminu.',
+					'Kredyty Headout można wykorzystać wyłącznie na platformie Headout, w zależności od dostępności i standardowych warunków rezerwacji Headout. Kredyty nie podlegają przeniesieniu, zwrotowi ani wymianie na gotówkę.',
+				],
+			},
+			{
+				title: 'Dyskwalifikacja',
+				items: [
+					'Headout zastrzega sobie prawo do dyskwalifikacji każdego użytkownika podejrzanego o tworzenie wielu kont, manipulowanie Promocją lub angażowanie się w oszukańcze, obraźliwe lub niezgodne z prawem działania.',
+				],
+			},
+			{
+				title: 'Ograniczenie odpowiedzialności',
+				items: [
+					'Z wyjątkiem przypadków, w których odpowiedzialność nie może zostać wyłączona przez prawo, Headout nie ponosi odpowiedzialności za jakiekolwiek straty, szkody lub obrażenia wynikające z udziału w Promocji lub korzystania z Nagrody.',
+					'Udział w Promocji ma charakter dobrowolny. Skorzystanie z jakiejkolwiek korzyści oznacza akceptację niniejszych Warunków.',
+					'Udział w Promocji nie tworzy żadnego stosunku umownego z Headout ani jej podmiotami stowarzyszonymi poza niniejszym Regulaminem.',
+					'Headout może zmienić, zawiesić lub anulować Promocję lub dowolną jej część w dowolnym momencie, z powiadomieniem lub bez.',
+					'Dla uniknięcia wątpliwości, niniejsza Promocja jest bezpłatną akcją promocyjną i nie stanowi loterii, hazardu ani gry losowej.',
+				],
+			},
+			{
+				title: 'Postanowienia różne',
+				items: [
+					'Wszystkie dane osobowe będą przetwarzane zgodnie z Polityką prywatności Headout, Warunkami użytkowania oraz obowiązującymi przepisami o ochronie danych, w tym RODO.',
+					'Niniejsze Warunki podlegają prawu stanu Nowy Jork (USA), a wszelkie spory podlegają wyłącznej jurysdykcji sądów w Nowym Jorku.',
+				],
+			},
+		],
+	},
 };

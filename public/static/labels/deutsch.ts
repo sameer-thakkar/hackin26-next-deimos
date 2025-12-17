@@ -3920,4 +3920,76 @@ export const DE = {
 			'<gradient>{0} Mio. glückliche Gäste</gradient> haben mit Headout über <gradient>10.000 Erlebnisse</gradient> gebucht',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Ihr nächstes Erlebnis wartet',
 	},
+	RAFFLE_TERMS: {
+		TITLE: 'Weihnachtsverlosung – Teilnahmebedingungen',
+		LAST_UPDATED: '15. Dezember 2025',
+		DISCLAIMER: 'Haftungsausschluss:',
+		DISCLAIMER_NOTE:
+			'Diese Übersetzung wurde mithilfe einer maschinellen Übersetzung erstellt. Sie dient ausschließlich zu Informationszwecken. Bei Unstimmigkeiten oder Unklarheiten ist das englische Original maßgebend. Nur die englische Version ist rechtsverbindlich.',
+		INTRODUCTION:
+			'Mit der Teilnahme an der Weihnachtsverlosung („Aktion“) erklären Sie sich mit diesen Teilnahmebedingungen einverstanden.',
+		SECTIONS: [
+			{
+				title: 'Teilnahmeberechtigung und Teilnahme',
+				items: [
+					{
+						text: 'Die Aktion steht Personen offen, die:',
+						subItems: [
+							'zum Zeitpunkt der Teilnahme mindestens achtzehn (18) Jahre alt sind.',
+							'sich während des Aktionszeitraums bei der Headout-App anmelden.',
+						],
+					},
+					'Es ist kein Kauf oder keine Zahlung erforderlich.',
+					'Mitarbeiter von Headout, seinen verbundenen Unternehmen, Agenturen und deren unmittelbaren Familienangehörigen sind nicht teilnahmeberechtigt.',
+					'Personen, deren Teilnahme ungültig oder gesetzlich verboten ist, sind von der Teilnahme ausgeschlossen.',
+				],
+			},
+			{
+				title: 'Aktionszeitraum',
+				items: [
+					'Die Aktion beginnt am 15. Dezember 2025 und endet am 7. Januar 2026 („Aktionszeitraum“).',
+				],
+			},
+			{
+				title: 'Auswahlkriterien',
+				items: [
+					'Headout behält sich das alleinige und uneingeschränkte Recht vor, zu entscheiden, welche teilnahmeberechtigten Nutzer für den Erhalt der Prämie ausgewählt werden.',
+					'Headout ist die endgültige Entscheidungsinstanz für alle Angelegenheiten im Zusammenhang mit dieser Aktion.',
+					'Alle diesbezüglichen Entscheidungen von Headout sind endgültig, verbindlich und nicht anfechtbar.',
+				],
+			},
+			{
+				title: 'Prämie',
+				items: [
+					'Drei (3) ausgewählte Nutzer erhalten jeweils 500 € (fünfhundert Euro) in Headout-Guthaben.',
+					'Die ausgewählten Nutzer werden am 10. Januar 2026 per E-Mail und/oder In-App-Benachrichtigung informiert.',
+					'Das Headout-Guthaben ist ab dem Ausstellungsdatum 3 Monate gültig und verfällt danach automatisch.',
+					'Das Guthaben ist nicht übertragbar, nicht erstattungsfähig und nicht gegen Bargeld einlösbar.',
+				],
+			},
+			{
+				title: 'Disqualifikation',
+				items: [
+					'Headout behält sich das Recht vor, Nutzer zu disqualifizieren, die im Verdacht stehen, mehrere Konten erstellt oder die Aktion manipuliert zu haben.',
+				],
+			},
+			{
+				title: 'Haftungsbeschränkung',
+				items: [
+					'Sofern gesetzlich zulässig, haftet Headout nicht für Verluste oder Schäden aus der Teilnahme an der Aktion.',
+					'Die Teilnahme ist freiwillig und setzt die Zustimmung zu diesen Bedingungen voraus.',
+					'Diese Aktion begründet kein Vertragsverhältnis über diese Bedingungen hinaus.',
+					'Headout kann die Aktion jederzeit ändern oder beenden.',
+					'Dies ist eine kostenlose Werbeaktion und keine Lotterie oder Glücksspiel.',
+				],
+			},
+			{
+				title: 'Sonstiges',
+				items: [
+					'Personenbezogene Daten werden gemäß Datenschutzgesetzen einschließlich DSGVO verarbeitet.',
+					'Es gilt das Recht des Staates New York, USA, mit ausschließlicher Zuständigkeit der Gerichte in New York.',
+				],
+			},
+		],
+	},
 };

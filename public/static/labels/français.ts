@@ -3670,4 +3670,76 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'<gradient>{0} millions de visiteurs</gradient> font confiance à Headout pour <gradient>plus de 10 000 expériences</gradient>',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Votre prochaine expérience vous attend !',
 	},
+	RAFFLE_TERMS: {
+		TITLE: 'Tirage au sort de Noël – Conditions générales',
+		LAST_UPDATED: '15 décembre 2025',
+		DISCLAIMER: 'Avertissement :',
+		DISCLAIMER_NOTE:
+			'Cette traduction a été générée à l’aide d’une traduction automatique. Elle est fournie uniquement à titre informatif. En cas de divergence ou d’ambiguïté, la version originale anglaise prévaudra. Seule la version anglaise est juridiquement contraignante.',
+		INTRODUCTION:
+			'En participant au Tirage au sort de Noël (« Promotion »), vous acceptez d’être lié par les présentes Conditions générales.',
+		SECTIONS: [
+			{
+				title: 'Éligibilité et participation',
+				items: [
+					{
+						text: 'La Promotion est ouverte aux personnes qui :',
+						subItems: [
+							'ont dix-huit (18) ans ou plus au moment de la participation.',
+							'se connectent à l’application mobile Headout pendant la période de la Promotion.',
+						],
+					},
+					'Aucun achat ni paiement n’est requis.',
+					'Les employés de Headout, de ses sociétés affiliées, agences et leurs proches ne sont pas éligibles.',
+					'La Promotion n’est pas ouverte aux personnes dont la participation est interdite par la loi.',
+				],
+			},
+			{
+				title: 'Période de la Promotion',
+				items: [
+					'La Promotion commence le 15 décembre 2025 et se termine le 7 janvier 2026 (« Période de la Promotion »).',
+				],
+			},
+			{
+				title: 'Critères de sélection',
+				items: [
+					'Headout se réserve le droit exclusif de sélectionner les utilisateurs éligibles.',
+					'Headout est l’autorité finale pour toute décision liée à la Promotion.',
+					'Toutes les décisions sont définitives et contraignantes.',
+				],
+			},
+			{
+				title: 'Récompense',
+				items: [
+					'Trois (3) utilisateurs recevront chacun 500 € en crédits Headout.',
+					'Les gagnants seront informés le 10 janvier 2026.',
+					'Les crédits sont valables pendant 3 mois à compter de leur attribution.',
+					'Les crédits ne sont ni transférables, ni remboursables, ni échangeables contre de l’argent.',
+				],
+			},
+			{
+				title: 'Disqualification',
+				items: [
+					'Headout peut disqualifier tout utilisateur en cas de fraude ou de manipulation.',
+				],
+			},
+			{
+				title: 'Limitation de responsabilité',
+				items: [
+					'Headout décline toute responsabilité dans la mesure permise par la loi.',
+					'La participation est volontaire.',
+					'Aucune relation contractuelle supplémentaire n’est créée.',
+					'Headout peut modifier ou annuler la Promotion à tout moment.',
+					'Il s’agit d’une promotion gratuite et non d’un jeu de hasard.',
+				],
+			},
+			{
+				title: 'Divers',
+				items: [
+					'Les données personnelles sont traitées conformément au RGPD.',
+					'Ces Conditions sont régies par le droit de l’État de New York, États-Unis.',
+				],
+			},
+		],
+	},
 };

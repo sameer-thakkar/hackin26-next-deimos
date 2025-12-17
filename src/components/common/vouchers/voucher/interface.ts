@@ -144,6 +144,7 @@ export module MVoucher {
 		ticketLocalCacheURL?: string;
 		expiryDate?: string;
 		name?: string;
+		seatDetails?: ISeatDetails;
 	}
 }
 

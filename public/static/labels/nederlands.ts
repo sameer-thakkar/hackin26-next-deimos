@@ -3389,4 +3389,74 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Vertrouwd door <gradient>{0} miljoen mensen</gradient> voor ruim <gradient>10.000 unieke ervaringen</gradient>',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Ontdek je volgende avontuur',
 	},
+	RAFFLE_TERMS: {
+		TITLE: 'Kerstloterij – Algemene voorwaarden',
+		LAST_UPDATED: '15 december 2025',
+		DISCLAIMER: 'Disclaimer:',
+		DISCLAIMER_NOTE:
+			'Deze vertaling is gegenereerd met behulp van automatische vertaling en is uitsluitend bedoeld ter informatie. Bij verschillen of onduidelijkheden prevaleert de Engelse versie. Alleen de Engelse versie is juridisch bindend.',
+		INTRODUCTION:
+			'Door deel te nemen aan de Kerstloterij («Promotie») ga je akkoord met deze Algemene voorwaarden.',
+		SECTIONS: [
+			{
+				title: 'Geschiktheid en deelname',
+				items: [
+					{
+						text: 'De Promotie staat open voor personen die:',
+						subItems: [
+							'achttien (18) jaar of ouder zijn.',
+							'tijdens de promotieperiode inloggen op de Headout-app.',
+						],
+					},
+					'Geen aankoop of betaling vereist.',
+					'Medewerkers van Headout en hun directe familieleden zijn uitgesloten.',
+					'Niet geldig waar deelname wettelijk verboden is.',
+				],
+			},
+			{
+				title: 'Promotieperiode',
+				items: [
+					'De Promotie loopt van 15 december 2025 tot en met 7 januari 2026.',
+				],
+			},
+			{
+				title: 'Selectiecriteria',
+				items: [
+					'Headout bepaalt naar eigen goeddunken de winnaars.',
+					'Beslissingen van Headout zijn definitief.',
+					'Geen beroep mogelijk.',
+				],
+			},
+			{
+				title: 'Beloning',
+				items: [
+					'Drie (3) gebruikers ontvangen elk €500 aan Headout-tegoed.',
+					'Winnaars worden geïnformeerd op 10 januari 2026.',
+					'Tegoed is 3 maanden geldig.',
+					'Niet overdraagbaar of inwisselbaar voor contant geld.',
+				],
+			},
+			{
+				title: 'Diskwalificatie',
+				items: ['Frauduleus gedrag kan leiden tot diskwalificatie.'],
+			},
+			{
+				title: 'Beperking van aansprakelijkheid',
+				items: [
+					'Headout is niet aansprakelijk voor schade.',
+					'Deelname is vrijwillig.',
+					'Geen aanvullende contractuele relatie.',
+					'Headout kan de Promotie wijzigen of annuleren.',
+					'Dit is geen kansspel.',
+				],
+			},
+			{
+				title: 'Overig',
+				items: [
+					'Persoonsgegevens worden verwerkt volgens de AVG.',
+					'Het recht van de staat New York is van toepassing.',
+				],
+			},
+		],
+	},
 };

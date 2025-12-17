@@ -538,7 +538,10 @@ const VoucherBody = ({
 							: undefined
 					}
 					isOpenDated={isOpenDated}
-					seatmapDetails={getSeatmapDetailString(seatmapDetails)}
+					seatmapDetails={getSeatmapDetailString(
+						seatmapDetails,
+						tickets,
+					)}
 					paxPrice={shouldShowPaxPrice ? paxSellingPrice : null}
 					paxString={
 						multiplePage

@@ -3982,4 +3982,76 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'<gradient>{0}M de viajantes</gradient> confiam na Headout. São mais de <gradient>10 mil experiências</gradient> pelo mundo',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Sua próxima aventura te espera',
 	},
+	RAFFLE_TERMS: {
+		TITLE: 'Sorteio de Natal – Termos e Condições',
+		LAST_UPDATED: '15 de dezembro de 2025',
+		DISCLAIMER: 'Aviso:',
+		DISCLAIMER_NOTE:
+			'Esta tradução foi gerada por tradução automática e é fornecida apenas para fins informativos. Em caso de divergências ou ambiguidades, a versão original em inglês prevalecerá. Somente a versão em inglês é legalmente vinculativa.',
+		INTRODUCTION:
+			'Ao participar do Sorteio de Natal («Promoção»), você concorda com estes Termos e Condições.',
+		SECTIONS: [
+			{
+				title: 'Elegibilidade e participação',
+				items: [
+					{
+						text: 'A Promoção é aberta a pessoas que:',
+						subItems: [
+							'tenham dezoito (18) anos ou mais no momento da participação.',
+							'façam login no aplicativo Headout durante o período da Promoção.',
+						],
+					},
+					'Não é necessária nenhuma compra ou pagamento.',
+					'Funcionários da Headout e seus familiares não são elegíveis.',
+					'A Promoção é inválida onde proibida por lei.',
+				],
+			},
+			{
+				title: 'Período da Promoção',
+				items: [
+					'A Promoção começa em 15 de dezembro de 2025 e termina em 7 de janeiro de 2026.',
+				],
+			},
+			{
+				title: 'Critérios de seleção',
+				items: [
+					'A Headout tem total discrição na seleção dos usuários.',
+					'As decisões da Headout são finais.',
+					'Não haverá recurso.',
+				],
+			},
+			{
+				title: 'Recompensa',
+				items: [
+					'Três (3) usuários receberão €500 em créditos Headout.',
+					'Os vencedores serão notificados em 10 de janeiro de 2026.',
+					'Os créditos são válidos por 3 meses.',
+					'Não transferíveis nem conversíveis em dinheiro.',
+				],
+			},
+			{
+				title: 'Desqualificação',
+				items: [
+					'A Headout pode desqualificar usuários por fraude ou abuso.',
+				],
+			},
+			{
+				title: 'Limitação de responsabilidade',
+				items: [
+					'A Headout não se responsabiliza por danos.',
+					'A participação é voluntária.',
+					'Não cria relação contratual adicional.',
+					'A Headout pode alterar ou cancelar a Promoção.',
+					'Não se trata de jogo de azar.',
+				],
+			},
+			{
+				title: 'Disposições gerais',
+				items: [
+					'Os dados pessoais serão tratados conforme a LGPD e o GDPR.',
+					'Regido pelas leis do Estado de Nova York, EUA.',
+				],
+			},
+		],
+	},
 };

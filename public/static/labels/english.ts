@@ -3583,6 +3583,78 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'<gradient>{0}\u00A0million guests</gradient> trust Headout to book <gradient>10,000+ experiences</gradient> worldwide',
 		FOR_YOUR_NEXT_EXPERIENCE: 'For your next experience',
 	},
+	RAFFLE_TERMS: {
+		TITLE: 'Holiday Raffle – Terms & Conditions',
+		LAST_UPDATED: '15 December 2025',
+		DISCLAIMER: 'Disclaimer:',
+		DISCLAIMER_NOTE:
+			'This translation was generated using machine translation. It is provided for information purposes only. In case of any discrepancies or ambiguities, the English original shall prevail. Only the English version is legally binding.',
+		INTRODUCTION:
+			'By participating in the Holiday Raffle (“Promotion”), you agree to be bound by these Terms and Conditions.',
+		SECTIONS: [
+			{
+				title: 'Eligibility and Participation',
+				items: [
+					{
+						text: 'The Promotion is open to individuals who:',
+						subItems: [
+							'are eighteen (18) years of age or older at the time of entry.',
+							'sign in to the Headout mobile app during the Promotion Period.',
+						],
+					},
+					'No purchase or payment is required.',
+					'Employees of Headout, its affiliates, agencies, and their immediate family members are not eligible.',
+					'The Promotion is not open to individuals where participation is void or prohibited by law.',
+				],
+			},
+			{
+				title: 'Promotion Period',
+				items: [
+					'The Promotion begins on 15 December, 2025 and ends on 7 January, 2026 (“Promotion Period”).',
+				],
+			},
+			{
+				title: 'Selection Criteria',
+				items: [
+					'Headout reserves the sole and absolute right to determine which eligible user(s) shall be selected to receive the Reward.',
+					'Headout shall be the final deciding authority for any matters arising in connection with or incidental to this Promotion.',
+					'All decisions made by Headout shall be final, conclusive, and binding, and shall not be subject to any challenge or appeal.',
+				],
+			},
+			{
+				title: 'Reward',
+				items: [
+					'Three (3) selected users will each receive €500 (Five Hundred Euros) in Headout credits credited directly to their account on the Headout Platform.',
+					'Selected users will be notified via email and/or in-app notification on 10 January, 2026.',
+					'Headout credits are valid for 3 months from the date of issuance and unused credits will expire automatically.',
+					'Credits can only be used on the Headout Platform, are subject to availability and Headout’s standard booking terms, and are non-transferable, non-refundable, and not redeemable for cash.',
+				],
+			},
+			{
+				title: 'Disqualification',
+				items: [
+					'Headout reserves the right to disqualify any user suspected of creating multiple accounts, manipulating the Promotion, or engaging in fraudulent, abusive, or unlawful conduct.',
+				],
+			},
+			{
+				title: 'Limitation of Liability',
+				items: [
+					'Except where liability cannot be excluded by law, Headout shall not be responsible for any loss, damage, or injury arising from participation in the Promotion or use of the Reward.',
+					'Participation in the Promotion is voluntary. Availing any benefit constitutes acceptance of these Terms and Conditions.',
+					'Participation does not create any contractual relationship with Headout or its affiliates beyond these Terms.',
+					'Headout may amend, suspend, or cancel the Promotion or any part of it at any time with or without notice.',
+					'For the avoidance of doubt, this is a free promotional giveaway and does not constitute a lottery, gambling activity or game of chance.',
+				],
+			},
+			{
+				title: 'Miscellaneous',
+				items: [
+					'All personal data will be handled in accordance with Headout’s Privacy Policy, Terms of Use and applicable data protection laws, including GDPR.',
+					'These Terms are governed by the laws of the State of New York, United States, and any disputes shall be subject to the exclusive jurisdiction of New York courts.',
+				],
+			},
+		],
+	},
 };
 
 export const EN = {

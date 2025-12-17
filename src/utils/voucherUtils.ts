@@ -36,12 +36,43 @@ export const getPaxDetailString = (paxDetails: Array<MVoucher.IPaxDetail>) => {
 
 export const getSeatmapDetailString = (
 	seatmapDetails: Array<MVoucher.ISeatmapDetails>,
+	tickets: MVoucher.ITicket[],
 ) => {
-	if (!seatmapDetails) return null;
+	const ticketSectionDataMap: {
+		[sectionName: string]: MVoucher.ISeatDetails[];
+	} = {};
+	tickets?.forEach(item => {
+		const { seatDetails } = item || {};
+		if (seatDetails) {
+			const { section } = seatDetails || {};
+			if (section && ticketSectionDataMap?.[section]) {
+				ticketSectionDataMap[section] = [
+					...ticketSectionDataMap[section],
+					seatDetails,
+				];
+			} else {
+				ticketSectionDataMap[section] = [seatDetails];
+			}
+		}
+	});
+	const ticketSeatmapDetails: Array<MVoucher.ISeatmapDetails> = [];
+	Object.keys(ticketSectionDataMap)?.forEach(sectionName => {
+		ticketSeatmapDetails.push({
+			sectionName,
+			seatDetails: ticketSectionDataMap[sectionName],
+		});
+	});
+
+	const updatedSeatmapDetails =
+		ticketSeatmapDetails?.length > 0
+			? ticketSeatmapDetails
+			: seatmapDetails;
+
+	if (!updatedSeatmapDetails) return null;
 
 	let seatmapDetailString = '';
 
-	seatmapDetails.forEach(seat => {
+	updatedSeatmapDetails?.forEach(seat => {
 		if (seatmapDetailString.length === 0) {
 			seatmapDetailString = `${seat.sectionName} - `;
 		} else {

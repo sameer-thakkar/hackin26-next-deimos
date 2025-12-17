@@ -3977,4 +3977,76 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'<gradient>{0} M de personas</gradient> satisfechas y <gradient>5 M</gradient> de opiniones verificadas',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Tu próxima experiencia te espera',
 	},
+	RAFFLE_TERMS: {
+		TITLE: 'Sorteo navideño – Términos y condiciones',
+		LAST_UPDATED: '15 de diciembre de 2025',
+		DISCLAIMER: 'Descargo de responsabilidad:',
+		DISCLAIMER_NOTE:
+			'Esta traducción se ha generado mediante traducción automática. Se proporciona únicamente con fines informativos. En caso de discrepancias o ambigüedades, prevalecerá el original en inglés. Solo la versión en inglés es legalmente vinculante.',
+		INTRODUCTION:
+			'Al participar en el Sorteo navideño («Promoción»), usted acepta quedar vinculado por estos Términos y condiciones.',
+		SECTIONS: [
+			{
+				title: 'Requisitos y participación',
+				items: [
+					{
+						text: 'La Promoción está abierta a personas que:',
+						subItems: [
+							'tengan dieciocho (18) años o más en el momento de la inscripción.',
+							'se registren en la aplicación móvil Headout durante el período de la Promoción.',
+						],
+					},
+					'No se requiere compra ni pago.',
+					'Los empleados de Headout, sus filiales, agencias y sus familiares directos no pueden participar.',
+					'No pueden participar aquellas personas cuya participación sea nula o esté prohibida por la ley.',
+				],
+			},
+			{
+				title: 'Período promocional',
+				items: [
+					'La Promoción comienza el 15 de diciembre de 2025 y finaliza el 7 de enero de 2026 («Período promocional»).',
+				],
+			},
+			{
+				title: 'Criterios de selección',
+				items: [
+					'Headout se reserva el derecho exclusivo y absoluto de determinar los usuarios seleccionados.',
+					'Headout será la autoridad decisoria final.',
+					'Las decisiones serán definitivas y vinculantes.',
+				],
+			},
+			{
+				title: 'Recompensa',
+				items: [
+					'Tres (3) usuarios recibirán 500 € en créditos Headout.',
+					'Notificación el 10 de enero de 2026.',
+					'Los créditos son válidos por 3 meses.',
+					'No son transferibles, reembolsables ni canjeables por dinero.',
+				],
+			},
+			{
+				title: 'Descalificación',
+				items: [
+					'Headout puede descalificar a usuarios por conducta fraudulenta o abusiva.',
+				],
+			},
+			{
+				title: 'Limitación de responsabilidad',
+				items: [
+					'Headout no será responsable por daños derivados de la Promoción.',
+					'La participación es voluntaria.',
+					'No se crea relación contractual adicional.',
+					'Headout puede modificar o cancelar la Promoción.',
+					'No constituye una lotería ni juego de azar.',
+				],
+			},
+			{
+				title: 'Varios',
+				items: [
+					'Los datos personales se tratarán conforme al RGPD.',
+					'Se rige por las leyes del estado de Nueva York.',
+				],
+			},
+		],
+	},
 };
