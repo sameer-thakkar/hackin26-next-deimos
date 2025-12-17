@@ -368,6 +368,16 @@ const redirects = [
 		destination: `${process.env.NEXT_PUBLIC_CREATOR_TOOL_URL}/login`,
 		permanent: true,
 	},
+	{
+		source: '/hub/',
+		destination: 'https://hub.headout.com/',
+		permanent: true,
+	},
+	{
+		source: '/creators/',
+		destination: 'https://creators.headout.com/',
+		permanent: true,
+	},
 ];
 
 module.exports = {
