@@ -958,6 +958,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   overflow: hidden;
   padding-bottom: 1px;
   word-break: break-word;
+  color: #444;
 }
 
 .c44 {

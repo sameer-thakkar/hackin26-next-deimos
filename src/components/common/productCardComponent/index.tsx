@@ -453,6 +453,8 @@ const ProductCardComponent = ({
 						onMouseLeave: () => handleIsActiveProductCard(false),
 						onFocus: () => handleIsActiveProductCard(true),
 						onBlur: () => handleIsActiveProductCard(false),
+						onMouseDown: () => setCardShrinked(true),
+						onMouseUp: () => setCardShrinked(false),
 					})}
 					isCardShrinked={cardShrinked}
 				>

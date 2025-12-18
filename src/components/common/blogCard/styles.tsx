@@ -2,6 +2,7 @@
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { token } from '@headout/pixie/tokens';
 
 import type { TStyledComponentsPropTypes } from 'Components/common/blogCard/interface';
 import { BlogCardVariant } from 'Components/common/blogCard/interface';
@@ -33,7 +34,7 @@ export const StyledBlogCard = styled.div<TStyledComponentsPropTypes>`
 		flex-direction: column;
 		align-items: unset;
 		top: 0;
-		margin: 0.75rem 0.75rem 0 0.75rem;
+		margin: 0 ${token('spacing.space.12')} 0 ${token('spacing.space.12')};
 		gap: 0;
 		width: 17.625rem;
 		border: none;

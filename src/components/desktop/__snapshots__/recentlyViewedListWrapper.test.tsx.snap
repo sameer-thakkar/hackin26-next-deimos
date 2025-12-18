@@ -346,6 +346,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   overflow: hidden;
   padding-bottom: 1px;
   word-break: break-word;
+  color: #444;
 }
 
 .c1 {

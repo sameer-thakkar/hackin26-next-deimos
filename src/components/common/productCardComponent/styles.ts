@@ -332,6 +332,7 @@ export const StyledProductCardTitleWrapper = styled.div<{
 		// this is added so that overflow hidden does not clips away smallcased g and y from bottom - DIS-2724
 		padding-bottom: 1px;
 		word-break: break-word;
+		color: ${colors.GREY['44']};
 	}
 `;
 

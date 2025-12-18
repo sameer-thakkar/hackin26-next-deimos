@@ -182,7 +182,7 @@ export const BlogGuideCardWrapper = styled.div<{ lightVariant?: boolean }>`
 		flex-direction: row;
 		height: 25.6875rem;
 		width: 36.75rem;
-		margin: 0.75rem 0.75rem 0 0;
+		margin: 0 ${token('spacing.space.12')} 0 ${token('spacing.space.12')};
 		border-radius: 12px;
 
 		&:hover {

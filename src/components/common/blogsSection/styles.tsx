@@ -2,6 +2,7 @@
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { token } from '@headout/pixie/tokens';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -14,7 +15,7 @@ export const BlogsContainer = styled.div<{
 		margin-top: 2.25rem;
 
 		.blogs-section-title {
-			margin: 0;
+			margin-top: 0;
 		}
 	}
 
@@ -35,10 +36,11 @@ export const SectionHeaderContainer = styled.div<{ tofuVariant: boolean }>`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	margin-bottom: ${({ tofuVariant }) => (tofuVariant ? '1rem' : '1.5rem')};
+	margin-bottom: ${({ tofuVariant }) =>
+		tofuVariant ? token('spacing.space.16') : token('spacing.space.24')};
 
 	@media only screen and (min-width: 768px), print {
-		margin-bottom: 0.75rem;
+		margin-bottom: ${token('spacing.space.32')};
 	}
 `;
 

@@ -332,6 +332,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   overflow: hidden;
   padding-bottom: 1px;
   word-break: break-word;
+  color: #444;
 }
 
 @media (min-width:768px) {
