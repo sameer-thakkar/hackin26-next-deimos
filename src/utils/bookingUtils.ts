@@ -9,6 +9,8 @@ import type { Booking, BookingDetailsPayload } from 'src/types/booking';
 import type { BreakupResponse } from 'src/types/breakup';
 import type { Pricing } from 'src/types/pricing';
 
+import type { TDatePillProps } from '@headout/eevee';
+
 import type { TInsuranceConfig } from 'Components/common/flexibleCancellation/types';
 
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
@@ -41,6 +43,7 @@ import {
 	formatDurationToHoursMinutes,
 	formatTime,
 	formatTimeSuffix,
+	formatToDay,
 	formatUsingDayJS,
 	getHumanReadableTime,
 	getLocalTimezone,
@@ -101,8 +104,15 @@ import { strings } from 'Constants/strings';
 
 import { sendCoralogixLog } from './coralogix/log';
 import { generatePotentialPropertyValuesMap } from './sharedAirportTransfer/stateTransformationUtils';
+import {
+	getPricesToDisplay,
+	getPriceTagFromCalendarInv,
+} from './calendarUtils';
 import { getClarityUrl } from './clarityUtils';
-import PlatformUtils from './platformUtils';
+import {
+	getPriceFormatWithTrimRule,
+	getPricingTrimRule,
+} from './currencyUtils';
 import { getSmartLookUrl } from './smartLookUtils';
 import {
 	getCouponCodeFromUrl,
@@ -835,10 +845,10 @@ export const getPeopleProfile = ({
 		groupSize > 0 ? PROFILE_TYPE.PER_GROUP : PROFILE_TYPE.PER_PERSON;
 	const groupProfile = getAMGroupProfile(groupSize);
 	const personProfiles = priceProfile?.persons
-		.filter(({ type }: any) => selectionMap[type] > 0)
+		?.filter(({ type }: any) => selectionMap?.[type] > 0)
 		.map(({ type }: any) => ({
 			type,
-			people: selectionMap[type],
+			people: selectionMap?.[type],
 		}));
 
 	return {
@@ -1061,6 +1071,8 @@ export const getBreakupRequest = ({
 	insuranceConfigs,
 	flexiCancellationOptInOverride = false,
 	cardBin,
+	phoneNumber,
+	paymentMethod,
 }: {
 	productIdPricingMap: {
 		[productId: number]: Pricing;
@@ -1077,6 +1089,8 @@ export const getBreakupRequest = ({
 	insuranceConfigs: TInsuranceConfig[];
 	flexiCancellationOptInOverride?: boolean;
 	cardBin?: string;
+	phoneNumber?: string;
+	paymentMethod?: TPaymentMethod;
 }) => {
 	const allBookings = fetchBreakupForAllBookings
 		? sortCartBookingsArray({
@@ -1199,11 +1213,16 @@ export const getBreakupRequest = ({
 
 	return {
 		variantBookingBreakupRequestList,
-		paymentDetails: cardBin
-			? {
-					cardBin,
-			  }
-			: null,
+		paymentDetails:
+			cardBin || phoneNumber || paymentMethod
+				? {
+						...(cardBin ? { cardBin } : {}),
+						...(paymentMethod
+							? { selectedPaymentMethod: paymentMethod }
+							: {}),
+						...(phoneNumber ? { phoneNumber } : {}),
+				  }
+				: null,
 		clientCurrency: getClientCurrency(productIdPricingMap[baseProductId]),
 		couponCode,
 	};
@@ -1215,12 +1234,16 @@ export const getComboBreakupRequest = ({
 	applyingPromo = true,
 	breakup,
 	cardBin,
+	phoneNumber,
+	paymentMethod,
 }: {
 	pricing: any;
 	booking: any;
 	applyingPromo?: boolean;
 	breakup: BreakupResponse;
 	cardBin?: string;
+	phoneNumber?: string;
+	paymentMethod?: TPaymentMethod;
 }) => {
 	const {
 		id,
@@ -1346,11 +1369,16 @@ export const getComboBreakupRequest = ({
 
 	return {
 		variantBookingBreakupRequestList: [variantBookingBreakupDetails],
-		paymentDetails: cardBin
-			? {
-					cardBin,
-			  }
-			: null,
+		paymentDetails:
+			cardBin || phoneNumber || paymentMethod
+				? {
+						...(cardBin ? { cardBin } : {}),
+						...(paymentMethod
+							? { selectedPaymentMethod: paymentMethod }
+							: {}),
+						...(phoneNumber ? { phoneNumber } : {}),
+				  }
+				: null,
 		clientCurrency,
 		couponCode,
 	};
@@ -1847,7 +1875,7 @@ export const getPaymentData = ({
 		window.location.origin
 	}/${language.toLowerCase()}/payment/{secureId}/?${
 		QUERY_PARAM.REDIRECT
-	}=${redirectType}`;
+	}=${redirectType}&${QUERY_PARAM.SOURCE}=${redirectType}`;
 
 	const paymentDetails = {
 		cardDetails: paymentMethod === PAYMENT_METHOD.CARD ? paymentInfo : null,
@@ -2022,13 +2050,10 @@ export const getFreshUserFieldsArray = ({
 
 	let userFieldsArray = [];
 
-	if (PlatformUtils.isDesktop()) {
-		// only switch phone and email fields in desktop
-		[primaryCustomerFields[1], primaryCustomerFields[2]] = [
-			primaryCustomerFields[2],
-			primaryCustomerFields[1],
-		];
-	}
+	[primaryCustomerFields[1], primaryCustomerFields[2]] = [
+		primaryCustomerFields[2],
+		primaryCustomerFields[1],
+	];
 
 	userFieldsArray.push(primaryCustomerFields);
 	if (allCustomerFields.length > 0 && customerCount > 0) {
@@ -2779,4 +2804,103 @@ export const getDateRangeForCombos = (tours: any[]) => {
 	);
 
 	return dateRange;
+};
+
+const getDatePillVariant = (
+	isSoldOut: boolean,
+	isDiscounted: boolean,
+	hasLowestPrice: boolean,
+): TDatePillProps['variant'] => {
+	switch (true) {
+		case isSoldOut:
+			return 'unavailable';
+		case isDiscounted && hasLowestPrice:
+			return ['badge', 'highlight'];
+		case isDiscounted:
+			return 'badge';
+		case hasLowestPrice:
+			return 'highlight';
+		default:
+			return 'default';
+	}
+};
+
+type TGetDatesToDisplay = {
+	dates?: string[];
+	inventoryData: {
+		inventoryMap?: Record<string, any>;
+		currency: string;
+	};
+	isDateSoldOutMap?: Record<string, boolean>;
+	minInventoryMap: Map<string, any>;
+	currenciesMap: Record<string, any>;
+	isPriceFetchInProgress?: boolean;
+	showOriginalPriceAsPrimary?: boolean;
+	isCombo?: boolean;
+	medianPrice?: number;
+};
+
+export const getDatesToDisplay = ({
+	dates = [],
+	inventoryData,
+	isDateSoldOutMap,
+	minInventoryMap,
+	currenciesMap,
+	isPriceFetchInProgress = false,
+	isCombo = false,
+	showOriginalPriceAsPrimary = false,
+	medianPrice,
+}: TGetDatesToDisplay) => {
+	const filteredDates = dates.filter(
+		(date: string) => date !== 'Invalid Date',
+	);
+	const { inventoryMap, currency } = inventoryData;
+	const datesToDisplay = filteredDates.map((date: string) => {
+		const inventory = inventoryMap?.[date];
+		const isAvailable = !!inventory;
+		const isSoldOut = isDateSoldOutMap?.[date];
+		const minInventory = minInventoryMap.get(date);
+		const priceTag = getPriceTagFromCalendarInv(minInventory, currency);
+		let priceAsString = '';
+
+		const pricesToDisplay = getPricesToDisplay(
+			inventoryData,
+			dates,
+			currenciesMap,
+		);
+		const trimRule = getPricingTrimRule(pricesToDisplay);
+
+		if (priceTag && trimRule !== null) {
+			const { price, currency } = priceTag;
+			const priceTagCurrency = currenciesMap[currency];
+			priceAsString = getPriceFormatWithTrimRule(
+				price,
+				priceTagCurrency,
+				trimRule,
+			);
+		}
+
+		const isMinPriceDate =
+			(showOriginalPriceAsPrimary
+				? priceTag?.originalPrice
+				: priceTag?.price) < Number(medianPrice);
+
+		const dayjsDate = dayjs(date);
+
+		return {
+			id: date,
+			price: priceAsString,
+			day: formatToDay(dayjsDate),
+			date: dayjsDate.format('MMM D'),
+			variant: getDatePillVariant(
+				isSoldOut || !isAvailable,
+				false,
+				isCombo ? false : isMinPriceDate,
+			),
+			isPriceFetchInProgress,
+			isToday: dayjs().isSame(dayjsDate, 'day'),
+		};
+	});
+
+	return datesToDisplay;
 };

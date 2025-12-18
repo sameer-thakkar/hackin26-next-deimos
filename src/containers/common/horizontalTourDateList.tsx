@@ -4,31 +4,22 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { DateStrip } from '@headout/eevee';
 
 import withCookies from 'HOC/withCookies';
 
 import Calendar from 'Containers/common/calendar';
 
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import TourDateButton from 'Components/common/tourDateButton';
-
-import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { trackDateSelected } from 'Utils/analytics';
 import {
 	isComboVariant,
 	validateTourDateSelection,
 } from 'Utils/bookingFlowUtils';
-import {
-	getPricesToDisplay,
-	getPriceTagFromCalendarInv,
-} from 'Utils/calendarUtils';
-import {
-	getPriceFormatWithTrimRule,
-	getPricingTrimRule,
-} from 'Utils/currencyUtils';
+import { getDatesToDisplay as getFormattedDatesForStrip } from 'Utils/bookingUtils';
+import { getPricesToDisplay } from 'Utils/calendarUtils';
+import { getPricingTrimRule } from 'Utils/currencyUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { readTourDateSelection } from 'Utils/localStorageUtils';
@@ -49,100 +40,7 @@ import { ANALYTICS_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
 import type { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-const MoreDatesButtonWrapper = styled.div`
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	text-align: center;
-	align-items: center;
-	width: 6rem;
-	padding: 0.625rem 0.625rem 0.75rem;
-	margin-top: 0.75rem;
-	border: 1px solid ${colors.WHITE};
-	background-color: ${props =>
-		(props as any).isSelected ? colors.PURPS_LEVEL[10] : colors.WHITE};
-	cursor: pointer;
-	border-radius: 8px;
-	position: relative;
-	pointer-events: ${props =>
-		(props as any).isCalendarOpen ? 'none' : 'auto'};
-
-	.more-dates-button {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		text-align: center;
-		align-items: center;
-
-		.more-dates-button-text {
-			margin-top: 0.3125rem;
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-		}
-	}
-
-	.more-dates-button-text {
-		span {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-			text-decoration: underline;
-			width: min-content;
-			display: inline-block;
-		}
-	}
-
-	@media (hover: hover) {
-		&:hover {
-			border: 1px solid ${colors.GREY['9F']};
-			background-color: ${colors.GREY_DS.G8};
-		}
-	}
-
-	svg {
-		height: 1.25rem;
-		width: 1.25rem;
-
-		path {
-			stroke: ${colors.GREY['44']};
-		}
-	}
-
-	@media (min-width: 1024px) and (max-width: 1200px) {
-		svg {
-			height: 1.5625rem;
-			width: 1.5625rem;
-		}
-	}
-
-	@media (max-width: 768px) {
-		margin-right: 0;
-		right: 0;
-		z-index: 1;
-		width: 3.5rem;
-		height: 4.375rem;
-
-		.more-dates-button::after {
-			content: '';
-			display: block;
-			height: 100%;
-			background: white;
-			width: 0.625rem;
-			position: absolute;
-			right: -0.6875rem;
-		}
-
-		.more-dates-button {
-			.more-dates-button-text {
-				margin-top: 0.25rem;
-
-				span {
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-				}
-			}
-		}
-	}
-`;
 
 const TourDateListWrapper = styled.div`
 	position: relative;
@@ -154,6 +52,7 @@ const TourDateListWrapper = styled.div`
 		grid-auto-flow: column;
 		grid-column-gap: 0.25rem;
 		grid-auto-columns: max-content;
+		justify-content: space-between;
 	}
 
 	.calendar-main-wrapper {
@@ -163,7 +62,6 @@ const TourDateListWrapper = styled.div`
 	@media (max-width: 768px) {
 		.date-list-container {
 			grid-column-gap: 0;
-			justify-content: space-between;
 			overflow-x: hidden;
 		}
 
@@ -379,68 +277,46 @@ class HorizontalTourDateList extends Component<HorizontalTourDateListProps> {
 			inventoryData,
 			currenciesMap,
 			showOriginalPriceAsPrimary,
+			onClickMoreDates,
 		} = this.props;
-		// @ts-expect-error TS(7034): Variable 'dateBlocks' implicitly has type 'any[]' ... Remove this comment to see the full error message
-		const dateBlocks = [];
+
 		const datesToDisplay = (this as any).datesToDisplay;
 
-		const { inventoryMap: minInventoryMap, currency } = inventoryData;
-		datesToDisplay.forEach((dateStr: any, i: any) => {
-			const invList = minInventoryMap?.[dateStr];
-			const priceTag = getPriceTagFromCalendarInv(invList, currency);
-			let priceAsString = 'NA';
-			if (priceTag && this.state.trimRule != null) {
-				const { price, originalPrice, currency } = priceTag;
-				const currencyObj = currenciesMap[currency];
-				priceAsString = getPriceFormatWithTrimRule(
-					showOriginalPriceAsPrimary ? originalPrice : price,
-					currencyObj,
-					this.state.trimRule,
-				);
-			}
-			const showMonth = HorizontalTourDateList.shouldShowMonth(
-				datesToDisplay[i - 1],
-				datesToDisplay[i],
-			);
-			const isSoldOut = invList
-				? (this as any).isDateSoldOutMap?.[dateStr]
-				: false;
-			dateBlocks.push(
-				<TourDateButton
-					id={dateStr}
-					key={dateStr}
-					date={dayjs(dateStr)}
-					isAvailable={Boolean(invList)}
-					isSoldOut={isSoldOut}
-					// @ts-expect-error TS(2322): Type '{ id: any; key: any; date: Dayjs; isAvailabl... Remove this comment to see the full error message
-					showMonth={showMonth}
-					onClick={date => {
-						this.onDateBlockClick(date, false, true);
-					}}
-					isHighlighted={selectedTourDate === dateStr}
-					price={priceAsString}
-				/>,
-			);
-		});
-		// @ts-expect-error TS(7005): Variable 'dateBlocks' implicitly has an 'any[]' ty... Remove this comment to see the full error message
-		return dateBlocks;
-	};
+		const { inventoryMap } = inventoryData;
+		let minInventoryMap = new Map(Object.entries(inventoryMap));
 
-	getMoreDatesButton = () => {
-		const { onClickMoreDates, isCalendarOpen } = this.props;
+		const formattedDates = getFormattedDatesForStrip({
+			dates: datesToDisplay,
+			inventoryData,
+			isDateSoldOutMap: (this as any).isDateSoldOutMap,
+			minInventoryMap,
+			currenciesMap,
+			isPriceFetchInProgress: false,
+			showOriginalPriceAsPrimary: showOriginalPriceAsPrimary,
+			isCombo: true,
+			medianPrice: Number.MIN_SAFE_INTEGER,
+		});
+
+		const shouldShowMoreDates = this.shouldShowMoreDatesButton();
+
 		return (
-			<MoreDatesButtonWrapper
-				onClick={onClickMoreDates}
-				// @ts-expect-error TS(2769): No overload matches this call.
-				isCalendarOpen={isCalendarOpen}
-			>
-				<div className='more-dates-button' data-qa-marker='more-dates'>
-					<CalendarIconSvg />
-					<p className='more-dates-button-text'>
-						<LSpan>{strings.HORIZONTAL_DATE_LIST.MORE_DATES}</LSpan>
-					</p>
-				</div>
-			</MoreDatesButtonWrapper>
+			<DateStrip
+				isMobile={!PlatformUtils.isDesktop()}
+				dates={formattedDates}
+				selectedDate={selectedTourDate}
+				onDateSelect={date => {
+					this.onDateBlockClick(date, false, true);
+				}}
+				className='date-list-container'
+				{...(shouldShowMoreDates && onClickMoreDates
+					? {
+							shouldShowMoreDatesButton: true,
+							onMoreDatesClick: onClickMoreDates,
+							moreDatesLocalisedLabel:
+								strings.HORIZONTAL_DATE_LIST.MORE_DATES,
+					  }
+					: { shouldShowMoreDatesButton: false })}
+			/>
 		);
 	};
 
@@ -548,12 +424,7 @@ class HorizontalTourDateList extends Component<HorizontalTourDateListProps> {
 					(this as any).dateScroll = node;
 				}}
 			>
-				<div className='date-list-container'>
-					{this.getDateBlocks()}
-					{this.shouldShowMoreDatesButton()
-						? this.getMoreDatesButton()
-						: null}
-				</div>
+				{this.getDateBlocks()}
 				<Conditional if={isDesktop}>
 					<TextBlock
 						className='block'

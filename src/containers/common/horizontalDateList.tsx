@@ -4,35 +4,29 @@ import Router from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
+import { DateStrip } from '@headout/eevee';
 
 import withCookies from 'HOC/withCookies';
 
 import Calendar from 'Containers/common/calendar';
 
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import TourDateButton from 'Components/common/tourDateButton';
-
-import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
+import { arrayMedian } from 'Utils/arrayUtils';
 import {
 	getAnalyticsFlowType,
 	getAvailableToursCount,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 } from 'Utils/bookingFlowUtils';
+import { getDatesToDisplay as getFormattedDatesForStrip } from 'Utils/bookingUtils';
 import {
 	getCalendarFetchStatus,
 	getPricesToDisplay,
 	getPriceTagFromCalendarInv,
 } from 'Utils/calendarUtils';
-import {
-	getPriceFormatWithTrimRule,
-	getPricingTrimRule,
-} from 'Utils/currencyUtils';
+import { getPricingTrimRule } from 'Utils/currencyUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
@@ -71,165 +65,6 @@ import {
 import type { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-const MoreDatesButtonWrapper = styled.button<{
-	isNarrow?: boolean;
-	isTourItemWhiteWashed?: boolean;
-	isSelectPageExperimentFlow?: any;
-}>`
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	text-align: center;
-	align-items: center;
-	${({ isSelectPageExperimentFlow }) =>
-		!isSelectPageExperimentFlow?.mweb &&
-		!isSelectPageExperimentFlow?.desktop &&
-		'width: 4.875rem;'}
-	padding: 0.625rem 0.625rem 0.75rem;
-	border: 1px solid ${colors.WHITE};
-	background-color: ${props =>
-		(props as any).isSelected ? colors.PURPS_LEVEL[10] : colors.WHITE};
-	cursor: pointer;
-	border-radius: 8px;
-	position: relative;
-	height: 5.75rem;
-	pointer-events: ${props =>
-		(props as any).isCalendarOpen ? 'none' : 'auto'};
-
-	.more-dates-button {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		text-align: center;
-		align-items: center;
-
-		.more-dates-button-text {
-			margin-top: 0.25rem;
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-		}
-	}
-
-	.more-dates-button-text {
-		span {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-			${({ isSelectPageExperimentFlow }) =>
-				!isSelectPageExperimentFlow?.mweb &&
-				!isSelectPageExperimentFlow?.desktop &&
-				'text-decoration: underline;'}
-			display: inline-block;
-		}
-	}
-
-	@media (hover: hover) {
-		&:hover {
-			border: 0.0625rem solid ${colors.GREY_DS.G4a};
-			border-color: ${props =>
-				(props as any).isSelected ? colors.PURPS : colors.GREY_DS.G4a};
-			background-color: ${colors.GREY_DS.G8};
-		}
-	}
-
-	svg {
-		height: 1.25rem;
-		width: 1.25rem;
-
-		path {
-			stroke: ${colors.GREY['66']};
-		}
-	}
-
-	@media (min-width: 1024px) and (max-width: 1200px) {
-		svg {
-			height: 1.5625rem;
-			width: 1.5625rem;
-		}
-	}
-
-	${({ isTourItemWhiteWashed }) =>
-		isTourItemWhiteWashed &&
-		`
-        width: 3.5rem;
-        height: 4.5rem;
-        border-color: ${colors.GREY_DS.G2};
-		background: ${colors.GREY_DS.G2};
-
-		svg {
-			path {
-				stroke: ${colors.WHITE};
-			}
-		}
-
-		.more-dates-button-text {
-			span {
-				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
-			}
-		}
-
-		&:hover {
-			border-color: ${colors.WHITE};
-		}
-	`};
-
-	${({ isNarrow }) =>
-		isNarrow &&
-		`
-        background: transparent;
-        border:none;
-        width: 3.25rem;
-        height: 3.875rem;
-        padding: 0;
-        svg {
-            height: 1rem;
-            width: 1rem;
-		}
-		&:hover {
-			border: none;
-			background-color: ${COLORS.GRAY.G8};
-        }
-        .more-dates-button-text {
-            margin-top: 0.25rem;
-            span {
-                ${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-				text-decoration: none;
-			}
-		}
-	`};
-
-	@media (max-width: 768px) {
-		margin-right: 0;
-		right: 0;
-		z-index: 1;
-		width: 3.5rem;
-		height: 4.5rem;
-
-		${({ isNarrow }) =>
-			!isNarrow &&
-			`.more-dates-button::after {
-            content: '';
-            display: block;
-            height: 100%;
-            background: white;
-            width: 0.625rem;
-            position: absolute;
-            right: -0.6875rem;
-        }`}
-
-		.more-dates-button {
-			.more-dates-button-text {
-				margin-top: 0.25rem;
-
-				span {
-					color: ${colors.GREY_DS.G3};
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-				}
-			}
-		}
-	}
-`;
-
 const DateListWrapper = styled.div<{
 	isSelectPageExperimentFlow?: any;
 }>`
@@ -244,26 +79,11 @@ const DateListWrapper = styled.div<{
 
 	.date-list-container {
 		padding: 0;
-		display: grid;
-		grid-auto-flow: column;
-		align-items: end;
-		${({ isSelectPageExperimentFlow }) =>
-			!isSelectPageExperimentFlow?.desktop &&
-			'justify-content: space-between;'}
+		justify-content: space-between;
 
-		grid-column-gap: ${({
-			// @ts-expect-error TS(2339): Property 'isSeatMap' does not exist on type 'Pick<... Remove this comment to see the full error message
-			isSeatMap,
-			isSelectPageExperimentFlow,
-		}) =>
-			isSeatMap
-				? 0
-				: isSelectPageExperimentFlow?.desktop ||
-				  isSelectPageExperimentFlow?.mweb
-				? '8px'
-				: '0px'};
-		grid-auto-columns: max-content;
-
+		button:focus-visible {
+			outline: none !important;
+		}
 		.comparison-table {
 			padding: 0;
 			flex: 1;
@@ -287,14 +107,13 @@ const DateListWrapper = styled.div<{
 		overflow-y: hidden;
 
 		.date-list-container {
-			justify-content: space-between;
-
 			padding: 0 1rem;
 			-ms-overflow-style: none;
 			scrollbar-width: none;
 			-webkit-overflow-scrolling: touch;
 			padding-bottom: 1rem;
 			margin-bottom: -1rem;
+			gap: 0;
 
 			::-webkit-scrollbar {
 				width: 0;
@@ -668,11 +487,12 @@ class HorizontalDateList extends PureComponent<
 		const {
 			selectedDate,
 			inventoryData,
-			hidePrice,
 			isCalendarFetchInProgress,
 			product,
-			isTourItemWhiteWashed = false,
 			isNarrow = false,
+			onClickMoreDates,
+			currenciesMap,
+			isSeatMap,
 		} = this.props;
 
 		const { livePricingSupported } = product;
@@ -683,7 +503,6 @@ class HorizontalDateList extends PureComponent<
 		const shouldShowLoader =
 			isLivePricingEnabled && isCalendarFetchInProgress;
 
-		const dateBlocks: any[] = [];
 		const datesToDisplay = isNarrow
 			? (this as any).datesToDisplay.slice(
 					0,
@@ -693,66 +512,67 @@ class HorizontalDateList extends PureComponent<
 		const { inventoryMap, currency } = inventoryData;
 		let minInventoryMap = new Map(Object.entries(inventoryMap));
 
-		datesToDisplay.forEach((dateStr: any, i: number) => {
-			if (dateStr === 'Invalid Date') return;
-			const inventory = inventoryMap?.[dateStr];
-			const showMonth = HorizontalDateList.shouldShowMonth(
-				datesToDisplay[i - 1],
-				datesToDisplay[i],
-			);
-			const isSoldOut = inventory
-				? (this as any).isDateSoldOutMap?.[dateStr]
-				: false;
-			const minInventory = minInventoryMap.get(dateStr);
-			const priceTag = getPriceTagFromCalendarInv(minInventory, currency);
-			let priceAsString = '';
-			let isDiscounted = false;
+		const priceOf = (inventory: any) => {
+			if (!inventory) return Number.MAX_SAFE_INTEGER;
+			return inventory?.listingPrice;
+		};
 
-			const pricesToDisplay = getPricesToDisplay(
-				inventoryData,
-				(this as any).datesToDisplay,
-				this.props.currenciesMap,
-			);
+		const getMedianPrice = () => {
+			const priceList = new Set();
+			minInventoryMap.forEach((inv: any) => {
+				const price = priceOf(inv);
+				priceList.add(price);
+			});
+			let median = arrayMedian([
+				...(priceList as unknown as Array<number>),
+			]);
 
-			const trimRule = getPricingTrimRule(pricesToDisplay);
+			// Don't show the only price as discounted
+			if (priceList.size === 1) median -= 1;
+			return median;
+		};
 
-			if (priceTag && trimRule !== null) {
-				const { price, currency, discount } = priceTag;
-				if (discount) isDiscounted = true;
-				const priceTagCurrency = this.props.currenciesMap[currency];
-				priceAsString = getPriceFormatWithTrimRule(
-					price,
-					priceTagCurrency,
-					this.state.trimRule,
-				);
-			}
-			dateBlocks.push(
-				<TourDateButton
-					id={dateStr}
-					key={dateStr}
-					// @ts-expect-error TS(2322): Type '{ id: any; key: any; showMonth: boolean; dat... Remove this comment to see the full error message
-					showMonth={showMonth}
-					date={dayjs(dateStr)}
-					isAvailable={Boolean(inventory)}
-					isSoldOut={isSoldOut}
-					onClick={() =>
-						this.onDateBlockClick({
-							selectedDateKey: dateStr,
-							price: priceTag?.price,
-							currency: priceTag?.currency,
-						})
-					}
-					isHighlighted={selectedDate === dateStr}
-					price={priceAsString}
-					hidePrice={hidePrice}
-					isNarrow={isNarrow}
-					isWhiteWashed={isTourItemWhiteWashed}
-					isLoading={shouldShowLoader}
-					isDiscounted={isDiscounted}
-				/>,
-			);
+		// Format dates for the new DateStrip component
+		const formattedDates = getFormattedDatesForStrip({
+			dates: datesToDisplay,
+			inventoryData,
+			isDateSoldOutMap: (this as any).isDateSoldOutMap,
+			minInventoryMap,
+			currenciesMap,
+			isPriceFetchInProgress: shouldShowLoader,
+			showOriginalPriceAsPrimary: false,
+			medianPrice: getMedianPrice(),
 		});
-		return dateBlocks;
+
+		const shouldShowMoreDates = this.shouldShowMoreDatesButton();
+
+		const handleDateSelect = (dateId: string) => {
+			const minInventory = minInventoryMap.get(dateId);
+			const priceTag = getPriceTagFromCalendarInv(minInventory, currency);
+			this.onDateBlockClick({
+				selectedDateKey: dateId,
+				price: priceTag?.price,
+				currency: priceTag?.currency,
+			});
+		};
+
+		return (
+			<DateStrip
+				isMobile={isSeatMap || !PlatformUtils.isDesktop()}
+				dates={formattedDates}
+				selectedDate={selectedDate}
+				onDateSelect={handleDateSelect}
+				className='date-list-container'
+				{...(shouldShowMoreDates && onClickMoreDates
+					? {
+							shouldShowMoreDatesButton: true,
+							onMoreDatesClick: onClickMoreDates,
+							moreDatesLocalisedLabel:
+								strings.HORIZONTAL_DATE_LIST.MORE_DATES,
+					  }
+					: { shouldShowMoreDatesButton: false })}
+			/>
+		);
 	};
 
 	setSingleCalendarMonth = (val: any) => {
@@ -760,29 +580,6 @@ class HorizontalDateList extends PureComponent<
 			isSingleCalendarMonth: val,
 		});
 	};
-
-	getMoreDatesButton() {
-		const { onClickMoreDates, isTourItemWhiteWashed, isNarrow } =
-			this.props;
-		return (
-			<MoreDatesButtonWrapper
-				onClick={onClickMoreDates}
-				isTourItemWhiteWashed={isTourItemWhiteWashed}
-				isNarrow={isNarrow}
-				role='button'
-				aria-label={strings.HORIZONTAL_DATE_LIST.MORE_DATES}
-				aria-pressed={false}
-				className='more-dates-button-wrapper'
-			>
-				<div className='more-dates-button'>
-					<CalendarIconSvg aria-hidden={true} role='img' />
-					<p className='more-dates-button-text'>
-						<LSpan>{strings.HORIZONTAL_DATE_LIST.MORE_DATES}</LSpan>
-					</p>
-				</div>
-			</MoreDatesButtonWrapper>
-		);
-	}
 
 	getDatesToDisplay = ({ toStartDate }: any) => {
 		const { isComparisonTable, inventoryData, isNarrow, selectedDate } =
@@ -904,12 +701,8 @@ class HorizontalDateList extends PureComponent<
 					ref={node => {
 						(this as any).dateScroll = node;
 					}}
-					className='date-list-container'
 				>
 					{this.getDateBlocks()}
-					{this.shouldShowMoreDatesButton()
-						? this.getMoreDatesButton()
-						: null}
 				</div>
 
 				<Conditional if={isCalendarOpen}>

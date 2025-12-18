@@ -57,9 +57,17 @@ describe('should render the horizontal date list', () => {
 
 		const tourDateButtonEl = screen.getByText('Sep 23');
 
-		expect(tourDateButtonEl).not.toHaveClass('date-number selected');
+		// Verify that the button is not selected initially (aria-label should not contain "selected")
+		const buttonElement = tourDateButtonEl.closest('button');
+		expect(buttonElement).toBeInTheDocument();
+		expect(buttonElement?.getAttribute('aria-label')).not.toContain(
+			'selected',
+		);
+
 		await userEvent.click(tourDateButtonEl);
-		expect(tourDateButtonEl).toHaveClass('date-number selected');
+
+		// After clicking, verify the button is selected (aria-label should contain "selected")
+		expect(buttonElement?.getAttribute('aria-label')).toContain('selected');
 
 		const moreDates = screen.getByText('More dates');
 		expect(moreDates).toBeInTheDocument();
@@ -145,8 +153,11 @@ describe('should render the horizontal date list', () => {
 
 		const tourDateButtonEl = screen.getByText('Sep 28');
 		await userEvent.click(tourDateButtonEl);
-		expect(tourDateButtonEl).toHaveClass('date-number unavailable');
-		expect(tourDateButtonEl.nextSibling).toHaveClass('price unavailable');
+		const buttonElement = tourDateButtonEl.closest('button');
+		expect(buttonElement).toBeInTheDocument();
+		expect(buttonElement?.getAttribute('aria-label')).toContain(
+			'not available',
+		);
 		expect(tourDateButtonEl.nextSibling).toHaveTextContent('-');
 		expect(onClickMoreDates).toHaveBeenCalledTimes(0);
 	});
