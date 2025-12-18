@@ -1,11 +1,9 @@
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
-import { fetchProductListByTag } from 'Thunks/productList';
+import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
-	COLLECTIONS_LIMIT,
-	GLOBAL_CITY_CODE,
 	GLOBAL_HEADOUT_PICKS_TAG,
 	HEADOUT_PICKS_EXPERIENCES,
 	PAGE_TYPE,
@@ -79,17 +77,13 @@ export const mapStateToProps = (state: any, ownProps: any) => ({
 	languageCode: getCurrentLanguageCode(state),
 });
 
-export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
+export const mapDispatchToProps = (dispatch: any) => ({
 	onMountDispatch() {
+		// Reset city code to null for the global homepage.
+		// This is done here (instead of getInitialProps) to ensure
+		// it happens after the previous page's components have unmounted,
+		// preventing errors during client-side navigation.
+		dispatch(changeCity({ cityCode: null }));
 		dispatch(changePage(PAGE_TYPE.HOME));
-		dispatch(
-			fetchProductListByTag({
-				cityCode: GLOBAL_CITY_CODE,
-				params: `sort-type=${GLOBAL_HEADOUT_PICKS_TAG}`,
-				lang: ownProps.params.lang,
-				tag: GLOBAL_HEADOUT_PICKS_TAG,
-				limit: COLLECTIONS_LIMIT.GLOBAL_HOMEPAGE,
-			}),
-		);
 	},
 });

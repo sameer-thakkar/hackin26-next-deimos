@@ -101,10 +101,13 @@ const StyledHeading = styled.div`
 type HomePageProps = {
 	paramLang?: string;
 	host?: string;
+	onMountDispatch?: () => void;
 };
 
 class HomePage extends React.Component<HomePageProps> {
 	componentDidMount() {
+		const { onMountDispatch } = this.props;
+		onMountDispatch?.();
 		sendHomePageViewEvent();
 		window.scrollTo({
 			top: 0,

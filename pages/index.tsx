@@ -70,7 +70,10 @@ HomePage.getInitialProps = async (ctx: any) => {
 				location.search
 			}`,
 		);
-	} else {
+	} else if (isServer()) {
+		// Only dispatch changeCity on server-side to avoid breaking
+		// components from the previous page during client-side navigation.
+		// The homepage container will handle this in its lifecycle methods.
 		await store.dispatch(changeCity({ cityCode: null, context: ctx }));
 	}
 

@@ -80,6 +80,7 @@ type HomePageProps = {
 	location?: any;
 	helmetFunctions?: any;
 	languageCode: string;
+	onMountDispatch?: () => void;
 };
 
 const HomePage = ({
@@ -87,6 +88,7 @@ const HomePage = ({
 	headoutPicksProductIds,
 	location,
 	helmetFunctions,
+	onMountDispatch,
 }: HomePageProps) => {
 	const headoutPicksCarouselRef = useRef<TSwiperRefActions>(null);
 	const citiesCarouselRef = useRef<TSwiperRefActions>(null);
@@ -95,6 +97,7 @@ const HomePage = ({
 	const citiesSwiperProps = useSwiperArrows();
 
 	useEffect(() => {
+		onMountDispatch?.();
 		sendHomePageViewEvent();
 	}, []);
 
