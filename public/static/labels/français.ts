@@ -3666,23 +3666,19 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 		CARDS: [
 			{
-				TITLE: 'Expérience garantie 100 %',
-				DESCRIPTION: 'Votre expérience se déroulera comme indiqué.',
+				TITLE: 'Billets garantis à 100 %',
 				DETAILS:
-					"Si une attraction est fermée ou si notre partenaire local annule, vous serez immédiatement redirigé·e vers une expérience similaire ou meilleure. Si vous n'êtes pas satisfait·e, vous serez immédiatement remboursé·e.",
+					"Nous vous enverrons toujours des billets valides correspondant exactement à votre réservation et à temps pour votre visite. Si jamais nous ne parvenons pas à vous envoyer les bons billets, nous corrigerons le tir rapidement et bien avant votre visite. Si le problème n'est pas résolu, vous serez immédiatement remboursé·e.",
 			},
 			{
-				TITLE: 'Billets garantis à 100 %',
-				DESCRIPTION:
-					'Nous vous enverrons toujours des billets valides correspondant exactement à votre réservation et à temps pour votre visite.',
+				TITLE: 'Expérience garantie 100 %',
 				DETAILS:
-					"Si jamais nous ne parvenons pas à vous envoyer les bons billets, nous corrigerons le tir rapidement et bien avant votre visite. Si le problème n'est pas résolu, vous serez immédiatement remboursé·e.",
+					"Votre expérience se déroulera comme indiqué. Si une attraction est fermée ou si notre partenaire local annule, vous serez immédiatement redirigé·e vers une expérience similaire ou meilleure. Si vous n'êtes pas satisfait·e, vous serez immédiatement remboursé·e.",
 			},
 			{
 				TITLE: 'Assistance garantie à 100 %',
-				DESCRIPTION: "Vous n'êtes jamais seul·e.",
 				DETAILS:
-					'Nous sommes disponibles 24h/24 et 7j/7 en plusieurs langues par e-mail, téléphone ou chat, et nous nous efforçons de répondre à toutes les demandes dans les 48 heures. En cas de retard prévisible dû à des contraintes liées à nos partenaires sur place, nous vous informerons toujours clairement dans les 24 heures après nous avoir contactés.',
+					"Vous n'êtes jamais seul·e. Nous sommes disponibles 24h/24 et 7j/7 en plusieurs langues par e-mail, téléphone ou chat, et nous nous efforçons de répondre à toutes les demandes dans les 48 heures. En cas de retard prévisible dû à des contraintes liées à nos partenaires sur place, nous vous informerons toujours clairement dans les 24 heures après nous avoir contactés.",
 			},
 		],
 		FAQ: {

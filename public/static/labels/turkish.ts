@@ -2335,24 +2335,19 @@ export const TR = {
 		},
 		CARDS: [
 			{
-				TITLE: '%100 Memnuniyet Garantisi',
-				DESCRIPTION:
-					'Deneyiminiz, size aktardığımız tüm detaylarla tamamen uyumlu şekilde gerçekleştirilecektir.',
+				TITLE: '%100 bilet garantisi',
 				DETAILS:
-					'Bir atraksiyonun kapanması veya yerel iş ortağımızın iptali halinde, rezervasyonunuz derhal eşdeğer ya da daha yüksek standartlı bir deneyime yeniden düzenlenir. Memnun kalmazsanız, ödemeniz anında iade edilir.',
+					'Rezervasyonunuzla tamamen uyumlu ve geçerli olan biletleri zamanında tarafınıza göndeririz. Size doğru biletleri ulaştıramadığımız istisnai durumlarda, süreci anında çözüp ziyaretinizden önce tüm düzenlemeleri eksiksiz tamamlarız. Hata olursa, tam ücret iadesini hiç bekletmeden gerçekleştiririz.',
 			},
 			{
-				TITLE: '%100 bilet garantisi',
-				DESCRIPTION:
-					'Rezervasyonunuzla tamamen uyumlu ve geçerli olan biletleri zamanında tarafınıza göndeririz.',
+				TITLE: '%100 Memnuniyet Garantisi',
 				DETAILS:
-					'Size doğru biletleri ulaştıramadığımız istisnai durumlarda, süreci anında çözüp ziyaretinizden önce tüm düzenlemeleri eksiksiz tamamlarız. Hata olursa, tam ücret iadesini hiç bekletmeden gerçekleştiririz.',
+					'Deneyiminiz, size aktardığımız tüm detaylarla tamamen uyumlu şekilde gerçekleştirilecektir. Bir atraksiyonun kapanması veya yerel iş ortağımızın iptali halinde, rezervasyonunuz derhal eşdeğer ya da daha yüksek standartlı bir deneyime yeniden düzenlenir. Memnun kalmazsanız, ödemeniz anında iade edilir.',
 			},
 			{
 				TITLE: '%100 destek garantisi',
-				DESCRIPTION: 'Her zaman yanınızdayız.',
 				DETAILS:
-					'E-posta, telefon veya canlı sohbet üzerinden çok dilli 7/24 hizmetinizdeyiz; tüm talepleri 48 saat içinde çözmeyi hedefliyoruz. Sahadaki iş ortaklarımıza ilişkin olası bir gecikme öngördüğümüzde, bizimle iletişime geçtikten sonraki 24 saat içinde durumu şeffaf biçimde bildiririz.',
+					'Her zaman yanınızdayız. E-posta, telefon veya canlı sohbet üzerinden çok dilli 7/24 hizmetinizdeyiz; tüm talepleri 48 saat içinde çözmeyi hedefliyoruz. Sahadaki iş ortaklarımıza ilişkin olası bir gecikme öngördüğümüzde, bizimle iletişime geçtikten sonraki 24 saat içinde durumu şeffaf biçimde bildiririz.',
 			},
 		],
 		FAQ: {

@@ -3973,24 +3973,19 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		},
 		CARDS: [
 			{
-				TITLE: 'Experiencia 100 % asegurada',
-				DESCRIPTION:
-					'Tu experiencia se desarrollará tal y como la hemos descrito en la página.',
+				TITLE: 'Garantía del 100 % en tus entradas',
 				DETAILS:
-					'Si una atracción está cerrada o nuestro socio local cancela la experiencia, se te cambiará inmediatamente la reserva por una experiencia similar o mejor.  Si no estás conforme con el cambio, se te reembolsará el importe inmediatamente.',
+					'Recibirás entradas válidas para la experiencia que hayas reservado, exactamente a tiempo para tu visita. Si por alguna razón no te enviamos las entradas correctas, lo solucionaremos rápidamente y mucho antes de tu visita. Si no lo conseguimos, te reembolsaremos el importe íntegro de inmediato.',
 			},
 			{
-				TITLE: 'Garantía del 100 % en tus entradas',
-				DESCRIPTION:
-					'Recibirás entradas válidas para la experiencia que hayas reservado, exactamente a tiempo para tu visita.',
+				TITLE: 'Experiencia 100 % asegurada',
 				DETAILS:
-					'Si por alguna razón no te enviamos las entradas correctas, lo solucionaremos rápidamente y mucho antes de tu visita. Si no lo conseguimos, te reembolsaremos el importe íntegro de inmediato.',
+					'Tu experiencia se desarrollará tal y como la hemos descrito en la página. Si una atracción está cerrada o nuestro socio local cancela la experiencia, se te cambiará inmediatamente la reserva por una experiencia similar o mejor.  Si no estás conforme con el cambio, se te reembolsará el importe inmediatamente.',
 			},
 			{
 				TITLE: 'Entradas válidas',
-				DESCRIPTION: 'Puedes contactarnos siempre que quieras.',
 				DETAILS:
-					'Estamos disponibles 24/7 en varios idiomas mediante correo electrónico, teléfono o chat. Nuestro objetivo es resolver todas las consultas en un plazo de 48 horas. Si creemos que puede haber un retraso debido a problemas con nuestros socios locales, te avisaremos en menos de 24 horas desde que te pongas en contacto con nosotros.',
+					'Puedes contactarnos siempre que quieras. Estamos disponibles 24/7 en varios idiomas mediante correo electrónico, teléfono o chat. Nuestro objetivo es resolver todas las consultas en un plazo de 48 horas. Si creemos que puede haber un retraso debido a problemas con nuestros socios locales, te avisaremos en menos de 24 horas desde que te pongas en contacto con nosotros.',
 			},
 		],
 		FAQ: {

@@ -3385,23 +3385,19 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 		CARDS: [
 			{
-				TITLE: '100% ervaringsgarantie',
-				DESCRIPTION: 'Je ervaring zal plaatsvinden zoals beschreven.',
+				TITLE: '100% ticketgarantie',
 				DETAILS:
-					'Als een bezienswaardigheid dicht is of onze lokale partner afzegt, krijg je meteen een andere, vergelijkbare of zelfs betere ervaring. Als je er niet tevreden over bent, krijg je onmiddellijk je geld terug.',
+					'Je ontvangt altijd geldige tickets voor precies wat je hebt geboekt en op tijd voor je bezoek. Als we ooit de verkeerde tickets bezorgen, lossen we dat snel op, ruim voor je bezoek. Als we het niet goed doen, krijg je meteen je geld helemaal terug.',
 			},
 			{
-				TITLE: '100% ticketgarantie',
-				DESCRIPTION:
-					'Je ontvangt altijd geldige tickets voor precies wat je hebt geboekt en op tijd voor je bezoek.',
+				TITLE: '100% ervaringsgarantie',
 				DETAILS:
-					'Als we ooit de verkeerde tickets bezorgen, lossen we dat snel op, ruim voor je bezoek. Als we het niet goed doen, krijg je meteen je geld helemaal terug.',
+					'Je ervaring zal plaatsvinden zoals beschreven. Als een bezienswaardigheid dicht is of onze lokale partner afzegt, krijg je meteen een andere, vergelijkbare of zelfs betere ervaring. Als je er niet tevreden over bent, krijg je onmiddellijk je geld terug.',
 			},
 			{
 				TITLE: '100% hulpgegarantie',
-				DESCRIPTION: 'Je staat er nooit alleen voor.',
 				DETAILS:
-					'We zijn 24/7 beschikbaar in meerdere talen via e-mail, telefoon of chat, en proberen alle vragen binnen 48 uur op te lossen. Als we denken dat er vertraging komt door dingen bij onze partners ter plaatse, laten we je dat altijd binnen 24 uur nadat je contact met ons hebt opgenomen weten.',
+					'Je staat er nooit alleen voor. We zijn 24/7 beschikbaar in meerdere talen via e-mail, telefoon of chat, en proberen alle vragen binnen 48 uur op te lossen. Als we denken dat er vertraging komt door dingen bij onze partners ter plaatse, laten we je dat altijd binnen 24 uur nadat je contact met ons hebt opgenomen weten.',
 			},
 		],
 		FAQ: {

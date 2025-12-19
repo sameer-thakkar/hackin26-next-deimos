@@ -3971,23 +3971,19 @@ export const IT = {
 		},
 		CARDS: [
 			{
-				TITLE: "Garanzia dell'esperienza al 100%",
-				DESCRIPTION: 'La tua esperienza andrà come previsto.',
+				TITLE: 'Garanzia del 100% sui biglietti',
 				DETAILS:
-					"Se un'attrazione è chiusa o il nostro partner locale annulla l'esperienza, ti offriremo subito un'esperienza analoga o migliore. Puoi anche scegliere di ricevere subito un rimborso.",
+					'Riceverai sempre i biglietti giusti per ciò che hai prenotato, e in tempo per la tua visita. Se mai non riuscissimo a consegnare i biglietti giusti, risolveremo tempestivamente il problema prima della tua visita. Se non riusciamo a risolvere il problema, riceverai immediatamente un rimborso completo.',
 			},
 			{
-				TITLE: 'Garanzia del 100% sui biglietti',
-				DESCRIPTION:
-					'Riceverai sempre i biglietti giusti per ciò che hai prenotato, e in tempo per la tua visita.',
+				TITLE: "Garanzia dell'esperienza al 100%",
 				DETAILS:
-					'Se mai non riuscissimo a consegnare i biglietti giusti, risolveremo tempestivamente il problema prima della tua visita. Se non riusciamo a risolvere il problema, riceverai immediatamente un rimborso completo.',
+					"La tua esperienza andrà come previsto. Se un'attrazione è chiusa o il nostro partner locale annulla l'esperienza, ti offriremo subito un'esperienza analoga o migliore. Puoi anche scegliere di ricevere subito un rimborso.",
 			},
 			{
 				TITLE: 'Garanzia di assistenza al 100%',
-				DESCRIPTION: 'Siamo sempre al tuo fianco.',
 				DETAILS:
-					'Siamo disponibili 24 ore su 24, 7 giorni su 7, in più lingue, via e-mail, chiamata o chat, e puntiamo a risolvere tutte le domande entro 48 ore. Se prevediamo un ritardo dovuto a dipendenze dei partner in loco, condivideremo sempre un chiaro aggiornamento entro 24 ore dal momento in cui ci contatterai.',
+					'Siamo sempre al tuo fianco. Siamo disponibili 24 ore su 24, 7 giorni su 7, in più lingue, via e-mail, chiamata o chat, e puntiamo a risolvere tutte le domande entro 48 ore. Se prevediamo un ritardo dovuto a dipendenze dei partner in loco, condivideremo sempre un chiaro aggiornamento entro 24 ore dal momento in cui ci contatterai.',
 			},
 		],
 		FAQ: {

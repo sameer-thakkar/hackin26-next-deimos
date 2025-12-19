@@ -2329,23 +2329,19 @@ export const SV = {
 		},
 		CARDS: [
 			{
-				TITLE: '100 % upplevelsegaranti',
-				DESCRIPTION: 'Upplevelse kommer att ske enligt beskrivningen.',
+				TITLE: '100 % biljettgaranti',
 				DETAILS:
-					'Om en sevärdhet är stängd eller om vår lokala partner ställer in ombokas du omedelbart till en liknande eller bättre upplevelse. Om du inte är nöjd med den får du pengarna tillbaka omedelbart.',
+					'Du får alltid giltiga biljetter till exakt det du har bokat och i tid för ditt besök. Om vi någonsin misslyckas med att leverera rätt biljetter åtgärdar vi det omedelbart och i god tid före ditt besök. Om vi inte gör rätt får du full och omedelbar återbetalning.',
 			},
 			{
-				TITLE: '100 % biljettgaranti',
-				DESCRIPTION:
-					'Du får alltid giltiga biljetter till exakt det du har bokat och i tid för ditt besök.',
+				TITLE: '100 % upplevelsegaranti',
 				DETAILS:
-					'Om vi någonsin misslyckas med att leverera rätt biljetter åtgärdar vi det omedelbart och i god tid före ditt besök. Om vi inte gör rätt får du full och omedelbar återbetalning.',
+					'Upplevelse kommer att ske enligt beskrivningen. Om en sevärdhet är stängd eller om vår lokala partner ställer in ombokas du omedelbart till en liknande eller bättre upplevelse. Om du inte är nöjd med den får du pengarna tillbaka omedelbart.',
 			},
 			{
 				TITLE: '100 % assistansgaranti',
-				DESCRIPTION: 'Du är aldrig ensam',
 				DETAILS:
-					'Vi är tillgängliga dygnet runt på flera språk via e-post, telefon eller chatt och strävar efter att lösa alla frågor inom 48 timmar. Om vi förväntar oss en försening på grund av vår partner på plats uppdaterar vi dig alltid inom 24 timmar efter att du har kontaktat oss.',
+					'Du är aldrig ensam.Vi är tillgängliga dygnet runt på flera språk via e-post, telefon eller chatt och strävar efter att lösa alla frågor inom 48 timmar. Om vi förväntar oss en försening på grund av vår partner på plats uppdaterar vi dig alltid inom 24 timmar efter att du har kontaktat oss.',
 			},
 		],
 		FAQ: {

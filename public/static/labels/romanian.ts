@@ -2351,24 +2351,19 @@ export const RO = {
 		},
 		CARDS: [
 			{
-				TITLE: 'Experiență 100% garantată',
-				DESCRIPTION:
-					'Experiența dvs. se va desfășura conform descrierii.',
+				TITLE: 'Garanție 100% a biletelor',
 				DETAILS:
-					'În cazul în care o atracție este închisă sau partenerul nostru local anulează, veți fi redirecționat imediat către o experiență comparabilă sau mai bună. Dacă nu sunteți mulțumiți, veți primi imediat o rambursare.',
+					'Veți primi întotdeauna bilete valabile pentru exact ceea ce ați rezervat și la timp pentru vizita dvs. Dacă nu reușim vreodată să livrăm biletele potrivite, vom remedia problema prompt și cu mult timp înainte de vizita dvs. Dacă nu o facem cum trebuie, veți primi imediat o rambursare completă.',
 			},
 			{
-				TITLE: 'Garanție 100% a biletelor',
-				DESCRIPTION:
-					'Veți primi întotdeauna bilete valabile pentru exact ceea ce ați rezervat și la timp pentru vizita dvs.',
+				TITLE: 'Experiență 100% garantată',
 				DETAILS:
-					'Dacă nu reușim vreodată să livrăm biletele potrivite, vom remedia problema prompt și cu mult timp înainte de vizita dvs. Dacă nu o facem cum trebuie, veți primi imediat o rambursare completă.',
+					'Experiența dvs. se va desfășura conform descrierii. În cazul în care o atracție este închisă sau partenerul nostru local anulează, veți fi redirecționat imediat către o experiență comparabilă sau mai bună. Dacă nu sunteți mulțumiți, veți primi imediat o rambursare.',
 			},
 			{
 				TITLE: 'Garanție de asistență de 100%',
-				DESCRIPTION: 'Nu sunteți niciodată pe cont propriu.',
 				DETAILS:
-					'Suntem disponibili 24/7 în mai multe limbi prin e-mail, apel sau chat și ne propunem să rezolvăm toate întrebările în termen de 48 de ore. În cazul în care anticipăm o întârziere din cauza dependenței de partenerii de pe teren, vom transmite întotdeauna o actualizare clară în termen de 24 de ore de la data la care ne contactați.',
+					'Nu sunteți niciodată pe cont propriu. Suntem disponibili 24/7 în mai multe limbi prin e-mail, apel sau chat și ne propunem să rezolvăm toate întrebările în termen de 48 de ore. În cazul în care anticipăm o întârziere din cauza dependenței de partenerii de pe teren, vom transmite întotdeauna o actualizare clară în termen de 24 de ore de la data la care ne contactați.',
 			},
 		],
 		FAQ: {

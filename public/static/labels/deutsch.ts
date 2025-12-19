@@ -3916,23 +3916,19 @@ export const DE = {
 		},
 		CARDS: [
 			{
-				TITLE: 'Ein garantiert tolles Erlebnis',
-				DESCRIPTION: 'Ihr Erlebnis läuft wie versprochen ab.',
+				TITLE: '100%ige Ticketgarantie',
 				DETAILS:
-					'Sollte eine Attraktion geschlossen sein oder unser Partner vor Ort absagen, wird Ihnen ein vergleichbares oder besseres Erlebnis angeboten. Entspricht das nicht Ihren Wünschen, erhalten Sie sofort eine Rückerstattung.',
+					'Sie erhalten immer gültige Tickets für das gebuchte Erlebnis – und zwar pünktlich zu Ihrem Besuch. Sollten Sie einmal nicht die richtigen Tickets erhalten, beheben wir den Fehler umgehend und rechtzeitig vor Ihrem Besuch. Wenn etwas nicht stimmt, erhalten Sie sofort eine volle Rückerstattung.',
 			},
 			{
-				TITLE: '100%ige Ticketgarantie',
-				DESCRIPTION:
-					'Sie erhalten immer gültige Tickets für das gebuchte Erlebnis – und zwar pünktlich zu Ihrem Besuch.',
+				TITLE: 'Ein garantiert tolles Erlebnis',
 				DETAILS:
-					'Sollten Sie einmal nicht die richtigen Tickets erhalten, beheben wir den Fehler umgehend und rechtzeitig vor Ihrem Besuch. Wenn etwas nicht stimmt, erhalten Sie sofort eine volle Rückerstattung.',
+					'Ihr Erlebnis läuft wie versprochen ab. Sollte eine Attraktion geschlossen sein oder unser Partner vor Ort absagen, wird Ihnen ein vergleichbares oder besseres Erlebnis angeboten. Entspricht das nicht Ihren Wünschen, erhalten Sie sofort eine Rückerstattung.',
 			},
 			{
 				TITLE: '100%iger Support',
-				DESCRIPTION: 'Sie sind nie auf sich allein gestellt.',
 				DETAILS:
-					'Wir sind rund um die Uhr in mehreren Sprachen für Sie per E-Mail, Telefon oder Chat erreichbar und darum bemüht, alle Fragen innerhalb von 48 Stunden zu beantworten. Sollte es zu Verzögerungen kommen, weil wir auf eine Rückmeldung von unseren Partnern vor Ort warten, geben wir Ihnen innerhalb von 24 Stunden ein Update.',
+					'Sie sind nie auf sich allein gestellt. Wir sind rund um die Uhr in mehreren Sprachen für Sie per E-Mail, Telefon oder Chat erreichbar und darum bemüht, alle Fragen innerhalb von 48 Stunden zu beantworten. Sollte es zu Verzögerungen kommen, weil wir auf eine Rückmeldung von unseren Partnern vor Ort warten, geben wir Ihnen innerhalb von 24 Stunden ein Update.',
 			},
 		],
 		FAQ: {

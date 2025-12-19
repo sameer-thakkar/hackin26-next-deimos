@@ -2539,23 +2539,19 @@ export const PL = {
 		},
 		CARDS: [
 			{
-				TITLE: '100% gwarancja udanej wycieczki',
-				DESCRIPTION: 'Twoja wycieczka przebiegnie zgodnie z opisem.',
+				TITLE: '100% gwarancja dotycząca biletów',
 				DETAILS:
-					'Jeśli atrakcja będzie zamknięta lub nasz lokalny partner anuluje rezerwację, natychmiast zarezerwujemy dla Ciebie porównywalną lub lepszą wycieczkę. Jeśli to Cię nie zadowoli, natychmiast otrzymasz zwrot pieniędzy.',
+					'Zawsze otrzymasz ważne bilety na zarezerwowaną wycieczkę i wybrany termin wizyt. Jeśli kiedyś zdarzy się, że nie dostarczymy odpowiednich biletów, naprawimy to szybko i na długo przed Twoją wizytą. Jeśli nam się nie uda, natychmiast otrzymasz pełny zwrot pieniędzy.',
 			},
 			{
-				TITLE: '100% gwarancja dotycząca biletów',
-				DESCRIPTION:
-					'Zawsze otrzymasz ważne bilety na zarezerwowaną wycieczkę i wybrany termin wizyt.',
+				TITLE: '100% gwarancja udanej wycieczki',
 				DETAILS:
-					'Jeśli kiedyś zdarzy się, że nie dostarczymy odpowiednich biletów, naprawimy to szybko i na długo przed Twoją wizytą. Jeśli nam się nie uda, natychmiast otrzymasz pełny zwrot pieniędzy.',
+					'Twoja wycieczka przebiegnie zgodnie z opisem. Jeśli atrakcja będzie zamknięta lub nasz lokalny partner anuluje rezerwację, natychmiast zarezerwujemy dla Ciebie porównywalną lub lepszą wycieczkę. Jeśli to Cię nie zadowoli, natychmiast otrzymasz zwrot pieniędzy.',
 			},
 			{
 				TITLE: '100% gwarancja pomocy',
-				DESCRIPTION: 'Nigdy nie zostaniesz bez pomocy. ',
 				DETAILS:
-					'Jesteśmy dostępni 24/7 w wielu językach przez e-mail, telefon lub czat i staramy się rozwiązywać wszystkie zapytania w ciągu 48 godzin. Jeśli spodziewamy się opóźnień, ponieważ nasi partnerzy terenowi potrzebują więcej czas, zawsze jasno Cię o tym poinformujemy w ciągu 24 godzin od otrzymania Twojej wiadomości.',
+					'Nigdy nie zostaniesz bez pomocy. Jesteśmy dostępni 24/7 w wielu językach przez e-mail, telefon lub czat i staramy się rozwiązywać wszystkie zapytania w ciągu 48 godzin. Jeśli spodziewamy się opóźnień, ponieważ nasi partnerzy terenowi potrzebują więcej czas, zawsze jasno Cię o tym poinformujemy w ciągu 24 godzin od otrzymania Twojej wiadomości.',
 			},
 		],
 		FAQ: {

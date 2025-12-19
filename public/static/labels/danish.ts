@@ -2333,23 +2333,19 @@ export const DA = {
 		},
 		CARDS: [
 			{
-				TITLE: '100% oplevelsesgaranti',
-				DESCRIPTION: 'Din oplevelse vil finde sted som beskrevet.',
+				TITLE: '100 % billetgaranti',
 				DETAILS:
-					'Hvis en attraktion er lukket, eller vores lokale partner aflyser, bliver du straks ombooket til en tilsvarende eller bedre oplevelse. Hvis du ikke er tilfreds med den, får du pengene tilbage med det samme.',
+					'Du får altid gyldige billetter til præcis det, du har bestilt, og i god tid før dit besøg. Hvis vi ikke kan levere de rigtige billetter, retter vi det hurtigt og i god tid før dit besøg. Hvis vi ikke gør det godt nok, får du pengene tilbage med det samme.',
 			},
 			{
-				TITLE: '100 % billetgaranti',
-				DESCRIPTION:
-					'Du får altid gyldige billetter til præcis det, du har bestilt, og i god tid før dit besøg.',
+				TITLE: '100% oplevelsesgaranti',
 				DETAILS:
-					'Hvis vi ikke kan levere de rigtige billetter, retter vi det hurtigt og i god tid før dit besøg. Hvis vi ikke gør det godt nok, får du pengene tilbage med det samme.',
+					'Din oplevelse vil finde sted som beskrevet. Hvis en attraktion er lukket, eller vores lokale partner aflyser, bliver du straks ombooket til en tilsvarende eller bedre oplevelse. Hvis du ikke er tilfreds med den, får du pengene tilbage med det samme.',
 			},
 			{
 				TITLE: '100 % garanti for hjælp',
-				DESCRIPTION: 'Du er aldrig alene.',
 				DETAILS:
-					'Vi er tilgængelige døgnet rundt på flere sprog via e-mail, opkald eller chat og tilstræber at løse alle spørgsmål inden for 48 timer. Hvis vi forventer en forsinkelse på grund af afhængighed af lokale partnere, vil vi altid give en klar opdatering inden for 24 timer efter, at du har kontaktet os.',
+					'Du er aldrig alene. Vi er tilgængelige døgnet rundt på flere sprog via e-mail, opkald eller chat og tilstræber at løse alle spørgsmål inden for 48 timer. Hvis vi forventer en forsinkelse på grund af afhængighed af lokale partnere, vil vi altid give en klar opdatering inden for 24 timer efter, at du har kontaktet os.',
 			},
 		],
 		FAQ: {

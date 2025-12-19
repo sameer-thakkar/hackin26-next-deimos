@@ -3579,23 +3579,19 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 		CARDS: [
 			{
-				TITLE: '100% experience guarantee',
-				DESCRIPTION: 'Your experience will happen as described.',
+				TITLE: '100% ticket guarantee',
 				DETAILS:
-					"If an attraction is closed or our local partner cancels, you will be immediately rebooked to a comparable or a better experience. If you aren't happy with it, you'll get a refund immediately.",
+					"You'll always receive valid tickets for exactly what you've booked and in time for your visit. If we ever fail to deliver the right tickets, we'll fix it promptly and well before your visit. If we don't get it right, you'll get a full refund immediately.",
 			},
 			{
-				TITLE: '100% ticket guarantee',
-				DESCRIPTION:
-					"You'll always receive valid tickets for exactly what you've booked and in time for your visit.",
+				TITLE: '100% experience guarantee',
 				DETAILS:
-					"If we ever fail to deliver the right tickets, we'll fix it promptly and well before your visit. If we don't get it right, you'll get a full refund immediately.",
+					"Your experience will happen as described. If an attraction is closed or our local partner cancels, you will be immediately rebooked to a comparable or a better experience. If you aren't happy with it, you'll get a refund immediately.",
 			},
 			{
 				TITLE: '100% assistance guarantee',
-				DESCRIPTION: "You're never on your own.",
 				DETAILS:
-					"We're available 24/7 in multiple languages over email, call, or chat, and aim to resolve all queries within 48 hours. If we anticipate a delay due to on-ground partner dependencies, we'll always share a clear update within 24 hours of you contacting us.",
+					"You're never on your own. We're available 24/7 in multiple languages over email, call, or chat, and aim to resolve all queries within 48 hours. If we anticipate a delay due to on-ground partner dependencies, we'll always share a clear update within 24 hours of you contacting us.",
 			},
 		],
 		FAQ: {

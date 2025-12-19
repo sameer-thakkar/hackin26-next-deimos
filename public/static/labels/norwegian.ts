@@ -2317,23 +2317,19 @@ export const NO = {
 		},
 		CARDS: [
 			{
-				TITLE: '100 % opplevelsesgaranti',
-				DESCRIPTION: 'Opplevelsen din kommer til å skje som beskrevet.',
+				TITLE: '100 % billettgaranti',
 				DETAILS:
-					'Hvis en attraksjon er stengt eller vår lokale partner avlyser, blir du umiddelbart ombooket til en tilsvarende eller bedre opplevelse. Hvis du ikke er fornøyd med den, får du pengene tilbake umiddelbart.',
+					'Du vil alltid motta gyldige billetter til akkurat det du har bestilt, og i tide til besøket. Hvis vi ikke leverer de rette billettene, ordner vi det raskt og i god tid før besøket. Hvis det ikke blir som det skal, får du full refusjon umiddelbart.',
 			},
 			{
-				TITLE: '100 % billettgaranti',
-				DESCRIPTION:
-					'Du vil alltid motta gyldige billetter til akkurat det du har bestilt, og i tide til besøket.',
+				TITLE: '100 % opplevelsesgaranti',
 				DETAILS:
-					'Hvis vi ikke leverer de rette billettene, ordner vi det raskt og i god tid før besøket. Hvis det ikke blir som det skal, får du full refusjon umiddelbart.',
+					'Opplevelsen din kommer til å skje som beskrevet. Hvis en attraksjon er stengt eller vår lokale partner avlyser, blir du umiddelbart ombooket til en tilsvarende eller bedre opplevelse. Hvis du ikke er fornøyd med den, får du pengene tilbake umiddelbart.',
 			},
 			{
 				TITLE: '100 % assistansegaranti',
-				DESCRIPTION: 'Du blir aldri overlatt til deg selv.',
 				DETAILS:
-					'Vi er tilgjengelige døgnet rundt på flere språk via e-post, telefon eller chat, og har som mål å løse alle henvendelser innen 48 timer. Hvis vi forventer en forsinkelse fordi vi er avhengige av respons fra partnere på stedet, vil vi alltid gi en lettfattelig oppdatering innen 24 timer etter at du har kontaktet oss.',
+					'Du blir aldri overlatt til deg selv. Vi er tilgjengelige døgnet rundt på flere språk via e-post, telefon eller chat, og har som mål å løse alle henvendelser innen 48 timer. Hvis vi forventer en forsinkelse fordi vi er avhengige av respons fra partnere på stedet, vil vi alltid gi en lettfattelig oppdatering innen 24 timer etter at du har kontaktet oss.',
 			},
 		],
 		FAQ: {
