@@ -1,6 +1,7 @@
 import type { TPaymentAnimationProps } from 'src/types/paymentVerification';
 
-import { PAYMENT_METHOD, TPaymentMethod } from 'Constants/constants';
+import type { TPaymentMethod } from 'Constants/constants';
+import { PAYMENT_METHOD } from 'Constants/constants';
 
 import {
 	HeadoutPaymentConfirmationCard,
@@ -51,6 +52,7 @@ export const getAnimationConfig = (
 				delay: 13050, // 13.05 seconds
 			};
 		case PAYMENT_METHOD.APPLE_PAY:
+		case PAYMENT_METHOD.REVOLUT_PAY:
 			return {
 				component: WalletPaymentSuccessScreen,
 				delay: 11750, // 11.75 seconds

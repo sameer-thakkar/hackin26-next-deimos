@@ -15,6 +15,7 @@ import Affirm from '@headout/onix/web/ui/payment/Affirm';
 import ApplePay from '@headout/onix/web/ui/payment/ApplePay';
 import GPay from '@headout/onix/web/ui/payment/GPay';
 import IDeal from '@headout/onix/web/ui/payment/IDeal';
+import RevolutPay from '@headout/onix/web/ui/payment/RevolutLogoDark';
 import CreditCard from '@headout/onix/web/ui/stroke/CreditCard';
 import { css } from '@headout/pixie/css';
 
@@ -265,6 +266,9 @@ export const PAYMENT_METHOD_ICONS = {
 		<Icon svg={FPXSvg} height={24} width={24} />
 	),
 	[PAYMENT_METHOD.AFFIRM]: <Icon svg={Affirm} width={20} />,
+	[PAYMENT_METHOD.REVOLUT_PAY]: (
+		<Icon svg={RevolutPay} height={28} width={28} />
+	),
 };
 
 type TPaymentMethodIcon =
