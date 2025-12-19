@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { preloadAudio, playAudioFromCache } from 'Utils/audio';
+import { playAudioFromCache, preloadAudio } from 'Utils/audio';
 
 /**
  * Hook to play audio with automatic preloading and optional delay

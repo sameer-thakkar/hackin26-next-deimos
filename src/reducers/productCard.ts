@@ -18,7 +18,7 @@ export const initialState: State = {
 
 export const getElementFromUniqueId = (id: string | null) => {
 	if (!id) return null;
-	let escapedAttributeVal = id
+	let escapedAttributeVal = id;
 
 	if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') {
 		escapedAttributeVal = CSS.escape(escapedAttributeVal);

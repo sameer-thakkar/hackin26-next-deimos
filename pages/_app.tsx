@@ -863,6 +863,10 @@ class AppElementsClass extends App<Props> {
 			'/feedback',
 			location,
 		);
+		const isGuaranteePage = doesCurrentRouteIncludeString(
+			'/guarantee',
+			location,
+		);
 		const isPaymentProofPage = doesCurrentRouteIncludeString(
 			'/payment/payment-proof',
 			location,
@@ -888,7 +892,7 @@ class AppElementsClass extends App<Props> {
 			isPaymentProofPage ||
 			shouldHideConfirmationPageContent;
 
-		const hideWhyHeadoutStrip = isAppTicketsPage;
+		const hideWhyHeadoutStrip = isAppTicketsPage || isGuaranteePage;
 
 		// to hide Header
 		const hideCommonHeader =

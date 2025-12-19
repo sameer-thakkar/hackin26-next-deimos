@@ -1,10 +1,9 @@
 import React, { memo, useEffect, useMemo, useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
+import type { TPaymentAnimationProps } from 'src/types/paymentVerification';
 
 import { strings } from 'Constants/strings';
-
-import type { TPaymentAnimationProps } from 'src/types/paymentVerification';
 
 import { getAnimationConfig } from './utils';
 

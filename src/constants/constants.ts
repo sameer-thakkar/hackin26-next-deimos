@@ -210,6 +210,7 @@ export const PAGE_TYPE = {
 	RECOMMENDATIONS: 'Recommendations Page',
 	PAYMENT_RETRY: 'Payment Retry Page',
 	PAYMENT: 'Payment Page',
+	GUARANTEE: 'Guarantee Page',
 	PAYMENT_VERIFICATION: 'Payment Verification Page',
 };
 
@@ -2363,6 +2364,7 @@ export const HOME_PAGE_CONTENT_START_ID = 'home-page-content-start';
 
 export const EXPERIENCE_PAGE_CONTENT_START_ID = 'experience-page-content-start';
 export const CITY_PAGE_CONTENT_START_ID = 'city-page-content-start';
+export const GUARANTEE_PAGE_CONTENT_START_ID = 'guarantee-page-content-start';
 
 export const LIVE_PRICING = {
 	SUPPORTED: 'YES',

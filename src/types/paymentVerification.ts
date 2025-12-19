@@ -1,4 +1,4 @@
-import { TPaymentGatewayType, type TPaymentMethod } from 'Constants/constants';
+import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 
 /**
  * Type definition for /payment/verification page query parameters

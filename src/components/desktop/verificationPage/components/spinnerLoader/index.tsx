@@ -1,8 +1,8 @@
 import Lottie from 'react-lottie';
 
-import LoaderLottie from 'Assets/lottie/loader.json';
-
 import { loaderWrapperStyles } from 'Components/desktop/verificationPage/styles';
+
+import LoaderLottie from 'Assets/lottie/loader.json';
 
 type SpinnerLoaderProps = {
 	isVisible?: boolean;

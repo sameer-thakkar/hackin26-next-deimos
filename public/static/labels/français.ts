@@ -3657,6 +3657,89 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	SCHEDULE_PAYMENT_FAILED: 'Le paiement prévu a échoué',
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Pas d\'inquiétude : votre réservation ne sera pas annulée si vous réglez avant le <span class="emphasis">{0}, {1}</span>, heure locale.',
+	GUARANTEE_PAGE: {
+		HERO: {
+			PRIMARY_HEADING: 'Headout',
+			SECONDARY_HEADING: 'la protection de vos réservations',
+			DESCRIPTION:
+				"Nous faisons le maximum pour que votre expérience soit inoubliable. C'est normal, vous le méritez.",
+		},
+		CARDS: [
+			{
+				TITLE: 'Expérience garantie 100 %',
+				DESCRIPTION: 'Votre expérience se déroulera comme indiqué.',
+				DETAILS:
+					"Si une attraction est fermée ou si notre partenaire local annule, vous serez immédiatement redirigé·e vers une expérience similaire ou meilleure. Si vous n'êtes pas satisfait·e, vous serez immédiatement remboursé·e.",
+			},
+			{
+				TITLE: 'Billets garantis à 100 %',
+				DESCRIPTION:
+					'Nous vous enverrons toujours des billets valides correspondant exactement à votre réservation et à temps pour votre visite.',
+				DETAILS:
+					"Si jamais nous ne parvenons pas à vous envoyer les bons billets, nous corrigerons le tir rapidement et bien avant votre visite. Si le problème n'est pas résolu, vous serez immédiatement remboursé·e.",
+			},
+			{
+				TITLE: 'Assistance garantie à 100 %',
+				DESCRIPTION: "Vous n'êtes jamais seul·e.",
+				DETAILS:
+					'Nous sommes disponibles 24h/24 et 7j/7 en plusieurs langues par e-mail, téléphone ou chat, et nous nous efforçons de répondre à toutes les demandes dans les 48 heures. En cas de retard prévisible dû à des contraintes liées à nos partenaires sur place, nous vous informerons toujours clairement dans les 24 heures après nous avoir contactés.',
+			},
+		],
+		FAQ: {
+			TITLE: 'Frequently asked questions',
+			ITEMS: [
+				{
+					ID: 'promise-include',
+					QUESTION:
+						'Are all bookings covered by the Headout Promise?',
+					SECTIONS: [
+						{
+							DESCRIPTION:
+								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
+							LinkText:
+								'Please refer to the Terms of Use for more details',
+						},
+					],
+					DEFAULT_EXPANDED: true,
+				},
+				{
+					ID: 'protected-against',
+					QUESTION: "What's guaranteed under the Headout Promise?",
+					SECTIONS: [
+						{
+							TITLE: 'Experience guarantee',
+							DESCRIPTION:
+								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+						},
+						{
+							TITLE: 'Ticket guarantee',
+							DESCRIPTION:
+								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+						},
+						{
+							TITLE: 'Support guarantee',
+							DESCRIPTION:
+								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+						},
+					],
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'not-covered',
+					QUESTION: 'What happens if the guarantees are not met?',
+					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'claim-benefits',
+					QUESTION:
+						'How do I claim the benefits under the Headout Promise?',
+					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+					DEFAULT_EXPANDED: false,
+				},
+			],
+		},
+	},
 	PROCESSING_YOUR_PAYMENT: 'Paiement en cours',
 	CONFIRMATION_PAGE_ANIMATION: {
 		THIS_EXPERIENCE_IS: 'Cette expérience proposée',

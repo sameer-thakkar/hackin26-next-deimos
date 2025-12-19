@@ -1,24 +1,23 @@
 import {
-	CuratedExperiencesMessage,
-	TrustMetricsMessage,
-} from '../brandingContent';
-import {
+	GlobalExperiencesTopRightIcon,
+	LandmarkBuildingsTopLeftIcon,
 	LovedExperiencesBottomLeftIcon,
 	StarRatingTopRightIcon,
 	TravelDestinationsBottomLeftIcon,
 	UserTopLeftIcon,
 } from '../brandingAssets';
-import { LandmarkBuildingsTopLeftIcon } from '../brandingAssets';
-import { GlobalExperiencesTopRightIcon } from '../brandingAssets';
-
 import {
 	lovedExperiencesIconAnimation,
-	starRatingIconSlideUpAnimation,
-	standardPaymentTravelDestinationsIconSlideUpAnimation,
-	userIconSlideUpAnimation,
 	standardPaymentGlobalExperiencesIconSlideUpAnimation,
 	standardPaymentLandmarkBuildingsIconAnimation,
+	standardPaymentTravelDestinationsIconSlideUpAnimation,
+	starRatingIconSlideUpAnimation,
+	userIconSlideUpAnimation,
 } from '../brandingAssets/style';
+import {
+	CuratedExperiencesMessage,
+	TrustMetricsMessage,
+} from '../brandingContent';
 
 export const BrandingSlideOne = () => {
 	return (

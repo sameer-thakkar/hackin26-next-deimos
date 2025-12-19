@@ -1,7 +1,8 @@
-import { TPaymentMethod } from 'Constants/constants';
 import { useEffect, useRef } from 'react';
 
 import { trackEvent } from 'Utils/analytics';
+
+import type { TPaymentMethod } from 'Constants/constants';
 
 interface UseAnimationLoaderTimerProps {
 	ref: React.RefObject<HTMLElement>;

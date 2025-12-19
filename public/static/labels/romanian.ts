@@ -2342,6 +2342,90 @@ export const RO = {
 	SCHEDULE_PAYMENT_FAILED: 'Plata programată a eșuat',
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Nu vă faceți griji, puteți evita anularea rezervării efectuând plata înainte de <span class="emphasis">{0}, {1}</span>, ora locală.',
+	GUARANTEE_PAGE: {
+		HERO: {
+			PRIMARY_HEADING: 'Headout',
+			SECONDARY_HEADING: 'protejează fiecare rezervare pe care o faceți.',
+			DESCRIPTION:
+				'Facem tot ce ne stă în putință pentru a ne asigura că experiența dvs. este extraordinară. Meritați asta, întotdeauna.',
+		},
+		CARDS: [
+			{
+				TITLE: 'Experiență 100% garantată',
+				DESCRIPTION:
+					'Experiența dvs. se va desfășura conform descrierii.',
+				DETAILS:
+					'În cazul în care o atracție este închisă sau partenerul nostru local anulează, veți fi redirecționat imediat către o experiență comparabilă sau mai bună. Dacă nu sunteți mulțumiți, veți primi imediat o rambursare.',
+			},
+			{
+				TITLE: 'Garanție 100% a biletelor',
+				DESCRIPTION:
+					'Veți primi întotdeauna bilete valabile pentru exact ceea ce ați rezervat și la timp pentru vizita dvs.',
+				DETAILS:
+					'Dacă nu reușim vreodată să livrăm biletele potrivite, vom remedia problema prompt și cu mult timp înainte de vizita dvs. Dacă nu o facem cum trebuie, veți primi imediat o rambursare completă.',
+			},
+			{
+				TITLE: 'Garanție de asistență de 100%',
+				DESCRIPTION: 'Nu sunteți niciodată pe cont propriu.',
+				DETAILS:
+					'Suntem disponibili 24/7 în mai multe limbi prin e-mail, apel sau chat și ne propunem să rezolvăm toate întrebările în termen de 48 de ore. În cazul în care anticipăm o întârziere din cauza dependenței de partenerii de pe teren, vom transmite întotdeauna o actualizare clară în termen de 24 de ore de la data la care ne contactați.',
+			},
+		],
+		FAQ: {
+			TITLE: 'Frequently asked questions',
+			ITEMS: [
+				{
+					ID: 'promise-include',
+					QUESTION:
+						'Are all bookings covered by the Headout Promise?',
+					SECTIONS: [
+						{
+							DESCRIPTION:
+								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
+							LinkText:
+								'Please refer to the Terms of Use for more details',
+						},
+					],
+					DEFAULT_EXPANDED: true,
+				},
+				{
+					ID: 'protected-against',
+					QUESTION: "What's guaranteed under the Headout Promise?",
+					SECTIONS: [
+						{
+							TITLE: 'Experience guarantee',
+							DESCRIPTION:
+								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+						},
+						{
+							TITLE: 'Ticket guarantee',
+							DESCRIPTION:
+								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+						},
+						{
+							TITLE: 'Support guarantee',
+							DESCRIPTION:
+								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+						},
+					],
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'not-covered',
+					QUESTION: 'What happens if the guarantees are not met?',
+					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'claim-benefits',
+					QUESTION:
+						'How do I claim the benefits under the Headout Promise?',
+					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+					DEFAULT_EXPANDED: false,
+				},
+			],
+		},
+	},
 	PROCESSING_YOUR_PAYMENT: 'Plăți în curs',
 	CONFIRMATION_PAGE_ANIMATION: {
 		THIS_EXPERIENCE_IS: 'Această experiență este',

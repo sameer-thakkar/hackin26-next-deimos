@@ -969,6 +969,11 @@ class HeaderElements extends React.Component<
 		}
 	};
 
+	isGuaranteePage = () => {
+		const { location } = this.props;
+		return doesCurrentRouteIncludeString('/guarantee', location);
+	};
+
 	hideHeaderSecondRow = () => {
 		const { location } = this.props;
 
@@ -982,7 +987,8 @@ class HeaderElements extends React.Component<
 			doesCurrentRouteIncludeString('/confirmation', location) ||
 			doesCurrentRouteIncludeString('/alts-cancel', location) ||
 			doesCurrentRouteIncludeString('/audio-guide', location) ||
-			doesCurrentRouteIncludeString('/apps', location)
+			doesCurrentRouteIncludeString('/apps', location) ||
+			this.isGuaranteePage()
 		);
 	};
 
@@ -992,7 +998,7 @@ class HeaderElements extends React.Component<
 			'/audio-guide',
 			location,
 		);
-		return isAudioGuidePage;
+		return isAudioGuidePage || this.isGuaranteePage();
 	};
 
 	hideSignUpBox = () => {
@@ -1073,8 +1079,10 @@ class HeaderElements extends React.Component<
 			'/apps/drops',
 			location,
 		);
+		const isGuaranteePage = this.isGuaranteePage();
 		const isTransparentHeader =
-			transparentBar && isHomePageUrl(location.pathname);
+			transparentBar &&
+			(isHomePageUrl(location.pathname) || isGuaranteePage);
 
 		const isDarkPurpleBg = isAppTicketsPage && !isAppDropsPage;
 
@@ -1082,7 +1090,8 @@ class HeaderElements extends React.Component<
 			!isTransparentHeader &&
 			showSearch &&
 			!doesCurrentRouteIncludeString('/audio-guide', location) &&
-			!isAppTicketsPage;
+			!isAppTicketsPage &&
+			!isGuaranteePage;
 
 		return (
 			<HeaderWrapperStyled
@@ -1117,7 +1126,9 @@ class HeaderElements extends React.Component<
 								<GhostViewSection />
 							</Conditional>
 
-							<Conditional if={!isErrorPage}>
+							<Conditional
+								if={!isErrorPage && !this.isGuaranteePage}
+							>
 								<HeaderElementSection
 									// @ts-expect-error TS(2769): No overload matches this call.
 									$whiteText={

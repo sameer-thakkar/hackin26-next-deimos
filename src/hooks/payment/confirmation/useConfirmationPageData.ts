@@ -1,14 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/router';
 import { useDispatch, useSelector } from 'react-redux';
-
+import { useRouter } from 'next/router';
 import type {
+	TConfirmationPageData,
 	TItineraryDetails,
 	TPaymentAnimationProps,
-	TConfirmationPageData,
 } from 'src/types/paymentVerification';
-
-import { extractItineraryData } from './itineraryUtils';
 
 import { checkIsEmptyObject } from 'Utils/crossSell/baseUtils';
 import { isPaymentVerificationFlowEnabled } from 'Utils/paymentUtils';
@@ -20,6 +17,8 @@ import { fetchProductFeatureFlags } from 'Thunks/product';
 import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
+
+import { extractItineraryData } from './itineraryUtils';
 
 /**
  * Fetches confirmation page data (payment method, skip animation flag) on the client side.

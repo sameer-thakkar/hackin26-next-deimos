@@ -2,9 +2,9 @@ import React, { memo, useRef } from 'react';
 
 import { Box } from '@headout/eevee';
 
+import { useAnimationLoaderTimer } from 'Hooks/payment/verification/useAnimationLoaderTimer';
 import { usePlayAudio } from 'Hooks/usePlayAudio';
 import { AUDIO_ASSETS } from 'Utils/audio';
-import { useAnimationLoaderTimer } from 'Hooks/payment/verification/useAnimationLoaderTimer';
 
 import { AnimatedCanvasBackground } from './components/animatedCanvasBackground';
 import { PaymentConfirmationCard } from './components/paymentConfirmationCard';

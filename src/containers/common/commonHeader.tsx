@@ -18,6 +18,7 @@ import {
 import {
 	CITY_PAGE_CONTENT_START_ID,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
+	GUARANTEE_PAGE_CONTENT_START_ID,
 	HOME_PAGE_CONTENT_START_ID,
 } from 'Constants/constants';
 
@@ -60,18 +61,27 @@ const CommonHeader = (props: any) => {
 	const { lang = 'en' } = query;
 
 	const isCityPage = isCityPageUrl(location.pathname);
+	const isGuaranteePage = doesCurrentRouteIncludeString(
+		'/guarantee',
+		location,
+	);
 
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);
 	const [transparentBar, setTransparentBar] = useState(
-		isHomePage || isExperiencePage || isCityPage,
+		isHomePage || isExperiencePage || isCityPage || isGuaranteePage,
 	);
 	const [isAtTop, setIsAtTop] = useState(true);
 
 	const isDesktop = PlatformUtils.isDesktop();
 
 	useEffect(() => {
-		if (!isHomePage && !isExperiencePage && !isCityPage) {
+		if (
+			!isHomePage &&
+			!isExperiencePage &&
+			!isCityPage &&
+			!isGuaranteePage
+		) {
 			setTransparentBar(false);
 			return;
 		}
@@ -93,6 +103,8 @@ const CommonHeader = (props: any) => {
 			? HOME_PAGE_CONTENT_START_ID
 			: isExperiencePage
 			? EXPERIENCE_PAGE_CONTENT_START_ID
+			: isGuaranteePage
+			? GUARANTEE_PAGE_CONTENT_START_ID
 			: CITY_PAGE_CONTENT_START_ID;
 
 		deseparatelyGetDomEl('#' + contentID, 6, 300)
@@ -105,7 +117,7 @@ const CommonHeader = (props: any) => {
 		return () => {
 			observer.disconnect();
 		};
-	}, [isHomePage, isExperiencePage, isCityPage]);
+	}, [isHomePage, isExperiencePage, isCityPage, isGuaranteePage]);
 
 	useEffect(() => {
 		let rafId: number | null = null;

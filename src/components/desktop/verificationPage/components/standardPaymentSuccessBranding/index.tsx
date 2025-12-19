@@ -1,16 +1,17 @@
+import { PaymentConfirmationCard } from 'src/components/desktop/verificationPage/components/paymentConfirmationCard/index';
+import { standardPaymentSuccessIconAnimationStyles } from 'src/components/desktop/verificationPage/components/paymentConfirmationCard/style';
+
 import { Box } from '@headout/eevee';
 
 import PlatformUtils from 'Utils/platformUtils';
 
-import { PaymentConfirmationCard } from '../paymentConfirmationCard';
-import { standardPaymentSuccessIconAnimationStyles } from '../paymentConfirmationCard/style';
-
 import { ExperienceLabel, PoweredBySection } from '../brandingContent';
-import { BrandingSlideOne, BrandingSlideTwo } from './brandingSlides';
 import {
 	standardPaymentPoweredBySectionAnimation,
 	standardPaymentThisExperienceTextAnimation,
 } from '../brandingContent/style';
+
+import { BrandingSlideOne, BrandingSlideTwo } from './brandingSlides';
 
 export const StandardPaymentConfirmationBranding = () => {
 	const isMobile = !PlatformUtils.isDesktop();

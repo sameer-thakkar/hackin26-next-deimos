@@ -3964,6 +3964,90 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		MONTHLY_BOOSTER: '{0} booked last month',
 		LIFETIME_BOOSTER: '{0} booked this',
 	},
+	GUARANTEE_PAGE: {
+		HERO: {
+			PRIMARY_HEADING: 'Headout',
+			SECONDARY_HEADING: 'protege todas tus reservas',
+			DESCRIPTION:
+				'Nos esforzamos al máximo para que disfrutes de tu experiencia. Te lo mereces.',
+		},
+		CARDS: [
+			{
+				TITLE: 'Experiencia 100 % asegurada',
+				DESCRIPTION:
+					'Tu experiencia se desarrollará tal y como la hemos descrito en la página.',
+				DETAILS:
+					'Si una atracción está cerrada o nuestro socio local cancela la experiencia, se te cambiará inmediatamente la reserva por una experiencia similar o mejor.  Si no estás conforme con el cambio, se te reembolsará el importe inmediatamente.',
+			},
+			{
+				TITLE: 'Garantía del 100 % en tus entradas',
+				DESCRIPTION:
+					'Recibirás entradas válidas para la experiencia que hayas reservado, exactamente a tiempo para tu visita.',
+				DETAILS:
+					'Si por alguna razón no te enviamos las entradas correctas, lo solucionaremos rápidamente y mucho antes de tu visita. Si no lo conseguimos, te reembolsaremos el importe íntegro de inmediato.',
+			},
+			{
+				TITLE: 'Entradas válidas',
+				DESCRIPTION: 'Puedes contactarnos siempre que quieras.',
+				DETAILS:
+					'Estamos disponibles 24/7 en varios idiomas mediante correo electrónico, teléfono o chat. Nuestro objetivo es resolver todas las consultas en un plazo de 48 horas. Si creemos que puede haber un retraso debido a problemas con nuestros socios locales, te avisaremos en menos de 24 horas desde que te pongas en contacto con nosotros.',
+			},
+		],
+		FAQ: {
+			TITLE: 'Frequently asked questions',
+			ITEMS: [
+				{
+					ID: 'promise-include',
+					QUESTION:
+						'Are all bookings covered by the Headout Promise?',
+					SECTIONS: [
+						{
+							DESCRIPTION:
+								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
+							LinkText:
+								'Please refer to the Terms of Use for more details',
+						},
+					],
+					DEFAULT_EXPANDED: true,
+				},
+				{
+					ID: 'protected-against',
+					QUESTION: "What's guaranteed under the Headout Promise?",
+					SECTIONS: [
+						{
+							TITLE: 'Experience guarantee',
+							DESCRIPTION:
+								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+						},
+						{
+							TITLE: 'Ticket guarantee',
+							DESCRIPTION:
+								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+						},
+						{
+							TITLE: 'Support guarantee',
+							DESCRIPTION:
+								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+						},
+					],
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'not-covered',
+					QUESTION: 'What happens if the guarantees are not met?',
+					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'claim-benefits',
+					QUESTION:
+						'How do I claim the benefits under the Headout Promise?',
+					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+					DEFAULT_EXPANDED: false,
+				},
+			],
+		},
+	},
 	PROCESSING_YOUR_PAYMENT: 'Procesando el pago',
 	CONFIRMATION_PAGE_ANIMATION: {
 		THIS_EXPERIENCE_IS: 'Esta experiencia ha sido',

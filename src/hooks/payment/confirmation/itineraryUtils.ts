@@ -1,6 +1,6 @@
 import type {
-	TItineraryStatus,
 	TItineraryDetails,
+	TItineraryStatus,
 } from 'src/types/paymentVerification';
 
 import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';

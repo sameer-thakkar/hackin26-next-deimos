@@ -1,4 +1,5 @@
 import { cx } from '@headout/pixie/css';
+
 import { loaderContainerStyles, svgLoaderStyles } from './styles';
 
 export const DotLoader = ({ className }: { className?: string }) => {

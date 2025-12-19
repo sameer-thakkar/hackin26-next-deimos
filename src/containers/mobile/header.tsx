@@ -619,6 +619,10 @@ class HeaderElements extends React.Component<
 			SHOW_CONTENT_PAGE_HASH,
 			location,
 		);
+		const isGuaranteePage = doesCurrentRouteIncludeString(
+			'/guarantee',
+			location,
+		);
 
 		return (
 			<StyledMobileHeader
@@ -649,6 +653,7 @@ class HeaderElements extends React.Component<
 					<div className='right'>
 						<Conditional
 							if={
+								!isGuaranteePage &&
 								!isStudentDiscountPage &&
 								!this.showHeaderLanguageOnly()
 							}
@@ -678,6 +683,7 @@ class HeaderElements extends React.Component<
 							<Conditional
 								if={
 									!isErrorPage &&
+									!isGuaranteePage &&
 									(!isStudentDiscountPage ||
 										this.showHeaderLanguageOnly())
 								}
@@ -700,6 +706,7 @@ class HeaderElements extends React.Component<
 						</HeaderElementSection>
 						<Conditional
 							if={
+								!isGuaranteePage &&
 								!isStudentDiscountPage &&
 								!this.showHeaderLanguageOnly()
 							}

@@ -11,7 +11,6 @@ import {
 	trackOrderFailure,
 } from 'Utils/analytics';
 import { bookingFlowReplace } from 'Utils/bookingFlowUtils';
-
 import {
 	getBookingData,
 	getItineraryDetailsFromBooking,
@@ -29,7 +28,6 @@ import {
 	fetchPaymentToken,
 	getPaymentMethodInfo,
 	handleChargeAction,
-	isPaymentVerificationFlowEnabled,
 	shouldAllowPaymentRetry,
 } from 'Utils/paymentUtils';
 import {

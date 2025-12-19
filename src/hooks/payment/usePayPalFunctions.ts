@@ -5,10 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { sendException } from 'Utils/coralogix/log';
 import fetch from 'Utils/fetchWrapper';
 import { pollPaymentStatusService } from 'Utils/paymentServices';
-import {
-	handleBookingErrorState,
-	isPaymentVerificationFlowEnabled,
-} from 'Utils/paymentUtils';
+import { handleBookingErrorState } from 'Utils/paymentUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { madeBooking } from 'Actions/booking';
