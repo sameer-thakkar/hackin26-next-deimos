@@ -1126,9 +1126,7 @@ class HeaderElements extends React.Component<
 								<GhostViewSection />
 							</Conditional>
 
-							<Conditional
-								if={!isErrorPage && !this.isGuaranteePage}
-							>
+							<Conditional if={!isErrorPage && !isGuaranteePage}>
 								<HeaderElementSection
 									// @ts-expect-error TS(2769): No overload matches this call.
 									$whiteText={
