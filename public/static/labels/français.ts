@@ -207,7 +207,7 @@ export const FR: FR_LABELS = {
 	CT_HEADER: 'Meilleures villes',
 	BBC_SAVE_DISCOUNT: 'Vous économisez {0} %',
 	BBC_CTA_PICK_DATE: 'Sélectionnez une date',
-	BBC_CTA_SELECT_DATE: 'Sélectionnez une date',
+	BBC_CTA_SELECT_DATE: 'Sélectionner une date',
 	BBC_BEST_PRICE: 'Meilleur prix garanti',
 
 	BBC_CASHBACK_INFO:
@@ -307,7 +307,7 @@ export const FR: FR_LABELS = {
 	PP_HEADING_INCLUSIONS: 'Inclus',
 	PP_HEADING_EXCLUSIONS: 'Non inclus',
 	PP_HEADING_ADD_INFO: 'Informations supplémentaires',
-	PP_HEADING_MY_TICKETS: 'Mes billets',
+	PP_HEADING_MY_TICKETS: 'Vos billets',
 	PP_HEADING_WHERE: 'Où ça ?',
 	PP_HEADING_MEETING_POINT: 'Emplacement',
 	PP_LABEL_VIEW_GMAP: 'Afficher dans Google Maps',
@@ -1070,7 +1070,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CMN_GO_HOME: "Nous n'avons rien à vous proposer ici.",
 
 	CMN_ABOUT_US: 'À propos de nous',
-	CMN_SIGN_IN: 'Inscrivez-vous',
+	CMN_SIGN_IN: "S'inscrire",
 	CMN_DOWNLOAD_APP: 'Télécharger l’app',
 	CMN_BACK: 'RETOUR',
 	CMN_AWESOME: 'Génial !',
@@ -1496,7 +1496,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	SINGLE_TIME: 'Horaires',
 	GROUP_PRICE_DISPLAYED: 'Le prix affiché est le total pour le groupe',
 
-	SELECT_TIME: 'Sélectionnez un créneau horaire',
+	SELECT_TIME: 'Sélectionner un créneau horaire',
 	GROUP_OF: 'Groupe de {0} personnes',
 
 	PRIMARY_GUEST: 'Participant·e principal·e',
@@ -2535,7 +2535,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		TICKETS_CONFIRMED_WITH_BNPL:
 			'Vos billets sont confirmés ! Ils seront visibles une fois le paiement effectué.',
 	},
-	CHOOSE_OPTION: 'Choisissez une option',
+	CHOOSE_OPTION: 'Choisir une option',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Des avis sincères et fiables pour les explorateurs du monde entier.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: `Des avis sincères d'explorateurs du monde entier.`,
@@ -2563,7 +2563,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	RESERVE_NOW_PAY_LATER: {
 		BNPL_CHARGE_SCHEDULED:
 			"Nous avons essayé de débiter votre carte le {0} à {1}, mais le paiement n'a pas abouti. Nous allons reprogrammer votre expérience, mais assurez-vous d'effectuer le paiement manuellement avant le {2} afin d'éviter l'annulation de la réservation.",
-		BOOK_NOW_PAY_LATER: 'Réservez maintenant, payez plus tard',
+		BOOK_NOW_PAY_LATER: 'Réserver maintenant, payer plus tard',
 		CANCEL_BEFORE:
 			"Réservez votre place, ne payez rien aujourd'hui et annulez jusqu'à {0} heures à l'avance.",
 		KNOW_MORE: 'En savoir plus',
