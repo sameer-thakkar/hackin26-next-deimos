@@ -61,6 +61,7 @@ export type TItineraryDetails = {
 		traceToken?: string;
 	};
 	paymentMethod: TPaymentMethod;
+	pricePayableClientCurrencyAmount?: number;
 	secureId?: string;
 };
 
@@ -78,4 +79,5 @@ export type TConfirmationPageData = Pick<
 	'paymentMethod' | 'skipAnimation'
 > & {
 	isLoading: boolean;
+	amount: number | undefined;
 };

@@ -29,6 +29,7 @@ import type { AnimationComponentProps } from './utils';
 const WalletPaymentSuccessScreenComponent = ({
 	paymentMethod,
 	skipAnimation = false,
+	amount,
 }: AnimationComponentProps) => {
 	const containerRef = useRef(null);
 	const [colorCombination, setColorCombination] =
@@ -39,6 +40,7 @@ const WalletPaymentSuccessScreenComponent = ({
 		ref: containerRef,
 		paymentType: paymentMethod,
 		skipAnimation,
+		amount,
 	});
 
 	// Play success audio with delay

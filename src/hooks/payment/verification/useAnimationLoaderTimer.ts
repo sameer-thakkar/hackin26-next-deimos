@@ -8,6 +8,7 @@ interface UseAnimationLoaderTimerProps {
 	ref: React.RefObject<HTMLElement>;
 	paymentType: TPaymentMethod | undefined;
 	skipAnimation?: boolean;
+	amount: number | undefined;
 }
 
 /**
@@ -24,6 +25,7 @@ export const useAnimationLoaderTimer = ({
 	ref,
 	paymentType,
 	skipAnimation = false,
+	amount,
 }: UseAnimationLoaderTimerProps) => {
 	const visibilityStartTimeRef = useRef<number | null>(null);
 	const totalVisibleTimeRef = useRef<number>(0);
@@ -41,6 +43,7 @@ export const useAnimationLoaderTimer = ({
 				eventName: 'Animation Loader Timer',
 				'Load Time': Math.round(totalVisibleTimeRef.current),
 				'Payment Type': paymentType || 'Unknown',
+				Amount: amount,
 			});
 		}
 	};
@@ -108,5 +111,5 @@ export const useAnimationLoaderTimer = ({
 			// Send event on unmount if not already sent
 			trackAnimationLoaderEvent();
 		};
-	}, [ref, paymentType, skipAnimation]);
+	}, [ref, paymentType, skipAnimation, amount]);
 };

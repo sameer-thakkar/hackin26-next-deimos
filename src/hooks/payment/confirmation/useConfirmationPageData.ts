@@ -7,6 +7,7 @@ import type {
 	TPaymentAnimationProps,
 } from 'src/types/paymentVerification';
 
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { checkIsEmptyObject } from 'Utils/crossSell/baseUtils';
 import { isPaymentVerificationFlowEnabled } from 'Utils/paymentUtils';
 import { getProductFeatureFlags } from 'Utils/stateUtils';
@@ -16,7 +17,7 @@ import { fetchItineraryDetails } from 'Thunks/itinerary';
 import { fetchProductFeatureFlags } from 'Thunks/product';
 import { changePage } from 'Actions/page';
 
-import { PAGE_TYPE } from 'Constants/constants';
+import { LOG_LEVELS, PAGE_TYPE } from 'Constants/constants';
 
 import { extractItineraryData } from './itineraryUtils';
 
@@ -33,6 +34,7 @@ export const useConfirmationPageData = (): TConfirmationPageData => {
 		useState<TPaymentAnimationProps['paymentMethod']>(undefined);
 	const [skipAnimation, setSkipAnimation] = useState<boolean>(false);
 	const [isLoading, setIsLoading] = useState<boolean>(true);
+	const [amount, setAmount] = useState<number | undefined>(undefined);
 
 	// Track if component is mounted to prevent state updates after unmount
 	const isMountedRef = useRef(true);
@@ -87,20 +89,42 @@ export const useConfirmationPageData = (): TConfirmationPageData => {
 								const tgidFromItinerary =
 									extractedData.productId;
 
-								let shouldSkipAnimation = false;
+								logCoralogixMissingItineraryData(itineraryData);
+
+								const pricePayable =
+									extractedData.pricePayableClientCurrencyAmount;
+
+								const isZeroDollarBooking =
+									(pricePayable === undefined ||
+										pricePayable === 0.0 ||
+										pricePayable === 0) &&
+									!paymentMethodFromItinerary;
+
+								// Default to skipping animation
+								let shouldSkipAnimation = true;
+
+								// Only show animation if tgid is in allowed list AND
+								// (has payment method OR is zero-dollar booking)
 								if (
 									tgidFromItinerary &&
-									!isPaymentVerificationFlowEnabled({
+									isPaymentVerificationFlowEnabled({
 										tgid: tgidFromItinerary,
 									})
 								) {
-									shouldSkipAnimation = true;
+									if (
+										paymentMethodFromItinerary ||
+										(!paymentMethodFromItinerary &&
+											isZeroDollarBooking)
+									) {
+										shouldSkipAnimation = false;
+									}
 								}
 
 								setPaymentMethod(
 									paymentMethodFromItinerary as TPaymentAnimationProps['paymentMethod'],
 								);
 								setSkipAnimation(shouldSkipAnimation);
+								setAmount(pricePayable);
 							},
 						}),
 					);
@@ -131,5 +155,38 @@ export const useConfirmationPageData = (): TConfirmationPageData => {
 		paymentMethod,
 		skipAnimation,
 		isLoading,
+		amount,
 	};
+};
+
+/**
+ * Logs missing itinerary data to Coralogix if tgid or paymentMethod is null/undefined
+ */
+const logCoralogixMissingItineraryData = (
+	itineraryData: TItineraryDetails,
+): void => {
+	const extractedData = extractItineraryData(itineraryData);
+	const tgidFromItinerary = extractedData.productId;
+	const paymentMethodFromItinerary = extractedData.paymentMethod;
+	const secureId = itineraryData.secureId;
+
+	if (!tgidFromItinerary) {
+		sendCoralogixLog({
+			title: 'Confirmation Page Missing TGID',
+			severity: LOG_LEVELS.INFO as any,
+			id: secureId ?? undefined,
+			metaData: itineraryData,
+			methodName: 'logCoralogixMissingItineraryData',
+		});
+	}
+
+	if (!paymentMethodFromItinerary) {
+		sendCoralogixLog({
+			title: 'Confirmation Page Missing Payment Method',
+			severity: LOG_LEVELS.INFO as any,
+			id: secureId ?? undefined,
+			metaData: itineraryData,
+			methodName: 'logCoralogixMissingItineraryData',
+		});
+	}
 };

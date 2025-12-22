@@ -20,6 +20,7 @@ import type { AnimationComponentProps } from './utils';
 const HeadoutPaymentConfirmationCardComponent = ({
 	paymentMethod,
 	skipAnimation = false,
+	amount,
 }: AnimationComponentProps) => {
 	const containerRef = useRef(null);
 
@@ -28,6 +29,7 @@ const HeadoutPaymentConfirmationCardComponent = ({
 		ref: containerRef,
 		paymentType: paymentMethod,
 		skipAnimation,
+		amount,
 	});
 
 	// Play success audio with delay

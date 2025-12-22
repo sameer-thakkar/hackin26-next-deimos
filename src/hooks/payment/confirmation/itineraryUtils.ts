@@ -11,4 +11,6 @@ export const extractItineraryData = (itineraryDetails: TItineraryDetails) => ({
 		itineraryDetails?.paymentGatewayType as TPaymentGatewayType,
 	itineraryStatus: itineraryDetails?.status as TItineraryStatus,
 	productId: itineraryDetails?.bookings?.[0]?.tourGroupId?.toString(),
+	pricePayableClientCurrencyAmount:
+		itineraryDetails?.pricePayableClientCurrencyAmount,
 });

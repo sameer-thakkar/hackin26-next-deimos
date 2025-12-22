@@ -32,7 +32,7 @@ export const walletPaymentTravelDestinationsIconSlideUpAnimation = css({
 
 	'@media (max-width: 768px)': {
 		animation:
-			'travelDestinationsIconSlideDownForMobile 500ms cubic-bezier(0.7, 0, 0.3, 1) 5700ms forwards, travelDestinationsIconSlideUpForMobile 3000ms cubic-bezier(0.7, 0, 0.3, 1) 6700ms forwards, walletPaymentTravelDestinationsIconMergeToCenter 500ms cubic-bezier(0.7, 0, 0.3, 1) 9700ms forwards',
+			'travelDestinationsIconSlideDownForMobile 500ms cubic-bezier(0.7, 0, 0.3, 1) 5700ms forwards, travelDestinationsIconSlideUpForMobile 3000ms cubic-bezier(0.7, 0, 0.3, 1) 6700ms forwards, walletPaymentTravelDestinationsIconMergeToCenterForMobile 500ms cubic-bezier(0.7, 0, 0.3, 1) 9700ms forwards',
 	},
 });
 
@@ -153,7 +153,7 @@ export const travelDestinationsIconSlideDownForDesktop = {
 	},
 	'100%': {
 		top: '90px',
-		left: '70px',
+		left: '76px',
 		opacity: 1,
 		scale: '1',
 	},
@@ -164,14 +164,14 @@ export const travelDestinationsIconSlideDownForDesktop = {
  */
 export const travelDestinationsIconSlideDownForMobile = {
 	'0%': {
-		top: '10px',
-		left: '60px',
+		top: '25px',
+		left: '90px',
 		opacity: 0,
 		scale: '0.6',
 	},
 	'100%': {
-		top: '80px',
-		left: '30px',
+		top: '90px',
+		left: '60px',
 		opacity: 1,
 		scale: '1',
 	},
@@ -188,10 +188,12 @@ export const travelDestinationsIconSlideDown = {
 export const travelDestinationsIconSlideUpForDesktop = {
 	'0%': {
 		top: '90px',
+		left: '76px',
 		opacity: 1,
 	},
 	'100%': {
 		top: '77px',
+		left: '76px',
 		opacity: 1,
 	},
 };
@@ -201,11 +203,13 @@ export const travelDestinationsIconSlideUpForDesktop = {
  */
 export const travelDestinationsIconSlideUpForMobile = {
 	'0%': {
-		top: '80px',
+		top: '90px',
+		left: '60px',
 		opacity: 1,
 	},
 	'100%': {
-		top: '50px',
+		top: '60px',
+		left: '60px',
 		opacity: 1,
 	},
 };
@@ -222,13 +226,13 @@ export const travelDestinationsIconFlipForDesktop = {
 	'0%': {
 		top: '77px',
 		opacity: 1,
-		left: '70px',
+		left: '76px',
 		transform: 'rotateY(0deg)',
 	},
 	'100%': {
 		top: '77px',
 		opacity: 0,
-		left: '70px',
+		left: '76px',
 		transform: 'rotateY(90deg)',
 	},
 };
@@ -238,15 +242,15 @@ export const travelDestinationsIconFlipForDesktop = {
  */
 export const travelDestinationsIconFlipForMobile = {
 	'0%': {
-		top: '50px',
+		top: '60px',
 		opacity: 1,
-		left: '30px',
+		left: '60px',
 		transform: 'rotateY(0deg)',
 	},
 	'100%': {
-		top: '48px',
+		top: '58px',
 		opacity: 0,
-		left: '28px',
+		left: '60px',
 		transform: 'rotateY(90deg)',
 	},
 };
@@ -258,8 +262,8 @@ export const travelDestinationsIconFlip = {
 
 export const walletPaymentTravelDestinationsIconMergeToCenter = {
 	'0%': {
-		top: '50px',
-		left: '28px',
+		top: '77px',
+		left: '76px',
 		opacity: 1,
 		transform: 'rotateY(0deg)',
 	},
@@ -267,7 +271,28 @@ export const walletPaymentTravelDestinationsIconMergeToCenter = {
 		top: 'calc(50% + 15px)',
 		left: 'calc(50% - 24px)',
 		transform: 'translate(-50%, -50%) rotateY(90deg)',
+		opacity: 0.5,
+	},
+	'100%': {
+		top: '0',
+		left: '50%',
+		transform: 'translate(-50%, -50%) rotateY(180deg)',
+		opacity: 0,
+	},
+};
+
+export const walletPaymentTravelDestinationsIconMergeToCenterForMobile = {
+	'0%': {
+		top: '60px',
+		left: '60px',
 		opacity: 1,
+		transform: 'rotateY(0deg)',
+	},
+	'60%': {
+		top: 'calc(50% + 15px)',
+		left: 'calc(50% - 24px)',
+		transform: 'translate(-50%, -50%) rotateY(90deg)',
+		opacity: 0.5,
 	},
 	'100%': {
 		top: '0',
@@ -283,13 +308,13 @@ export const walletPaymentTravelDestinationsIconMergeToCenter = {
 export const lovedExperiencesIconFlipForDesktop = {
 	'0%': {
 		top: '77px',
-		left: '70px',
+		left: '76px',
 		opacity: 0,
 		transform: 'rotateY(90deg)',
 	},
 	'100%': {
 		top: '77px',
-		left: '70px',
+		left: '82px',
 		opacity: 1,
 		transform: 'rotateY(0deg)',
 	},
@@ -300,14 +325,14 @@ export const lovedExperiencesIconFlipForDesktop = {
  */
 export const lovedExperiencesIconFlipForMobile = {
 	'0%': {
-		top: '48px',
-		left: '28px',
+		top: '58px',
+		left: '70px',
 		opacity: 0,
 		transform: 'rotateY(90deg)',
 	},
 	'100%': {
-		top: '45px',
-		left: '28px',
+		top: '55px',
+		left: '70px',
 		opacity: 1,
 		transform: 'rotateY(0deg)',
 	},
@@ -327,11 +352,12 @@ export const lovedExperiencesIconFlip = {
 export const lovedExperiencesIconSlideUpForDesktop = {
 	'0%': {
 		top: '77px',
-		left: '70px',
+		left: '82px',
 		opacity: 1,
 	},
 	'100%': {
 		top: '55px',
+		left: '82px',
 		opacity: 1,
 	},
 };
@@ -341,13 +367,13 @@ export const lovedExperiencesIconSlideUpForDesktop = {
  */
 export const lovedExperiencesIconSlideUpForMobile = {
 	'0%': {
-		top: '45px',
-		left: '28px',
+		top: '55px',
+		left: '70px',
 		opacity: 1,
 	},
 	'100%': {
 		top: '50px',
-		left: '28px',
+		left: '70px',
 		opacity: 1,
 	},
 };
@@ -366,7 +392,7 @@ export const lovedExperiencesIconSlideUp = {
 export const lovedExperiencesIconMergeToCenterForDesktop = {
 	'0%': {
 		top: '55px',
-		left: '70px',
+		left: '82px',
 		opacity: 1,
 	},
 	'100%': {
@@ -383,7 +409,7 @@ export const lovedExperiencesIconMergeToCenterForDesktop = {
 export const lovedExperiencesIconMergeToCenterForMobile = {
 	'0%': {
 		top: '50px',
-		left: '28px',
+		left: '70px',
 		opacity: 1,
 	},
 	'100%': {

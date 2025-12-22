@@ -12,6 +12,7 @@ import {
 export interface AnimationComponentProps {
 	paymentMethod?: TPaymentMethod;
 	skipAnimation?: boolean;
+	amount: number | undefined;
 }
 
 interface PaymentSuccessConfig {

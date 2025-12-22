@@ -24,6 +24,7 @@ import {
 	walletPaymentGlobalExperiencesIconMergeToCenter,
 	walletPaymentLandmarkBuildingsIconMergeToCenter,
 	walletPaymentTravelDestinationsIconMergeToCenter,
+	walletPaymentTravelDestinationsIconMergeToCenterForMobile,
 } from './components/brandingAssets/style';
 import {
 	curatedExperiencesTextFadeOut,
@@ -263,6 +264,7 @@ export const verificationPageKeyframeTokens = defineKeyframes({
 	...userIconMergeToCenter,
 	...travelDestinationsIconSlideUp,
 	walletPaymentTravelDestinationsIconMergeToCenter,
+	walletPaymentTravelDestinationsIconMergeToCenterForMobile,
 	walletPaymentLandmarkBuildingsIconMergeToCenter,
 	walletPaymentGlobalExperiencesIconMergeToCenter,
 	scaleDownFadeOut,

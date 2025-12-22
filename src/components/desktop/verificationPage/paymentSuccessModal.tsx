@@ -9,6 +9,7 @@ import { getAnimationConfig } from './utils';
 
 interface PaymentSuccessModalProps extends TPaymentAnimationProps {
 	children: React.ReactNode;
+	amount: number | undefined;
 }
 
 /**
@@ -29,6 +30,7 @@ const PaymentSuccessModalComponent: React.FC<PaymentSuccessModalProps> = ({
 	paymentMethod,
 	isFromMBs,
 	skipAnimation,
+	amount,
 }) => {
 	const router = useRouter();
 
@@ -91,6 +93,7 @@ const PaymentSuccessModalComponent: React.FC<PaymentSuccessModalProps> = ({
 			<AnimationComponent
 				paymentMethod={paymentMethod}
 				skipAnimation={skipAnimation}
+				amount={amount}
 			/>
 		</>
 	);
