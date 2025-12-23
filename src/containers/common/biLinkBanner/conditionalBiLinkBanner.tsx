@@ -25,7 +25,7 @@ const ConditionalBiLinkBanner: FC<ConditionalBiLinkBannerProps> = ({
 	setShowTimerPopUp,
 	showBiLinkBanner,
 }) => {
-	const { id } = location.query;
+	const { id } = location?.query ?? {};
 
 	const { booking, product, pricing, supportedPaymentMethods } = useSelector(
 		(state: any) => ({
