@@ -149,6 +149,9 @@ const FullWidthProductCardComponent = (props: Props) => {
 			productCardInfo,
 			productCardPosition,
 			lang,
+			hasBooster,
+			boosterTimeframe,
+			boosterVolume,
 		);
 	};
 

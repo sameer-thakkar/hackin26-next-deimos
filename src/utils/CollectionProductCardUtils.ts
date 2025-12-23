@@ -2,7 +2,11 @@ import type { TProduct } from '@headout/espeon/types';
 
 import { getProductCommonProperties, trackEvent } from 'Utils/analytics';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	BOOLEAN_VALUES,
+} from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 export enum PRODUCT_CARD_EVENTS {
@@ -15,6 +19,9 @@ export const trackProductCardEvent = (
 	productCardInfo: TProduct,
 	productCardPosition: number,
 	lang: string,
+	hasBooster?: boolean,
+	boosterTimeframe?: string,
+	boosterVolume?: string,
 ) => {
 	const baseProperties = {
 		[ANALYTICS_PROPERTIES.TGID]: Number(productCardInfo?.id),
@@ -24,6 +31,17 @@ export const trackProductCardEvent = (
 			primaryCollection: productCardInfo?.primaryCollection,
 			primarySubCategory: productCardInfo?.primarySubCategory,
 			reviewsDetails: productCardInfo?.reviewsDetails,
+		}),
+		...(hasBooster !== undefined && {
+			[ANALYTICS_PROPERTIES.HAS_BOOSTER]: hasBooster
+				? BOOLEAN_VALUES.TRUE
+				: BOOLEAN_VALUES.FALSE,
+		}),
+		...(boosterTimeframe && {
+			[ANALYTICS_PROPERTIES.BOOSTER_TIMEFRAME]: boosterTimeframe,
+		}),
+		...(boosterVolume && {
+			[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,
 		}),
 	};
 

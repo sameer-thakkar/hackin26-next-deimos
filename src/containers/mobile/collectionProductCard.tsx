@@ -240,16 +240,20 @@ const CollectionProductCardComponent = (props: Props) => {
 			event.stopPropagation();
 			event.preventDefault();
 
-			router.push({
-				pathname: clickUrl,
-				query: { scrollTo: strings.PP_HEADING_HIGHLIGHTS },
-			});
 			trackProductCardEvent(
 				PRODUCT_CARD_EVENTS.MORE_DETAILS,
 				productCardInfo,
 				productCardPosition,
 				lang,
+				hasBooster,
+				boosterTimeframe,
+				boosterVolume,
 			);
+
+			router.push({
+				pathname: clickUrl,
+				query: { scrollTo: strings.PP_HEADING_HIGHLIGHTS },
+			});
 		};
 		return (
 			<Button
@@ -269,6 +273,16 @@ const CollectionProductCardComponent = (props: Props) => {
 			event.stopPropagation();
 			event.preventDefault();
 
+			trackProductCardEvent(
+				PRODUCT_CARD_EVENTS.CHECK_AVAILABILITY,
+				productCardInfo,
+				productCardPosition,
+				lang,
+				hasBooster,
+				boosterTimeframe,
+				boosterVolume,
+			);
+
 			if (isMultiVariantComboProduct) {
 				router.push({
 					pathname: clickUrl,
@@ -278,12 +292,6 @@ const CollectionProductCardComponent = (props: Props) => {
 				const bookingFlowUrl = generateBookingFlowUrl();
 				window.location.href = bookingFlowUrl;
 			}
-			trackProductCardEvent(
-				PRODUCT_CARD_EVENTS.CHECK_AVAILABILITY,
-				productCardInfo,
-				productCardPosition,
-				lang,
-			);
 		};
 		return (
 			<Button
