@@ -1165,6 +1165,13 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	FT_CHAT: 'Chatea con nosotros',
 	FT_CALL: 'Llámanos',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'Para obtener asistencia más rápida con una reserva:',
+		SUBTEXT1:
+			'Llame desde el número de teléfono que introdujo al realizar la reserva.',
+		SUBTEXT2:
+			'Si llama desde otro número, tenga a mano su ID de reserva y los cuatro últimos dígitos del número de teléfono utilizado durante la reserva.',
+	},
 	FT_CALL_DISCLAIMER:
 		'Estamos aquí para resolver todas tus dudas. Para preguntas relacionadas con la reserva, es más rápido si utilizas el número de teléfono vinculado a tu reserva, pero cualquier número es válido.',
 	FT_SUPPORT_MAIL: 'support@headout.com',

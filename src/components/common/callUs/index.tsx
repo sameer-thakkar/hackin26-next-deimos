@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Text } from '@headout/eevee';
+import { Box, Text } from '@headout/eevee';
 import { CallUsOverlay } from '@headout/espeon/components/CallUsOverlay';
 
 import PlatformUtils from 'Utils/platformUtils';
@@ -27,10 +27,25 @@ function CallUs({ isOpen, onClose }: TCallUsProps) {
 	};
 
 	const subtitle: React.ReactNode = (
-		<Text as='span' className={styles.subtitleContainer}>
-			{strings.FT_CALL_DISCLAIMER}
-		</Text>
+		<Box className={styles.container}>
+			<Text className={styles.heading}>
+				{strings.FT_CALL_US_DISCLAIMER.HEADING}
+			</Text>
+			<Box as='ul' className={styles.subtitleContainer}>
+				<Box as='li'>
+					<Text as='span' className={styles.subtext}>
+						{strings.FT_CALL_US_DISCLAIMER.SUBTEXT1}
+					</Text>
+				</Box>
+				<Box as='li'>
+					<Text as='span' className={styles.subtext}>
+						{strings.FT_CALL_US_DISCLAIMER.SUBTEXT2}
+					</Text>
+				</Box>
+			</Box>
+		</Box>
 	);
+
 	return (
 		<CallUsOverlay
 			title={strings.FT_CALL}

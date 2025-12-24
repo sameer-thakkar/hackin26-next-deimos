@@ -736,6 +736,12 @@ export const NO = {
 	FT_HELP_CENTER: 'Hjelpesenter',
 	FT_CHAT: 'Chat med oss',
 	FT_CALL: 'Ring oss',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'For raskere support ved bestilling:',
+		SUBTEXT1: 'Ring fra telefonnummeret du oppga ved bestillingen.',
+		SUBTEXT2:
+			'Hvis du ringer fra et annet nummer, må du ha bestillingsnummeret og de fire siste sifrene i telefonnummeret som ble brukt ved bestillingen, klart.',
+	},
 	FT_CALL_DISCLAIMER:
 		'Vi vil gjerne høre fra deg. For bestillingsrelaterte anrop går det fortere hvis du bruker telefonnummeret du oppga i bestillingen, men alle numre fungerer.',
 	FT_SUPPORT_MAIL: 'support@headout.com',

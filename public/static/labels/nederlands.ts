@@ -876,6 +876,13 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	FT_CHAT: 'Chat met ons',
 	FT_CALL: 'Bel ons',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'Voor snellere ondersteuning bij een boeking:',
+		SUBTEXT1:
+			'Bel vanaf het telefoonnummer dat u bij het boeken hebt opgegeven.',
+		SUBTEXT2:
+			'Als u vanaf een ander nummer belt, houd dan uw boekingsnummer bij de hand, samen met de laatste vier cijfers van het telefoonnummer dat u bij het boeken hebt gebruikt.',
+	},
 	FT_CALL_DISCLAIMER:
 		'We staan voor je klaar. Gebruik bij boekingsvragen het nummer van je boeking voor snellere service, maar elk ander nummer werkt ook.',
 	FT_SUPPORT_MAIL: 'support@headout.com',

@@ -1053,6 +1053,14 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	FT_HELP_CENTER: 'Assistance',
 	FT_CHAT: 'Chattez avec nous',
 	FT_CALL: 'Appelez-nous',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING:
+			'Pour obtenir une assistance plus rapide concernant une réservation:',
+		SUBTEXT1:
+			'Appelez depuis le numéro de téléphone que vous avez indiqué lors de la réservation.',
+		SUBTEXT2:
+			'Si vous appelez depuis un autre numéro, munissez-vous de votre numéro de réservation et des quatre derniers chiffres du numéro de téléphone utilisé lors de la réservation.',
+	},
 	FT_CALL_DISCLAIMER:
 		"Nous sommes là pour répondre à vos questions. Pour les questions relatives à votre réservation, il est plus rapide d'utiliser le numéro de téléphone utilisé lors de votre réservation, mais vous pouvez appeler n'importe quel numéro.",
 	FT_SUPPORT_MAIL: 'support@headout.com',

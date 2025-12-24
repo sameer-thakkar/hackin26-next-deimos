@@ -1106,6 +1106,13 @@ export const DE = {
 
 	FT_CHAT: 'Live-Chat',
 	FT_CALL: 'Anrufen',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'Für schnelleren Support bei einer Buchung:',
+		SUBTEXT1:
+			'Rufen Sie von der Telefonnummer aus an, die Sie bei der Buchung angegeben haben.',
+		SUBTEXT2:
+			'Wenn Sie von einer anderen Nummer aus anrufen, halten Sie Ihre Buchungsnummer sowie die letzten vier Ziffern der bei der Buchung verwendeten Telefonnummer bereit.',
+	},
 	FT_CALL_DISCLAIMER:
 		'Wir sind für Sie da. Bei Fragen zur Buchung rufen Sie am besten von der Telefonnummer an, die mit Ihrer Buchung verknüpft ist. Jede andere Nummer funktioniert aber auch.',
 	FT_SUPPORT_MAIL: 'support@headout.com',

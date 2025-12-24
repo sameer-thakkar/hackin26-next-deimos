@@ -1145,6 +1145,13 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	FT_CHAT: 'Fale conosco',
 	FT_CALL: 'Fale conosco',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'Para obter suporte mais rápido sobre uma reserva:',
+		SUBTEXT1:
+			'Ligue do número de telefone que você inseriu ao fazer a reserva.',
+		SUBTEXT2:
+			'Se estiver a ligar de outro número, tenha em mãos o ID da sua reserva e os últimos quatro dígitos do número de telefone usado durante a reserva.',
+	},
 	FT_CALL_DISCLAIMER:
 		'Estamos aqui para ajudar. Para chamadas sobre reservas, ligar pelo número informado durante a compra agiliza o atendimento, mas qualquer número pode ser utilizado.',
 	FT_SUPPORT_MAIL: 'support@headout.com',

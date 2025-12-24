@@ -737,6 +737,12 @@ export const DA = {
 	FT_HELP_CENTER: 'Hjælpecenter',
 	FT_CHAT: 'Chat med os',
 	FT_CALL: 'Ring til os',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'For hurtigere support ved en reservation:',
+		SUBTEXT1: 'Ring fra det telefonnummer, du angav ved reservationen.',
+		SUBTEXT2:
+			'Hvis du ringer fra et andet nummer, skal du have dit reservationsnummer klar sammen med de sidste fire cifre i det telefonnummer, der blev brugt ved reservationen.',
+	},
 	FT_CALL_DISCLAIMER:
 		'Vi hører gerne fra dig. Ved bookingrelaterede spørgsmål er det hurtigere at bruge det telefonnummer, der er knyttet til din booking, men alle numre fungerer.',
 	FT_SUPPORT_MAIL: 'support@headout.com',

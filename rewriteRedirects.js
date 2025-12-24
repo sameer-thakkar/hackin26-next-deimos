@@ -258,6 +258,12 @@ const externalRewrites = [
 		source: '/priceless/:path*',
 		destination: 'https://mastercard.framer.website/:path*',
 	},
+	//disneyland
+	{
+		source: '/disneylandparis/',
+		destination:
+			'https://headout.framer.website/partnership/disneyland-paris/',
+	},
 ];
 
 const oldURLToNewURLRedirects = [

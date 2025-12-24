@@ -752,6 +752,12 @@ export const PL = {
 	FT_HELP_CENTER: 'Centrum pomocy',
 	FT_CHAT: 'Czatuj z nami',
 	FT_CALL: 'Zadzwoń do nas',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'Aby uzyskać szybszą pomoc w sprawie rezerwacji:',
+		SUBTEXT1: 'Zadzwoń z numeru telefonu podanego podczas rezerwacji.',
+		SUBTEXT2:
+			'Jeśli dzwonisz z innego numeru, przygotuj numer rezerwacji oraz cztery ostatnie cyfry numeru telefonu użytego podczas rezerwacji.',
+	},
 	FT_CALL_DISCLAIMER:
 		'Służymy pomocą we wszystkich sprawach. Odpowiedzi na pytania dotyczące rezerwacji uzyskasz najszybciej, dzwoniąc z numeru powiązanego z Twoją rezerwacją, ale każdy inny numer również się sprawdzi.',
 	FT_SUPPORT_MAIL: 'support@headout.com',

@@ -1182,6 +1182,13 @@ export const IT = {
 
 	FT_CHAT: 'Chatta con noi',
 	FT_CALL: 'Contattaci',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: "Per un'assistenza più rapida su una prenotazione:",
+		SUBTEXT1:
+			'Chiama dal numero di telefono che hai inserito al momento della prenotazione.',
+		SUBTEXT2:
+			'Se chiami da un altro numero, tieni a portata di mano il tuo ID di prenotazione e le ultime quattro cifre del numero di telefono utilizzato durante la prenotazione.',
+	},
 	FT_CALL_DISCLAIMER:
 		'Siamo qui per risolvere i tuoi dubbi. Se hai domande sulla prenotazione, è preferibile usare il numero di telefono collegato alla prenotazione. Puoi comunque chiamarci da qualsiasi numero.',
 	FT_SUPPORT_MAIL: 'support@headout.com',

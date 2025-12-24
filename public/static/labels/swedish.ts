@@ -739,6 +739,12 @@ export const SV = {
 	FT_HELP_CENTER: 'Kundtjänst',
 	FT_CHAT: 'Chatta med oss',
 	FT_CALL: 'Ring oss',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'För snabbare support vid bokning:',
+		SUBTEXT1: 'Ring från det telefonnummer du angav vid bokningen.',
+		SUBTEXT2:
+			'Om du ringer från ett annat nummer, ha ditt boknings-ID till hands tillsammans med de fyra sista siffrorna i det telefonnummer som användes vid bokningen.',
+	},
 	FT_CALL_DISCLAIMER:
 		'Vi svarar på alla dina frågor. För bokningsrelaterade frågor går det snabbare om du använder det telefonnummer som är kopplat till din bokning men alla nummer fungerar.',
 	FT_SUPPORT_MAIL: 'support@headout.com',

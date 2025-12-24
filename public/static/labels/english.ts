@@ -890,6 +890,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	FT_CHAT: 'Chat with us',
 	FT_CALL: 'Call us',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'For faster support on a booking:',
+		SUBTEXT1: 'Call from the phone number you entered while booking.',
+		SUBTEXT2:
+			"If you're calling from another number, keep your booking ID ready along with the last four digits of the phone number used during booking.",
+	},
 	FT_CALL_DISCLAIMER:
 		"We're here for all your concerns. For booking-related questions, it's quicker if you use the phone number linked to your booking, but any number works.",
 	FT_SUPPORT_MAIL: 'support@headout.com',

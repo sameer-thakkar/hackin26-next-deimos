@@ -741,6 +741,13 @@ export const TR = {
 	FT_HELP_CENTER: 'Destek merkezi',
 	FT_CHAT: 'Canlı destek alın',
 	FT_CALL: 'Bizi arayın',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'Rezervasyonla ilgili daha hızlı destek için:',
+		SUBTEXT1:
+			'Rezervasyon sırasında girdiğiniz telefon numarasından arayın.',
+		SUBTEXT2:
+			'Başka bir numaradan arıyorsanız, rezervasyon numaranızı ve rezervasyon sırasında kullandığınız telefon numarasının son dört hanesini hazır bulundurun.',
+	},
 	FT_CALL_DISCLAIMER:
 		'Tüm sorularınızı yanıtlamaya hazırız. Rezervasyonla ilgili konular için rezervasyonunuza bağlı telefon numarasını kullanırsanız daha hızlı dönüş alırsınız; diğer numaralar da kullanılabilir.',
 	FT_SUPPORT_MAIL: 'support@headout.com',

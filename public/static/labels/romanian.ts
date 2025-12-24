@@ -747,6 +747,13 @@ export const RO = {
 	FT_HELP_CENTER: 'Centru de asistență',
 	FT_CHAT: 'Intrați pe chat cu noi',
 	FT_CALL: 'Sunați-ne',
+	FT_CALL_US_DISCLAIMER: {
+		HEADING: 'Pentru asistență mai rapidă în legătură cu o rezervare:',
+		SUBTEXT1:
+			'Sunați de pe numărul de telefon pe care l-ați introdus la efectuarea rezervării.',
+		SUBTEXT2:
+			'Dacă sunați de pe un alt număr, aveți la îndemână ID-ul rezervării și ultimele patru cifre ale numărului de telefon utilizat la efectuarea rezervării.',
+	},
 	FT_CALL_DISCLAIMER:
 		'Suntem aici pentru toate întrebările dvs. Pentru nelămuriri legate de rezervare, este mai rapid dacă folosiți numărul de telefon asociat rezervării, dar puteți suna și de pe orice alt număr.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
