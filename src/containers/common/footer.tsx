@@ -538,6 +538,12 @@ const FooterElements = (props: FooterElementsProps) => {
 			prefetch: false,
 			rel: 'noreferrer noopener',
 		},
+		{
+			label: strings.REVIEWS.plural,
+			href: '/headout-reviews/',
+			prefetch: false,
+			rel: 'noreferrer noopener',
+		},
 	];
 
 	const partnerLinks: FooterLink[] = [

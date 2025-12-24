@@ -11,6 +11,7 @@ import IDeal from '@headout/onix/web/ui/payment/IDealCard';
 import Maestro from '@headout/onix/web/ui/payment/MaestroCard';
 import Mastercard from '@headout/onix/web/ui/payment/MastercardCard';
 import Paypal from '@headout/onix/web/ui/payment/PaypalCard';
+import RevolutCardDark from '@headout/onix/web/ui/payment/RevolutCardDark';
 import Visa from '@headout/onix/web/ui/payment/VisaCard';
 import { css } from '@headout/pixie/css';
 
@@ -39,6 +40,7 @@ const ICON_LIST = {
 	DINERS: <Icon svg={Diners} />,
 	IDEAL: <Icon svg={IDeal} />,
 	FPX: <Icon svg={FpxCard} />,
+	REVOLUT: <Icon svg={RevolutCardDark} />,
 };
 
 const AcceptedMethods = () => {
