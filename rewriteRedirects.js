@@ -240,6 +240,12 @@ const externalRewrites = [
 		source: '/headout-reviews/',
 		destination: 'https://headout.framer.website/headout-reviews/',
 	},
+	//disneyland
+	{
+		source: '/disneylandparis/',
+		destination:
+			'https://headout.framer.website/partnership/disneyland-paris',
+	},
 	{
 		source: '/newsroom/',
 		destination: 'https://headout.framer.website/newsroom/',
@@ -257,12 +263,6 @@ const externalRewrites = [
 	{
 		source: '/priceless/:path*',
 		destination: 'https://mastercard.framer.website/:path*',
-	},
-	//disneyland
-	{
-		source: '/disneylandparis/',
-		destination:
-			'https://headout.framer.website/partnership/disneyland-paris/',
 	},
 ];
 
