@@ -7,7 +7,7 @@ import MobileError from 'Containers/mobile/error';
 import MobileNotFound from 'Containers/mobile/notFound';
 
 import { sendException } from 'Utils/coralogix/log';
-import { isProductionEnvironment } from 'Utils/envUtils';
+import { sendDatadogMetric } from 'Utils/datadogUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -67,7 +67,7 @@ ErrorPage.getInitialProps = async ({
 	req,
 	err,
 }: any) => {
-	if (req && res && isProductionEnvironment()) {
+	if (req && res) {
 		if (res.statusCode !== 404) {
 			sendException({
 				exception: err?.stack ? err : new Error(UNKNOWN_ERROR),
@@ -81,6 +81,15 @@ ErrorPage.getInitialProps = async ({
 				methodName: 'ErrorPage.getInitialProps',
 				category: LOG_CATEGORIES.PAGE_LOADING_ERROR,
 			});
+
+			// Send custom metric to Datadog for 5xx errors
+			if (res.statusCode >= 500 && res.statusCode < 600) {
+				sendDatadogMetric('page.error.5xx', 1, [
+					`status:${res.statusCode}`,
+					`path:${asPath}`,
+					`pathname:${pathname}`,
+				]);
+			}
 		}
 	}
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
