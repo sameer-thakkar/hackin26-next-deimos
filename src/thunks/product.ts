@@ -98,7 +98,7 @@ export const fetchVariants =
 
 		const url = `${getApiCDNBaseUrlV2({
 			state,
-		})}/api/v7/tour-groups/variants?${queryString}/`;
+		})}/api/v7/tour-groups/variants?${queryString}`;
 
 		const requestOptions = req
 			? { headers: { cookie: req.headers.cookie } }
