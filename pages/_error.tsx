@@ -8,6 +8,7 @@ import MobileNotFound from 'Containers/mobile/notFound';
 
 import { sendException } from 'Utils/coralogix/log';
 import { sendDatadogMetric } from 'Utils/datadogUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -67,7 +68,7 @@ ErrorPage.getInitialProps = async ({
 	req,
 	err,
 }: any) => {
-	if (req && res) {
+	if (req && res && isProductionEnvironment()) {
 		if (res.statusCode !== 404) {
 			sendException({
 				exception: err?.stack ? err : new Error(UNKNOWN_ERROR),
