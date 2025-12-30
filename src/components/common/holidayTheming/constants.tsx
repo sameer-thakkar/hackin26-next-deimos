@@ -6,35 +6,32 @@ export const HOLIDAY_ILLUSTRATIONS: Record<
 	string,
 	IHolidayIllustrationProps | null
 > = {
-	HALLOWEEN: {
+	EOY: {
 		desktop: {
 			illustrationType: 'animation',
 			assetUrl:
-				'https://cdn-imgix-open.headout.com/holiday-theming/exp-gallery/Halloween-web-2025.riv',
-			artboard: 'HO dWeb',
-			anchor: 'bottom',
+				'https://cdn-imgix-open.headout.com/holiday-theming/exp-gallery/winter-2026-dweb.riv',
+			anchor: 'top',
 		},
 		mobile: {
 			illustrationType: 'animation',
 			assetUrl:
-				'https://cdn-imgix-open.headout.com/holiday-theming/exp-gallery/Halloween-web-2025.riv',
-			artboard: 'mWeb',
-			anchor: 'bottom',
+				'https://cdn-imgix-open.headout.com/holiday-theming/exp-gallery/winter-2026-mweb.riv',
+			anchor: 'top',
 		},
 	},
 };
 
 export const HOLIDAY_CONFIG_LIST: Record<string, IHolidayProps> = {
-	HALLOWEEN: {
-		illustration: HOLIDAY_ILLUSTRATIONS.HALLOWEEN,
-		startDate: '2025-10-28',
-		endDate: '2025-11-01',
+	EOY: {
+		illustration: HOLIDAY_ILLUSTRATIONS.EOY,
+		startDate: '2025-12-28',
+		endDate: '2026-01-04',
 		includedCountries: [
 			...MARKET_WISE_COUNTRIES.AMERICA,
 			...MARKET_WISE_COUNTRIES.APAC,
 			...MARKET_WISE_COUNTRIES.EUROPE,
 			...MARKET_WISE_COUNTRIES.MENA,
-			...MARKET_WISE_COUNTRIES.OCEANIA,
 		],
 	},
 };
