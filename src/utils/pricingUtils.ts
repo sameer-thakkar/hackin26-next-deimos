@@ -208,7 +208,7 @@ export const getInventoriesForTuple = (
 		time !== null
 			? filterInventoriesByTime(pricing, inventories, time)
 			: inventories;
-	if (inventories.length === 0) {
+	if (!inventories?.length) {
 		return null;
 	}
 	return inventories;
