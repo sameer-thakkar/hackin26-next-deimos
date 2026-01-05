@@ -68,10 +68,6 @@ const LanguageList = (props: any) => {
 		languageCode,
 		url,
 	}: any) => {
-		onChangeLanguage({
-			code: languageCode,
-		});
-
 		const localizedStrings = await getLocalizationLabels({
 			lang: languageCode,
 		});
@@ -81,6 +77,10 @@ const LanguageList = (props: any) => {
 		});
 
 		onAfterLanguageSelect?.();
+
+		onChangeLanguage({
+			code: languageCode,
+		});
 
 		if (isFallback) router.push(url);
 	};

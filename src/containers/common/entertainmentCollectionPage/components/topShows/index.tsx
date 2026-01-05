@@ -8,7 +8,7 @@ import {
 	VerticalProductCard,
 	VerticalProductCardShimmer,
 } from '@headout/espeon/components/VerticalProductCard';
-import type { TProduct } from '@headout/espeon/types';
+import type { TProductCard } from '@headout/espeon/types';
 
 import { useTopShows } from 'Containers/common/entertainmentCollectionPage/components/topShows/hooks/useTopShows';
 import type { TTopShowsProps } from 'Containers/common/entertainmentCollectionPage/components/topShows/types';
@@ -81,11 +81,12 @@ const TopShows = ({
 		[noOfCardsToFetch],
 	);
 
-	const handleProductCardClick = ({ id }: TProduct) => {
+	const handleProductCardClick = (product: TProductCard) => {
+		const url = product.urlSlug ? product.urlSlug : `/tour/${product.id}`;
 		if (!isMobile) {
-			window.open(`/tour/${id}`, '_blank');
+			window.open(url, '_blank');
 		} else {
-			router.push(`/tour/${id}`);
+			router.push(url);
 		}
 	};
 

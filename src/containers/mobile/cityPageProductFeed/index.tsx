@@ -447,21 +447,17 @@ const CityPageProductFeed = ({
 						showRatingValue={true}
 						zIndexForImageGallery={100002} // Because header is 100001
 						shouldFocusProductCardOnCTAClick={false}
-						onCTAClick={({ tgid }: { tgid: string }) => {
-							router.push(`/tour/${tgid}`);
-						}}
 					/>
 				),
 			});
 		}
 		return sections;
 	}, [
-		selectedSubcatList.length,
+		blogs,
 		productCardsData.length,
-		cityCode,
 		reviews,
+		reviewsTrackingContext,
 		currentLang,
-		router,
 	]);
 
 	const handleProductClick = (product: TProductInfo) => {

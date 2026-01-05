@@ -191,6 +191,8 @@ const CollectionsPage = (props: any) => {
 		countryCode,
 		productIds = [],
 	} = props;
+	const hasError = error || (statusCode !== undefined && statusCode !== 200);
+
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { lang = 'en' } = query;
 
@@ -360,7 +362,7 @@ const CollectionsPage = (props: any) => {
 		}
 	}, [id, experimentsLoading]);
 
-	if (error) return <Error statusCode={statusCode} />;
+	if (hasError) return <Error statusCode={statusCode} />;
 
 	if (ENTERTAINMENT_COLLECTION_IDS.includes(Number(id))) {
 		return <EntertainmentCollectionPage {...componentProps} />;

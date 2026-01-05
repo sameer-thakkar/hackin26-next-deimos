@@ -11,7 +11,7 @@ import {
 } from '@headout/espeon/components/common/CustomSwiper';
 import { VerticalProductCard } from '@headout/espeon/components/VerticalProductCard';
 import { useSwiperArrows } from '@headout/espeon/hooks/useSwiperArrows';
-import type { TProduct } from '@headout/espeon/types';
+import type { TProductCard } from '@headout/espeon/types';
 import { tranformProductListResponseToProductCard } from '@headout/espeon/utils/product';
 
 import {
@@ -78,11 +78,12 @@ const ChildCollectionSection = ({
 		}),
 	};
 
-	const handleProductCardClick = ({ id }: TProduct) => {
+	const handleProductCardClick = (product: TProductCard) => {
+		const url = product.urlSlug ? product.urlSlug : `/tour/${product.id}`;
 		if (!isMobile) {
-			window.open(`/tour/${id}`, '_blank');
+			window.open(url, '_blank');
 		} else {
-			router.push(`/tour/${id}`);
+			router.push(url);
 		}
 	};
 
