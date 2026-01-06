@@ -900,7 +900,7 @@ class ProductPageElements extends ProductPageBase {
 		} = this.props;
 
 		const productMeetingPointDetailsData =
-			productMeetingPointDetails[String(product.id)] ?? null;
+			productMeetingPointDetails[String(product?.id)] ?? null;
 
 		if (!product || !currentCity) {
 			return <BrandLoader isLoading />;

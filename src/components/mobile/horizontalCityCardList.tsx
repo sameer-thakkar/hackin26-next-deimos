@@ -44,6 +44,7 @@ type Props = {
 	isHomePage?: boolean;
 	isNearbyCities?: any;
 	isCreditsPage?: boolean;
+	gridSpace?: 'small' | 'medium';
 };
 
 const HorizontalCityCardList = ({
@@ -57,6 +58,7 @@ const HorizontalCityCardList = ({
 	isHomePage,
 	isNearbyCities,
 	isCreditsPage,
+	gridSpace = 'medium',
 }: Props) => {
 	const trackCardClick = useCallback(
 		(cityCode: string, index: number) => {
@@ -107,7 +109,7 @@ const HorizontalCityCardList = ({
 					'circular-categories-wrapper': true,
 					'credits-circular-categories-spacing': isCreditsPage,
 				})}
-				gridSpace='medium'
+				gridSpace={gridSpace}
 			>
 				{cityCodes.map((cityCode: any, index: any) => {
 					if (isHomePage && index > TOP_DESTINATIONS_COUNT - 1)

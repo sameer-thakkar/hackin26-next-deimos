@@ -33,10 +33,7 @@ import {
 	BrandLoaderOverlay,
 	VerificationLoaderOverlay,
 } from 'Components/common/loaderOverlay';
-import {
-	mainContentHiddenStyles,
-	mainContentVisibleStyles,
-} from 'Components/common/loaderOverlay/styles';
+import { mainContentStyles } from 'Components/common/loaderOverlay/styles';
 import ServiceWorker from 'Components/common/serviceWorker';
 
 import { ProductCardProvider } from 'Contexts/productCardContext';
@@ -922,6 +919,16 @@ class AppElementsClass extends App<Props> {
 			'bg-white': isHelpPage,
 		});
 
+		const mainContentClass = cx(
+			PlatformUtils.isDesktop() ? headerClassDesktop : headerClassMobile,
+			mainContentStyles({
+				isVisible: Boolean(
+					showComponent && pageLoaded && !showVerificationLoader,
+				),
+				hasError: Boolean(serverStatusCode),
+			}),
+		);
+
 		return (
 			<StyleSheetManager
 				stylisPlugins={this.rtlPlugin ? [this.rtlPlugin] : []}
@@ -990,16 +997,7 @@ class AppElementsClass extends App<Props> {
 
 										<main
 											key='content-main'
-											className={cx(
-												PlatformUtils.isDesktop()
-													? headerClassDesktop
-													: headerClassMobile,
-												showComponent &&
-													pageLoaded &&
-													!showVerificationLoader
-													? mainContentVisibleStyles
-													: mainContentHiddenStyles,
-											)}
+											className={mainContentClass}
 											// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
 											ref={this.selfRef}
 										>
@@ -1010,7 +1008,6 @@ class AppElementsClass extends App<Props> {
 												/>
 											)}
 										</main>
-
 										<Conditional
 											if={
 												!showComponent &&
@@ -1024,6 +1021,7 @@ class AppElementsClass extends App<Props> {
 												err={err}
 											/>
 										</Conditional>
+
 										<Conditional
 											if={!isBiLinkGeneratorPage}
 										>

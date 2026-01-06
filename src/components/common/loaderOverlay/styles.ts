@@ -1,4 +1,4 @@
-import { css } from '@headout/pixie/css';
+import { css, cva } from '@headout/pixie/css';
 
 const LOADER_OVERLAY_Z_INDEX = 100000002; // Highest z-index to ensure overlay stays on top
 
@@ -35,18 +35,21 @@ export const loaderOverlayHiddenStyles = css({
 	visibility: 'hidden',
 });
 
-/**
- * Styles for main content when page is loaded (visible)
- */
-export const mainContentVisibleStyles = css({
-	opacity: 1,
-	pointerEvents: 'auto',
-});
-
-/**
- * Styles for main content when page is loading (hidden)
- */
-export const mainContentHiddenStyles = css({
-	opacity: 0,
-	pointerEvents: 'none',
+export const mainContentStyles = cva({
+	base: { opacity: 'opacity.100', pointerEvents: 'auto' },
+	variants: {
+		isVisible: {
+			false: {
+				opacity: 'opacity.0',
+				pointerEvents: 'none',
+			},
+		},
+		hasError: {
+			true: {
+				opacity: 'opacity.0',
+				pointerEvents: 'none',
+				display: 'none',
+			},
+		},
+	},
 });

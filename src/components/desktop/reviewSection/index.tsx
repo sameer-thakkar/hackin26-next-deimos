@@ -1,12 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 
-import { Text } from '@headout/eevee';
-import type { TModalRef } from '@headout/espeon/components/common/Modal';
-import { Modal } from '@headout/espeon/components/common/Modal';
+import { Button, Icon, Modal, Text } from '@headout/eevee';
 import type { EReviewRatingFilter } from '@headout/espeon/types';
 import { EReviewSortType } from '@headout/espeon/types';
-import { css } from '@headout/pixie/css';
+import Cross from '@headout/onix/web/ui/cross/Cross';
 
 import Conditional from 'Components/common/conditional';
 import RatingBar from 'Components/common/ratingBar';
@@ -20,6 +18,7 @@ import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import { strings } from 'Constants/strings';
 
 import EspeonContent from './components/EspeonContent';
+import { reviewModalStyles } from './styles';
 import type { TReviewSectionProps } from './types';
 
 const ReviewSection = ({
@@ -33,7 +32,6 @@ const ReviewSection = ({
 	showPopup = true,
 	onlyShowPopup = false,
 	handleModalClose,
-	modalController,
 	showInitialReviewProps = true,
 	isPopupOpen,
 }: TReviewSectionProps) => {
@@ -49,11 +47,11 @@ const ReviewSection = ({
 	const { reviewsDetails } = product;
 	const { ratingsCount, ratingsSplit } = reviewsDetails;
 
-	const controllerRef = useRef<TModalRef>(null);
+	const [modalOpen, setModalOpen] = useState(false);
 
 	useEffect(() => {
 		if (onlyShowPopup || isPopupOpen) {
-			(modalController || controllerRef)?.current?.open();
+			setModalOpen(true);
 		}
 	}, [onlyShowPopup, isPopupOpen]);
 
@@ -101,7 +99,6 @@ const ReviewSection = ({
 		reviewCountries,
 		lang: lang!,
 		showPopup,
-		modalRef: modalController || controllerRef,
 		onShowAllClick,
 	};
 
@@ -142,42 +139,75 @@ const ReviewSection = ({
 		};
 	}
 
+	const handleModalOpenChange = (open: boolean) => {
+		setModalOpen(open);
+		if (!open && handleModalClose) {
+			handleModalClose();
+		}
+	};
+
+	const styles = reviewModalStyles();
+
 	return (
 		<>
 			<Conditional if={showPopup}>
-				<Modal
-					ref={modalController || controllerRef}
-					headerScrollBehavior={false}
-					showCloseIcon
-					onClose={handleModalClose}
-					header={
-						<Text textStyle={'heading.medium'}>
-							{strings.REVIEWS.plural}
-						</Text>
-					}
+				<Modal.Root
+					open={modalOpen}
+					onOpenChange={handleModalOpenChange}
 				>
-					<div
-						className={css({
-							width: '762px',
-						})}
-					>
-						<EspeonContent
-							collapsed={false}
-							{...commonReviewContentProps}
-							{...initialFilters}
-							userReviews={
-								showInitialReviewProps
-									? currentFilteredReviews
-									: userReviews
-							}
-							key={
-								showInitialReviewProps
-									? 'filtered-modal'
-									: 'default-modal'
-							}
-						/>
-					</div>
-				</Modal>
+					<Modal.Portal>
+						<Modal.Overlay />
+						<Modal.Content
+							width='762px'
+							height='90%'
+							className={styles.modalContent}
+						>
+							{/* Fixed Header */}
+							<div className={styles.header}>
+								<Modal.Title asChild>
+									<Text textStyle={'heading.medium'}>
+										{strings.REVIEWS.plural}
+									</Text>
+								</Modal.Title>
+								<Modal.Close asChild>
+									<Button
+										as='button'
+										variant='primary'
+										btnType='transparent'
+										size='small'
+										icon={
+											<Icon
+												svg={Cross}
+												height={16}
+												width={16}
+											/>
+										}
+										aria-label='Close'
+									/>
+								</Modal.Close>
+							</div>
+
+							{/* Scrollable Content */}
+							<div className={styles.content}>
+								<EspeonContent
+									collapsed={false}
+									{...commonReviewContentProps}
+									{...initialFilters}
+									userReviews={
+										showInitialReviewProps
+											? currentFilteredReviews
+											: userReviews
+									}
+									key={
+										showInitialReviewProps
+											? 'filtered-modal'
+											: 'default-modal'
+									}
+								/>
+							</div>
+						</Modal.Content>
+					</Modal.Portal>
+				</Modal.Root>
 			</Conditional>
 
 			<Conditional if={!onlyShowPopup}>

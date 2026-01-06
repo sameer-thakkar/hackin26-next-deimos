@@ -1007,7 +1007,7 @@ class ProductPageElements extends ProductPageBase {
 		if (!product) return;
 
 		const productMeetingPointDetails =
-			zState.productMeetingPointDetails[String(product.id)] ?? null;
+			zState.productMeetingPointDetails[String(product?.id)] ?? null;
 
 		return (
 			<AccordionContentSection
@@ -1980,6 +1980,7 @@ class ProductPageElements extends ProductPageBase {
 								isNearbyCities
 								showViewAll
 								showChevron
+								gridSpace='small'
 							/>
 						</FeedSectionContainer>
 					</Conditional>

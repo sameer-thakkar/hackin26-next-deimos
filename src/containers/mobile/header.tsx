@@ -8,6 +8,7 @@ import classNames from 'classnames';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { token } from '@headout/pixie/tokens';
 
 import Logo from 'Containers/common/logo';
 
@@ -141,12 +142,7 @@ const StyledMobileHeader = styled.header<{
 		/* Optimize rendering performance */
 		will-change: background, outline-width;
 		box-shadow: ${({ $transparentBg }) =>
-			$transparentBg ? 'none' : undefined};
-
-		&.with-box-shadow {
-			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-			border-bottom: none;
-		}
+			$transparentBg ? 'none' : token('shadows.shadow.level.1')};
 
 		.confirmation-header {
 			.separator-logo {

@@ -321,12 +321,10 @@ const footerMailIconStylesOverride = css({
 
 const footerBottomLinksStyles = css({
 	display: 'flex',
-	justifyContent: 'space-between',
-	gap: '1rem',
+	gap: 'space.8',
 
 	'@media (max-width: 768px)': {
 		width: 'min(100%, 21rem)',
-		gap: 0,
 	},
 });
 

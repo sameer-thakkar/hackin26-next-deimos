@@ -20,6 +20,7 @@ import { getHost, getUser, showGoogleLoginButton } from 'Utils/stateUtils';
 
 import { fetchUserDetails, signInUser } from 'Thunks/user';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { LOGIN_EVENT, LOGIN_OPTION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -196,11 +197,17 @@ class GoogleLoginButtonElements extends Component<
 			logError(error);
 			const formattedAuthError = this.formatAuthError(error);
 			notify.showNetworkError(formattedAuthError);
+			trackEvent({
+				eventName: LOGIN_EVENT.FAILED,
+				[ANALYTICS_PROPERTIES.SOURCE]: LOGIN_OPTION.GOOGLE,
+				[ANALYTICS_PROPERTIES.ERROR_MESSAGE]:
+					'message' in formattedAuthError
+						? formattedAuthError.message
+						: formattedAuthError.error ||
+						  JSON.stringify(formattedAuthError) ||
+						  'Unknown error',
+			});
 		}
-		trackEvent({
-			eventName: LOGIN_EVENT.FAILED,
-			source: LOGIN_OPTION.GOOGLE,
-		});
 	};
 
 	render = () => {
