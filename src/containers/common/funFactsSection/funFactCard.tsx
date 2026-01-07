@@ -8,6 +8,13 @@ import LinkCTA from 'Components/common/linkCTA';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { plusIconStyles } from 'Components/common/proTipsSection/tipsCard/styles';
 
+import { trackEvent } from 'Utils/analytics';
+
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	COLLECTION_PAGE,
+} from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import { StyledFunfactCard } from './styles';
@@ -32,6 +39,15 @@ export const FunFactCard = ({
 		setIsOverflowing(isOverflowing);
 	}, []);
 
+	const handleFunFactCardClick = () => {
+		onClickSeeMore?.(index);
+
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.ENTITY_CARD_CLICKED,
+			[ANALYTICS_PROPERTIES.CARD_TYPE]: COLLECTION_PAGE.DID_YOU_KNOW,
+		});
+	};
+
 	return (
 		<StyledFunfactCard className='fact-card' key={fact}>
 			<Image
@@ -49,7 +65,7 @@ export const FunFactCard = ({
 						<LinkCTA
 							as='button'
 							text={strings.SEE_MORE}
-							onClick={() => onClickSeeMore(index)}
+							onClick={handleFunFactCardClick}
 							trailingIcon={<Icon svg={Plus} />}
 							size='medium'
 							heavy={true}

@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
@@ -16,11 +16,8 @@ import Image from 'Components/common/image';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import usePageLoaded from 'Hooks/usePageLoaded';
-import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { isBot as isBotfromStateUtils } from 'Utils/stateUtils';
-
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import {
 	LeftArrowShadow,
@@ -61,7 +58,6 @@ const mobileTabSize = 24;
 const mobileTabMargin = 3;
 
 const ProductCardMediaCarousel = ({
-	id,
 	images,
 	video,
 	width,
@@ -69,7 +65,6 @@ const ProductCardMediaCarousel = ({
 	isCardActive,
 	priority = false,
 	shouldDisablePointerEvents = false,
-	sectionDataPayload = {},
 	ariaLabel,
 	isVisibleInCarousel = true,
 }: Props) => {
@@ -105,40 +100,10 @@ const ProductCardMediaCarousel = ({
 			: images.slice(0, 1);
 	const shouldShowCarousel = isCardActive && productImages.length > 1;
 
-	const trackSlideChange = useCallback(
-		({
-			index,
-			isScrollCustom,
-		}: {
-			index: number;
-			isScrollCustom: boolean;
-		}) => {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.VIDEO.PRODUCT_CARD_IMAGE_VIEWED,
-				Ranking: index + 1,
-				[ANALYTICS_PROPERTIES.TOUR_GROUP_ID]: id,
-				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isScrollCustom
-					? 'Automatic'
-					: 'User',
-				...sectionDataPayload,
-			});
-		},
-		[id],
-	);
-
-	const onSlideChanged = ({
-		index,
-		isScrollCustom,
-	}: TSwiperSlideChangedCbProps) => {
+	const onSlideChanged = ({ index }: TSwiperSlideChangedCbProps) => {
 		if (index === undefined) return;
 
 		setCurrentIndex(index);
-		if (isScrollCustom !== null) {
-			trackSlideChange({
-				index,
-				isScrollCustom: isScrollCustom as boolean,
-			});
-		}
 	};
 
 	const onArrowShadowClick = ({
@@ -160,15 +125,9 @@ const ProductCardMediaCarousel = ({
 			currentPaginationIndex === 0 &&
 			!isFirstSlideTracked
 		) {
-			trackSlideChange({ index: 0, isScrollCustom: true });
 			setIsFirstSlideTracked(true);
 		}
-	}, [
-		currentPaginationIndex,
-		isContainerOnScreen,
-		isFirstSlideTracked,
-		trackSlideChange,
-	]);
+	}, [currentPaginationIndex, isContainerOnScreen, isFirstSlideTracked]);
 
 	useEffect(() => {
 		if (areAllImagesRendered) return;

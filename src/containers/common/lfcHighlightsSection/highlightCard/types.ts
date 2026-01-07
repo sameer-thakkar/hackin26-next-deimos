@@ -12,5 +12,4 @@ export type THighlightProps = THighlightContentBody & {
 	media: TMedia<MediaType.IMAGE>;
 	isPopupItem?: boolean;
 	onClickSeeMore?: (index: number) => void;
-	trackCardInView?: (index: number) => void;
 };

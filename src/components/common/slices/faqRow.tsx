@@ -29,11 +29,19 @@ const FaqItemWrapper = styled.div`
 type Props = {
 	items?: any[];
 	heading?: string | RichTextBlock[];
+	onSectionExpanded?: (sectionName: string) => void;
 };
 
-const FaqRow = ({ items, heading }: Props) => {
+const FaqRow = ({ items, heading, onSectionExpanded }: Props) => {
 	const headingText =
 		typeof heading === 'string' ? heading : heading?.[0]?.text ?? '';
+
+	const handleAccordionChange = (collapsed: boolean) => {
+		// Track when accordion is expanded (collapsed becomes false)
+		if (!collapsed) {
+			onSectionExpanded?.(headingText);
+		}
+	};
 
 	return (
 		<Box
@@ -52,6 +60,7 @@ const FaqRow = ({ items, heading }: Props) => {
 					title={extractInnerTextFromHTMLString(headingText)}
 					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
 					flushAlignment
+					onChange={handleAccordionChange}
 				>
 					<Wrapper>
 						{items?.map((faqItem, index) => {

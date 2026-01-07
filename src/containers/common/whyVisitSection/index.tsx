@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 
 import Conditional from 'Components/common/conditional';
@@ -11,9 +11,11 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
+import { trackSectionViews } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 
+import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import {
@@ -23,16 +25,27 @@ import {
 	StyledDrawerWrapper,
 } from './styles';
 
-const MwebCarousel = dynamic(() => import('./mwebCarousel'));
+const MwebCarousel = dynamic(
+	() => import(/* webpackChunkName: "MwebCarousel" */ './mwebCarousel'),
+);
 const LateralCarousel = dynamic(
-	() => import('Components/common/lateralCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: "LateralCarousel" */ 'Components/common/lateralCarousel'
+		),
 );
 
-const Modal = dynamic(() => import('Components/common/modal'), {
-	ssr: false,
-});
+const Modal = dynamic(
+	() => import(/* webpackChunkName: "Modal" */ 'Components/common/modal'),
+	{
+		ssr: false,
+	},
+);
 const NavigationButtons = dynamic(
-	() => import('Components/desktop/navigationButtons'),
+	() =>
+		import(
+			/* webpackChunkName: "NavigationButtons" */ 'Components/desktop/navigationButtons'
+		),
 	{
 		ssr: false,
 	},
@@ -40,7 +53,7 @@ const NavigationButtons = dynamic(
 const PopUpSlide = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'popUpSlide' */ 'Components/mobile/popUpSlide'
+			/* webpackChunkName: "PopUpSlide" */ 'Components/mobile/popUpSlide'
 		),
 	{
 		ssr: false,
@@ -64,6 +77,13 @@ const WhyVisitSection = ({ poiName, reasonsList }: TWhyVisitSection) => {
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const [modalOpenIndex, setModalOpenIndex] = useState<number | null>(null);
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
+
+	const trackWhyVisitView = useMemo(() => {
+		return trackSectionViews(
+			ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+			COLLECTION_PAGE.WHY_VISIT,
+		);
+	}, []);
 
 	const handleClose = () => {
 		setModalOpen(false);
@@ -98,7 +118,6 @@ const WhyVisitSection = ({ poiName, reasonsList }: TWhyVisitSection) => {
 				heading={heading}
 				description={description}
 				onClickSeeMore={handleOpen}
-				scrolledPast={false}
 				shortVariant={shortCardsCarousel}
 			/>
 		),
@@ -114,6 +133,7 @@ const WhyVisitSection = ({ poiName, reasonsList }: TWhyVisitSection) => {
 						poiName,
 					)}
 					headingType={'h2'}
+					onScrollIntoView={trackWhyVisitView}
 				>
 					<Conditional if={!isMobile && cardsList.length > 3}>
 						<NavigationButtons

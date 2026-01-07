@@ -16,7 +16,7 @@ import MobileSectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { usePopupTracking } from 'Hooks/usePopupTracking';
-import { trackPageView } from 'Utils/analytics';
+import { trackPageView, trackSectionViews } from 'Utils/analytics';
 import { getSectionContainerId } from 'Utils/cityUtils';
 import { mapStateToProps } from 'Utils/entertainmentCollectionUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -29,6 +29,7 @@ import {
 
 import type { TCollectionSection } from 'ReduxTypes/collection';
 
+import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
 import {
 	COLLECTION_TYPE,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
@@ -286,6 +287,10 @@ const EntertainmentCollectionPage = (
 						collectionId={collectionId}
 						lang={lang}
 						isMobile={!isDesktop}
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+							COLLECTION_PAGE.REVIEWS,
+						)}
 					/>
 				</div>
 				<div className={styles.contentContainer}>

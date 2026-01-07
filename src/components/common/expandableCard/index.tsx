@@ -33,7 +33,6 @@ const ExpandableSliderCard = ({
 	isTwoCardVariant,
 	index,
 	trackCardExpanded,
-	trackCardInView,
 	cardContentBody,
 	cardContentFooter,
 	noDescription,
@@ -60,7 +59,6 @@ const ExpandableSliderCard = ({
 	const arrowButtonListRef = useRef<HTMLElement | null>(null);
 
 	const [isDescriptionClamped, setIsDescriptionClamped] = useState(true);
-	const [isViewedEventTracked, setIsViewedEventTracked] = useState(false);
 
 	const router = useRouter();
 
@@ -97,15 +95,6 @@ const ExpandableSliderCard = ({
 				cardRef.current?.closest('.arrow-button-list') ?? null;
 		}
 	}, [cardRef]);
-
-	useEffect(() => {
-		if (!trackCardInView) return;
-		if (!cardRef.current) return;
-		if (isOnScreen && !isViewedEventTracked) {
-			trackCardInView(index);
-			setIsViewedEventTracked(true);
-		}
-	}, [isOnScreen, isViewedEventTracked]);
 
 	const updateVisibleIndices = () => {
 		if (rank && visibleIndices && setVisibleIndices && !expandedCardId) {

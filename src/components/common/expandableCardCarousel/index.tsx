@@ -28,13 +28,13 @@ import {
 const NavigationButtons = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'NavigationButtons' */ 'Components/desktop/navigationButtons'
+			/* webpackChunkName: "NavigationButtons" */ 'Components/desktop/navigationButtons'
 		),
 );
 const LateralCarousel = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'LateralCarousel' */ 'Components/common/lateralCarousel'
+			/* webpackChunkName: "LateralCarousel" */ 'Components/common/lateralCarousel'
 		),
 );
 
@@ -143,7 +143,7 @@ const ExpandableCarousel = ({
 
 	return (
 		<StyledExpandableCardCarousel>
-			<div className='heading-wrapper'>
+			<div className='heading-wrapper core-section-header-container'>
 				<Conditional if={heading}>
 					<LH2 className='heading-text'>{heading}</LH2>
 				</Conditional>

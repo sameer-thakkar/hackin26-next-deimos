@@ -153,6 +153,15 @@ const CategoriesPage = (props: Props) => {
 		},
 	);
 
+	const trackTopAttractionsView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.CATEGORIES_PAGE.SECTION_VIEWED,
+				CATEGORIES_PAGE.TOP_ATTRACTIONS,
+			),
+		[],
+	);
+
 	return (
 		<CityCollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -162,6 +171,7 @@ const CategoriesPage = (props: Props) => {
 				cityCode={cityCode}
 				cityName={cityDisplayName}
 				isCategoriesPage
+				onScrollIntoView={trackTopAttractionsView}
 			/>
 			<Conditional if={cityCode}>
 				<HeadingSection>

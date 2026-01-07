@@ -197,6 +197,7 @@ const ThingsToDoSection = ({
 							mwebPagePadding,
 						}),
 					}}
+					trackClick={trackThemeSelected}
 				/>
 				<CategoriesAndSubCategories
 					className={applyStylesOverride(

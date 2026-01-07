@@ -10,4 +10,6 @@ export type TAboutPoi = {
 		[k: string]: any;
 	};
 	isPopupItem?: boolean;
+	showHeading?: boolean;
+	poiName?: string;
 };

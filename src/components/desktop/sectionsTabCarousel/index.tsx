@@ -20,6 +20,8 @@ import {
 
 import { getSectionContainerId } from 'Utils/cityUtils';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
+
 import { TOP_THRESHOLD } from './constants';
 
 let isAutoScrolled = false;
@@ -221,6 +223,8 @@ const SectionsTabCarousel: React.FC<
 		innerWrapperClassName: 'sub-category-carousel-wrapper',
 		isSubCategoryCarousel: true,
 		isCardsArrowsRequired: isCardsArrowsRequired,
+		trackMovement: true,
+		section: ANALYTICS_EVENTS.CITY_PAGE.CATEGORY_TABS,
 	};
 
 	const containerClass = cx(

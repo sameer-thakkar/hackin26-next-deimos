@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { RichText } from 'prismic-reactjs';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -107,6 +107,7 @@ type Props = {
 	slices?: any[];
 	sliceProps?: any;
 	description?: any;
+	onSectionExpanded?: (sectionName: string) => void;
 };
 
 const TabWrapper = (props: Props) => {
@@ -115,12 +116,13 @@ const TabWrapper = (props: Props) => {
 		slices,
 		sliceProps: parentSliceProps,
 		description,
+		onSectionExpanded,
 	} = props;
 	// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 	const defaultTab = slices.findIndex(
 		slice => slice.primary.is_default === 'Yes',
 	);
-	const [activeTabId, setActiveTab] = React.useState(
+	const [activeTabId, setActiveTab] = useState(
 		defaultTab > -1 ? defaultTab : 0,
 	);
 	let sliceProps = {
@@ -128,6 +130,15 @@ const TabWrapper = (props: Props) => {
 		...parentSliceProps,
 	};
 	const hasDescription = RichText.asText(description).length > 1;
+
+	const headingText = extractInnerTextFromHTMLString(heading ?? '');
+
+	const handleAccordionChange = (collapsed: boolean) => {
+		// Track when accordion is expanded (collapsed becomes false)
+		if (!collapsed) {
+			onSectionExpanded?.(headingText);
+		}
+	};
 
 	const contentComponent = (
 		<StyledTabWrapper>
@@ -182,10 +193,11 @@ const TabWrapper = (props: Props) => {
 		>
 			<Accordion.Root>
 				<Accordion.Item
-					title={extractInnerTextFromHTMLString(heading ?? '')}
+					title={headingText}
 					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
 					flushAlignment
 					useSchema
+					onChange={handleAccordionChange}
 				>
 					{contentComponent}
 				</Accordion.Item>

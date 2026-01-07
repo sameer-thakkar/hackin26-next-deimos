@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
@@ -26,6 +26,7 @@ import {
 	sendVariableToDataLayer,
 	storeLastVisitedCollection,
 	trackEvent,
+	trackSectionViews,
 } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getSectionContainerId } from 'Utils/cityUtils';
@@ -53,6 +54,7 @@ import { ECollectionType, type Videos } from 'ReduxTypes/collection';
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
+	COLLECTION_PAGE,
 	EXPERIMENT_NAMES,
 	PLATFORM_NAME,
 } from 'Constants/analytics';
@@ -454,6 +456,45 @@ const CollectionsPage = ({
 		}
 	}, []);
 
+	const trackSimilarThingsView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.SIMILAR_THINGS_TO_DO,
+				2, // Second section
+			),
+		[],
+	);
+
+	const trackBrowseByThemesView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.BROWSE_BY_THEMES,
+				8, // Eighth section
+			),
+		[],
+	);
+
+	const trackReviewsView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.REVIEWS,
+				9, // Ninth section
+			),
+		[],
+	);
+
+	const trackNearbyCitiesView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.NEARBY_CITIES,
+			),
+		[],
+	);
+
 	const { showFloatingActionButton, trackViewAllExperiencesCTA } =
 		useFloatingActionButton(experiencesSectionRef, {
 			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
@@ -761,6 +802,7 @@ const CollectionsPage = ({
 
 				<LazyComponent>
 					<TopAttractionSection
+						onScrollIntoView={trackSimilarThingsView}
 						cityName={displayName}
 						lang={lang}
 						cityCode={currentCityCode}
@@ -773,20 +815,11 @@ const CollectionsPage = ({
 				<Conditional if={aboutPoiDescription}>
 					<LazyComponent>
 						<SectionContainer className='about-poi'>
-							<FeedSectionHeader
-								title={
-									poiName &&
-									strings.formatString(
-										strings.ABOUT_POI_NAME,
-										poiName,
-									)
-								}
-								headingType={'h2'}
-							/>
 							<AboutPoiSection
 								description={aboutPoiDescription}
 								personaTags={personaAffinityTags}
 								quickInfoPoints={quickInfo}
+								poiName={poiName}
 							/>
 						</SectionContainer>
 					</LazyComponent>
@@ -869,6 +902,7 @@ const CollectionsPage = ({
 				</Conditional>
 				<LazyComponent>
 					<ThingsToDoSection
+						onScrollIntoView={trackBrowseByThemesView}
 						cityDisplayName={displayName}
 						cityCode={currentCityCode}
 						lang={lang}
@@ -885,6 +919,7 @@ const CollectionsPage = ({
 								? currentCityCode
 								: null
 						}
+						onScrollIntoView={trackReviewsView}
 					/>
 				</LazyComponent>
 				<Conditional if={slices && !poiInfo}>
@@ -899,7 +934,9 @@ const CollectionsPage = ({
 				<Conditional if={nearByCityCodes?.length}>
 					<LazyComponent>
 						<SectionContainer className='nearby-cities-section'>
-							<NearByCitiesCarousel />
+							<NearByCitiesCarousel
+								onScrollIntoView={trackNearbyCitiesView}
+							/>
 						</SectionContainer>
 					</LazyComponent>
 				</Conditional>

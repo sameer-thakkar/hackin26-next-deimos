@@ -1,3 +1,4 @@
+import React, { useMemo } from 'react';
 import type { RichTextBlock } from 'prismic-reactjs';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -32,6 +33,7 @@ type Props = {
 	heading?: string | RichTextBlock[];
 	useSchema?: boolean;
 	isAccordionPanelOpen?: boolean;
+	onSectionExpanded?: (sectionName: string) => void;
 };
 
 const AccordionSection = ({
@@ -39,20 +41,35 @@ const AccordionSection = ({
 	useSchema,
 	isAccordionPanelOpen = false,
 	heading,
+	onSectionExpanded,
 }: Props) => {
+	const headingText = useMemo(
+		() =>
+			extractInnerTextFromHTMLString(
+				typeof heading === 'string'
+					? heading
+					: heading?.[0]?.text ?? '',
+			),
+		[heading],
+	);
+
+	const handleAccordionChange = (collapsed: boolean) => {
+		// Track when accordion is expanded (collapsed becomes false)
+		if (!collapsed) {
+			onSectionExpanded?.(headingText);
+		}
+	};
+
 	return (
 		<Wrapper>
 			<Accordion.Root>
 				<Accordion.Item
 					flushAlignment
 					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
-					title={extractInnerTextFromHTMLString(
-						typeof heading === 'string'
-							? heading
-							: heading?.[0]?.text ?? '',
-					)}
+					title={headingText}
 					useSchema={useSchema}
 					collapsed={!isAccordionPanelOpen}
+					onChange={handleAccordionChange}
 				>
 					<RichTextBox items={body} />
 				</Accordion.Item>

@@ -34,6 +34,7 @@ type Props = {
 const Tab = (props: Props) => {
 	const { slices, sliceProps } = props;
 	const { isActive } = sliceProps;
+
 	return (
 		<StyledTabPanel>
 			{/* @ts-expect-error TS(2532): Object is possibly 'undefined'. */}

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -31,6 +32,7 @@ type Props = {
 	useSchema?: boolean;
 	isNested?: boolean;
 	isTextBlock?: boolean;
+	onSectionExpanded?: (sectionName: string) => void;
 };
 
 /**
@@ -44,7 +46,19 @@ const LegacyAccordion = ({
 	heading,
 	useSchema,
 	isNested,
+	onSectionExpanded,
 }: Props) => {
+	const headingText = useMemo(
+		() => extractInnerTextFromHTMLString(heading ?? ''),
+		[heading],
+	);
+
+	const handleAccordionChange = (collapsed: boolean) => {
+		// Track when accordion is expanded (collapsed becomes false)
+		if (!collapsed) {
+			onSectionExpanded?.(headingText);
+		}
+	};
 	const contentComponent = (
 		<Wrapper
 			{...(useSchema && {
@@ -105,10 +119,11 @@ const LegacyAccordion = ({
 			>
 				<Accordion.Root>
 					<Accordion.Item
-						title={extractInnerTextFromHTMLString(heading ?? '')}
+						title={headingText}
 						size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
 						flushAlignment
 						useSchema={useSchema}
+						onChange={handleAccordionChange}
 					>
 						{contentComponent}
 					</Accordion.Item>

@@ -8,13 +8,9 @@ import TimingsPanel from 'Components/common/poiTabPanels/timings';
 import { Tab, TabPanel, Tabs } from 'Components/common/tabs';
 
 import useOnScreen from 'Hooks/useOnScreen';
-import { trackEvent } from 'Utils/analytics';
+import { trackEvent, trackSectionViews } from 'Utils/analytics';
 
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	COLLECTION_PAGE,
-} from 'Constants/analytics';
+import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import { StyledContainer, StyledTab, StyledTabsContainer } from './styles';
@@ -42,10 +38,10 @@ const PlanYourVisitSection = ({
 
 	useEffect(() => {
 		if (!isViewedEventTracked && isOnScreen) {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
-				[ANALYTICS_PROPERTIES.SECTION]: COLLECTION_PAGE.PLAN_YOUR_VISIT,
-			});
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.PLAN_YOUR_VISIT,
+			);
 			setIsViewedEventTracked(true);
 		}
 	}, [isOnScreen, isViewedEventTracked]);
@@ -156,7 +152,7 @@ const PlanYourVisitSection = ({
 
 	return (
 		<StyledContainer ref={ref}>
-			<StyledTabsContainer>
+			<StyledTabsContainer className='core-section-header-container'>
 				<Tabs selectedTab={activeTab}>
 					{filteredTabs?.map((tab, index) => (
 						<Tab

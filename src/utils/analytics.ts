@@ -570,6 +570,17 @@ const getSectionIndex = (target: any) => {
 	if (!target) return null;
 	if (target.dataset?.sectionRank) return +target.dataset.sectionRank;
 
+	// Check if target contains a core-section-header-container element
+	let sectionElement = target;
+	if (!target.classList?.contains('core-section-header-container')) {
+		sectionElement = target.querySelector('.core-section-header-container');
+		if (!sectionElement) return null;
+	}
+
+	// Check if the section element already has a rank
+	if (sectionElement.dataset?.sectionRank)
+		return +sectionElement.dataset.sectionRank;
+
 	const allSections = document.querySelectorAll(
 		'.core-section-header-container',
 	);
@@ -578,7 +589,7 @@ const getSectionIndex = (target: any) => {
 			(node as any).dataset.sectionRank = index + 1;
 			return node;
 		})
-		.findIndex(node => target.isSameNode(node));
+		.findIndex(node => sectionElement.isSameNode(node));
 	return currentIndex + 1;
 };
 

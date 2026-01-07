@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useCallback, useMemo, useRef } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -35,9 +35,49 @@ const ExpandedCategoryViewElements = ({
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const productCarouselRef = useRef<TSwiperRefActions>(null);
 
-	const { title, urlSlugs, tourGroups, heading } = section;
+	const { title, urlSlugs, tourGroups, heading } = section || {};
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-	const productIds = tourGroups.map(({ id }) => id);
+	const productIds = tourGroups?.map(({ id }) => id) || [];
+	const sectionDataPayload = useMemo(
+		() =>
+			sectionIndex !== undefined
+				? {
+						[ANALYTICS_PROPERTIES.CITY_CATEGORY_RANK]: sectionIndex,
+				  }
+				: {},
+		[sectionIndex],
+	);
+
+	const handleSeeAllClick = useCallback(() => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CITY_PAGE.SEE_ALL_CLICKED,
+			[ANALYTICS_PROPERTIES.SECTION]: heading,
+		});
+	}, [heading]);
+
+	const trackSwiperArrowClick = useCallback(
+		(direction: 'forward' | 'backward') => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+				[ANALYTICS_PROPERTIES.DIRECTION]:
+					capitalizeOnlyFirstLetter(direction),
+				[ANALYTICS_PROPERTIES.SECTION]: title,
+				...sectionDataPayload,
+			});
+		},
+		[title, sectionDataPayload],
+	);
+
+	const handlePrev = useCallback(() => {
+		productCarouselRef.current?.prevSlide();
+		trackSwiperArrowClick('backward');
+	}, [trackSwiperArrowClick]);
+
+	const handleNext = useCallback(() => {
+		productCarouselRef.current?.nextSlide();
+		trackSwiperArrowClick('forward');
+	}, [trackSwiperArrowClick]);
+
 	if (!section || productIds.length === 0) {
 		return null;
 	}
@@ -49,32 +89,6 @@ const ExpandedCategoryViewElements = ({
 		/ /g,
 		'_',
 	)}`;
-	const sectionDataPayload =
-		sectionIndex !== undefined
-			? {
-					[ANALYTICS_PROPERTIES.CITY_CATEGORY_RANK]: sectionIndex,
-			  }
-			: {};
-
-	const handlePrev = () => {
-		productCarouselRef.current?.prevSlide();
-		trackSwiperArrowClick('backward');
-	};
-
-	const handleNext = () => {
-		productCarouselRef.current?.nextSlide();
-		trackSwiperArrowClick('forward');
-	};
-
-	const trackSwiperArrowClick = (direction: 'forward' | 'backward') => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
-			[ANALYTICS_PROPERTIES.DIRECTION]:
-				capitalizeOnlyFirstLetter(direction),
-			[ANALYTICS_PROPERTIES.SECTION]: title,
-			...sectionDataPayload,
-		});
-	};
 
 	return (
 		<div className='expanded-sub-category' id={constructorId}>
@@ -84,7 +98,10 @@ const ExpandedCategoryViewElements = ({
 			>
 				<Conditional if={productIds.length > 4}>
 					<HeaderLeftContainer>
-						<ViewAllLink to={categoryUrlAsPath} />
+						<ViewAllLink
+							to={categoryUrlAsPath}
+							onClick={handleSeeAllClick}
+						/>
 						<NavigationButtons
 							showLeftArrow={showLeftArrow}
 							showRightArrow={showRightArrow}

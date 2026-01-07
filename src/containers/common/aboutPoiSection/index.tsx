@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useMemo } from 'react';
 
 import { Icon } from '@headout/eevee';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
@@ -11,18 +11,15 @@ import UnescoStatus from '@headout/onix/web/ui/stroke/miscellaneous/UnescoStatus
 import Users from '@headout/onix/web/ui/stroke/Users';
 
 import Conditional from 'Components/common/conditional';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import { UnderlineVector } from 'Assets/svg/descriptors/quickInfo';
 
-import useOnScreen from 'Hooks/useOnScreen';
-import { trackEvent } from 'Utils/analytics';
+import { trackSectionViews } from 'Utils/analytics';
 import { sortPersonaTags } from 'Utils/collectionsUtils';
 
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	COLLECTION_PAGE,
-} from 'Constants/analytics';
+import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import {
@@ -40,20 +37,17 @@ const AboutPoiSection = ({
 	personaTags = [],
 	quickInfoPoints = {},
 	isPopupItem = false,
+	showHeading = true,
+	poiName,
 }: TAboutPoi) => {
-	const ref = useRef<HTMLDivElement | null>(null);
-	const isOnScreen = useOnScreen({ ref });
-	const [isViewedEventTracked, setIsViewedEventTracked] = useState(false);
-
-	useEffect(() => {
-		if (!isViewedEventTracked && isOnScreen) {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
-				[ANALYTICS_PROPERTIES.SECTION]: COLLECTION_PAGE.ABOUT_POI,
-			});
-			setIsViewedEventTracked(true);
-		}
-	}, [isOnScreen, isViewedEventTracked]);
+	const trackAboutPoiView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.ABOUT_POI,
+			),
+		[],
+	);
 
 	const QUICK_INFO_LIST = [
 		{
@@ -127,42 +121,62 @@ const AboutPoiSection = ({
 			),
 	).filter(infoItem => !!infoItem);
 
-	return (
-		<div ref={ref}>
-			<StyledDesc
-				className='block'
-				dangerouslySetInnerHTML={{ __html: description }}
-			/>
-			<Conditional if={personaTags?.length}>
-				<StyledPersonaTagsContainer $isPopupItem={isPopupItem}>
-					<div className='title-container'>
-						<span className='title block'>{strings.GREAT_FOR}</span>
-						<UnderlineVector className='underline-vector' />
-					</div>
+	const isHeadingVisible = showHeading && poiName;
 
-					<div className='tag-container block'>
-						{personaTags?.length &&
-							sortPersonaTags(personaTags)?.map(
-								({ name, id }) => (
-									<StyledPersonaTag
-										key={id}
-										className='block'
-										$isPopupItem={isPopupItem}
-									>
-										{name}
-									</StyledPersonaTag>
-								),
-							)}
-					</div>
-				</StyledPersonaTagsContainer>
-			</Conditional>
-			<Conditional if={quickInfoListItems?.length >= 3}>
-				<StyledHr $isPopupItem={isPopupItem} />
-				<StyledInfoPointsContainer $isPopupItem={isPopupItem}>
-					{quickInfoListItems?.slice(0, 6)}
-				</StyledInfoPointsContainer>
-			</Conditional>
-		</div>
+	return (
+		<TrackScrollIntoView
+			callback={!isHeadingVisible ? trackAboutPoiView : undefined}
+		>
+			<>
+				<Conditional if={isHeadingVisible}>
+					<FeedSectionHeader
+						title={strings.formatString(
+							strings.ABOUT_POI_NAME,
+							poiName ?? '',
+						)}
+						headingType={'h2'}
+						onScrollIntoView={trackAboutPoiView}
+					/>
+				</Conditional>
+				<div>
+					<StyledDesc
+						className='block'
+						dangerouslySetInnerHTML={{ __html: description }}
+					/>
+					<Conditional if={personaTags?.length}>
+						<StyledPersonaTagsContainer $isPopupItem={isPopupItem}>
+							<div className='title-container'>
+								<span className='title block'>
+									{strings.GREAT_FOR}
+								</span>
+								<UnderlineVector className='underline-vector' />
+							</div>
+
+							<div className='tag-container block'>
+								{personaTags?.length &&
+									sortPersonaTags(personaTags)?.map(
+										({ name, id }) => (
+											<StyledPersonaTag
+												key={id}
+												className='block'
+												$isPopupItem={isPopupItem}
+											>
+												{name}
+											</StyledPersonaTag>
+										),
+									)}
+							</div>
+						</StyledPersonaTagsContainer>
+					</Conditional>
+					<Conditional if={quickInfoListItems?.length >= 3}>
+						<StyledHr $isPopupItem={isPopupItem} />
+						<StyledInfoPointsContainer $isPopupItem={isPopupItem}>
+							{quickInfoListItems?.slice(0, 6)}
+						</StyledInfoPointsContainer>
+					</Conditional>
+				</div>
+			</>
+		</TrackScrollIntoView>
 	);
 };
 

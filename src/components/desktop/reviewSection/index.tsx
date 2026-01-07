@@ -183,6 +183,8 @@ const ReviewSection = ({
 											/>
 										}
 										aria-label='Close'
+										data-qa-marker='qaid-review-section-modal-close-button'
+										data-testid='modal-close-icon'
 									/>
 								</Modal.Close>
 							</div>

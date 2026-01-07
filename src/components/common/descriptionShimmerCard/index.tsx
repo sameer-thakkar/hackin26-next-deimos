@@ -10,15 +10,8 @@ import LinkCTA from 'Components/common/linkCTA';
 
 import { StarGlow } from 'Assets/svg/star';
 
-import { trackEvent } from 'Utils/analytics';
-import { debounce } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	COLLECTION_PAGE,
-} from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import { plusIconStyles } from '../proTipsSection/tipsCard/styles';
@@ -27,9 +20,7 @@ import { StyledStarsContainer, StyledWhyVisitCard } from './styles';
 
 export type TTopReasonsProps = TTopReasonsObj & {
 	index: number;
-	isIntersecting?: boolean;
 	onClickSeeMore?: (index: number) => void;
-	scrolledPast: boolean;
 	shortVariant?: boolean;
 };
 
@@ -37,49 +28,33 @@ const TopReasonCard = ({
 	heading,
 	description,
 	index,
-	isIntersecting = false,
-	scrolledPast = false,
 	onClickSeeMore,
 	shortVariant = false,
 }: TTopReasonsProps) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const [isOverflowing, setIsOverflowing] = useState(false);
+	const [isIntersecting, setIsIntersecting] = useState(false);
 	const cardRef = useRef<HTMLDivElement | null>(null);
-	const [isViewedEventTracked, setIsViewedEventTracked] = useState(false);
 
+	// IntersectionObserver for animations only (no tracking)
 	useEffect(() => {
-		let observer: IntersectionObserver | undefined;
-		if (isMobile) {
-			if (isIntersecting && !isViewedEventTracked) {
-				trackEvent({
-					eventName: ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
-					[ANALYTICS_PROPERTIES.SECTION]: COLLECTION_PAGE.WHY_VISIT,
-					[ANALYTICS_PROPERTIES.RANKING]: index + 1,
-				});
-				setIsViewedEventTracked(true);
-			}
-		} else {
-			if (!cardRef.current) return;
-			let hasFiredOnce = false;
-			const observer = new IntersectionObserver(
-				debounce(([entry]: [entry: any]) => {
-					if (entry.isIntersecting && !hasFiredOnce) {
-						hasFiredOnce = true;
-						trackEvent({
-							eventName:
-								ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
-							[ANALYTICS_PROPERTIES.SECTION]:
-								COLLECTION_PAGE.WHY_VISIT,
-							[ANALYTICS_PROPERTIES.RANKING]: index + 1,
-						});
-					}
-				}, 300),
-			);
-			observer.observe(cardRef.current);
-		}
+		if (!cardRef.current) return;
 
-		return () => observer?.disconnect();
-	}, [index, isIntersecting, isMobile, isViewedEventTracked]);
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry.isIntersecting) {
+					setIsIntersecting(true);
+				}
+			},
+			{
+				threshold: 0.1,
+			},
+		);
+
+		observer.observe(cardRef.current);
+
+		return () => observer.disconnect();
+	}, []);
 
 	useEffect(() => {
 		const cardElement = cardRef.current;
@@ -92,7 +67,6 @@ const TopReasonCard = ({
 	const cardClasses = classNames({
 		'carousel-card': isMobile,
 		'on-screen': isMobile && isIntersecting,
-		scrolled: scrolledPast,
 	});
 	return (
 		<StyledWhyVisitCard

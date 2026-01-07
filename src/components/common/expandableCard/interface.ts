@@ -22,7 +22,6 @@ export type TSliderCardProps = {
 	isTwoCardVariant?: boolean;
 	index: number;
 	trackCardExpanded?: () => void;
-	trackCardInView?: (index: number) => void;
 	cardContentBody: (ref: React.RefObject<any>) => JSX.Element;
 	cardContentFooter?: () => JSX.Element;
 	noDescription?: boolean;

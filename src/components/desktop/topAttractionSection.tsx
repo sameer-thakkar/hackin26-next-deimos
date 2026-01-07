@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -68,12 +68,12 @@ type TopAttractionSectionProps = {
 	isGlobalHomePage?: boolean;
 	collectionIds?: any;
 	currentCollectionId?: any;
-	onScrollIntoView?: any;
 	hasTransparentBackground?: boolean;
 	showCityNameInHeading?: boolean;
 	attractionsCountLimit?: number;
 	useSimilarCollections?: boolean;
 	ariaListLabel?: string;
+	onScrollIntoView?: (ref: any) => void;
 };
 
 const TopAttractionSection = ({
@@ -84,12 +84,12 @@ const TopAttractionSection = ({
 	isGlobalHomePage,
 	collectionIds,
 	currentCollectionId,
-	onScrollIntoView,
 	hasTransparentBackground = false,
 	showCityNameInHeading = true,
 	attractionsCountLimit,
 	useSimilarCollections = false,
 	ariaListLabel,
+	onScrollIntoView,
 }: TopAttractionSectionProps) => {
 	const attractionsCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
@@ -139,6 +139,13 @@ const TopAttractionSection = ({
 		});
 	};
 
+	const handleSeeAllClick = useCallback(() => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CITY_PAGE.SEE_ALL_CLICKED,
+			[ANALYTICS_PROPERTIES.SECTION]: pageHeading,
+		});
+	}, [pageHeading]);
+
 	return (
 		<Conditional if={updatedCollectionIds.length > 0}>
 			<TopAttractionSectionWrapper
@@ -148,9 +155,9 @@ const TopAttractionSection = ({
 				<TopAttractionSectionContainer className='top-attracions-section-container'>
 					<FeedSectionHeader
 						title={pageHeading}
-						onScrollIntoView={onScrollIntoView}
 						headingType={'h2'}
 						newDesignSystem
+						onScrollIntoView={onScrollIntoView}
 					>
 						<Conditional
 							if={(updatedCollectionIds || []).length > 6}
@@ -171,6 +178,7 @@ const TopAttractionSection = ({
 												  })
 										}
 										text={strings.CMN_SEE_ALL}
+										onClick={handleSeeAllClick}
 									/>
 								</Conditional>
 								<NavigationButtons

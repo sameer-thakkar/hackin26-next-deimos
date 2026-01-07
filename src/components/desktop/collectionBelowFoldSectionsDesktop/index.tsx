@@ -215,20 +215,11 @@ const CollectionBelowFoldSectionsDesktop = (
 			<Conditional if={!!aboutPoiDescription}>
 				<LazyComponent placeHolderHeight='326px'>
 					<div className={aboutPoiStyles}>
-						<FeedSectionHeader
-							title={
-								poiName &&
-								strings.formatString(
-									strings.ABOUT_POI_NAME,
-									poiName,
-								)
-							}
-							headingType={'h2'}
-						/>
 						<AboutPoiSection
 							description={aboutPoiDescription!}
 							personaTags={personaAffinityTags}
 							quickInfoPoints={quickInfo}
+							poiName={poiName}
 						/>
 					</div>
 				</LazyComponent>

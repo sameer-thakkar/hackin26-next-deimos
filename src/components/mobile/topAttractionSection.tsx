@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React, { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
@@ -15,6 +15,7 @@ import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 
 import { ChevronRight } from 'Assets/svg/productCard';
 
+import { trackEvent } from 'Utils/analytics';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import {
@@ -28,6 +29,7 @@ import {
 
 import { fetchCollectionsByCityCode } from 'Thunks/collectionsList';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	CITY_PAGE_APIS_INITIAL_OFFSET,
 	GLOBAL_CITY_CODE,
@@ -178,6 +180,13 @@ const TopAttractionSection = ({
 	const pageHeading = getPageHeading();
 	const sectionIdentifier = createSanitisedIdentifer(pageHeading);
 
+	const handleSeeAllClick = useCallback(() => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CITY_PAGE.SEE_ALL_CLICKED,
+			[ANALYTICS_PROPERTIES.SECTION]: pageHeading,
+		});
+	}, [pageHeading]);
+
 	return (
 		<Conditional if={!collectionIds || updatedCollectionIds?.length > 0}>
 			<TopAttractionSectionWrapper
@@ -218,6 +227,7 @@ const TopAttractionSection = ({
 									passHref
 									className='view-all-link'
 									rel='noopener noreferrer'
+									onClick={handleSeeAllClick}
 								>
 									<div className='view-all-link-container'>
 										<LSpan className='view-all-link-text'>

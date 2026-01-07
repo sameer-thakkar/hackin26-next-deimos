@@ -106,8 +106,8 @@ const MustDoThingsSection = ({
 
 	const trackShowMoreClick = () => {
 		trackEvent({
-			eventName: ANALYTICS_EVENTS.CITY_PAGE.CTA_CLICKED,
-			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Expand',
+			eventName:
+				ANALYTICS_EVENTS.CITY_PAGE.SHOW_MORE_COLLECTIONS_CTA_CLICKED,
 			[ANALYTICS_PROPERTIES.SECTION]: sectionHeading,
 		});
 	};

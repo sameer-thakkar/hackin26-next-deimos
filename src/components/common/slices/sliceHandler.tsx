@@ -4,6 +4,9 @@ import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { trackEvent } from 'Utils/analytics';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { LFC_SLICE_TYPES } from 'Constants/constants';
 
 // Slices
@@ -41,6 +44,14 @@ const FaqRow = dynamic(
 		),
 );
 
+// Track accordion/tab expansion
+const trackInfoSectionExpanded = (sectionName: string) => {
+	trackEvent({
+		eventName: ANALYTICS_EVENTS.INFO_SECTION_EXPANDED,
+		[ANALYTICS_PROPERTIES.SECTION]: sectionName,
+	});
+};
+
 // @ts-expect-error TS(7006): Parameter 'slice' implicitly has an 'any' type.
 const getSlice = (slice, props = {}) => {
 	const { slice_type, primary, items, slices = {} } = slice;
@@ -57,6 +68,7 @@ const getSlice = (slice, props = {}) => {
 					heading={primary.title}
 					sliceProps={props}
 					description={primary.description}
+					onSectionExpanded={trackInfoSectionExpanded}
 				/>
 			);
 		case LFC_SLICE_TYPES.TAB:
@@ -67,6 +79,7 @@ const getSlice = (slice, props = {}) => {
 					// @ts-expect-error TS(2322): Type '{ slices: any; title: any; isDefault: boolea... Remove this comment to see the full error message
 					isDefault={primary.is_default === 'Yes'}
 					sliceProps={props}
+					onSectionExpanded={trackInfoSectionExpanded}
 				/>
 			);
 		case LFC_SLICE_TYPES.ACCORDION:
@@ -77,6 +90,7 @@ const getSlice = (slice, props = {}) => {
 					useSchema={primary.use_faq_schema}
 					isNested={isNested}
 					isTextBlock
+					onSectionExpanded={trackInfoSectionExpanded}
 				/>
 			);
 		case LFC_SLICE_TYPES.ACCORDION_ROW:
@@ -86,10 +100,17 @@ const getSlice = (slice, props = {}) => {
 					body={items}
 					heading={primary.heading}
 					isAccordionPanelOpen={isAccordionPanelOpen}
+					onSectionExpanded={trackInfoSectionExpanded}
 				/>
 			);
 		case LFC_SLICE_TYPES.FAQ_ROW:
-			return <FaqRow items={items} heading={primary.heading} />;
+			return (
+				<FaqRow
+					items={items}
+					heading={primary.heading}
+					onSectionExpanded={trackInfoSectionExpanded}
+				/>
+			);
 		default:
 			return null;
 	}

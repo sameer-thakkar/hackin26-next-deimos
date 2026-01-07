@@ -15,4 +15,5 @@ export type TReviewSectionProps = {
 			typeof reviewSectionStylesRecipe
 		>]: SystemStyleObject;
 	};
+	onScrollIntoView?: (ref: any) => void;
 };

@@ -46,6 +46,7 @@ import {
 	sendVariableToDataLayer,
 	storeLastVisitedCollection,
 	trackEvent,
+	trackSectionViews,
 } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getSectionContainerId } from 'Utils/cityUtils';
@@ -74,6 +75,7 @@ import { ECollectionType, type Videos } from 'ReduxTypes/collection';
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
+	COLLECTION_PAGE,
 	EXPERIMENT_NAMES,
 	PLATFORM_NAME,
 } from 'Constants/analytics';
@@ -625,6 +627,43 @@ const CollectionsPage = ({
 	const { displayName, cityCode: currentCityCode } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
+
+	// Tracking callbacks - memoized to prevent double-firing
+	const trackSimilarThingsView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.SIMILAR_THINGS_TO_DO,
+			),
+		[],
+	);
+
+	const trackBrowseByThemesView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.BROWSE_BY_THEMES,
+			),
+		[],
+	);
+
+	const trackReviewsView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.REVIEWS,
+			),
+		[],
+	);
+
+	const trackNearbyCitiesView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.NEARBY_CITIES,
+			),
+		[],
+	);
 
 	const pinnedCardsInfo =
 		collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.PINNED_CARDS] ||
@@ -1292,9 +1331,9 @@ const CollectionsPage = ({
 					<ProTipsSection tipsList={visitingTips} />
 				</LazyComponent>
 			</Conditional>
-
 			<LazyComponent>
 				<TopAttractionSection
+					onScrollIntoView={trackSimilarThingsView}
 					cityName={displayName}
 					lang={lang}
 					cityCode={currentCityCode}
@@ -1306,20 +1345,11 @@ const CollectionsPage = ({
 			<Conditional if={aboutPoiDescription}>
 				<LazyComponent>
 					<ExploreSectionContainer className='about-poi'>
-						<FeedSectionHeader
-							title={
-								poiName &&
-								strings.formatString(
-									strings.ABOUT_POI_NAME,
-									poiName,
-								)
-							}
-							headingType={'h2'}
-						/>
 						<AboutPoiSection
 							description={aboutPoiDescription}
 							personaTags={personaAffinityTags}
 							quickInfoPoints={quickInfo}
+							poiName={poiName}
 						/>
 					</ExploreSectionContainer>
 				</LazyComponent>
@@ -1391,6 +1421,7 @@ const CollectionsPage = ({
 			</Conditional>
 			<LazyComponent>
 				<ThingsToDoSection
+					onScrollIntoView={trackBrowseByThemesView}
 					cityDisplayName={displayName}
 					cityCode={currentCityCode}
 					lang={lang}
@@ -1405,6 +1436,7 @@ const CollectionsPage = ({
 					isMobile
 					lang={lang}
 					city={cityCode !== currentCityCode ? currentCityCode : null}
+					onScrollIntoView={trackReviewsView}
 				/>
 			</LazyComponent>
 			<Conditional if={slices && !poiInfo}>
@@ -1429,6 +1461,7 @@ const CollectionsPage = ({
 							isNearbyCities
 							showViewAll
 							showChevron
+							onScrollIntoView={trackNearbyCitiesView}
 						/>
 					</FeedSectionContainer>
 				</LazyComponent>

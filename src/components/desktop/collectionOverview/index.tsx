@@ -106,6 +106,7 @@ const CollectionOverview = ({
 								quickInfoPoints={quickInfo}
 								personaTags={personaAffinityTags}
 								isPopupItem={true}
+								showHeading={false}
 							/>
 						</Conditional>
 

@@ -6,6 +6,7 @@ export interface ICategoriesAndSubCategoriesProps {
 	isMobile?: boolean;
 	city?: string;
 	trackClick?: ({ name, rank }: { name: string; rank?: number }) => void;
+	onCategoryExpanded?: (categoryName: string) => void;
 	showRevampedCityPage?: boolean;
 	subcategoryContainerClassName?: string;
 }

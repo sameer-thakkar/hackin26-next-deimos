@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
@@ -302,6 +302,13 @@ const CitiesPageElements = ({
 		});
 	};
 
+	const handleTopExperiencesSeeAllClick = useCallback(() => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CITY_PAGE.SEE_ALL_CLICKED,
+			[ANALYTICS_PROPERTIES.SECTION]: topExperiencesHeading,
+		});
+	}, [topExperiencesHeading]);
+
 	return (
 		<CityPageContainer className='feed-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
@@ -350,6 +357,9 @@ const CitiesPageElements = ({
 										<ViewAllLink
 											href={toursHref}
 											to={toursLink}
+											onClick={
+												handleTopExperiencesSeeAllClick
+											}
 										/>
 										<NavigationButtons
 											showLeftArrow={
@@ -453,6 +463,10 @@ const CitiesPageElements = ({
 								city={cityDisplayName}
 								pageType={pageType}
 								posts={blogPosts}
+								onScrollIntoView={trackSectionViews(
+									ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+									CITY_PAGE.GET_INSPIRED,
+								)}
 							/>
 						</SectionContainer>
 					</LazyComponent>
@@ -473,12 +487,21 @@ const CitiesPageElements = ({
 						city={cityCode}
 						lang={lang}
 						isMobile={false}
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+							CITY_PAGE.REVIEWS,
+						)}
 					/>
 				</LazyComponent>
 				<SpaceBlock space={4} />
 				<div className='core-column-container'>
 					<LazyComponent>
-						<NearByCitiesCarousel />
+						<NearByCitiesCarousel
+							onScrollIntoView={trackSectionViews(
+								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+								CITY_PAGE.NEARBY_CITIES,
+							)}
+						/>
 					</LazyComponent>
 				</div>
 

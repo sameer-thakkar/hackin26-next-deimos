@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
@@ -7,8 +7,14 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { LightningIcon } from 'Assets/svg/tipsNotch';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
+import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	COLLECTION_PAGE,
+} from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -29,14 +35,25 @@ import TipsCard from './tipsCard';
 
 const Swiper = dynamic(() =>
 	import(
-		/* webpackChunkName: 'CustomSwiper' */ '@headout/espeon/components/common/CustomSwiper'
+		/* webpackChunkName: "CustomSwiper" */ '@headout/espeon/components/common/CustomSwiper'
 	).then(module => module.Swiper),
 );
-const Modal = dynamic(() => import('../modal'), { ssr: false });
-const NavigationButtons = dynamic(
-	() => import('Components/desktop/navigationButtons'),
+const Modal = dynamic(
+	() => import(/* webpackChunkName: "Modal" */ '../modal'),
+	{ ssr: false },
 );
-const PopUpSlide = dynamic(() => import('Components/mobile/popUpSlide'));
+const NavigationButtons = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "NavigationButtons" */ 'Components/desktop/navigationButtons'
+		),
+);
+const PopUpSlide = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "PopUpSlide" */ 'Components/mobile/popUpSlide'
+		),
+);
 
 type TProps = {
 	tipsList: { content: string }[];
@@ -53,11 +70,25 @@ const ProTipsSection = ({ tipsList }: TProps) => {
 		setModalOpenIndex(null);
 	};
 	const handleOpen = (index: number) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.POPUP_SHOWN,
+			[ANALYTICS_PROPERTIES.POPUP_TYPE]:
+				ANALYTICS_PROPERTIES.POPUP_VARIANT.PRO_TIP,
+		});
 		setModalOpen(true);
 		setModalOpenIndex(index);
 	};
 
 	const isMobile = !PlatformUtils.isDesktop();
+
+	const onScrollIntoView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.PRO_TIPS,
+			),
+		[],
+	);
 
 	const cardsList = tipsList.map(({ content }, index) => (
 		<TipsCard
@@ -76,6 +107,7 @@ const ProTipsSection = ({ tipsList }: TProps) => {
 					<FeedSectionHeader
 						title={strings.PRO_TIPS_TO_PICK}
 						headingType={'h2'}
+						onScrollIntoView={onScrollIntoView}
 					>
 						<Conditional if={!isMobile && cardsList.length > 3}>
 							<NavigationButtons

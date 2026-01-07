@@ -40,6 +40,7 @@ import {
 	getPinnedReviewsTrackingContext,
 	sendVariableToDataLayer,
 	trackEvent,
+	trackSectionViews,
 } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -1693,7 +1694,12 @@ class ProductPageElements extends ProductPageBase {
 						/>
 					</Conditional>
 					<FeedSectionContainer>
-						<NearByCitiesCarousel />
+						<NearByCitiesCarousel
+							onScrollIntoView={trackSectionViews(
+								ANALYTICS_EVENTS.PRODUCT_PAGE.SECTION_VIEWED,
+								PRODUCT_PAGE.NEARBY_CITIES,
+							)}
+						/>
 					</FeedSectionContainer>
 				</ProductPageWrapper>
 

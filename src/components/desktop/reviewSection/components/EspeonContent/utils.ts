@@ -150,9 +150,8 @@ export const createTrackingContext = ({
 	},
 	trustOverlay: {
 		onViewed: createTrackingHandler(
-			ANALYTICS_EVENTS.EXPERIENCE_PAGE_SECTION_VIEWED,
+			ANALYTICS_EVENTS.REVIEW_TRUST_BANNER_OPENED,
 			{
-				[ANALYTICS_PROPERTIES.SECTION]: 'Trust Banner',
 				...getExperiencePageEventCommonProperties(product),
 			},
 		),

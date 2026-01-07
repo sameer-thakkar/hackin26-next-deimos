@@ -16,7 +16,7 @@ import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 
-import { trackPageView } from 'Utils/analytics';
+import { trackPageView, trackSectionViews } from 'Utils/analytics';
 import { getProductListCatSubcatId } from 'Utils/categoryUtils';
 import type { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
@@ -48,7 +48,11 @@ import {
 	fetchProductListBySubCategoryId,
 } from 'Thunks/productList';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	GLOBAL_CATEGORY_PAGE,
+} from 'Constants/analytics';
 import {
 	CATEGORY_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
@@ -472,7 +476,13 @@ const GlobalCategoryPageElements = ({
 				<Conditional if={showNearbyCities}>
 					<LazyComponent>
 						<FeedSectionContainer>
-							<NearByCitiesCarousel />
+							<NearByCitiesCarousel
+								onScrollIntoView={trackSectionViews(
+									ANALYTICS_EVENTS.GLOBAL_CATEGORY_PAGE
+										.SECTION_VIEWED,
+									GLOBAL_CATEGORY_PAGE.NEARBY_CITIES,
+								)}
+							/>
 						</FeedSectionContainer>
 					</LazyComponent>
 				</Conditional>

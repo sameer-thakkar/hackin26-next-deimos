@@ -7,6 +7,9 @@ import LinkCTA from 'Components/common/linkCTA';
 
 import { LightningIcon, TipsNotch } from 'Assets/svg/tipsNotch';
 
+import { trackEvent } from 'Utils/analytics';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import { plusIconStyles, StyledTipsCard } from './styles';
@@ -24,11 +27,20 @@ const TipsCard = ({ content, onClickSeeMore, rank, index }: TipsCardProps) => {
 		setIsOverflowing(isOverflowing);
 	}, []);
 
+	const handleTipsCardClick = () => {
+		if (isOverflowing) {
+			onClickSeeMore?.(index);
+		}
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.ENTITY_CARD_CLICKED,
+			[ANALYTICS_PROPERTIES.CARD_TYPE]:
+				ANALYTICS_PROPERTIES.CARD_VARIANT.PRO_TIP,
+			[ANALYTICS_PROPERTIES.RANKING]: rank,
+		});
+	};
+
 	return (
-		<StyledTipsCard
-			className='tips-card'
-			onClick={isOverflowing ? () => onClickSeeMore?.(index) : () => {}}
-		>
+		<StyledTipsCard className='tips-card' onClick={handleTipsCardClick}>
 			<div className='card-body'>
 				<div className='notch-container'>
 					<TipsNotch className='notch' />

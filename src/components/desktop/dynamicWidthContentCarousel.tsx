@@ -7,7 +7,7 @@ import ArrowButtonList from 'Components/common/arrowButtonList';
 
 import { trackEvent } from 'Utils/analytics';
 
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 const BlurEffectStyle = css`
 	position: absolute;
@@ -82,6 +82,7 @@ interface Props {
 	isSubCategoryCarousel?: boolean;
 	scrollAllInView?: boolean;
 	trackMovement?: boolean;
+	section?: string;
 	innerWrapperProps?: object;
 }
 
@@ -92,6 +93,7 @@ const DynamicWidthContentCarousel = ({
 	isSubCategoryCarousel,
 	scrollAllInView,
 	trackMovement,
+	section,
 	innerWrapperProps,
 }: Props) => {
 	const target = useRef<HTMLUListElement>(null);
@@ -164,7 +166,8 @@ const DynamicWidthContentCarousel = ({
 		if (trackMovement) {
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
-				direction: 'Left',
+				[ANALYTICS_PROPERTIES.DIRECTION]: ANALYTICS_PROPERTIES.PREV,
+				...(section && { [ANALYTICS_PROPERTIES.SECTION]: section }),
 			});
 		}
 	};
@@ -190,7 +193,8 @@ const DynamicWidthContentCarousel = ({
 		if (trackMovement) {
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
-				direction: 'Right',
+				[ANALYTICS_PROPERTIES.DIRECTION]: ANALYTICS_PROPERTIES.NEXT,
+				...(section && { [ANALYTICS_PROPERTIES.SECTION]: section }),
 			});
 		}
 	};

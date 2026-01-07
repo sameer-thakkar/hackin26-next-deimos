@@ -48,13 +48,11 @@ export const HighlightCard = ({
 	media,
 	isPopupItem = false,
 	onClickSeeMore,
-	trackCardInView,
 }: THighlightProps) => {
 	const { url: imageUrl } = media;
 
 	const cardRef = useRef<HTMLDivElement | null>(null);
 	const [isOverflowing, setIsOverflowing] = useState(false);
-	const [isViewedEventTracked, setIsViewedEventTracked] = useState(false);
 
 	useEffect(() => {
 		const cardElement = cardRef.current;
@@ -71,14 +69,6 @@ export const HighlightCard = ({
 			debouncedFn.cancel();
 		};
 	}, [isIntersecting]);
-
-	useEffect(() => {
-		if (!trackCardInView) return;
-		if (isIntersecting && !isViewedEventTracked) {
-			trackCardInView(index);
-			setIsViewedEventTracked(true);
-		}
-	}, [isIntersecting, isViewedEventTracked]);
 
 	const cardClasses = classNames({
 		'carousel-card': true,

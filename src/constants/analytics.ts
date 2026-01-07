@@ -1,4 +1,6 @@
 export const ANALYTICS_PROPERTIES = {
+	PREV: 'Prev',
+	NEXT: 'Next',
 	NO_OF_TIME_SLOTS: 'Number Of Time Slots',
 	TGID: 'Tour Group ID',
 	TID: 'Tour ID',
@@ -20,6 +22,12 @@ export const ANALYTICS_PROPERTIES = {
 		ARRAY: 'Seat Array',
 		DISCOUNTED: 'Discounted Seat',
 		NUMBER_OF_PRICES: 'Number Of Prices',
+	},
+	CARD_VARIANT: {
+		PRO_TIP: 'Pro Tip',
+	},
+	POPUP_VARIANT: {
+		PRO_TIP: 'Pro Tip',
 	},
 	PAYMENT_TYPE: 'Payment Type',
 	PAYMENT_GATEWAY: 'Payment Gateway',
@@ -262,6 +270,7 @@ export const ANALYTICS_PROPERTIES = {
 };
 
 export const ANALYTICS_EVENTS = {
+	CITY_PAGE_SECTION_VIEWED: 'City Page Section Viewed',
 	CATEGORY_SORTED: 'Category Sorted',
 	SELECT_PAGE_POPUP_OPENED: 'Select Page Popup Opened',
 	SELECT_PAGE_POPUP_CLOSED: 'Select Page Popup Closed',
@@ -280,6 +289,8 @@ export const ANALYTICS_EVENTS = {
 	EXPERIENCE_CARD_VIEWED: 'Experience Card Viewed',
 	EXPERIENCE_CARD_CLICKED: 'Experience Card Clicked',
 	CATEGORY_TAB_CLICKED: 'Category Tab Clicked',
+	INFO_SECTION_EXPANDED: 'Info Section Expanded',
+	POPUP_SHOWN: 'Popup Shown',
 	CHECKOUT_PAGE: {
 		PRICE_CHANGE_BANNER_CLOSED: 'Price Change Banner Closed',
 		POPUP_CTA_CLICKED: 'Checkout Page Popup CTA Clicked',
@@ -301,11 +312,23 @@ export const ANALYTICS_EVENTS = {
 		BANNER_CLICKED: 'Home Page ProductBanner Clicked',
 		CTA_CLICKED: 'Home Page CTA Clicked',
 	},
+	PRODUCT_PAGE: {
+		SECTION_VIEWED: 'Product Page Section Viewed',
+	},
 	CITY_PAGE: {
 		SECTION_VIEWED: 'City Page Section Viewed',
 		BANNER_CLICKED: 'City Page ProductBanner Clicked',
 		CTA_CLICKED: 'City Page CTA Clicked',
 		SEE_ALL_CITIES_CLICKED: 'See All Cities Clicked',
+		CHEVRON_CLICKED: 'Chevron Clicked',
+		SEE_ALL_CLICKED: 'See All Clicked',
+		SHOW_MORE_COLLECTIONS_CTA_CLICKED: 'See More Collections CTA Clicked',
+		INFO_SECTION_EXPANDED: 'Info Section Expanded',
+		CATEGORY_TABS: 'City Page Category Tabs',
+		NEARBY_CITIES_VIEWED: 'City PageNearby Cities Viewed',
+	},
+	GLOBAL_CATEGORY_PAGE: {
+		SECTION_VIEWED: 'Global Category Page Section Viewed',
 	},
 	SEARCH: {
 		STARTED: 'Search Started',
@@ -401,6 +424,7 @@ export const ANALYTICS_EVENTS = {
 		COLLECTION_CARD_CLICKED: 'Collection Card Clicked',
 	},
 	COLLECTION_PAGE_SECTION_VIEWED: 'Collection Page Section Viewed',
+	ENTITY_CARD_CLICKED: 'Entity Card Clicked',
 	IMAGE_GALLERY: {
 		OPENED: 'Image Gallery Opened',
 		CLOSED: 'Image Gallery Closed',
@@ -427,6 +451,7 @@ export const ANALYTICS_EVENTS = {
 		BLOG_CARD_VIEWED: 'Blog Card Viewed',
 	},
 	CATEGORY_SUBCATEGORY_PAGE: {
+		SECTION_VIEWED: 'Category Subcategory Page Section Viewed',
 		TAB_CLICKED: 'Category Page Tab Clicked',
 		COLLECTION_CARD_IMAGE_EXPANDED: 'Card Image Expanded',
 		COLLECTION_CARD_DESCRIPTION_EXPANDED: 'Card Description Expanded',
@@ -437,7 +462,7 @@ export const ANALYTICS_EVENTS = {
 		COLLECTION_CARD_IMAGE_VIEWED: 'Card Image Viewed',
 	},
 	PAGINATION_CLICKED: 'Pagination Clicked',
-	HIGHILIGHTS_CARD_EXPANDED: 'Highlights Card Expanded',
+	HIGHLIGHTS_CARD_EXPANDED: 'Highlights Card Expanded',
 	VARIANT_CARD_CTA_CLICKED: 'Variant Card CTA Clicked',
 	ITINERARY: {
 		VIEW_ITINERARY_CLICKED: 'View Itinerary Clicked',
@@ -484,7 +509,7 @@ export const ANALYTICS_EVENTS = {
 	SEE_ALL_EXPERIENCES_CTA_VIEWED: 'See All Experiences CTA Viewed',
 	SEE_ALL_COLLECTIONS_CTA_VIEWED: 'See All Collections CTA Viewed',
 	SEE_ALL_COLLECTIONS_CTA_CLICKED: 'See All Collections CTA Clicked',
-	SEE_MORE_COLLECTIONS_CTA_CLICKED: 'See More Collections CTA Clicked',
+	SHOW_MORE_COLLECTIONS_CTA_CLICKED: 'See More Collections CTA Clicked',
 	SEE_MORE_COLLECTIONS_CTA_VIEWED: 'See More Collections CTA Viewed',
 	COLLECTION_EXPERIENCE_LIST_SCROLLED: 'Collection Experience List Scrolled',
 	EXPERIENCE_LIST_EXPANDED: 'Experience List Expanded',
@@ -536,6 +561,7 @@ export const ANALYTICS_EVENTS = {
 	REVIEW_STORY_NAVIGATION: 'Review Story Navigation',
 	REVIEW_STORY_CLOSED: 'Review Story Closed',
 	REVIEW_TRUST_BANNER_CLICKED: 'Review Trust Banner Clicked',
+	REVIEW_TRUST_BANNER_OPENED: 'Review Trust Banner Opened',
 	REVIEW_TRUST_BANNER_CLOSED: 'Review Trust Banner Closed',
 	GUEST_SNAPHOSTS_CLICKED: 'Guest Snapshots Clicked',
 	READ_MORE_CLICKED: 'Read More Clicked',
@@ -614,6 +640,8 @@ export const CITY_PAGE = {
 	CITY_VERTICAL_PRODUCT_FEED: 'City Vertical Product Feed',
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 	DROPS_BANNER: 'Drops Banner',
+	GET_INSPIRED: 'Get Inspired',
+	REVIEWS: 'Reviews',
 };
 
 export const PRODUCT_PAGE = {
@@ -633,6 +661,7 @@ export const PRODUCT_PAGE = {
 	PP_HEADING_ADD_INFO: 'Additional information',
 	PP_OPERATING_HOURS: 'Operating hours',
 	PP_HEADING_MEETING_POINT: 'Location',
+	NEARBY_CITIES: 'Nearby Cities',
 };
 
 export const COLLECTION_PAGE = {
@@ -660,6 +689,13 @@ export const COLLECTION_PAGE = {
 	REVIEWS: 'Reviews',
 	FLOATING_ACTION_BUTTON: 'Sticky Action Button',
 	TOP_SHOWS: 'Top Shows',
+	BROWSE_BY_THEMES: 'Browse By Themes',
+	NEARBY_CITIES: 'Nearby Cities',
+	PRO_TIPS: 'Pro Tips',
+	SIMILAR_THINGS_TO_DO: 'Similar Things To Do',
+};
+
+export const GLOBAL_CATEGORY_PAGE = {
 	NEARBY_CITIES: 'Nearby Cities',
 };
 

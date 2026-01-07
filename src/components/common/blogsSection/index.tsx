@@ -17,6 +17,7 @@ import {
 import Conditional from 'Components/common/conditional';
 import type { CarouselRefActions } from 'Components/common/lateralCarousel';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import PlatformUtils from 'Utils/platformUtils';
@@ -33,14 +34,20 @@ import { strings } from 'Constants/strings';
 const BlogGuideCard = dynamic(
 	() =>
 		import(
-			/*webpackChunkName: 'BlogGuideCard' */ 'Components/common/blogGuideCard'
+			/* webpackChunkName: "BlogGuideCard" */ 'Components/common/blogGuideCard'
 		),
 );
 const LateralCarousel = dynamic(
-	() => import('Components/common/lateralCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: "LateralCarousel" */ 'Components/common/lateralCarousel'
+		),
 );
 const NavigationButtons = dynamic(
-	() => import('Components/desktop/navigationButtons'),
+	() =>
+		import(
+			/* webpackChunkName: "NavigationButtons" */ 'Components/desktop/navigationButtons'
+		),
 );
 
 const BlogsSection = ({
@@ -49,6 +56,7 @@ const BlogsSection = ({
 	city,
 	collectionId,
 	tofuVariant = false,
+	onScrollIntoView,
 }: TBlogsSectionProps): JSX.Element => {
 	const isDesktop = PlatformUtils.isDesktop();
 
@@ -301,9 +309,11 @@ const BlogsSection = ({
 				tofuVariant={tofuVariant}
 				className='blogs-section-title'
 			>
-				<SectionHeading className='section-heading'>
-					{getSectionHeading()}
-				</SectionHeading>
+				<TrackScrollIntoView callback={onScrollIntoView}>
+					<SectionHeading className='core-section-header-container section-heading'>
+						{getSectionHeading()}
+					</SectionHeading>
+				</TrackScrollIntoView>
 				<Conditional if={totalBlogsInCarousel > 4}>
 					<NavigationButtons
 						showLeftArrow={showLeftArrow}

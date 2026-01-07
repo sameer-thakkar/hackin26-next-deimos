@@ -12,4 +12,5 @@ export interface TBlogsSectionProps {
 	collectionId?: number;
 	city?: string;
 	tofuVariant?: boolean;
+	onScrollIntoView?: (ref: any) => void;
 }

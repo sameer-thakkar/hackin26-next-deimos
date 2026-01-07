@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
@@ -11,6 +12,7 @@ import {
 } from 'Components/mobile/collectionBelowFoldSectionsMobile/styles';
 import type { TCollectionBelowFoldSectionsMobileProps } from 'Components/mobile/collectionBelowFoldSectionsMobile/types';
 
+import { trackSectionViews } from 'Utils/analytics';
 import {
 	getAboutSectionPoiInfo,
 	getBreadcrumbsForCollectionPage,
@@ -28,6 +30,7 @@ import {
 
 import type { TPOIObj } from 'ReduxTypes/generics';
 
+import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 const BlogsSection = dynamic(
@@ -209,6 +212,15 @@ const CollectionBelowFoldSectionsMobile = (
 			type: 'breadCrumbContainer',
 		});
 
+	const trackSimilarThingsView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.SIMILAR_THINGS_TO_DO,
+			),
+		[],
+	);
+
 	return (
 		<>
 			<Conditional if={visitingTips?.length >= 1}>
@@ -220,20 +232,11 @@ const CollectionBelowFoldSectionsMobile = (
 			<Conditional if={aboutPoiDescription}>
 				<LazyComponent placeHolderHeight='616px'>
 					<div className={aboutPoiStyles}>
-						<FeedSectionHeader
-							title={
-								poiName &&
-								strings.formatString(
-									strings.ABOUT_POI_NAME,
-									poiName,
-								)
-							}
-							headingType={'h2'}
-						/>
 						<AboutPoiSection
 							description={aboutPoiDescription!}
 							personaTags={personaAffinityTags}
 							quickInfoPoints={quickInfo}
+							poiName={poiName}
 						/>
 					</div>
 				</LazyComponent>
@@ -322,6 +325,7 @@ const CollectionBelowFoldSectionsMobile = (
 						useSimilarCollections={
 							consumer === 'entertainmentCollection'
 						}
+						onScrollIntoView={trackSimilarThingsView}
 					/>
 				</div>
 			</LazyComponent>

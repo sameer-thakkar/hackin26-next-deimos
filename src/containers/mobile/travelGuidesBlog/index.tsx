@@ -2,16 +2,21 @@ import { BlogCardCarousel } from '@headout/espeon/components/BlogCardCarousel';
 
 import { trackEvent } from 'Utils/analytics';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	CITY_PAGE,
+} from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import type { TTravelGuidesBlogProps } from './types';
 
 const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
 	const handleSectionViewed = () => {
+		// Track as City Page Section Viewed for Get Inspired section
 		trackEvent({
-			eventName: ANALYTICS_EVENTS.VERTICAL_LIST_INSERT_VIEWED,
-			[ANALYTICS_PROPERTIES.SECTION]: strings.TIPS_TRICKS_AND_MORE,
+			eventName: ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+			[ANALYTICS_PROPERTIES.SECTION]: CITY_PAGE.GET_INSPIRED,
 			[ANALYTICS_PROPERTIES.RANKING]: Math.floor(index / 4),
 			[ANALYTICS_PROPERTIES.INSERT_TYPE]: 'Blogs',
 		});
