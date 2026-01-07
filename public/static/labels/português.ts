@@ -1144,8 +1144,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	FT_HELP_CENTER: 'Central de atendimento',
 	/* Section-1 */
 
-	FT_CHAT: 'Fale conosco',
-	FT_CALL: 'Fale conosco',
+	FT_CHAT: 'Fale conosco pelo chat',
+	FT_CALL: 'Fale conosco por telefone',
 	FT_CALL_US_DISCLAIMER: {
 		HEADING: 'Para obter suporte mais rápido sobre uma reserva:',
 		SUBTEXT1:
