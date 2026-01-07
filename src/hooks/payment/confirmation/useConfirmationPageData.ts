@@ -35,6 +35,7 @@ export const useConfirmationPageData = (): TConfirmationPageData => {
 	const [skipAnimation, setSkipAnimation] = useState<boolean>(false);
 	const [isLoading, setIsLoading] = useState<boolean>(true);
 	const [amount, setAmount] = useState<number | undefined>(undefined);
+	const [tgid, setTgid] = useState<string>('');
 
 	// Track if component is mounted to prevent state updates after unmount
 	const isMountedRef = useRef(true);
@@ -125,6 +126,7 @@ export const useConfirmationPageData = (): TConfirmationPageData => {
 								);
 								setSkipAnimation(shouldSkipAnimation);
 								setAmount(pricePayable);
+								setTgid(tgidFromItinerary);
 							},
 						}),
 					);
@@ -156,6 +158,7 @@ export const useConfirmationPageData = (): TConfirmationPageData => {
 		skipAnimation,
 		isLoading,
 		amount,
+		tgid,
 	};
 };
 

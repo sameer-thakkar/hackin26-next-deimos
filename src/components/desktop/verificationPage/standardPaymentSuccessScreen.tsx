@@ -29,6 +29,7 @@ const StandardPaymentSuccessScreenComponent = ({
 	paymentMethod,
 	skipAnimation = false,
 	amount,
+	tgid = '',
 }: AnimationComponentProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [colorCombination, setColorCombination] =
@@ -40,6 +41,7 @@ const StandardPaymentSuccessScreenComponent = ({
 		paymentType: paymentMethod,
 		skipAnimation,
 		amount,
+		tgid,
 	});
 
 	// Play success audio after 10650ms

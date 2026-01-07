@@ -36,6 +36,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	COOKIE,
 	customEvents,
+	ENABLE_PAYMENT_VERIFICATION_FLOW_FULL_SCALE,
 	ERROR_LOG_TAGS,
 	GOOGLE_PAY,
 	HEADOUT_DOMAIN,
@@ -684,6 +685,9 @@ export const isPaymentVerificationFlowEnabled = ({
 	if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
 		return false;
 	}
+
+	// If full scale is enabled, return true for all cases
+	if (ENABLE_PAYMENT_VERIFICATION_FLOW_FULL_SCALE) return true;
 
 	return NEW_PAYMENT_VERIFICATION_FLOW_ENABLED_TGIDS.includes(String(tgid));
 };

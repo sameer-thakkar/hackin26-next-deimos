@@ -21,6 +21,7 @@ const HeadoutPaymentConfirmationCardComponent = ({
 	paymentMethod,
 	skipAnimation = false,
 	amount,
+	tgid = '',
 }: AnimationComponentProps) => {
 	const containerRef = useRef(null);
 
@@ -30,6 +31,7 @@ const HeadoutPaymentConfirmationCardComponent = ({
 		paymentType: paymentMethod,
 		skipAnimation,
 		amount,
+		tgid,
 	});
 
 	// Play success audio with delay

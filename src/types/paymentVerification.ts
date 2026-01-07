@@ -80,4 +80,5 @@ export type TConfirmationPageData = Pick<
 > & {
 	isLoading: boolean;
 	amount: number | undefined;
+	tgid: string;
 };

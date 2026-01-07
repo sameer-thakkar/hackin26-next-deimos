@@ -9,6 +9,7 @@ interface UseAnimationLoaderTimerProps {
 	paymentType: TPaymentMethod | undefined;
 	skipAnimation?: boolean;
 	amount: number | undefined;
+	tgid?: string;
 }
 
 /**
@@ -26,6 +27,7 @@ export const useAnimationLoaderTimer = ({
 	paymentType,
 	skipAnimation = false,
 	amount,
+	tgid,
 }: UseAnimationLoaderTimerProps) => {
 	const visibilityStartTimeRef = useRef<number | null>(null);
 	const totalVisibleTimeRef = useRef<number>(0);
@@ -44,6 +46,7 @@ export const useAnimationLoaderTimer = ({
 				'Load Time': Math.round(totalVisibleTimeRef.current),
 				'Payment Type': paymentType || 'Unknown',
 				Amount: amount,
+				'Tour Group ID': tgid || 'Unknown',
 			});
 		}
 	};
@@ -111,5 +114,5 @@ export const useAnimationLoaderTimer = ({
 			// Send event on unmount if not already sent
 			trackAnimationLoaderEvent();
 		};
-	}, [ref, paymentType, skipAnimation, amount]);
+	}, [ref, paymentType, skipAnimation, amount, tgid]);
 };

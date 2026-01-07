@@ -13,6 +13,7 @@ export interface AnimationComponentProps {
 	paymentMethod?: TPaymentMethod;
 	skipAnimation?: boolean;
 	amount: number | undefined;
+	tgid?: string;
 }
 
 interface PaymentSuccessConfig {

@@ -20,16 +20,14 @@ import type { AnimationComponentProps } from './utils';
  *
  * Used for Microbrand flow with the following payment methods:
  * - Apple Pay
- * - PayPal
- * - PayPal Pay Later
- *
- *
+ * - Revolut Pay
  * Total animation duration: [9.75s + 2s = 11.75s]
  */
 const WalletPaymentSuccessScreenComponent = ({
 	paymentMethod,
 	skipAnimation = false,
 	amount,
+	tgid = '',
 }: AnimationComponentProps) => {
 	const containerRef = useRef(null);
 	const [colorCombination, setColorCombination] =
@@ -41,6 +39,7 @@ const WalletPaymentSuccessScreenComponent = ({
 		paymentType: paymentMethod,
 		skipAnimation,
 		amount,
+		tgid,
 	});
 
 	// Play success audio with delay

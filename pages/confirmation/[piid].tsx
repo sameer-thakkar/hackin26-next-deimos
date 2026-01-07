@@ -141,7 +141,7 @@ const ConfirmationPage = () => {
 	const isFromMBs =
 		isWhitelabelledHost({ host }) || (host ?? '').startsWith('book.');
 
-	const { paymentMethod, skipAnimation, isLoading, amount } =
+	const { paymentMethod, skipAnimation, isLoading, amount, tgid } =
 		useConfirmationPageData();
 
 	useEffect(() => {
@@ -193,6 +193,7 @@ const ConfirmationPage = () => {
 			isFromMBs={isFromMBs}
 			skipAnimation={skipAnimation}
 			amount={amount}
+			tgid={tgid}
 		>
 			<ConfirmationPageWrapper>
 				<Head>

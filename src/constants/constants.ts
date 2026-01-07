@@ -3306,6 +3306,13 @@ export enum POST_PAYMENT_REDIRECTION_TYPE {
 }
 
 /**
+ * Flag to enable payment verification flow for 100% of cases
+ * When true, all bookings will use the new verification flow (except excluded payment methods)
+ * When false, only TGIDs in NEW_PAYMENT_VERIFICATION_FLOW_ENABLED_TGIDS will use the flow
+ */
+export const ENABLE_PAYMENT_VERIFICATION_FLOW_FULL_SCALE: boolean = true;
+
+/**
  * TGIDs for which the new payment verification flow is enabled
  * This allows redirecting to /payment/verification page instead of direct confirmation
  */
