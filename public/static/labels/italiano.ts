@@ -475,6 +475,7 @@ export const IT = {
 		KM: 'km',
 		MIN: 'min.',
 		BY: 'in',
+		AT: 'alle',
 	},
 
 	BPOC_STATUS: {

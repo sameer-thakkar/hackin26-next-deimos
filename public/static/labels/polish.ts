@@ -277,6 +277,7 @@ export const PL = {
 		KM: 'km',
 		MIN: 'min',
 		BY: 'środkiem transportu:',
+		AT: 'o',
 	},
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:

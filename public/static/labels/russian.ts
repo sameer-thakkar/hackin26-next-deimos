@@ -281,6 +281,7 @@ export const RU = {
 		KM: 'км',
 		MIN: 'мин.',
 		BY: 'на',
+		AT: 'в',
 	},
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:

@@ -393,6 +393,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		KM: 'km',
 		MIN: 'min.',
 		BY: 'per',
+		AT: 'om',
 	},
 
 	/* ************** Checkout Page ******************* */

@@ -452,6 +452,7 @@ export const DE = {
 		KM: 'km',
 		MIN: 'Min.',
 		BY: ':',
+		AT: 'um',
 	},
 
 	/* ************** Checkout Page ******************* */

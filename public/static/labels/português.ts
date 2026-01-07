@@ -496,6 +496,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		KM: 'km',
 		MIN: 'min',
 		BY: 'em',
+		AT: 'às',
 	},
 
 	/* ************** Checkout Page ******************* */

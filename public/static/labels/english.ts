@@ -359,6 +359,7 @@ export const LABELS = {
 		KM: 'km',
 		MIN: 'min',
 		BY: 'by',
+		AT: 'at',
 	},
 
 	COOKIE_CONSENT: {

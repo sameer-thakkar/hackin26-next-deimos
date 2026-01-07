@@ -551,6 +551,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		KM: 'km',
 		MIN: 'min',
 		BY: 'en',
+		AT: 'à',
 	},
 
 	/* ************** Checkout Page ******************* */

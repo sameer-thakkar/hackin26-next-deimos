@@ -504,6 +504,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		KM: 'km',
 		MIN: 'min',
 		BY: 'en',
+		AT: 'a las',
 	},
 
 	/* ************** Checkout Page ******************* */
