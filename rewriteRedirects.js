@@ -242,9 +242,9 @@ const externalRewrites = [
 	},
 	//disneyland
 	{
-		source: '/disneylandparis/',
+		source: '/disneylandparis/:path*',
 		destination:
-			'https://headout.framer.website/partnership/disneyland-paris',
+			'https://headout.framer.website/partnership/disneyland-paris/:path*',
 	},
 	{
 		source: '/newsroom/',
