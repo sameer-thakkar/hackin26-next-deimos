@@ -280,7 +280,7 @@ export const verificationPageKeyframeTokens = defineKeyframes({
 	...globalExperiencesIconFlip,
 	...starRatingIconFlip,
 	...starRatingIconSlideDown,
-	starRatingIconMergeToCenter,
+	...starRatingIconMergeToCenter,
 	successIconScaleUpFadeIn,
 	successIconScaleDownFadeOut,
 	upcomingExperienceMessageTextSlideUpFadeIn,

@@ -139,12 +139,12 @@ export const poweredByTextSlideDownAndScaleDown = {
 export const poweredByTextMoveUpFadeOut = {
 	'0%': {
 		transform: 'scale(0.75)',
-		top: 'calc(100dvh - 60dvh)',
+		top: 'calc(100dvh - 55dvh - 12px)',
 		opacity: 1,
 	},
 	'100%': {
 		transform: 'scale(0.75) translateY(-20px)',
-		top: 'calc(100dvh - 60dvh)',
+		top: 'calc(100dvh - 55dvh - 12px)',
 		opacity: 0,
 	},
 };
@@ -266,11 +266,11 @@ export const trustedByTextSlideUpFadeIn = {
  */
 export const trustedByTextScaleDownFadeOut = {
 	'0%': {
-		transform: 'scale(1)',
+		transform: 'scale(1) translateY(-10px)',
 		opacity: 1,
 	},
 	'100%': {
-		transform: 'scale(0.5)',
+		transform: 'scale(0.5) translateY(-10px)',
 		opacity: 0,
 	},
 };

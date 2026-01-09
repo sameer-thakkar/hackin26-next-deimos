@@ -133,11 +133,11 @@ export const starRatingIconSlideUpAnimation = css({
 	position: 'absolute',
 	opacity: 0,
 	animation:
-		'starRatingIconFlipForDesktop 250ms cubic-bezier(0.7, 0, 0.3, 1) 7400ms forwards, starRatingIconSlideDownForDesktop 3000ms cubic-bezier(0.7, 0, 0.3, 1) 7650ms forwards, starRatingIconMergeToCenter 600ms cubic-bezier(0.7, 0, 0.3, 1) 10650ms forwards',
+		'starRatingIconFlipForDesktop 250ms cubic-bezier(0.7, 0, 0.3, 1) 7400ms forwards, starRatingIconSlideDownForDesktop 3000ms cubic-bezier(0.7, 0, 0.3, 1) 7650ms forwards, starRatingIconMergeToCenterForDesktop 600ms cubic-bezier(0.7, 0, 0.3, 1) 10650ms forwards',
 
 	'@media (max-width: 768px)': {
 		animation:
-			'starRatingIconFlipForMobile 250ms cubic-bezier(0.7, 0, 0.3, 1) 7400ms forwards, starRatingIconSlideDownForMobile 3000ms cubic-bezier(0.7, 0, 0.3, 1) 7650ms forwards, starRatingIconMergeToCenter 600ms cubic-bezier(0.7, 0, 0.3, 1) 10650ms forwards',
+			'starRatingIconFlipForMobile 250ms cubic-bezier(0.7, 0, 0.3, 1) 7400ms forwards, starRatingIconSlideDownForMobile 3000ms cubic-bezier(0.7, 0, 0.3, 1) 7650ms forwards, starRatingIconMergeToCenterForMobile 600ms cubic-bezier(0.7, 0, 0.3, 1) 10650ms forwards',
 	},
 });
 
@@ -267,11 +267,14 @@ export const walletPaymentTravelDestinationsIconMergeToCenter = {
 		opacity: 1,
 		transform: 'rotateY(0deg)',
 	},
+	'30%': {
+		opacity: 0.2,
+	},
 	'60%': {
 		top: 'calc(50% + 15px)',
 		left: 'calc(50% - 24px)',
 		transform: 'translate(-50%, -50%) rotateY(90deg)',
-		opacity: 0.5,
+		opacity: 0.2,
 	},
 	'100%': {
 		top: '0',
@@ -288,11 +291,14 @@ export const walletPaymentTravelDestinationsIconMergeToCenterForMobile = {
 		opacity: 1,
 		transform: 'rotateY(0deg)',
 	},
+	'30%': {
+		opacity: 0.2,
+	},
 	'60%': {
 		top: 'calc(50% + 15px)',
 		left: 'calc(50% - 24px)',
 		transform: 'translate(-50%, -50%) rotateY(90deg)',
-		opacity: 0.5,
+		opacity: 0.2,
 	},
 	'100%': {
 		top: '0',
@@ -512,11 +518,14 @@ export const walletPaymentLandmarkBuildingsIconMergeToCenter = {
 		opacity: 1,
 		transform: 'rotateY(0deg)',
 	},
+	'30%': {
+		opacity: 0.2,
+	},
 	'60%': {
 		bottom: 'calc(50% - 15px)',
 		left: 'calc(50% - 10px)',
 		transform: 'translate(-50%, 50%) rotateY(90deg)',
-		opacity: 1,
+		opacity: 0.2,
 	},
 	'100%': {
 		bottom: '50%',
@@ -785,11 +794,14 @@ export const walletPaymentGlobalExperiencesIconMergeToCenter = {
 		right: '15px',
 		opacity: 1,
 	},
+	'30%': {
+		opacity: 0.2,
+	},
 	'60%': {
 		bottom: 'calc(50% - 25px)',
 		right: 'calc(50% - 10px)',
 		transform: 'translate(50%, 50%) rotateY(90deg)',
-		opacity: 1,
+		opacity: 0.2,
 	},
 	'100%': {
 		bottom: '50%',
@@ -918,7 +930,21 @@ export const starRatingIconSlideDown = {
 	starRatingIconSlideDownForMobile,
 };
 
-export const starRatingIconMergeToCenter = {
+export const starRatingIconMergeToCenterForDesktop = {
+	'0%': {
+		bottom: '70px',
+		right: '-15px',
+		opacity: 1,
+	},
+	'100%': {
+		bottom: '50%',
+		right: '50%',
+		transform: 'translate(50%, 50%)',
+		opacity: 0,
+	},
+};
+
+export const starRatingIconMergeToCenterForMobile = {
 	'0%': {
 		bottom: '55px',
 		right: '10px',
@@ -930,4 +956,9 @@ export const starRatingIconMergeToCenter = {
 		transform: 'translate(50%, 50%)',
 		opacity: 0,
 	},
+};
+
+export const starRatingIconMergeToCenter = {
+	starRatingIconMergeToCenterForDesktop,
+	starRatingIconMergeToCenterForMobile,
 };
