@@ -133,10 +133,15 @@ const SingleTypePaxSelector = ({
 			...selectionMap,
 			[defaultPaxType]: paxNum,
 		};
+		const updatedBooking = {
+			...booking,
+			selectionMap: updatedSelectionMap,
+		};
 		onPeopleChange({
 			id,
 			pricing,
 			people: { selectionMap: updatedSelectionMap, groupSize },
+			booking: updatedBooking,
 		});
 		dispatch(setBookingTourId({ id, tourId: null }));
 		dispatch(setBookingVariantId({ id, variantId: null }));

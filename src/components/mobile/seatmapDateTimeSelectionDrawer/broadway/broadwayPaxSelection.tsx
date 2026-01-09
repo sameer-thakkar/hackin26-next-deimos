@@ -94,14 +94,14 @@ export const BroadwayPaxSelection = ({
 	);
 	const product = useSelector((state: any) => getProduct(state, id));
 
-	const onPeopleChange = ({ id, pricing, people }: any) => {
+	const onPeopleChange = ({ id, pricing, people, booking }: any) => {
 		dispatch(setBookingPeople({ id, pricing, people }));
 		if (routeToSelectScreen) {
 			routeToBookingFlow(
 				id,
 				booking,
 				{
-					lang: lang,
+					lang,
 				},
 				false,
 				product,
