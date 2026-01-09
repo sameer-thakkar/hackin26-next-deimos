@@ -432,6 +432,7 @@ export const COOKIE = {
 	MIXPANEL_REPLAY: 'mixpanel-replay',
 	IS_LOGGED_IN: 'is-logged-in',
 	EXPERIMENT_ID: 'headout-exp-id',
+	ZERO_DOLLAR_BOOKING: 'zero-dollar-booking',
 };
 
 export const PROMOTION_TYPES = {

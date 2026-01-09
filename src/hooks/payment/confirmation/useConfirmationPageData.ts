@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
+import Cookies from 'js-cookie';
 import type {
 	TConfirmationPageData,
 	TItineraryDetails,
@@ -17,7 +18,7 @@ import { fetchItineraryDetails } from 'Thunks/itinerary';
 import { fetchProductFeatureFlags } from 'Thunks/product';
 import { changePage } from 'Actions/page';
 
-import { LOG_LEVELS, PAGE_TYPE } from 'Constants/constants';
+import { COOKIE, LOG_LEVELS, PAGE_TYPE } from 'Constants/constants';
 
 import { extractItineraryData } from './itineraryUtils';
 
@@ -96,10 +97,8 @@ export const useConfirmationPageData = (): TConfirmationPageData => {
 									extractedData.pricePayableClientCurrencyAmount;
 
 								const isZeroDollarBooking =
-									(pricePayable === undefined ||
-										pricePayable === 0.0 ||
-										pricePayable === 0) &&
-									!paymentMethodFromItinerary;
+									Cookies.get(COOKIE.ZERO_DOLLAR_BOOKING) ===
+										piid && !paymentMethodFromItinerary;
 
 								// Default to skipping animation
 								let shouldSkipAnimation = true;
