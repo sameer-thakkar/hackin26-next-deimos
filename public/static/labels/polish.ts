@@ -2562,55 +2562,56 @@ export const PL = {
 			},
 		],
 		FAQ: {
-			TITLE: 'Frequently asked questions',
+			TITLE: 'Często zadawane pytania',
 			ITEMS: [
 				{
 					ID: 'promise-include',
 					QUESTION:
-						'Are all bookings covered by the Headout Promise?',
+						'Czy wszystkie rezerwacje są objęte Headout Promise?',
 					SECTIONS: [
 						{
 							DESCRIPTION:
-								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
+								'Tak. Każda rezerwacja dokonana na naszej stronie internetowej i w aplikacji jest automatycznie objęta Headout Promise. Nie trzeba nic dodatkowo kupować ani wybierać',
 							LinkText:
-								'Please refer to the Terms of Use for more details',
+								'Aby uzyskać więcej informacji, prosimy zapoznać się z Warunkami korzystania',
 						},
 					],
 					DEFAULT_EXPANDED: true,
 				},
 				{
 					ID: 'protected-against',
-					QUESTION: "What's guaranteed under the Headout Promise?",
+					QUESTION: 'Co jest gwarantowane w ramach Headout Promise?',
 					SECTIONS: [
 						{
-							TITLE: 'Experience guarantee',
+							TITLE: 'Gwarancja dotycząca biletów',
 							DESCRIPTION:
-								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+								'Obejmuje nieprawidłowe, opóźnione lub niedziałające bilety spowodowane błędem Headout. Nie obejmuje błędnie wybranych przez użytkownika opcji ani awarii systemu.',
 						},
 						{
-							TITLE: 'Ticket guarantee',
+							TITLE: 'Gwarancja wycieczek',
 							DESCRIPTION:
-								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+								'Obejmuje nieoczekiwane zamknięcie obiektu, odwołanie przez partnera, nieobecność przewodników lub brak kluczowych elementów w rezerwacji. Nie obejmuje anulowania rezerwacji przez użytkownika, opóźnionego przybycia, kwestii związanych z pogodą lub tłumem, ani subiektywnych oczekiwań.',
 						},
 						{
-							TITLE: 'Support guarantee',
+							TITLE: 'Gwarancja wsparcia',
 							DESCRIPTION:
-								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+								'Dostęp 24/7 do naszego zespołu w celu uzyskania pomocy przed wycieczką, w trakcie i po niej. Zapewniamy pomoc w wielu językach. Aby uzyskać więcej informacji, prosimy zapoznać się z poniższymi Warunkami korzystania',
 						},
 					],
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'not-covered',
-					QUESTION: 'What happens if the guarantees are not met?',
-					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					QUESTION:
+						'Co się stanie, jeśli gwarancje nie zostaną spełnione?',
+					ANSWER: 'Jeśli Gwarancja dotycząca biletów lub wycieczki nie zostanie spełniona, najpierw spróbujemy naprawić problem. Jeśli nie będziemy w stanie tego zrobić, zwrócimy pieniądze. W trakcie całego procesu będziemy jasno i proaktywnie informować użytkowników w ramach naszej Gwarancji Wsparcia 24/7',
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'claim-benefits',
 					QUESTION:
-						'How do I claim the benefits under the Headout Promise?',
-					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+						'Jak ubiegać się o świadczenia w ramach Headout Promise?',
+					ANSWER: 'Po prostu należy skontaktować się z działem pomocy Headout 24/7 i podać szczegóły rezerwacji, a my zajmiemy się wszystkim',
 					DEFAULT_EXPANDED: false,
 				},
 			],

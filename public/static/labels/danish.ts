@@ -2355,55 +2355,53 @@ export const DA = {
 			},
 		],
 		FAQ: {
-			TITLE: 'Frequently asked questions',
+			TITLE: 'Ofte stillede spørgsmål:',
 			ITEMS: [
 				{
 					ID: 'promise-include',
-					QUESTION:
-						'Are all bookings covered by the Headout Promise?',
+					QUESTION: 'Er alle bookinger omfattet af Headouts løfte?',
 					SECTIONS: [
 						{
 							DESCRIPTION:
-								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
-							LinkText:
-								'Please refer to the Terms of Use for more details',
+								'Ja. Alle bookinger, der foretages på vores hjemmeside og app, er automatisk omfattet af Headouts løfte. Der er ikke noget ekstra, man skal købe eller vælge til.',
+							LinkText: 'Se flere detaljer i brugsvilkårene.',
 						},
 					],
 					DEFAULT_EXPANDED: true,
 				},
 				{
 					ID: 'protected-against',
-					QUESTION: "What's guaranteed under the Headout Promise?",
+					QUESTION: 'Hvad garanterer Headouts løfte?',
 					SECTIONS: [
 						{
-							TITLE: 'Experience guarantee',
+							TITLE: 'Billetgaranti',
 							DESCRIPTION:
-								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+								'Dækker forkerte, forsinkede eller ikke fungerende billetter, der skyldes fejl fra Headouts side. Dækker ikke, hvis du har valgt den forkerte billettype eller valgmulighed, eller fejl i stedets egne systemer.',
 						},
 						{
-							TITLE: 'Ticket guarantee',
+							TITLE: 'Oplevelsegaranti',
 							DESCRIPTION:
-								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+								'Dækker uventede lukninger af oplevelsessteder, aflysninger fra partnerens side, guider, der ikke møder op, eller hvis din booking ikke inkluderer essentielle elementer. Dækker ikke annulleringer fra brugerens side, sen ankomst, vejr- eller publikumsrelaterede problemer eller subjektive forventninger.',
 						},
 						{
-							TITLE: 'Support guarantee',
+							TITLE: 'Supportgaranti',
 							DESCRIPTION:
-								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+								'Mulighed for kontakt til vores team døgnet rundt, så du kan få hjælp før, under og efter din oplevelse. Vi tilbyder hjælp på flere sprog. Se flere detaljer i brugsvilkårene, som der linkes til nedenfor.',
 						},
 					],
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'not-covered',
-					QUESTION: 'What happens if the guarantees are not met?',
-					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					QUESTION: 'Hvad sker der, hvis garantierne ikke opfyldes?',
+					ANSWER: 'Hvis billet- eller oplevelsesgarantien ikke opfyldes, vil vi først forsøge at løse problemet. Hvis vi ikke er i stand til det, får du pengene refunderet. Vi holder dig klart og proaktivt informeret under hele processen som en del af vores døgnsupportgaranti.',
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'claim-benefits',
 					QUESTION:
-						'How do I claim the benefits under the Headout Promise?',
-					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+						'Hvordan gør jeg krav på opfyldelse af Headouts løfte?',
+					ANSWER: 'Du skal bare kontakte Headouts døgnsupport og dele dine bookingoplysninger, så tager vi den derfra.',
 					DEFAULT_EXPANDED: false,
 				},
 			],

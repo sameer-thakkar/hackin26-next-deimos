@@ -3995,55 +3995,56 @@ export const IT = {
 			},
 		],
 		FAQ: {
-			TITLE: 'Frequently asked questions',
+			TITLE: 'Domande Frequenti:',
 			ITEMS: [
 				{
 					ID: 'promise-include',
 					QUESTION:
-						'Are all bookings covered by the Headout Promise?',
+						'Tutte le prenotazioni sono coperte dalla Garanzia Headout?',
 					SECTIONS: [
 						{
 							DESCRIPTION:
-								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
+								"Sì. Ogni prenotazione effettuata sul nostro sito web e sulla nostra app è automaticamente coperta dalla Garanzia Headout. Non c'è nulla di extra da acquistare o da scegliere",
 							LinkText:
-								'Please refer to the Terms of Use for more details',
+								'Per maggiori dettagli, consulta i Termini di Servizio',
 						},
 					],
 					DEFAULT_EXPANDED: true,
 				},
 				{
 					ID: 'protected-against',
-					QUESTION: "What's guaranteed under the Headout Promise?",
+					QUESTION: 'Cosa viene garantito dalla Garanzia Headout?',
 					SECTIONS: [
 						{
-							TITLE: 'Experience guarantee',
+							TITLE: 'Garanzia di Biglietti',
 							DESCRIPTION:
-								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+								"Copre i biglietti errati, in ritardo o non funzionanti causati da un errore di Headout. Non copre le opzioni sbagliate selezionate dall'utente o i guasti al sistema della sede.",
 						},
 						{
-							TITLE: 'Ticket guarantee',
+							TITLE: 'Garanzia di Esperienza',
 							DESCRIPTION:
-								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+								'Copre le chiusure inaspettate dei locali, le cancellazioni da parte dei partner, il no-show delle guide o la mancanza di alcuni servizi essenziali inclusi nella prenotazione. Non copre le cancellazioni degli utenti, gli arrivi in ritardo, i problemi legati al tempo o alla folla, o le aspettative soggettive.',
 						},
 						{
-							TITLE: 'Support guarantee',
+							TITLE: 'Garanzia di Assistenza',
 							DESCRIPTION:
-								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+								'Accesso al nostro team 24 ore su 24, 7 giorni su 7, per ricevere assistenza prima, durante e dopo la tua esperienza. Forniamo assistenza in diverse lingue. Per maggiori dettagli, consulta i Termini di Servizio riportati di seguito',
 						},
 					],
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'not-covered',
-					QUESTION: 'What happens if the guarantees are not met?',
-					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					QUESTION:
+						'Cosa succede se le garanzie non vengono rispettate?',
+					ANSWER: "Se la Garanzia di Biglietto o di Esperienza non vengono rispettate, cercheremo innanzitutto di risolvere il problema. Se non siamo in grado di farlo, ti rimborseremo. Durante tutto il processo, ti terremo informato in modo chiaro e proattivo nell'ambito della nostra Garanzia di Assistenza 24/7",
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'claim-benefits',
 					QUESTION:
-						'How do I claim the benefits under the Headout Promise?',
-					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+						'Come posso richiedere i benefici della Garanzia Headout?',
+					ANSWER: "Basta contattare l'assistenza 24/7 di Headout, condividere i dettagli della prenotazione e noi ce ne occuperemo",
 					DEFAULT_EXPANDED: false,
 				},
 			],

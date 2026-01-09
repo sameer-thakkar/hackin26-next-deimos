@@ -2563,55 +2563,57 @@ export const RU = {
 			},
 		],
 		FAQ: {
-			TITLE: 'Frequently asked questions',
+			TITLE: 'Часто задаваемые вопросы:',
 			ITEMS: [
 				{
 					ID: 'promise-include',
 					QUESTION:
-						'Are all bookings covered by the Headout Promise?',
+						'Все ли бронирования подпадают под действие Обещания от Headout?',
 					SECTIONS: [
 						{
 							DESCRIPTION:
-								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
+								'Да. Каждое бронирование, оформленное на нашем сайте или в приложении, автоматически покрывается программой Обещания от Headout. Ничего дополнительно покупать или подключать не требуется.',
 							LinkText:
-								'Please refer to the Terms of Use for more details',
+								'Для получения дополнительной информации, пожалуйста, ознакомьтесь с Условиями использования.',
 						},
 					],
 					DEFAULT_EXPANDED: true,
 				},
 				{
 					ID: 'protected-against',
-					QUESTION: "What's guaranteed under the Headout Promise?",
+					QUESTION:
+						'Что гарантируется в рамках «Обещания от Headout»?',
 					SECTIONS: [
 						{
-							TITLE: 'Experience guarantee',
+							TITLE: 'Гарантия билетов',
 							DESCRIPTION:
-								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+								'Покрывает случаи некорректных, задержанных или неработающих билетов, возникшие по вине Headout. Не распространяется на неправильно выбранные вами опции или сбои в системе площадки.',
 						},
 						{
-							TITLE: 'Ticket guarantee',
+							TITLE: 'Гарантия предоставления услуги',
 							DESCRIPTION:
-								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+								'Покрывает неожиданные закрытия площадки, отмены со стороны партнёра, неявку гида или отсутствие ключевых услуг, включённых в ваше бронирование. Не распространяется на отмены по инициативе пользователя, опоздания, погодные условия, проблемы из-за большого наплыва посетителей или субъективные ожидания.',
 						},
 						{
-							TITLE: 'Support guarantee',
+							TITLE: 'Гарантия поддержки',
 							DESCRIPTION:
-								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+								'Круглосуточный доступ (24/7) к нашей команде для помощи до, во время и после вашего визита. Мы оказываем поддержку на нескольких языках. Для получения подробной информации, пожалуйста, ознакомьтесь с Условиями использования по ссылке ниже.',
 						},
 					],
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'not-covered',
-					QUESTION: 'What happens if the guarantees are not met?',
-					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					QUESTION:
+						'Что происходит, если гарантии не были выполнены?',
+					ANSWER: 'Если условия Гарантии билетов или Гарантии впечатлений не соблюдены, мы в первую очередь постараемся решить проблему. Если это невозможно, мы вернём вам деньги. На протяжении всего процесса мы будем чётко и проактивно информировать вас в рамках нашей круглосуточной Гарантии поддержки (24/7).',
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'claim-benefits',
 					QUESTION:
-						'How do I claim the benefits under the Headout Promise?',
-					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+						'Как воспользоваться преимуществами «Обещания от Headout»?',
+					ANSWER: 'Просто свяжитесь со службой поддержки Headout, работающей 24/7, сообщите данные вашего бронирования — и мы возьмём всё остальное на себя.',
 					DEFAULT_EXPANDED: false,
 				},
 			],

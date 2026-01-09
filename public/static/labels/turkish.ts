@@ -2358,55 +2358,56 @@ export const TR = {
 			},
 		],
 		FAQ: {
-			TITLE: 'Frequently asked questions',
+			TITLE: 'Sıkça Sorulan Sorular:',
 			ITEMS: [
 				{
 					ID: 'promise-include',
 					QUESTION:
-						'Are all bookings covered by the Headout Promise?',
+						'Tüm rezervasyonlar Headout Taahhüdü kapsamına giriyor mu?',
 					SECTIONS: [
 						{
 							DESCRIPTION:
-								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
+								'Evet. Web sitemiz ve uygulamamız üzerinden yaptığınız her rezervasyon otomatik olarak Headout Taahhüdü kapsamına girer. Ekstra hizmet satın almanız veya tercih etmeniz gerekmez.',
 							LinkText:
-								'Please refer to the Terms of Use for more details',
+								'Daha fazla ayrıntılı bilgi için lütfen Kullanım Koşulları belgesine başvurun.',
 						},
 					],
 					DEFAULT_EXPANDED: true,
 				},
 				{
 					ID: 'protected-against',
-					QUESTION: "What's guaranteed under the Headout Promise?",
+					QUESTION:
+						'Headout Taahhüdü kapsamında garanti edilen nedir?',
 					SECTIONS: [
 						{
-							TITLE: 'Experience guarantee',
+							TITLE: 'Bilet Garantisi',
 							DESCRIPTION:
-								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+								'Headout hatasından kaynaklanan hatalı, gecikmiş veya alanda kabul edilmeyen biletleri kapsar. Kullanıcının seçtiği yanlış seçenekleri veya mekânın sistemi arızalarını kapsamaz.',
 						},
 						{
-							TITLE: 'Ticket guarantee',
+							TITLE: 'Deneyim Garantisi',
 							DESCRIPTION:
-								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+								'Beklenmedik mekan kapanışlarını, iş ortaklarından kaynaklanan iptalleri, rehberin gelmemesini veya rezervasyonunuzdaki temel hizmetlerin eksik olmasını kapsar. Kullanıcı iptallerini, mekana geç ulaşmaları, hava durumu veya kalabalık kaynaklı sorunları ya da öznel beklentileri kapsamaz.',
 						},
 						{
-							TITLE: 'Support guarantee',
+							TITLE: 'Destek Garantisi',
 							DESCRIPTION:
-								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+								'Deneyiminiz öncesinde, sırasında ve sonrasında destek almak için ekibimize 7/24 erişim imkânı. Birden fazla dilde destek sunuyoruz. Daha fazla ayrıntılı bilgi için lütfen aşağıda bağlantısı verilen Kullanım Koşullarına başvurun.',
 						},
 					],
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'not-covered',
-					QUESTION: 'What happens if the guarantees are not met?',
-					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					QUESTION: 'Verilen taahhütler yerine getirilmezse ne olur?',
+					ANSWER: 'Bilet veya Deneyim Garantisi kapsamındaki taahhütler yerine getirilmezse öncelikle sorunu çözmeye çalışırız. Sorunu çözemezsek size para iadesi yaparız. 7/24 Destek Garantimiz kapsamında; süreç boyunca sizi net ve proaktif bir şekilde bilgilendirmeye devam edeceğiz.',
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'claim-benefits',
 					QUESTION:
-						'How do I claim the benefits under the Headout Promise?',
-					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+						'Headout Taahhüdü kapsamındaki haklarımı nasıl talep edebilirim?',
+					ANSWER: 'Headout’un 7/24 destek hizmetiyle iletişime geçmeniz ve rezervasyon bilgilerinizi paylaşmanız yeterlidir; gerisini biz hallederiz.',
 					DEFAULT_EXPANDED: false,
 				},
 			],

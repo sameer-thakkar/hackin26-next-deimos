@@ -3623,14 +3623,14 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 					QUESTION: "What's guaranteed under the Headout Promise?",
 					SECTIONS: [
 						{
-							TITLE: 'Experience guarantee',
-							DESCRIPTION:
-								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
-						},
-						{
 							TITLE: 'Ticket guarantee',
 							DESCRIPTION:
 								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+						},
+						{
+							TITLE: 'Experience guarantee',
+							DESCRIPTION:
+								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
 						},
 						{
 							TITLE: 'Support guarantee',

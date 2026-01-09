@@ -3691,55 +3691,57 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			},
 		],
 		FAQ: {
-			TITLE: 'Frequently asked questions',
+			TITLE: 'Foire aux questions :',
 			ITEMS: [
 				{
 					ID: 'promise-include',
 					QUESTION:
-						'Are all bookings covered by the Headout Promise?',
+						'Toutes les réservations sont-elles couvertes par Headout Promise ?',
 					SECTIONS: [
 						{
 							DESCRIPTION:
-								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
+								"Oui. Chaque réservation effectuée sur notre site web et notre appli est automatiquement couverte par Headout Promise. Il n'y a rien de plus à acheter ou à choisir",
 							LinkText:
-								'Please refer to the Terms of Use for more details',
+								"Veuillez vous référer aux conditions d'utilisation pour plus de détails.",
 						},
 					],
 					DEFAULT_EXPANDED: true,
 				},
 				{
 					ID: 'protected-against',
-					QUESTION: "What's guaranteed under the Headout Promise?",
+					QUESTION:
+						"Qu'est-ce qui est garanti dans le cadre de Headout Promise ?",
 					SECTIONS: [
 						{
-							TITLE: 'Experience guarantee',
+							TITLE: 'Garantie des billets',
 							DESCRIPTION:
-								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+								'Couvre les billets incorrects, retardés ou non fonctionnels causés par une erreur de Headout. Ne couvre pas les mauvaises options sélectionnées par vous ou les défaillances du système du site.',
 						},
 						{
-							TITLE: 'Ticket guarantee',
+							TITLE: "Garantie d'expérience",
 							DESCRIPTION:
-								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+								"Couvre les fermetures imprévues de sites, les annulations dues à des partenaires, les absences de guides ou l'absence d'éléments clés de votre réservation. Ne couvre pas les annulations d'utilisateurs, les arrivées tardives, les problèmes liés aux conditions météorologiques ou à l'affluence, ou les attentes subjectives.",
 						},
 						{
-							TITLE: 'Support guarantee',
+							TITLE: "Garantie d'assistance",
 							DESCRIPTION:
-								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+								"Accès 24 h/24 et 7 j/7 à notre équipe pour obtenir de l'aide avant, pendant et après votre expérience. Nous offrons une assistance dans plusieurs langues. Veuillez vous référer aux conditions d'utilisation dont le lien figure ci-dessous pour plus de détails.",
 						},
 					],
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'not-covered',
-					QUESTION: 'What happens if the guarantees are not met?',
-					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					QUESTION:
+						'Que se passe-t-il si les garanties ne sont pas respectées ?',
+					ANSWER: "Si la garantie du billet ou de l'expérience n'est pas respectée, nous essaierons d'abord de résoudre le problème. Si nous ne sommes pas en mesure de le faire, nous vous rembourserons. Tout au long du processus, nous vous tiendrons informé·e de manière claire et proactive dans le cadre de notre garantie d'assistance 24 h/24 et 7 j/7.",
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'claim-benefits',
 					QUESTION:
-						'How do I claim the benefits under the Headout Promise?',
-					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+						'Comment puis-je faire valoir les avantages de la promesse Headout  ?',
+					ANSWER: "Il vous suffit de contacter l'assistance 24 h/24 et 7 j/7 de Headout, de partager les détails de votre réservation et nous nous occupons du reste.",
 					DEFAULT_EXPANDED: false,
 				},
 			],

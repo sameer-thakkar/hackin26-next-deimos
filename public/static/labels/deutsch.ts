@@ -3940,55 +3940,57 @@ export const DE = {
 			},
 		],
 		FAQ: {
-			TITLE: 'Frequently asked questions',
+			TITLE: 'Häufig gestellte Fragen:',
 			ITEMS: [
 				{
 					ID: 'promise-include',
 					QUESTION:
-						'Are all bookings covered by the Headout Promise?',
+						'Sind alle Buchungen durch das Headout Versprechen abgedeckt?',
 					SECTIONS: [
 						{
 							DESCRIPTION:
-								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
+								'Ja. Jede Buchung, die Sie über unsere Website und App vornehmen, ist automatisch durch das Headout Promise abgedeckt. Sie müssen nichts extra kaufen oder sich dafür entscheiden.',
 							LinkText:
-								'Please refer to the Terms of Use for more details',
+								'Weitere Einzelheiten entnehmen Sie bitte den Nutzungsbedingungen.',
 						},
 					],
 					DEFAULT_EXPANDED: true,
 				},
 				{
 					ID: 'protected-against',
-					QUESTION: "What's guaranteed under the Headout Promise?",
+					QUESTION:
+						'Was ist im Rahmen des Headout-Versprechens garantiert?',
 					SECTIONS: [
 						{
-							TITLE: 'Experience guarantee',
+							TITLE: 'Ticketgarantie',
 							DESCRIPTION:
-								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+								'Deckt falsche, verspätete oder nicht funktionierende Tickets ab, die durch einen Headout-Fehler verursacht wurden. Deckt keine von Ihnen falsch gewählten Optionen oder Systemfehler des Veranstaltungsorts ab.',
 						},
 						{
-							TITLE: 'Ticket guarantee',
+							TITLE: 'Erlebnisgarantie',
 							DESCRIPTION:
-								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+								'Deckt unerwartete Schließungen von Veranstaltungsorten, Stornierungen durch Partner, Nichterscheinen von Reiseleitern oder fehlende wichtige Inklusivleistungen in Ihrer Buchung ab. Nicht abgedeckt sind Stornierungen von Nutzern, verspätete Ankunft, wetter- oder mengenbedingte Probleme oder subjektive Erwartungen.',
 						},
 						{
-							TITLE: 'Support guarantee',
+							TITLE: 'Support-Garantie',
 							DESCRIPTION:
-								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+								'Rund um die Uhr Zugang zu unserem Team für Hilfe vor, während und nach Ihrem Erlebnis. Wir bieten Hilfe in mehreren Sprachen. Bitte lesen Sie die unten verlinkten Nutzungsbedingungen für weitere Details.',
 						},
 					],
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'not-covered',
-					QUESTION: 'What happens if the guarantees are not met?',
-					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					QUESTION:
+						'Was passiert, wenn die Garantien nicht eingehalten werden?',
+					ANSWER: 'Wenn die Ticket- oder Erlebnisgarantie nicht erfüllt wird, werden wir zunächst versuchen, das Problem zu beheben. Wenn wir dazu nicht in der Lage sind, erstatten wir Ihnen die Kosten zurück. Während des gesamten Prozesses halten wir Sie im Rahmen unserer rund um die Uhr verfügbaren Support-Garantie klar und proaktiv auf dem Laufenden.',
 					DEFAULT_EXPANDED: false,
 				},
 				{
 					ID: 'claim-benefits',
 					QUESTION:
-						'How do I claim the benefits under the Headout Promise?',
-					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+						'Wie kann man die Leistungen des Headout Promise in Anspruch nehmen?',
+					ANSWER: 'Wenden Sie sich einfach an den 24-Std. Support von Headout, teilen Sie uns Ihre Buchungsdetails mit und wir kümmern uns darum.',
 					DEFAULT_EXPANDED: false,
 				},
 			],
