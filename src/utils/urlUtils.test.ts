@@ -5,6 +5,7 @@ import {
 	getDateFromUrl,
 	getLocationObjectFromRouter,
 	getPaxFromUrl,
+	getPayloadPreviewRedirectQueryParams,
 	getSanitizedTourPaxQuery,
 	getTimeFromUrl,
 	getTourDateFromUrl,
@@ -218,5 +219,65 @@ describe('test urlUtils', () => {
 				'26849',
 			),
 		).toEqual({});
+	});
+
+	describe('getPayloadPreviewRedirectQueryParams', () => {
+		it('should extract bypassCache and payloadPreview params', () => {
+			const query = {
+				bypassCache: 'something',
+				payloadPreview: 'true',
+				otherParam: 'ignored',
+			};
+			const result = getPayloadPreviewRedirectQueryParams(query);
+			expect(result).toEqual({
+				bypassCache: 'something',
+				payloadPreview: 'true',
+			});
+		});
+
+		it('should only include bypassCache if present', () => {
+			const query = {
+				bypassCache: 'test',
+			};
+			const result = getPayloadPreviewRedirectQueryParams(query);
+			expect(result).toEqual({
+				bypassCache: 'test',
+			});
+		});
+
+		it('should only include payloadPreview if present', () => {
+			const query = {
+				payloadPreview: 'false',
+			};
+			const result = getPayloadPreviewRedirectQueryParams(query);
+			expect(result).toEqual({
+				payloadPreview: 'false',
+			});
+		});
+
+		it('should return empty object when neither param is present', () => {
+			const query = {
+				otherParam: 'value',
+			};
+			const result = getPayloadPreviewRedirectQueryParams(query);
+			expect(result).toEqual({});
+		});
+
+		it('should ignore non-string values', () => {
+			const query = {
+				bypassCache: ['array', 'value'],
+				payloadPreview: 'true',
+			};
+			const result = getPayloadPreviewRedirectQueryParams(query);
+			expect(result).toEqual({
+				payloadPreview: 'true',
+			});
+		});
+
+		it('should handle empty query object', () => {
+			const query = {};
+			const result = getPayloadPreviewRedirectQueryParams(query);
+			expect(result).toEqual({});
+		});
 	});
 });

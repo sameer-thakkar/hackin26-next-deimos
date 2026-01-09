@@ -406,7 +406,6 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		lang,
 		id,
 		isRWFallbackLang: _filteredRWFallbackLang,
-		bypassCache = '',
 		experimentOverride = VARIANTS.CONTROL,
 		...restQueryParams
 	} = query;
@@ -728,6 +727,7 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 
 	if (shouldFetchPrismicLongFormContent) {
 		const host = req ? req.headers.host : window.location.host;
+		const { bypassCache = '' } = query;
 		serverPrismicLongFormContent = await getPrismicSlicesFromApi({
 			uid: prismicLongFormUID,
 			lang,

@@ -39,9 +39,11 @@ import {
 } from 'Utils/stateUtils';
 import {
 	addFilterAndSortingKeys,
+	addQueryParamsToUrl,
 	getApiString,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
+	getPayloadPreviewRedirectQueryParams,
 	getSanitizedQueryParams,
 	getStringifiedQueryFromObject,
 	normalizeUrl,
@@ -331,7 +333,14 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 		const normalizedCorrectUrl = normalizeUrl(correctUrlSlug);
 
 		if (normalizedCurrentPath !== normalizedCorrectUrl) {
-			return redirectTo(res, `${correctUrlSlug}`, 301);
+			const redirectQueryParams =
+				getPayloadPreviewRedirectQueryParams(query);
+
+			return redirectTo(
+				res,
+				addQueryParamsToUrl(correctUrlSlug, redirectQueryParams),
+				301,
+			);
 		}
 	}
 	const queryParamsString = getStringifiedQueryFromObject(

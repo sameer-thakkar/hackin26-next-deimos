@@ -2,6 +2,7 @@ import type { BaseRouter } from 'next/dist/shared/lib/router/router';
 import Router from 'next/router';
 import { setCookie } from 'nookies';
 import queryParser from 'query-string';
+import type { ParsedUrlQuery } from 'querystring';
 
 import { getCookie } from 'Utils/cookieUtils';
 import { read } from 'Utils/localStorageUtils';
@@ -974,4 +975,26 @@ export const mergeQueryParams = (
 	});
 
 	return merged;
+};
+
+/**
+ * Extracts specific query parameters for URL redirects.
+ * Currently handles bypassCache and payloadPreview parameters used for preview/cache bypass scenarios.
+ * Removes trailing slashes from parameter values to prevent URL encoding issues.
+ * @param query - The query object from Next.js router
+ * @returns Object containing the query parameters with trailing slashes removed
+ */
+export const getPayloadPreviewRedirectQueryParams = (query: ParsedUrlQuery) => {
+	const redirectQueryParams: Record<string, string> = {};
+	const { bypassCache, payloadPreview } = query;
+
+	if (bypassCache && typeof bypassCache === 'string') {
+		redirectQueryParams.bypassCache = normalizeUrl(bypassCache);
+	}
+
+	if (payloadPreview && typeof payloadPreview === 'string') {
+		redirectQueryParams.payloadPreview = normalizeUrl(payloadPreview);
+	}
+
+	return redirectQueryParams;
 };
