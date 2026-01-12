@@ -1423,12 +1423,6 @@ export const getGuideProfilesExperimentBucket = (
 	return state?.experiments?.experiments?.['guide_profiles_experiment'];
 };
 
-export const getProductFlowExperimentBucket = (
-	state: any,
-): 'Control' | 'Treatment' | undefined => {
-	return state?.experiments?.experiments?.['product_flow_experiment'];
-};
-
 export type TProductBoostersExperimentBucket =
 	| 'Control'
 	| 'L1_Lifetime'

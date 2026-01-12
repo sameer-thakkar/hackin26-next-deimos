@@ -747,6 +747,5 @@ export const SORT_TYPE_LABELS = {
 };
 
 export const EXPERIMENT_NAMES = {
-	PRODUCT_FLOW_EXPERIMENT: 'Product Flow Experiment',
 	PRODUCT_BOOSTERS_EXPERIMENT: 'Product Boosters Experiment',
 };

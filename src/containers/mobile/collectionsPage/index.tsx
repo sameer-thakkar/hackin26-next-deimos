@@ -66,7 +66,6 @@ import {
 	getCurrentCity,
 	getProductBoostersExperimentBucket,
 	getProductCard,
-	getProductFlowExperimentBucket,
 	isBot,
 } from 'Utils/stateUtils';
 
@@ -909,24 +908,11 @@ const CollectionsPage = ({
 		attractionAndMustSeeFeatures?.length &&
 		attractionAndMustSeeFeatures?.length > 0;
 
-	const productFlowExperimentVariant = useSelector(state =>
-		getProductFlowExperimentBucket(state),
-	);
-
 	const productBoostersExperimentVariant = useSelector(state =>
 		getProductBoostersExperimentBucket(state),
 	);
 
 	useEffect(() => {
-		if (productFlowExperimentVariant) {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.EXPERIMENT_VIEWED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.PRODUCT_FLOW_EXPERIMENT,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-					productFlowExperimentVariant,
-			});
-		}
 		if (productBoostersExperimentVariant && lang === DEFAULT_LANG) {
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.EXPERIMENT_VIEWED,
@@ -936,7 +922,7 @@ const CollectionsPage = ({
 					productBoostersExperimentVariant,
 			});
 		}
-	}, [productFlowExperimentVariant, productBoostersExperimentVariant, lang]);
+	}, [productBoostersExperimentVariant, lang]);
 
 	const styles = collectionsPageRecipe({
 		showFloatingActionButton,

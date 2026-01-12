@@ -27,18 +27,12 @@ import {
 	getCurrentCityCode,
 	getProductBoostersExperimentBucket,
 	getProductCard,
-	getProductFlowExperimentBucket,
 } from 'Utils/stateUtils';
 
 import type { TCurrency } from 'ReduxTypes/generics';
 
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	BOOLEAN_VALUES,
-} from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
-import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 const DATA_SECTION_MAP = {
@@ -70,7 +64,6 @@ interface Props {
 	pageType?: typeof PAGE_TYPE;
 	collectionsInfo?: any;
 	disableRatingsLabel?: boolean;
-	enableProductFlowExperiment?: boolean;
 	isMultiVariantComboProduct?: boolean;
 	collectionId?: number;
 	socialProofBoostersVariant?: TProductBoostersExperimentBucket;
@@ -92,7 +85,6 @@ const FullWidthProductCardComponent = (props: Props) => {
 		overrideDescriptors = false,
 		lineClampDefault,
 		disableRatingsLabel = false,
-		enableProductFlowExperiment = false,
 		isMultiVariantComboProduct = false,
 		collectionId,
 		socialProofBoostersVariant,
@@ -113,46 +105,24 @@ const FullWidthProductCardComponent = (props: Props) => {
 				productCityCode !== currentCityCode ? currentCityCode : '',
 		});
 
-	const trackCardContentClicked = (section?: string) => {
-		if (!enableProductFlowExperiment) {
-			const eventsData = {
-				eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
-				...(hasBooster !== undefined && {
-					[ANALYTICS_PROPERTIES.HAS_BOOSTER]: hasBooster
-						? BOOLEAN_VALUES.TRUE
-						: BOOLEAN_VALUES.FALSE,
-				}),
-				...(boosterTimeframe && {
-					[ANALYTICS_PROPERTIES.BOOSTER_TIMEFRAME]: boosterTimeframe,
-				}),
-				...(boosterVolume && {
-					[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,
-				}),
-				[ANALYTICS_PROPERTIES.TGID]: Number(productId),
-				[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
-			};
-
-			if (section) {
-				eventsData['Card Area Clicked'] = section;
-			}
-			return trackEvent(eventsData);
-		}
-
+	const trackCardContentClicked = (section: string) => {
 		let eventType;
 		if (section === DATA_SECTION_MAP.details) {
 			eventType = PRODUCT_CARD_EVENTS.MORE_DETAILS;
 		} else if (section === DATA_SECTION_MAP['pricing-cta']) {
 			eventType = PRODUCT_CARD_EVENTS.CHECK_AVAILABILITY;
 		}
-		trackProductCardEvent(
-			eventType,
-			productCardInfo,
-			productCardPosition,
-			lang,
-			hasBooster,
-			boosterTimeframe,
-			boosterVolume,
-		);
+		if (eventType) {
+			trackProductCardEvent(
+				eventType,
+				productCardInfo,
+				productCardPosition,
+				lang,
+				hasBooster,
+				boosterTimeframe,
+				boosterVolume,
+			);
+		}
 	};
 
 	const trackMediaNavClicked = (index: number) => {
@@ -197,19 +167,15 @@ const FullWidthProductCardComponent = (props: Props) => {
 		if (sectionElement) {
 			const section = DATA_SECTION_MAP[dataSectionValue];
 			trackCardContentClicked(section);
-		} else {
-			trackCardContentClicked();
 		}
 
 		let finalUrl;
 		if (dataSectionValue === 'details') {
 			finalUrl = `${clickUrl}?scrollTo=${strings.PP_HEADING_HIGHLIGHTS}`;
-		} else if (enableProductFlowExperiment && !isMultiVariantComboProduct) {
-			finalUrl = generateBookingFlowUrl();
-		} else if (enableProductFlowExperiment && isMultiVariantComboProduct) {
+		} else if (isMultiVariantComboProduct) {
 			finalUrl = `${clickUrl}?scrollTo=${strings.PP_HEADING_VARIANT_SECTION}`;
 		} else {
-			finalUrl = clickUrl;
+			finalUrl = generateBookingFlowUrl();
 		}
 
 		window.open(finalUrl, '_blank');
@@ -290,8 +256,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const currenciesMap = getCurrenciesMap(state);
 	const isMultiVariantComboProduct =
 		productCardInfo?.multiVariant && productCardInfo?.combo;
-	const enableProductFlowExperiment =
-		getProductFlowExperimentBucket(state) === VARIANTS.SHOW_PRODUCT_FLOW;
 	const socialProofBoostersVariant =
 		getProductBoostersExperimentBucket(state);
 
@@ -301,7 +265,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		lang,
 		currentCityCode,
 		currenciesMap,
-		enableProductFlowExperiment,
 		isMultiVariantComboProduct,
 		socialProofBoostersVariant,
 	};

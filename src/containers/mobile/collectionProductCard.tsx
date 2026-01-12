@@ -33,18 +33,12 @@ import {
 	getCurrentCityCode,
 	getProductBoostersExperimentBucket,
 	getProductCard,
-	getProductFlowExperimentBucket,
 } from 'Utils/stateUtils';
 
 import type { TCurrency } from 'ReduxTypes/generics';
 
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	BOOLEAN_VALUES,
-} from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, BOOLEAN_VALUES } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
-import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 interface Props {
@@ -70,17 +64,10 @@ interface Props {
 	pageType?: typeof PAGE_TYPE;
 	onInfoClick?: (productId: number) => void;
 	disableRatingsLabel?: boolean;
-	enableProductFlowExperiment?: boolean;
 	isMultiVariantComboProduct?: boolean;
 	collectionId: number;
 	socialProofBoostersVariant?: TProductBoostersExperimentBucket;
 }
-
-const DATA_SECTION_MAP = {
-	details: 'More Details',
-	media: 'Media Swiper',
-	pricing: 'Pricing Unit',
-};
 
 const mainContentOverrideStyles = css.raw({
 	_mobile: {
@@ -110,7 +97,6 @@ const CollectionProductCardComponent = (props: Props) => {
 		showMetaLabel = true,
 		overrideDescriptors = false,
 		disableRatingsLabel = false,
-		enableProductFlowExperiment = false,
 		isMultiVariantComboProduct = false,
 		collectionId,
 		socialProofBoostersVariant,
@@ -134,31 +120,6 @@ const CollectionProductCardComponent = (props: Props) => {
 				productCityCode !== currentCityCode ? currentCityCode : '',
 		});
 
-	const trackCardContentClicked = (section?: string) => {
-		let eventsData = {
-			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
-			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
-			[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
-			...(hasBooster !== undefined && {
-				[ANALYTICS_PROPERTIES.HAS_BOOSTER]: hasBooster
-					? BOOLEAN_VALUES.TRUE
-					: BOOLEAN_VALUES.FALSE,
-			}),
-			...(boosterTimeframe && {
-				[ANALYTICS_PROPERTIES.BOOSTER_TIMEFRAME]: boosterTimeframe,
-			}),
-			...(boosterVolume && {
-				[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,
-			}),
-		};
-
-		if (section) {
-			eventsData['Card Area Clicked'] = section;
-		}
-
-		trackEvent(eventsData);
-	};
-
 	const trackMediaSwiper = useCallback((index: number) => {
 		if (carouselImageTrackState.current[index]) return;
 
@@ -173,32 +134,6 @@ const CollectionProductCardComponent = (props: Props) => {
 		});
 		carouselImageTrackState.current[index] = true;
 	}, []);
-
-	const handleClick: React.MouseEventHandler<HTMLDivElement> = event => {
-		event.stopPropagation();
-		event.preventDefault();
-
-		const target = event.target as HTMLDivElement;
-		const sectionElement = target.closest('[data-section]');
-
-		if (sectionElement) {
-			const dataSectionValue =
-				sectionElement.getAttribute('data-section');
-			const section =
-				// @ts-ignore
-				dataSectionValue && DATA_SECTION_MAP[dataSectionValue];
-
-			trackCardContentClicked(section);
-		} else {
-			trackCardContentClicked();
-		}
-
-		if (isDesktop) {
-			window.open(clickUrl, '_blank');
-		} else {
-			router.push(clickUrl);
-		}
-	};
 
 	const handleMoreInfo: React.MouseEventHandler<
 		HTMLButtonElement
@@ -343,17 +278,11 @@ const CollectionProductCardComponent = (props: Props) => {
 			overrideDescriptors={overrideDescriptors}
 			onMoreInfoClick={onInfoClick ? handleMoreInfo : undefined}
 			disableRatingsLabel={disableRatingsLabel}
-			{...(enableProductFlowExperiment
-				? {
-						ctas: [getCheckAvailabilityCTA(), getMoreDetailsCTA()],
-						isCardClickable: false,
-						overrideStyles: {
-							mainContent: mainContentOverrideStyles,
-						},
-				  }
-				: {
-						onCardClick: handleClick,
-				  })}
+			ctas={[getCheckAvailabilityCTA(), getMoreDetailsCTA()]}
+			isCardClickable={false}
+			overrideStyles={{
+				mainContent: mainContentOverrideStyles,
+			}}
 			aiGuideBoosterText={
 				checkIsDexTGID(productId)
 					? strings.DEX_AUDIOGUIDE.AI_GUIDE_BOOSTER_TEXT
@@ -380,8 +309,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const currenciesMap = getCurrenciesMap(state);
 	const isMultiVariantComboProduct =
 		productCardInfo.combo && productCardInfo.multiVariant;
-	const enableProductFlowExperiment =
-		getProductFlowExperimentBucket(state) === VARIANTS.SHOW_PRODUCT_FLOW;
 	const socialProofBoostersVariant =
 		getProductBoostersExperimentBucket(state);
 
@@ -391,7 +318,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		lang,
 		currentCityCode,
 		currenciesMap,
-		enableProductFlowExperiment,
 		isMultiVariantComboProduct,
 		socialProofBoostersVariant,
 	};
