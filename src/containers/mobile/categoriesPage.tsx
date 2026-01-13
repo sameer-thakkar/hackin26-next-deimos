@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React from 'react';
+import React, { useMemo } from 'react';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
@@ -12,10 +12,12 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 
+import { trackSectionViews } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -157,7 +159,7 @@ const CategoriesPage = (props: Props) => {
 		() =>
 			trackSectionViews(
 				ANALYTICS_EVENTS.CATEGORIES_PAGE.SECTION_VIEWED,
-				CATEGORIES_PAGE.TOP_ATTRACTIONS,
+				ANALYTICS_EVENTS.CATEGORIES_PAGE.TOP_ATTRACTIONS,
 			),
 		[],
 	);

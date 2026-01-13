@@ -315,6 +315,10 @@ export const ANALYTICS_EVENTS = {
 	PRODUCT_PAGE: {
 		SECTION_VIEWED: 'Product Page Section Viewed',
 	},
+	CATEGORIES_PAGE: {
+		SECTION_VIEWED: 'Categories Page Section Viewed',
+		TOP_ATTRACTIONS: 'Top Attractions',
+	},
 	CITY_PAGE: {
 		SECTION_VIEWED: 'City Page Section Viewed',
 		BANNER_CLICKED: 'City Page ProductBanner Clicked',
