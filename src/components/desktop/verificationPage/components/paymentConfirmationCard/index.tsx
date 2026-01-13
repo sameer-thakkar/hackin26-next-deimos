@@ -1,5 +1,7 @@
 import { useSelector } from 'react-redux';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
+import Cookies from 'js-cookie';
 
 import { Box, Text } from '@headout/eevee';
 import { cx } from '@headout/pixie/css';
@@ -10,6 +12,7 @@ import { formatPrice } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrenciesMap } from 'Utils/stateUtils';
 
+import { COOKIE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import SuccessIcon from 'Static/svg/desktop/verificationBranding/success.svg';
@@ -30,6 +33,8 @@ export const PaymentConfirmationCard = ({
 	const isMobile = !PlatformUtils.isDesktop();
 	const { booking } = useBookingState();
 	const currencyMap = useSelector(state => getCurrenciesMap(state));
+	const router = useRouter();
+	const { piid } = router.query;
 
 	// Extract price and currency from itinerary details
 	const itineraryDetails = booking?.itineraryDetails;
@@ -37,19 +42,33 @@ export const PaymentConfirmationCard = ({
 		itineraryDetails?.pricePayableClientCurrencyAmount;
 	const pricePayableClientCurrencyCode =
 		itineraryDetails?.pricePayableClientCurrencyCode;
+	const paymentMethodFromItinerary = itineraryDetails?.paymentMethod;
+	const bnpl = itineraryDetails?.bnpl;
 
 	// Get currency object from currency code
 	const currency = pricePayableClientCurrencyCode
 		? currencyMap?.[pricePayableClientCurrencyCode]
 		: null;
 
+	// Check if it's a zero dollar booking or BNPL booking
+	const isZeroDollarBooking =
+		typeof piid === 'string' &&
+		Cookies.get(COOKIE.ZERO_DOLLAR_BOOKING) === piid &&
+		!paymentMethodFromItinerary;
+	const isBnplBooking = bnpl !== null && bnpl !== undefined;
+
 	// Format the price using the same utility as confirmation flow
+	// Show 0 with currency for zero dollar bookings or BNPL bookings
+	const shouldShowZeroPrice = isZeroDollarBooking || isBnplBooking;
 	const hasPrice =
 		pricePayableClientCurrencyAmount !== undefined &&
 		pricePayableClientCurrencyAmount !== null;
 	const pricePayableAsString =
 		hasPrice && currency
-			? formatPrice(pricePayableClientCurrencyAmount, currency)
+			? formatPrice(
+					shouldShowZeroPrice ? 0 : pricePayableClientCurrencyAmount,
+					currency,
+			  )
 			: '';
 
 	return (
