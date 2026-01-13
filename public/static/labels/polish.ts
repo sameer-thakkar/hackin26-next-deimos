@@ -82,7 +82,7 @@ export const PL = {
 		plural: 'recenzje',
 	},
 	PPD_MOBILE_TICKET: 'Bilet mobilny',
-	PPD_HOTEL_PICKUP: 'Odbiór z hotelu',
+	PPD_HOTEL_PICKUP: 'Dostępny odbiór',
 	PPD_INSTANT_CONFIRMATION: 'Natychmiastowe potwierdzenie',
 	PPD_SKIP_LINE: 'Omiń kolejkę',
 	FLEXIBLE_DURATION: 'Elastyczny czas trwania',
@@ -94,7 +94,7 @@ export const PL = {
 	PPD_AUDIO_GUIDE_SUBTEXT:
 		'Ciesz się lepszymi wrażeniami dzięki wielojęzycznemu audioprzewodnikowi',
 	PPD_GUIDED_TOUR: 'Wycieczka z przewodnikiem',
-	PPD_RETURN_TRANSFERS: 'Transfery wliczone w cenę',
+	PPD_RETURN_TRANSFERS: 'Dostępne transfery',
 	PPD_MEALS_INCLUDED: 'Posiłki wliczone w cenę',
 	PPD_MEALS_INCLUDED_SUBTEXT:
 		'Delektuj się pysznym posiłkiem w ramach swojej wycieczki',

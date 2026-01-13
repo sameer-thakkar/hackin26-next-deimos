@@ -80,7 +80,7 @@ export const DA = {
 		plural: 'bedømmelser',
 	},
 	PPD_MOBILE_TICKET: 'Mobilbillet',
-	PPD_HOTEL_PICKUP: 'Afhentning på hotellet',
+	PPD_HOTEL_PICKUP: 'Afhentning tilgængelig',
 	PPD_INSTANT_CONFIRMATION: 'Øjeblikkelig bekræftelse',
 	PPD_SKIP_LINE: 'Spring køen over',
 	FLEXIBLE_DURATION: 'Fleksibel varighed',
@@ -92,7 +92,7 @@ export const DA = {
 	PPD_AUDIO_GUIDE_SUBTEXT:
 		'Gør din oplevelse endnu bedre med en flersproget audioguide',
 	PPD_GUIDED_TOUR: 'Guidet tur',
-	PPD_RETURN_TRANSFERS: 'Transport inkluderet',
+	PPD_RETURN_TRANSFERS: 'Transportmuligheder',
 	PPD_MEALS_INCLUDED: 'Måltider inkluderet',
 	PPD_MEALS_INCLUDED_SUBTEXT:
 		'Forkæl dig selv med et overdådigt måltid som en del af din oplevelse',

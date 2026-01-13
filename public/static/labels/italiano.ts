@@ -200,7 +200,7 @@ export const IT = {
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'Biglietti digitali',
 
-	PPD_HOTEL_PICKUP: 'Servizio di prelievo in hotel',
+	PPD_HOTEL_PICKUP: 'Prelievo disponibile',
 	PPD_INSTANT_CONFIRMATION: 'Conferma istantanea',
 	PPD_SKIP_LINE: 'Salta la coda',
 	FLEXIBLE_DURATION: 'Durata flessibile',
@@ -216,7 +216,7 @@ export const IT = {
 		"Dai un tocco in più all'esperienza con l'audio-guida multilingue",
 
 	PPD_GUIDED_TOUR: 'Tour guidato',
-	PPD_RETURN_TRANSFERS: 'Trasferimenti inclusi',
+	PPD_RETURN_TRANSFERS: 'Transfer disponibili',
 	PPD_MEALS_INCLUDED: 'Pasti inclusi',
 
 	PPD_MEALS_INCLUDED_SUBTEXT:

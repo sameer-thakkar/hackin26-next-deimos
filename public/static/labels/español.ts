@@ -154,7 +154,7 @@ export const ES = {
 	PP_HEADING_SIMILAR_PROD: 'Experiencias similares a {0}',
 	PP_HEADING_MY_TICKETS: 'Mis entradas',
 
-	PPD_HOTEL_PICKUP: 'Traslados de hotel',
+	PPD_HOTEL_PICKUP: 'Punto de salida',
 	PPD_INSTANT_CONFIRMATION: 'Confirmación instantánea',
 	PPD_SKIP_LINE: 'Acceso sin colas',
 	FLEXIBLE_DURATION: 'Duración flexible',
@@ -170,7 +170,7 @@ export const ES = {
 		'Mejora tu experiencia con una audioguía multilingüe',
 
 	PPD_GUIDED_TOUR: 'Visita guiada',
-	PPD_RETURN_TRANSFERS: 'Traslados incluidos',
+	PPD_RETURN_TRANSFERS: 'Traslados disponibles',
 	PPD_MEALS_INCLUDED: 'Comidas incluidas',
 	PPD_MEALS_INCLUDED_SUBTEXT: 'Esta experiencia incluye una deliciosa comida',
 	PPD_VALIDITY: 'Validez ampliada',

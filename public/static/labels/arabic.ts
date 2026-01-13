@@ -88,7 +88,7 @@ export const AR = {
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'تذكرة إلكترونية',
 
-	PPD_HOTEL_PICKUP: 'الاستقبال من الفندق',
+	PPD_HOTEL_PICKUP: 'خدمة الاصطحاب متاحة',
 	PPD_INSTANT_CONFIRMATION: 'تأكيد فوري',
 	FLEXIBLE_DURATION: 'أوقات مرنة',
 	PPD_SKIP_LINE: 'تخطى خط الانتظار',

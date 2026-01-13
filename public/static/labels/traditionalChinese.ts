@@ -74,7 +74,7 @@ export const ZH_HANT = {
 	PPHP_PITCH_3: '探索超過1萬多款體驗',
 	PPHP_PITCH_4: '瀏覽認證評論和專業攝影',
 	RATINGS: { singular: '評分', plural: '評分' },
-	PPD_HOTEL_PICKUP: '酒店接送',
+	PPD_HOTEL_PICKUP: '提供接送服務',
 	PPD_INSTANT_CONFIRMATION: '即刻確認',
 	PPD_SKIP_LINE: '免排隊並節省時間',
 	FLEXIBLE_DURATION: '彈性參觀時間',

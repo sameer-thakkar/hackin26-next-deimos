@@ -137,7 +137,7 @@ export const PT = {
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'Ingressos eletrônicos',
 
-	PPD_HOTEL_PICKUP: 'Traslado do hotel',
+	PPD_HOTEL_PICKUP: 'Traslado disponível',
 	PPD_INSTANT_CONFIRMATION: 'Confirmação imediata',
 	PPD_FLEXI_DATE: 'Datas flexíveis',
 
@@ -155,7 +155,7 @@ export const PT = {
 		'Melhore sua experiência com um audioguia multilíngue',
 
 	PPD_GUIDED_TOUR: 'Tour guiado',
-	PPD_RETURN_TRANSFERS: 'Inclui translado',
+	PPD_RETURN_TRANSFERS: 'Traslados disponíveis',
 	PPD_MEALS_INCLUDED: 'Inclui refeição',
 
 	PPD_MEALS_INCLUDED_SUBTEXT:

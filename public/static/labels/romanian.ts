@@ -82,7 +82,7 @@ export const RO = {
 		plural: 'evaluări',
 	},
 	PPD_MOBILE_TICKET: 'Bilet mobil',
-	PPD_HOTEL_PICKUP: 'Ridicarea la hotel',
+	PPD_HOTEL_PICKUP: 'Preluare disponibilă',
 	PPD_INSTANT_CONFIRMATION: 'Confirmare instantanee',
 	PPD_SKIP_LINE: 'Skip the Line',
 	FLEXIBLE_DURATION: 'Durată flexibilă',
@@ -93,7 +93,7 @@ export const RO = {
 	PPD_AUDIO_GUIDE_SUBTEXT:
 		'Îmbunătățiți-vă experiența cu un ghid audio multilingv',
 	PPD_GUIDED_TOUR: 'Tur ghidat',
-	PPD_RETURN_TRANSFERS: 'Transferuri incluse',
+	PPD_RETURN_TRANSFERS: 'Transferuri disponibile',
 	PPD_MEALS_INCLUDED: 'Mese incluse',
 	PPD_MEALS_INCLUDED_SUBTEXT:
 		'Răsfățați-vă cu o masă somptuoasă ca parte a experienței',

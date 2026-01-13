@@ -82,7 +82,7 @@ export const RU = {
 		plural: 'оценки',
 	},
 	PPD_MOBILE_TICKET: 'Электронный билет',
-	PPD_HOTEL_PICKUP: 'Трансфер из отеля',
+	PPD_HOTEL_PICKUP: 'Доступна опция подбора',
 	PPD_INSTANT_CONFIRMATION: 'Мгновенное подтверждение',
 	PPD_SKIP_LINE: 'Пропустите очередь',
 	FLEXIBLE_DURATION: 'Гибкая продолжительность',
@@ -94,7 +94,7 @@ export const RU = {
 	PPD_AUDIO_GUIDE_SUBTEXT:
 		'Обогатите свои впечатления благодаря многоязычному аудиогиду',
 	PPD_GUIDED_TOUR: 'Экскурсия с гидом',
-	PPD_RETURN_TRANSFERS: 'Трансферы включены',
+	PPD_RETURN_TRANSFERS: 'Доступны трансферы',
 	PPD_MEALS_INCLUDED: 'Питание включено',
 	PPD_MEALS_INCLUDED_SUBTEXT:
 		'Насладитесь изысканными блюдами во время вашего мероприятия',

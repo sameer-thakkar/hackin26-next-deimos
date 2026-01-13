@@ -80,7 +80,7 @@ export const SV = {
 		plural: 'betyg',
 	},
 	PPD_MOBILE_TICKET: 'Mobilbiljett',
-	PPD_HOTEL_PICKUP: 'Upphämtning på hotellet',
+	PPD_HOTEL_PICKUP: 'Upphämtning tillgänglig',
 	PPD_INSTANT_CONFIRMATION: 'Omedelbar bekräftelse',
 	PPD_SKIP_LINE: 'Skippa kön',
 	FLEXIBLE_DURATION: 'Flexibel varaktighet',
@@ -92,7 +92,7 @@ export const SV = {
 	PPD_AUDIO_GUIDE_SUBTEXT:
 		'Förbättra din upplevelse med flerspråkig ljudguide',
 	PPD_GUIDED_TOUR: 'Guidad rundtur',
-	PPD_RETURN_TRANSFERS: 'Transfer ingår',
+	PPD_RETURN_TRANSFERS: 'Transport tillgänglig',
 	PPD_MEALS_INCLUDED: 'Måltider ingår',
 	PPD_MEALS_INCLUDED_SUBTEXT:
 		'Unna dig en överdådig måltid som en del av din upplevelse',

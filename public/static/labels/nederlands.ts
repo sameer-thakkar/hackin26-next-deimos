@@ -110,7 +110,7 @@ export const NL = {
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'Mobiel ticket',
 
-	PPD_HOTEL_PICKUP: 'Ophalen bij het Hotel',
+	PPD_HOTEL_PICKUP: 'Ophalen mogelijk',
 	PPD_INSTANT_CONFIRMATION: 'Directe bevestiging',
 	PPD_SKIP_LINE: 'Sla de rij over en bespaar tijd',
 	FLEXIBLE_DURATION: 'Flexibele duur',
@@ -120,7 +120,7 @@ export const NL = {
 	PPD_AUDIO_GUIDE: 'Audiogids',
 	PPD_AUDIO_GUIDE_SUBTEXT: 'Verrijk je ervaring met meertalige audiogids',
 	PPD_GUIDED_TOUR: 'Rondleiding',
-	PPD_RETURN_TRANSFERS: 'Transfers inbegrepen',
+	PPD_RETURN_TRANSFERS: 'Transfers beschikbaar',
 	PPD_MEALS_INCLUDED: 'Inclusief maaltijden',
 
 	PPD_MEALS_INCLUDED_SUBTEXT:

@@ -82,7 +82,7 @@ export const TR = {
 		plural: 'değerlendirme',
 	},
 	PPD_MOBILE_TICKET: 'Mobil bilet',
-	PPD_HOTEL_PICKUP: 'Otelden araç servisi',
+	PPD_HOTEL_PICKUP: 'Servisle alınma hizmeti mevcut',
 	PPD_INSTANT_CONFIRMATION: 'Anında onay',
 	PPD_SKIP_LINE: 'Sırayı atla',
 	FLEXIBLE_DURATION: 'Esnek süre',
@@ -94,7 +94,7 @@ export const TR = {
 	PPD_AUDIO_GUIDE_SUBTEXT:
 		'Çok dilli sesli rehber ile deneyiminizi bir üst seviyeye çıkarın',
 	PPD_GUIDED_TOUR: 'Rehberli tur',
-	PPD_RETURN_TRANSFERS: 'Transferler dahildir',
+	PPD_RETURN_TRANSFERS: 'Ulaşım hizmeti sağlanmaktadır',
 	PPD_MEALS_INCLUDED: 'Yemekler dahildir',
 	PPD_MEALS_INCLUDED_SUBTEXT: 'Deneyiminizi leziz bir yemekle taçlandırın',
 	PPD_VALIDITY: 'Uzatılmış geçerlilik süresi',

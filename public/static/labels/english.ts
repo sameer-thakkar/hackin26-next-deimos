@@ -104,7 +104,7 @@ export const LABELS = {
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'Mobile ticket',
 
-	PPD_HOTEL_PICKUP: 'Hotel pickup',
+	PPD_HOTEL_PICKUP: 'Pickup available',
 	PPD_INSTANT_CONFIRMATION: 'Instant confirmation',
 	PPD_SKIP_LINE: 'Skip the line',
 	FLEXIBLE_DURATION: 'Flexible duration',
@@ -120,7 +120,7 @@ export const LABELS = {
 		'Enhance your experience with multilingual audio guide',
 
 	PPD_GUIDED_TOUR: 'Guided tour',
-	PPD_RETURN_TRANSFERS: 'Transfers included',
+	PPD_RETURN_TRANSFERS: 'Transfers available',
 	PPD_MEALS_INCLUDED: 'Meals included',
 
 	PPD_MEALS_INCLUDED_SUBTEXT:

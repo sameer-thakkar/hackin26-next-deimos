@@ -110,7 +110,7 @@ export const DE = {
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'Digitale Tickets',
 
-	PPD_HOTEL_PICKUP: 'Hotel-Abholung',
+	PPD_HOTEL_PICKUP: 'Abholung verfügbar',
 	PPD_INSTANT_CONFIRMATION: 'Sofortbestätigung',
 	PPD_SKIP_LINE: 'Schnelleinlass',
 	FLEXIBLE_DURATION: 'Flexible Dauer',
@@ -138,7 +138,7 @@ export const DE = {
 	CPUD_ERROR: 'Fehler: ',
 
 	PPD_GUIDED_TOUR: 'Geführte Tour',
-	PPD_RETURN_TRANSFERS: 'Transfer inklusive',
+	PPD_RETURN_TRANSFERS: 'Transfer verfügbar',
 
 	PPD_MEALS_INCLUDED_SUBTEXT:
 		'Ein leckeres Essen ist in diesem Erlebnis inbegriffen',
