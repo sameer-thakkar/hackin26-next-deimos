@@ -254,7 +254,7 @@ export const FR: FR_LABELS = {
 	// productPageDescriptors.jsx, PPD
 	PPD_MOBILE_TICKET: 'E-billets',
 
-	PPD_HOTEL_PICKUP: "Prise en charge disponible",
+	PPD_HOTEL_PICKUP: 'Prise en charge disponible',
 	PPD_INSTANT_CONFIRMATION: 'Confirmation immédiate',
 	PPD_SKIP_LINE: 'Accès coupe-file',
 	PPRM_READ_MORE: 'Poursuivre la lecture',

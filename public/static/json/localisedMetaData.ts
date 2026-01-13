@@ -259,4 +259,78 @@ export const localizedMetaDataLabels = {
 				`Ontdek het beste van ${cityName} met musea, attracties, rondleidingen, boottochten en meer. Headout biedt exclusieve deals, flexibele annuleringen en 24/7 support.`,
 		},
 	},
+	pl: {
+		CITIES_FEED: {
+			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
+			TITLE: (cityName, year) =>
+				`${cityName} – odkryj miasto: atrakcje, wycieczki i aktywności w ${year} | Headout`,
+			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
+			DESCRIPTION: cityName =>
+				`${cityName} to miasto pełne atrakcji. Rezerwuj bilety na wycieczki, aktywności, wydarzenia i więcej. Skorzystaj z elastycznych zasad anulowania, cashbacku i wsparcia 24/7. W drogę!`,
+		},
+		PLACES_TO_VISIT: {
+			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
+			TITLE: cityName =>
+				`${cityName} – zarezerwuj bilety na najpopularniejsze atrackje – Headout`,
+			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
+			DESCRIPTION: cityName =>
+				`Rezerwuj bilety do najsłynniejszych miejsc w: ${cityName}. Poznaj historyczne zabytki, muzea, parki tematyczne i najnowsze atrakcje w mieście.`,
+		},
+		HOMEPAGE: {
+			TITLE: 'Headout: atrakcje, wycieczki, aktywności i wydarzenia',
+			DESCRIPTION:
+				'Odkryj najlepsze wycieczki z całego świata – od zwiedzania z przewodnikiem ekspertem przez słynne zabytki po aktywności i wydarzenia. Rezerwuj bilety w najniższych cenach i korzystaj z wyjątkowych ofert.',
+		},
+		GLOBAL_CITIES_PAGE: {
+			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
+			TITLE: cityName =>
+				`${cityName} – znajdź bilety na wycieczki, atrakcje i wydarzenia w Headout`,
+			// @ts-expect-error TS(7006): Parameter 'cityNum' implicitly has an 'any' type.
+			DESCRIPTION: cityNum =>
+				`Rezerwuj bilety na popularne atrakcje i wycieczki na całym świecie. Dubaj, Singapuer, Rzym, Nowy Jork, Sydney, Paryż, Bangkok, ${cityNum} i więcej, tylko w Headout.`,
+		},
+		ALL_EXPERIENCES_PAGE: {
+			TITLE: (cityName: string) =>
+				`${cityName} – najlepsze wycieczki | Odkryj popularne atrakcje miasta`,
+			DESCRIPTION: (cityName: string) =>
+				`${cityName} – odkryj to, co najlepsze w mieście, w tym muzea, atrakcje, wycieczki, rejsy i więcej. Headout oferuje wyjątkowe oferty, elastyczne zasady anulowania i wsparcie 24/7`,
+		},
+	},
+	ru: {
+		CITIES_FEED: {
+			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
+			TITLE: (cityName, year) =>
+				`${cityName}, чем заняться: достопримечательности, туры, мероприятия в ${year} | Headout`,
+			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
+			DESCRIPTION: cityName =>
+				`${cityName}: лучшие развлечения. Бронируйте билеты на туры, достопримечательности, мероприятия и многое другое. Гибкая отмена, дополнительный кэшбэк и поддержка 24×7. Вперёд`,
+		},
+		PLACES_TO_VISIT: {
+			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
+			TITLE: cityName =>
+				`${cityName}: посетите лучшее - Бронируйте билеты - Headout`,
+			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
+			DESCRIPTION: cityName =>
+				`Бронируйте билеты на лучшие места в городе ${cityName}. Посетите исторические достопримечательности, музеи, парки и новейшие мета в городе ${cityName}.`,
+		},
+		HOMEPAGE: {
+			TITLE: 'Headout: чем заняться, достопримечательности, туры и мероприятия',
+			DESCRIPTION:
+				'Лучшие развлечения в мире, от туров с гидами-экспертами до потрясающих достопримечательностей и мероприятий. Бронируйте билеты по лучшей цене с лучшими сделками.',
+		},
+		GLOBAL_CITIES_PAGE: {
+			// @ts-expect-error TS(7006): Parameter 'cityName' implicitly has an 'any' type.
+			TITLE: cityName =>
+				`Туры, достопримечательности и билеты на мероприятия в городе ${cityName} на Headout`,
+			// @ts-expect-error TS(7006): Parameter 'cityNum' implicitly has an 'any' type.
+			DESCRIPTION: cityNum =>
+				`Бронируйте лучшие развлечения и мероприятия в Дубае, Сингапуре, Риме, Нью-Йорке, Сиднее, Париже, Бангкоке и ещё ${cityNum} городах по всему миру на Headout.`,
+		},
+		ALL_EXPERIENCES_PAGE: {
+			TITLE: (cityName: string) =>
+				`${cityName}, лучшие туры | ${cityName}, лучшие мероприятия`,
+			DESCRIPTION: (cityName: string) =>
+				`${cityName}, откройте для себя лучшее: музеи, достопримечательности, туры, круизы и многое другое. Headout предлагает эксклюзивные сделки, гибкие отмены и поддержку 24×7.`,
+		},
+	},
 };

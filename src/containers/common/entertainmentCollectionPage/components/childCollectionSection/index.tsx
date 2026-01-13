@@ -74,7 +74,7 @@ const ChildCollectionSection = ({
 		wrapperOverrideStyles: swiperWrapperOverrideStyles,
 		swiperRef,
 		...(isMobile && {
-			slideWidth: 'variable',
+			disableSnap: true,
 		}),
 	};
 
