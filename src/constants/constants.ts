@@ -3886,3 +3886,5 @@ export const EMPTY_STATE_IMAGS = {
 	NO_SEARCH_RESULTS:
 		'https://cdn-imgix-open.headout.com/portal-illustrations/search-results-not-found.png',
 };
+
+export const CURRENT_PAGE_URL = '#';

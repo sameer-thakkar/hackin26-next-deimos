@@ -30,7 +30,11 @@ import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
 
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
-import { CITY_PAGE_CONTENT_START_ID, PAGE_TYPE } from 'Constants/constants';
+import {
+	CITY_PAGE_CONTENT_START_ID,
+	CURRENT_PAGE_URL,
+	PAGE_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { CITY_PAGE_PRE_LOAD_SECTION_COUNT } from './constants';
@@ -105,7 +109,10 @@ const CitiesPageElements = ({
 		strings.BREADCRUMB_HOME,
 		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
 	];
-	const linkUrls = [getGlobalPageUrlAsPath({ lang: paramLang }), ''];
+	const linkUrls = [
+		getGlobalPageUrlAsPath({ lang: paramLang }),
+		CURRENT_PAGE_URL,
+	];
 
 	const sections = useMemo(
 		() =>

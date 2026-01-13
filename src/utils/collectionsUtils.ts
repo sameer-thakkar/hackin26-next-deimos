@@ -56,6 +56,7 @@ import {
 	COLLECTION_DESC_TYPE,
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTIONS_LIMIT,
+	CURRENT_PAGE_URL,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
 	PAGE_TYPE,
@@ -530,8 +531,8 @@ export const getBreadCrumbsForFilterViewPage = ({
 				? [globalPageHref, cityUrlHref, '']
 				: [globalPageHref, ''];
 			linkUrls = cityDisplayName
-				? [globalPageAsPath, cityUrlAsPath, '']
-				: [globalPageAsPath, ''];
+				? [globalPageAsPath, cityUrlAsPath, CURRENT_PAGE_URL]
+				: [globalPageAsPath, CURRENT_PAGE_URL];
 			break;
 		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
 			linkTexts = cityDisplayName
@@ -549,8 +550,13 @@ export const getBreadCrumbsForFilterViewPage = ({
 				? [globalPageHref, cityUrlHref, categoryUrlHref, '']
 				: [globalPageHref, categoryUrlHref, ''];
 			linkUrls = cityDisplayName
-				? [globalPageAsPath, cityUrlAsPath, categoryUrlAsPath, '']
-				: [globalPageAsPath, categoryUrlAsPath, ''];
+				? [
+						globalPageAsPath,
+						cityUrlAsPath,
+						categoryUrlAsPath,
+						CURRENT_PAGE_URL,
+				  ]
+				: [globalPageAsPath, categoryUrlAsPath, CURRENT_PAGE_URL];
 			break;
 		case FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE:
 			linkTexts = cityDisplayName
@@ -570,8 +576,8 @@ export const getBreadCrumbsForFilterViewPage = ({
 				? [globalPageHref, cityUrlHref, '']
 				: [globalPageHref, ''];
 			linkUrls = cityDisplayName
-				? [globalPageAsPath, cityUrlAsPath, '']
-				: [globalPageAsPath, ''];
+				? [globalPageAsPath, cityUrlAsPath, CURRENT_PAGE_URL]
+				: [globalPageAsPath, CURRENT_PAGE_URL];
 			break;
 		default:
 			linkTexts = [];
@@ -641,7 +647,7 @@ export const getBreadcrumbsForCollectionPage = ({
 		);
 	}
 	linkTexts.push(collectionDisplayName);
-	linkUrls.push('');
+	linkUrls.push(CURRENT_PAGE_URL);
 
 	return { linkTexts, linkUrls };
 };

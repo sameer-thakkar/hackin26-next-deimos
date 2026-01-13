@@ -20,6 +20,7 @@ import {
 } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 
+import { CURRENT_PAGE_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -85,7 +86,7 @@ const CityCollectionsPage = (props: Props) => {
 	const linkUrls = [
 		getGlobalPageUrlAsPath({ lang }),
 		getCityUrlAsPath({ urlSlugs, lang }),
-		'',
+		CURRENT_PAGE_URL,
 	];
 	const linkHrefs = [
 		getGlobalPageUrlHref({ lang }),

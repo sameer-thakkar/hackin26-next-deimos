@@ -37,6 +37,7 @@ import {
 	ANALYTICS_PROPERTIES,
 	PERSONA_PAGE,
 } from 'Constants/analytics';
+import { CURRENT_PAGE_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -151,7 +152,7 @@ const PersonaPage = ({
 	const linkUrls = [
 		getGlobalPageUrlAsPath({ lang }),
 		getCityUrlAsPath({ urlSlugs: cityUrlSlugs, lang }),
-		'',
+		CURRENT_PAGE_URL,
 	];
 
 	useEffect(() => {

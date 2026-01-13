@@ -65,7 +65,7 @@ import {
 	CITY_PAGE,
 	HOME_PAGE,
 } from 'Constants/analytics';
-import { PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
+import { CURRENT_PAGE_URL, PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const BlogsSection = dynamic(
@@ -248,7 +248,7 @@ const CitiesPageElements = ({
 		strings.BREADCRUMB_HOME,
 		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
 	];
-	const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
+	const linkUrls = [getGlobalPageUrlAsPath({ lang }), CURRENT_PAGE_URL];
 
 	const sectionTabInfos = getSectionTabInfos(sections);
 

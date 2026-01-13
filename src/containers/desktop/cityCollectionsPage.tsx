@@ -17,6 +17,7 @@ import { getCityUrlAsPath, getGlobalPageUrlAsPath } from 'Utils/cityUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 
+import { CURRENT_PAGE_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -95,7 +96,7 @@ const CityCollectionsPage = (props: Props) => {
 	const linkUrls = [
 		getGlobalPageUrlAsPath({ lang }),
 		getCityUrlAsPath({ urlSlugs, lang }),
-		'',
+		CURRENT_PAGE_URL,
 	];
 	const pageHeading = strings.formatString(
 		strings.PLACES_TO_VISIT.TITLE,
