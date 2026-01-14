@@ -1,0 +1,121 @@
+name: Citadel Sync Fork
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    sync-child:
+        runs-on: self-hosted-prod-4
+        permissions:
+            contents: write
+            pull-requests: write
+
+        steps:
+            - name: Checkout deimos repo
+              uses: actions/checkout@v4
+              with:
+                  ref: main
+                  path: deimos
+                  fetch-depth: 0
+
+            - name: Checkout citadel repo
+              uses: actions/checkout@v4
+              with:
+                  repository: headout/citadel
+                  token: ${{ secrets.GHA_PAT }}
+                  path: citadel
+
+            - name: Compute sync branch name
+              run: |
+                  # Go to deimos repository
+                  cd deimos
+
+                  # Single-line subject and multiline body
+                  LATEST_COMMIT_SUBJECT=$(git log -1 --pretty=%s)
+                  ESCAPED_LATEST_COMMIT_SUBJECT=$(printf '%s\n' "$LATEST_COMMIT_SUBJECT" | sed 's/"/\\"/g' | sed "s/'/\\'/g")
+                  echo "ESCAPED_LATEST_COMMIT_SUBJECT=${ESCAPED_LATEST_COMMIT_SUBJECT}" >> "$GITHUB_ENV"
+
+                  # Short hash
+                  LATEST_COMMIT_SHORT=$(git rev-parse --short HEAD)
+                  echo "LATEST_COMMIT_SHORT=${LATEST_COMMIT_SHORT}" >> "$GITHUB_ENV"
+
+                  # Slugify the subject for safe branch names (lowercase, dash-separated, max 80 chars)
+                  LATEST_COMMIT_MESSAGE_SLUG=$(echo "$LATEST_COMMIT_SUBJECT" \
+                    | tr '[:upper:]' '[:lower:]' \
+                    | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' \
+                    | cut -c1-80)
+                  echo "LATEST_COMMIT_MESSAGE_SLUG=${LATEST_COMMIT_MESSAGE_SLUG}" >> "$GITHUB_ENV"
+
+                  SYNC_BRANCH_NAME="sync-${LATEST_COMMIT_MESSAGE_SLUG}-${LATEST_COMMIT_SHORT}"
+
+                  echo "SYNC_BRANCH_NAME=${SYNC_BRANCH_NAME}" >> "$GITHUB_ENV"
+
+            - name: Sync everything to child repo
+              run: |
+                  # Get deimos directory
+                  DEIMOS_DIR="$(cd deimos && pwd -P)"
+
+                  echo $DEIMOS_DIR
+
+                  # Create a new branch from main in citadel
+                  cd citadel
+
+                  # Add github config
+                  git config user.name "github-actions"
+                  git config user.email "github-action@users.noreply.github.com"
+
+                  # Checkout main
+                  git checkout main
+
+                  # Remove upstream remote if it exists
+                  git remote remove upstream 2>/dev/null || true
+
+                  # Add upstream remote
+                  git remote add upstream $DEIMOS_DIR
+
+                  # Add tagopts as --no-tags
+                  git config remote.upstream.tagopt --no-tags
+
+                  # Fetch upstream
+                  git fetch --no-tags upstream
+
+                  # Create a sync branch in citadel
+                  git checkout -b $SYNC_BRANCH_NAME || git checkout $SYNC_BRANCH_NAME
+
+                  # Rest the head to the upstream branch
+                  git reset --hard upstream/main
+
+                  # Push the sync branch to remote
+                  git push origin $SYNC_BRANCH_NAME
+
+                  # Cleanup
+                  # go back to main directory
+                  cd ..
+
+            - name: Create Pull Request in citadel
+              run: |
+                  cd citadel
+
+                  PR_HEAD="$SYNC_BRANCH_NAME"
+                  PR_BASE="main"
+
+                  # Create PR payload
+                  PAYLOAD=$(
+                    jq -n \
+                      --arg title "Auto-sync: $ESCAPED_LATEST_COMMIT_SUBJECT (${LATEST_COMMIT_SHORT})" \
+                      --arg body "This PR is automatically created by GitHub Actions to sync changes from the parent repo." \
+                      --arg base "$PR_BASE" \
+                      --arg head "$PR_HEAD" \
+                      '{title:$title, body:$body, head:$head, base:$base}'
+                  )
+
+                  # Create PR in citadel repository
+                  curl -L -X POST \
+                    -H "Accept: application/vnd.github+json" \
+                    -H "Authorization: Bearer $GITHUB_TOKEN" \
+                    https://api.github.com/repos/headout/citadel/pulls \
+                    -d "$PAYLOAD"
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GHA_PAT }}
