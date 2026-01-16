@@ -1,15 +1,12 @@
 import dayjs from 'dayjs';
 
-import {
-	OperatingHoursClosed,
-	OperatingHoursOpen,
-} from 'Assets/svg/descriptors/operatingHours';
+import { Icon } from '@headout/eevee';
+import CalendarCheckmarkStroke from '@headout/onix/web/ui/stroke/CalendarCheckmark';
+import CalendarCrossStroke from '@headout/onix/web/ui/stroke/CalendarCross';
 
 import { getHumanReadableTime } from 'Utils/dateUtils';
 
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
 
 import {
 	EProductOperatingScheduleStatus,
@@ -27,9 +24,7 @@ export const getOperatingHoursDescriptorData = (
 		case EProductOperatingScheduleStatus.OPEN:
 			return {
 				label: strings.PPD_OPEN_TODAY,
-				icon: <OperatingHoursOpen />,
-				background: colors.FADED_GREEN,
-				labelColor: colors.GREEN_3,
+				icon: <Icon svg={CalendarCheckmarkStroke} />,
 				subtext:
 					openingTime && closingTime
 						? `${getHumanReadableTime(
@@ -46,8 +41,7 @@ export const getOperatingHoursDescriptorData = (
 			if (hoursDifference <= 24) {
 				return {
 					label: strings.PPD_OPENS_TOMORROW,
-					icon: <OperatingHoursClosed />,
-					background: colors.GREY_DS.G8,
+					icon: <Icon svg={CalendarCrossStroke} />,
 					subtext:
 						openingTime && closingTime
 							? `${getHumanReadableTime(
@@ -61,8 +55,7 @@ export const getOperatingHoursDescriptorData = (
 						strings.PPD_OPENS_ON,
 						dayjs(closestOpenDate).format('dddd'),
 					),
-					icon: <OperatingHoursClosed />,
-					background: colors.GREY_DS.G8,
+					icon: <Icon svg={CalendarCrossStroke} />,
 				};
 			}
 
@@ -73,15 +66,13 @@ export const getOperatingHoursDescriptorData = (
 						? dayjs(closestOpenDate).format('YYYY-MM-DD')
 						: dayjs(closestOpenDate).format('DD-MM-YYYY'),
 				),
-				icon: <OperatingHoursClosed />,
-				background: colors.GREY_DS.G8,
+				icon: <Icon svg={CalendarCrossStroke} />,
 			};
 		case EProductOperatingScheduleStatus.CLOSED:
 		default:
 			return {
 				label: strings.CLOSED,
-				icon: <OperatingHoursClosed />,
-				background: colors.GREY_DS.G8,
+				icon: <Icon svg={CalendarCrossStroke} />,
 			};
 	}
 };

@@ -39,7 +39,7 @@
 		"@headout/eevee": "5.4.3",
 		"@headout/espeon": "^2.39.1",
 		"@headout/fresh-aer": "2.8.4",
-		"@headout/onix": "4.1.11",
+		"@headout/onix": "4.1.15",
 		"@headout/pixie": "2.1.1",
 		"@next/bundle-analyzer": "^12.1.0",
 		"@prismicio/client": "^6.7.1",

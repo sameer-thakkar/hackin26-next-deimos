@@ -51,7 +51,6 @@ export enum EProductOperatingScheduleStatus {
 
 export type TLongDescriptorData = {
 	icon: React.ReactNode;
-	background: string;
 	label: string;
 	labelColor?: string;
 	subtext?: ReactNode;

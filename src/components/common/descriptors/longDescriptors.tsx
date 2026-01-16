@@ -5,13 +5,17 @@ import classNames from 'classnames';
 import dayjs from 'dayjs';
 
 import { Icon } from '@headout/eevee';
-import AudioFilled from '@headout/onix/web/ui/fill/AudioFilled';
-import CarFilled from '@headout/onix/web/ui/fill/CarFilled';
-import ClockFilled from '@headout/onix/web/ui/fill/ClockFilled';
-import HotelFilled from '@headout/onix/web/ui/fill/HotelFilled';
-import CalendarTickFilled from '@headout/onix/web/ui/fill/miscellaneous/CalendarTickFilled';
-import Meal2Filled from '@headout/onix/web/ui/fill/miscellaneous/Meal2Filled';
-import ShieldTickFilled from '@headout/onix/web/ui/fill/ShieldTickFilled';
+import DexAudio from '@headout/onix/web/category/boosters/DexAudio';
+import GuidedTourStroke from '@headout/onix/web/category/tours/GuidedTours';
+import AudioStroke from '@headout/onix/web/ui/stroke/Audio';
+import BookNowPayLaterStroke from '@headout/onix/web/ui/stroke/BookNowPayLater';
+import CalendarCrossStroke from '@headout/onix/web/ui/stroke/CalendarCross';
+import CalendarPlusStroke from '@headout/onix/web/ui/stroke/CalendarPlus';
+import CarStroke from '@headout/onix/web/ui/stroke/Car';
+import ClockStroke from '@headout/onix/web/ui/stroke/Clock';
+import HotelPickupsStroke from '@headout/onix/web/ui/stroke/HotelPickups';
+import Meal2Stroke from '@headout/onix/web/ui/stroke/Meal2';
+import ShieldTickStroke from '@headout/onix/web/ui/stroke/ShieldTick';
 import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
@@ -42,9 +46,6 @@ import type {
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { ChevronRightSvg } from 'Assets/svg/collections';
-import GuidedTour from 'Assets/svg/descriptors/guidedTour';
-import { OperatingHoursClosed } from 'Assets/svg/descriptors/operatingHours';
-import { WalletLarge } from 'Assets/svg/rnpl';
 
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
@@ -60,9 +61,6 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEVICE_TYPE, SKIP_FLEXI_DESCRIPTOR_LIST } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-
-import { ImmersiveAiAudioGuideIcon } from '../dex/icons';
 import { FlexibleCancellationInfo } from '../flexibleCancellation/flexibleCancellationInfo';
 import { infoPopupStyles } from '../flexibleCancellation/flexibleCancellationInfo/style';
 
@@ -189,15 +187,7 @@ const LongDescriptors = ({
 
 	const LONG_DESCRIPTORS_MAP: Record<string, TLongDescriptorData> = {
 		FLEXIBLE_CANCELLATION: {
-			icon: (
-				<Icon
-					svg={ShieldTickFilled}
-					className={css({
-						color: 'core.okaygreen.700',
-					})}
-				/>
-			),
-			background: colors.FADED_GREEN,
+			icon: <Icon svg={ShieldTickStroke} />,
 			label: strings.FLEXIBLE_CANCELLATION.TITLE,
 			subtext: (
 				<>
@@ -233,15 +223,7 @@ const LongDescriptors = ({
 			),
 		},
 		FREE_CANCELLATION: {
-			icon: (
-				<Icon
-					svg={ShieldTickFilled}
-					className={css({
-						color: 'core.okaygreen.700',
-					})}
-				/>
-			),
-			background: colors.FADED_GREEN,
+			icon: <Icon svg={ShieldTickStroke} />,
 			label: strings.PPD_FREE_CANCEL,
 			subtext: strings.formatString(
 				cancellationText,
@@ -251,15 +233,7 @@ const LongDescriptors = ({
 			),
 		},
 		EXTENDED_VALIDITY: {
-			icon: (
-				<Icon
-					svg={CalendarTickFilled}
-					className={css({
-						color: 'core.linkblue.700',
-					})}
-				/>
-			),
-			background: colors.PALE_BLUE,
+			icon: <Icon svg={CalendarPlusStroke} />,
 			label: strings.PPD_VALIDITY,
 			subtext: strings.formatString(
 				strings.PPD_EXTENDED_VALIDITY,
@@ -272,28 +246,12 @@ const LongDescriptors = ({
 			),
 		},
 		FLEXIBLE_DURATION: {
-			icon: (
-				<Icon
-					svg={ClockFilled}
-					className={css({
-						color: 'core.peachyorange.700',
-					})}
-				/>
-			),
-			background: colors.FADED_PALE,
+			icon: <Icon svg={ClockStroke} />,
 			label: strings.PPD_FLEXIBLE_DURATION,
 			subtext: strings.PPD_FLEXIBLE_DURATION_SUBTEXT,
 		},
 		DURATION: {
-			icon: (
-				<Icon
-					svg={ClockFilled}
-					className={css({
-						color: 'core.peachyorange.700',
-					})}
-				/>
-			),
-			background: colors.FADED_PALE,
+			icon: <Icon svg={ClockStroke} />,
 			label: strings.DURATION,
 			boldSubtext: true,
 			subtext:
@@ -308,70 +266,35 @@ const LongDescriptors = ({
 					: '',
 		},
 		OPERATING_HOURS: {
-			icon: <OperatingHoursClosed />,
-			background: colors.GREY_DS.G8,
+			icon: <Icon svg={CalendarCrossStroke} />,
 			label: strings.CLOSED,
 			actionLabel: strings.PPD_VIEW_TIMINGS,
 			action: showOperatingHours,
 		},
 		AUDIO_GUIDE: {
-			icon: (
-				<Icon
-					svg={AudioFilled}
-					className={css({
-						color: '#009AB8',
-					})}
-				/>
-			),
-			background: colors.PALE_CYAN,
+			icon: <Icon svg={AudioStroke} />,
 			label: strings.PPD_AUDIO_GUIDE,
 			subtext: strings.PPD_AUDIO_GUIDE_SUBTEXT,
 		},
 		MEALS_INCLUDED: {
-			icon: (
-				<Icon
-					svg={Meal2Filled}
-					className={css({
-						color: 'core.joymustard.700',
-					})}
-				/>
-			),
-			background: colors.FADED_PALE,
+			icon: <Icon svg={Meal2Stroke} />,
 			label: strings.PPD_MEALS_INCLUDED,
 			subtext: strings.PPD_MEALS_INCLUDED_SUBTEXT,
 		},
 		TRANSFERS: {
-			icon: (
-				<Icon
-					svg={CarFilled}
-					className={css({
-						color: 'core.peachyorange.700',
-					})}
-				/>
-			),
-			background: colors.FADED_PALE,
+			icon: <Icon svg={CarStroke} />,
 			label: strings.PPD_RETURN_TRANSFERS,
 		},
 		HOTEL_PICKUP: {
-			icon: (
-				<Icon
-					svg={HotelFilled}
-					className={css({
-						color: 'core.joymustard.700',
-					})}
-				/>
-			),
-			background: colors.FADED_PALE,
+			icon: <Icon svg={HotelPickupsStroke} />,
 			label: strings.PPD_HOTEL_PICKUP,
 		},
 		GUIDED_TOUR: {
-			icon: <GuidedTour />,
-			background: colors.PALE_CYAN,
+			icon: <Icon svg={GuidedTourStroke} />,
 			label: strings.PPD_GUIDED_TOUR,
 		},
 		BOOK_NOW_PAY_LATER: {
-			icon: <WalletLarge />,
-			background: colors.LIGHT_BLUE_40,
+			icon: <Icon svg={BookNowPayLaterStroke} />,
 			label:
 				descriptors.find(
 					(descriptor: TProductDescriptor) =>
@@ -389,9 +312,7 @@ const LongDescriptors = ({
 					.BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT,
 		},
 		DEX_AUDIO_GUIDE: {
-			icon: <ImmersiveAiAudioGuideIcon />,
-			// note - out of DS color
-			background: '#FFECE5',
+			icon: <Icon svg={DexAudio} />,
 			label: strings.DEX_AUDIOGUIDE.DESCRIPTOR.TITLE,
 			subtext: strings.DEX_AUDIOGUIDE.DESCRIPTOR.DESCRIPTION,
 		},
@@ -538,7 +459,6 @@ const LongDescriptors = ({
 						boldSubtext,
 						subtext,
 						reversedColumn,
-						background,
 						icon,
 						label,
 						action,
@@ -555,7 +475,6 @@ const LongDescriptors = ({
 							})}
 						>
 							<IconWrapper
-								$backgroundColor={background}
 								className='descriptor-icon'
 								onClick={
 									!!action && operatingHoursTableInfo

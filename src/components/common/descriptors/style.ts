@@ -35,7 +35,8 @@ export const DescriptorsWrapper = styled.div`
 export const Descriptor = styled.div`
 	display: flex;
 	align-items: flex-start;
-	gap: 0.5rem;
+	gap: 0.625rem;
+	height: fit-content;
 
 	@media (max-width: 767px) {
 		&.is-combo {
@@ -82,27 +83,31 @@ export const Descriptor = styled.div`
 	}
 `;
 
-export const IconWrapper = styled.div<{ $backgroundColor: string }>`
-	background: ${({ $backgroundColor }) => $backgroundColor};
-	border-radius: 0.375rem;
+export const IconWrapper = styled.div`
 	width: 2.25rem;
 	height: 2.25rem;
 	flex-shrink: 0;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	margin-top: 0.125rem;
+	border-radius: 0.375rem;
+	box-shadow: 0 0 0 0.5px #dedede inset;
+	margin-top: 0.1875rem;
 
 	svg {
-		height: 1.25rem;
-		width: 1.25rem;
+		height: 1.125rem;
+		width: 1.125rem;
+	}
+
+	@media (max-width: 767px) {
+		margin-top: 0;
 	}
 `;
 
 export const InfoWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
-	gap: 0.25rem;
+	gap: 0.1875rem;
 
 	&.bold-subtext {
 		.descriptor {
@@ -127,8 +132,7 @@ export const InfoWrapper = styled.div`
 
 	@media (min-width: 768px) {
 		&.no-subtext {
-			align-self: flex-start;
-			margin-top: 0.5rem;
+			align-self: center;
 		}
 
 		h3 {
@@ -166,7 +170,6 @@ export const DescriptorActionTitle = styled.button<{ $labelColor?: string }>`
 	display: flex;
 	align-items: center;
 	gap: 0.125rem;
-	margin-bottom: -0.125rem;
 
 	.descriptor {
 		&-label {
