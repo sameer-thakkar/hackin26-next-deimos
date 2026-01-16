@@ -1,12 +1,10 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Link from 'next/link';
 import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
-import LinkWrapper from 'Components/common/linkWrapper';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 import { ViewSavedCard } from 'Components/common/profileSection/savedCardSection/viewSavedCard';
@@ -355,9 +353,8 @@ class HeaderUserBox extends React.Component<
 							</div>
 							<div className={'account-items'}>
 								<Conditional if={!isWhitelabel}>
-									<Link
+									<a
 										href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.BOOKING}`}
-										prefetch={false}
 										className='item-link account-item'
 										rel='nofollow'
 									>
@@ -366,7 +363,7 @@ class HeaderUserBox extends React.Component<
 												{strings.UPP_TABS.RESERVATIONS}
 											</LSpan>
 										</div>
-									</Link>
+									</a>
 								</Conditional>
 
 								<Conditional
@@ -382,14 +379,13 @@ class HeaderUserBox extends React.Component<
 										{isWhitelabel ? (
 											<>{this.getUserCreditsSection()}</>
 										) : (
-											<LinkWrapper
+											<a
 												href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
-												url={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
 												className={'item-link'}
-												linkProps={{ rel: 'nofollow' }}
+												rel='nofollow'
 											>
 												{this.getUserCreditsSection()}
-											</LinkWrapper>
+											</a>
 										)}
 									</CreditsWrapper>
 								</Conditional>

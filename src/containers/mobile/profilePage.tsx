@@ -484,12 +484,7 @@ class ProfilePageElements extends React.Component<
 		if (!user) return null;
 
 		return (
-			<Link
-				href={`${lang ? '/[lang]' : ''}/profile/[profileTypePage]`}
-				as={`${lang ? `/${lang}` : ''}/profile/${
-					PROFILE_PAGE_TAB.CREDITS
-				}`}
-			>
+			<a href={`${lang ? '/[lang]' : ''}/profile/[profileTypePage]`}>
 				<div className='profile-page-item wallet'>
 					<div className='left-side'>
 						<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
@@ -500,7 +495,7 @@ class ProfilePageElements extends React.Component<
 						</div>
 					</div>
 				</div>
-			</Link>
+			</a>
 		);
 	}
 
@@ -669,26 +664,6 @@ class ProfilePageElements extends React.Component<
 						</div>
 					</a>
 				</div>
-				{/* <div className='profile-page-item'>
-					<a
-						href='https://wa.me/18592512464?text='
-						target='_blank'
-						rel='noopener noreferrer'
-						className='left-side'
-						onClick={() =>
-							this.trackPageEventHandler(
-								ANALYTICS_EVENTS.PROFILE_PAGE.WHATSAPP,
-							)
-						}
-					>
-						<div className='left-side'>
-							<LSpan>{strings.CMN_CONTACT.whatsapp}</LSpan>
-						</div>
-						<div className='right-side'>
-							<RightNoTailArrow className='down-arrow' />
-						</div>
-					</a>
-				</div> */}
 				<Link
 					href='/help/'
 					className='profile-page-item'
@@ -890,24 +865,30 @@ class ProfilePageElements extends React.Component<
 							? strings.UPP_TABS.MY_ACCOUNT
 							: strings.UPP_TABS.SETTINGS}
 					</LSpan>
-					{user
-						? this.getSimpleLink(
-								'bookings-link',
-								strings.UPP_TABS.RESERVATIONS,
-								`${lang ? `/${lang}` : ''}/profile/${
+					{user ? (
+						<div
+							className='profile-page-item bookings-link'
+							onClick={() =>
+								this.trackPageEventHandler(
+									ANALYTICS_EVENTS.PROFILE_PAGE.MY_BOOKINGS,
+								)
+							}
+						>
+							<a
+								href={`${lang ? `/${lang}` : ''}/profile/${
 									PROFILE_PAGE_TAB.BOOKING
-								}`,
-								`${
-									lang ? '/[lang]' : ''
-								}/profile/[profileTypePage]`,
-								true,
-								() =>
-									this.trackPageEventHandler(
-										ANALYTICS_EVENTS.PROFILE_PAGE
-											.MY_BOOKINGS,
-									),
-						  )
-						: null}
+								}`}
+								className='simple-link'
+							>
+								<div className='left-side'>
+									<span>{strings.UPP_TABS.RESERVATIONS}</span>
+								</div>
+								<div className='right-side'>
+									<RightNoTailArrow className='down-arrow' />
+								</div>
+							</a>
+						</div>
+					) : null}
 					{this.getCityInfo()}
 					{this.getChangeLanguage()}
 					{this.getChangeCurrency()}
