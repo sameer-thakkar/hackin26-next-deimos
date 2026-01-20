@@ -28,6 +28,7 @@ export type TReviewContentProps = {
 	initialMediaFilter?: boolean;
 	initialReviewSortType?: EReviewSortType | null;
 	initialReviewRatingFilter?: EReviewRatingFilter | null;
+	portalContainer?: HTMLDivElement | null;
 };
 
 export interface IUseEspeonReviewsProps {

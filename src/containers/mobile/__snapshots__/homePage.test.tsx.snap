@@ -8083,7 +8083,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
-                            4.3
+                            4.4
                           </span>
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"

@@ -28,6 +28,7 @@ const EspeonContent: React.FC<TReviewContentProps> = ({
 	initialMediaFilter,
 	initialReviewSortType,
 	initialReviewRatingFilter,
+	portalContainer,
 }) => {
 	const { reviewsDetails } = product || {};
 	const { displayConfig } = reviewsDetails || {};
@@ -106,6 +107,7 @@ const EspeonContent: React.FC<TReviewContentProps> = ({
 			initialRatingFilter={initialRatingFilter}
 			initialShowOnlyReviewsWithMedia={initialShowOnlyReviewsWithMedia}
 			modalConfig={modalConfig}
+			portalContainer={portalContainer}
 			data-testid='espeon-reviews-content'
 		/>
 	);

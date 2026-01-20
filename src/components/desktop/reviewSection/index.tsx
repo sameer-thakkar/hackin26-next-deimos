@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 
 import { Button, Icon, Modal, Text } from '@headout/eevee';
@@ -46,6 +46,13 @@ const ReviewSection = ({
 
 	const { reviewsDetails } = product;
 	const { ratingsCount, ratingsSplit } = reviewsDetails;
+
+	const [modalContentElement, setModalContentElement] =
+		useState<HTMLDivElement | null>(null);
+
+	const modalContentRef = useCallback((node: HTMLDivElement | null) => {
+		setModalContentElement(node);
+	}, []);
 
 	const [modalOpen, setModalOpen] = useState(false);
 
@@ -190,7 +197,10 @@ const ReviewSection = ({
 							</div>
 
 							{/* Scrollable Content */}
-							<div className={styles.content}>
+							<div
+								className={styles.content}
+								ref={modalContentRef}
+							>
 								<EspeonContent
 									collapsed={false}
 									{...commonReviewContentProps}
@@ -205,6 +215,7 @@ const ReviewSection = ({
 											? 'filtered-modal'
 											: 'default-modal'
 									}
+									portalContainer={modalContentElement}
 								/>
 							</div>
 						</Modal.Content>
