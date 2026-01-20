@@ -2420,113 +2420,182 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 	},
 	TERMS_OF_USE_CONTENT: {
+		linkText: 'Oude gebruiksvoorwaarden',
 		title: 'Headout - Gebruiksvoorwaarden',
-		lastUpdated: '2 april 2025',
+		lastUpdated: '20 januari 2026',
 		introduction:
 			'Deze Gebruiksvoorwaarden zijn van kracht vanaf de laatst bijgewerkte datum die hierboven is vermeld ("Gebruiksvoorwaarden").',
+
 		sections: [
 			{
 				title: 'Definities',
 				items: [
 					'Aanvullende informatie: Headout kan bepaalde informatie opvragen over de Gebruiker en alle andere personen die bedoeld zijn om deel uit te maken van de Boeking, om te beoordelen of de Gebruiker in aanmerking komt om de Boeking te voltooien en/of de relevante Diensten te verkrijgen.',
-					'Boeking: dit betekent het boeken van een Dienst door de Gebruiker op het Headout-platform/Website.',
+					'Boeking: dit betekent boeking van een Ervaring door de Gebruiker op het Headout Platform/ Website inclusief maar niet beperkt tot eventuele Aanvullende Headout Diensten.',
 					'Boekingsbevestiging: dit omvat een Boekingsbevestiging voucher/ticket samen met een bevestigingsmail uitgegeven door Headout zodra de Gebruiker de betaling voor een Boeking voltooit.',
-					'Ervaringen/Diensten: dit omvat sightseeingtours, vrijetijdsactiviteiten, kaartjes voor attracties en andere toeristische en entertainmentdiensten.',
-					'Headout/Wij: Headout Inc. is een Delaware-onderneming, met als adres 82 Nassau St #60351 New York, NY 10038, inclusief filialen, groepen/verwante bedrijven, opvolgers en rechtverkrijgenden.',
-					'Headout-account: het account dat is aangemaakt door een Gebruiker tijdens de registratie op het platform/de Website van Headout.',
+					'Ervaringen/Diensten: dit omvat sightseeingtours, vrijetijdsactiviteiten, tickets voor attracties en andere toeristische en entertainmentdiensten.',
+					'Headout/ We: Headout Inc. is een onderneming uit Delaware, met haar adres 82 Nassau St #60351 New York, NY 10038 en omvat haar filialen, groeps- en gerelateerde ondernemingen, haar opvolgers en rechtverkrijgenden.',
+					'Headout-account: het account dat door een gebruiker wordt aangemaakt bij registratie op het platform/de website van Headout.',
 					'Headout-accountinloggegevens: het login-ID en het wachtwoord ingesteld door een Gebruiker tijdens het maken van een Headout-account.',
-					'"Headout Credits": Boekingscreditsdie geldig zijn voor toekomstige Boekingen op het Platform. Deze kunnen worden verworven door Gebruiker(s) als een terugbetaling voor een geannuleerde Boeking of dienst, door middel van gerichte marketingcampagnes of andere mechanismen zoals Headout kan bepalen naar eigen goeddunken. Headout Credits zijn alleen beschikbaar voor Gebruikers die een geldig Headout-account hebben.',
+					'Headout-credits: dit is boekingtegoed dat geldig is voor toekomstige boekingen die op het platform worden gedaan. Deze kunnen worden verworven door Gebruiker(s) als een terugbetaling tegen een geannuleerde boeking of dienst, door middel van gerichte marketingcampagnes of andere mechanismen zoals Headout naar eigen goeddunken kan bepalen. Headout-credits zijn alleen beschikbaar voor Gebruikers met een geldig Headout Account.',
+					'Headout beheert het Platform/de Website dat/die onder andere (a) Leveranciers in staat stelt om Ervaringen/Diensten die op het Platform worden aangeboden aan de Gebruiker(s) aan te bieden; en (b) het sluiten van contracten rechtstreeks tussen Gebruiker(s) en de Leveranciers van dergelijke Diensten. De diensten van Headout kunnen ook het aanbieden van audiogidsen omvatten, die door Headout in samenwerking met de leverancier kunnen worden ontwikkeld, op de mobiele applicatie Headout Dex, met kunstmatige intelligentie in verband met de ervaringen die via het platform zijn geboekt ("aanvullende diensten van Headout").',
 					'Interactieve forums: discussieforums, bulletinboards, beoordelingsdiensten of andere forums waarop u en andere Gebruikers van de Website Gebruikersinhoud kunnen plaatsen.',
 					'Listing: elke ervaring of dienst vermeld op het Platform.',
-					'Platform/Website: Het online Boekingsplatform van Headout dat toegankelijk is via de www.headout.com. Hieronder vallen ook gerelateerde Websites, affiliate- en partnerWebsites, mobiele apps, tools, platforms, gekoppelde socialmedia-accounts of andere faciliteiten.',
+					'Platform/website: het online boeking platform van Headout, toegankelijk via www.headout.com. Het omvat ook gerelateerde websites, websites van gelieerde ondernemingen en partners, mobiele applicaties (waaronder de mobiele applicatie Headout Dex), tools, platforms, gekoppelde sociale media-accounts of andere faciliteiten.',
 					'Privacybeleid: een juridisch document dat de privacyvoorwaarden van Headout uiteenzet.',
 					'Terugbetalingsbedrag: het bedrag dat een anbieder averwerkt/restitueert bij annulering van een Boeking.',
-					'Verkoopkanaal: dit omvat de Websites, mobiele apps, verkopers, callcenters, filialen, medewerkers enz. van Headout.',
-					'Leveranciers: dit omvat de uiteindelijke dienstverlener, d.w.z. touroperators, organisatoren van activiteiten, attracties, reisbureaus en ticketLeveranciers.',
+					'Verkoopkanaal: dit omvat de websites, mobiele applicaties, verkopers, callcenters, filialen, agenten enz. van Headout.',
+					'Diensten: betekent gezamenlijk de Diensten van Leveranciers en de Diensten van Headout, zoals van toepassing in de context van de interactie van een Gebruiker met het Platform.',
+					'Leveranciers: dit omvat de einddienstverlener, d.w.z. touroperators, organisatoren van activiteiten, bezienswaardigheden, reisbureaus en leveranciers van tickets.',
 					'Voorwaarden van de Leverancier: de door de Leverancier gespecificeerde voorwaarden die van toepassing zijn op de levering van de door de Leverancier geleverde diensten en op het gebruik van de diensten.',
 					'Gebruiksvoorwaarden: een juridisch document dat het gebruik van een verkoopkanaal door de Gebruiker regelt.',
 					'Websites van derden: Websites beheerd door andere partijen dan Headout.',
-					'Gebruiker/u/uw: elke persoon die interesse toont in een Dienst die beschikbaar is op het Headout-platform of via een van de verkoopkanalen, of een dergelijks dienst bezoekt/er gebruik van maakt',
+					'Gebruiker/U/Uw: elke persoon die een bezoek brengt aan/interesse toont in/gebruikmaakt van een dienst die beschikbaarheid heeft op het platform van Headout of via een van haar verkoopkanalen.',
 					"Gebruikersinhoud: alle inhoud geplaatst door een Gebruiker op het Platform op verschillende manieren, met inbegrip van maar niet beperkt tot het schrijven van beoordelingen, het maken van berichten, het uploaden en plaatsen van foto's of video's, het maken van opmerkingen of suggesties, het indienen van ideeën, het beoordelen van bijdragen van andere Gebruikers en het maken van andere soortgelijke bijdragen of inzendingen aan de Website en/of anderszins aan Headout. De Gebruikersinhoud is zichtbaar voor alle Gebruikers van het Platform.",
 					"Inhoud van de Website: de inhoud en informatie die beschikbaar is op de Website, inclusief maar niet beperkt tot berichten, gegevens, informatie, tekst, muziek, geluid, foto's, afbeeldingen, video, kaarten, pictogrammen, software, code of ander materiaal.",
 				],
 			},
 			{
-				title: 'INLEIDING',
+				title: 'Inleiding',
 				items: [
-					'Deze Gebruiksvoorwaarden vormen samen met het [Privacybeleid][1] een bindende overeenkomst tussen de Gebruiker en Headout.  Deze Gebruiksvoorwaarden zijn onder andere van toepassing op  het gebruik van enig verkoopkanaal door de Gebruiker, inclusief maar niet beperkt tot het Platform/de Website. Headout exploiteert het Platform/de Website die het onder meer mogelijk maaktdat  (a) Leveranciers de op het Platform vermelde ervaringen/diensten aan de Gebruiker(s) kunnen aanbieden; en (b)  dat er rechtstreeks contracten kunnen worden gesloten tussen Gebruiker(s) en de Leveranciers van dergelijke diensten.',
+					'Deze Gebruiksvoorwaarden vormen samen met het Privacybeleid een bindende overeenkomst tussen de Gebruiker en Headout. Deze Gebruiksvoorwaarden regelen onder andere het gebruik van het Platform door de Gebruiker.',
 					'Headout is geen reis- of tourbureau en biedt zelf geen ervaringen of diensten aan. Wanneer Gebruikers een ervaring of dienst op het Platform boeken, kopen ze deze rechtstreeks van de Leverancier. Headout vergemakkelijkt via haar Platform enkel de aankoop van tickets voor de ervaringen. Headout treedt ook niet op als een agent voor de Gebruiker, in welke hoedanigheid dan ook, behalve in de mate van het vergemakkelijken van betalingen door de Gebruiker aan de Leveranciers.',
 				],
 			},
 			{
-				title: 'TOEGANG TOT EN GEBRUIK VAN HET PLATFORM',
+				title: 'Toegang tot en gebruik van het platform',
 				items: [
-					'Door toegang te krijgen tot het Platform, zich te registreren en/of een Boeking te maken op het Platform, stemt de Gebruiker in met elk van de voorwaarden die in de Gebruiksvoorwaarden worden genoemd, zonder enige wijziging. De Gebruiker verklaart dat hij/zij de Gebruiksvoorwaarden heeft gelezen en begrepen. Bij alle Boekingen wordt de persoon die de Boeking maakt geacht deze Gebruiksvoorwaarden te hebben aanvaard namens alle personen die in de Boeking worden genoemd.',
+					'Door het platform te bezoeken, zich te registreren, te gebruiken en/of een boeking te maken, gaat de gebruiker akkoord met alle voorwaarden die worden vermeld in de gebruiksvoorwaarden, zonder enige wijziging. De Gebruiker verklaart dat hij/zij de Gebruiksvoorwaarden heeft gelezen en begrepen. Bij alle Boekingen wordt de persoon die de Boeking maakt geacht deze Gebruiksvoorwaarden te hebben aanvaard namens alle personen die in de Boeking worden genoemd.',
 					'Headout kan deze Gebruiksvoorwaarden van tijd tot tijd herzien. De herziene versie is van kracht vanaf de datum dat deze wordt gepubliceerd, tenzij anders aangegeven. Indien wijzigingen/herzieningen van deze Gebruiksvoorwaarden uw rechten verminderen of uw verantwoordelijkheden doen toenemen, zal Headout hier een kennisgeving van plaatsen op de Headout-Website of Gebruikers via e-mail op de hoogte stellen. Door verder te gaan met het gebruik van het Platform nadat Headout wijzigingen in deze Gebruiksvoorwaarden heeft doorgevoerd, gaat u ermee akkoord zich te houden aan en gebonden te zijn door deze wijzigingen. Als u niet akkoord gaat met een van de voorwaarden vermeld in dit document, moet u geen gebruik maken van of toegang krijgen tot het Headout-platform.',
 					'Als voorwaarde voor het gebruik van het Platform, verklaart en garandeert u dat: (i) alle informatie die u verstrekt tijdens het gebruik van het Platform en/of een voltooide Boeking waarheidsgetrouw, nauwkeurig, actueel en volledig is, en (ii) u 18 jaar of ouder bent.',
-					'Als u als minderjarige een Boeking wilt maken op het Platform, bent u verplicht om ervoor te zorgen dat een dergelijke Boeking alleen wordt gemaakt door een persoon die meerderjarig is (ouders, broers of zussen of wettelijke voogd).',
-					'Uw gebruik van de Website en het uitvoeren van Boekingen is alleen toegestaan voor persoonlijk, niet-commercieel gebruik en/of om legitieme verzoeken te doen om een Boeking te maken van de ervaringen die op de Website worden aangeboden. U stemt ermee in de Website niet te gebruiken om speculatieve, valse of frauduleuze verzoeken voor Boekingen te doen. In geval, indien Headout kennis krijgt van een dergelijk geval, zal Headout het recht hebben om dergelijke Boekingen te annuleren en de Gebruiker zal geen recht hebben om enige schadevergoeding van Headout te vorderen.',
-					'U verklaart en garandeert verder dat: (a) uw Headout-account momenteel niet geschorst is en u niet eerder bent beperkt door Headout van het gebruik van de Website, (b) u handelt niet namens een concurrent van Headout, (c) u zult niet meer dan één Headout-account aanmaken, en (d) u heeft de volledige bevoegdheid en autoriteit om deze wettelijk bindende overeenkomst met Headout aan te gaan en zal daarbij geen andere overeenkomst waar u een partij in bent schenden.',
+					'Indien U minderjarig bent en gebruik wenst te maken van het Platform, Headout-diensten en/of Boekingen wenst te maken op het Platform, bent U verplicht ervoor te zorgen dat dergelijk gebruik/Boekingen enkel worden ondernomen door, of met toestemming en toezicht van, een persoon die meerderjarig is (ouders, broers of zussen of wettelijke voogd).',
+					'Uw gebruik van de Website en het uitvoeren van Boekingen is alleen toegestaan voor persoonlijk, niet-commercieel gebruik en/of om legitieme verzoeken te doen om een Boeking te maken van de ervaringen die op de Website worden aangeboden. Je stemt ermee in de Website niet te gebruiken om speculatieve, valse of frauduleuze verzoeken te doen of voor enig doel dat verboden is onder deze Gebruiksvoorwaarden. In het geval Headout kennis krijgt van een dergelijk geval, heeft Headout het recht om dergelijke Boekingen te annuleren of Uw toegang tot toepasselijke Headout Diensten en/of het Platform op te schorten, en de Gebruiker heeft geen recht om enige schadevergoeding van Headout te vorderen.',
+					'U verklaart en garandeert verder dat (a) Uw Headout Account is momenteel niet geschorst en u niet eerder zijn beperkt door Headout van het gebruik van de Website; (b) U handelt niet namens een concurrent van Headout; (c) U zult niet meer dan een Headout-account; en (d) U heeft de volledige bevoegdheid en het gezag om in te gaan op deze wettelijk bindende overeenkomst met Headout en door dit te doen zal geen inbreuk maken op een andere overeenkomst waarbij u een partij bent.',
 					'Wij behouden ons het recht voor om naar eigen goeddunken iedereen op elk moment en om welke reden dan ook de toegang tot de Website te ontzeggen, inclusief, maar niet beperkt tot, wegens overtreding van deze Gebruiksvoorwaarden.',
-					'Door de toegang tot en het gebruik van de Website, gaat u ermee akkoord en erkent u dat Headout geen van de listings of inhoud op de Website onderschrijft en Headout kan niet instaan voor de juistheid ervan. U gaat er ook mee akkoord dat Headout slechts een marktplaatsplatform aanbiedt en geen feitelijke Leverancier is van enige ervaring. U  opent en gebruikt de Website daarom op eigen risico.',
-					'Het kan nodig zijn dat u een Headout-account aanmaakt en informatie over uzelf verstrekt om sommige functies op de Website te gebruiken, inclusief wanneer u een Boeking maakt. U bent verantwoordelijk voor het handhaven van de vertrouwelijkheid van de inloggegevens van uw Headout-account. U bent ook zelf verantwoordelijk voor alle activiteiten (inclusief Boekingen) die plaatsvinden in verband met uw Headout-account. U stemt ermee in om onmiddellijk op de hoogte te stellen van elk ongeoorloofd gebruik van uw Headout-account door een e-mail te sturen naar support@headout.com. U gaat er ook mee akkoord dat in geval van enig ongeoorloofd gebruik van uw Headout-account, u geen vordering tegen Headout zult instellen. Als Gebruiker van de Website, begrijpt u en gaat u ermee akkoord dat noch Headout, noch haar filialen enige aansprakelijkheid jegens u of anderen hebben voor onbevoegde Boekingen gemaakt met behulp van uw Headout-account en/of Headout-accountinloggegevens. In geval u enig ongeoorloofd gebruik van uw Headout-account opmerkt, zult u onmiddellijk (1) de Headout-accountinloggegevens wijzigen en (2) Headout op de hoogte stellen van dergelijk ongeoorloofd gebruik.',
+					'Door de toegang tot en het gebruik van de Website, gaat u ermee akkoord en erkent u dat Headout geen van de listings of inhoud op de Website onderschrijft en Headout kan niet instaan voor de juistheid ervan. U gaat er ook mee akkoord dat Headout slechts een marktplaatsplatform aanbiedt en geen feitelijke Leverancier is van enige ervaring. U opent en gebruikt de Website daarom op eigen risico.',
+					'Het kan nodig zijn dat u een Headout-account aanmaakt en informatie over uzelf verstrekt om sommige functies op de Website te gebruiken, inclusief wanneer u een Boeking maakt. U bent verantwoordelijk voor het handhaven van de vertrouwelijkheid van de inloggegevens van uw Headout-account. U bent ook zelf verantwoordelijk voor alle activiteiten (inclusief Boekingen) die plaatsvinden in verband met uw Headout-account. In geval u enig ongeoorloofd gebruik van uw Headout-account opmerkt, zult u onmiddellijk (1) de Headout-accountinloggegevens wijzigen en (2) Headout op de hoogte stellen van dergelijk ongeoorloofd gebruik. U gaat er ook mee akkoord dat in geval van enig ongeoorloofd gebruik van uw Headout-account, u geen vordering tegen Headout zult instellen. Als Gebruiker van de Website, begrijpt u en gaat u ermee akkoord dat noch Headout, noch haar filialen enige aansprakelijkheid jegens u of anderen hebben voor onbevoegde Boekingen gemaakt met behulp van uw Headout-account en/of Headout-accountinloggegevens.',
 					'Wij kunnen de toegang tot uw Headout-account of uw vermogen om de Website te gebruiken beëindigen of opschorten, geheel of gedeeltelijk, naar eigen goeddunken, om welke of geen enkele reden, en zonder voorafgaande kennisgeving of aansprakelijkheid van welke aard dan ook. We kunnen toegang tot uw Headout-account of het vermogen om de Website te gebruiken bijvoorbeeld beëindigen of opschorten als u misbruik maakt van de Website. Een dergelijke beëindiging of opschorting kan voorkomen dat u toegang krijgt tot uw Headout-account, de Website, Gebruikersinhoud, Website-inhoud, en/of andere gerelateerde informatie met inbegrip van maar niet beperkt tot uw actieve Boekingen.',
-					'U kunt uw Headout-account te allen tijde opschorten door contact met ons op te nemen om te vragen dat wij uw Headout-account uitschakelen, en door uw gebruik van alle delen van de Website te staken. Als u uw Headout-account opschort, kunnen wij doorgaan met uw eerder gepubliceerde Gebruikersinhoud weer te geven en zijn niet verplicht om deze Gebruikersinhoud te verwijderen.',
+					'U kunt verzoeken om deactivering van Uw Headout Account op elk gewenst moment door contact met ons op, en door te stoppen met Uw gebruik van alle delen van de Website. Als u uw Headout-account opschort, kunnen wij doorgaan met uw eerder gepubliceerde Gebruikersinhoud weer te geven en zijn niet verplicht om deze Gebruikersinhoud te verwijderen.',
+					'Voor het gebruik van aanvullende diensten van Headout en/of bepaalde functies op het platform kan het nodig zijn om apparaatmachtigingen in te schakelen, zoals microfoon, camera, locatieservices en toegang tot uw fotobibliotheek. U kunt deze toestemmingen op elk moment beheren of intrekken via de instellingen van uw apparaat, maar sommige functies en/of aanvullende Headout-diensten werken mogelijk niet correct als de toestemmingen zijn uitgeschakeld.',
 				],
 			},
 			{
-				title: 'ZOEKEN EN BOEKEN OP HEADOUT',
+				title: 'Zoeken en boeken op het Platform',
 				items: [
 					'U kunt ervaringen zoeken door gebruik te maken van de verschillende opties die op de Website beschikbaar zijn of door criteria te gebruiken zoals het type ervaring, de reisbestemming etc. Zoekresultaten zijn gebaseerd op hun relevantie voor uw zoekopdracht en andere criteria.',
-					'Wanneer u een listing reserveert, gaat u akkoord met de betaling van de prijs die in de listing wordt vermeld, de van toepassing zijnde belastingen en andere van toepassing zijnde kosten, zoals de Headout-servicekosten en eventuele andere kosten/toeslagen die tijdens het uitchecken worden vermeld. De prijs van elke listing wordt per persoon vermeld, tenzij anders aangegeven. De prijzen zijn gebaseerd op het tarief gespecificeerd door de Leverancier die de betreffende listings beschikbaar heeft gemaakt op het Platform. Headout bepaalt niet de prijs van de listings. De prijzen worden vermeld in de munteenheid die u tijdens het gebruik van de Website hebt gekozen. Alle omrekeningen van valuta die nodig zijn om de betaling voor de Boeking uit te voeren, zullen worden gedaan tegen de koers bepaald door Headout. De prijzen die bij een listing worden vermeld, kunnen zonder voorafgaande kennisgeving worden gewijzigd totdat een Boeking is gemaakt.',
-					'Diensten die deel uitmaken van een Boeking worden bepaald door de Leverancier. Prijzen die in een listing worden vermeld, omvatten alleen de diensten die specifiek op de pagina van de listing worden getoond.',
-					'Hoewel deze Gebruiksvoorwaarden van toepassing zijn op uw gebruik van de Website, met inbegrip van uw verzoek om een Boeking, is de verlening van de diensten door de Leverancier en uw gebruik van de diensten onderworpen aan de voorwaarden van de Leverancier. Deze Voorwaarden van de Leverancier kunnen worden vermeld in de listing, aan u worden gecommuniceerd na voltooiing van de Boeking, of beschikbaar zijn op de Website van de Leverancier of de betreffende ervaring. U gaat ermee akkoord de Voorwaarden van de Leverancier te lezen en te begrijpen en daaraan gebonden te zijn voordat u gebruikmaakt van de diensten onder een Boeking. Niettegenstaande het voorgaande, geldt dat als de Voorwaarden van de Leverancier in strijd zijn met deze Gebruiksvoorwaarden met betrekking tot uw juridische relatie met Headout, deze Gebruiksvoorwaarden prevaleren. Uw interacties met Leveranciers zijn op eigen risico.',
-					'U stemt er verder mee in en erkent dat Headout niet aansprakelijk is jegens u of enige andere persoon voor enige verliezen, uitgaven, schade (met inbegrip van schade aan eigendommen) of letsel veroorzaakt aan u vanwege de volgende mogelijke oorzaken: (i) de Voorwaarden van de Leverancier zijn niet meegedeeld aan u; (ii) uw falen om de Voorwaarden van de Leverancier te lezen en begrijpen; (iii) inbreuk van de Leverancier op de Voorwaarden van de Leverancier; (iv) een fout, defect of onnauwkeurigheid in de Voorwaarden van de Leverancier, of (v) enig ander handelen, nalaten, fouten, verklaringen, garanties, schendingen of nalatigheid van een Leverancier.',
-					'Voor de Boeking van bepaalde listing dient u aan bepaalde voorwaarden of criteria te voldoen om vast te stellen of u in aanmerking komt voor de Boeking van de listing en gebruik kunt maken van de betreffende diensten. U dient de voorwaarden of criteria die deel uitmaken van de Voorwaarden van de Leverancier te lezen en te begrijpen. We kunnen zelfs om bepaalde aanvullende informatie vragen om te beoordelen of de Gebruiker in aanmerking komt om de Boeking te voltooien en/of de relevante diensten te verkrijgen. U stemt ermee in om de aanvullende Informatie nauwkeurig te verstrekken. Als een Boeking is voltooid op basis van onjuiste aanvullende Informatie en de Leverancier vindt dat u niet in aanmerking komt voor het verkrijgen van de diensten, dan is Headout niet aansprakelijk voor eventuele verliezen, schade of kosten die door u in verband met een dergelijke Boeking. Headout zal ook niet verplicht zijn om de Boekingsprijs terug te betalen indien u niet in staat bent om de diensten van de Leverancier te verkrijgen omdat de Leverancier vond dat u hier niet in aanmerking voor komt.',
-					'Wanneer u de betaling voor een Boeking voltooit, wordt een Boekingsbevestiging uitgegeven door Headout. Na voltooiing van de betaling voor een Boeking, wordt een bipartiet contract voor de levering en aankoop van de diensten rechtstreeks tussen u en de Leverancier gesloten.',
-					'Naast deze Gebruiksvoorwaarden, zal een Gebruiker ook de Veelgestelde vragen (FAQ\'s)beschikbaar in de rubriek "Help" op de Website van Headout lezen om een gedetailleerd inzicht te krijgen in de diensten van Headout. De Gebruiker stemt ermee in dat hij/zij naast deze Gebruiksvoorwaarden gebonden is aan de inhoud van dergelijke FAQ\'s.',
+					'Wanneer u een listing reserveert, gaat u akkoord met de betaling van de prijs die in de listing wordt vermeld, de van toepassing zijnde belastingen en andere van toepassing zijnde kosten, zoals de Headout-servicekosten en eventuele andere kosten/toeslagen die tijdens het uitchecken worden vermeld. De prijs van elke listing wordt per persoon vermeld, tenzij anders aangegeven. De prijzen zijn gebaseerd op het tarief gespecificeerd door de Leverancier die de betreffende listings beschikbaar heeft gemaakt op het Platform. Headout bepaalt niet de prijs van de listings. Bepaalde ervaringen kunnen verschillende varianten hebben, waaronder wanneer Headout Aanvullende Headout Diensten levert. Als U een dergelijke variant selecteert, worden de prijs en eventuele vergoedingen voor de variant weergegeven tijdens het afrekenen. De prijzen worden vermeld in de munteenheid die u tijdens het gebruik van de Website hebt gekozen. Alle omrekeningen van valuta die nodig zijn om de betaling voor de Boeking uit te voeren, zullen worden gedaan tegen de koers bepaald door Headout. De prijzen die bij een listing worden vermeld, kunnen zonder voorafgaande kennisgeving worden gewijzigd totdat een Boeking is gemaakt.',
+					'Diensten die zijn inbegrepen in een Boeking worden bepaald door de Leverancier, tenzij Je kiest voor de variant met Extra Headout Diensten. Prijzen die in een listing worden vermeld, omvatten alleen de diensten die specifiek op de pagina van de listing worden getoond.',
+					'Hoewel deze Gebruiksvoorwaarden van toepassing zijn op uw gebruik van de Website, met inbegrip van uw verzoek om een Boeking, is de verlening van de diensten door de Leverancier en uw gebruik van de diensten onderworpen aan de voorwaarden van de Leverancier. Deze Voorwaarden van de Leverancier kunnen worden vermeld in de listing, aan u worden gecommuniceerd na voltooiing van de Boeking, of beschikbaar zijn op de Website van de Leverancier of de betreffende ervaring. U stemt ermee in om de Leverancier Voorwaarden te lezen en te begrijpen en u hieraan te houden voordat u gebruikmaakt van de Leverancier Diensten onder een Boeking. Niettegenstaande het voorgaande, in de mate dat de Leverancier Voorwaarden in strijd zijn met deze Gebruiksvoorwaarden met betrekking tot uw juridische relatie met Headout, prevaleren deze Gebruiksvoorwaarden. Uw interacties met Leveranciers zijn op eigen risico.',
+					'U stemt er verder mee in en erkent dat Headout niet aansprakelijk is jegens u of enige andere persoon voor verliezen, uitgaven, schade (met inbegrip van schade aan eigendommen) of letsel veroorzaakt aan u op grond van (i) de Leverancier Voorwaarden niet worden meegedeeld aan u; (ii) Uw nalatigheid om de Leveranciersvoorwaarden te lezen en te begrijpen; (iii) schending door de leverancier van de Leveranciersvoorwaarden; (iv) een fout, defect of onnauwkeurigheid in de Leveranciersvoorwaarden; (v) enig ander handelen, nalaten, fouten, verklaringen, garanties, schendingen of nalatigheid van een Leverancier.',
+					'Voor de boeking van bepaalde ervaringen dient u aan bepaalde voorwaarden of criteria te voldoen om in aanmerking te komen voor de boeking van de ervaring en gebruik te kunnen maken van de betreffende diensten. U dient de voorwaarden of criteria die deel uitmaken van de Voorwaarden van de Leverancier te lezen en te begrijpen. Wij kunnen zelfs bepaalde Extra informatie opvragen om te beoordelen of de gebruiker in aanmerking komt om de boeking te voltooien en/of de relevante diensten te verkrijgen. U stemt ermee in om de aanvullende Informatie nauwkeurig te verstrekken. Als een Boeking is voltooid op basis van onjuiste aanvullende Informatie en de Leverancier vindt dat u niet in aanmerking komt voor het verkrijgen van de diensten, dan is Headout niet aansprakelijk voor eventuele verliezen, schade of kosten die door u in verband met een dergelijke Boeking. Headout is evenmin verplicht tot de terugbetaling van de Boeking prijs indien u geen gebruik kunt maken van de Diensten van de Leverancier omdat de Leverancier heeft vastgesteld dat u hiervoor niet in aanmerking komt.',
+					'Wanneer u de betaling voor een Boeking voltooit, wordt een Boekingsbevestiging uitgegeven door Headout. Na voltooiing van de betaling voor een Boeking, wordt er rechtstreeks tussen u en de Leverancier een tweezijdige overeenkomst gesloten voor de levering en aankoop van de Diensten van de Leverancier.',
+					'Indien u een variant van de Experience hebt geboekt die aanvullende Headout-diensten omvat, kan Headout u via e-mail of een ander medium dat Headout van tijd tot tijd geschikt acht, richtlijnen verstrekken om toegang te krijgen tot dergelijke diensten. Toegang tot Aanvullende Headout Diensten is beperkt tot Gebruikers die een Boeking voor een relevante Ervaring hebben voltooid. Headout verleent u een beperkte, niet-exclusieve, niet-overdraagbare licentie om de aanvullende Headout-diensten te gebruiken gedurende de duur van toegang die Headout verleent. U mag geen aanvullende Headout-diensten kopiëren, verspreiden, wijzigen, er afgeleide werken van maken of anderszins exploiteren, tenzij dit uitdrukkelijk in deze voorwaarden is toegestaan.',
+					"Naast deze Gebruiksvoorwaarden dient een gebruiker ook de FAQ's te raadplegen die beschikbaar zijn in de sectie 'Help' op de website van Headout om een gedetailleerd inzicht te verkrijgen in de diensten van Headout. De gebruiker stemt ermee in dat hij gebonden is aan de inhoud van deze FAQ, naast deze gebruiksvoorwaarden.",
 				],
 			},
 			{
-				title: 'BETALINGEN',
+				title: 'Algemene voorwaarden voor Headout Promise',
+				items: [
+					{
+						text: 'Omvang van Headout Promise',
+						subItems: [
+							'De Headout Promise zorgt ervoor dat (a) je de juiste tickets op tijd ontvangt; (b) Je ervaart waarvoor je geboekt hebt; We zijn 24/7 beschikbaar om je te helpen',
+							'Indien er iets aan onze kant misgaat, zullen wij dit herstellen of u een terugbetaling verstrekken (volgens de "fix-first"-benadering).',
+						],
+					},
+					'De Headout Promise geldt alleen voor boekingen die rechtstreeks via Headout zijn gemaakt.',
+					{
+						text: 'Fix-first-benadering: Wanneer er een probleem ontstaat als gevolg van een fout die kan worden toegeschreven aan Headout of haar leverancier, zal Headout:',
+						subItems: [
+							'eerst proberen het probleem op te lossen door opnieuw te boeken en gecorrigeerde tickets uit te geven; en',
+							'alleen een terugbetaling doen wanneer het probleem redelijkerwijs niet kan worden opgelost, of wanneer U de aangeboden oplossing weigert (waar toegestaan).',
+						],
+					},
+					{
+						text: 'Ervaringsgarantie:',
+						subItems: [
+							'De Ervaringsgarantie is van toepassing wanneer: (a) de belevenis of locatie onverwacht sluit; (b) Onze lokale partner annuleert de ervaring; (c)De gids komt niet opdagen voor een begeleide Ervaring. (d) Er ontbreekt materiaal dat volgens uw boeking was toegezegd (bijvoorbeeld toegezegde toegang, transfers of andere essentiële onderdelen volgens de boeking).',
+							'Als een van de bovengenoemde situaties zich voordoet, biedt Headout een van de volgende oplossingen: (a) Omboeking - Met uw toestemming, zullen wij u omboeken voor een gelijke of gelijkwaardige Ervaring zonder extra kosten; of (b) Terugbetaling: indien u niet wenst te boeken, ontvangt u een terugbetaling van het bedrag dat u voor de ervaring hebt betaald.',
+							'De Ervaringsgarantie is niet van toepassing wanneer (a) de Boeking door U wordt geannuleerd; (b)problemen zijn toe te schrijven aan u, waaronder door u verstrekte onjuiste informatie, late aankomst, niet voldoen aan de toegangsvereisten of afwezigheid. (c)problemen ontstaan door slecht weer, lange wachttijden en overbevolking tijdens piekuren, verkeersstoringen, stakingen en vertragingen in het lokale vervoer; of (d) ontevredenheid heeft betrekking op de kwaliteit van de dienstverlening of subjectieve verwachtingen die verder gaan dan de gepubliceerde Inclusies.',
+							'U begrijpt dat Headout uitsluitend optreedt als bemiddelaar bij de boeking voor u, maar dat de uiteindelijke verantwoordelijkheid voor de uitvoering, levering en werking van een ervaring uitsluitend bij de leverancier ligt.',
+						],
+					},
+					{
+						text: 'Ticketgarantie:',
+						subItems: [
+							'De Ticketgarantie is van toepassing wanneer (a) Tickets die zijn uitgegeven door Headout een andere datum, tijd of optie vermelden dan u hebt geselecteerd; (b) Tickets ondervinden vertragingen of worden niet op tijd geleverd als gevolg van een fout aan de kant van Headout; of (c) Tickets werken niet op de locatie vanwege een verwerkings- of technisch probleem dat verband houdt met Headout.',
+							'Als een van de bovenstaande problemen zich uitsluitend voordoet als gevolg van een fout van Headout, zullen wij onmiddellijk gecorrigeerde tickets uitgeven of, indien gecorrigeerde tickets niet op tijd kunnen worden geleverd, het volledige bedrag van de boeking terugbetalen.',
+							'De Ticketgarantie is niet van toepassing wanneer (a) u de verkeerde datum, tijd of ticketoptie hebt geselecteerd; (b) het ticket niet functioneert vanwege technische problemen met de systemen van de locatie, storingen in het toegangssysteem of problemen met de scanapparatuur waar wij geen invloed op hebben; of (c) vertragingen of niet-levering als gevolg van uw e-mailinstellingen of onjuiste contactgegevens.',
+						],
+					},
+					'Ondersteuningsgarantie: Headout biedt 24/7 meertalige klantenondersteuning voor, tijdens en na uw ervaring. U kunt contact opnemen via chat, telefoon of e-mail, en Headout zal zich inspannen om uw vraag zo snel mogelijk te beantwoorden.',
+					{
+						text: 'Vergoeding claimen onder de Headout Promise',
+						subItems: [
+							'Om gebruik te kunnen maken van de voordelen van de Headout Promise, dient u (a) binnen 24 uur na het optreden van het probleem contact op te nemen met Headout Support; (b) nauwkeurige boeking-informatie verstrekken; en (c) redelijke details/bewijzen verstrekken (zoals screenshots, bewijs van afwijzing door de locatie, communicatie met de partner, enz.).',
+							'Als u niet binnen de vereiste termijn rapporteert, kan dit het recht op een uitkering beperken of ongeldig maken.',
+						],
+					},
+					{
+						text: 'Limieten voor terugbetaling',
+						subItems: [
+							'Alleen het bedrag dat bij de Boeking is betaald, wordt terugbetaald onder Headout Promise.',
+							'Het dekt geen (a) gevolgschade of bijkomende kosten (kosten voor reizen, accommodatie, maaltijden, enz.); (b)persoonlijke verliezen, verwondingen of schade tijdens de Ervaring; of (c) verliezen die voortvloeien uit fouten van de klant (onjuiste gegevens, te late aankomst, afwezig).',
+						],
+					},
+					'Terugbetaling: standaard verwerkt Headout de terugbetaling naar de oorspronkelijke betaalmethode. Indien de oorspronkelijke betaalmethode echter niet beschikbaar is, kunt u ervoor kiezen om de terugbetaling te ontvangen in de vorm van Headout-tegoed op uw Headout-account, dat kan worden gebruikt voor toekomstige boekingen op Headout. Deze Headout-credits zijn niet overdraagbaar en kunnen ook niet worden terugbetaald of ingewisseld in de vorm van contant geld. Terugbetalingen worden binnen de toegezegde tijd verwerkt. De daadwerkelijke verwerkingstijd kan variëren, afhankelijk van uw bank of betalingsprovider.',
+					{
+						text: 'Voorbehoud van rechten: Headout kan Headout Promise (of een deel daarvan) op elk moment toevoegen, wijzigen, opschorten of intrekken, zonder voorafgaande kennisgeving of aansprakelijkheid. In gevallen van vermoed misbruik, misbruik, frauduleuze activiteiten, of schending van deze Voorwaarden, kan Headout:',
+						subItems: [
+							'de voordelen onder Headout Promise weigeren,',
+							'de Boeking annuleren, en/of',
+							'het recht op toekomstige programmavoordelen opschorten.',
+						],
+					},
+					'Alle andere voorwaarden in het Annuleringsbeleid en Privacybeleid zijn van toepassing.',
+				],
+			},
+			{
+				title: 'Betalingen',
 				items: [
 					'Wanneer u een Boeking maakt, verzamelt Headout uw betalingsgegevens en verwerkt de betaling om ervoor te zorgen dat de prijs die u voor de Boeking hebt betaald, wordt overgemaakt en gestort op de rekening van de Leverancier, na aftrek van eventuele kosten van Headout. Daarbij heeft Headout een beperkte verantwoordelijkheid om de betaling van de Gebruiker te innen en over te maken aan de Leverancier. Volledige betaling is vereist om een Boeking te maken of te bevestigen, tenzij anders aangegeven.',
 					'De waarde van de Boeking kan onderhevig zijn aan invoerrechten, kosten voor buitenlandse transacties, wisselkosten of andere kosten die van toepassing zijn in uw land van verblijf. Uw bank of betaalkaartmaatschappij kan de betaling omrekenen naar de lokale valuta (van het land waar u verblijft) en kan kosten in rekening brengen, waardoor er verschillen kunnen ontstaan tussen het bedrag dat op de listing wordt weergegeven en het uiteindelijke bedrag dat aan u in rekening wordt gebracht. Headout raadt u aan contact op te nemen met uw bank of kaartmaatschappij indien u vragen heeft over de van toepassing zijnde valutaomrekening of kosten.',
-					'Headout Credits kunnen worden gebruikt door geregistreerde Gebruikers van Headout voor toekomstige Boekingen... Headout Credits zijn niet overdraagbaar en kunnen niet worden terugbetaald of ingewisseld voor contant geld. Headout behoudt zich het recht voor om wijzigingen aan te brengen in de gebruiksvoorwaarden van Headout Credits, met inbegrip van maar niet beperkt tot hun waarde, gebruik en geldigheid zonder voorafgaande kennisgeving of aankondiging. In het geval, indien Headout ontdekt dat u misbruik maakt van de Headout Credits met de bedoeling om een onrechtmatig verlies voor Headout en winst voor uzelf te veroorzaken, heeft Headout alle rechten om passende maatregelen te nemen met inbegrip van maar niet beperkt tot terugBoeking van Headout Credits en deactivering van et betreffende Headout-account.',
+					'Headout Credits kunnen worden gebruikt door geregistreerde Gebruikers van Headout voor toekomstige Boekingen... Headout Credits zijn niet overdraagbaar en kunnen niet worden terugbetaald of ingewisseld voor contant geld. Headout behoudt zich het recht voor om wijzigingen aan te brengen in de gebruiksvoorwaarden van Headout Credits, met inbegrip van maar niet beperkt tot, de waarde, het gebruik en de geldigheid zonder voorafgaande kennisgeving of aankondiging. In het geval, indien Headout ontdekt dat u misbruik maakt van de Headout Credits met de bedoeling om een onrechtmatig verlies voor Headout en winst voor uzelf te veroorzaken, heeft Headout alle rechten om passende maatregelen te nemen met inbegrip van maar niet beperkt tot terugBoeking van Headout Credits en deactivering van et betreffende Headout-account.',
 					'Headout is een online marktplaats en kan geen belastingfactuur uitreiken voor de Boeking gemaakt door een Gebruiker. Op schriftelijk verzoek van de Gebruiker kan Headout echter een betalingsbewijs afgeven voor een voltooide Boeking. Dit betalingsbewijs bevat details zoals, maar niet beperkt tot, het betaalde bedrag, eventuele toegepaste Headout Credits, de naam van de gast en de relevante tourgegevens. De Gebruiker kan een betalingsbewijs aanvragen door contact op te nemen met support@headout.com, en Headout zal trachten dit binnen vierentwintig (24) uur na ontvangst van het verzoek af te geven. Headout behoudt zich het recht voor om het formaat en de inhoud van het betalingsbewijs naar eigen goeddunken te bepalen.',
 				],
 			},
 			{
-				title: 'ANNULERINGEN EN WIJZIGINGEN VAN BOEKINGEN',
+				title: 'Annuleringen en wijzigingen in boekingen',
 				items: [
-					'Zodra een Boeking is voltooid, kan deze niet meer door u worden gewijzigd of geannuleerd met restitutie, tenzij anders vermeld in de listing of de Voorwaarden van de Leverancier die op deze listing van toepassing zijn.',
-					'Alle zaken betreffende annulering en wijzigingen van Boekingen worden beslist en/of vastgesteld door de Leverancier. Aangezien de aankoop van de ervaring een contract is tussen u en de Leverancier, stelt Headout geen annulerings- of wijzigingsvoorwaarden voor de Boekingen op en neemt Headout geen beslissing over de annulering of wijziging van de Boekingen, tenzij anders overeengekomen tussen Headout en de betrokken Leverancier.',
-					'Onder voorbehoud van de voorwaarden van annulering/wijziging zoals uiteengezet in de listing of Voorwaarden van de Leverancier, kunt u: (i) kiezen om een Boeking ofwel te annuleren of te wijzigen, of (ii) contact opnemen met Headout op de contactgegevens vermeld in de Boekingsbevestiging om te informeren naar de beschikbare opties voor annulering/wijziging van een Boeking. Headout kan bij ontvangst van een dergelijk verzoek, indien nodig, contact opnemen met de betrokken Leverancier en informatie inwinnen of bevestiging vragen alvorens een Boeking te annuleren/wijzigen.',
-					'Indien een Boeking is geannuleerd/gewijzigd door u volgens de voorwaarden hierin vermeld en volgens de annuleringsvoorwaarden van de Leverancier, zal Headout, onder voorbehoud van ontvangst van het Restitutiebedrag van de Leverancier, het toepasselijke bedrag aan u terugbetalen. Headout verduidelijkt dat Headout u in geen geval het terugbetalingsbedrag zal betalen totdat Headout dit van de Leverancier heeft ontvangen. Zodra Headout het terugbetalingsbedrag van de Leverancier ontvangt, zal Headout zich inspannen om de terugbetaling te initiëren binnen zeven (7) dagen na ontvangst van de Leverancier Als een standaard praktijk verwerkt Headout het terugbetalingsbedrag aan de oorspronkelijke bron van betaling. Echter, In het geval dat de oorspronkelijke bron van betaling niet beschikbaar is, kunt u ervoor kiezen om de terugbetaling te ontvangen in de vorm van Headout Credits op het Headout-account van de Gebruiker. Deze Headout Credits zijn niet overdraagbaar en kunnen ook niet worden terugbetaald of ingewisseld in de vorm van contant geld. Zoals eerder vermeld, kunnen Headout Credits momenteel niet gedeeltelijk voor een Boeking worden gebruikt. Headout behoudt zich het recht voor om wijzigingen aan te brengen in de gebruiksvoorwaarden van Headout Credits, met inbegrip van maar niet beperkt tot, de waarde, het gebruik en de geldigheid zonder voorafgaande kennisgeving of aankondiging.',
+					'Zodra een Boeking is voltooid, kan deze niet meer door u worden gewijzigd of met restitutie worden geannuleerd, tenzij anders vermeld in de Advertentie of de Voorwaarden van de Leverancier of andere voorwaarden die van toepassing zijn op een dergelijke Advertentie.',
+					'Alle zaken met betrekking tot annulering en wijzigingen van boekingen worden beslist en/of bepaald door de leverancier en/of Headout (indien van toepassing). Aangezien de aankoop van de ervaring een overeenkomst is tussen u en de leverancier, stelt Headout geen voorwaarden met betrekking tot de ervaring, met inbegrip van maar niet beperkt tot annulerings-/wijzigingsvoorwaarden, tenzij anders overeengekomen tussen Headout en de betreffende leverancier.',
+					'Onder voorbehoud van de annulerings-/wijzigingsvoorwaarden zoals uiteengezet in de Advertentie of de Voorwaarden van de leverancier of andere voorwaarden die van toepassing zijn op de Advertentie, kunt u: (i) ervoor kiezen om een boeking te annuleren of te wijzigen; of (ii) contact op te nemen met Headout op de contactgegevens vermeld in de Boekingsbevestiging om te informeren naar de beschikbare opties voor annulering / wijziging van een boeking. Headout kan bij ontvangst van een dergelijk verzoek, indien nodig, contact opnemen met de betrokken Leverancier en informatie inwinnen of bevestiging vragen alvorens een Boeking te annuleren/wijzigen.',
+					'Indien een Boeking is geannuleerd/gewijzigd door u volgens de voorwaarden hierin vermeld en volgens de annuleringsvoorwaarden van de Leverancier, zal Headout, onder voorbehoud van ontvangst van het Restitutiebedrag van de Leverancier, het toepasselijke bedrag aan u terugbetalen. Headout verduidelijkt dat Headout u in geen geval het terugbetalingsbedrag zal betalen totdat Headout dit van de Leverancier heeft ontvangen. Zodra Headout het terugbetalingsbedrag van de Leverancier ontvangt, zal Headout zich inspannen om de terugbetaling te initiëren binnen zeven (7) dagen na ontvangst van de Leverancier Headout verwerkt het terugbetaalde bedrag standaard naar de oorspronkelijke betalingsbron. Als de oorspronkelijke betalingsbron echter niet beschikbaar is, kun je ervoor kiezen om de terugbetaling te ontvangen in de vorm van Headout-credits op het Headout-account van de gebruiker. Deze Headout-credits zijn niet overdraagbaar en kunnen ook niet worden terugbetaald of ingewisseld in de vorm van contant geld. Zoals eerder vermeld, kunnen Headout Credits momenteel niet gedeeltelijk voor een Boeking worden gebruikt. Headout behoudt zich het recht voor om wijzigingen aan te brengen in de gebruiksvoorwaarden van Headout Credits, met inbegrip van maar niet beperkt tot, de waarde, het gebruik en de geldigheid zonder voorafgaande kennisgeving of aankondiging.',
 					'Als u een Boeking maakt met gebruik van een promotiecode, of als u een korting of speciale aanbiedingsprijs accepteert tijdens het uitchecken, kunt u uw korting of speciale aanbiedingsprijs ongeldig maken door uw Boeking te annuleren/wijzigen. Headout zal verwerken elke terugbetaling aan u na aanpassing van dergelijke korting of speciale aanbieding door u gebruikt op het moment van de Boeking.',
-					'Er is geen restitutie mogelijk wanneer een ervaring eenmaal is begonnen, of met betrekking tot een pakket, accommodatie, maaltijden of andere diensten waarvan u gebruik bent gaan maken.',
+					'Er is geen terugbetaling beschikbaar zodra een ervaring is begonnen, of met betrekking tot een arrangement, accommodatie, maaltijden of andere diensten van een ervaring waarvan u gebruik bent gaan maken.',
 					'Een Leverancier kan een Boeking wijzigen na uw aankoop, wijzigingen met inbegrip van maar niet beperkt tot de datum, prijs, inclusies, dekking, leeftijdsvereisten en/of andere kenmerken en/of vereisten van de ervaring. Headout zal trachten u zo spoedig mogelijk van deze wijzigingen op de hoogte te stellen, zodra Headout daarvan op de hoogte is. Uw rechten ten opzichte van de Leverancier met betrekking tot dergelijke wijzigingen worden beheerst door de Voorwaarden van de Leverancier. Headout is niet aansprakelijk jegens u of enige andere persoon voor verliezen, uitgaven, kosten, schade of letsel als gevolg van of over dergelijke wijzigingen in de Boeking.',
-					'Als gevolg van deze wijziging(en), indien de Leverancier de Boeking annuleert of u toestaat de Boeking te annuleren, zal Headout zich inspannen om het terugbetalingsbedrag te ontvangen van de Leverancier en te verwerken binnen zeven (7) dagen na ontvangst van dat bedrag van de Leverancier. Als de Leverancier u toestaat om de Boeking te wijzigen overeenkomstig de wijzigingen, zal alle informatie die wij hierover ontvangen aan u worden gecommuniceerd zodra wij hiervan op de hoogte zijn. Headout is niet aansprakelijk jegens u of enige andere persoon voor verliezen, uitgaven, kosten of schade die voortvloeien uit of met betrekking tot (i) uw onvermogen om de Boeking te wijzigen, (ii) het verzuim van de Leverancier om te communiceren over de wijziging van de Boeking met ons of u, of (iii) de Diensten die zijn gebruikt op grond van wijziging van de Boeking.',
+					'Als gevolg van deze wijziging(en), indien de Leverancier de Boeking annuleert of u toestaat de Boeking te annuleren, zal Headout zich inspannen om het terugbetalingsbedrag te ontvangen van de Leverancier en te verwerken binnen zeven (7) dagen na ontvangst van dat bedrag van de Leverancier. Als de Leverancier u toestaat om de Boeking te wijzigen overeenkomstig de wijzigingen, zal alle informatie die wij hierover ontvangen aan u worden gecommuniceerd zodra wij hiervan op de hoogte zijn. Headout is niet aansprakelijk jegens u of enige andere persoon voor verliezen, uitgaven, kosten of schade die voortvloeien uit of verband houden met (i) uw onvermogen om de boeking te wijzigen, (ii) het verzuim van de leverancier om met ons of u te communiceren over de wijziging van de boeking, of (iii) de diensten van de leverancier die worden geleverd naar aanleiding van de wijziging van de boeking.',
 					'Wij kunnen naar eigen goeddunken besluiten dat het voor de bescherming van onze belangen, de belangen van de Leverancier en/of uw belangen noodzakelijk of wenselijk is om onze diensten in te trekken, hetgeen resulteert in een opheffing van de annuleringsvoorwaarden van de Leverancier. Wij kunnen ook, naar eigen goeddunken, besluiten om voor u een restitutie te regelen van een deel van of alle bedragen die aan u in rekening zijn gebracht. U stemt ermee in dat wij niet aansprakelijk zijn voor dergelijke annuleringen of terugbetalingen.',
 					'In elk scenario van annulering van een Boeking, gaat u ermee akkoord en begrijpt dat Headout is alleen aansprakelijk voor het verwerken van de terugbetaling van de Boeking bedrag na ontvangst van hetzelfde van de Leverancier. U stemt er ook mee in dat alle aansprakelijkheden met betrekking tot een Boeking aan de Leverancier toerekenbaar zijn. Headout zal geen enkele andere aansprakelijkheid van welke aard dan ook met inbegrip van maar niet beperkt tot eventuele incidentele verliezen opgelopen door jou.',
+					'Om twijfel te voorkomen: indien uw Boeking aanvullende Headout-diensten omvat die rechtstreeks door Headout en niet door de Leverancier worden geleverd, is Headout als enige verantwoordelijk voor het vaststellen en verwerken van eventuele terugbetaling die aan dergelijke aanvullende Headout-diensten kunnen worden toegeschreven, in overeenstemming met de toepasselijke voorwaarden.',
 				],
 			},
 			{
-				title: 'UW VERANTWOORDELIJKHEID EN RISICOAANVAARDING',
+				title: "Uw verantwoordelijkheid en aanvaarding van risico's",
 				items: [
-					'U bent verantwoordelijk en aansprakelijk voor uw handelen en nalaten en bent ook verantwoordelijk voor het handelen en nalaten van iedereen die deelneemt aan de ervaring. Dit betekent bijvoorbeeld: (i) dat u verantwoordelijk bent voor het verlaten van de ervaring in dezelfde of nagenoeg dezelfde staat als waarin deze zich bevond toen u aankwam; (ii) dat u integer moet handelen, anderen op de ervaring met respect moet behandelen en altijd alle toepasselijke wetten en eventuele voorwaarden of regels van de Leverancier moet naleven. Indien u zich niet houdt aan de van toepassing zijnde lokale wetten of voorwaarden zoals uiteengezet door de Leverancier, kan dit tot gevolg hebben dat de Leverancier u verzoekt de ervaring of attractie te verlaten of enige andere actie onderneemt zoals wettelijk bepaald.',
+					'U bent verantwoordelijk en aansprakelijk voor uw handelen en nalaten en bent ook verantwoordelijk voor het handelen en nalaten van iedereen die deelneemt aan de ervaring. Dit betekent bijvoorbeeld: (i) U bent verantwoordelijk voor het achterlaten van de locatie van een Ervaring in dezelfde of nagenoeg dezelfde staat als waarin deze zich bevond toen U arriveerde; (ii) U dient integer te handelen, anderen op de plaats van de Ervaring met respect te behandelen, altijd alle toepasselijke wetten en eventuele voorwaarden of regels van de Leverancier na te leven. Indien u zich niet houdt aan de van toepassing zijnde lokale wetten of voorwaarden zoals uiteengezet door de Leverancier, kan dit tot gevolg hebben dat de Leverancier u verzoekt de ervaring of attractie te verlaten of enige andere actie onderneemt zoals wettelijk bepaald.',
 					"U erkent dat de activiteiten die volgen op de Boeking inherente risico's met zich meebrengen en stemt er dienovereenkomstig mee in dat, voor zover maximaal is toegestaan op grond van het toepasselijk recht, u het volledige risico op zich neemt dat voortvloeit uit uw toegang tot en gebruik van het Platform, deelname aan een ervaring, elke andere interactie die u hebt met andere personen op de locatie van de ervaring of online. Dit betekent dat u verantwoordelijk bent om te analyseren en te begrijpen dat de door u gekozen ervaring voor de Boeking op alle manieren en in alle vormen voor u geschikt is. Ervaringen kunnen bijvoorbeeld het risico van ziekte, lichamelijk letsel, invaliditeit of overlijden met zich meebrengen, en u neemt deze risico's vrijwillig en opzettelijk op u door te kiezen voor deelname aan deze ervaringen.",
 				],
 			},
 			{
-				title: 'Website: VERBODEN ACTIVITEITEN',
+				title: 'Verboden activiteiten op de website',
 				items: [
-					'De Inhoud van de Website, evenals de infrastructuur die wordt gebruikt om dergelijke Inhoud van de Website te leveren, is ofwel ons eigendom of wordt ons toegekend onder een geldige licentie. U stemt ermee in de Inhoud van de Website, of producten of diensten die van of via de Website zijn verkregen, niet anderszins te wijzigen, kopiëren, distribueren, verzenden, weergeven, uitvoeren, reproduceren, publiceren, in licentie te geven, er afgeleide werken van te maken, over te dragen of te verkopen of door te verkopen. Elk ander gebruik van de Website-inhoud, producten en/of diensten vereist de voorafgaande schriftelijke toestemming van Headout.',
+					'De inhoud van de website en/of de aanvullende diensten van Headout, evenals de infrastructuur die wordt gebruikt om deze te leveren, zijn ons eigendom of worden ons in licentie gegeven onder een geldige licentie. U stemt ermee in om de inhoud van de website en/of de aanvullende diensten van Headout, of producten of diensten die u via de website hebt verkregen, niet te wijzigen, kopiëren, verspreiden, verzenden, weergeven, uitvoeren, reproduceren, publiceren, in licentie geven, er afgeleide werken van te maken, over te dragen, te verkopen of door te verkopen. Elk ander gebruik van de Website-inhoud, producten en/of diensten vereist de voorafgaande schriftelijke toestemming van Headout.',
 					{
 						text: 'Bovendien stemt u ermee in dat u anderen niet zult helpen of in staat zult stellen om:',
 						subItems: [
-							'de Website of de inhoud van de Website te gebruiken voor commerciële of onwettige doeleinden;',
-							'de inhoud van de Website te benaderen, te controleren of te kopiëren met behulp van een robot; spider, scraper of ander geautomatiseerd middel of enig handmatig proces om de Website of inhoud van de Website te benaderen, te scrapen, te indexeren, op te halen of anderszins te gebruiken voor enig doel zonder onze uitdrukkelijke schriftelijke toestemming;',
+							'de Website of de Website-inhoud gebruiken voor commerciële of onwettige doeleinden',
+							'toegang verkrijgen tot, controleren of kopiëren van enige website-inhoud met behulp van een robot; spider, scraper of andere geautomatiseerde middelen of handmatige processen om toegang te verkrijgen tot, te scrapen, te indexeren, op te halen of anderszins gebruik te maken van de Website of enige Website-inhoud voor welk doel dan ook zonder onze uitdrukkelijke schriftelijke toestemming.',
 							'de beperkingen op de Website te schenden of andere maatregelen die worden gebruikt om de toegang tot de Website te voorkomen of te beperken, omzeilen of omzeilen;',
 							'handelingen te verrichten die onze infrastructuur onredelijk of onevenredig zwaar belasten of buitensporig veel verkeer van de Website vragen, of dit naar ons oordeel kunnen doen;',
 							'geen enkel deel van de Website te "framen", "spiegelen" of anderszins opnemen in een andere Website zonder onze voorafgaande schriftelijke toestemming;',
@@ -2538,7 +2607,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 							'de Website te gebruiken om persoonlijke informatie van minderjarigen te verkrijgen, of om schade toe te brengen of te dreigen toe te brengen aan een persoon, inclusief minderjarigen;',
 							'te proberen ongeautoriseerde toegang te krijgen tot de Website, gebruikersaccounts, computersystemen of netwerken die verbonden zijn met de Website door middel van hacking, password mining of andere middelen;',
 							'de Website te gebruiken om computervirussen, wormen, defecten, Trojaanse paarden of andere items van destructieve aard over te brengen;',
-							'apparaten, software of routines te gebruiken die de goede werking van de Website verstoren of op een andere manier de goede werking van de Website proberen te verstoren;',
+							'apparaten, software of routines gebruiken die de goede werking van de website verstoren of anderszins trachten de goede werking van de website te verstoren',
 							'de Website te gebruiken om de beveiliging van een computernetwerk te schenden, wachtwoorden of beveiligingscodes te kraken',
 							'de beveiliging van de Website te verstoren of hinderen, of anderszins schade toebrengen aan de Website',
 							'het verwijderen, omzeilen, uitschakelen, beschadigen of anderszins verstoren van beveiligingsfuncties van de Website, functies die het gebruik of kopiëren van Inhoud van de Website voorkomen of beperken, of functies die beperkingen op het gebruik van de Website afdwingen',
@@ -2548,14 +2617,14 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 				],
 			},
 			{
-				title: 'FRAUDULEUZE ACTIVITEITEN',
+				title: 'Frauduleuze activiteiten',
 				items: [
-					'Wij hanteren een nultolerantiebeleid voor frauduleuze activiteiten. Bij bepaalde gelegenheden, waarbij wij vermoeden dat er sprake is van een frauduleuze transactie, kunnen wij contact met u opnemen om aanvullende informatie op te vragen om de rechtmatigheid van uw reservering te verifiëren en ervoor te zorgen dat deze niet in verband wordt gebracht met frauduleuze activiteiten. Als u ervoor kiest om deze gevraagde informatie niet te verstrekken, behouden wij ons het recht voor om uw reservering te annuleren. Houd er rekening mee dat deze acties zijn strikt in het belang van alle Gebruikers en de Leveranciers en Headout is niet verantwoordelijk voor dergelijke annuleringen.',
+					'Wij hanteren een nultolerantiebeleid voor frauduleuze activiteiten. In bepaalde gevallen, wanneer wij vermoeden dat er sprake is van een frauduleuze transactie, kunnen wij contact met u opnemen om extra informatie te vragen om de legitimiteit van uw boeking te verifiëren en ervoor te zorgen dat deze niet in verband staat met frauduleuze activiteiten. Indien u ervoor kiest om deze gevraagde informatie niet te verstrekken, behouden wij ons het recht voor om uw boeking te annuleren. Houd er rekening mee dat deze acties zijn strikt in het belang van alle Gebruikers en de Leveranciers en Headout is niet verantwoordelijk voor dergelijke annuleringen.',
 					'Fraudeurs kunnen verschillende phishingtechnieken gebruiken om persoonlijke en vertrouwelijke informatie te verkrijgen, waaronder betalingsgegevens van personen, met de kwade bedoeling om hen op te lichten. Bij deze phishingtechnieken kunnen valse websites, berichten, e-mails en nog veel meer worden gemaakt. Wij raden u ten zeerste aan om waakzaam en op de hoogte te blijven van deze phishingmethoden. Als u slachtoffer wordt van dergelijke phishingpogingen in de naam van Headout of deze simpelweg tegenkomt, verzoeken wij u vriendelijk dergelijke activiteiten onmiddellijk te melden aan orm@headout.com. Wij dringen er ook bij u op aan om dergelijke transacties onmiddellijk te melden aan uw bank of een andere instantie zoals wettelijk vereist kan zijn.',
 				],
 			},
 			{
-				title: 'ELEKTRONISCHE COMMUNICATIE',
+				title: 'Elektronische communicatie',
 				items: [
 					'Wanneer u de Headout-website gebruikt, of e-mails, tekstberichten en andere communicatie van uw desktop of mobiele apparaat naar ons verzendt, communiceert u elektronisch met ons en gaat u ermee akkoord dat wij op verschillende manieren met u kunnen communiceren, zoals per e-mail, in-app push-berichten, of door het plaatsen van berichten en mededelingen op de Website.',
 					'U kunt zich afmelden voor marketinggerelateerde e-mails door een verzoek in te dienen via support@headout.com. Een dergelijk verzoek zal binnen zeven (7) werkdagen na ontvangst van het verzoek worden behandeld. Headout kan echter doorgaan met het verzenden van niet-marketingberichten, zoals berichten met betrekking tot eventuele Boekingen.',
@@ -2563,12 +2632,13 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 				],
 			},
 			{
-				title: 'INHOUD',
+				title: 'Inhoud',
 				items: [
-					"U en andere Gebruikers van de Website kunnen Gebruikersinhoud inzenden aan Headout of op de Website plaatsen. Wij mogen dergelijke Gebruikersinhoud op verschillende manieren gebruiken, inclusief maar niet beperkt tot het weergeven ervan op de Website, het opnieuw formatteren ervan, het vertalen in andere talen, het bewerken voor duidelijkheid en grammatica, het opnemen ervan in advertenties en andere werken, het creëren van afgeleide werken ervan, het promoten ervan en het verspreiden ervan. U stemt er ook mee in dat Headout u kan benaderen om beoordelingen te plaatsen en/of video's of beelden van de door u geboekte ervaringen te schieten, hetgeen geheel optioneel is. In dit geval stemt u ermee in om deze Gebruikersinhoud te delen met Headout, en Headout heeft het onbeperkte recht om deze Gebruikersinhoud te gebruiken, opnieuw te bestemmen of te reproduceren op haar Platform. Geen vergoeding zal verschuldigd zijn door Headout aan u voor deze Gebruikersinhoud.",
-					'Door het indienen van Gebruikersinhoud, verleent u Headout en haar dochterondernemingen en/of filialen een wereldwijd, niet-exclusief, royalty-vrij, volledig betaald, eeuwigdurend, overdraagbaar, onherroepelijk en volledig sublicentieerbaar recht om (a) te gebruiken, reproduceren, wijzigen, aanpassen, vertalen, distribueren, publiceren, afgeleide werken maken van en publiekelijk tonen en uitvoeren van deze Gebruikersinhoud over de hele wereld in alle media, nu bekend of hierna bedacht, voor welk doel dan ook, en (b) gebruik te maken van de naam die u indient in verband met deze Gebruikersinhoud. U erkent dat Headout kan ervoor kiezen om naamsvermelding bij uw Gebruikersinhoud te gebruiken naar eigen goeddunken. U erkent en stemt ermee in dat Gebruikersinhoud niet-vertrouwelijk en vrij van eigendomsrechten is. Indien wordt vastgesteld dat u morele rechten (met inbegrip van rechten van toeschrijving of integriteit) in de Gebruikersinhoud behoudt, verklaart u hierbij dat (a) u niet vereist dat enige persoonlijke identificerende informatie wordt gebruikt in verband met de Gebruikersinhoud, of afgeleide werken van of upgrades of updates daarvan; (b) u geen bezwaar heeft tegen de publicatie, het gebruik, de wijziging, verwijdering en exploitatie van de Gebruikersinhoud door Headout of haar licentiehouders, opvolgers en rechtverkrijgenden; (c) u voor altijd afstand doet en ermee akkoord gaat niet te beweren enig recht op enige en alle morele rechten van een auteur in de Gebruikersinhoud te hebben, en (d) u Headout en haar licentiehouders, opvolgers en rechtverkrijgenden voor altijd vrijstelt van alle vorderingen die u anders zou kunnen beweren tegen Headout onder dergelijke morele rechten.',
+					"U en andere gebruikers van de website kunnen bepaalde gebruikerscontent op Headout of op de website plaatsen of indienen. Wij mogen dergelijke Gebruikersinhoud op verschillende manieren gebruiken, inclusief maar niet beperkt tot het weergeven ervan op de Website, het opnieuw formatteren ervan, het vertalen in andere talen, het bewerken voor duidelijkheid en grammatica, het opnemen ervan in advertenties en andere werken, het creëren van afgeleide werken ervan, het promoten ervan en het verspreiden ervan. U gaat er ook mee akkoord dat Headout contact met u kan opnemen om beoordelingen te plaatsen en/of video's of foto's te maken van de ervaringen die u hebt geboekt en/of de Headout-diensten waarvan u gebruik hebt gemaakt, wat geheel optioneel is. In dit geval stemt u ermee in om deze Gebruikersinhoud te delen met Headout, en Headout heeft het onbeperkte recht om deze Gebruikersinhoud te gebruiken, opnieuw te bestemmen of te reproduceren op haar Platform. Geen vergoeding zal verschuldigd zijn door Headout aan u voor deze Gebruikersinhoud.",
+					'Door het indienen van Gebruikersinhoud, verleent u Headout en haar dochterondernemingen en / of filialen een wereldwijd, niet-exclusief, royalty-vrij, volledig betaald, eeuwigdurend, overdraagbaar, onherroepelijk en volledig sublicentieerbaar recht om (a) te gebruiken, reproduceren, wijzigen, aanpassen, vertalen, distribueren, publiceren, afgeleide werken maken van en publiekelijk tonen en uitvoeren van deze Gebruikersinhoud over de hele wereld in alle media, nu bekend of hierna bedacht, voor welk doel dan ook; en (b) de naam gebruiken die U indient in verband met dergelijke Gebruikersinhoud. U erkent dat Headout kan ervoor kiezen om naamsvermelding bij uw Gebruikersinhoud te gebruiken naar eigen goeddunken. U erkent en stemt ermee in dat Gebruikersinhoud niet-vertrouwelijk en vrij van eigendomsrechten is. Als wordt vastgesteld dat U morele rechten (inclusief rechten op naamsvermelding of integriteit) op de Gebruikersinhoud behoudt, verklaart U hierbij dat (a) U niet vereist dat enige persoonlijk identificeerbare informatie wordt gebruikt in verband met de Gebruikersinhoud, of daarvan afgeleide werken of upgrades of updates daarvan; (b) U heeft geen bezwaar tegen de publicatie, het gebruik, de wijziging, verwijdering en exploitatie van de Gebruikersinhoud door Headout of haar licentiehouders, opvolgers en rechtverkrijgenden; (c) Je doet voor altijd afstand van en stemt ermee in geen enkel recht op morele rechten van een auteur op de Gebruikersinhoud te claimen of te doen gelden; en (d) U voor altijd vrij te stellen Headout, en haar licentiehouders, opvolgers en rechtverkrijgenden, van alle vorderingen die u anders zou kunnen beweren tegen Headout onder een dergelijke morele rechten.',
+					'De Website bevat ook enkele interactieve forums en u bent als enige verantwoordelijk voor uw gebruik van dergelijke interactieve forums. U stemt ermee in dat u dergelijke interactieve forums op eigen risico gebruikt. Door gebruik te maken van dergelijke interactieve forums stemt u er uitdrukkelijk mee in om geen Gebruikersinhoud te plaatsen, uploaden, verzenden, distribueren, opslaan, creëren of anderszins via de Website te publiceren die bestaat uit:',
 					{
-						text: 'De Website bevat ook enkele interactieve forums en u bent als enige verantwoordelijk voor uw gebruik van dergelijke interactieve forums. U stemt ermee in dat u dergelijke interactieve forums op eigen risico gebruikt. Door gebruik te maken van dergelijke interactieve forums stemt u er uitdrukkelijk mee in om geen Gebruikersinhoud te plaatsen, uploaden, verzenden, distribueren, opslaan, creëren of anderszins via de Website te publiceren die bestaat uit:',
+						text: 'Verboden inhoud omvat:',
 						subItems: [
 							'inhoud die onwettig, lasterlijk, smadelijk, obsceen, pornografisch, onfatsoenlijk, onzedelijk, suggestief, intimiderend, bedreigend, inbreukmakend op privacy- of publicatierechten, beledigend, opruiend, frauduleus of anderszins verwerpelijk is;',
 							'inhoud die een strafbaar feit zou vormen, zou aanmoedigen of instructies voor een strafbaar feit zou geven, de rechten van een partij zou schenden, of anderszins aansprakelijkheid zou creëren of een toepasselijke wet zou schenden;',
@@ -2582,68 +2652,68 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 					"U alleen bent verantwoordelijk voor de Gebruikersinhoud die u indient. U aanvaardt alle risico's in verband met dergelijke Gebruikersinhoud, inclusief het vertrouwen van iemand in de nauwkeurigheid, volledigheid of bruikbaarheid ervan, of enige openbaarmaking door u van informatie in dergelijke Gebruikersinhoud die u persoonlijk identificeerbaar maakt. U verklaart dat u de eigenaar bent van, of de benodigde machtigingen hebt voor het gebruik van, en toestemming geeft voor het gebruik van dergelijke Gebruikersinhoud zoals hierin beschreven. U mag niet impliceren dat deze Gebruikersinhoud op enigerlei wijze wordt gesponsord of onderschreven door Headout.",
 					'De Gebruiker is als enige verantwoordelijk en aansprakelijk voor enige Gebruikersinhoud die op het Platform wordt geplaatst, opgeslagen of geüpload, of voor enig verlies of schade daaraan. De Gebruiker stemt ermee in geen Gebruikersinhoud te plaatsen die lasterlijk, smaad, lasterlijk, onvolledig, vals, obsceen, pornografisch of godslasterlijk is of op enige wijze in strijd is met de wet. In het geval Headout aansprakelijk wordt gesteld door een rechtbank of een overheidsinstantie voor enige Gebruikersinhoud die door u op de Website is geplaatst, gaat u ermee akkoord om Headout te vrijwaren tegen alle dergelijke verliezen en/of geleden schade.',
-					'Headout kan Gebruikersinhoud screenen, bewerken of controleren. Headout behoudt zich het recht voor, en heeft absolute discretie, om zonder voorafgaande kennisgeving Gebruikersinhoud te verwijderen, screenen, vertalen of bewerken, op elk gewenst moment en om elk soort reden, en/of om dergelijke acties uitgevoerd door derden namens haar, en u bent zelf verantwoordelijk voor het maken van back-upkopieën en vervangingen van uw Gebruikersinhoud op uw eigen kosten en uitgaven. Headout is niet verplicht om Gebruikersinhoud te behouden of u te voorzien van kopieën van uw Gebruikersinhoud.',
-					'Indien een Gebruiker Inhoud identificeert op het Headout-platform die onwettig is of anderszins in strijd is met de toepasselijke wetgeving, kunnen zij een schriftelijke klacht indienen via legal@headout.com. Na ontvangst van een dergelijke klacht, Headout zal zich inspannen om te beoordelen en het probleem aan te pakken binnen 3 werkdagen. Headout zal de klager binnen dezelfde termijn op de hoogte stellen van haar beslissing. Headout behoudt zich het recht voor om alle maatregelen te nemen die zij passend acht, met inbegrip van maar niet beperkt tot de verwijdering of wijziging van de gerapporteerde inhoud.',
+					'Headout kan Gebruikersinhoud screenen, bewerken of controleren. Headout behoudt zich het recht voor, en heeft absolute discretie, om zonder voorafgaande kennisgeving Gebruikersinhoud te verwijderen, screenen, vertalen of bewerken, op elk gewenst moment en om elk soort reden, en/of om dergelijke acties uitgevoerd door derden namens haar, en u bent zelf verantwoordelijk voor het maken van back-upkopieën en vervangingen van uw Gebruikersinhoud op uw eigen kosten en uitgaven. Headout is niet verplicht om Gebruikersinhoud te behouden of u te voorzien met kopieën van uw Gebruikersinhoud.',
+					'Indien een gebruiker inhoud op het platform aantreft die onwettig is of anderszins in strijd met de toepasselijke wetgeving, kan hij een schriftelijke klacht indienen bij legal@Headout.com. Na ontvangst van een dergelijke klacht, Headout zal zich inspannen om te beoordelen en het probleem aan te pakken binnen 3 werkdagen. Headout zal de klager binnen dezelfde termijn op de hoogte stellen van haar beslissing. Headout behoudt zich het recht voor om alle maatregelen te nemen die zij passend acht, met inbegrip van maar niet beperkt tot de verwijdering of wijziging van de gerapporteerde inhoud.',
 					'Indien een Gebruiker wordt benadeeld door een contentmoderatie-actie van Headout, kan deze Gebruiker een geschil indienen door het indienen van een schriftelijk verzoek bij legal@headout.com binnen zes (6) maanden na de datum van deze actie. Headout beoordeelt het verzoek en deelt haar beslissing mee aan de Gebruiker. Indien de Gebruiker ontevreden is met Headouts besluit, kunnen zij buitengerechtelijke geschillenbeslechtingsmechanismen gebruiken, zoals beschikbaar onder het toepasselijk recht.',
 					'Elk gebruik door u van de interactieve forums of andere delen van de Website in strijd met het voorgaande schendt deze Gebruiksvoorwaarden en kan leiden tot, onder andere, beëindiging of opschorting van uw rechten om de interactieve forums, de Website en/of sluiting van uw Headout-account te gebruiken.',
 				],
 			},
 			{
-				title: 'LINKS NAAR WEBSITES VAN DERDEN',
+				title: 'Links naar websites van derden',
 				items: [
-					'De Website kan hyperlinks naar websites van derden bevatten. Dergelijke hyperlinks worden uitsluitend voor uw referentie verstrekt. Hun aanwezigheid op de Website betekent geen goedkeuring door Headout van het materiaal op dergelijke websites van derden, noch enige associatie met hun exploitanten. Wij hebben geen controle over websites van derden en zijn niet verantwoordelijk voor de inhoud ervan, of voor de privacy of andere praktijken van degenen die deze websites bezitten en beheren. Het is uitsluitend uw verantwoordelijkheid om ervoor te zorgen dat de hyperlinks die u selecteert en/of de software die u downloadt van dergelijke websites van derden vrij zijn van virussen.',
-					'In sommige gevallen kan u gevraagd worden op een website van derden of u uw profiel wilt koppelen aan het Headout-platform. Het is volledig optioneel om hiervoor te kiezen. Als u besluit om uw profielen te koppelen en u wilt later dergelijke koppelingen uitschakelen, dan dient u contact op te nemen met de betreffende website van derden.',
-					'U kunt merken dat sommige websites van derden links beschikbaar hebben op de Website van Headout. Het openen van dergelijke links door de Gebruiker is op eigen risico en Headout kan niet aansprakelijk worden gesteld in geval van verlies of schade geleden door de toegang tot dergelijke links en het delen van persoonlijke informatie op dergelijke links. Gebruikers zijn gebonden aan de gebruiksvoorwaarden en het privacybeleid van dergelijke websites van derden en worden geadviseerd om dergelijke voorwaarden na te lezen.',
+					'De Website kan hyperlinks naar websites van derden bevatten. Dergelijke hyperlinks worden uitsluitend voor uw referentie verstrekt. Hun aanwezigheid op de Website betekent geen goedkeuring door Headout van het materiaal op dergelijke websites van derden, noch enige associatie met hun exploitanten. Wij hebben geen controle over websites van derden en zijn niet verantwoordelijk voor de inhoud ervan, of voor de privacy of andere praktijken van degenen die deze websites bezitten en beheren. Het openen van dergelijke links door de Gebruiker is op eigen risico en Headout kan niet aansprakelijk worden gesteld in geval van verlies of schade geleden door de toegang tot dergelijke links en het delen van persoonlijke informatie op dergelijke links. Gebruikers zijn gebonden aan de gebruiksvoorwaarden en het privacybeleid van dergelijke websites van derden en worden geadviseerd om dergelijke voorwaarden na te lezen. Het is uitsluitend uw verantwoordelijkheid om ervoor te zorgen dat de hyperlinks die u selecteert en/of de software die u downloadt van dergelijke websites van derden vrij zijn van virussen.',
+					'In sommige gevallen kan u op een website van een derde partij worden gevraagd of u uw profiel wilt koppelen aan het Headout-platform. Het is volledig optioneel om hiervoor te kiezen. Als u besluit om uw profielen te koppelen en u wilt later dergelijke koppelingen uitschakelen, dan dient u contact op te nemen met de betreffende website van derden.',
 				],
 			},
 			{
-				title: 'NALEVING VAN DE DIGITAL MILLENNIUM COPYRIGHT ACT',
+				title: 'Naleving van de Digital Millennium Copyright Act',
 				items: [
+					'Als u van mening bent dat uw werk gekopieerd is op onze Website of een van onze andere systemen of netwerken op een manier die een schending van het auteursrecht inhoudt, schrijf ons dan op IP@headout.com. Verstrek bij het verzenden van een kennisgeving van vermeende inbreuk de volgende informatie aan Headout:',
 					{
-						text: 'Als u van mening bent dat uw werk gekopieerd is op onze Website of een van onze andere systemen of netwerken op een manier die een schending van het auteursrecht inhoudt, schrijf ons dan op IP@headout.com. Verstrek bij het verzenden van een kennisgeving van vermeende inbreuk de volgende informatie aan Headout:',
+						text: 'Je kennisgeving moet het volgende bevatten:',
 						subItems: [
 							'Een elektronische of fysieke handtekening van de persoon die gemachtigd is om namens de eigenaar van het auteursrecht op te treden;',
 							'Een beschrijving van het auteursrechtelijk beschermde werk waarop volgens u inbreuk is gemaakt;',
 							'Een beschrijving van waar op de Website het materiaal staat dat volgens u inbreuk maakt;',
 							'Uw adres, telefoonnummer en e-mailadres;',
-							'Een verklaring van u dat u te goeder trouw gelooft dat het vermeende gebruik niet is toegestaan door de eigenaar van het auteursrecht, zijn agent of de wet;',
+							'Een verklaring van u dat u te goeder trouw bent en ervan overtuigd bent dat het vermeende gebruik niet is toegestaan door de auteursrechthebbende, diens vertegenwoordiger of de wet.',
 							'Een verklaring van u, gedaan op straffe van meineed, dat de bovenstaande informatie in uw kennisgeving juist is en dat u de eigenaar van het auteursrecht bent of bevoegd bent om namens de eigenaar van het auteursrecht op te treden.',
 						],
 					},
 					'Headout zal alleen reageren op die kennisgevingen die substantieel voldoen aan de bovenstaande eisen. Wij zullen uw claim onderzoeken en u op de hoogte stellen via de contactmethode die u hebt gebruikt om uw kennisgeving bij ons in te dienen.',
-					'Om ervoor te zorgen dat uw kennisgeving voldoet aan de vereisten van de Digital Millennium Copyright Act, zie 17 U.S.C. § 512(c)(3).',
+					'Om ervoor te zorgen dat Uw kennisgeving voldoet aan de vereisten van de Digital Millennium Copyright Act, zie 17 U.S.C. § 512(c)(3).',
 				],
 			},
 			{
-				title: 'AFWIJZING VAN GARANTIES EN BEPERKING VAN AANSPRAKELIJKHEID',
+				title: 'Afwijzing van garanties en beperking van aansprakelijkheid',
 				items: [
-					'WIJ LEVEREN HET PLATFORM EN ALLE WEBSITE-INHOUD "ZOALS HET IS" ZONDER ENIGE VORM VAN GARANTIE EN WIJ WIJZEN ALLE GARANTIES AF, EXPLICIET OF IMPLICIET. BIJVOORBEELD: (I) WIJ ONDERSCHRIJVEN OF GARANDEREN NIET HET BESTAAN, GEDRAG, PRESTATIES, VEILIGHEID, KWALITEIT, WETTIGHEID OF GESCHIKTHEID VAN ENIGE LEVERANCIER, VERMELDING OF ERVARING; (II) WIJ GARANDEREN NIET DE PRESTATIES OF HET NIET ONDERBROKEN ZIJN VAN DE WEBSITE; EN (III) WIJ GARANDEREN NIET DAT VERIFICATIE, IDENTITEITS- OF ACHTERGRONDCONTROLES DIE WORDEN UITGEVOERD OP VERMELDINGEN OF LEVERANCIERS (INDIEN VAN TOEPASSING) WANGEDRAG UIT HET VERLEDEN ZULLEN IDENTIFICEREN OF TOEKOMSTIG WANGEDRAG ZULLEN VOORKOMEN. DE DISCLAIMERS IN DEZE GEBRUIKSVOORWAARDEN ZIJN VAN TOEPASSING VOOR ZOVER MAXIMAAL IS TOEGESTAAN DOOR DE WET. ALS U WETTELIJKE RECHTEN OF GARANTIES HEBT DIE WIJ NIET KUNNEN AFWIJZEN, WORDT DE DUUR VAN DERGELIJKE WETTELIJK VEREISTE RECHTEN OF GARANTIES BEPERKT TOT DE MAXIMALE WETTELIJK TOEGESTANE DUUR.',
+					'WIJ LEVEREN HET PLATFORM EN ALLE WEBSITE-INHOUD "ZOALS HET IS" ZONDER ENIGE VORM VAN GARANTIE EN WIJ WIJZEN ALLE GARANTIES AF, EXPLICIET OF IMPLICIET. BIJVOORBEELD: (I) WIJ ONDERSCHRIJVEN OF GARANDEREN NIET HET BESTAAN, HET GEDRAG, DE PRESTATIES, DE VEILIGHEID, DE KWALITEIT, DE WETTIGHEID OF DE GESCHIKTHEID VAN LEVERANCIERS, VERMELDINGEN OF ERVARINGEN; (II) WIJ GARANDEREN NIET DAT DE WEBSITE FUNCTIONEERT OF NIET WORDT ONDERBROKEN; EN (III) WE GARANDEREN NIET DAT VERIFICATIE, IDENTITEITS- OF ACHTERGRONDCONTROLES DIE WORDEN UITGEVOERD OP LISTINGS OF LEVERANCIERS (INDIEN VAN TOEPASSING) WANGEDRAG UIT HET VERLEDEN IDENTIFICEREN OF TOEKOMSTIG WANGEDRAG VOORKOMEN. DE DISCLAIMERS IN DEZE GEBRUIKSVOORWAARDEN ZIJN VAN TOEPASSING VOOR ZOVER MAXIMAAL IS TOEGESTAAN DOOR DE WET. ALS U WETTELIJKE RECHTEN OF GARANTIES HEBT DIE WIJ NIET KUNNEN AFWIJZEN, WORDT DE DUUR VAN DERGELIJKE WETTELIJK VEREISTE RECHTEN OF GARANTIES BEPERKT TOT DE MAXIMALE WETTELIJK TOEGESTANE DUUR.',
 					'NIETTEGENSTAANDE HETGEEN HIERIN IS OPGENOMEN, ZAL HEADOUT IN GEEN GEVAL AANSPRAKELIJK ZIJN JEGENS U OF ENIGE ANDERE PARTIJ VOOR ENIGE GEVOLGSCHADE, INDIRECTE, EXEMPLAIRE, BIJZONDERE OF BESTRAFFENDE SCHADE, ONGEACHT OF DEZE VOORTVLOEIT UIT CONTRACTBREUK, ONRECHTMATIGE DAAD (MET INBEGRIP VAN NALATIGHEID), OF ANDERSZINS, ONGEACHT OF DERGELIJKE SCHADE VOORZIENBAAR WAS EN ONGEACHT OF HEADOUT AL DAN NIET OP DE HOOGTE IS GESTELD VAN DE MOGELIJKHEID VAN DERGELIJKE SCHADE.',
 					'DE TOTALE AANSPRAKELIJKHEID VAN HEADOUT OP GROND VAN DEZE GEBRUIKSVOORWAARDEN ZAL NIET HOGER ZIJN DAN HET BEDRAG DAT DOOR U AAN HEADOUT IS BETAALD IN VERBAND MET DE BOEKING DIE HET ONDERWERP VORMT VAN EEN VORDERING OP GROND HIERVAN. DE DISCLAIMERS EN BEPERKINGEN IN DEZE CLAUSULE ZIJN VAN TOEPASSING ONDANKS HET FALEN VAN HET ESSENTIËLE DOEL VAN EEN BEPERKT RECHTSMIDDEL EN VOOR ZOVER MAXIMAAL IS TOEGESTAAN ONDER DE TOEPASSELIJKE WETGEVING.',
 				],
 			},
 			{
-				title: 'OVERMACHT',
+				title: 'Overmacht',
 				items: [
-					'De Gebruiker gaat ermee akkoord dat er bepaalde uitzonderlijke omstandigheden kunnen zijn waar Headout en/of de Leverancier kan eindigen in een scenario waar ze niet in staat zijn om de bevestigde Boekingen te honoreren als gevolg van verschillende redenen, zoals een daad van God, een pandemie, een epidemie, zakelijke noodsituaties, arbeidsonrust, insolventie, overheidsbesluiten, terroristische activiteiten, alle operationele en technische problemen, of enige andere reden buiten de controle van Headout en/of Leverancier.',
-					'De Gebruiker begrijpt en aanvaardt dat Headout louter als een marktplaats werkt, waar een Boeking is gemaakt, en dat Headout daarom niet verantwoordelijk en aansprakelijk kan worden gesteld voor een dergelijke overmacht-omstandigheid die leidt tot de annulering van een Boeking. Indien Headout echter op voorhand kennis heeft van een dergelijk scenario dat kan leiden tot annulering of ongeldigmaking van Boekingen, zal Headout een beperkte verantwoordelijkheid hebben om het boekingsbedrag terug te betalen na aftrek van de vereiste en toepasselijke kosten indien terugbetaald door de betrokken Leverancier.',
-					'De Gebruiker stemt er verder mee in dat in het geval de Boeking niet wordt bevestigd als gevolg van een aantal technische redenen (zoals netwerk-downtime, het probleem met een derde server, het probleem met de betalingsgateway/banken, enz.) of enige andere soortgelijke problemen, Headout beperkte verantwoordelijkheid heeft van de terugbetaling van het Boekingsbedrag, indien van toepassing, dat is ontvangen van de Gebruiker. De Gebruiker gaat er ook mee akkoord dat zodra de genoemde terugbetaling wordt verwerkt, Headout zal worden ontheven van alle aansprakelijkheden.',
+					'De gebruiker stemt ermee in dat er bepaalde uitzonderlijke omstandigheden kunnen zijn waarin Headout en/of de leverancier zich in een situatie kunnen bevinden waarin zij niet in staat zijn om de bevestigde boekingen na te komen of de diensten van de leverancier en/of Headout uit te voeren vanwege verschillende redenen, zoals overmacht, een pandemie, een epidemie, zakelijke noodzaak, arbeidsongeregeldheden, insolventie, overheidsbeslissingen, terroristische activiteiten, operationele en technische problemen of andere redenen buiten de controle van Headout en/of de leverancier.',
+					'De Gebruiker begrijpt en aanvaardt dat Headout louter als een marktplaats werkt, waar een Boeking is gemaakt, en dat Headout daarom niet verantwoordelijk en aansprakelijk kan worden gesteld voor een dergelijke overmacht-omstandigheid die leidt tot de annulering van een Boeking. Indien Headout echter vooraf kennis heeft van een scenario dat kan leiden tot annulering of niet-nakoming van Boekingen, heeft het een beperkte verantwoordelijkheid om de boeking-bedrag-terugbetaling te verlenen na aftrek van de vereiste en toepasselijke kosten, indien terugbetaald door de betreffende leverancier.',
+					'De gebruiker stemt er verder mee in dat indien de boeking om technische redenen (zoals netwerkstoringen, problemen met een server van een derde partij, problemen met de betalingsgateway/banken enz.) of andere soortgelijke problemen niet wordt bevestigd, Headout een beperkte verantwoordelijkheid heeft voor de terugbetaling van het boekingsbedrag, indien van toepassing, dat van de gebruiker is ontvangen. De Gebruiker gaat er ook mee akkoord dat zodra de genoemde terugbetaling wordt verwerkt, Headout zal worden ontheven van alle aansprakelijkheden.',
 					'In het geval van enige indirecte, bestraffende, incidentele, bijzondere of gevolgschade, zal Headout niet aansprakelijk voor deze schade en de Gebruiker zal niet Headout niet aansprakelijk stellen voor het herstel van dergelijke verliezen.',
 				],
 			},
 			{
-				title: 'VRIJWARING',
+				title: 'Schadeloosstelling',
 				items: [
-					'U zult Headout en haar werknemers, directeuren, agenten en Leveranciers vrijwaren, verdedigen en schadeloos stellen van en tegen elke actie, claim, rechtszaak, procedure, eis, onderzoek of aanklacht met betrekking tot kosten, verliezen, aansprakelijkheden, schade, boetes, vonnissen, vergoedingen of uitgaven (met inbegrip van redelijke honoraria van advocaten en gerechtskosten) die voortvloeien uit (i) uw schending van deze gebruiksvoorwaarden of de Voorwaarden van de Leverancier (ii) uw verzuim om te voldoen aan de toepasselijke wetgeving in verband met het gebruik van de Website of bij het verkrijgen van de Diensten; (iii) persoonlijk letsel, materiële schade of overlijden als gevolg van uw handelen of nalaten in verband met het gebruik van de Website, deelname aan de ervaringen of het gebruik van de Diensten.',
+					'U vrijwaart, verdedigt en houdt Headout en haar werknemers, directeuren, agenten en leveranciers schadeloos van en tegen elke actie, claim, rechtszaak, procedure, eis, onderzoek of aanklacht met betrekking tot eventuele kosten, verliezen, aansprakelijkheden, schade, boetes, vonnissen, vergoedingen of kosten (met inbegrip van redelijke honoraria van advocaten en gerechtelijke kosten) die voortvloeien uit (i) Uw inbreuk op deze Gebruiksvoorwaarden of de Leverancier Voorwaarden (ii) Uw niet-naleving van de toepasselijke wetgeving in verband met het gebruik van de Website of in het verkrijgen van de Diensten; (iii) persoonlijk letsel, materiële schade of overlijden als gevolg van uw handelen of nalaten in verband met het gebruik van de Website, deelname aan de Belevenissen of gebruikmaking van de Diensten.',
 				],
 			},
 			{
-				title: 'ALGEMENE BEPALINGEN',
+				title: 'Algemene bepalingen',
 				items: [
 					'Toepasselijk recht en bevoegde rechtbank: deze Gebruiksvoorwaarden worden beheerst door en geïnterpreteerd en uitgevoerd in overeenstemming met de wetten van de staat New York, zonder verwijzing naar conflicterende rechtsbeginselen. Elke Partij onderwerpt zich hierbij onherroepelijk aan de exclusieve jurisdictie van de staats- en federale rechtbanken in de staat New York met betrekking tot geschillen die voortvloeien uit of verband houden met deze Gebruiksvoorwaarden.',
-					'Dwangmiddel: u erkent en gaat ermee akkoord dat een schending van een aantal van uw verplichtingen hierin kan leiden tot aanzienlijke schade aan Headout, die niet kan worden verholpen door betaling van schadevergoeding alleen. Bijgevolg gaat u ermee akkoord dat Headout het recht zal hebben om voorlopige en permanente voorzieningen te zoeken, zonder een vereiste om een borg te stellen, in elk rechtsgebied waar schade kan optreden, in aanvulling op alle andere rechtsmiddelen tot haar beschikking voor een dergelijke inbreuk.',
-					'Overdracht; Bindend effect: u zult deze Gebruiksvoorwaarden niet toewijzen of delegeren of een van uw rechten of plichten onder deze Gebruiksvoorwaarden, zonder de voorafgaande schriftelijke toestemming van Headout, en elke beweerde overdracht is nietig en van geen kracht of effect. Headout kan vrij toewijzen of delegeren van deze Gebruiksvoorwaarden of een van haar licenties, rechten of plichten hieronder naar Headouts eigen goeddunken. Deze Gebruiksvoorwaarden zullen bindend zijn voor en ten goede komen aan Headout, haar opvolgers en toegestane rechtverkrijgenden.',
-					'Gedeeltelijke ongeldigheid: Als enige bepaling van deze Gebruiksvoorwaarden door een bevoegde rechtbank als ongeldig of niet-afdwingbaar wordt beschouwd, blijven de overige bepalingen niettemin volledig van kracht en zal een dergelijke bepaling zodanig worden hervormd dat de oorspronkelijke bedoeling van de bepaling in de vorm waarin deze in deze Gebruiksvoorwaarden is opgenomen, wordt verwezenlijkt. Als een dergelijke hervorming niet mogelijk is op een manier die afdwingbaar is, wordt deze termijn gescheiden van de resterende voorwaarden en blijven de resterende voorwaarden van kracht.',
+					'Dwangmiddel: u erkent en gaat ermee akkoord dat een schending van een aantal van uw verplichtingen hierin kan leiden tot aanzienlijke schade aan Headout, die niet kan worden verholpen door betaling van schadevergoeding alleen. Bijgevolg gaat u ermee akkoord dat Headout het recht zal hebben om voorlopige en permanente voorlopige voorzieningen te zoeken, zonder een vereiste om een borg te stellen, in elk rechtsgebied waar schade kan optreden, in aanvulling op alle andere rechtsmiddelen tot haar beschikking voor een dergelijke inbreuk.',
+					'Overdracht; Bindend effect: u zult deze Gebruiksvoorwaarden niet toewijzen of delegeren of een van uw rechten of plichten onder deze Gebruiksvoorwaarden, zonder de voorafgaande schriftelijke toestemming van Headout, en elke beweerde overdracht is nietig en van geen kracht of effect. Headout kan deze gebruiksvoorwaarden of enige licenties, rechten of plichten hieronder naar eigen goeddunken vrijelijk toewijzen of delegeren. Deze Gebruiksvoorwaarden zullen bindend zijn voor en ten goede komen aan Headout, haar opvolgers en toegestane rechtverkrijgenden.',
+					'Gedeeltelijke ongeldigheid: Als enige bepaling van deze Gebruiksvoorwaarden door een bevoegde rechtbank als ongeldig of niet-afdwingbaar wordt beschouwd, blijven de overige bepalingen niettemin volledig van kracht en zal een dergelijke bepaling zodanig worden hervormd dat de oorspronkelijke bedoeling van de bepaling in de vorm waarin deze in deze Gebruiksvoorwaarden is opgenomen, wordt verwezenlijkt. Als een dergelijke herformulering niet mogelijk is op een manier die afdwingbaar is, dan wordt een dergelijke voorwaarde gescheiden van de overige voorwaarden en blijven de overige voorwaarden van kracht.',
 					'Geen verklaring van afstand: Geen verklaring van afstand van enige bepaling of voorwaarde van deze Gebruiksvoorwaarden zal geldig of bindend zijn voor Headout, tenzij deze schriftelijk is goedgekeurd door een functionaris van Headout. Het onvermogen van Headout om op enig moment een van de bepalingen van deze Gebruiksvoorwaarden af te dwingen, of het onvermogen om op enig moment de nakoming van een van de bepalingen van deze Gebruiksvoorwaarden door u te eisen, zal op geen enkele wijze worden geïnterpreteerd als een huidige of toekomstige afstandsverklaring van dergelijke bepalingen, noch zal dit op enige wijze invloed hebben op het vermogen van Headout om elke bepaling daarna af te dwingen.',
 					'Volledige overeenkomst: Tussen jou en Headout beschrijven deze Gebruiksvoorwaarden de volledige overeenkomst en afspraken met betrekking tot het onderwerp hierin en vervangen alle eerdere en gelijktijdige communicatie, verklaringen, discussies en overeenkomsten met betrekking tot dit onderwerp.',
 					'In het geval van enige inconsistentie of conflict tussen de Engelse versie van deze Gebruiksvoorwaarden en een vertaling, zal de Engelse versie prevaleren en voor alle doeleinden het leidende document zijn.',
@@ -2652,8 +2722,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		],
 	},
 	PRIVACY_POLICY_CONTENT: {
-		title: 'Privacybeleid van Headout',
-		lastUpdated: '2 april 2025',
+		linkText: 'Oud privacybeleid',
+		title: 'Headout: Privacybeleid',
+		lastUpdated: '20 januari 2026',
 		sections: [
 			{
 				title: 'Waarom dit Privacybeleid?',
@@ -2665,7 +2736,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 								text: 'Headout is waakzaam en toegewijd aan de bescherming en het beheer van uw Persoonsgegevens. Om die reden heeft Headout dit Privacybeleid opgesteld, met als doel de bescherming van uw Persoonsgegevens.',
 							},
 							{
-								text: 'Dit beleid beschrijft onder andere Headouts procedures voor het verzamelen, verwerken, openbaar maken en beschermen van uw Persoonsgegevens wanneer u i.) als Gebruiker toegang verkrijgt tot onze website www.headout.com of de mobiele applicatie ("Platform"), of ii.) als Supply Partner toegang tot https://hub.headout.com/ ("Headout Hub"), of iii.) als Affiliate Partner toegang tot https://partner.headout.com/affiliate/ ("Headout Partner Platform"), of iv.) als Creator Partner toegang tot onze creator-site ("Creator Platform"). [Platform, Supply Partner Platform, Affiliate Partner Platform en Creator Platform worden samen aangeduid als "Headout-platform"]. Dit Privacybeleid is ook bedoeld om u te informeren over uw privacyrechten. Onder dit Privacybeleid hebben we ook aangegeven hoe u contact met ons kunt opnemen in het geval u problemen en/of twijfels heeft.',
+								text: 'Dit beleid beschrijft onder andere de procedures van Headout voor het verzamelen, verwerken, openbaar maken en beschermen van uw persoonlijke gegevens wanneer u i.) als gebruiker onze website www.headout.com of de mobiele applicatie (“Platform”) bezoekt, of ii.) als Supply Partner https://hub.headout.com/ (“Headout Hub”) bezoekt, of iii.) als Affiliate Partner https://partner.headout.com/affiliate/ (“Headout Partner Platform”) bezoekt, of iv.) als Creator Partner onze creatorsite (“Creator Platform”) bezoekt [Platform, Supply Partner Platform, Affiliate Partner Platform en Creator Platform worden gezamenlijk aangeduid als “Headout Platform”]. Dit Privacybeleid is ook bedoeld om u te informeren over uw privacyrechten. In het kader van dit beleid hebben wij ook aangegeven hoe u contact met ons kunt opnemen indien u vragen of twijfels heeft.',
 							},
 							{
 								text: 'Houd er rekening mee dat wij uw Persoonsgegevens onder andere gebruiken om u te voorzien van de dienst(en) die beschikbaar zijn op het Headout-platform op de best mogelijke manier, om het algemene gebruik van het >Headout-platform te verbeteren en om andere verwerkingsactiviteiten uit te voeren die in dit Privacybeleid worden beschreven.',
@@ -2680,6 +2751,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
+
 			{
 				title: 'Hoe bent u gebonden aan de voorwaarden van dit Privacybeleid?',
 				content: [
@@ -2687,12 +2759,13 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 						type: 'list',
 						items: [
 							{
-								text: 'Door gebruik te maken of toegang te verkrijgen tot het Headout-platform, gaat u akkoord met de verzameling en het gebruik/verwerking van Persoonsgegevens in overeenstemming met dit Privacybeleid. Deze verzameling van gegevens is noodzakelijk om de diensten op het Headout-platform aan te kunnen bieden. Neem bij twijfel contact met ons op via privacy@headout.com.',
+								text: 'Door gebruik te maken of toegang te verkrijgen tot het Headout-platform, gaat u akkoord met de verzameling en het gebruik/verwerking van Persoonsgegevens in overeenstemming met dit Privacybeleid.  Deze verzameling van gegevens is noodzakelijk om de diensten op het Headout-platform aan te kunnen bieden. Neem bij twijfel contact met ons op via privacy@headout.com.',
 							},
 						],
 					},
 				],
 			},
+
 			{
 				title: 'Voorwaarden waarnaar wordt verwezen in Privacybeleid',
 				content: [
@@ -2711,7 +2784,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 								text: 'Account betekent een uniek account dat voor uw is aangemaakt op het Headout-platform om toegang te krijgen tot onze service of delen van onze service.',
 							},
 							{
-								text: 'Bedrijf (aangeduid als ofwel "Headout", "het Bedrijf", "Wij", "Ons" of "Onze" in deze Overeenkomst) verwijst naar Headout. Inc, filialen, dochterondernemingen en/of andere rechtspersonen met betrekking tot Headout.',
+								text: 'Bedrijf (in deze overeenkomst aangeduid als “Headout”, “het bedrijf”, “wij”, “ons” of “onze”) verwijst naar Headout. Inc, filialen, dochterondernemingen en/of andere rechtspersonen met betrekking tot Headout.',
 							},
 							{
 								text: 'Cookies zijn kleine bestanden die door het Headout-platform op uw computer, mobiele apparaat of een ander apparaat worden geplaatst en die onder andere de details van uw browsergeschiedenis bevatten.',
@@ -2720,13 +2793,13 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 								text: 'Apparaat betekent elk apparaat dat kan worden gebruikt om toegang te krijgen tot het Headout-platform, zoals een computer, een mobiele telefoon of een digitale tablet.',
 							},
 							{
-								text: 'Persoonsgegevens omvat alle informatie die betrekking heeft op u en die helpt bij uw identificatie. Persoonsgegevensworden door u gedeeld terwijl u gebruikmaakt van diensten die beschikbaar zijn op het Headout-platform. Headout verzamelt deze gegevens van u om u te voorzien van diensten die beschikbaar zijn op het Headout-platform en om haar verschillende wettelijke verplichtingen na te komen. Zie punt 5 (Wat voor soort persoonsgegevens worden er verzameld door Headout?) voor gedetailleerde informatie.',
+								text: 'Persoonsgegevens omvat alle informatie die betrekking heeft op u en die helpt bij uw identificatie. Persoonsgegevensworden door u gedeeld terwijl u gebruikmaakt van diensten die beschikbaar zijn op het Headout-platform. Headout verzamelt deze gegevens van u om u diensten te kunnen aanbieden die beschikbaar zijn op het Headout-platform en om aan verschillende wettelijke verplichtingen te voldoen. Zie punt 5 (Wat voor soort persoonsgegevens worden er verzameld door Headout?) voor gedetailleerde informatie.',
 							},
 							{
 								text: 'Privacybeleid/Beleid betekent en omvat dit document en wijzigingen die in de toekomst in dit document kunnen worden aangebracht. Dit omvat ook elk ander document dat Headout in de toekomst rond dit beleid kan opstellen.',
 							},
 							{
-								text: "Sociale-mediaplatformen verwijzen naar platformen zoals Facebook, Instagram etc. die worden gebruikt om met het Bedrijf te communiceren in verschillende scenario's en/of om een inlogaccount aan te maken op het Headout-platform.",
+								text: "Socialmedia-platformen verwijzen naar platformen zoals Facebook, Instagram etc. die worden gebruikt om met het Bedrijf te communiceren in verschillende scenario's en/of om een inlogaccount aan te maken op het Headout Platform.",
 							},
 							{
 								text: 'Dienstverleners verwijst naar de verkopers vermeld op het Headout-platform met inbegrip van filialen en andere zakelijke partners.',
@@ -2735,11 +2808,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 								text: 'Third Party Vendors verwijst naar bedrijven of personen van derden die door het Bedrijf kunnen worden ingeschakeld voor een soepele en foutloze werking van het Headout-platform. Deze derden kunnen ook door het Bedrijf worden ingeschakeld om de beschikbaarheid van diensten op het Headout-platform te verbeteren, waaronder het analyseren van uw gebruik van het Headout-platform.',
 							},
 							{
-								text: 'Gebruiker verwijst naar elke persoon die een dienst op het Headout-platform bezoekt/interesse toont/gebruikt',
+								text: 'Gebruiker verwijst naar elke persoon die een bezoek brengt aan/interesse toont in/gebruikmaakt van een dienst die beschikbaarheid heeft op het platform.',
 							},
-							{
-								text: 'Website verwijst naar www.headout.com',
-							},
+							{ text: 'Website verwijst naar www.headout.com' },
 							{
 								text: 'U/uw betekent de Gebruiker, Service Provider en Creator Partner',
 							},
@@ -2747,6 +2818,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
+
 			{
 				title: 'Waarom verzamelt Headout uw Persoonsgegevens?',
 				content: [
@@ -2760,76 +2832,97 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
+
 			{
 				title: 'Wat voor soort gegevens worden er verzameld door Headout?',
 				content: [
 					{
 						type: 'list',
 						items: [
+							{ text: 'Persoonsgegevens:' },
 							{
-								text: 'Persoonsgegevens:',
-								subItems: [
-									{
-										text: 'De Persoonsgegevens die wij over u verzamelen zijn afhankelijk van verschillende variabelen, inclusief maar niet beperkt tot de context van uw interacties met ons, de producten, diensten en functies die u gebruikt, uw locatie en de toepasselijke wetgeving. De Persoonsgegevens die door ons worden verzameld kunnen in twee categorieën worden onderverdeeld, namelijk niet-identificeerbare Persoonsgegevens en persoonlijk identificeerbare gegevens.',
-									},
-									{
-										text: '"Niet-identificeerbare Persoonsgegevens" omvat informatie die niet kan worden gebruikt om u of een persoon in het bijzonder te identificeren. Deze gegevens kunnen ook anoniem zijn. Deze gegevens omvatten, maar zijn niet beperkt tot, geaggregeerde gegevens over het gebruik van diensten beschikbaar op het Platform, gemaskeerde IP-adressen, enz. \n"Persoonlijk identificeerbare gegevens" is informatie die voor u persoonlijk identificeerbaar is en die gebruikt kan worden om uw identiteit te onderscheiden of te achterhalen. Deze informatie wordt ook door ons verzameld om u toegang te verlenen tot bepaalde functies van het Headout-platform. Deze informatie omvat, maar is niet beperkt tot, gegevens zoals uw naam, burgerservicenummer, geboortedatum en -plaats, telefoonnummer, adres, e-mailadres, betalings-/kaartgegevens, enz.',
-									},
-								],
+								text: 'De Persoonsgegevens die wij over u verzamelen zijn afhankelijk van verschillende variabelen, inclusief maar niet beperkt tot de context van uw interacties met ons, de producten, diensten en functies die u gebruikt, uw locatie en de toepasselijke wetgeving. De Persoonlijke Gegevens die door ons worden verzameld, kunnen in twee categorieën worden onderverdeeld, namelijk Niet-identificeerbare persoonlijke informatie en persoonlijk identificeerbare informatie.',
 							},
 							{
-								text: 'Geautomatiseerde informatie:',
-								subItems: [
-									{
-										text: 'Wanneer u toegang krijgt tot het Headout-platform worden sommige van uw gegevens automatisch vastgelegd. Deze geautomatiseerde gegevens die wij verzamelen valt onder de categorie niet-identificeerbare Persoonsgegevens. Hieronder volgen de algemene soorten informatie die automatisch worden vastgelegd:',
-										bulletPoints: [
-											'Apparaatinformatie zoals de browser die gebruikt wordt voor toegang tot het Headout-platform, het apparaat dat gebruikt wordt voor toegang tot het Headout-platform, het besturingssysteem, het versienummer van de applicatie, enz.',
-											'IP-informatie wordt ook vastgelegd wanneer u het Headout-platform bezoekt.',
-											'Gedragsinformatie, d.w.z. hoe u het Headout-platform bezoekt, welke verschillende secties van het Headout-platform u bezoekt, de duur van uw toegang, enz.',
-											'De datum en tijd waarop u toegang verkrijgt tot het Headout-platform.',
-										],
-									},
-									{
-										text: 'Alle bovengenoemde automatisch vastgelegde informatie wordt voor de volgende doeleinden gebruikt:',
-										bulletPoints: [
-											'Om de beveiliging van onze IT-systemen te waarborgen, bijvoorbeeld om ons te verdedigen tegen specifieke aanvallen op onze systemen en om aanvalspatronen te herkennen;',
-											'Om de belasting te verdelen, d.w.z. om de toegang tot het Headout-platform over verschillende apparaten te verdelen en om u de snelste laadtijden te kunnen bieden;',
-											'Om inzicht te krijgen in uw demografische gegevens, interesses en gedrag, zodat we u de beste diensten kunnen leveren;',
-											'In het geval van specifieke aanwijzingen van strafbare feiten, om strafrechtelijke vervolging mogelijk te maken, schade te voorkomen of wettelijke straffen op te leggen;',
-										],
-									},
-								],
+								text: '"Niet-identificeerbare Persoonsgegevens" omvat informatie die niet kan worden gebruikt om u of een persoon in het bijzonder te identificeren. Deze gegevens kunnen ook anoniem zijn. Deze gegevens omvatten, maar zijn niet beperkt tot, geaggregeerde gegevens over het gebruik van diensten beschikbaar op het Platform, gemaskeerde IP-adressen, enz. "Persoonlijk identificeerbare gegevens" is informatie die voor u persoonlijk identificeerbaar is en die gebruikt kan worden om uw identiteit te onderscheiden of te achterhalen. Deze informatie wordt ook door ons verzameld om u toegang te verlenen tot bepaalde functies van het Headout-platform. Deze informatie omvat, maar is niet beperkt tot, gegevens zoals uw naam, burgerservicenummer, geboortedatum en -plaats, telefoonnummer, adres, e-mailadres, betalings-/kaartgegevens, enz.',
+							},
+							{ text: 'Geautomatiseerde informatie:' },
+							{
+								text: 'Wanneer u toegang krijgt tot het Headout-platform worden sommige van uw gegevens automatisch vastgelegd. Deze geautomatiseerde gegevens die wij verzamelen valt onder de categorie niet-identificeerbare Persoonsgegevens. Hieronder volgen de algemene soorten informatie die automatisch worden vastgelegd:',
 							},
 							{
-								text: 'Cookies:',
-								subItems: [
-									{
-										text: 'Daarnaast gebruiken wij ook verschillende soorten cookies om uw gebruik van het Headout-platform bij te houden en bepaalde informatie op te slaan die ons verder helpt om u meer gepersonaliseerde diensten te verlenen. Er zijn bepaalde cookies die op uw apparaat geplaatst kunnen worden vanwege uw gebruik van diensten die beschikbaar zijn op het Headout-platform.',
-									},
-									{
-										text: 'In grote lijnen gebruiken we twee verschillende soorten technologieën onder deze noemer, namelijk:',
-										bulletPoints: [
-											'Cookies of browsercookies. Dit is een klein bestand dat automatisch op uw apparaat wordt geplaatst wanneer u toegang verkrijgt tot het Headout-platform. Uw kunt uw browser de opdracht geven om alle cookies te weigeren of om aan te geven wanneer een cookie moet worden opgeslagen. In het geval dat u onze cookies niet accepteert, is het mogelijk dat u sommige delen van het Headout-platform niet kunt gebruiken.',
-											'Webbakens. Ook wel clear gifs, pixel tags en single-pixel gifs genoemd, die worden bijgevoegd in verschillende secties van het Headout-platform en onze e-mails waarmee wij de activiteiten van Gebruikers kunnen controleren en begrijpen.',
-										],
-									},
-									{
-										text: 'Deze cookies die op uw apparaat worden opgeslagen kunnen "permanente" of "sessiecookies" zijn. Permanente cookies blijven op uw apparaat staan, zelfs wanneer u offline gaat, terwijl sessiecookies automatisch worden verwijderd zodra u uw webbrowser afsluit.',
-									},
-									{
-										text: 'We gebruiken zowel sessiecookies als permanente cookies voor de hieronder beschreven doeleinden:',
-										bulletPoints: [
-											'Noodzakelijke/essentiële cookies\nType: Sessiecookies\nDoel: Deze cookies zijn essentieel om toegang te krijgen tot verschillende secties van het Headout-platform en als deze niet toegestaan zijn, is het mogelijk dat u geen toegang krijgt tot de beschikbare diensten op het Headout-platform. Deze cookies helpen ons verder om uw identiteit te verifiëren en frauduleuze activiteiten op het Headout-platform te voorkomen.',
-											'Cookiebeleid/Kennisgeving acceptatie van cookies\nType: Persistente cookies\nDoel: Deze cookies identificeren of u het gebruik van cookies heeft geaccepteerd.',
-											'Functionele cookies\nType: Persistente cookies\nDoel: Met deze cookies kunnen wij de keuzes onthouden die u maakt wanneer u het Headout-platform gebruikt, zoals het onthouden van u inloggegevens of taalvoorkeur. Het grotere doel van deze cookies is om u een meer gepersonaliseerde ervaring te bieden telkens wanneer u het Headout-platform gebruikt.',
-										],
-									},
-								],
+								text: 'Apparaatinformatie zoals de browser die gebruikt wordt voor toegang tot het Headout-platform, het apparaat dat gebruikt wordt voor toegang tot het Headout-platform, het besturingssysteem, het versienummer van de applicatie, enz.',
+							},
+							{
+								text: 'IP-informatie wordt ook vastgelegd wanneer u het Headout-platform bezoekt.',
+							},
+							{
+								text: 'Gedragsinformatie, d.w.z. d.w.z. hoe u het Headout-platform bezoekt, welke verschillende secties van het Headout-platform u bezoekt, de duur van uw toegang, enz.',
+							},
+							{
+								text: 'De datum en tijd waarop u toegang verkrijgt tot het Headout-platform.',
+							},
+							{
+								text: 'Alle bovengenoemde automatisch vastgelegde informatie wordt voor de volgende doeleinden gebruikt:',
+							},
+							{
+								text: 'Om de beveiliging van onze IT-systemen te waarborgen, bijvoorbeeld om ons te verdedigen tegen specifieke aanvallen op onze systemen en om aanvalspatronen te herkennen;',
+							},
+							{
+								text: 'Om de belasting te verdelen, d.w.z. om de toegang tot het Headout-platform over verschillende apparaten te verdelen en om u de snelste laadtijden te kunnen bieden;',
+							},
+							{
+								text: 'Om inzicht te krijgen in uw demografische gegevens, interesses en gedrag, zodat we u de beste diensten kunnen leveren;',
+							},
+							{
+								text: 'In het geval van specifieke aanwijzingen van strafbare feiten, om strafrechtelijke vervolging mogelijk te maken, schade te voorkomen of wettelijke straffen op te leggen;',
+							},
+							{ text: 'Apparaatrechten:' },
+							{
+								text: 'Naast de hierboven beschreven informatie kunnen bepaalde functies van het Headout-platform toegang vereisen tot specifieke functionaliteiten van Uw Apparaat. Deze opties zijn optioneel en zijn alleen toegankelijk met Uw uitdrukkelijke toestemming. U kunt dergelijke machtigingen op elk gewenst moment beheren of intrekken via de instellingen van Uw apparaat.',
+							},
+							{
+								text: 'Microfoon (inclusief audio-opname)- Toegang tot de microfoon (inclusief audio-opnamefunctionaliteit) is uitsluitend vereist om interactieve audiogidservaringen mogelijk te maken, spraakgestuurde navigatie of assistentie te bieden; en audio op te nemen als een dergelijke opname nodig is voor het leveren of verbeteren van de betreffende dienst. Als er audio wordt opgenomen, worden deze opnames opgeslagen en verwerkt om de gevraagde dienst te kunnen leveren.',
+							},
+							{
+								text: "Camera, Fotogalerij/Media- Toegang tot uw camera is uitsluitend nodig om U in staat te stellen inhoud met betrekking tot een ervaring te delen, waar een dergelijke functionaliteit wordt aangeboden op het Headout-platform of om augmented reality of andere visuele-inhoudsfuncties te ondersteunen, om Uw ervaring te verbeteren of de gevraagde dienst te vervullen. Dergelijke beelden of video's worden alleen verwerkt om de gevraagde functies te bieden en / of te verbeteren Headout Diensten.",
+							},
+							{
+								text: 'Locatie- We kunnen precieze of geschatte locatiegegevens verzamelen om: (a) U relevante beschikbare ervaringen, diensten of evenementen te tonen in de buurt van Uw huidige locatie; (b) locatiegebaseerde audio- en informatiefuncties mogelijk maken; (c) Uw algemene ervaring verbeteren en (d) Headout Diensten verbeteren.',
+							},
+							{ text: 'Cookies:' },
+							{
+								text: 'Daarnaast gebruiken wij ook verschillende soorten cookies om uw gebruik van het Headout-platform bij te houden en bepaalde informatie op te slaan die ons verder helpt om u meer gepersonaliseerde diensten te verlenen. Er zijn bepaalde cookies die op uw apparaat geplaatst kunnen worden vanwege uw gebruik van diensten die beschikbaar zijn op het Headout-platform.',
+							},
+							{
+								text: 'In grote lijnen gebruiken we twee verschillende soorten technologieën onder deze noemer, namelijk:',
+							},
+							{
+								text: 'Cookies of Browser Cookies. Dit is een klein bestand dat automatisch op uw apparaat wordt geplaatst wanneer u toegang verkrijgt tot het Headout-platform. Uw kunt uw browser de opdracht geven om alle cookies te weigeren of om aan te geven wanneer een cookie moet worden opgeslagen. In het geval dat u onze cookies niet accepteert, is het mogelijk dat u sommige delen van het Headout-platform niet kunt gebruiken.',
+							},
+							{
+								text: 'Webbakens. Ook wel clear gifs, pixel tags en single-pixel gifs genoemd, die worden bijgevoegd in verschillende secties van het Headout-platform en onze e-mails waarmee wij de activiteiten van Gebruikers kunnen controleren en begrijpen.',
+							},
+							{
+								text: 'Deze cookies die op uw apparaat worden opgeslagen kunnen "permanente" of "sessiecookies" zijn. Permanente cookies blijven op uw apparaat staan, zelfs wanneer u offline gaat, terwijl sessiecookies automatisch worden verwijderd zodra u uw webbrowser afsluit.',
+							},
+							{
+								text: 'We gebruiken zowel sessiecookies als permanente cookies voor de hieronder beschreven doeleinden:',
+							},
+							{
+								text: 'Noodzakelijke/essentiële cookies Type: Sessiecookies Doel: deze cookies zijn essentieel om toegang te verkrijgen tot verschillende onderdelen van het Headout-platform. Indien deze niet worden toegestaan, is het mogelijk dat u geen toegang krijgt tot de diensten die beschikbaarheid hebben op het Headout-platform. Deze cookies helpen ons verder om uw identiteit te verifiëren en frauduleuze activiteiten op het Headout-platform te voorkomen.',
+							},
+							{
+								text: 'Cookiesbeleid / Kennisgeving Acceptatie Cookies Type: Persistente cookies Doel: deze cookies identificeren of je het gebruik van cookies hebt geaccepteerd.',
+							},
+							{
+								text: 'Functionele cookies Type: Permanente cookies Doel: deze cookies stellen ons in staat om keuzes te onthouden die u maakt wanneer u het Headout-platform gebruikt, zoals uw inloggegevens of taalvoorkeur. Het grotere doel van deze cookies is om u een meer gepersonaliseerde ervaring te bieden telkens wanneer u het Headout-platform gebruikt.',
 							},
 						],
 					},
 				],
 			},
+
 			{
 				title: 'Waarvoor gebruiken wij uw Persoonsgegevens en met wie delen wij deze informatie?',
 				content: [
@@ -2841,86 +2934,96 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 							},
 							{
 								text: 'De Persoonsgegevens die van u worden verzameld, worden op de volgende manier gebruikt:',
-								subItems: [
-									{
-										text: "Voor boekingsdoeleinden: Wij gebruiken uw Persoonsgegevens, die uw en uw medereizigers' naam, e-mailadres, betalingsgegevens enz. kunnen bevatten, om ervoor te zorgen dat alle boekingen gemaakt op het Headout-platform op bevredigende wijze worden afgesloten en genoten.",
-									},
-									{
-										text: "Voor marketingdoeleinden: Wij voeren marketing- en promotiecampagnes samen met de Service Providers en/of andere derden en wij kunnen Persoonsgegevens gebruiken, waaronder naam, e-mailadres, contactgegevens ., om ervoor te zorgen dat de vereiste voordelen aan Gebruikers worden gecommuniceerd in het kader van dergelijke marketing- en promotiecampagnes. Daarnaast kunnen Gebruikers ook e-mails/berichten ontvangen over marketingcampagnes, nieuwsbrieven, beloningsprogramma's en exclusieve promoties met speciale aanbiedingen. Onder deze sectie zullen we ook gebruik maken van de inhoud die door deContentCreator voor het uitvoeren van promotionele activiteiten voor Headout.",
-									},
-									{
-										text: 'Klantenservice: Headout gebruikt de door de Service Providers verstrekte informatie (die Persoonsgegevens kan bevatten) ook om allerlei ondersteunende diensten te verlenen. Dit kan omvatten, maar is niet beperkt tot, het reageren op verzoeken, vragen of zorgen van Service Providers of Gebruikers.',
-									},
-									{
-										text: 'Registratie en administratieve doeleinden: Headout gebruikt ook contactgegevens, en financiële gegevens om de commerciële overeenkomst met de Service Provider effectief te beheren. Alle informatie, inclusief de naam en het adres van een Service Provider, zal worden gebruikt in overeenstemming met dit Beleid en de overeenkomst die met de Service Provider is aangegaan.',
-									},
-									{
-										text: 'Om andere redenen: We kunnen uw Persoonsgegevens ook om verschillende andere redenen gebruiken, waaronder, maar niet beperkt tot:',
-										bulletPoints: [
-											'Het leveren, onderhouden en verbeteren van onze diensten;',
-											'Communiceren met u voor verschillende doeleinden, met inbegrip van maar niet beperkt tot u op de hoogte houden van eventuele updates met betrekking tot de diensten die worden aangeboden op het Headout-platform;',
-											'Alle wijzigingen die op het Headout-platform worden aangebracht;',
-											'Voor klantenservice-doeleinden;',
-											'Voor het zoeken naar beoordelingen van diensten;',
-											'Voor enquêtedoeleinden;',
-											'Voor bankdoeleinden;',
-											'Voor enig ander doel om u de beste diensten te leveren.',
-										],
-									},
-								],
+							},
+							{
+								text: 'Voor boekingdoeleinden: wij gebruiken uw persoonlijke gegevens, waaronder mogelijk uw naam en die van uw medereizigers, e-mail, betalingsgegevens enz., om ervoor te zorgen dat alle boekingen die op het Headout-platform worden gemaakt, naar tevredenheid worden afgerond en uitgevoerd.',
+							},
+							{
+								text: "Voor marketingdoeleinden: wij voeren marketing- en promotiecampagnes samen met de dienstverleners en/of andere derde partijen en kunnen persoonlijke gegevens gebruiken, waaronder naam, e-mail, contactgegevens, enzovoort, om ervoor te zorgen dat de vereiste voordelen worden doorgegeven aan gebruikers in het kader van dergelijke marketing- en promotiecampagnes. Daarnaast kunnen Gebruikers ook e-mails/berichten ontvangen over marketingcampagnes, nieuwsbrieven, beloningsprogramma's en exclusieve promoties met speciale aanbiedingen. In dit gedeelte zullen wij de door de Content Creator ingediende inhoud ook gebruiken voor het uitvoeren van promotionele activiteiten voor Headout. U kunt zich op elk moment afmelden voor marketingcommunicatie door gebruik te maken van de link ‘afmelden’ in de e-mail.",
+							},
+							{
+								text: 'Klantenservice: Headout maakt ook gebruik van de informatie die door de dienstverleners wordt verstrekt (waaronder mogelijk persoonsgegevens) om diverse ondersteunende diensten te verlenen. Dit kan omvatten, maar is niet beperkt tot, het reageren op verzoeken, vragen of zorgen van Service Providers of Gebruikers.',
+							},
+							{
+								text: 'Registratie en administratieve doeleinden: Headout gebruikt ook contactgegevens, en financiële gegevens om de commerciële overeenkomst met de Service Provider effectief te beheren. Alle informatie, inclusief de naam en het adres van een Service Provider, zal worden gebruikt in overeenstemming met dit Beleid en de overeenkomst die met de Service Provider is aangegaan.',
+							},
+							{
+								text: 'Om andere redenen: we kunnen uw Persoonsgegevens ook om verschillende andere redenen gebruiken, waaronder, maar niet beperkt tot:',
+							},
+							{
+								text: 'Het leveren, onderhouden en verbeteren van onze diensten;',
+							},
+							{
+								text: 'Uw ervaring te personaliseren of te verbeteren;',
+							},
+							{
+								text: 'Communiceren met u voor verschillende doeleinden, met inbegrip van maar niet beperkt tot u op de hoogte houden van eventuele updates met betrekking tot de diensten die worden aangeboden op het Headout-platform;',
+							},
+							{
+								text: 'Alle wijzigingen die op het Headout-platform worden aangebracht;',
+							},
+							{ text: 'Voor klantenservice-doeleinden;' },
+							{
+								text: 'Voor het zoeken naar beoordelingen van diensten;',
+							},
+							{ text: 'Voor enquêtedoeleinden;' },
+							{ text: 'Voor bankdoeleinden;' },
+							{
+								text: 'Voor enig ander doel om u de beste diensten te leveren.',
 							},
 							{
 								text: 'Wij delen uw gegevens met verschillende derde partijen, waaronder partijen in derde landen buiten de Verenigde Staten van Amerika, voor doeleinden zoals hieronder vermeld:',
-								subItems: [
-									{
-										text: 'Met Service Providers: Wij kunnen Persoonsgegevens van Gebruikers delen met Service Providers om Gebruikers bepaalde producten, diensten of promoties aan te bieden.',
-									},
-									{
-										text: 'Met Third Party Vendors: Wij kunnen uw Persoonsgegevens delen met Third Party Vendors om het gebruik van onze dienst te controleren en te analyseren, om contact met u op te nemen of om de juiste actie te ondernemen die nodig is om u onze diensten te leveren.',
-									},
-									{
-										text: 'Met gelieerde bedrijven: Wij kunnen uw Persoonsgegevens delen met aan ons gelieerde bedrijven, in welk geval wij van die bedrijven zullen eisen dat zij dit Privacybeleid naleven. Gelieerde ondernemingen omvatten ons moederbedrijf en alle andere dochterondernemingen, joint venture-partners of andere ondernemingen waarover wij zeggenschap hebben of waarover wij gezamenlijk zeggenschap hebben. Ter referentie, de lijst van onze dochterondernemingen waarmee we uw Persoonsgegevens kunnen delen als onderdeel van onze activiteiten zijn:',
-										bulletPoints: [
-											'Tourlandish Online Ventures Private Limited',
-											'Headout Europe GmbH',
-											'Headout Events Tickets LLC',
-											'Headout UK Limited',
-										],
-									},
-									{
-										text: 'Met betalingspartners: voor het afsluiten van de diensten aangeboden via het Headout-platform wordt u gevraagd om een betaling te doen of uw financiële gegevens met ons te delen, zoals bankrekening-/kaartgegevens. Wij verwerken de relevante Persoonsgegevens die nodig zijn in elk geval afhankelijk van de diensten die worden gebruikt op het Headout-platform. Evenzo worden sommige van uw Persoonsgegevens verwerkt door partijen die helpen bij het verwerken van de betaling, inclusief maar niet beperkt tot betalingsgateways, bankpartners of andere derden die bij een dergelijk proces betrokken kunnen zijn.',
-									},
-									{
-										text: 'Met een bedrijf: wij kunnen uw Persoonsegevens delen met of transfereren naar een bedrijf in verband met, of tijdens onderhandelingen over, een fusie, verkoop van bedrijfsactiva, financiering of overname van ons bedrijf of een deel daarvan aan een ander bedrijf.',
-									},
-									{
-										text: "Met andere Gebruikers: wanneer de Gebruiker Persoonsgegevens deelt of anderszins in het openbaar communiceert met andere Gebruikers op het Platform of andere platforms van derden/social media, kan dergelijke informatie door alle Gebruikers worden bekeken en publiekelijk worden verspreid. Als de Gebruiker communiceert met andere Gebruikers of zich op een platform van derden of een socialmedia-platform registreert, kunnen de contacten van de Gebruiker op het socialmedia-platform of platform van derden de naam, foto's en beschrijving van activiteit van de Gebruiker mogelijk zien.",
-									},
-									{
-										text: "Afgezien van de scenario's die hierboven worden opgesomd, kunnen uw Persoonsgegevens indien nodig verder openbaar worden gemaakt:",
-										bulletPoints: [
-											'Door de wet, door een gerechtelijk bevel, door een handhavingsinstantie of in verband met wettelijke doeleinden;',
-											'Voor audit- en nalevingsdoeleinden;',
-											'Voor elk ander doel dat in het grotere belang is van u als Gebruiker.',
-										],
-									},
-								],
 							},
 							{
-								text: 'Sommige derden/vendors kunnen ervoor kiezen om sommige van uw persoonsgegevens te bewaren. Echter, dat is voor beperkte doeleinden om u te voorzien van diensten in overeenstemming met dit Beleid of enige andere voorwaarden die van toepassing kunnen zijn op u door middel van afzonderlijke regelingen met u overeengekomen door Headout. Houd er rekening mee dat deze derde partijen/vendors ons hebben laten weten dat zij voldoen aan de respectieve privacywetten en een gedetailleerd privacybeleid hebben. Als u meer wilt weten over deze derde partijen/vendors, kunt u een verzoek indienen door te schrijven naar privacy@headout.com. Wij zullen proberen dergelijke verzoeken op de best mogelijke manier te behandelen.',
+								text: 'Met Service Providers: Wij kunnen Persoonsgegevens van Gebruikers delen met Service Providers om Gebruikers bepaalde producten, diensten of promoties aan te bieden.',
+							},
+							{
+								text: 'Met Third Party Vendors: Wij kunnen uw Persoonsgegevens delen met Third Party Vendors om het gebruik van onze dienst te controleren en te analyseren, om contact met u op te nemen of om de juiste actie te ondernemen die nodig is om u onze diensten te leveren.',
+							},
+							{
+								text: 'Met gelieerde bedrijven: Wij kunnen Je Persoonsgegevens delen met aan ons gelieerde bedrijven, in welk geval Wij van die bedrijven zullen eisen dat zij dit Privacybeleid naleven. Gelieerde ondernemingen omvatten ons moederbedrijf en alle andere dochterondernemingen, joint venture-partners of andere ondernemingen waarover wij zeggenschap hebben of waarover wij gezamenlijk zeggenschap hebben. Ter referentie, de lijst van onze dochterondernemingen waarmee we uw Persoonsgegevens kunnen delen als onderdeel van onze activiteiten zijn:',
+							},
+							{
+								text: 'Tourlandish Online Ventures Private Limited',
+							},
+							{ text: 'Headout Europe GmbH' },
+							{ text: 'Headout Events Tickets LLC' },
+							{ text: 'Headout UK Limited' },
+							{
+								text: 'Met betalingspartners: voor het afsluiten van de diensten aangeboden via het Headout-platform wordt u gevraagd om een betaling te doen of uw financiële gegevens met ons te delen, zoals bankrekening-/kaartgegevens.  Wij verwerken de relevante Persoonsgegevens die nodig zijn in elk geval afhankelijk van de diensten die worden gebruikt op het Headout-platform. Evenzo worden sommige van uw Persoonsgegevens verwerkt door partijen die helpen bij het verwerken van de betaling, inclusief maar niet beperkt tot betalingsgateways, bankpartners of andere derden die bij een dergelijk proces betrokken kunnen zijn.',
+							},
+							{
+								text: 'Met een bedrijf: Wij kunnen Je Persoonlijke Gegevens delen met of transfereren naar een bedrijf in verband met, of tijdens onderhandelingen over, een fusie, verkoop van bedrijfsactiva, financiering of overname van ons bedrijf of een deel daarvan aan een ander bedrijf.',
+							},
+							{
+								text: "Met andere Gebruikers:  wanneer de Gebruiker Persoonsgegevens deelt of anderszins in het openbaar communiceert met andere Gebruikers op het Platform of andere platforms van derden/social media, kan dergelijke informatie door alle Gebruikers worden bekeken en publiekelijk worden verspreid. Indien de gebruiker communiceert met andere gebruikers of zich registreert via platforms van derden/sociale media, kunnen de contacten van de gebruiker op de platforms van derden/sociale media de naam, het Profiel, de foto's en de beschrijving van de activiteiten van de gebruiker zien.",
+							},
+							{
+								text: "Afgezien van de scenario's die hierboven worden opgesomd, kunnen uw Persoonsgegevens indien nodig verder openbaar worden gemaakt:",
+							},
+							{
+								text: 'Door de wet, door een gerechtelijk bevel, door een handhavingsinstantie of in verband met wettelijke doeleinden;',
+							},
+							{ text: 'Voor audit- en nalevingsdoeleinden;' },
+							{
+								text: 'Voor elk ander doel dat in het grotere belang is van u als Gebruiker.',
+							},
+							{
+								text: 'Sommige derden/vendors kunnen ervoor kiezen om sommige van uw persoonsgegevens te bewaren. Echter, dat is voor beperkte doeleinden om u te voorzien van diensten in overeenstemming met dit Beleid of enige andere voorwaarden die van toepassing kunnen zijn op u door middel van afzonderlijke regelingen met u overeengekomen door Headout. Houd er rekening mee dat deze derde partijen/vendors ons hebben laten weten dat zij voldoen aan de respectieve privacywetten en een gedetailleerd privacybeleid hebben. Als Je meer wilt weten over deze derde partijen/verkopers kun Je een verzoek indienen door te schrijven op privacy@headout.com . Wij zullen proberen dergelijke verzoeken op de best mogelijke manier te behandelen.',
 							},
 						],
 					},
 				],
 			},
+
 			{
-				title: 'Door Gebruikers gegenereerde inhoud en socialmedia-platforms',
+				title: 'Door Gebruikers gegenereerde inhoud en socialmedia-platforms:',
 				content: [
 					{
 						type: 'list',
 						items: [
 							{
-								text: 'Alle inhoud die is geüpload, ingediend en/of gepost door Gebruikers, inclusief maar niet beperkt tot beoordelingen, reviews, chats of discussies op het Platform of enig ander socialmedia-platform wordt collectief aangeduid als "Gebruikersinhoud". De Gebruiker is als enige verantwoordelijk voor de authenticiteit en juistheid van alle Gebruikersinhoud.',
+								text: 'Alle inhoud die is geüpload, ingediend en/of gepost door Gebruikers, inclusief maar niet beperkt tot beoordelingen, Beoordelingen, chats of discussies op het Platform of enig ander social media platform wordt collectief aangeduid als "Gebruikersinhoud". De gebruiker is als enige verantwoordelijk voor de authenticiteit en juistheid van alle Gebruikersinhoud.',
 							},
 							{
 								text: 'Gebruikersinhoud die door een Gebruiker is geplaatst, is zichtbaar voor de andere Gebruikers die toegang hebben tot het Platform of het sociale mediaplatform waar deze Gebruikersinhoud is geplaatst. De Gebruiker stemt ermee in geen bezwaar te hebben met betrekking tot hetzelfde.',
@@ -2935,6 +3038,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
+
 			{
 				title: 'Gegevens verzamelen van kinderen',
 				content: [
@@ -2942,12 +3046,13 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 						type: 'list',
 						items: [
 							{
-								text: "Volgens onze Gebruiksvoorwaarden stellen wij voor dat enkel een meerderjarig persoon de boeking op het Platform maakt. Er kunnen zich echter bepaalde scenario's voordoen waarbij een boeking voor kinderen wordt gemaakt door een persoon die meerderjarig is. Voor dergelijke scenario's willen wij verklaren dat bij wij bij Headout waarde hechten aan de privacy van iedereen, met inbegrip van kinderen. Als wij Persoonsgegevens van een kind/minderjarige ontvangen, zorgen wij ervoor dat dergelijke gegevens rechtmatig worden verwerkt en voor zover toestemming voor de verwerking van dergelijke gegevens is ontvangen van een meerderjarig persoon. Indien Headout verneemt dat de Gebruiker minderjarig is of beneden de wettelijke leeftijd om toestemming te geven in de betrokken jurisdictie, behoudt Headout zich het recht voor om alle diensten aan deze Gebruiker/dit Account te beëindigen zonder voorafgaande kennisgeving.",
+								text: "Volgens onze Gebruiksvoorwaarden stellen wij voor dat enkel een meerderjarig persoon de boeking op het Platform maakt. Er kunnen zich echter bepaalde scenario's voordoen waarbij een boeking voor kinderen wordt gemaakt door een persoon die meerderjarig is. Voor dergelijke scenario's  willen wij verklaren dat bij wij bij Headout waarde hechten aan de privacy van iedereen, met inbegrip van kinderen. Als wij Persoonsgegevens van een kind/minderjarige ontvangen, zorgen wij ervoor dat dergelijke gegevens rechtmatig worden verwerkt en voor zover toestemming voor de verwerking van dergelijke gegevens is ontvangen van een meerderjarig persoon. Indien Headout verneemt dat de Gebruiker minderjarig is of beneden de wettelijke leeftijd om toestemming te geven in de betrokken jurisdictie, behoudt Headout zich het recht voor om alle diensten aan deze Gebruiker/dit Account te beëindigen zonder voorafgaande kennisgeving.",
 							},
 						],
 					},
 				],
 			},
+
 			{
 				title: 'Hoe lang bewaren we uw Persoonsgegevens?',
 				content: [
@@ -2956,32 +3061,38 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 						items: [
 							{
 								text: 'Uw Persoonsgegevens worden op onze servers bewaard gedurende de periode die nodig is voor het doel waarvoor deze gegevens zijn verzameld. Wij kunnen uw Persoonsgegevens echter voor een langere periode bewaren, indien de wet dit vereist. Hier vindt u een schema voor het bewaren van gegevens waarin de bewaarperiode voor elke categorie van informatie die van u wordt verzameld verder wordt uitgelegd:',
-								tableData: {
-									headers: ['Informatie', 'Bewaarperiode'],
-									rows: [
-										[
-											'Boekingsgegevens, incheckgegevens, gegevens speciale verzoeken',
-											'Zolang de Gebruiker klant blijft',
-										],
-										[
-											'Contactgegevens van Gebruiker',
-											'Zolang de Gebruiker klant blijft',
-										],
-										[
-											'Betalingsinformatie',
-											'Zolang het nodig is om de transactie/boeking, inclusief eventuele vragen te verwerken.',
-										],
-										[
-											'Systeemlogboeken',
-											'10 jaar of zoveel langer als nodig is',
-										],
-										[
-											'Informatie met betrekking tot Supply Partners of andere derden die commercieel met ons hebben gehandeld',
-											'Afloop van het contract of voor een periode van 7 jaar, afhankelijk van welke periode later valt.',
-										],
-									],
-								},
 							},
+						],
+					},
+					{
+						type: 'table',
+						header: ['Informatie', 'Bewaarperiode'],
+						rows: [
+							[
+								'Boekingsgegevens, check-in gegevens, gegevens over speciale verzoeken',
+								'Zolang de Gebruiker klant blijft',
+							],
+							[
+								'Contactgegevens van Gebruiker',
+								'Zolang de Gebruiker klant blijft',
+							],
+							[
+								'Betalingsinformatie',
+								'Zo lang als nodig is om de transactie/boeking te verwerken, inclusief eventuele vragen.',
+							],
+							[
+								'Systeemlogboeken',
+								'10 jaar of zoveel langer als nodig is',
+							],
+							[
+								'Informatie met betrekking tot Supply Partners of andere derden die commercieel met ons hebben gehandeld',
+								'Afloop van het contract of voor een periode van 7 jaar, afhankelijk van welke periode later valt.',
+							],
+						],
+					},
+					{
+						type: 'list',
+						items: [
 							{
 								text: 'De Bewaarperiode kan variëren indien u uw rechten uitoefent zoals bepaald in artikel 12 hieronder.',
 							},
@@ -2995,6 +3106,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
+
 			{
 				title: 'Hoe beschermen we uw persoonsgegevens?',
 				content: [
@@ -3008,6 +3120,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
+
 			{
 				title: 'Waar slaan we uw Persoonsgegevens op?',
 				content: [
@@ -3021,6 +3134,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
+
 			{
 				title: 'Uw rechten met betrekking tot uw Persoonsgegevens',
 				content: [
@@ -3028,61 +3142,39 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 						type: 'list',
 						items: [
 							{
-								text: 'Als u een privacyverzoek heeft, zoals het inzien of verwijderen van uw gegevens, neem dan contact met ons op via privacy@headout.com. Wij zullen uw verzoek behandelen en binnen de toepasselijke wettelijke termijn reageren. U kunt ook een kopie aanvragen van de informatie die wij over u bewaren door een e-mail te sturen naar hetzelfde adres. Voor klachten over de verwerking van uw Persoonsgegevens kunt u contact met ons opnemen via hetzelfde e-mailadres. Als u vragen of opmerkingen hebt die de aandacht van onze functionaris voor gegevensbescherming (DPO) vereisen, kunt u uw verzoek richten aan dpo@headout.com. Onze DPO zal u dan verder helpen. Bij het behandelen van een van deze verzoeken zoals hierboven beschreven, hebben wij het recht om de identiteit van de verzoeker te controleren om er zeker van te zijn dat hij/zij de persoon is die gerechtigd is om het verzoek in te dienen. In geval van klachten/geschillen heeft u het recht om contact op te nemen met de toezichthoudende autoriteit van uw keuze.',
+								text: 'Als u een privacyverzoek heeft, zoals het inzien of verwijderen van uw gegevens, neem dan contact met ons op via privacy@headout.com. Wij zullen uw verzoek behandelen en binnen de toepasselijke wettelijke termijn reageren. U kunt ook een kopie aanvragen van de informatie die wij over u bewaren door een e-mail te sturen naar hetzelfde adres. Voor klachten over de verwerking van uw Persoonsgegevens kunt u contact met ons opnemen via hetzelfde e-mailadres. Als u vragen of opmerkingen hebt die de aandacht van onze functionaris voor gegevensbescherming (DPO) vereisen, kunt u uw verzoek richten aan dpo@headout.com. Onze DPO zal u dan verder helpen.  Bij het behandelen van een van deze verzoeken zoals hierboven beschreven, hebben wij het recht om de identiteit van de verzoeker te controleren om er zeker van te zijn dat hij/zij de persoon is die gerechtigd is om het verzoek in te dienen. In geval van klachten/geschillen hebt Je het recht om contact op te nemen met de toezichthoudende autoriteit van Je keuze.',
 							},
 							{
 								text: 'Bovendien beschikt u, volgens de wet, over de onderstaande rechten. Om deze rechten uit te oefenen, kunt u een verzoek indienen door ons te schrijven op privacy@headout.com:',
-								subItems: [
-									{
-										text: 'Recht op toegang tot informatie',
-										bulletPoints: [
-											'U heeft het recht om te allen tijde een volledig overzicht op te vragen van de Persoonsgegevens die wij over u bewaren.',
-										],
-									},
-									{
-										text: 'Recht om onjuiste gegevens te corrigeren',
-										bulletPoints: [
-											'Als u van mening bent dat Persoonsgegevens die wij over u bewaren onjuist of onvolledig zijn, kunt u verzoeken om deze onmiddellijk te corrigeren.',
-										],
-									},
-									{
-										text: 'Recht op wissen',
-										bulletPoints: [
-											'U heeft het recht om ons te vragen uw Persoonsgegevens te wissen wanneer deze niet langer nodig zijn voor het oorspronkelijke doel, onrechtmatig zijn verwerkt, of wanneer er een toepasselijke wettelijke vereiste voor wissen bestaat.',
-										],
-									},
-									{
-										text: 'Recht op beperking van de verwerking',
-										bulletPoints: [
-											'U kunt verzoeken dat we de manier waarop we uw Persoonsgegevens verwerken beperken onder de voorwaarden die in de relevante wetgeving zijn vastgelegd. Dit recht kan bijvoorbeeld worden ingeroepen als u de juistheid van uw gegevens betwist of als u deze gegevens uitsluitend nodig hebt voor het vaststellen, uitoefenen of verdedigen van juridische claims.',
-										],
-									},
-									{
-										text: 'Recht op gegevensoverdraagbaarheid',
-										bulletPoints: [
-											'U heeft het recht om de Persoonsgegevens die u aan ons verstrekt heeft te ontvangen in een gestructureerd, algemeen gebruikt, machineleesbaar formaat, zodat u deze gegevens aan een andere dienstverlener kunt overdragen.',
-										],
-									},
-									{
-										text: 'Recht op bezwaar',
-										bulletPoints: [
-											'U kunt te allen tijde en op gronden die specifiek zijn voor uw situatie bezwaar maken tegen de verwerking van uw Persoonsgegevens. In dergelijke gevallen zullen wij de verwerking van uw gegevens stopzetten, tenzij we dwingende legitieme redenen kunnen aantonen voor het voortgezette gebruik ervan of dat het noodzakelijk is voor de uitoefening of verdediging van rechtsvorderingen.',
-										],
-									},
-									{
-										text: 'Recht om toestemming in te trekken',
-										bulletPoints: [
-											'U heeft het recht om elke toestemming die u eerder hebt gegeven voor de verwerking van uw Persoonsgegevens op elk moment in te trekken.',
-										],
-									},
-								],
+							},
+							{
+								text: 'Recht op toegang tot informatie - U hebt het recht om op elk moment een volledig overzicht op te vragen van de persoonlijke gegevens die wij over u bewaren.',
+							},
+							{
+								text: 'Recht op correctie van onjuiste gegevens - Indien u van mening bent dat de persoonlijke gegevens die wij over u bewaren onjuist of onvolledig zijn, kunt u verzoeken om onmiddellijke correctie.',
+							},
+							{
+								text: 'Recht op verwijdering - U hebt het recht om ons te verzoeken uw persoonsgegevens te verwijderen wanneer deze niet langer nodig zijn voor het oorspronkelijke doel, onrechtmatig zijn verwerkt of wanneer er een toepasselijke wettelijke vereiste voor verwijdering bestaat.',
+							},
+							{
+								text: 'Recht op beperking van de verwerking - U kunt ons verzoeken om de verwerking van uw persoonsgegevens te beperken onder de voorwaarden die zijn vastgelegd in de relevante wetgeving. Dit recht kan bijvoorbeeld worden ingeroepen als u de juistheid van uw gegevens betwist of als u deze gegevens uitsluitend nodig hebt voor het vaststellen, uitoefenen of verdedigen van juridische claims.',
+							},
+							{
+								text: 'Recht op gegevensoverdraagbaarheid - U hebt het recht om de persoonlijke gegevens die u aan ons hebt verstrekt te ontvangen in een gestructureerd, gangbaar en machinaal leesbaar formaat, zodat u deze gegevens kunt overdragen aan een andere dienstverlener.',
+							},
+							{
+								text: 'Recht van bezwaar - U kunt te allen tijde en op gronden die specifiek zijn voor uw situatie bezwaar maken tegen de verwerking van uw persoonsgegevens. In dergelijke gevallen zullen wij de verwerking van uw gegevens stopzetten, tenzij wij dwingende legitieme redenen kunnen aantonen voor het voortgezette gebruik ervan of dat dit noodzakelijk is voor de uitoefening of verdediging van rechtsvorderingen.',
+							},
+							{
+								text: 'Recht om toestemming in te trekken - U hebt het recht om elke toestemming die u eerder hebt gegeven voor de verwerking van uw persoonlijke gegevens op elk moment in te trekken.',
 							},
 						],
 					},
 				],
 			},
+
 			{
-				title: 'Interpretatie van het Privacybeleid en wijzigingen daarin',
+				title: 'Interpretatie van het privacybeleid en wijzigingen daarin',
 				content: [
 					{
 						type: 'list',

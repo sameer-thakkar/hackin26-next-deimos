@@ -5,10 +5,13 @@ import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
 
-import type { TermsOfUseElementsProps } from './termsOfUsePage';
 import { StyledTermsList, StyledTermsSectionTitle } from './termsOfUsePage';
 
-const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
+type TTermsOfUseElementsProps = {
+	onMountDispatch?: (...args: any[]) => any;
+};
+
+const TermsOfUseElements = (props: TTermsOfUseElementsProps) => {
 	useEffect(() => {
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		props.onMountDispatch();

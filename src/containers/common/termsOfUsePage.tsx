@@ -1,16 +1,12 @@
-import { useEffect } from 'react';
-import { connect } from 'react-redux';
+import React from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { Link } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
 
 import { getBaseUrl } from 'Utils/urlUtils';
 
-import { changePage } from 'Actions/page';
-
-import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 export type Section = {
 	title: string;
@@ -24,7 +20,13 @@ export type TermsContent = {
 };
 
 export type TermsOfUseElementsProps = {
-	onMountDispatch?: (...args: any[]) => any;
+	title: string;
+	introduction: string;
+	lastUpdated: string;
+	lastUpdatedLabel: string;
+	sections: Section[];
+	linkText: string;
+	linkUrl: string;
 };
 
 const PageWrapper = styled.div`
@@ -99,83 +101,76 @@ export const StyledTermsSectionTitle = styled.div`
 	margin-bottom: 0.45rem;
 `;
 
-const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
-	useEffect(() => {
-		props.onMountDispatch?.();
-	}, [props]);
+const TermsOfUsePage = ({
+	title,
+	lastUpdated,
+	lastUpdatedLabel,
+	introduction,
+	sections,
+	linkText,
+	linkUrl,
+}: TermsOfUseElementsProps) => (
+	<PageWrapper className='core-column-container core-content-container-pad core-container-content-pad-mobile terms-page'>
+		<h1 className='compliance-page-heading-1'>{title}</h1>
+		<p>
+			<b>{lastUpdatedLabel}:</b> {lastUpdated}
+		</p>
 
-	return (
-		<PageWrapper className='core-column-container core-content-container-pad core-container-content-pad-mobile terms-page'>
-			<h1 className='compliance-page-heading-1'>
-				{strings.TERMS_OF_USE_CONTENT.title}
-			</h1>
-			<p>
-				<b>{strings.LAST_UPDATED}:</b>{' '}
-				{strings.TERMS_OF_USE_CONTENT.lastUpdated}
-			</p>
+		<p>{introduction}</p>
 
-			<p>{strings.TERMS_OF_USE_CONTENT.introduction}</p>
+		<StyledTermsList>
+			{sections.map((section: Section, sectionIndex: number) => (
+				<li key={section.title}>
+					<StyledTermsSectionTitle>
+						{section.title}
+					</StyledTermsSectionTitle>
 
-			<StyledTermsList>
-				{strings.TERMS_OF_USE_CONTENT.sections.map(
-					(section: Section, sectionIndex: number) => (
-						<li key={section.title}>
-							<StyledTermsSectionTitle>
-								{section.title}
-							</StyledTermsSectionTitle>
-
-							<ol>
-								{section.items.map((item, itemIndex) => (
-									<li key={`${sectionIndex}-${itemIndex}`}>
-										{typeof item === 'string' ? (
-											item
-										) : (
-											<>
-												{item.text}
-												<ol>
-													{item.subItems.map(
-														(
-															subItem: string,
-															subIndex: number,
-														) => (
-															<li
-																key={`${sectionIndex}-${itemIndex}-${subIndex}`}
-															>
-																{subItem}
-															</li>
-														),
-													)}
-												</ol>
-											</>
-										)}
-									</li>
-								))}
-							</ol>
-						</li>
-					),
-				)}
-			</StyledTermsList>
-		</PageWrapper>
-	);
-};
-
-const mapDispatchToProps = (dispatch: any) => ({
-	onMountDispatch() {
-		dispatch(changePage(PAGE_TYPE.TERMS_OF_USE));
-	},
-});
+					<ol>
+						{section.items.map((item, itemIndex) => (
+							<li key={`${sectionIndex}-${itemIndex}`}>
+								{typeof item === 'string' ? (
+									item
+								) : (
+									<>
+										{item.text}
+										<ol>
+											{item.subItems.map(
+												(
+													subItem: string,
+													subIndex: number,
+												) => (
+													<li
+														key={`${sectionIndex}-${itemIndex}-${subIndex}`}
+													>
+														{subItem}
+													</li>
+												),
+											)}
+										</ol>
+									</>
+								)}
+							</li>
+						))}
+					</ol>
+				</li>
+			))}
+		</StyledTermsList>
+		<Link
+			as='anchor'
+			text={linkText}
+			href={linkUrl}
+			size='regular'
+			linkType='linkblue'
+			heavy
+		/>
+	</PageWrapper>
+);
 
 const getTitle = () => 'Terms of Use';
 
 const getCanonicalUrl = () => `${getBaseUrl()}/terms-of-use`;
 
 const isNoIndex = () => false;
-
-const connectTermsOfUsePage = connect(null, mapDispatchToProps);
-
-const createTermsOfUsePage = (comp: any) => connectTermsOfUsePage(comp);
-
-const TermsOfUsePage = createTermsOfUsePage(TermsOfUseElements);
 
 TermsOfUsePage.getTitle = getTitle;
 

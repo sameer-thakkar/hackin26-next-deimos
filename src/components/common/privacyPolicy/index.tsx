@@ -1,9 +1,6 @@
 import React from 'react';
 
-import HelmetUtilities from 'Utils/helmetUtils';
-import { getBaseUrl } from 'Utils/urlUtils';
-
-import { strings } from 'Constants/strings';
+import { Link } from '@headout/eevee';
 
 import {
 	pageHeading,
@@ -16,10 +13,6 @@ import {
 	tableRowStyles,
 	tableStyles,
 } from './styles';
-
-export const title = 'Privacy Policy';
-export const canonicalUrl = `${getBaseUrl()}/privacy-policy/`;
-export const isIndexed = true;
 
 export interface ContentItem {
 	text: string;
@@ -45,13 +38,23 @@ export interface PrivacyPolicySection {
 	}>;
 }
 
-export interface PrivacyPolicyData {
-	lastUpdated: string;
+interface PrivacyPolicyProps {
 	title: string;
+	lastUpdated: string;
+	lastUpdatedLabel: string;
 	sections: PrivacyPolicySection[];
+	linkText: string;
+	linkUrl: string;
 }
 
-export const PrivacyPolicy = () => {
+const PrivacyPolicy = ({
+	lastUpdated,
+	lastUpdatedLabel,
+	title,
+	sections,
+	linkText,
+	linkUrl,
+}: PrivacyPolicyProps) => {
 	const renderTable = (tableData: {
 		headers: string[];
 		rows: Array<string[]>;
@@ -177,50 +180,38 @@ export const PrivacyPolicy = () => {
 	};
 
 	return (
-		<>
-			<HelmetUtilities
-				// @ts-expect-error TS(2322): Type '{ isNoIndex: boolean; title: string; canonic... Remove this comment to see the full error message
-				isNoIndex={!isIndexed}
-				title={title}
-				canonicalUrl={canonicalUrl}
+		<div className='core-column-container core-content-container-pad core-container-content-pad-mobile privacy-page'>
+			<h1
+				data-qa-marker={'privacy-policy-heading'}
+				className={pageHeading}
+			>
+				{title}
+			</h1>
+			<p>
+				<b>{lastUpdatedLabel}:</b> {lastUpdated}
+			</p>
+			<ol
+				className={policyList}
+				data-qa-marker={'privacy-policy-content'}
+			>
+				{sections.map((section, sectionIndex) => (
+					<li key={sectionIndex} className={policySectionStyles}>
+						<h2 className={sectionHeading}>{section.title}</h2>
+						{section.content.map((contentBlock, contentIndex) =>
+							renderContentBlock(contentBlock, contentIndex),
+						)}
+					</li>
+				))}
+			</ol>
+			<Link
+				as='anchor'
+				text={linkText}
+				href={linkUrl}
+				size='regular'
+				linkType='linkblue'
+				heavy
 			/>
-			<div className='core-column-container core-content-container-pad core-container-content-pad-mobile privacy-page'>
-				<h1
-					data-qa-marker={'privacy-policy-heading'}
-					className={pageHeading}
-				>
-					{strings.PRIVACY_POLICY_CONTENT.title}
-				</h1>
-				<p>
-					<b>{strings.LAST_UPDATED}:</b>{' '}
-					{strings.PRIVACY_POLICY_CONTENT.lastUpdated}
-				</p>
-				<ol
-					className={policyList}
-					data-qa-marker={'privacy-policy-content'}
-				>
-					{strings.PRIVACY_POLICY_CONTENT.sections.map(
-						(section, sectionIndex) => (
-							<li
-								key={sectionIndex}
-								className={policySectionStyles}
-							>
-								<h2 className={sectionHeading}>
-									{section.title}
-								</h2>
-								{section.content.map(
-									(contentBlock, contentIndex) =>
-										renderContentBlock(
-											contentBlock,
-											contentIndex,
-										),
-								)}
-							</li>
-						),
-					)}
-				</ol>
-			</div>
-		</>
+		</div>
 	);
 };
 

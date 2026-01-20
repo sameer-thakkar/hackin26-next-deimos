@@ -5,11 +5,19 @@ import TermsOfUsePage from 'Containers/common/termsOfUsePage';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 
+import { changePage } from 'Actions/page';
+
+import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 const getTitle = () => 'Terms of Use';
 const getCanonicalUrl = () => `${getBaseUrl()}/terms-of-use/`;
-const isNoIndex = () => false;
+const PRIOR_TERMS_OF_USE_PAGE_URL = '/prior-terms-of-use/';
 
+const isNoIndex = () => false;
 const TermsOfUseElements = () => {
+	const { lastUpdated, title, sections, introduction, linkText } =
+		strings.TERMS_OF_USE_CONTENT;
 	return (
 		<React.Fragment>
 			<HelmetUtilities
@@ -18,9 +26,22 @@ const TermsOfUseElements = () => {
 				title={getTitle()}
 				canonicalUrl={getCanonicalUrl()}
 			/>
-			<TermsOfUsePage />
+			<TermsOfUsePage
+				title={title}
+				lastUpdated={lastUpdated}
+				lastUpdatedLabel={strings.LAST_UPDATED}
+				sections={sections}
+				introduction={introduction}
+				linkText={linkText}
+				linkUrl={PRIOR_TERMS_OF_USE_PAGE_URL}
+			/>
 		</React.Fragment>
 	);
+};
+
+TermsOfUseElements.getInitialProps = async ({ store }: any) => {
+	await store.dispatch(changePage(PAGE_TYPE.TERMS_OF_USE));
+	return {};
 };
 
 export default TermsOfUseElements;
