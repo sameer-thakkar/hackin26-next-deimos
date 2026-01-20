@@ -129,9 +129,7 @@ const StyledMobileHeader = styled.header<{
 			$currentPage === PAGE_TYPE.MANAGE_BOOKING
 				? `100`
 				: `100001`};
-		padding: 0
-			${({ $currentPage }) =>
-				$currentPage === PAGE_TYPE.COLLECTION ? 1 : 1.5}rem;
+		padding: 0 ${token('spacing.space.16')};
 		outline-color: ${({ $isAtTop, $transparentBg }) =>
 			$isAtTop || $transparentBg ? 'transparent' : colors.GREY.EB};
 		outline-width: ${({ $isAtTop, $transparentBg }) =>

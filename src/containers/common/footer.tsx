@@ -13,6 +13,7 @@ import Help from '@headout/onix/web/ui/stroke/Help';
 import Mail from '@headout/onix/web/ui/stroke/Mail';
 import Phone from '@headout/onix/web/ui/stroke/Phone';
 import { css } from '@headout/pixie/css';
+import { token } from '@headout/pixie/tokens';
 
 import AcceptedMethods from 'Containers/common/acceptedPayments';
 import Logo from 'Containers/common/logo';
@@ -42,8 +43,6 @@ import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
-	isCityPageUrl,
-	isCollectionUrl,
 } from 'Utils/urlUtils';
 import { openZendeskChatWidget } from 'Utils/zenchatUtils';
 
@@ -122,12 +121,9 @@ const FooterBottom = styled.div<{
 
 	@media (max-width: ${breakpoint}px) {
 		grid-area: bottom;
-		padding: 0 1.5rem 3.75rem;
+		padding: 0 ${token('spacing.space.16')} 3.75rem;
 		display: flex;
 		flex-direction: column-reverse;
-		&.revamped-footer {
-			padding: 0 1rem 3.75rem;
-		}
 	}
 `;
 
@@ -155,7 +151,7 @@ const FooterBottomLinks = styled.div<{
 	@media (min-width: ${breakpoint}px) {
 		display: flex;
 		grid-auto-flow: row;
-		column-gap: 1rem;
+		column-gap: ${token('spacing.space.16')};
 		justify-content: space-between;
 		flex-direction: row-reverse;
 	}
@@ -215,15 +211,13 @@ const FooterHeader = styled.div`
 	@media (min-width: ${breakpoint}px) {
 		max-width: 77rem;
 		justify-items: flex-start;
-		padding: 4rem 1rem 2.5rem;
+		padding: ${token('spacing.space.64')} ${token('spacing.space.16')}
+			${token('spacing.space.40')};
 	}
 
 	@media (max-width: ${breakpoint}px) {
-		padding: 2.875rem 1.5rem;
+		padding: 2.875rem ${token('spacing.space.16')};
 		justify-items: flex-start;
-		&.revamped-footer {
-			padding: 2.875rem 1rem;
-		}
 	}
 
 	&& > logo {
@@ -232,15 +226,12 @@ const FooterHeader = styled.div`
 	}
 `;
 
-const FooterContent = styled.div<{ $isCollectionPage?: boolean }>`
+const FooterContent = styled.div`
 	display: grid;
 	margin: auto;
 	grid-auto-rows: auto;
-	padding: 0 ${({ $isCollectionPage }) => ($isCollectionPage ? 1 : 1.5)}rem;
+	padding: 0 ${token('spacing.space.16')};
 	width: 100%;
-	&.revamped-footer {
-		padding: 0rem 1rem;
-	}
 	a {
 		text-decoration: none;
 		color: ${tokens.colors.GRAY.G3};
@@ -354,7 +345,7 @@ type FooterLink = {
 const GlobalStyle = createGlobalStyle`
 	body ${FooterBottom} {
 		@media (max-width: ${breakpoint}px) {
-			padding-bottom: 3.75rem;
+			padding-bottom: ${token('spacing.space.80')}
 		}
 	}
 	
@@ -393,8 +384,6 @@ const FooterElements = (props: FooterElementsProps) => {
 	);
 	const hideFooterLists = !isAppTicketsPage;
 	const isMobile = !PlatformUtils.isDesktop();
-
-	const isCityPage = isCityPageUrl(location.pathname);
 
 	const copyrightText = useMemo(() => {
 		return `© 2014-${new Date().getFullYear()} Headout, 82 Nassau
@@ -567,7 +556,7 @@ const FooterElements = (props: FooterElementsProps) => {
 		>
 			<GlobalStyle />
 			<Conditional if={hideFooterLists}>
-				<FooterHeader className={isCityPage ? 'revamped-footer' : ''}>
+				<FooterHeader>
 					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; whitewash: false; }' is ... Remove this comment to see the full error message */}
 					<Logo
 						clickUrl={
@@ -579,10 +568,7 @@ const FooterElements = (props: FooterElementsProps) => {
 					/>
 				</FooterHeader>
 
-				<FooterContent
-					className={isCityPage ? 'revamped-footer' : ''}
-					$isCollectionPage={isCollectionUrl(location.pathname)}
-				>
+				<FooterContent>
 					<FooterBlock className='help-1'>
 						<FooterHeading>
 							<LSpan>
@@ -747,10 +733,7 @@ const FooterElements = (props: FooterElementsProps) => {
 					</FooterBlock>
 				</FooterContent>
 			</Conditional>
-			<FooterBottom
-				className={isCityPage ? 'revamped-footer' : ''}
-				isDarkBg={isAppTicketsPage && !isDropsPromotionPage}
-			>
+			<FooterBottom isDarkBg={isAppTicketsPage && !isDropsPromotionPage}>
 				<FooterBottomLinks
 					isDarkBg={isAppTicketsPage && !isDropsPromotionPage}
 					className='FooterBottomLinks'
