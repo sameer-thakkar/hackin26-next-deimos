@@ -47,8 +47,10 @@ class BookingsPageComponent extends React.Component<BookingsPageComponentProps> 
 
 		return (
 			<BookingsPageWrapper>
-				{/* @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'. */}
-				<MyBookingsScreen language={languageCode} />
+				<MyBookingsScreen // @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'.
+					language={languageCode}
+					serviceName='Deimos'
+				/>
 			</BookingsPageWrapper>
 		);
 	}

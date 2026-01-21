@@ -11,6 +11,7 @@ import type { TVoucherData } from 'Components/common/vouchers/voucher/interface'
 import { PageBreakHR } from 'Components/common/vouchers/voucher/styles';
 import VoucherBody from 'Components/common/vouchers/voucher/voucherBody';
 
+import { trackEvent } from 'Utils/analytics';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getVoucherData } from 'Utils/stateUtils';
 import { getVoucherBookingList } from 'Utils/voucherUtils';
@@ -50,6 +51,13 @@ export function StatelessVoucherWrapper({
 			}
 		};
 		setVoucherLanguage();
+		trackEvent({
+			eventName: 'Voucher Details Page Viewed',
+			'Voucher Status': voucherData?.status,
+			'Voucher Language': voucherData?.language,
+			'Tickets Count': voucherData?.tickets?.length,
+			'Service Name': 'Deimos',
+		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [voucherData]);
 

@@ -11,7 +11,7 @@ const Help = () => {
 	return (
 		<>
 			<SignInBanner />
-			<HelpScreen />
+			<HelpScreen serviceName='Deimos' />
 		</>
 	);
 };

@@ -8,7 +8,7 @@ const Booking = () => {
 			className='voucher-mobile-container'
 			style={{ display: 'flex', flexDirection: 'column' }}
 		>
-			<Voucher ImageViewer={ImageViewer} />
+			<Voucher ImageViewer={ImageViewer} serviceName='Deimos' />
 		</div>
 	);
 };

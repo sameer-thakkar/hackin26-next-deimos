@@ -7,7 +7,6 @@ import { COLORS } from '@headout/fresh-aer';
 
 import { getBaseUrl } from 'Utils/urlUtils';
 
-
 export type Section = {
 	title: string;
 	items: (string | { text: string; subItems: string[] })[];

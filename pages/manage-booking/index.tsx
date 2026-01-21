@@ -209,6 +209,7 @@ const ManageBookings = (props: any) => {
 							? (secureBookingId as string)
 							: undefined
 					}
+					serviceName='Deimos'
 				/>
 			</ManageBookingsWrapper>
 		</>

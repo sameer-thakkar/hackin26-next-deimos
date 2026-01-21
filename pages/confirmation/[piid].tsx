@@ -208,6 +208,7 @@ const ConfirmationPage = () => {
 					confirmationPageExperimentBucket={
 						confirmationPageExperimentBucket
 					}
+					serviceName='Deimos'
 				/>
 				{isMobile ? <WhyHeadoutStripMobile /> : null}
 			</ConfirmationPageWrapper>

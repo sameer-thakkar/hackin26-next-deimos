@@ -247,8 +247,12 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 		const activeTab = this.getActiveTab();
 		switch (activeTab) {
 			case PROFILE_PAGE_TAB.BOOKING: {
-				// @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'.
-				return <MyBookingsScreen language={languageCode} />;
+				return (
+					<MyBookingsScreen // @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'.
+						language={languageCode}
+						serviceName='Deimos'
+					/>
+				);
 			}
 			case PROFILE_PAGE_TAB.CREDITS: {
 				return (
@@ -267,8 +271,12 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 				);
 			}
 			default:
-				// @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'.
-				return <MyBookingsScreen language={languageCode} />;
+				return (
+					<MyBookingsScreen // @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'.
+						language={languageCode}
+						serviceName='Deimos'
+					/>
+				);
 		}
 	};
 
