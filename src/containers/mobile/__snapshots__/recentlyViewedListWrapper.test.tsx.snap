@@ -25,7 +25,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   -moz-letter-spacing: 0px;
   -ms-letter-spacing: 0px;
   letter-spacing: 0px;
-  border-radius: 0.125rem;
+  border-radius: 4px;
   color: #444;
   z-index: 10;
 }
@@ -201,7 +201,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   overflow: hidden;
   isolation: isolate;
   position: relative;
-  border-radius: 0.25rem;
+  border-radius: 8px;
   min-height: 11rem;
   width: 17.625rem;
   position: relative;

@@ -582,7 +582,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   width: 8.75rem;
   height: 8.75rem;
   object-fit: cover;
-  border-radius: 0.25rem;
+  border-radius: 8px;
 }
 
 .c37 {
@@ -651,7 +651,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   -moz-letter-spacing: 0px;
   -ms-letter-spacing: 0px;
   letter-spacing: 0px;
-  border-radius: 0.125rem;
+  border-radius: 4px;
   color: #444;
   z-index: 10;
 }
@@ -827,7 +827,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   overflow: hidden;
   isolation: isolate;
   position: relative;
-  border-radius: 0.25rem;
+  border-radius: 8px;
   min-height: 11rem;
   width: 17.625rem;
   position: relative;
@@ -988,7 +988,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 .c46 {
   width: 9.75rem;
   height: 13rem;
-  border-radius: 0.25rem;
+  border-radius: 8px;
   position: relative;
 }
 
@@ -996,7 +996,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 0.25rem;
+  border-radius: 8px;
 }
 
 .c47 {

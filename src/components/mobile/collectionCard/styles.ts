@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { token } from '@headout/pixie/tokens';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -23,18 +24,16 @@ export const CollectionCardContainer = styled.div`
 	flex-direction: column;
 `;
 
-export const ImageContainer = styled.div<{ $showNewCollectionCard?: boolean }>`
+export const ImageContainer = styled.div`
 	width: 9.75rem;
 	height: 13rem;
-	border-radius: ${({ $showNewCollectionCard }) =>
-		$showNewCollectionCard ? '0.5rem' : '0.25rem'};
+	border-radius: ${token('radii.radius.8')};
 	position: relative;
 	& > img {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		border-radius: ${({ $showNewCollectionCard }) =>
-			$showNewCollectionCard ? '0.5rem' : '0.25rem'};
+		border-radius: ${token('radii.radius.8')};
 	}
 `;
 

@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { token } from '@headout/pixie/tokens';
 
 import Image from 'Components/common/image';
 
@@ -23,7 +24,7 @@ const HorizontalCardWrapper = styled.div<{ $marginX?: string }>`
 		width: 8.75rem;
 		height: 8.75rem;
 		object-fit: cover;
-		border-radius: 0.25rem;
+		border-radius: ${token('radii.radius.8')};
 	}
 `;
 

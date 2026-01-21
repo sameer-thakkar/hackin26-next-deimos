@@ -4,6 +4,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { token } from '@headout/pixie/tokens';
 
 import Conditional from 'Components/common/conditional';
 
@@ -19,7 +20,7 @@ const BoosterText = styled.div`
 	background: ${colors.WHITE};
 	padding: 0.125rem 0.375rem 0.25rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-	border-radius: 0.125rem;
+	border-radius: ${token('radii.radius.4')};
 	color: ${colors.GREY['44']};
 	z-index: 10;
 `;

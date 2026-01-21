@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { token } from '@headout/pixie/tokens';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -33,13 +34,13 @@ export const CollectionCardContainer = styled.div`
 export const ImageContainer = styled.div`
 	width: 11.25rem;
 	height: 15rem;
-	border-radius: 0.25rem;
+	border-radius: ${token('radii.radius.8')};
 
 	img {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		border-radius: 0.25rem;
+		border-radius: ${token('radii.radius.8')};
 	}
 `;
 

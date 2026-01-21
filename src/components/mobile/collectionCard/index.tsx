@@ -140,10 +140,7 @@ const CollectionCard = ({
 			data-qa-marker='qaid-collection-card'
 		>
 			<CollectionCardContainer>
-				<ImageContainer
-					className={'image-container'}
-					$showNewCollectionCard={showNewCollectionCard}
-				>
+				<ImageContainer className={'image-container'}>
 					<Image
 						src={imageURL}
 						width={150}

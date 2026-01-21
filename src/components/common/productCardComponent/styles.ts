@@ -4,6 +4,7 @@ import styled, { css as styledCss } from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
+import { token } from '@headout/pixie/tokens';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -103,15 +104,7 @@ export const ProductImage = styled.div<{
 	overflow: hidden;
 	isolation: isolate;
 	position: relative;
-	border-radius: ${({ $carousel }) => ($carousel ? '0.5rem' : '0.25rem')};
-	${({ isTopPicks }) =>
-		isTopPicks &&
-		`
-        border-top-right-radius: 0.25rem;
-        border-top-left-radius: 0.25rem;
-        border-bottom-right-radius: 0;
-        border-bottom-left-radius: 0;
-    `}
+	border-radius: ${token('radii.radius.8')};
 
 	min-height: ${({ isComparisonTable }) =>
 		isComparisonTable ? '15rem' : '11rem'};
