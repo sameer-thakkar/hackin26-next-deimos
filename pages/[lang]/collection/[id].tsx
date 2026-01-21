@@ -109,7 +109,6 @@ import {
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
-	PRODUCTS_GRID_DEFAULT_COUNT,
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
 	SORT_MODE_KEY,
@@ -483,7 +482,6 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		urlSlugs: urlSlugsMutable,
 		supportedLanguages: unFormattedSupportedLanguages,
 		secondaryCities,
-		useOldDesign,
 		type: collectionType,
 	} = collectionBasicInfo;
 
@@ -497,19 +495,15 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		Number(id),
 	);
 
-	const earlyCollectionSectionsFetchPromise = () =>
+	const earlyEntertainmentCollectionSectionsFetchPromise = () =>
 		store.dispatch(
 			fetchCollectionsInfoByIdSections({
 				id,
 				params: paginationParams,
 				cityCode: paramCityCode ?? cityCode,
 				lang,
-				limit: useOldDesign
-					? NEXT_NEW_PRODUCTS_PAGINATION
-					: PRODUCTS_GRID_DEFAULT_COUNT,
-				...(useOldDesign && {
-					includeCarouselSections: true,
-				}),
+				limit: NEXT_NEW_PRODUCTS_PAGINATION,
+				includeCarouselSections: true,
 			}),
 		);
 
@@ -580,8 +574,8 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 	const pagePromisesList = [
 		...(isDayTripCollection
 			? [earlyDayTripCollectionFetchPromise()]
-			: useOldDesign
-			? [earlyCollectionSectionsFetchPromise()]
+			: isEntertainmentCollection
+			? [earlyEntertainmentCollectionSectionsFetchPromise()]
 			: [
 					earlyCollectionFetchPromise(cityCode),
 					store.dispatch(fetchCollectionById({ id, cityCode, lang })),
