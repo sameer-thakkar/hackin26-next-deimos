@@ -577,11 +577,9 @@ const ProductCardComponent = ({
 							>
 								<PriceBlock
 									listingPrice={listingPrice}
-									showSavings={true}
+									showSavings
 									showBestDiscount
-									cashback={cashback}
 									addOfferMetaData={addOfferMetaData}
-									newDiscountTag={showUpdatedProductCard}
 								/>
 							</PriceContainer>
 						</ProductContent>

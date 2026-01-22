@@ -151,11 +151,7 @@ export const ComboVariantCard = ({
 			</span>
 		</Name>
 		<Price>
-			<PriceBlock
-				listingPrice={listingPrice}
-				showSavings
-				saveStringOverride={strings.OFF_PERCENT}
-			/>
+			<PriceBlock listingPrice={listingPrice} showSavings />
 		</Price>
 		<ButtonWrapper>
 			<Button

@@ -1,6 +1,6 @@
-// @ts-ignore
 import { cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+// @ts-ignore
 import preloadAll from 'jest-next-dynamic';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import cloneDeep from 'lodash.clonedeep';

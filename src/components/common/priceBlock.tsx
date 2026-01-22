@@ -12,7 +12,6 @@ import Price from 'Components/common/price';
 import {
 	getProductDiscountString,
 	getSavingsPercent,
-	getSavingsString,
 } from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
@@ -77,15 +76,6 @@ export const SavedTag = styled.div`
 	text-align: center;
 `;
 
-export const SavedTagContainer = styled.div`
-	height: 20px;
-	margin: auto 0;
-	grid-area: saved;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-`;
-
 const StyledUnavailableTag = styled.div`
 	padding: 0.25rem 0.5rem;
 	margin-top: -0.1875rem;
@@ -106,29 +96,21 @@ type PriceBlockProps = {
 	listingPrice: any;
 	prefix?: boolean;
 	showSavings?: boolean;
-	cashback?: string | null;
-	saveStringOverride?: string;
 	noPriceFallback?: ReactNode | null;
 	addOfferMetaData?: boolean;
 	isPinnedCard?: boolean;
 	showBestDiscount?: boolean;
-	newDiscountTag?: boolean;
-	showNewLeftPointedDiscountTag?: boolean;
 };
 
 const PriceBlock = ({
 	listingPrice,
-	cashback,
 	showScratchPrice = true,
 	prefix = true,
 	showSavings = false,
-	saveStringOverride = '',
 	noPriceFallback = null,
 	addOfferMetaData = false,
 	isPinnedCard = false,
 	showBestDiscount = false,
-	newDiscountTag = false,
-	showNewLeftPointedDiscountTag = false,
 }: PriceBlockProps) => {
 	if (!listingPrice)
 		return noPriceFallback ? <>{noPriceFallback}</> : <UnavailableTag />;
@@ -146,10 +128,7 @@ const PriceBlock = ({
 		: getSavingsPercent({ originalPrice, finalPrice });
 
 	const savings = listingPrice && showSavings ? savingsPercentage : 0;
-	const savingsString =
-		newDiscountTag && !showNewLeftPointedDiscountTag
-			? getProductDiscountString(savings)
-			: getSavingsString(savings, cashback, saveStringOverride);
+	const savingsString = getProductDiscountString(savings);
 	const scratchPriceAvailable = originalPrice > finalPrice;
 	const getStyledPriceBlockInternalMarkup = () => (
 		<>
@@ -181,20 +160,7 @@ const PriceBlock = ({
 					showScratchPrice
 				}
 			>
-				{newDiscountTag ? (
-					<DiscountTag
-						discount={savingsString}
-						showNewLeftPointedDiscountTag={
-							showNewLeftPointedDiscountTag
-						}
-					/>
-				) : (
-					<SavedTagContainer>
-						<SavedTag data-qa-marker='qaid-product-card-saved-tag'>
-							{savingsString}
-						</SavedTag>
-					</SavedTagContainer>
-				)}
+				<DiscountTag discount={savingsString} />
 			</Conditional>
 		</>
 	);

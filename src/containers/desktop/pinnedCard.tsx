@@ -410,8 +410,7 @@ const PinnedCardComponent = (props: Props) => {
 						<PriceBlock
 							isPinnedCard
 							listingPrice={listingPrice}
-							showSavings={true}
-							cashback={cashback}
+							showSavings
 							showBestDiscount
 						/>
 					</PriceContainer>
