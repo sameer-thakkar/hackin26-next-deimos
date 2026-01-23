@@ -34,7 +34,7 @@ const Container = styled.div<{
 			}
 		}
 
-		button[aria-expanded='false'] {
+		> li > button[aria-expanded='false'] {
 			padding-bottom: 0;
 			transition: padding-bottom 0.3s cubic-bezier(0.6, 0, 0.4, 1);
 		}

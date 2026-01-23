@@ -2641,14 +2641,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.2 out of 5 stars based on 6,240 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -2666,11 +2669,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.2
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -2817,14 +2822,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.3 out of 5 stars based on 27,436 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -2842,11 +2850,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.3
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -3011,11 +3021,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="NEW"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <span
+                          aria-hidden="true"
                           class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                         >
                           NEW
@@ -3172,14 +3185,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.8 out of 5 stars based on 853 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -3197,11 +3213,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.8
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -3386,11 +3404,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="NEW"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <span
+                          aria-hidden="true"
                           class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                         >
                           NEW
@@ -3547,14 +3568,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.3 out of 5 stars based on 553 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -3572,11 +3596,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.3
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -3753,14 +3779,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.5 out of 5 stars based on 84 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -3778,11 +3807,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.5
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -3941,14 +3972,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.2 out of 5 stars based on 340 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -3966,11 +4000,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.2
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -4129,14 +4165,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.7 out of 5 stars based on 1,160 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -4154,11 +4193,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.7
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -4317,14 +4358,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 3.0 out of 5 stars based on 37 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -4342,11 +4386,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             3.0
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -4531,14 +4577,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.2 out of 5 stars based on 21,247 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -4556,11 +4605,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.2
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -4725,11 +4776,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="NEW"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <span
+                          aria-hidden="true"
                           class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                         >
                           NEW
@@ -4880,14 +4934,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.4 out of 5 stars based on 1,790 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -4905,11 +4962,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.4
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -5068,11 +5127,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="NEW"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <span
+                          aria-hidden="true"
                           class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                         >
                           NEW
@@ -5222,14 +5284,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.2 out of 5 stars based on 7,691 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -5247,11 +5312,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.2
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -5436,14 +5503,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.4 out of 5 stars based on 9,348 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -5461,11 +5531,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.4
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -6958,14 +7030,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.4 out of 5 stars based on 32,764 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -6983,11 +7058,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.4
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -7171,14 +7248,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.5 out of 5 stars based on 2,925 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -7196,11 +7276,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.5
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -7358,14 +7440,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.4 out of 5 stars based on 32,221 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -7383,11 +7468,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.4
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -7515,14 +7602,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.5 out of 5 stars based on 204 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -7540,11 +7630,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.5
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -7728,14 +7820,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.3 out of 5 stars based on 1,603 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -7753,11 +7848,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.3
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -7915,14 +8012,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.6 out of 5 stars based on 4,225 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -7940,11 +8040,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.6
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -8108,14 +8210,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.4 out of 5 stars based on 60 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -8133,11 +8238,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.4
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -8295,14 +8402,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.4 out of 5 stars based on 6,227 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -8320,11 +8430,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.4
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -8488,14 +8600,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.5 out of 5 stars based on 723 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -8513,11 +8628,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.5
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -8638,14 +8755,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.5 out of 5 stars based on 2,681 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -8663,11 +8783,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.5
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -8831,14 +8953,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.3 out of 5 stars based on 505 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -8856,11 +8981,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.3
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -9017,14 +9144,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.3 out of 5 stars based on 101 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -9042,11 +9172,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.3
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -9197,14 +9329,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.7 out of 5 stars based on 78,935 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -9222,11 +9357,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.7
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -9390,14 +9527,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.2 out of 5 stars based on 245 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -9415,11 +9555,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.2
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -9570,14 +9712,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.3 out of 5 stars based on 3,229 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -9595,11 +9740,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.3
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -9763,14 +9910,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.3 out of 5 stars based on 1,640 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -9788,11 +9938,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.3
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
@@ -9950,14 +10102,17 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       class="c28"
                     >
                       <div
+                        aria-label="Rating: 4.1 out of 5 stars based on 13,742 reviews"
                         class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
                         data-qa-marker="star-rating"
                         data-testid="star-rating"
+                        role="img"
                       >
                         <div
                           class="d_flex flex_row items_center gap_space.2 shrink_0"
                         >
                           <svg
+                            aria-hidden="true"
                             class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
                             color="#e5006e"
                             fill="none"
@@ -9975,11 +10130,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="d_flex items_center gap_space.2"
                         >
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                           >
                             4.1
                           </span>
                           <span
+                            aria-hidden="true"
                             class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
                           >
                             (
