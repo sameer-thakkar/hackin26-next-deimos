@@ -15,7 +15,7 @@ export const CategoryRatingText = styled.div`
 	justify-content: space-between;
 	align-items: center;
 	flex-wrap: wrap;
-	padding: 5rem 1.5rem 0.375rem 1.5rem;
+	padding: 5rem 1rem 0.375rem 1rem;
 	background: ${colors.DARK_PURPLE_BANNER_BG};
 	background: linear-gradient(
 		0deg,
@@ -41,11 +41,11 @@ export const ProductName = styled.h1<{ $hasRedesignedDescriptors: boolean }>`
 	line-height: 1.5rem;
 	background-color: ${colors.DARK_PURPLE_BANNER_BG};
 	color: ${colors.WHITE};
-	padding: 0.125rem 1.5rem 1.5rem 1.5rem;
+	padding: 0.125rem 1rem 1.5rem 1rem;
 	padding: ${({ $hasRedesignedDescriptors }) =>
 		$hasRedesignedDescriptors
-			? '0.125rem 1.5rem 0.5rem 1.5rem'
-			: '0.125rem 1.5rem 1.5rem 1.5rem'};
+			? '0.125rem 1rem 0.5rem 1rem'
+			: '0.125rem 1rem 1.5rem 1rem'};
 `;
 
 export const ProductRating = styled.button<{ $isSafariMobile: boolean }>`

@@ -72,8 +72,8 @@ const Price = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
 			padding: 0.125rem 0.25rem;
 			border-radius: 0.125rem;
-			background: ${colors.SOOTHING_GREEN};
-			color: ${colors.GREEN_3};
+			background: ${colors.GREEN};
+			color: ${colors.WHITE};
 			text-transform: initial;
 		}
 	}

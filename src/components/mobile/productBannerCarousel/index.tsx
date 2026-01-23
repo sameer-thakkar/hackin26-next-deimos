@@ -72,7 +72,7 @@ const PaginatorWrapper = styled.div`
 	display: flex;
 	width: 100%;
 	z-index: 2;
-	padding: 0.25rem 1.5rem;
+	padding: 0.25rem 1rem;
 `;
 
 const DOTS_LIMIT = 5;
