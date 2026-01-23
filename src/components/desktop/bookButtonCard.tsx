@@ -309,6 +309,7 @@ class BookButtonCardElements extends React.Component<
 				showTimeSlots={isSeatmap || isBroadway}
 				onFetchPricing={onFetchPricing}
 				isSeatmap={isSeatmap}
+				onClickGetTickets={this.onClickGetTickets}
 				afterDateChange={() => {
 					resetBookingTime({ id: String(product?.id) });
 					resetBookingPax({ id: String(product?.id) });
@@ -405,6 +406,7 @@ class BookButtonCardElements extends React.Component<
 							if={
 								flowType &&
 								flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
+								flowType &&
 								flowType !==
 									BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER &&
 								isInventoryAvailable &&
