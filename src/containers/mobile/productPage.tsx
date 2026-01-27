@@ -16,6 +16,7 @@ import { getLocalizedCount } from '@headout/espeon/utils/number';
 
 import withCookies from 'HOC/withCookies';
 
+import Calendar from 'Containers/common/calendar';
 import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
@@ -30,6 +31,7 @@ import DownloadAppSection from 'Components/common/downloadAppSection';
 // used static import to prevent layout shift during autoscroll
 import HtmlSection from 'Components/common/htmlSection';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import RenderOneOf from 'Components/common/renderOneOf';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
 import ProductBannerContent from 'Components/mobile/productBannerContent';
@@ -1445,6 +1447,37 @@ class ProductPageElements extends ProductPageBase {
 			formatString: strings.formatString,
 		};
 
+		const shouldNavigate = [
+			BOOKING_FLOW_TYPE.COMBO,
+			BOOKING_FLOW_TYPE.OPEN_DATED,
+			BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER,
+		].includes(product?.flowType);
+
+		const isSeatmapFlow =
+			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP ||
+			product?.flowType === BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP;
+		const isReservationFlow =
+			product?.flowType === BOOKING_FLOW_TYPE.RESERVATION;
+
+		const showSeatmapSelectionDrawer =
+			nextStepCTAClicked && inventoryData && isSeatmapFlow;
+		const showBroadwaySelectionDrawer =
+			nextStepCTAClicked &&
+			inventoryData &&
+			isReservationFlow &&
+			this.state.selectionStage != BROADWAY_SECTION_STATES.DEFAULT;
+
+		const showCalendar =
+			nextStepCTAClicked &&
+			!showSeatmapSelectionDrawer &&
+			!showBroadwaySelectionDrawer &&
+			!shouldNavigate;
+
+		const shouldShowBookNowCTA =
+			((!nextStepCTAClicked || isSeatmapFlow || showCalendar) &&
+				!isItinerarySwipeSheetOpen) ||
+			isReservationFlow;
+
 		return (
 			<ProductPageWrapper
 				$hasMachineTranslatedContent={
@@ -1998,14 +2031,7 @@ class ProductPageElements extends ProductPageBase {
 					<WhyHeadoutStrip pagePadding='16px' />
 				</Conditional>
 
-				<Conditional
-					if={
-						((!nextStepCTAClicked ||
-							product?.flowType === BOOKING_FLOW_TYPE.SEATMAP) &&
-							!isItinerarySwipeSheetOpen) ||
-						product?.flowType === BOOKING_FLOW_TYPE.RESERVATION
-					}
-				>
+				<Conditional if={shouldShowBookNowCTA}>
 					<BookNowCTA
 						className={`lang-${lang}`}
 						$isDiscounted={isDiscounted}
@@ -2026,11 +2052,9 @@ class ProductPageElements extends ProductPageBase {
 							/>
 
 							<ContentBookButton
+								showLoader={showCalendar}
 								handleNextStepModalClick={
-									(product?.flowType ===
-										BOOKING_FLOW_TYPE.SEATMAP ||
-										product?.flowType ===
-											BOOKING_FLOW_TYPE.RESERVATION) &&
+									!shouldNavigate &&
 									(() => {
 										this.handleNextStepModalClick(true);
 										if (
@@ -2052,13 +2076,13 @@ class ProductPageElements extends ProductPageBase {
 						</div>
 					</BookNowCTA>
 				</Conditional>
-
-				<Conditional
-					if={
-						product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
-						inventoryData &&
-						nextStepCTAClicked
-					}
+				<RenderOneOf
+					positionalConditions={[
+						showSeatmapSelectionDrawer,
+						showBroadwaySelectionDrawer,
+						showCalendar,
+					]}
+					noDefault
 				>
 					<SeatmapDateTimeSelectionDrawer
 						id={id}
@@ -2071,16 +2095,6 @@ class ProductPageElements extends ProductPageBase {
 						openCalendarFirst
 						highlightSelectedTimeSlot={false}
 					/>
-				</Conditional>
-				<Conditional
-					if={
-						product?.flowType === BOOKING_FLOW_TYPE.RESERVATION &&
-						inventoryData &&
-						nextStepCTAClicked &&
-						this.state.selectionStage !=
-							BROADWAY_SECTION_STATES.DEFAULT
-					}
-				>
 					<BroadwayDateTimeSelectionDrawer
 						id={id}
 						isOpen={true}
@@ -2114,7 +2128,19 @@ class ProductPageElements extends ProductPageBase {
 							}
 						}}
 					/>
-				</Conditional>
+					<Calendar
+						id={id}
+						onClose={() => {
+							this.setState({
+								nextStepCTAClicked: false,
+							});
+						}}
+						changeQueryOnSelection={false}
+						trackCalendarDateSelected
+						routeToSelectOnCheckAvailability
+						showTimeSlots={false}
+					/>
+				</RenderOneOf>
 				<Conditional if={overlayVisible}>
 					<ContentOverlay>
 						<ContentOverlayWrapper>

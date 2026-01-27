@@ -110,8 +110,7 @@ const StyledFootNote = styled.div`
 	width: 100%;
 `;
 
-// @ts-expect-error TS(7031): Binding element 'type' implicitly has an 'any' typ... Remove this comment to see the full error message
-const DummyCalendar = ({ type, isSvg, selfRef, wrapperClass }) => {
+const DummyCalendar = ({ type, isSvg, selfRef, wrapperClass }: any) => {
 	const getMonthWrapper = () => (
 		<MonthWrapper>
 			<MonthTitle />

@@ -41,6 +41,7 @@ type ContentBookButtonElementsProps = {
 	handleNextStepModalClick?: (...args: any[]) => any;
 	scrollToVariantSection?: (...args: any[]) => any;
 	inventoryData?: any;
+	showLoader?: boolean;
 };
 
 const ContentBookButtonElements = ({
@@ -52,6 +53,7 @@ const ContentBookButtonElements = ({
 	params,
 	setLoaderView,
 	inventoryData,
+	showLoader = false,
 }: ContentBookButtonElementsProps) => {
 	const dispatch = useDispatch();
 	const [isLoading, setLoading] = useState(false);
@@ -181,15 +183,23 @@ const ContentBookButtonElements = ({
 		};
 	}, [setLoaderView]);
 
-	const buttonState = isLoading
-		? 'loading'
-		: !isProductAvailable()
-		? 'disabled'
-		: 'default';
+	let buttonState: 'loading' | 'disabled' | 'default';
+
+	switch (true) {
+		case showLoader || isLoading:
+			buttonState = 'loading';
+			break;
+		case !isProductAvailable():
+			buttonState = 'disabled';
+			break;
+		default:
+			buttonState = 'default';
+			break;
+	}
 	return (
 		<div className='btn-wrapper'>
 			<Button
-				as={'button'}
+				as='button'
 				primaryText={getCtaText()}
 				state={buttonState}
 				onClick={isProductAvailable() ? handleCTAClick : noop}
