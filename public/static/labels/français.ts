@@ -158,7 +158,7 @@ export const FR: FR_LABELS = {
 	TOTAL_EXPS_TO_EXPLORE: '{0} expériences à explorer',
 	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} façons de craquer pour {1}',
 	CTP_CFP_RECENTLY_CHECKED: 'Vous avez récemment consulté',
-	CONTINUE_BOOKING: 'Poursuivre ma réservation',
+	CONTINUE_BOOKING: 'Poursuivez votre réservation',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Recommandations Headout',
 	},
@@ -941,13 +941,12 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Pourquoi choisir Headout ?',
 	GWHS_TITLE_DESKTOP:
-		'Nous avons été choisis par plus de {0} millions de personnes, vous pouvez compter sur nous',
-
+		'Plus de {0} millions de personnes ravies\u00A0: vous aussi, faites-nous confiance\u00A0!',
 	GWHS_ITEMS_DESKTOP: [
 		{
 			title: '+ de {0} millions',
 			description:
-				'de visiteurs satisfaits grâce à plus de 10 000 expériences.',
+				'de visiteurs satisfaits grâce à plus de 10\u00A0000 expériences.',
 		},
 		{
 			title: '',
@@ -960,7 +959,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 				"Recommandé par Apple, CNN, Techcrunch et d'autres marques.",
 		},
 		{
-			title: 'Assistance 24h/24 et 7jrs/7',
+			title: 'Assistance 24h/24, 7j/7',
 			description:
 				"Vous avez une question ? Chattez en live avec nos experts locaux, n'importe où, n'importe quand.",
 		},
@@ -970,7 +969,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		{
 			title: '+ de 25 millions',
 			description:
-				'de visiteurs satisfaits grâce à plus de 10 000 expériences.',
+				'de visiteurs satisfaits grâce à plus de 10\u00A0000 expériences.',
 		},
 		{
 			title: '',
@@ -1365,7 +1364,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	HOME_PAGE: {
-		CITIES_HEADING: 'Destinations les plus populaires au monde',
+		CITIES_HEADING: 'Destinations les plus populaires',
 	},
 
 	HEADER: {
@@ -1420,7 +1419,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	TOP_ATTRACTION: {
-		GLOBAL: 'Meilleures choses à faire dans le monde entier',
+		GLOBAL: 'Activités plébiscitées',
 		CITY: 'Meilleures choses à faire à {0}',
 		SIMILAR_COLLECTION: 'Activités similaires à {0}',
 		NO_CITY: 'Meilleures expériences',
@@ -1622,8 +1621,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	MUST_DO_THINGS_IN_CITY: 'Incontournables à faire à {0}',
 	SEE_TICKETS: 'Voir les billets',
 
-	PARTNERS_SECTION_HEADING:
-		'Nous collaborons avec les meilleurs partenaires au monde',
+	PARTNERS_SECTION_HEADING: 'Nos partenaires',
 
 	CANCELLATION_POLICY_HEADING: "Politique d'annulation",
 
@@ -1843,8 +1841,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	NO_PAIN_ONLY_GAIN_TEXT:
 		"Vous n'avez pas aimé ? Nous vous remboursons. Et nous nous y engageons.",
 
-	HOME_PAGE_BANNER_HEADING:
-		'Les meilleures expériences au monde choisies pour vous',
+	HOME_PAGE_BANNER_HEADING: 'Des expériences choisies pour vous',
 
 	SEARCH_RESULTS: 'Résultats de la recherche',
 	SEE_MORE_RESULTS_FOR: 'Voir plus de résultats pour',
@@ -2035,7 +2032,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	SEARCHBAR_TEXTS: {
-		SEARCH_FOR: 'Tapez votre recherche',
+		SEARCH_FOR: 'Tapez votre recherche\u00A0:',
 		EXPERIENCES_AND_CITIES: 'expériences et villes',
 		BURJ_KHALIFA: 'Burj Khalifa',
 		DUBAI: 'Dubaï',
