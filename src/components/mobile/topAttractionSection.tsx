@@ -65,7 +65,7 @@ export const FeedSectionHeader = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 0 1.5rem 0.75rem 1.5rem;
+	padding: 0 1rem 0.75rem 1rem;
 
 	h2.heading-text {
 		color: ${colors.GREY['44']};

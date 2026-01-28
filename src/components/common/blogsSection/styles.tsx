@@ -64,7 +64,7 @@ export const MobileBlogsContainer = styled.div`
 export const NoCarouselBlogsContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	padding: 0 1.5rem;
+	padding: 0 1rem;
 
 	@media only screen and (min-width: 768px), print {
 		flex-direction: row;

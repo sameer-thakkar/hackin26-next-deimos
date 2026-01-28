@@ -38,7 +38,7 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		color: ${Colors.GREY['44']};
 		margin: ${({ $isTicketCategory }) =>
-			$isTicketCategory ? '0 0 0.25rem 1.5rem' : '0 0 1.375rem 1.5rem'};
+			$isTicketCategory ? '0 0 0.25rem 1rem' : '0 0 1.375rem 1rem'};
 	}
 
 	.category-link-tag {
@@ -46,7 +46,7 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 		flex-direction: row;
 		align-items: center;
 		gap: 0.25rem;
-		margin: 0.125rem 0 0.25rem 1.5rem;
+		margin: 0.125rem 0 0.25rem 1rem;
 
 		&-text {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
@@ -80,13 +80,13 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 		.popular-collections-section {
 			${StyledExpandableCardCarousel} {
 				.heading-wrapper {
-					margin-left: 1.5rem;
+					margin-left: 1rem;
 				}
 			}
 
 			${PopularCollectionsMobileCarousel} {
-				padding-left: 1.5rem;
-				scroll-padding-left: 1.5rem;
+				padding-left: 1rem;
+				scroll-padding-left: 1rem;
 			}
 		}
 	}

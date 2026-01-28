@@ -119,7 +119,7 @@ const CityCategoryAdditionalContentSections = ({
 					lang={lang}
 					isMobile={!isDesktop}
 					showStarredCategories
-					mwebPagePadding='24px'
+					mwebPagePadding='16px'
 					overrideStyles={{
 						root: thingsToDoSectionOverrideStyles.root,
 					}}

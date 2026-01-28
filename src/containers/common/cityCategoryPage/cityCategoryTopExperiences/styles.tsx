@@ -15,7 +15,7 @@ export const StyledCityCategoryTopExperiences = styled.div<{
 		&-heading {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 			margin: ${({ $noFiltersShown }) =>
-				$noFiltersShown ? '0 0 1.5rem 1.5rem' : '0 0 1rem 1.5rem'};
+				$noFiltersShown ? '0 0 1.5rem 1rem' : '0 0 1rem 1rem'};
 			color: ${Colors.GREY['44']};
 		}
 
@@ -27,14 +27,14 @@ export const StyledCityCategoryTopExperiences = styled.div<{
 	.mobile-list-wrapper {
 		.mobile-grid-wrapper {
 			flex-direction: column;
-			padding: 0 1.5rem;
+			padding: 0 1rem;
 			align-items: center;
 			overflow-x: hidden;
 		}
 	}
 
 	${SwiperContainer} {
-		padding: 0 0 0 1.5rem;
+		padding: 0 0 0 1rem;
 	}
 
 	@media only screen and (min-width: 768px), print {
@@ -42,11 +42,11 @@ export const StyledCityCategoryTopExperiences = styled.div<{
 			&-heading {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 				margin: ${({ $noFiltersShown }) =>
-					$noFiltersShown ? '0 0 2rem' : '0 0 1.5rem'};
+					$noFiltersShown ? '0 0 2rem' : '0 0 1rem'};
 			}
 
 			&-filter {
-				margin: 0 1.5rem 2rem 0;
+				margin: 0 1rem 2rem 0;
 			}
 		}
 

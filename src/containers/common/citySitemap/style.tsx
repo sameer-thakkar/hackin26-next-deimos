@@ -63,7 +63,7 @@ export const StyledFilterTabsContainer = styled.div`
 	width: 100%;
 	max-width: 75rem;
 	margin: 0.375rem auto 1.125rem;
-	padding: 0.625rem 1.5rem;
+	padding: 0.625rem 1rem;
 	overflow-x: auto;
 
 	@media (min-width: 768px) {

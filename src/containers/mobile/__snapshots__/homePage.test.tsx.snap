@@ -25,7 +25,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   -moz-scrollbar-width: none;
   -ms-scrollbar-width: none;
   scrollbar-width: none;
-  padding: 2rem 1.5rem 2.625rem;
+  padding: 2rem 1rem 2.625rem;
 }
 
 .c9::-webkit-scrollbar {
@@ -1074,7 +1074,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  padding: 0 1.5rem 0.75rem 1.5rem;
+  padding: 0 1rem 0.75rem 1rem;
 }
 
 .c41 h2.heading-text {
@@ -1142,7 +1142,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 .c86 {
-  margin: 3rem 1.5rem;
+  margin: 3rem 1rem;
   margin-top: 3rem;
 }
 
@@ -1151,7 +1151,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 .payment-section-wrapper + .c85 {
-  margin: 0 1.5rem 3rem;
+  margin: 0 1rem 3rem;
 }
 
 .c86 .title {
@@ -1292,7 +1292,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 .c34 {
-  padding: 0 1.5rem;
+  padding: 0 1rem;
   margin-bottom: 1.5rem;
   max-width: 75%;
 }
@@ -1790,7 +1790,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   -webkit-flex-wrap: nowrap;
   -ms-flex-wrap: nowrap;
   flex-wrap: nowrap;
-  padding-left: 1.5rem;
+  padding-left: 1rem;
   width: 100%;
   height: auto;
   -webkit-overflow-scrolling: touch;
@@ -1827,7 +1827,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   -webkit-justify-content: space-between;
   -ms-flex-pack: justify;
   justify-content: space-between;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
   margin-bottom: 2rem;
 }
 
@@ -2234,7 +2234,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   }
 
   .c73 .core-section-header-container {
-    padding: 0 1.5rem 0 1.5rem;
+    padding: 0 1rem 0 1rem;
   }
 
   .c73 .core-section-header-container .feed-section-header-title {
@@ -5625,7 +5625,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </a>
         </div>
         <div
-          class="pos_relative d_flex flex_row overflow-x_auto overflow-y_hidden [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 [&_>_div]:flex_0_0_auto px_space.24 gap_space.16 circular-categories-wrapper"
+          class="pos_relative d_flex flex_row overflow-x_auto overflow-y_hidden [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 [&_>_div]:flex_0_0_auto px_space.16 gap_space.16 circular-categories-wrapper"
         >
           <div
             class="c35"
@@ -14685,11 +14685,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       </ul>
     </div>
     <div
-      class="max-w_[75rem] min-w_[62.5rem] m_[4.5rem_auto_0_auto] d_flex flex_column w_100% [&_details]:border-t_none [&_details]:border-b_[1px_solid_token(core.grey.300)] [&_details]:pb_space.24 [&_details]:pt_0 [&_details]:mb_space.16 [&_details]:[&_summary]:pt_0 [&_details]:[&_summary]:focusVisible:ring_[0.125rem_solid] [&_details]:[&_summary]:focusVisible:ring-offset_[0.125rem] [&_details]:[&_summary]:focusVisible:rounded_[0.25rem] [&_details]:[&[open]]:[&_.heading]:mb_space.16 [&_details]:[&[open]]:[&_.thingsToDoSection__horizontalTabSection]:mt_space.8 [@media_(max-width:_768px)]:pos_relative [@media_(max-width:_768px)]:min-w_unset [@media_(max-width:_768px)]:w_100dvw [@media_(max-width:_768px)]:max-w_100dvw [@media_(max-width:_768px)]:m_[token(spacing.space.48)_-50dvw] [@media_(max-width:_768px)]:left_50% [@media_(max-width:_768px)]:right_50% [@media_(max-width:_768px)]:[&_.custom-swiper-slides-wrapper]:pl_space.24! thingsToDoSection__root"
+      class="max-w_[75rem] min-w_[62.5rem] m_[4.5rem_auto_0_auto] d_flex flex_column w_100% [&_details]:border-t_none [&_details]:border-b_[1px_solid_token(core.grey.300)] [&_details]:pb_space.24 [&_details]:pt_0 [&_details]:mb_space.16 [&_details]:[&_summary]:pt_0 [&_details]:[&_summary]:focusVisible:ring_[0.125rem_solid] [&_details]:[&_summary]:focusVisible:ring-offset_[0.125rem] [&_details]:[&_summary]:focusVisible:rounded_[0.25rem] [&_details]:[&[open]]:[&_.heading]:mb_space.16 [&_details]:[&[open]]:[&_.thingsToDoSection__horizontalTabSection]:mt_space.8 [@media_(max-width:_768px)]:pos_relative [@media_(max-width:_768px)]:min-w_unset [@media_(max-width:_768px)]:w_100dvw [@media_(max-width:_768px)]:max-w_100dvw [@media_(max-width:_768px)]:m_[token(spacing.space.48)_-50dvw] [@media_(max-width:_768px)]:left_50% [@media_(max-width:_768px)]:right_50% [@media_(max-width:_768px)]:[&_.custom-swiper-slides-wrapper]:pl_space.16! thingsToDoSection__root"
       data-qa-marker="qaid-browse-by-themes"
     >
       <h2
-        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_core.grey.800 [@media_(max-width:_768px)]:textStyle_heading.regular [@media_(max-width:_768px)]:m_0 [@media_(max-width:_768px)]:pl_space.24 thingsToDoSection__heading"
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_core.grey.800 [@media_(max-width:_768px)]:textStyle_heading.regular [@media_(max-width:_768px)]:m_0 [@media_(max-width:_768px)]:pl_space.16 thingsToDoSection__heading"
       >
         Browse by themes
       </h2>
@@ -15767,7 +15767,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-1"
-          class="c82 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c82 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-1"
           role="tabpanel"
         >
@@ -16402,7 +16402,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-2"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-2"
           role="tabpanel"
         >
@@ -17155,7 +17155,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-3"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-3"
           role="tabpanel"
         >
@@ -17882,7 +17882,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-4"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-4"
           role="tabpanel"
         >
@@ -18059,7 +18059,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-18"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-18"
           role="tabpanel"
         >
@@ -18241,7 +18241,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-5"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-5"
           role="tabpanel"
         >
@@ -18708,7 +18708,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-7"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-7"
           role="tabpanel"
         >
@@ -20339,7 +20339,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-8"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-8"
           role="tabpanel"
         >
@@ -21346,7 +21346,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-9"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-9"
           role="tabpanel"
         >
@@ -21592,7 +21592,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-10"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-10"
           role="tabpanel"
         >
@@ -22297,7 +22297,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-11"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-11"
           role="tabpanel"
         >
@@ -22523,7 +22523,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-12"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-12"
           role="tabpanel"
         >
@@ -22728,7 +22728,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-13"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-13"
           role="tabpanel"
         >
@@ -22983,7 +22983,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-14"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-14"
           role="tabpanel"
         >
@@ -23220,7 +23220,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-16"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-16"
           role="tabpanel"
         >
@@ -23630,7 +23630,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-19"
-          class="c84 [@media_(max-width:_768px)]:pl_space.24! [@media_(max-width:_768px)]:pr_space.24! thingsToDoSection__subcategoryContainer"
+          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-19"
           role="tabpanel"
         >
@@ -23856,7 +23856,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
-      class="d_grid rounded_18px overflow_hidden m_0_token(spacing.space.24)_token(spacing.space.48)"
+      class="d_grid rounded_18px overflow_hidden m_0_token(spacing.space.16)_token(spacing.space.48)"
       data-qa-marker="download-app-section"
     >
       <img

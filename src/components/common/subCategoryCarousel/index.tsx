@@ -309,7 +309,7 @@ const SubCategoryCarousel: FC<
 			>
 				<MobileSubCategoryCarouselContainer $variant={variant}>
 					<Swiper
-						slideLeftMargin={24}
+						slideLeftMargin={16}
 						slideWidth='variable'
 						showBlurNearEdges
 						nextPrevControls='hide'

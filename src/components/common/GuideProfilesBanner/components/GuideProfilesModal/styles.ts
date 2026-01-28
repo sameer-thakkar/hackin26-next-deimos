@@ -62,16 +62,16 @@ export const closeButtonStyles = css.raw({
 });
 
 export const swiperWrapperStyles = css.raw({
-	marginLeft: '-space.24',
+	marginLeft: '-space.16',
 	width: 'calc(100% + token(spacing.space.48))', // 48px is the sum of the left and right padding and used to make it full width of the modal
 	'& .custom-swiper-slide': {
-		scrollMarginLeft: 'space.24',
+		scrollMarginLeft: 'space.16',
 		_first: {
-			paddingLeft: 'space.24',
+			paddingLeft: 'space.16',
 			boxSizing: 'content-box',
 		},
 		_last: {
-			paddingRight: 'space.24',
+			paddingRight: 'space.16',
 			boxSizing: 'content-box',
 		},
 	},

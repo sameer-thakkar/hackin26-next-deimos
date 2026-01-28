@@ -22,7 +22,7 @@ export const StyledCategoryPageWrapper = styled.div<{
 	flex-direction: column;
 	align-items: center;
 	width: 100%;
-	padding: 1rem 0 1.125rem;
+	padding: 1rem 0 1rem;
 	position: relative;
 
 	.page-header-wrapper,
@@ -40,7 +40,7 @@ export const StyledCategoryPageWrapper = styled.div<{
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		color: ${COLORS.GREY['44']};
 		margin: ${({ $isTicketCategory }) =>
-			$isTicketCategory ? '0 0 0.25rem 1.5rem' : '0 0 1rem 1.5rem'};
+			$isTicketCategory ? '0 0 0.25rem 1rem' : '0 0 1rem 1rem'};
 	}
 
 	.horizontal-scroll-wrapper {
@@ -67,13 +67,13 @@ export const StyledCategoryPageWrapper = styled.div<{
 		.popular-collections-section {
 			${StyledExpandableCardCarousel} {
 				.heading-wrapper {
-					margin-left: 1.5rem;
+					margin-left: 1rem;
 				}
 			}
 
 			${PopularCollectionsMobileCarousel} {
-				padding-left: 1.5rem;
-				scroll-padding-left: 1.5rem;
+				padding-left: 1rem;
+				scroll-padding-left: 1rem;
 			}
 		}
 	}
@@ -114,13 +114,13 @@ export const StyledCategoryBreadcrumbContainer = styled.div`
 
 	@media only screen and (max-width: 767px), print {
 		margin-top: 1.5rem;
-		padding-left: 1.5rem;
+		padding-left: 1rem;
 	}
 `;
 
 export const StyledCategoryRatingsContainer = styled.div`
 	display: flex;
-	margin: 0 0 0.25rem 1.5rem;
+	margin: 0 0 0.25rem 1rem;
 	align-items: center;
 
 	@media only screen and (min-width: 768px), print {

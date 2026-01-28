@@ -72,7 +72,7 @@ const PersonaPageComponentsWrapper = styled.div`
 		margin: 0;
 
 		.feed-section-header-title {
-			margin: 0 1.5rem 1.5rem;
+			margin: 0 1rem 1.5rem;
 		}
 	}
 `;
@@ -84,7 +84,7 @@ const BreadCrumbContainer = styled.div`
 
 	@media (max-width: 768px) {
 		margin: 1.5rem 0;
-		padding-left: 1.5rem;
+		padding-left: 1rem;
 	}
 `;
 
@@ -207,7 +207,7 @@ const PersonaPage = ({
 				)}
 				showStarredCategories
 				isMobile={!isDesktop}
-				mwebPagePadding='24px'
+				mwebPagePadding='16px'
 			/>
 			<PersonaPageComponentsWrapper>
 				<RenderOneOf

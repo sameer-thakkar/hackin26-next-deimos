@@ -112,7 +112,7 @@ export const thingsToDoSectionStylesRecipe = sva({
 				},
 				heading: {
 					'@media (max-width: 768px)': {
-						paddingLeft: 'space.24',
+						paddingLeft: 'space.24 !important',
 					},
 				},
 				subcategoryContainer: {

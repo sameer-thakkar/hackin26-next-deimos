@@ -23,7 +23,7 @@ const mobileCarouselContainerStyles = cva({
 				paddingInline: 'space.16',
 			},
 			medium: {
-				paddingInline: 'space.24',
+				paddingInline: 'space.16',
 			},
 		},
 		gap: {
@@ -31,7 +31,7 @@ const mobileCarouselContainerStyles = cva({
 				gap: 'space.16',
 			},
 			medium: {
-				gap: 'space.24',
+				gap: 'space.16',
 			},
 		},
 	},

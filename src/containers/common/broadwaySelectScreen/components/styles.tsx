@@ -31,8 +31,8 @@ export const selectionFieldsMwebWrapperStyles = css({
 	alignItems: 'center',
 	marginTop: 'space.12',
 	borderBottom: '1px solid #E2E2E2',
-	paddingLeft: 'space.24',
-	paddingRight: 'space.24',
+	paddingLeft: 'space.16',
+	paddingRight: 'space.16',
 	gap: 'space.16',
 });
 
@@ -118,7 +118,7 @@ export const subheadingMwebStyles = css({
 	color: 'semantic.text.grey.3',
 	marginTop: 'space.6',
 	marginBottom: 'space.32',
-	paddingLeft: 'space.24',
+	paddingLeft: 'space.16',
 });
 
 export const seatmapSelectionWrapperStyles = css({

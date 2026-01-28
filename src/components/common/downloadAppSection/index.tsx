@@ -30,7 +30,7 @@ type DownloadAppSectionProps = {
 };
 
 const DownloadAppSection = ({
-	mwebPagePadding = '24px',
+	mwebPagePadding = '16px',
 }: DownloadAppSectionProps) => {
 	const [backgroundLoaded, setBackgroundLoaded] = useState(false);
 

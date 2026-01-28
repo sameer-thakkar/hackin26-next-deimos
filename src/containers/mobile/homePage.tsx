@@ -89,7 +89,7 @@ const HomePageWrapper = styled.div`
 `;
 
 const StyledHeading = styled.div`
-	padding: 0 1.5rem;
+	padding: 0 1rem;
 	margin-bottom: 1.5rem;
 	max-width: 75%;
 	h2 {
@@ -239,7 +239,7 @@ class HomePage extends React.Component<HomePageProps> {
 						HOME_PAGE.BROWSE_BY_THEMES,
 					)}
 					isMobile
-					mwebPagePadding='24px'
+					mwebPagePadding='16px'
 				/>
 
 				<DownloadAppSection />

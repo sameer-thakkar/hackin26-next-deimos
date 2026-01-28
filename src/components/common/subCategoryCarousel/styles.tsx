@@ -130,7 +130,7 @@ export const MobileSubCategoryCarouselContainer = styled.div<{
 	}
 
 	.custom-swiper-slides-wrapper {
-		padding-right: 1.5rem;
+		padding-right: 1rem;
 	}
 
 	${({ $variant }) =>
@@ -154,7 +154,7 @@ export const SubCategoryCardContainer = styled.div<{
 	justify-content: center;
 	align-items: center;
 	padding: 0.4375rem 0.6875rem;
-	border-radius: 0.25rem;
+	border-radius: 0.5rem;
 	background: ${colors.WHITE};
 	cursor: pointer;
 	a:not(.block):not(sup) {
@@ -240,7 +240,7 @@ export const LinkContainer = styled.li<{
 			border-width: 0 0 0.0625rem 0;
 			border-bottom: 0.0625rem solid ${colors.GREY.E2};
 			margin-right: 0;
-			padding-left: ${$isFirst ? '0' : '1.5rem'};
+			padding-left: ${$isFirst ? '0' : '1rem'};
 		`};
 
 	@media only screen and (min-width: 768px), print {
@@ -251,13 +251,13 @@ export const LinkContainer = styled.li<{
 			styledCss`
 				border-width: 0;
 				margin-right: 0;
-				padding-right: 1.5rem;
+				padding-right: 1rem;
 			`};
 	}
 `;
 
 export const mobileSubCategorySlidesWrapperOverrideStyles = css.raw({
 	'& > div:first-child': {
-		paddingLeft: 'space.24',
+		paddingLeft: 'space.16',
 	},
 });

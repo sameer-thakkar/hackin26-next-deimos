@@ -503,7 +503,7 @@ const FeedSectionContainer = styled.div`
 `;
 
 const breadCrumbWrapperStyles = pixieCss({
-	paddingInline: 'space.24',
+	paddingInline: 'space.16',
 });
 
 export type CollectionVideo = {

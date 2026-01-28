@@ -24,7 +24,7 @@ export const productListSortAndCountStyles = sva({
 		isMobile: {
 			true: {
 				container: {
-					paddingX: 'space.24',
+					paddingX: 'space.16',
 					paddingTop: 'space.8',
 				},
 

@@ -609,7 +609,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   -moz-scrollbar-width: none;
   -ms-scrollbar-width: none;
   scrollbar-width: none;
-  padding: 2rem 1.5rem 2.625rem;
+  padding: 2rem 1rem 2.625rem;
 }
 
 .c10::-webkit-scrollbar {
@@ -2108,7 +2108,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   }
 
   .c80 .core-section-header-container {
-    padding: 0 1.5rem 0 1.5rem;
+    padding: 0 1rem 0 1rem;
   }
 
   .c80 .core-section-header-container .feed-section-header-title {

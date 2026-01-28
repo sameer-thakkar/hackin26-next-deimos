@@ -2027,8 +2027,8 @@ class ProductPageElements extends ProductPageBase {
 						shouldShowEntities={shouldShowEntities}
 						pagePadding='16px'
 					/>
-					<DownloadAppSection mwebPagePadding='16px' />
-					<WhyHeadoutStrip pagePadding='16px' />
+					<DownloadAppSection />
+					<WhyHeadoutStrip />
 				</Conditional>
 
 				<Conditional if={shouldShowBookNowCTA}>

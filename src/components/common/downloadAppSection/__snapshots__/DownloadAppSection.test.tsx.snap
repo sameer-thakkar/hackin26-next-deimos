@@ -66,7 +66,7 @@ exports[`Desktop > DownloadAppSection matches snapshot before background is load
 exports[`Mobile > DownloadAppSection matches snapshot after background is loaded 1`] = `
 <div>
   <div
-    class="d_grid rounded_18px overflow_hidden m_0_token(spacing.space.24)_token(spacing.space.48)"
+    class="d_grid rounded_18px overflow_hidden m_0_token(spacing.space.16)_token(spacing.space.48)"
     data-qa-marker="download-app-section"
   >
     <img
@@ -146,7 +146,7 @@ exports[`Mobile > DownloadAppSection matches snapshot after background is loaded
 exports[`Mobile > DownloadAppSection matches snapshot before background is loaded 1`] = `
 <div>
   <div
-    class="d_grid rounded_18px overflow_hidden m_0_token(spacing.space.24)_token(spacing.space.48)"
+    class="d_grid rounded_18px overflow_hidden m_0_token(spacing.space.16)_token(spacing.space.48)"
     data-qa-marker="download-app-section"
   >
     <img

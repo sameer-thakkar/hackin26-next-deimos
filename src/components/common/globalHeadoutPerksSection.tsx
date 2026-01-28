@@ -24,7 +24,7 @@ const StyledContainer = styled.section`
 	&::-webkit-scrollbar {
 		display: none;
 	}
-	padding: 2rem 1.5rem 2.625rem;
+	padding: 2rem 1rem 2.625rem;
 
 	@media (min-width: 768px) {
 		min-height: 9.375rem;

@@ -36,7 +36,7 @@ const Slider = styled.div`
 	display: flex;
 	overflow-x: scroll;
 	flex-wrap: nowrap;
-	padding-left: 1.5rem;
+	padding-left: 1rem;
 
 	width: 100%;
 	height: auto;
@@ -77,7 +77,7 @@ const StyledBgBlob = styled.div<{ $color: String }>`
 const StyledHeadingContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
-	padding: 0 1.5rem;
+	padding: 0 1rem;
 	margin-bottom: 2rem;
 
 	h1 {

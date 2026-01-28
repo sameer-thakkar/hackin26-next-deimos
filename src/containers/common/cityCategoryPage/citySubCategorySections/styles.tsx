@@ -125,11 +125,11 @@ export const StyledCitySubCategorySections = styled.div`
 		display: flex;
 		gap: 1rem;
 		width: 100%;
-		padding: 0.875rem 0 0 1.5rem;
+		padding: 0.875rem 0 0 1rem;
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 		scroll-behavior: smooth;
-		scroll-padding-left: 1.5rem;
+		scroll-padding-left: 1rem;
 
 		&::-webkit-scrollbar {
 			display: none;
@@ -173,7 +173,7 @@ export const StyledSubCategorySection = styled.div`
 			justify-content: space-between;
 			align-items: center;
 			margin-bottom: 1.25rem;
-			padding: 0 1.5rem;
+			padding: 0 1rem;
 		}
 
 		&-text {
@@ -228,8 +228,8 @@ export const StyledMobileSubCategorySectionCarousel = styled.div`
 	scroll-snap-type: x mandatory;
 	scroll-behavior: smooth;
 	gap: 1rem;
-	padding: 0.875rem 0 0 1.5rem;
-	scroll-padding-left: 1.5rem;
+	padding: 0.875rem 0 0 1rem;
+	scroll-padding-left: 1rem;
 
 	&::-webkit-scrollbar {
 		display: none;

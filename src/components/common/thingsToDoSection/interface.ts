@@ -25,7 +25,7 @@ export interface IThingsToDoSectionProps {
 	onScrollIntoView?: (ref: any) => void;
 	showStarredCategories?: boolean;
 	showRevampedCityPage?: boolean;
-	mwebPagePadding?: '16px' | '24px';
+	mwebPagePadding?: '16px';
 	overrideStyles?: {
 		[key in keyof ReturnType<
 			typeof thingsToDoSectionStylesRecipe

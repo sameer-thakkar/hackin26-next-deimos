@@ -30,7 +30,7 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 		}
 
 		&-heading {
-			margin: 0 1.5rem 1.5rem;
+			margin: 0 1rem 1rem;
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		}
 	}

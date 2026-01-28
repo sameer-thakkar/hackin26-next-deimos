@@ -47,7 +47,7 @@ const SectionContainer = styled.div`
 		margin: 3rem 0 0;
 
 		.core-section-header-container {
-			padding: 0 1.5rem 0 1.5rem;
+			padding: 0 1rem 0 1rem;
 
 			.feed-section-header-title {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};

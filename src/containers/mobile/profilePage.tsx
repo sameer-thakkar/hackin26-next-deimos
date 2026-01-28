@@ -128,7 +128,7 @@ const ProfileHeaderContent = styled.div`
 	}
 
 	.logged-out-content {
-		padding: 2rem 1.5rem;
+		padding: 2rem 1rem;
 		background: ${colors.GREY.FLOATING};
 
 		.banner {
@@ -163,7 +163,7 @@ const ProfileHeaderContent = styled.div`
 `;
 
 const ProfilePageBody = styled.div`
-	padding: 2rem 1.5rem 5.25rem;
+	padding: 2rem 1rem 5.25rem;
 
 	.section-header {
 		margin-bottom: 0.75rem;

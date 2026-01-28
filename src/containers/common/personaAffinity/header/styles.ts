@@ -162,7 +162,7 @@ export const MobileCarousel = styled.div`
 	flex-direction: row;
 	overflow: auto;
 	margin-bottom: 1.75rem;
-	padding: 0 1.25rem;
+	padding: 0 1rem;
 
 	${CarouselItem} {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)}
@@ -225,7 +225,7 @@ export const PersonaInfoContainer = styled.div`
 	align-items: center;
 
 	@media (max-width: 768px) {
-		padding: 0 1.5rem;
+		padding: 0 1rem;
 		display: block;
 	}
 `;

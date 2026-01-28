@@ -73,7 +73,7 @@ export const SwiperContainer = styled.div<{ $stickyTop?: string }>`
 		display: flex;
 		flex-wrap: nowrap;
 
-		padding: 0 1.5rem;
+		padding: 0 1rem;
 
 		& > * {
 			flex-shrink: 0;
@@ -104,7 +104,7 @@ export const DummyGrid = styled.div`
 		display: flex;
 		flex-direction: column;
 		gap: 2rem;
-		padding: 0 1.5rem;
+		padding: 0 1rem;
 		align-items: center;
 		overflow-x: hidden;
 

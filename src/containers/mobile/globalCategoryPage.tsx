@@ -174,7 +174,7 @@ const CategoryPageWrapper = styled.div`
 		padding: 0 0 1.25rem;
 
 		.sort-orders {
-			padding: 0 1.5rem;
+			padding: 0 1rem;
 			margin-top: 0.75rem;
 		}
 	}
@@ -185,7 +185,7 @@ const CategoryPageWrapper = styled.div`
 
 	.mobile-grid-wrapper {
 		flex-direction: column;
-		padding: 0 1.5rem;
+		padding: 0 1rem;
 		align-items: center;
 		overflow-x: hidden;
 	}
@@ -199,7 +199,7 @@ const CategoryPageWrapper = styled.div`
 	}
 
 	.top-experiences-heading {
-		margin-left: 1.5rem;
+		margin-left: 1rem;
 		color: ${colors.GREY_DS.G2};
 		margin-top: ${({
 			// @ts-expect-error TS(2339): Property 'hasCollections' does not exist on type '... Remove this comment to see the full error message
@@ -211,7 +211,7 @@ const CategoryPageWrapper = styled.div`
 
 const CategoryNameContainer = styled.div`
 	display: flex;
-	margin: 2rem 1.5rem 1.5rem;
+	margin: 2rem 1rem;
 	justify-content: flex-start;
 	align-items: center;
 	outline: none;
@@ -237,7 +237,7 @@ const TopAttractionsWrapper = styled.div`
 	margin-top: 2rem;
 
 	.top-attractions-heading {
-		margin: 0 0 1.5rem 1.5rem;
+		margin: 0 0 1.5rem 1rem;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 `;
@@ -261,7 +261,7 @@ const ProductsNotFoundContainer = styled.div`
 `;
 
 const BreadCrumbContainer = styled.div`
-	margin: 0.5rem 1.5rem 0;
+	margin: 0.5rem 1rem 0;
 `;
 
 const FeedSectionContainer = styled.div`
@@ -665,7 +665,7 @@ const GlobalCategoryPageElements = ({
 						lang={lang}
 						categoryId={Number(categoryId)}
 						isMobile
-						mwebPagePadding='24px'
+						mwebPagePadding='16px'
 					/>
 				</LazyComponent>
 

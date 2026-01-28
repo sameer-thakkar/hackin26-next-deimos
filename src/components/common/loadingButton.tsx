@@ -4,7 +4,7 @@ import { Button } from '@headout/eevee';
 import { css as pixieCss } from '@headout/pixie/css';
 
 const buttonWrapper = pixieCss({
-	marginX: 'space.24',
+	marginX: 'space.16',
 });
 
 interface Props {
