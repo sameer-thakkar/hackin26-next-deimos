@@ -34,8 +34,8 @@ Next Deimos is Headout's web frontend, built with Next.js 14+ and TypeScript. It
 - **Next.js 14+**: App router with Pages directory structure
 - **TypeScript**: Strict configuration with comprehensive type checking
 - **Panda CSS**: Modern CSS-in-JS with design tokens (transitioning from styled-components)
-- **Redux + Redux Thunk**: Global state management
-- **React Query**: Server state management and caching
+- **Zustand**: Modern state management (preferred for new code)
+- **Redux + Redux Thunk**: Legacy global state management (maintain existing code only; use Zustand for all new features)
 - **Jest + Testing Library**: Testing framework
 
 ### Design System Architecture
@@ -43,8 +43,10 @@ Next Deimos is Headout's web frontend, built with Next.js 14+ and TypeScript. It
 **Multi-System Hybrid Approach:**
 - **Primary**: Panda CSS with external design tokens from `@headout/eevee`
 - **Legacy**: Styled-components (being phased out)
-- **Typography**: `@headout/aer` for font system integration
+- **Typography**: Design tokens from `@headout/eevee` (preferred)
+- **Typography (Legacy)**: `@headout/aer` for font system integration (being phased out)
 - **Components**: `@headout/aqua`, `@headout/espeon` for shared UI components
+- **Image Component**: Use `Image` from `@headout/espeon` (preferred over Next.js Image)
 
 **Component Organization:**
 ```
@@ -57,6 +59,13 @@ src/containers/    # Page-level container components
 ```
 
 ### State Management
+
+**Zustand (Preferred for new code):**
+- **Store**: Located in `src/zustand/`
+- **Slices**: Modular state in `src/zustand/slices/`
+- **Entity Types**: Type definitions in `src/zustand/entityTypes/`
+
+**Redux (Legacy - being phased out):**
 - **Redux Store**: Global application state in `src/store/`
 - **Actions**: `src/actions/` - Action creators
 - **Reducers**: `src/reducers/` - State reducers
@@ -75,11 +84,11 @@ Critical import aliases defined in `tsconfig.json`:
 - `Actions/*`, `Reducers/*`, `Thunks/*` → Redux directories
 
 ### External Dependencies Architecture
-- **@headout/eevee**: Core design tokens and components
+- **@headout/eevee**: Core design tokens (including typography) and components
 - **@headout/pixie**: Panda CSS utility wrapper
-- **@headout/aer**: Typography system
+- **@headout/aer**: Legacy typography system (prefer eevee design tokens for new code)
 - **@headout/aqua**: Additional component library
-- **@headout/espeon**: Extended component system
+- **@headout/espeon**: Extended component system (includes preferred Image component)
 
 ## Code Style and Standards
 
@@ -156,26 +165,41 @@ Environment managed via `APP_ENV` variable:
 3. **Mobile-first**: Consider responsive design from the start
 4. **Test Coverage**: Write tests for new components
 5. **Import Organization**: Follow ESLint import sorting rules
+6. **Accessibility**: Ensure WCAG 2.1 AA compliance (see Accessibility section below)
 
 ### Performance Considerations
 - **Code Splitting**: Utilize Next.js dynamic imports
 - **Bundle Analysis**: Use `pnpm analyze` to monitor bundle size
-- **Image Optimization**: Use Next.js Image component with configured domains
-- **Caching**: Leverage React Query for server state caching
+- **Image Optimization**: Use `Image` component from `@headout/espeon` (preferred over Next.js Image)
 
-### Redux Usage
+### Zustand Usage (Preferred for New Code)
+- **Store**: Located in `src/zustand/`
+- **Slices**: Modular state in `src/zustand/slices/[sliceName]/`
+- **Entity Types**: Type definitions in `src/zustand/entityTypes/`
+- **Immer Middleware**: Zustand is configured with Immer for immutable updates
+- **Detailed Guide**: See `docs/zustand.mdc` for slice creation patterns and naming conventions
+
+### Redux Usage (Legacy)
 - **Actions**: Use typed action creators in `Actions/`
 - **Thunks**: Async operations in `Thunks/`
 - **Selectors**: Consider memoized selectors for computed state
 - **DevTools**: Redux DevTools extension configured for development
+- **Note**: Prefer Zustand for new state management. Only maintain existing Redux code.
+
+### Accessibility
+- **Standard**: All new features must meet WCAG 2.1 AA compliance
+- **Testing**: Use `jest-axe` for automated accessibility testing
+- **Requirements**: Keyboard navigation, screen reader support, semantic HTML
+- **Detailed Guide**: See `docs/accessibility.mdc` for comprehensive guidelines, patterns, and examples
 
 ## Key Architectural Decisions
 
 1. **Multi-Platform Components**: Separate mobile/desktop component hierarchies for optimal UX
 2. **Design System Migration**: Progressive migration from styled-components to Panda CSS
-3. **Module Federation**: Extensive use of `@headout/*` packages for shared functionality
-4. **React Native Web**: Configured for potential native app code sharing
-5. **Bundle Optimization**: Sophisticated webpack configuration for optimal loading
+3. **State Management Migration**: Gradual migration from Redux to Zustand for new features
+4. **Module Federation**: Extensive use of `@headout/*` packages for shared functionality
+5. **React Native Web**: Configured for potential native app code sharing
+6. **Bundle Optimization**: Sophisticated webpack configuration for optimal loading
 
 ## Common Gotchas
 

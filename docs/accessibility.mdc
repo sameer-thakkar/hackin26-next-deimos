@@ -1,0 +1,163 @@
+---
+description: Frontend Accessibility Guidelines - WCAG 2.1 AA compliance rules for AI agents. Enforces semantic HTML, keyboard navigation, ARIA patterns, and testing requirements.
+alwaysApply: true
+---
+
+# Accessibility Guidelines
+
+## Standards
+
+- **Target**: WCAG 2.1 AA compliance
+- **Reference**: https://www.w3.org/TR/WCAG21/
+- **ARIA Patterns**: https://www.w3.org/WAI/ARIA/apg/
+
+---
+
+## 1. Images and Non-Text Content
+
+### Rules
+
+- All `<img>` elements MUST have an `alt` attribute
+- Informative images: `alt` describes purpose/meaning, not appearance
+- Decorative images: `alt=""` with `role="presentation"`
+- Icon-only buttons: Add `aria-label` to button, `aria-hidden="true"` on SVG
+- Complex visuals (charts/diagrams): Provide text description nearby
+
+### Violations to Avoid
+
+- Missing `alt` attributes
+- Filenames or placeholder text as alt values
+- Describing visual appearance instead of meaning
+
+---
+
+## 2. Semantic Structure
+
+### Rules
+
+- Use semantic HTML: `<header>`, `<main>`, `<nav>`, `<footer>`, `<section>`, `<article>`
+- One `<h1>` per page describing primary purpose
+- Heading hierarchy must be logical: h1 → h2 → h3 (never skip levels)
+- Never use `<div>` or `<span>` styled as headings
+
+### Violations to Avoid
+
+- Skipping heading levels (h1 → h3)
+- Multiple `<h1>` elements
+- Using divs for structure instead of semantic elements
+
+---
+
+## 3. Keyboard Accessibility
+
+### Rules
+
+- All interactive elements MUST be reachable via `Tab`
+- Focus order MUST match visual/logical order
+- Focus indicators MUST be visible (never `outline: none` without replacement)
+- Custom controls MUST handle `Enter` and `Space` key events
+- NEVER nest interactive elements (no `<button>` inside `<a>` or vice versa)
+
+### Required Keyboard Behaviors
+
+| Component | Keys |
+|-----------|------|
+| Buttons | Enter, Space to activate |
+| Links | Enter to follow |
+| Dialogs | Escape to close, focus trapped inside |
+| Tabs | Arrow keys to navigate, Enter/Space to select |
+| Menus | Arrow keys to navigate, Escape to close |
+
+### Violations to Avoid
+
+- `<div onclick>` without `role`, `tabindex`, and keyboard handlers
+- Removing focus outlines without visible alternative
+- Focus moving to hidden or background elements
+
+---
+
+## 4. Focus Management
+
+### Rules
+
+- Dialogs/modals: Move focus inside on open, trap focus, return focus on close
+- Dynamic content requiring action: Move focus to new content
+- Status messages: Use `role="status"` with `aria-live="polite"`
+- Error alerts: Use `role="alert"` for immediate announcements
+
+### Required Patterns
+
+- Modal dialogs: `role="dialog"`, `aria-modal="true"`, `aria-labelledby`
+- Live regions: `aria-live="polite"` for non-urgent, `aria-live="assertive"` for urgent
+- Loading states: Announce completion to screen readers
+
+---
+
+## 5. Forms
+
+### Rules
+
+- Every input MUST have an associated `<label>` with matching `for`/`id`
+- Required fields: Use `required` attribute and indicate visually
+- Error messages: Associate with `aria-describedby` on the input
+- Group related inputs with `<fieldset>` and `<legend>`
+
+### Violations to Avoid
+
+- Using `placeholder` as the only label
+- Generic error messages ("Invalid input")
+- Unassociated error text
+
+---
+
+## 6. ARIA Usage
+
+### Rules
+
+- Prefer native HTML over ARIA (button over `div role="button"`)
+- ARIA state MUST match visual state (`aria-expanded`, `aria-checked`, `aria-selected`)
+- Never use ARIA roles without implementing expected keyboard behavior
+- `aria-label` or `aria-labelledby` required for elements without visible text
+
+### Common Patterns
+
+| Pattern | Required Attributes |
+|---------|---------------------|
+| Tabs | `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`, `aria-controls` |
+| Accordion | `aria-expanded`, `aria-controls` |
+| Toggle | `role="switch"`, `aria-checked` |
+| Menu | `role="menu"`, `role="menuitem"`, `aria-haspopup` |
+
+---
+
+## 7. Testing Requirements
+
+### Automated Testing
+
+Use `jest-axe` for component and page tests:
+
+```tsx
+import { axe, toHaveNoViolations } from 'jest-axe';
+expect.extend(toHaveNoViolations);
+
+const results = await axe(container);
+expect(results).toHaveNoViolations();
+```
+
+### Manual Testing Checklist
+
+- [ ] All features operable via keyboard only
+- [ ] Visible focus indicator on all interactive elements
+- [ ] Screen reader announces all content and state changes
+- [ ] Heading hierarchy is logical
+- [ ] Form errors are announced
+
+---
+
+## Quick Reference
+
+A feature is NOT accessible if it cannot be:
+
+- **Understood** without sight
+- **Operated** without a mouse
+- **Interpreted** without relying on color alone
