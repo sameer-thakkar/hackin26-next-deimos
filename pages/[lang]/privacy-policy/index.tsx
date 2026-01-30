@@ -1,3 +1,5 @@
+import withPageError from 'HOC/withPageError';
+
 import type { PrivacyPolicySection } from 'Components/common/privacyPolicy';
 import PrivacyPolicyComponent from 'Components/common/privacyPolicy';
 
@@ -44,4 +46,4 @@ PrivacyPolicy.getInitialProps = async ({ store }: any) => {
 	};
 };
 
-export default PrivacyPolicy;
+export default withPageError(PrivacyPolicy);

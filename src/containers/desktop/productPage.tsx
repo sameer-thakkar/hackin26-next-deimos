@@ -1594,25 +1594,25 @@ class ProductPageElements extends ProductPageBase {
 											<ProductMeetingPointMap
 												coordinates={
 													productMeetingPointDetailsData
-														.location?.coordinates
+														?.location?.coordinates
 												}
 												address={
 													productMeetingPointDetailsData
-														.location?.address
+														?.location?.address
 												}
 												radius={
 													productMeetingPointDetailsData
-														.location?.radius
+														?.location?.radius
 												}
 												displayConfig={
-													productMeetingPointDetailsData.displayConfig
+													productMeetingPointDetailsData?.displayConfig
 												}
 												text={
-													productMeetingPointDetailsData.localisedCopy
+													productMeetingPointDetailsData?.localisedCopy
 												}
 												placeId={
 													productMeetingPointDetailsData
-														.location?.placeId
+														?.location?.placeId
 												}
 												mapInteractionBlockingOverlayText={
 													strings.MAP_INTERACTION_BLOCKING_OVERLAY_TEXT

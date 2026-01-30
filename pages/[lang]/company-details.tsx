@@ -1,3 +1,5 @@
+import withPageError from 'HOC/withPageError';
+
 import CompanyDetailsComponent from 'Components/common/companyDetails';
 
 import { changePage } from 'Actions/page';
@@ -13,4 +15,4 @@ CompanyDetails.getInitialProps = async ({ store }: any) => {
 	};
 };
 
-export default CompanyDetails;
+export default withPageError(CompanyDetails);

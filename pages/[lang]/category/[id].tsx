@@ -3,6 +3,8 @@ import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
 
+import withPageError from 'HOC/withPageError';
+
 import { BrandLoader } from 'Components/common/brandLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 
@@ -93,7 +95,6 @@ const CityCategoryPage = dynamic(
 		loading: () => <BrandLoader isLoading />,
 	},
 );
-const Error = dynamic(() => import('pages/_error'));
 
 const CategoryPage = (props: any) => {
 	const { prismicLongFormUID } = props;
@@ -108,11 +109,9 @@ const CategoryPage = (props: any) => {
 		prismicLongFormContent,
 	};
 
-	const { error, statusCode, cityCode } = componentProps;
+	const { cityCode } = componentProps;
 	const isDesktop = PlatformUtils.isDesktop();
 	const isGlobalCategoryPage = cityCode === GLOBAL_CITY_CODE;
-
-	if (error) return <Error statusCode={statusCode} />;
 
 	return (
 		<RenderOneOf
@@ -413,4 +412,4 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 
 CategoryPage.displayName = 'CategoryPage';
 
-export default CategoryPage;
+export default withPageError(CategoryPage);

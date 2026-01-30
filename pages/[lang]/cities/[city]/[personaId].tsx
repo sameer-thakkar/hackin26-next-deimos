@@ -1,12 +1,13 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Error from 'pages/_error';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { css } from '@headout/pixie/css';
+
+import withPageError from 'HOC/withPageError';
 
 import FilterBox from 'Containers/common/personaAffinity/filterBox';
 import Header from 'Containers/common/personaAffinity/header';
@@ -104,8 +105,6 @@ type TPersonaPageProps = {
 
 const PersonaPage = ({
 	cityCode,
-	error,
-	statusCode,
 	isDesktop,
 	lang,
 	helmetFunctions,
@@ -161,8 +160,6 @@ const PersonaPage = ({
 			[ANALYTICS_PROPERTIES.PERSONA_TYPE]: currentPersonaType,
 		});
 	}, [currentPersonaType]);
-
-	if (error) return <Error statusCode={statusCode} />;
 
 	const breadcrumbs = (
 		<BreadCrumbContainer>
@@ -258,4 +255,4 @@ const PersonaPage = ({
 
 PersonaPage.getInitialProps = getInitialProps;
 
-export default PersonaPage;
+export default withPageError(PersonaPage);

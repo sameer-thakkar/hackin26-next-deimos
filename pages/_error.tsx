@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 
 import DesktopError from 'Containers/desktop/error';
@@ -8,6 +8,7 @@ import MobileNotFound from 'Containers/mobile/notFound';
 
 import { sendException } from 'Utils/coralogix/log';
 import { isProductionEnvironment } from 'Utils/envUtils';
+import { getLoggableError } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -19,29 +20,43 @@ import {
 	LOG_CATEGORIES,
 	LOG_LEVELS,
 	PAGE_TYPE,
-	UNKNOWN_ERROR,
 } from 'Constants/constants';
 
 const ErrorPage = (props: any) => {
-	const { statusCode, err } = props;
+	const { statusCode, err, error } = props;
 	const dispatch = useDispatch();
+	const hasLoggedRef = useRef(false);
 
 	useEffect(() => {
 		dispatch(changePage(PAGE_TYPE.ERROR));
-		if (statusCode !== 404) {
-			sendException({
-				exception: err?.stack ? err : new Error(UNKNOWN_ERROR),
-				hint: {
-					tags: {
-						exceptionLabel: ERROR_LOG_TAGS.ERROR_PAGE_VIEWED,
-					},
-				},
-				title: 'ERROR_PAGE_VIEWED',
-				severity: LOG_LEVELS.ERROR as any,
-				methodName: 'ErrorPage',
-			});
+
+		// Skip logging if this is a 404
+		if (statusCode === 404 || hasLoggedRef.current) {
+			return;
 		}
-	}, [err, statusCode]);
+
+		hasLoggedRef.current = true;
+
+		const loggableError = getLoggableError(err, error, statusCode);
+
+		sendException({
+			exception: loggableError,
+			hint: {
+				tags: {
+					exceptionLabel: ERROR_LOG_TAGS.ERROR_PAGE_VIEWED,
+					statusCode: String(statusCode),
+				},
+			},
+			title: `[CLIENT ERROR] [${statusCode}] - ${loggableError.message}`,
+			severity: LOG_LEVELS.ERROR as any,
+			methodName: 'ErrorPage',
+			metaData: {
+				statusCode,
+				errorName: loggableError.name,
+				errorMessage: loggableError.message,
+			},
+		});
+	}, [dispatch, err, error, statusCode]);
 
 	const desktopError =
 		statusCode === 404 ? (
@@ -67,26 +82,40 @@ ErrorPage.getInitialProps = async ({
 	req,
 	err,
 }: any) => {
-	if (req && res && isProductionEnvironment()) {
-		if (res.statusCode !== 404) {
-			sendException({
-				exception: err?.stack ? err : new Error(UNKNOWN_ERROR),
-				hint: {
-					tags: {
-						exceptionLabel: ERROR_LOG_TAGS.ERROR_PAGE_VIEWED,
-					},
-				},
-				title: `[PAGE LOADING ERROR] [${res.statusCode}] - ${asPath}`,
-				severity: LOG_LEVELS.WARNING as any,
-				methodName: 'ErrorPage.getInitialProps',
-				category: LOG_CATEGORIES.PAGE_LOADING_ERROR,
-			});
-		}
-	}
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const statusCode = res?.statusCode || err?.statusCode || 500;
+
+	// Log server-side errors in production (non-404)
+	if (req && res && isProductionEnvironment() && statusCode !== 404) {
+		const loggableError = err?.stack
+			? err
+			: new Error(`Server error (status: ${statusCode}) - ${asPath}`);
+
+		sendException({
+			exception: loggableError,
+			hint: {
+				tags: {
+					exceptionLabel: ERROR_LOG_TAGS.ERROR_PAGE_VIEWED,
+					statusCode: String(statusCode),
+				},
+			},
+			title: `[PAGE LOADING ERROR] [${statusCode}] - ${asPath}`,
+			severity: LOG_LEVELS.ERROR as any,
+			methodName: 'ErrorPage.getInitialProps',
+			category: LOG_CATEGORIES.PAGE_LOADING_ERROR,
+			metaData: {
+				statusCode,
+				path: asPath,
+				errorName: loggableError.name,
+				errorMessage: loggableError.message,
+			},
+		});
+	}
+
 	await store.dispatch(changePage(PAGE_TYPE.ERROR));
 	await store.dispatch(fetchCities());
-	return { location, err };
+
+	return { location, err, statusCode };
 };
 
 export default ErrorPage;

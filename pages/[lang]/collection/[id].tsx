@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
 
+import withPageError from 'HOC/withPageError';
+
 import {
 	ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_LIMIT,
 	ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_OFFSET,
@@ -140,13 +142,6 @@ const getOpenGraphImageParamters = ({ state, id, url, title }) => {
 	return params;
 };
 
-const Error = dynamic(
-	() => import(/* webpackChunkName: "error-page" */ 'pages/_error'),
-	{
-		loading: () => <BrandLoader isLoading />,
-	},
-);
-
 const CollectionsDesktopPage = dynamic(
 	() =>
 		import(
@@ -183,14 +178,11 @@ const CollectionsPage = (props: any) => {
 	const {
 		id,
 		query = {},
-		error,
-		statusCode,
 		prismicLongFormUID,
 		collectionType,
 		countryCode,
 		productIds = [],
 	} = props;
-	const hasError = error || (statusCode !== undefined && statusCode !== 200);
 
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { lang = 'en' } = query;
@@ -206,7 +198,7 @@ const CollectionsPage = (props: any) => {
 		const currentCity = getCurrentCity(state);
 		const citiesRanking: number[] = getCollectionCitiesRanking(
 			state,
-			currentCity.cityCode,
+			currentCity?.cityCode ?? '',
 		);
 		const collectionRank =
 			citiesRanking?.findIndex((rank: number) => rank === Number(id)) ||
@@ -360,8 +352,6 @@ const CollectionsPage = (props: any) => {
 			});
 		}
 	}, [id, experimentsLoading]);
-
-	if (hasError) return <Error statusCode={statusCode} />;
 
 	if (ENTERTAINMENT_COLLECTION_IDS.includes(Number(id))) {
 		return <EntertainmentCollectionPage {...componentProps} />;
@@ -868,4 +858,4 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 	};
 };
 
-export default CollectionsPage;
+export default withPageError(CollectionsPage);

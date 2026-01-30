@@ -1,6 +1,8 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
+import withPageError from 'HOC/withPageError';
+
 import { serverFunctions } from 'Containers/common/cityCollectionsPage';
 
 import { BrandLoader } from 'Components/common/brandLoader';
@@ -101,4 +103,4 @@ CityCollectionsPage.getInitialProps = async (ctx: any) => {
 	};
 };
 
-export default CityCollectionsPage;
+export default withPageError(CityCollectionsPage);

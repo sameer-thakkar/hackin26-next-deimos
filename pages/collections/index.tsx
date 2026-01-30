@@ -2,6 +2,8 @@ import React from 'react';
 
 import { renderError } from 'Server/errors';
 
+import withPageError from 'HOC/withPageError';
+
 import CollectionsSitemap from 'Containers/common/collectionSitemap';
 
 import { generateLimitOffsetByPage } from 'Utils/cityUtils';
@@ -22,9 +24,9 @@ import { changePage } from 'Actions/page';
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-const CollectionsSitemapPage = (props: any) => (
-	<CollectionsSitemap {...props} />
-);
+const CollectionsSitemapPage = (props: any) => {
+	return <CollectionsSitemap {...props} />;
+};
 
 CollectionsSitemapPage.getInitialProps = async ({
 	store,
@@ -105,4 +107,4 @@ CollectionsSitemapPage.getInitialProps = async ({
 	};
 };
 
-export default CollectionsSitemapPage;
+export default withPageError(CollectionsSitemapPage);

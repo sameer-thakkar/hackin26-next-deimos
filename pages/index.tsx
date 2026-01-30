@@ -1,6 +1,8 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
+import withPageError from 'HOC/withPageError';
+
 import { BrandLoader } from 'Components/common/brandLoader';
 
 import { isServer } from 'Utils/envUtils';
@@ -50,12 +52,12 @@ const HomePage = (props: any) => {
 
 HomePage.getInitialProps = async (ctx: any) => {
 	const { store, query, req, res, pathname, asPath, localizedStrings } = ctx;
-	const { lang } = query;
+	const { lang } = query ?? {};
 	const [path] = asPath?.split('?') || [];
+
 	const state = store.getState();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const isBot = isBotfromStateUtils(state);
-
 	/* PrePush Server Functions */
 	const userLandingUrl = getUserLandingUrl(state);
 	if (userLandingUrl) {
@@ -123,4 +125,4 @@ HomePage.getInitialProps = async (ctx: any) => {
 	};
 };
 
-export default HomePage;
+export default withPageError(HomePage);

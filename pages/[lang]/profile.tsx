@@ -1,6 +1,8 @@
 import React from 'react';
 import cookie from 'nookies';
 
+import withPageError from 'HOC/withPageError';
+
 import ProfilePageMobile from 'Containers/mobile/profilePage';
 
 import PlatformUtils from 'Utils/platformUtils';
@@ -57,4 +59,4 @@ ProfilePageElements.getInitialProps = async (ctx: any) => {
 	};
 };
 
-export default ProfilePageElements;
+export default withPageError(ProfilePageElements);

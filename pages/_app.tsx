@@ -17,7 +17,7 @@ import { ZustandProvider } from 'Zustand/ZustandProvider';
 import { ToastProvider } from '@headout/eevee';
 import { cx } from '@headout/pixie/css';
 
-import { ErrorCode, renderError } from 'Server/errors';
+import { getEffectiveStatusCode, renderError } from 'Server/errors';
 import { initializeClarity } from 'Server/initializeTrackingScripts';
 
 import ExperimentProvider from 'HOC/experimentProvider';
@@ -343,8 +343,8 @@ class AppElementsClass extends App<Props> {
 			});
 		}
 
-		strings.setContent({
-			default: props.localizedStrings,
+		strings?.setContent({
+			default: props?.localizedStrings || {},
 		});
 
 		if (RTL_LANGUAGE_CODES.includes(lang)) {
@@ -354,7 +354,7 @@ class AppElementsClass extends App<Props> {
 		const { cookies, isBot, store } = props;
 		const state = store.getState();
 		this.setCustomDimension(state);
-		const hsidReady = !!cookies[COOKIE.SANDBOX_ID] || isBot;
+		const hsidReady = !!cookies?.[COOKIE.SANDBOX_ID] || isBot;
 		this.state = {
 			...this.state,
 			hsidReady,
@@ -739,7 +739,7 @@ class AppElementsClass extends App<Props> {
 				? ANALYTICS_PLATFORM.DESKTOP
 				: ANALYTICS_PLATFORM.MOBILE,
 			isSignedIn: !!user,
-			hsId: cookies[COOKIE.SANDBOX_ID],
+			hsId: cookies?.[COOKIE.SANDBOX_ID],
 			host,
 			path: asPath,
 			currentCity: currentCityCode,
@@ -752,7 +752,7 @@ class AppElementsClass extends App<Props> {
 			currencyCode: currencyCode ?? defaultCityCurrencyCode,
 			countryName,
 			countryDisplayName: displayName,
-			experimentId: cookies[COOKIE.EXPERIMENT_ID],
+			experimentId: cookies?.[COOKIE.EXPERIMENT_ID],
 			...pageSpecificProperties,
 		});
 	};
@@ -804,12 +804,12 @@ class AppElementsClass extends App<Props> {
 			location,
 			cookies,
 			host,
-			serverStatusCode,
+			statusCode,
 			isBot,
 			err,
 			zStore,
 		} = this.props as Record<string, any>;
-		const showComponent = !serverStatusCode;
+		const hasError = statusCode !== undefined && statusCode >= 400;
 		const {
 			showTimerPopUp,
 			pageLoaded,
@@ -923,9 +923,9 @@ class AppElementsClass extends App<Props> {
 			PlatformUtils.isDesktop() ? headerClassDesktop : headerClassMobile,
 			mainContentStyles({
 				isVisible: Boolean(
-					showComponent && pageLoaded && !showVerificationLoader,
+					!hasError && pageLoaded && !showVerificationLoader,
 				),
-				hasError: Boolean(serverStatusCode),
+				hasError: hasError,
 			}),
 		);
 
@@ -1001,21 +1001,17 @@ class AppElementsClass extends App<Props> {
 											// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
 											ref={this.selfRef}
 										>
-											{!isConfirmationPageOnServer && (
-												<Component
-													{...pageProps}
-													deviceType={deviceType}
-												/>
-											)}
+											{!isConfirmationPageOnServer &&
+												!hasError && (
+													<Component
+														{...pageProps}
+														deviceType={deviceType}
+													/>
+												)}
 										</main>
-										<Conditional
-											if={
-												!showComponent &&
-												serverStatusCode
-											}
-										>
+										<Conditional if={hasError}>
 											<Error
-												statusCode={serverStatusCode}
+												statusCode={statusCode}
 												location={location}
 												query={location?.query}
 												err={err}
@@ -1036,7 +1032,11 @@ class AppElementsClass extends App<Props> {
 										<HasOffers key='has-offers' />
 
 										<Conditional
-											if={pageLoaded && !hideCommonFooter}
+											if={
+												pageLoaded &&
+												!hideCommonFooter &&
+												!hasError
+											}
 										>
 											<Conditional
 												if={!hideWhyHeadoutStrip}
@@ -1096,11 +1096,11 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		const cookies = req ? cookie.get(ctx) : cookie.get();
 		const { cookieBanner } = query;
 		const location = getLocationObjectFromRouter(query, pathname, asPath);
-		const cookieLang = cookies[COOKIE.CONTENT_LANG];
+		const cookieLang = cookies?.[COOKIE.CONTENT_LANG];
 		const paramLang = query.lang;
 		const isRewriteFallbackLang = query.isRWFallbackLang;
 		const languageFromUrl = getLanguageFromUrl(location);
-		const cookieHSID = cookies[COOKIE.SANDBOX_ID];
+		const cookieHSID = cookies?.[COOKIE.SANDBOX_ID];
 		const { host } = req ? req.headers : window.location;
 		const zStore = createZStore();
 
@@ -1151,6 +1151,24 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		if (location.asPath.includes(`/audio-guide/deeplink`)) {
 			return redirectTo(res, `/audio-guide`, 301);
 		}
+		let localizedStrings = null;
+		// lang set in url slug takes precedence over cookie value
+		// as cookie gets set *after* the user has manually changed language
+		// which happens via url slug
+		const lang = getFirstValidLocale([paramLang, cookieLang, 'en']);
+
+		const assignLocalizationLabels = async (spanParent?: any) => {
+			const localizationSpan =
+				spanParent || parentSpan
+					? tracer.startSpan('fetch_localization_labels', {
+							childOf: spanParent || parentSpan,
+					  })
+					: null;
+			localizedStrings = await getLocalizationLabels({
+				lang: ACTIVE_LANGUAGE_CODES.includes(lang) ? lang : 'en',
+			});
+			localizationSpan?.finish();
+		};
 
 		if (hasValidLanguageCode(languageFromUrl, paramLang)) {
 			let [asPath, queryParam] = location.asPath?.split('?') ?? [];
@@ -1225,8 +1243,17 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				);
 			} else {
 				// show 404 if paramLang is invalid.
-				if (!ACTIVE_LANGUAGE_CODES.includes(paramLang))
-					renderError(res, 404);
+				if (!ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
+					await Promise.all([
+						store.dispatch(getDomainConfig(`https://${host}`)),
+						assignLocalizationLabels(),
+					]);
+
+					return {
+						...renderError(res, 404, 'Invalid language code'),
+						localizedStrings,
+					};
+				}
 			}
 		} else if (
 			cookieLang &&
@@ -1263,25 +1290,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				}
 			}
 		}
-
-		// lang set in url slug takes precedence over cookie value
-		// as cookie gets set *after* the user has manually changed language
-		// which happens via url slug
-		const lang = getFirstValidLocale([paramLang, cookieLang, 'en']);
-		let localizedStrings = null;
-
-		const assignLocalizationLabels = async (spanParent?: any) => {
-			const localizationSpan =
-				spanParent || parentSpan
-					? tracer.startSpan('fetch_localization_labels', {
-							childOf: spanParent || parentSpan,
-					  })
-					: null;
-			localizedStrings = await getLocalizationLabels({
-				lang,
-			});
-			localizationSpan?.finish();
-		};
 
 		if (isServer) {
 			const cookieInitSpan = parentSpan
@@ -1449,14 +1457,19 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		const pageStatusCode = res ? res.statusCode : null;
 		const APIServerStatus = getAPIServerError(state);
 		const APIServerStatusCode = APIServerStatus.statusCode;
-		const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
+		const statusCode = getEffectiveStatusCode(
+			pageStatusCode,
+			APIServerStatusCode,
+		);
 
 		await store.dispatch(setServerPageStatus(url, pageStatusCode));
 
-		if (res && serverStatusCode) {
-			res.statusCode = serverStatusCode;
+		// Set response status code if it's an error
+		if (res && statusCode >= 400) {
+			res.statusCode = statusCode;
 		}
-		if (serverStatusCode) {
+		// Change to error page if status code indicates an error
+		if (statusCode >= 400) {
 			store.dispatch(changePage(PAGE_TYPE.ERROR));
 		}
 
@@ -1534,7 +1547,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			currentPage,
 			isServer,
 			location,
-			serverStatusCode,
+			statusCode,
 			host,
 			localizedStrings,
 			isBot: isUABot,

@@ -1,3 +1,7 @@
+import type { HttpError } from 'Server/errors';
+
+import { UNKNOWN_ERROR } from 'Constants/constants';
+
 import {
 	isDevelopmentEnvironment,
 	isProductionEnvironment,
@@ -48,13 +52,28 @@ export const error = (...err) => {
 					: { raw: errorObj };
 
 			// log to console.error so dd-trace picks it up
+			// dd-trace requires string output, not raw objects
 			// eslint-disable-next-line no-console
-			console.error({
-				level: 'error',
-				message: errorData.message,
-				stack: errorData.stack,
-				...errorData,
-			});
+			try {
+				// eslint-disable-next-line no-console
+				console.error(
+					JSON.stringify({
+						level: 'error',
+						message: errorData.message,
+						stack: errorData.stack,
+						...errorData,
+					}),
+				);
+			} catch (_) {
+				// eslint-disable-next-line no-console
+				console.error(
+					JSON.stringify({
+						level: 'error',
+						message: errorData.message,
+						stack: errorData.stack,
+					}),
+				);
+			}
 		} else {
 			// Client-side production
 			console.error(...err); // eslint-disable-line no-console
@@ -79,4 +98,27 @@ export const getStackTrace = () => {
 	} catch (error: any) {
 		return error.stack;
 	}
+};
+
+/**
+ * Gets the best available error object for logging.
+ * Prioritizes: err (Next.js context) > error (from renderError) > fallback Error
+ */
+export const getLoggableError = (
+	err: Error | undefined,
+	error: Error | HttpError | undefined,
+	statusCode: number,
+): Error => {
+	// Prefer Next.js context error if it has a stack trace
+	if (err?.stack) {
+		return err;
+	}
+
+	// Use error from renderError (now always an HttpError instance)
+	if (error instanceof Error) {
+		return error;
+	}
+
+	// Fallback to a new error with status code info
+	return new Error(`${UNKNOWN_ERROR} (status: ${statusCode})`);
 };

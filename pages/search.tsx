@@ -1,6 +1,8 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
+import withPageError from 'HOC/withPageError';
+
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -47,4 +49,4 @@ SearchListPageElements.getInitialProps = async ({
 	};
 };
 
-export default SearchListPageElements;
+export default withPageError(SearchListPageElements);

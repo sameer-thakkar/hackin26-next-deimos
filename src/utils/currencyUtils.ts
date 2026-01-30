@@ -1,6 +1,7 @@
 import Router from 'next/router';
 import { isNumber } from 'util';
 
+import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
 import type { ICurrency } from 'Constants/currency';
 import {
 	CURRENCY_SYMBOL_OVERRIDES,
@@ -64,8 +65,8 @@ export const getLocalisedPrice = (
 		minimumFractionDigits: isInteger ? 0 : currency.precision,
 		maximumFractionDigits: isInteger ? 0 : currency.precision,
 	};
-
-	const formatter = new Intl.NumberFormat(lang, currencyOptions);
+	const validLang = ACTIVE_LANGUAGE_CODES.includes(lang) ? lang : 'en';
+	const formatter = new Intl.NumberFormat(validLang, currencyOptions);
 
 	const parts = formatter.formatToParts(price);
 	// We want to keep the currencySymbol uniform across locales instead of the varying symbols that Web API provides.
@@ -218,7 +219,8 @@ export const getShortPriceParts = (() => {
 				  }
 				: commonOptions;
 
-		const formatter = new Intl.NumberFormat(lang, currencyOptions);
+		const validLang = ACTIVE_LANGUAGE_CODES.includes(lang) ? lang : 'en';
+		const formatter = new Intl.NumberFormat(validLang, currencyOptions);
 		const parts = formatter.formatToParts(price);
 		const currencyPart = parts.find(part => part.type === 'currency');
 		if (currencyPart) {

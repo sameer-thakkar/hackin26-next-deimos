@@ -1,6 +1,7 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
-import Error from 'pages/_error';
+
+import withPageError from 'HOC/withPageError';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 
@@ -48,10 +49,6 @@ const GlobalCategoryPageMobile = dynamic(
 );
 
 const CategoryPage = (props: any) => {
-	const { error, statusCode } = props;
-
-	if (error) return <Error statusCode={statusCode} />;
-
 	return PlatformUtils.isDesktop() ? (
 		<GlobalCategoryPageDesktop {...props} />
 	) : (
@@ -126,4 +123,4 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 	};
 };
 
-export default CategoryPage;
+export default withPageError(CategoryPage);

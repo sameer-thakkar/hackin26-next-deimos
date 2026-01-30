@@ -127,6 +127,7 @@ class ProductPageElements extends Component<ProductPageElementsProps> {
 	componentDidMount() {
 		const { id, lang, product, currentCityCode, resetBookingStore } =
 			this.props;
+
 		const { currency, listingPrice, city: productCity } = product || {};
 		if (listingPrice) {
 			const { finalPrice } = listingPrice;

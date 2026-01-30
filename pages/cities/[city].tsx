@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Error from 'pages/_error';
 
 import { renderError } from 'Server/errors';
+
+import withPageError from 'HOC/withPageError';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 
@@ -71,7 +72,6 @@ const CityPageMobile = dynamic(() => import('Containers/mobile/cityPage'), {
 });
 
 const CityPage = (props: any) => {
-	const { error, statusCode } = props;
 	const { currentCity, lang } = useSelector(state => ({
 		currentCity: getCurrentCity(state),
 		lang: getCurrentLanguageCode(state),
@@ -109,8 +109,6 @@ const CityPage = (props: any) => {
 			});
 		}
 	}, [currentCity, lang]);
-
-	if (error) return <Error statusCode={statusCode} />;
 
 	return PlatformUtils.isDesktop() ? (
 		<CitiesFeedPageDesktop {...componentProps} />
@@ -298,4 +296,4 @@ CityPage.getInitialProps = async (ctx: any) => {
 	};
 };
 
-export default CityPage;
+export default withPageError(CityPage);

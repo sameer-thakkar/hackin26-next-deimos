@@ -6,6 +6,8 @@ import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { createGlobalStyle } from 'styled-components';
 
+import withPageError from 'HOC/withPageError';
+
 import HelmetUtilities from 'Utils/helmetUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getUser, getUserFetchStatus } from 'Utils/stateUtils';
@@ -227,7 +229,7 @@ ManageBookings.getInitialProps = async ({ store }: any) => {
 	};
 };
 
-export default ManageBookings;
+export default withPageError(ManageBookings);
 
 const GlobalProductHighlightMarkupStyle = createGlobalStyle`
 	.aqua-html-product-highlight-markup {

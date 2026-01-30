@@ -3,10 +3,11 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import cookie from 'nookies';
-import Error from 'pages/_error';
 import type { TStoreState } from 'Zustand/type';
 
 import { renderError } from 'Server/errors';
+
+import withPageError from 'HOC/withPageError';
 
 import ProductPageBase, {
 	connectProductPage,
@@ -202,10 +203,6 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	render() {
-		// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
-		const { error, statusCode } = this.props;
-		if (error) return <Error statusCode={statusCode} />;
-
 		const isDesktop = PlatformUtils.isDesktop();
 
 		return isDesktop ? (
@@ -275,7 +272,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		const url = `${location.href}${location.search}`;
 
 		if (!isNumericProductId(id)) {
-			return renderError(res, 404);
+			return renderError(res, 404, 'Invalid product ID');
 		}
 
 		const apiLang = getApiString(lang);
@@ -327,7 +324,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			if (computedUrl === url) return Promise.resolve();
 		} catch (err) {
 			if (err && (err as any).status === 404) {
-				return renderError(res, 404);
+				return renderError(res, 404, 'Product not found');
 			}
 			return renderError(res, 500);
 		}
@@ -389,8 +386,9 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			store.dispatch(fetchPinnedReviewsByTgid({ tgId: id, lang })),
 		]);
 		const product = getProduct(store.getState(), id);
+
 		if (!product) {
-			return renderError(res, 404);
+			return renderError(res, 404, 'Product not found');
 		}
 		const country = getCountryFromCurrentCity(store.getState());
 		const { code: countryCode } = country || {};
@@ -496,6 +494,6 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 	}
 };
 
-const ProductPage = connectProductPage(ProductPageElements);
+const ProductPage = withPageError(connectProductPage(ProductPageElements));
 
 export default ProductPage;

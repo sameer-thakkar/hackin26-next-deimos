@@ -31,6 +31,6 @@ export type TProductMeetingPointDetailsDisplayConfig = {
 
 export type TProductMeetingPointDetails = {
 	displayConfig: TProductMeetingPointDetailsDisplayConfig;
-	location: TProductMeetingPointDetailsLocation;
+	location?: TProductMeetingPointDetailsLocation;
 	localisedCopy?: string;
 };

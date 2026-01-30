@@ -1,5 +1,7 @@
 import React from 'react';
 
+import withPageError from 'HOC/withPageError';
+
 import TermsOfUsePage from 'Containers/common/termsOfUsePage';
 
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -44,4 +46,4 @@ TermsOfUseElements.getInitialProps = async ({ store }: any) => {
 	return {};
 };
 
-export default TermsOfUseElements;
+export default withPageError(TermsOfUseElements);

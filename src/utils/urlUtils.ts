@@ -88,7 +88,7 @@ export const getCategoryParams = (category: any) => {
 };
 
 export const getQueryObject = (location: any) =>
-	queryParser.parse(location.search);
+	queryParser.parse(location?.search || '');
 
 export const getQueryObjectFromUrl = (url: string) => {
 	if (!url || !url.includes('?')) return {};

@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Error from 'pages/_error';
 import type { TCitySection } from 'Zustand/slices/citySections/types';
 
 import { renderError } from 'Server/errors';
+
+import withPageError from 'HOC/withPageError';
 
 import { ComponentRegistry } from 'Containers/mobile/cityPage/componentRegistry';
 import { CITY_PAGE_PRE_LOAD_SECTION_COUNT } from 'Containers/mobile/cityPage/constants';
@@ -81,7 +82,6 @@ const CityPageMobile = dynamic(() => import('Containers/mobile/cityPage'), {
 });
 
 const CityPage = (props: any) => {
-	const { error, statusCode } = props;
 	const { prismicLongFormUID } = props;
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { currentCity, lang } = useSelector(state => ({
@@ -119,8 +119,6 @@ const CityPage = (props: any) => {
 			});
 		}
 	}, [currentCity, lang]);
-
-	if (error) return <Error statusCode={statusCode} />;
 
 	return PlatformUtils.isDesktop() ? (
 		<CitiesFeedPageDesktop {...componentProps} />
@@ -455,4 +453,4 @@ const loadForMobile = async (ctx: any) => {
 	};
 };
 
-export default CityPage;
+export default withPageError(CityPage);

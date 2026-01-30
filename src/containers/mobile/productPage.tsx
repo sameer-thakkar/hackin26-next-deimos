@@ -1023,14 +1023,16 @@ class ProductPageElements extends ProductPageBase {
 				<Conditional if={!!productMeetingPointDetails}>
 					<ProductMeetingPointMap
 						coordinates={
-							productMeetingPointDetails.location?.coordinates
+							productMeetingPointDetails?.location?.coordinates
 						}
-						address={productMeetingPointDetails.location?.address}
-						radius={productMeetingPointDetails.location?.radius}
-						displayConfig={productMeetingPointDetails.displayConfig}
-						text={productMeetingPointDetails.localisedCopy}
+						address={productMeetingPointDetails?.location?.address}
+						radius={productMeetingPointDetails?.location?.radius}
+						displayConfig={
+							productMeetingPointDetails?.displayConfig
+						}
+						text={productMeetingPointDetails?.localisedCopy}
 						isMobile={true}
-						placeId={productMeetingPointDetails.location?.placeId}
+						placeId={productMeetingPointDetails?.location?.placeId}
 						mapInteractionBlockingOverlayText={
 							strings.MAP_INTERACTION_BLOCKING_OVERLAY_TEXT
 						}

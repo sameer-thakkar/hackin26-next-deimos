@@ -1,6 +1,8 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
+import withPageError from 'HOC/withPageError';
+
 import { SignInBanner } from 'Components/common/helpPage/signInBanner';
 
 const HelpScreen = dynamic(() =>
@@ -16,4 +18,4 @@ const Help = () => {
 	);
 };
 
-export default Help;
+export default withPageError(Help);

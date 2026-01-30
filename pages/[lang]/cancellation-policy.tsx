@@ -1,5 +1,7 @@
 import React from 'react';
 
+import withPageError from 'HOC/withPageError';
+
 import CancellationPolicyPage, {
 	getCancellationPolicyCanonicalUrl,
 	getCancellationPolicyTitle,
@@ -22,4 +24,4 @@ const CancellationPolicyElements = () => {
 	);
 };
 
-export default CancellationPolicyElements;
+export default withPageError(CancellationPolicyElements);
