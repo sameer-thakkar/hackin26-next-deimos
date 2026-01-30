@@ -14,11 +14,7 @@ import { notify } from 'Components/common/notify';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
-import {
-	getCurrentCountryCode,
-	getHost,
-	getUserCountryCode,
-} from 'Utils/stateUtils';
+import { getCurrentCountryCode, getUserCountryCode } from 'Utils/stateUtils';
 import { getNakedDomain, isCartRecommendationsPageUrl } from 'Utils/urlUtils';
 
 import { COOKIE, GDPR_COUNTRY_CODES, TIME } from 'Constants/constants';
@@ -44,11 +40,7 @@ const NO_CONSENT_BANNER_ROUTES = [`/voucher/embed`];
 const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 	const [isVisible, setVisibility] = useState(false);
 	const [showModal, setShowModal] = useState(false);
-	const { host } = useSelector(state => {
-		return {
-			host: getHost(state),
-		};
-	});
+	const host = typeof window !== 'undefined' ? window.location.hostname : '';
 	const { pathname, events: routerEvents } = useRouter();
 	const isPrivacyPage = pathname.includes('privacy-policy');
 	const isCartRecommendationsPage = isCartRecommendationsPageUrl(pathname);
