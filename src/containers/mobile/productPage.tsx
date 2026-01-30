@@ -1392,8 +1392,12 @@ class ProductPageElements extends ProductPageBase {
 		);
 
 		const showItinerarySection = this.shouldShowItinerarySection();
-		const isHOHOItinerary = checkIfHOHOItinerary(itineraryData![0]);
-		const isCruisesItinerary = checkIfCruisesItinerary(itineraryData![0]);
+		const isHOHOItinerary = itineraryData?.length
+			? checkIfHOHOItinerary(itineraryData[0])
+			: false;
+		const isCruisesItinerary = itineraryData?.length
+			? checkIfCruisesItinerary(itineraryData[0])
+			: false;
 		const showSummarySection = this.shouldShowSummarySection(summary);
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 		const isItineraryInPreviewMode = this.isItineraryInPreviewMode();

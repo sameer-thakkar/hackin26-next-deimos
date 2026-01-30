@@ -444,8 +444,7 @@ const FooterElements = (props: FooterElementsProps) => {
 
 		return (
 			!showFooter ||
-			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-			host.startsWith('book.') ||
+			host?.startsWith('book.') ||
 			isMobileBookingPage ||
 			isMobileProfilePage ||
 			isTourSelectionPage ||
