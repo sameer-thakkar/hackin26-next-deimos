@@ -6,6 +6,8 @@ import classNames from 'classnames';
 import styled, { createGlobalStyle } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box, Text } from '@headout/eevee';
+import { css, cva } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
@@ -19,10 +21,7 @@ import {
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 import { CrossSvg } from 'Assets/svg/crossIcon';
@@ -197,17 +196,34 @@ const CategoryPageWrapper = styled.div`
 	.product-list-wrapper {
 		margin-bottom: 2rem;
 	}
-
-	.top-experiences-heading {
-		margin-left: 1rem;
-		color: ${colors.GREY_DS.G2};
-		margin-top: ${({
-			// @ts-expect-error TS(2339): Property 'hasCollections' does not exist on type '... Remove this comment to see the full error message
-			hasCollections,
-		}) => (hasCollections ? 0 : '2rem')};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	}
 `;
+const topExpTitleStyles = cva({
+	base: {
+		marginLeft: 'space.16',
+		color: 'semantic.text.grey.2',
+		textStyle: 'heading.regular',
+	},
+	variants: {
+		shouldShowCollections: {
+			true: {
+				marginTop: 'space.0',
+			},
+			false: {
+				marginTop: 'space.32',
+			},
+		},
+	},
+});
+
+const categoryTitleStyles = css({
+	color: 'semantic.text.grey.2',
+	textStyle: 'heading.medium',
+});
+
+const categoryOptionStyles = css({
+	color: 'semantic.text.grey.2',
+	textStyle: 'ui.label.regular',
+});
 
 const CategoryNameContainer = styled.div`
 	display: flex;
@@ -215,11 +231,6 @@ const CategoryNameContainer = styled.div`
 	justify-content: flex-start;
 	align-items: center;
 	outline: none;
-
-	.category-name {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-	}
 
 	svg {
 		width: 1rem;
@@ -235,12 +246,18 @@ const CategoryNameContainer = styled.div`
 
 const TopAttractionsWrapper = styled.div`
 	margin-top: 2rem;
-
-	.top-attractions-heading {
-		margin: 0 0 1.5rem 1rem;
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	}
 `;
+
+const topAttractionTitle = css({
+	marginBottom: 'space.12',
+	marginLeft: 'space.16',
+	textStyle: 'heading.regular',
+});
+
+const categoryModalCloseIconStyles = css({
+	marginLeft: 'space.8',
+	marginTop: 'space.4',
+});
 
 const ProductsNotFoundContainer = styled.div`
 	display: flex;
@@ -442,7 +459,9 @@ const GlobalCategoryPageElements = ({
 							className={'category-block'}
 							as={'a'}
 						>
-							<LSpan className={'category-name'}>{name}</LSpan>
+							<Text as='span' className={categoryOptionStyles}>
+								{name}
+							</Text>
 						</CategoryBlock>
 					)
 				);
@@ -459,7 +478,9 @@ const GlobalCategoryPageElements = ({
 						className={'category-block'}
 						as={'a'}
 					>
-						<LSpan className={'category-name'}>{name}</LSpan>
+						<Text as='span' className={categoryOptionStyles}>
+							{name}
+						</Text>
 					</CategoryBlock>
 				)
 			);
@@ -494,6 +515,7 @@ const GlobalCategoryPageElements = ({
 	const PRODUCT_LIST_LIMIT = isBot
 		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
 		: NEXT_NEW_PRODUCTS_PAGINATION;
+	const topExpClass = topExpTitleStyles({ shouldShowCollections });
 
 	return (
 		<>
@@ -525,14 +547,14 @@ const GlobalCategoryPageElements = ({
 					role={'button'}
 					tabIndex={0}
 				>
-					<LH1 className={'category-name'}>
+					<Text as='h2' className={categoryTitleStyles}>
 						{heading
 							? heading
 							: strings.formatString(
 									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 									cityDisplayName ?? '',
 							  )}
-					</LH1>
+					</Text>
 					<ChevronDownSvg />
 				</CategoryNameContainer>
 
@@ -553,9 +575,9 @@ const GlobalCategoryPageElements = ({
 
 				<Conditional if={shouldShowCollections}>
 					<TopAttractionsWrapper>
-						<LH2 className='top-attractions-heading'>
+						<Text as='h2' className={topAttractionTitle}>
 							{strings.POPULAR_THINGS_TO_DO}
-						</LH2>
+						</Text>
 						<TopAttractionCarousel
 							lang={lang}
 							cityCode={cityCode}
@@ -569,14 +591,14 @@ const GlobalCategoryPageElements = ({
 				<Conditional
 					if={pageType !== FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE}
 				>
-					<LH2 className='top-experiences-heading'>
+					<Text as='h2' className={topExpClass}>
 						{cityDisplayName
 							? strings.formatString(
 									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 									cityDisplayName,
 							  )
 							: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-					</LH2>
+					</Text>
 				</Conditional>
 				<ProductListSortAndCount
 					totalItems={totalItems}
@@ -634,17 +656,20 @@ const GlobalCategoryPageElements = ({
 					allowTouchEvents
 					zIndex={100001} //header's zIndex
 				>
-					<HeadingSection className={'modal-heading-section'}>
-						<LH2 className={'name'}>
+					<HeadingSection>
+						<Text as='h2' className={'name'}>
 							{cityCode && cityCode !== GLOBAL_CITY_CODE
 								? strings.formatString(
 										strings.CATEGORY_PAGE.CATEGORIES_CITY,
 										cityDisplayName,
 								  )
 								: strings.CATEGORY_PAGE.CATEGORIES_GLOBAL}
-						</LH2>
+						</Text>
+
+						<Box className={categoryModalCloseIconStyles}>
+							<CrossSvg onClick={onHideCategoriesModalClick} />
+						</Box>
 					</HeadingSection>
-					<CrossSvg onClick={onHideCategoriesModalClick} />
 
 					<CategoriesGridSection>
 						{cityCode && cityCode !== GLOBAL_CITY_CODE

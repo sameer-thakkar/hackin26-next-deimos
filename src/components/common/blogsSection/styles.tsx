@@ -2,6 +2,7 @@
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css as pixieCss } from '@headout/pixie/css';
 import { token } from '@headout/pixie/tokens';
 
 import colors from 'Static/typography/colors';
@@ -55,6 +56,16 @@ export const SectionHeading = styled.h2`
 	}
 `;
 
+export const sectionHeadingStyles = pixieCss({
+	color: 'semantic.text.grey.2',
+	textStyle: 'heading.large',
+	marginLeft: 'space.0',
+
+	'@media (max-width: 768px)': {
+		textStyle: 'heading.regular',
+		marginLeft: 'space.16',
+	},
+});
 export const MobileBlogsContainer = styled.div`
 	display: flex;
 	flex-direction: column;

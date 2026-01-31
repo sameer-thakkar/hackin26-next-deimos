@@ -11,12 +11,6 @@ export const StyledContainer = styled.div`
 		@media (max-width: 768px) {
 			padding-inline: 1rem;
 		}
-		.feed-section-header-title {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-			@media (min-width: 768px) {
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-			}
-		}
 	}
 	.carousel-container {
 		margin-block-start: 0.375rem;

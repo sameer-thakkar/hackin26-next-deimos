@@ -2,21 +2,7 @@
 
 exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedListWrapper successfully 1`] = `
 <DocumentFragment>
-  .c0.feed-section-header-title {
-  color: #444;
-  font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 24px;
-  font-weight: 500;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 28px;
-  -webkit-letter-spacing: 0.8px;
-  -moz-letter-spacing: 0.8px;
-  -ms-letter-spacing: 0.8px;
-  letter-spacing: 0.8px;
-}
-
-.c19 {
+  .c18 {
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
@@ -44,7 +30,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   z-index: 10;
 }
 
-.c16 {
+.c15 {
   display: grid;
   grid-template-areas: 'scratch scratch' 'price saved';
   -webkit-box-pack: left;
@@ -61,7 +47,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   margin-right: 0.625rem;
 }
 
-.c16 .tour-price {
+.c15 .tour-price {
   grid-area: price;
   color: #444;
   margin-right: 0.125rem;
@@ -77,7 +63,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   letter-spacing: 0px;
 }
 
-.c16 .tour-scratch-price {
+.c15 .tour-scratch-price {
   grid-area: scratch;
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -93,7 +79,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   text-transform: lowercase;
 }
 
-.c16 .tour-scratch-price > span {
+.c15 .tour-scratch-price > span {
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
@@ -110,7 +96,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   text-decoration: line-through;
 }
 
-.c17 {
+.c16 {
   padding: 0.125rem 0.375rem 0.1875rem 0.25rem;
   color: #ffffff;
   border-radius: 0.25rem;
@@ -133,7 +119,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   text-align: center;
 }
 
-.c7 {
+.c6 {
   position: relative;
   height: 100%;
   -webkit-user-select: none;
@@ -142,28 +128,28 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   user-select: none;
 }
 
-.c7 .slider-container {
+.c6 .slider-container {
   height: 100%;
 }
 
-.c7 .slider-frame {
+.c6 .slider-frame {
   height: 100% !important;
 }
 
-.c7 .slider-list {
+.c6 .slider-list {
   height: 100%;
 }
 
-.c7 .slider-list img {
+.c6 .slider-list img {
   height: 100% !important;
   object-fit: cover;
 }
 
-.c7 ul {
+.c6 ul {
   list-style: none;
 }
 
-.c4 {
+.c3 {
   position: relative;
   display: -webkit-box;
   display: -webkit-flex;
@@ -178,11 +164,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   transition: transform 0.35s ease-in-out 0s;
 }
 
-.c4 a {
+.c3 a {
   color: #444;
 }
 
-.c5 {
+.c4 {
   display: grid;
   grid-row-gap: 0.5rem;
   grid-template-rows: 11rem auto;
@@ -193,7 +179,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   position: relative;
 }
 
-.c6 {
+.c5 {
   overflow: hidden;
   isolation: isolate;
   position: relative;
@@ -203,32 +189,32 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   position: relative;
 }
 
-.c6 img {
+.c5 img {
   background: linear-gradient( 249.08deg, #e6e5e5 25.57%, rgba(249,247,247,0.55) 97.08% );
 }
 
-.c8 {
+.c7 {
   display: grid;
   grid-gap: 0.25rem 0;
   grid-template-columns: minmax(0,1fr) auto;
   grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name' 'tour-descriptors tour-descriptors' 'next-available-date next-available-date' 'tour-price tour-price';
 }
 
-.c18 {
+.c17 {
   display: grid;
   grid-gap: 0.25rem 0;
   grid-template-columns: minmax(0,1fr) auto;
   grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name'  'next-available-date next-available-date' 'tour-price tour-price';
 }
 
-.c9 {
+.c8 {
   grid-area: tour-l2booster;
   -webkit-align-self: center;
   -ms-flex-item-align: center;
   align-self: center;
 }
 
-.c9 .l2-booster-label {
+.c8 .l2-booster-label {
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
@@ -246,12 +232,12 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   width: 12.1875rem;
 }
 
-.c9 svg {
+.c8 svg {
   height: 1rem;
   width: 1rem;
 }
 
-.c13 {
+.c12 {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -264,7 +250,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   margin-right: auto;
 }
 
-.c14 {
+.c13 {
   display: grid;
   grid-template-columns: auto auto;
   -webkit-align-items: center;
@@ -273,13 +259,13 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   align-items: center;
 }
 
-.c15 {
+.c14 {
   margin-top: 0.5rem;
   grid-area: tour-price;
   color: #666666;
 }
 
-.c11 {
+.c10 {
   grid-area: tour-descriptors;
   display: grid;
   -webkit-align-items: flex-start;
@@ -290,7 +276,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   margin: 0.25rem 0 0.0625rem 0;
 }
 
-.c12 {
+.c11 {
   display: grid;
   grid-template-columns: 1rem auto;
   grid-column-gap: 0.25rem;
@@ -300,7 +286,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   align-items: end;
 }
 
-.c12 .descriptor-text {
+.c11 .descriptor-text {
   color: #666666;
   font-size: 0.875rem;
   line-height: 1rem;
@@ -308,18 +294,18 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   font-weight: 300;
 }
 
-.c12 svg {
+.c11 svg {
   height: 1rem;
   width: 1rem;
 }
 
-.c10 {
+.c9 {
   grid-area: tour-name;
   width: 100%;
   overflow: hidden;
 }
 
-.c10 span {
+.c9 span {
   overflow: hidden;
   white-space: break-spaces;
   display: -webkit-box !important;
@@ -331,7 +317,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   color: #444;
 }
 
-.c1 {
+.c0 {
   margin-left: 1rem;
   display: -webkit-box;
   display: -webkit-flex;
@@ -339,7 +325,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   display: flex;
 }
 
-.c2 {
+.c1 {
   --button-size: 2rem;
   --icon-size: 1rem;
   cursor: pointer;
@@ -361,36 +347,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   border-radius: 50%;
 }
 
-.c2 svg {
+.c1 svg {
   width: var(--icon-size);
   height: var(--icon-size);
 }
 
-.c2 svg path {
+.c1 svg path {
   stroke: #666666;
 }
 
-.c2:first-child {
+.c1:first-child {
   margin-right: 0.5rem;
 }
 
-.c2:first-child svg {
+.c1:first-child svg {
   margin-right: 0.0625rem;
 }
 
-.c2:last-child svg {
+.c1:last-child svg {
   margin-left: 0.0625rem;
 }
 
-.c2:hover {
+.c1:hover {
   border-color: #C4C4C4;
 }
 
-.c2:disabled svg > path {
+.c1:disabled svg > path {
   stroke: #e2e2e2;
 }
 
-.c3 {
+.c2 {
   width: calc(100% + 1.5rem);
   -webkit-transform: translateX(-0.75rem);
   -ms-transform: translateX(-0.75rem);
@@ -405,18 +391,18 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
 }
 
 @media (max-width:768px) {
-  .c4 {
+  .c3 {
     margin: 0 1rem 0 0;
     width: 17rem;
   }
 }
 
 @media (min-width:768px) {
-  .c4 {
+  .c3 {
     top: 0;
   }
 
-  .c4:hover {
+  .c3:hover {
     top: -0.1875rem;
     -webkit-transition: top 0.2s ease-in-out 0s;
     transition: top 0.2s ease-in-out 0s;
@@ -424,13 +410,13 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
 }
 
 @media (max-width:768px) {
-  .c5 {
+  .c4 {
     grid-template-rows: 10.5rem auto;
   }
 }
 
 @media (max-width:768px) {
-  .c6 {
+  .c5 {
     width: 17rem;
     min-height: 10.5rem;
   }
@@ -451,7 +437,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
           class="core-section-text-container"
         >
           <h2
-            class="c0 block core-text-header core-section-header feed-section-header-title"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:textStyle_heading.regular block core-text-header core-section-header feed-section-header-title"
           >
             Continue booking
           </h2>
@@ -460,11 +446,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
           class="core-section-cta"
         >
           <div
-            class="c1"
+            class="c0"
           >
             <button
               aria-label="Previous"
-              class="c2"
+              class="c1"
             >
               <svg
                 fill="none"
@@ -484,7 +470,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
             </button>
             <button
               aria-label="Next"
-              class="c2"
+              class="c1"
             >
               <svg
                 fill="none"
@@ -507,7 +493,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
       </div>
     </div>
     <div
-      class="c3"
+      class="c2"
     >
       <div
         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -536,19 +522,19 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-0"
                 data-unique-id="CONTINUE_BOOKING-28984"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -587,10 +573,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -599,7 +585,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -609,11 +595,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -639,11 +625,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.2 out of 5 stars based on 6,240 reviews"
@@ -697,11 +683,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -722,7 +708,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             />
                           </svg>
                           <div
-                            class="c17 discount-tag"
+                            class="c16 discount-tag"
                           >
                             10% off
                           </div>
@@ -753,19 +739,19 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-1"
                 data-unique-id="CONTINUE_BOOKING-6732"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -804,10 +790,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c18"
+                    class="c17"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -816,7 +802,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -826,11 +812,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.3 out of 5 stars based on 27,436 reviews"
@@ -884,11 +870,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -922,25 +908,25 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-2"
                 data-unique-id="CONTINUE_BOOKING-17700"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c19"
+                    class="c18"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -979,10 +965,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -991,7 +977,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -1001,11 +987,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -1031,11 +1017,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="NEW"
@@ -1054,11 +1040,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1092,25 +1078,25 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-3"
                 data-unique-id="CONTINUE_BOOKING-16683"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c19"
+                    class="c18"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -1149,10 +1135,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1161,7 +1147,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -1171,11 +1157,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -1201,11 +1187,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.8 out of 5 stars based on 853 reviews"
@@ -1259,11 +1245,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1286,7 +1272,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             />
                           </svg>
                           <div
-                            class="c17 discount-tag"
+                            class="c16 discount-tag"
                           >
                             10% off
                           </div>
@@ -1317,25 +1303,25 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-4"
                 data-unique-id="CONTINUE_BOOKING-27320"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c19"
+                    class="c18"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -1374,10 +1360,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1386,7 +1372,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -1396,11 +1382,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -1426,11 +1412,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="NEW"
@@ -1449,11 +1435,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1487,25 +1473,25 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-5"
                 data-unique-id="CONTINUE_BOOKING-25938"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c19"
+                    class="c18"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -1544,10 +1530,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1556,7 +1542,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -1566,11 +1552,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -1596,11 +1582,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.3 out of 5 stars based on 553 reviews"
@@ -1654,11 +1640,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1679,7 +1665,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             />
                           </svg>
                           <div
-                            class="c17 discount-tag"
+                            class="c16 discount-tag"
                           >
                             49% off
                           </div>
@@ -1710,19 +1696,19 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-6"
                 data-unique-id="CONTINUE_BOOKING-2903"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -1761,10 +1747,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1773,7 +1759,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -1783,11 +1769,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -1813,11 +1799,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.5 out of 5 stars based on 84 reviews"
@@ -1871,11 +1857,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1909,19 +1895,19 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-7"
                 data-unique-id="CONTINUE_BOOKING-17854"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -1960,10 +1946,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -1972,7 +1958,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -1982,11 +1968,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -2012,11 +1998,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.2 out of 5 stars based on 340 reviews"
@@ -2070,11 +2056,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2108,19 +2094,19 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-8"
                 data-unique-id="CONTINUE_BOOKING-13402"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -2159,10 +2145,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -2171,7 +2157,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -2181,11 +2167,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -2211,11 +2197,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.7 out of 5 stars based on 1,160 reviews"
@@ -2269,11 +2255,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2307,19 +2293,19 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-9"
                 data-unique-id="CONTINUE_BOOKING-17447"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -2358,10 +2344,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -2370,7 +2356,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -2380,11 +2366,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -2410,11 +2396,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 3.0 out of 5 stars based on 37 reviews"
@@ -2468,11 +2454,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2495,7 +2481,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             />
                           </svg>
                           <div
-                            class="c17 discount-tag"
+                            class="c16 discount-tag"
                           >
                             3% off
                           </div>
@@ -2526,25 +2512,25 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-10"
                 data-unique-id="CONTINUE_BOOKING-1866"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c19"
+                    class="c18"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -2583,10 +2569,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -2595,7 +2581,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -2605,11 +2591,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -2635,11 +2621,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.2 out of 5 stars based on 21,247 reviews"
@@ -2693,11 +2679,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2731,25 +2717,25 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-11"
                 data-unique-id="CONTINUE_BOOKING-6028"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c19"
+                    class="c18"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -2788,10 +2774,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -2800,7 +2786,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -2810,11 +2796,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -2840,11 +2826,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="NEW"
@@ -2863,11 +2849,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2901,19 +2887,19 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-12"
                 data-unique-id="CONTINUE_BOOKING-3241"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -2952,10 +2938,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -2964,7 +2950,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -2974,11 +2960,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -3004,11 +2990,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.4 out of 5 stars based on 1,790 reviews"
@@ -3062,11 +3048,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -3100,19 +3086,19 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-13"
                 data-unique-id="CONTINUE_BOOKING-27940"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -3151,10 +3137,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -3163,7 +3149,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -3173,11 +3159,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -3203,11 +3189,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="NEW"
@@ -3226,11 +3212,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       />
                     </div>
                   </div>
@@ -3257,25 +3243,25 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-14"
                 data-unique-id="CONTINUE_BOOKING-3022"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c19"
+                    class="c18"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -3314,10 +3300,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -3326,7 +3312,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -3336,11 +3322,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -3366,11 +3352,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.2 out of 5 stars based on 7,691 reviews"
@@ -3424,11 +3410,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -3451,7 +3437,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             />
                           </svg>
                           <div
-                            class="c17 discount-tag"
+                            class="c16 discount-tag"
                           >
                             14% off
                           </div>
@@ -3482,25 +3468,25 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               tabindex="0"
             >
               <div
-                class="c4 product-card-wrap product-card-v2 product-card-on-visible"
+                class="c3 product-card-wrap product-card-v2 product-card-on-visible"
                 data-qa-marker="qaid-recently-viewed-product-card-15"
                 data-unique-id="CONTINUE_BOOKING-3336"
               >
                 <div
-                  class="c5 product-card"
+                  class="c4 product-card"
                 >
                   <div
-                    class="c19"
+                    class="c18"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c6 product-card-image"
+                    class="c5 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c7"
+                      class="c6"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -3539,10 +3525,10 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                     </div>
                   </div>
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <div
-                      class="c9"
+                      class="c8"
                     >
                       <span
                         class="notranslate block l2-booster-label"
@@ -3551,7 +3537,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c10"
+                      class="c9"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -3561,11 +3547,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </span>
                     </div>
                     <div
-                      class="c11"
+                      class="c10"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c12"
+                        class="c11"
                       >
                         <svg
                           aria-hidden="true"
@@ -3591,11 +3577,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c13 product-review-wrapper"
+                      class="c12 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c14"
+                        class="c13"
                       >
                         <div
                           aria-label="Rating: 4.4 out of 5 stars based on 9,348 reviews"
@@ -3649,11 +3635,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       </div>
                     </div>
                     <div
-                      class="c15"
+                      class="c14"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c16 price-block-container"
+                        class="c15 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"

@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
+import { Text } from '@headout/eevee';
+
 import { StyledCityCategoryTopExperiences } from 'Containers/common/cityCategoryPage/cityCategoryTopExperiences/styles';
 import type { TCityCategoryTopExperienceProps } from 'Containers/common/cityCategoryPage/interface';
 import { DummyGrid } from 'Containers/common/personaAffinity/filterBox/styles';
 
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import type { TMultiSelectionFilterOptionItem } from 'Components/common/multiSelectionFilter/interface';
 import { TMultiSelectionFilterPosition } from 'Components/common/multiSelectionFilter/interface';
 import ProductCardGrid from 'Components/common/productCardGrid';
@@ -301,14 +302,14 @@ const CityCategoryTopExperiences = ({
 			className='top-experiences-section'
 			$noFiltersShown={subCategoryFiltersData?.length < 3}
 		>
-			<LH2 className='top-experiences-heading'>
+			<Text as='h2' className='top-experiences-heading'>
 				{cityDisplayName
 					? strings.formatString(
 							strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 							cityDisplayName,
 					  )
 					: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-			</LH2>
+			</Text>
 			<RenderOneOf
 				positionalConditions={[
 					!isSubCategoryPage && subCategoryFilterOptions?.length >= 3,

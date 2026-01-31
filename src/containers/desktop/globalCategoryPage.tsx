@@ -3,9 +3,10 @@ import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Text } from '@headout/eevee';
+import { cva } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
@@ -13,8 +14,6 @@ import type { TBlogPostType } from 'Components/common/blogsSection/interface';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
 
 import { trackPageView, trackSectionViews } from 'Utils/analytics';
 import { getProductListCatSubcatId } from 'Utils/categoryUtils';
@@ -61,9 +60,6 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 const PopularAttractionSection = dynamic(
 	() =>
@@ -180,7 +176,6 @@ const CategoryPageWrapper = styled.div`
 			// @ts-expect-error TS(2339): Property 'isTourListPage' does not exist on type '... Remove this comment to see the full error message
 			isTourListPage,
 		}) => (isTourListPage ? '0 0 2rem' : '3.625rem 0 1.5rem')};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 
 	.products-not-found {
@@ -196,22 +191,28 @@ const CategoryPageWrapper = styled.div`
 	}
 `;
 
-const CategoryNameContainer = styled.div<{ $isTourListPage: boolean }>`
+const CategoryNameContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
 	position: relative;
-
-	.category-name {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
-
-		${({ $isTourListPage }) =>
-			$isTourListPage &&
-			css`
-				margin-bottom: 16px;
-			`}
-	}
 `;
+
+const categoryNameStyles = cva({
+	base: {
+		color: 'semantic.text.grey.2',
+		textStyle: 'display.small',
+	},
+	variants: {
+		isTourListPage: {
+			true: {
+				marginBottom: 'space.16',
+			},
+			false: {
+				marginBottom: 'space.0',
+			},
+		},
+	},
+});
 
 const BreadCrumbContainer = styled.div`
 	width: 100%;
@@ -341,6 +342,7 @@ const GlobalCategoryPageElements = ({
 	const PRODUCT_LIST_LIMIT = isBot
 		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
 		: NEXT_NEW_PRODUCTS_PAGINATION;
+	const categoryNameClass = categoryNameStyles({ isTourListPage });
 
 	return (
 		<>
@@ -362,14 +364,14 @@ const GlobalCategoryPageElements = ({
 				</BreadCrumbContainer>
 				<div className='pane-wrapper'>
 					<div className='main-content-wrapper'>
-						<CategoryNameContainer $isTourListPage={isTourListPage}>
-							<LH1 className={'category-name'}>
+						<CategoryNameContainer>
+							<Text as='h1' className={categoryNameClass}>
 								{heading ??
 									strings.formatString(
 										strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 										cityDisplayName,
 									)}
-							</LH1>
+							</Text>
 						</CategoryNameContainer>
 
 						<Conditional if={!isTourListPage}>
@@ -392,7 +394,11 @@ const GlobalCategoryPageElements = ({
 							/>
 						</Conditional>
 						<Conditional if={!isTourListPage}>
-							<LH2 className='top-experiences-heading'>
+							<Text
+								as='h2'
+								textStyle='heading.large'
+								className={'top-experiences-heading'}
+							>
 								{cityDisplayName
 									? strings.formatString(
 											strings.CTP_CFP_TOP_EXP_IN_CITY
@@ -400,7 +406,7 @@ const GlobalCategoryPageElements = ({
 											cityDisplayName,
 									  )
 									: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
-							</LH2>
+							</Text>
 						</Conditional>
 						<ProductListSortAndCount
 							isLoading={isLoading}

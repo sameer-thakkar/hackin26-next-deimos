@@ -3,7 +3,6 @@ import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 // eslint-disable-next-line import/namespace
 import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
@@ -24,7 +23,6 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { MUST_DO_THINGS_CARDS_COUNT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import TYPE_LABELS from 'Static/typography/labels';
 
 const SectionContainer = styled.div`
 	min-width: 62.5rem;
@@ -35,10 +33,6 @@ const SectionContainer = styled.div`
 		min-width: auto;
 		max-width: auto;
 		margin: 3rem 1.5rem 4rem;
-
-		.feed-section-header-title {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		}
 	}
 `;
 

@@ -269,16 +269,16 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   background: linear-gradient(0deg,rgba(0,0,0,0.2),rgba(0,0,0,0.2));
 }
 
-.c77 {
+.c76 {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
 
-.c77 .category-tabs-container {
+.c76 .category-tabs-container {
   position: relative;
 }
 
-.c77 .category-tabs-container-horizontal-line::after {
+.c76 .category-tabs-container-horizontal-line::after {
   content: '';
   height: 0.0938rem;
   width: 100%;
@@ -289,11 +289,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   z-index: 0;
 }
 
-.c77 .themeTabScroller {
+.c76 .themeTabScroller {
   width: 100%;
 }
 
-.c77 .themeTabScroller::after {
+.c76 .themeTabScroller::after {
   content: '';
   height: 0.0625rem;
   width: 100%;
@@ -303,38 +303,38 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   background-color: #e2e2e2;
 }
 
-.c77 .arrow-button-list {
+.c76 .arrow-button-list {
   width: 100%;
   -webkit-transform: none;
   -ms-transform: none;
   transform: none;
 }
 
-.c77 .prev-button-wrapper {
+.c76 .prev-button-wrapper {
   left: 0;
 }
 
-.c77 .prev-button-wrapper::before {
+.c76 .prev-button-wrapper::before {
   left: 0;
   background: linear-gradient( 90deg, white 25%, rgba(255,255,255,0) 100% );
 }
 
-.c77 .next-button-wrapper {
+.c76 .next-button-wrapper {
   right: 0;
 }
 
-.c77 .next-button-wrapper::before {
+.c76 .next-button-wrapper::before {
   right: 0;
   background: linear-gradient( 270deg, white 25%, rgba(255,255,255,0) 100% );
 }
 
-.c77 .prev-button-wrapper,
-.c77 .next-button-wrapper {
+.c76 .prev-button-wrapper,
+.c76 .next-button-wrapper {
   top: 0.875rem !important;
 }
 
-.c77 .prev-button-wrapper::before,
-.c77 .next-button-wrapper::before {
+.c76 .prev-button-wrapper::before,
+.c76 .next-button-wrapper::before {
   position: absolute;
   bottom: 0;
   height: 2rem;
@@ -344,7 +344,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   pointer-events: none;
 }
 
-.c82 {
+.c81 {
   margin-top: 1.5rem;
   width: 100%;
   display: grid;
@@ -358,7 +358,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   grid-auto-flow: row;
 }
 
-.c84 {
+.c83 {
   margin-top: 1.5rem;
   width: 100%;
   display: grid;
@@ -373,7 +373,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   display: none;
 }
 
-.c78 {
+.c77 {
   z-index: 1;
   display: -webkit-box;
   display: -webkit-flex;
@@ -403,18 +403,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   min-height: 2.0938rem;
 }
 
-.c78:focus-visible {
+.c77:focus-visible {
   outline: 0.125rem solid #8000ff !important;
   outline-offset: -0.125rem;
   border-radius: 0.25rem;
   box-shadow: none;
 }
 
-.c78:focus {
+.c77:focus {
   outline: none;
 }
 
-.c78 .categoryText {
+.c77 .categoryText {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 15px;
   font-weight: 300;
@@ -432,6 +432,67 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   width: -moz-max-content;
   width: max-content;
   color: #8000ff;
+  margin: 2px;
+}
+
+.c79 {
+  z-index: 1;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-transition: all 0.7s ease;
+  transition: all 0.7s ease;
+  position: relative;
+  padding-right: 1.75rem;
+  border: none;
+  background: transparent;
+  min-height: 2.0938rem;
+}
+
+.c79:focus-visible {
+  outline: 0.125rem solid #8000ff !important;
+  outline-offset: -0.125rem;
+  border-radius: 0.25rem;
+  box-shadow: none;
+}
+
+.c79:focus {
+  outline: none;
+}
+
+.c79 .categoryText {
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  font-style: normal;
+  font-feature-settings: 'SS04' 1;
+  line-height: 20px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
   margin: 2px;
 }
 
@@ -459,7 +520,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   -webkit-transition: all 0.7s ease;
   transition: all 0.7s ease;
   position: relative;
-  padding-right: 1.75rem;
   border: none;
   background: transparent;
   min-height: 2.0938rem;
@@ -496,67 +556,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   margin: 2px;
 }
 
-.c81 {
-  z-index: 1;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-flex-direction: row;
-  -ms-flex-direction: row;
-  flex-direction: row;
-  -webkit-flex-wrap: nowrap;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  -webkit-align-items: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -webkit-justify-content: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  cursor: pointer;
-  -webkit-transition: all 0.7s ease;
-  transition: all 0.7s ease;
-  position: relative;
-  border: none;
-  background: transparent;
-  min-height: 2.0938rem;
-}
-
-.c81:focus-visible {
-  outline: 0.125rem solid #8000ff !important;
-  outline-offset: -0.125rem;
-  border-radius: 0.25rem;
-  box-shadow: none;
-}
-
-.c81:focus {
-  outline: none;
-}
-
-.c81 .categoryText {
-  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 15px;
-  font-weight: 300;
-  font-style: normal;
-  font-feature-settings: 'SS04' 1;
-  line-height: 20px;
-  -webkit-letter-spacing: 0px;
-  -moz-letter-spacing: 0px;
-  -ms-letter-spacing: 0px;
-  letter-spacing: 0px;
-  -webkit-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  width: -webkit-max-content;
-  width: -moz-max-content;
-  width: max-content;
-  margin: 2px;
-}
-
-.c79 {
+.c78 {
   position: absolute;
   width: 100%;
   height: 0.0938rem;
@@ -565,7 +565,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   z-index: 1;
 }
 
-.c83:hover .subCategoryIcon > img {
+.c82:hover .subCategoryIcon > img {
   -webkit-filter: invert(21%) sepia() saturate(10000%) hue-rotate(275deg) brightness(86%) contrast(100%) !important;
   filter: invert(21%) sepia() saturate(10000%) hue-rotate(275deg) brightness(86%) contrast(100%) !important;
 }
@@ -592,21 +592,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 .c37 {
   width: 100%;
   margin: 0.5rem 0 0.25rem 0;
-}
-
-.c37 .city-name {
-  color: #444;
-  white-space: normal;
-  font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 17px;
-  font-weight: 500;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 20px;
-  -webkit-letter-spacing: 0.6px;
-  -moz-letter-spacing: 0.6px;
-  -ms-letter-spacing: 0.6px;
-  letter-spacing: 0.6px;
 }
 
 .c38 {
@@ -1141,20 +1126,20 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   flex-direction: column;
 }
 
-.c86 {
+.c85 {
   margin: 3rem 1rem;
   margin-top: 3rem;
 }
 
-.c86.is-collections-page {
+.c85.is-collections-page {
   margin: 0 1rem 3rem 1rem;
 }
 
-.payment-section-wrapper + .c85 {
+.payment-section-wrapper + .c84 {
   margin: 0 1rem 3rem;
 }
 
-.c86 .title {
+.c85 .title {
   font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 18px;
   font-weight: 500;
@@ -1168,7 +1153,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   color: #444444;
 }
 
-.c86 .content {
+.c85 .content {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1183,12 +1168,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   justify-content: space-between;
 }
 
-.c86 .why-headout-block {
+.c85 .why-headout-block {
   width: calc(50vw - 2rem);
   margin-bottom: 1.75rem;
 }
 
-.c86 .why-headout-block .block-title {
+.c85 .why-headout-block .block-title {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -1204,7 +1189,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   color: #444444;
 }
 
-.c86 .why-headout-block .block-description {
+.c85 .why-headout-block .block-description {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
   font-weight: 300;
@@ -1220,12 +1205,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   line-height: 1.25rem;
 }
 
-.c86 .why-headout-block .block-svg {
+.c85 .why-headout-block .block-svg {
   margin-bottom: 0.75rem;
   height: 3.75rem;
 }
 
-.c86 .trustpilot-container {
+.c85 .trustpilot-container {
   width: calc(50vw - 2rem);
   display: -webkit-box;
   display: -webkit-flex;
@@ -1295,20 +1280,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   padding: 0 1rem;
   margin-bottom: 1.5rem;
   max-width: 75%;
-}
-
-.c34 h2 {
-  color: #444;
-  font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 24px;
-  -webkit-letter-spacing: 0.6px;
-  -moz-letter-spacing: 0.6px;
-  -ms-letter-spacing: 0.6px;
-  letter-spacing: 0.6px;
 }
 
 .c4 {
@@ -1831,41 +1802,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   margin-bottom: 2rem;
 }
 
-.c50 h1 {
-  color: #ffffff;
-  font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 24px;
-  font-weight: 500;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 28px;
-  -webkit-letter-spacing: 0.8px;
-  -moz-letter-spacing: 0.8px;
-  -ms-letter-spacing: 0.8px;
-  letter-spacing: 0.8px;
-}
-
 .c51 {
   display: inline-block;
   margin-left: 0.625rem;
   max-width: 2.25rem;
 }
 
-.c75.feed-section-header-title {
-  color: #444;
-  font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 24px;
-  font-weight: 500;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 28px;
-  -webkit-letter-spacing: 0.8px;
-  -moz-letter-spacing: 0.8px;
-  -ms-letter-spacing: 0.8px;
-  letter-spacing: 0.8px;
-}
-
-.c76 {
+.c75 {
   height: 2.4rem;
 }
 
@@ -1891,19 +1834,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 
 .c73 .partner-image-container:focus {
   outline: none;
-}
-
-.c73 .feed-section-header-title {
-  font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 30px;
-  font-weight: 500;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 38px;
-  -webkit-letter-spacing: 0.4px;
-  -moz-letter-spacing: 0.4px;
-  -ms-letter-spacing: 0.4px;
-  letter-spacing: 0.4px;
 }
 
 .c74 {
@@ -1998,7 +1928,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
     align-items: left;
     width: 100%;
     max-width: 100%;
-    padding: 1.5rem;
+    padding: 1rem;
     gap: 1.5rem;
   }
 }
@@ -2028,19 +1958,19 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c77 .category-tabs-container-horizontal-line::after {
+  .c76 .category-tabs-container-horizontal-line::after {
     height: 0.0625rem;
   }
 }
 
 @media (max-width:768px) {
-  .c77 {
+  .c76 {
     margin-top: 1.5rem;
   }
 }
 
 @media (max-width:768px) {
-  .c77 .custom-swiper-slides-wrapper {
+  .c76 .custom-swiper-slides-wrapper {
     padding-left: 1rem;
     -webkit-scroll-padding-left: 1rem;
     -moz-scroll-padding-left: 1rem;
@@ -2050,7 +1980,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c82 {
+  .c81 {
     margin-top: 1rem;
     width: 100%;
     padding: 0 1rem;
@@ -2060,7 +1990,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c84 {
+  .c83 {
     margin-top: 1rem;
     width: 100%;
     padding: 0 1rem;
@@ -2070,13 +2000,33 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c78 {
+  .c77 {
     padding: 0 0.875rem;
     padding-left: 0;
     border-bottom: 0.0625rem solid #e2e2e2;
   }
 
-  .c78 .categoryText {
+  .c77 .categoryText {
+    font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    font-style: normal;
+    font-feature-settings: normal;
+    line-height: 16px;
+    -webkit-letter-spacing: 0px;
+    -moz-letter-spacing: 0px;
+    -ms-letter-spacing: 0px;
+    letter-spacing: 0px;
+  }
+}
+
+@media (max-width:768px) {
+  .c79 {
+    padding: 0 0.875rem;
+    border-bottom: 0.0625rem solid #e2e2e2;
+  }
+
+  .c79 .categoryText {
     font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size: 14px;
     font-weight: 300;
@@ -2093,6 +2043,8 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 @media (max-width:768px) {
   .c80 {
     padding: 0 0.875rem;
+    padding-right: 0;
+    margin-right: 1.5rem;
     border-bottom: 0.0625rem solid #e2e2e2;
   }
 
@@ -2111,29 +2063,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c81 {
-    padding: 0 0.875rem;
-    padding-right: 0;
-    margin-right: 1.5rem;
-    border-bottom: 0.0625rem solid #e2e2e2;
-  }
-
-  .c81 .categoryText {
-    font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size: 14px;
-    font-weight: 300;
-    font-style: normal;
-    font-feature-settings: normal;
-    line-height: 16px;
-    -webkit-letter-spacing: 0px;
-    -moz-letter-spacing: 0px;
-    -ms-letter-spacing: 0px;
-    letter-spacing: 0px;
-  }
-}
-
-@media (max-width:768px) {
-  .c79 {
+  .c78 {
     height: 0.0625rem;
     bottom: -0.0625rem;
   }
@@ -2235,19 +2165,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 
   .c73 .core-section-header-container {
     padding: 0 1rem 0 1rem;
-  }
-
-  .c73 .core-section-header-container .feed-section-header-title {
-    font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size: 18px;
-    font-weight: 500;
-    font-style: normal;
-    font-feature-settings: normal;
-    line-height: 24px;
-    -webkit-letter-spacing: 0.6px;
-    -moz-letter-spacing: 0.6px;
-    -ms-letter-spacing: 0.6px;
-    letter-spacing: 0.6px;
   }
 
   .c73 .partner-image-container {
@@ -2511,8 +2428,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           class="heading"
         >
           <h2
-            class="notranslate heading-text"
-            data-qa-marker="qaid-heading-2"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_heading.regular"
           >
             Continue booking
           </h2>
@@ -5589,8 +5505,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         class="c34"
       >
         <h2
-          class="notranslate "
-          data-qa-marker="qaid-heading-2"
+          class="p_0 mx_0 my_0 text-align_initial textStyle_heading.regular"
         >
           Explore world's top destinations
         </h2>
@@ -5652,11 +5567,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in New York"
                   href="/things-to-do-city-new-york"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in New York
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -5695,11 +5610,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in London"
                   href="/things-to-do-city-london"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in London
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -5738,11 +5653,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Dubai"
                   href="/things-to-do-city-dubai"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Dubai
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -5781,11 +5696,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Rome"
                   href="/things-to-do-city-rome"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Rome
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -5824,11 +5739,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Paris"
                   href="/things-to-do-city-paris"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Paris
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -5867,11 +5782,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Singapore"
                   href="/things-to-do-city-singapore"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Singapore
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -5910,11 +5825,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Barcelona"
                   href="/things-to-do-city-barcelona"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Barcelona
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -5953,11 +5868,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Orlando"
                   href="/things-to-do-city-orlando"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Orlando
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -5996,11 +5911,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Amsterdam"
                   href="/things-to-do-city-amsterdam"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Amsterdam
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6039,11 +5954,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Florence"
                   href="/things-to-do-city-florence"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Florence
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6082,11 +5997,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Lisbon"
                   href="/things-to-do-city-lisbon"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Lisbon
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6125,11 +6040,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Bangkok"
                   href="/things-to-do-city-bangkok"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Bangkok
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6168,11 +6083,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Madrid"
                   href="/things-to-do-city-madrid"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Madrid
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6211,11 +6126,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Sydney"
                   href="/things-to-do-city-sydney"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Sydney
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6254,11 +6169,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Valencia"
                   href="/things-to-do-city-valencia"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Valencia
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6297,11 +6212,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Naples"
                   href="/things-to-do-city-naples"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Naples
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6340,11 +6255,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Osaka"
                   href="/things-to-do-city-osaka"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Osaka
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6383,11 +6298,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Budapest"
                   href="/things-to-do-city-budapest"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Budapest
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6426,11 +6341,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Seville"
                   href="/things-to-do-city-seville"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Seville
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6469,11 +6384,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Istanbul"
                   href="/things-to-do-city-istanbul"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Istanbul
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6512,11 +6427,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Melbourne"
                   href="/things-to-do-city-melbourne"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Melbourne
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6555,11 +6470,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Venice"
                   href="/things-to-do-city-venice"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Venice
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6598,11 +6513,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Krakow"
                   href="/things-to-do-city-krakow"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Krakow
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6641,11 +6556,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Abu Dhabi"
                   href="/things-to-do-city-abu-dhabi"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Abu Dhabi
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6684,11 +6599,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Prague"
                   href="/things-to-do-city-prague"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Prague
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6727,11 +6642,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Tokyo"
                   href="/things-to-do-city-tokyo"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Tokyo
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6770,11 +6685,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Vienna"
                   href="/things-to-do-city-vienna"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Vienna
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6813,11 +6728,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Milan"
                   href="/things-to-do-city-milan"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Milan
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6856,11 +6771,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Kuala Lumpur"
                   href="/things-to-do-city-kuala-lumpur"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Kuala Lumpur
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6899,11 +6814,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-label="Things to do in Athens"
                   href="/things-to-do-city-athens"
                 >
-                  <span
-                    class="city-name"
+                  <p
+                    class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.2 white-space_normal textStyle_ui.label.large.heavy"
                   >
                     Things to do in Athens
-                  </span>
+                  </p>
                 </a>
               </div>
               <div
@@ -6931,8 +6846,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           class="heading"
         >
           <h2
-            class="notranslate heading-text"
-            data-qa-marker="qaid-heading-2"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_heading.regular"
           >
             Headout’s top recommendations
           </h2>
@@ -10192,8 +10106,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           class="c41 core-section-header-container"
         >
           <h2
-            class="notranslate heading-text"
-            data-qa-marker="qaid-heading-2"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_heading.regular"
           >
             Top things to do worldwide
           </h2>
@@ -11651,13 +11564,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         <div
           class="c50"
         >
-          <h1
-            class="notranslate "
+          <h2
+            class="p_0 mx_0 my_0 text-align_initial textStyle_heading.regular text_semantic.text.white"
           >
-            Millions love 
-            <br />
-             heading out with us
-          </h1>
+            Millions love heading out with us
+          </h2>
           <div
             class="c51"
             role="none"
@@ -13584,7 +13495,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="core-section-text-container"
             >
               <h2
-                class="c75 block core-text-header core-section-header feed-section-header-title"
+                class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:textStyle_heading.regular block core-text-header core-section-header feed-section-header-title"
               >
                 We have the best partners
               </h2>
@@ -14137,7 +14048,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </li>
       </ul>
       <div
-        class="c76"
+        class="c75"
       />
       <ul
         class="marquee_partners2_wrapper"
@@ -14694,7 +14605,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         Browse by themes
       </h2>
       <div
-        class="c77 mt_[2rem] [@media_(max-width:_768px)]:mt_[1.5rem] thingsToDoSection__horizontalTabSection"
+        class="c76 mt_[2rem] [@media_(max-width:_768px)]:mt_[1.5rem] thingsToDoSection__horizontalTabSection"
       >
         <div
           class="category-tabs-container"
@@ -14721,7 +14632,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-1"
                   aria-label="Tickets category"
                   aria-selected="true"
-                  class="c78"
+                  class="c77"
                   data-tab-id="1"
                   id="tab-1"
                   role="tab"
@@ -14761,7 +14672,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     Tickets
                   </span>
                   <div
-                    class="c79"
+                    class="c78"
                   />
                 </button>
               </div>
@@ -14773,7 +14684,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-2"
                   aria-label="Tours category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="2"
                   id="tab-2"
                   role="tab"
@@ -14824,7 +14735,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-3"
                   aria-label="Transportation category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="3"
                   id="tab-3"
                   role="tab"
@@ -14922,7 +14833,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-4"
                   aria-label="Travel Services category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="4"
                   id="tab-4"
                   role="tab"
@@ -14982,7 +14893,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-18"
                   aria-label="Cruises category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="18"
                   id="tab-18"
                   role="tab"
@@ -15068,7 +14979,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-5"
                   aria-label="Food & Drink category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="5"
                   id="tab-5"
                   role="tab"
@@ -15130,7 +15041,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-7"
                   aria-label="Entertainment category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="7"
                   id="tab-7"
                   role="tab"
@@ -15187,7 +15098,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-8"
                   aria-label="Adventure category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="8"
                   id="tab-8"
                   role="tab"
@@ -15260,7 +15171,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-9"
                   aria-label="Aerial Sightseeing category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="9"
                   id="tab-9"
                   role="tab"
@@ -15319,7 +15230,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-10"
                   aria-label="Water Sports category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="10"
                   id="tab-10"
                   role="tab"
@@ -15381,7 +15292,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-11"
                   aria-label="Nature & Wildlife category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="11"
                   id="tab-11"
                   role="tab"
@@ -15468,7 +15379,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-12"
                   aria-label="Wellness category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="12"
                   id="tab-12"
                   role="tab"
@@ -15529,7 +15440,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-13"
                   aria-label="Classes category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="13"
                   id="tab-13"
                   role="tab"
@@ -15592,7 +15503,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-14"
                   aria-label="Specials category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="14"
                   id="tab-14"
                   role="tab"
@@ -15643,7 +15554,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-16"
                   aria-label="Staycations category"
                   aria-selected="false"
-                  class="c80"
+                  class="c79"
                   data-tab-id="16"
                   id="tab-16"
                   role="tab"
@@ -15709,7 +15620,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-19"
                   aria-label="Sports category"
                   aria-selected="false"
-                  class="c81"
+                  class="c80"
                   data-tab-id="19"
                   id="tab-19"
                   role="tab"
@@ -15767,12 +15678,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-1"
-          class="c82 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c81 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-1"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Theme Parks"
@@ -15838,7 +15749,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Museums"
@@ -15895,7 +15806,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Zoos"
@@ -15952,7 +15863,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Parks"
@@ -16035,7 +15946,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Water Parks"
@@ -16094,7 +16005,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Religious Sites"
@@ -16166,7 +16077,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Landmarks"
@@ -16218,7 +16129,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="City Cards"
@@ -16275,7 +16186,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Observation Decks"
@@ -16336,7 +16247,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Aquariums"
@@ -16402,12 +16313,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-2"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-2"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Walking Tours"
@@ -16459,7 +16370,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Guided Tours"
@@ -16513,7 +16424,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Hop-On Hop-Off Tours"
@@ -16622,7 +16533,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="City Tours"
@@ -16689,7 +16600,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Private Tours"
@@ -16747,7 +16658,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Bikes & Segway"
@@ -16812,7 +16723,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Shopping"
@@ -16857,7 +16768,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Multi-Day Tours"
@@ -16923,7 +16834,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Photography Tours"
@@ -16969,7 +16880,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Port of Call Tours (Cruise Visitors)"
@@ -17019,7 +16930,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Day Trips"
@@ -17094,7 +17005,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Heritage Experiences"
@@ -17155,12 +17066,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-3"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-3"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Airport Transfers"
@@ -17242,7 +17153,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Car Rentals"
@@ -17327,7 +17238,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Attraction Transfers"
@@ -17394,7 +17305,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Public Transport"
@@ -17467,7 +17378,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Ferry Tickets"
@@ -17550,7 +17461,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Train Tickets"
@@ -17615,7 +17526,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Train Passes"
@@ -17680,7 +17591,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Private Airport Transfers"
@@ -17768,7 +17679,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Shared Airport Transfers"
@@ -17882,12 +17793,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-4"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-4"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Wifi & SIM Cards"
@@ -17938,7 +17849,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Travel Insurance"
@@ -17988,7 +17899,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Airport Services"
@@ -18059,12 +17970,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-18"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-18"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Sightseeing Cruises"
@@ -18133,7 +18044,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Dinner Cruises"
@@ -18178,7 +18089,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Lunch Cruises"
@@ -18241,12 +18152,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-5"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-5"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Dining"
@@ -18317,7 +18228,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Food Tours"
@@ -18378,7 +18289,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Cooking Classes"
@@ -18435,7 +18346,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Wineries"
@@ -18487,7 +18398,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Coffee & Tea"
@@ -18563,7 +18474,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Pub Crawls"
@@ -18625,7 +18536,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Food Passes"
@@ -18708,12 +18619,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-7"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-7"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Musicals"
@@ -18769,7 +18680,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Classical Concerts"
@@ -18829,7 +18740,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Rock Concerts"
@@ -18908,7 +18819,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Comedy"
@@ -18960,7 +18871,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Plays"
@@ -19008,7 +18919,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Opera"
@@ -19080,7 +18991,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Cinema"
@@ -19158,7 +19069,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Sports"
@@ -19216,7 +19127,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Cabarets"
@@ -19268,7 +19179,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Ballet"
@@ -19335,7 +19246,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Shows Opening Soon"
@@ -19395,7 +19306,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="New Arrivals"
@@ -19443,7 +19354,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Family Shows"
@@ -19506,7 +19417,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Shows Reopening"
@@ -19566,7 +19477,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Pantomimes"
@@ -19624,7 +19535,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="See it in Style"
@@ -19693,7 +19604,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Dance Shows"
@@ -19772,7 +19683,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Magic Shows"
@@ -19825,7 +19736,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Immersive Theatre"
@@ -19883,7 +19794,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Circus"
@@ -19941,7 +19852,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Fantasy"
@@ -20001,7 +19912,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Drama"
@@ -20057,7 +19968,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Recital Concerts"
@@ -20121,7 +20032,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Theatrical Concerts"
@@ -20195,7 +20106,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Church Concerts"
@@ -20270,7 +20181,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Nightlife"
@@ -20339,12 +20250,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-8"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-8"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Skydiving"
@@ -20402,7 +20313,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Skiing"
@@ -20454,7 +20365,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Bungee Jumping"
@@ -20512,7 +20423,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Ziplining"
@@ -20582,7 +20493,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Climbing"
@@ -20639,7 +20550,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Racing"
@@ -20693,7 +20604,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Indoor Adventure"
@@ -20772,7 +20683,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Desert Safari"
@@ -20844,7 +20755,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Outdoor Activities"
@@ -20902,7 +20813,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Snowboarding"
@@ -20960,7 +20871,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Sledding"
@@ -21016,7 +20927,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Snowshoeing"
@@ -21083,7 +20994,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Mountain Excursions"
@@ -21136,7 +21047,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Go Karting"
@@ -21205,7 +21116,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Quad Biking"
@@ -21266,7 +21177,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Canyoning"
@@ -21346,12 +21257,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-9"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-9"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Helicopter Tours"
@@ -21415,7 +21326,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Hot Air Balloon"
@@ -21464,7 +21375,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Airplane Tours"
@@ -21518,7 +21429,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Cable Car Tours"
@@ -21592,12 +21503,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-10"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-10"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Scuba Diving"
@@ -21682,7 +21593,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Surfing"
@@ -21741,7 +21652,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Jet Skiing"
@@ -21806,7 +21717,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Kayaking"
@@ -21874,7 +21785,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Rafting"
@@ -21930,7 +21841,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Boat Rentals"
@@ -21987,7 +21898,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Speed Boat Tours"
@@ -22063,7 +21974,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Snorkeling"
@@ -22123,7 +22034,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Marine Walks"
@@ -22208,7 +22119,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Paddle Sport"
@@ -22297,12 +22208,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-11"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-11"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Safari"
@@ -22364,7 +22275,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Hiking & Trails"
@@ -22427,7 +22338,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Camping"
@@ -22523,12 +22434,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-12"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-12"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Spa"
@@ -22581,7 +22492,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Fitness Passes"
@@ -22653,7 +22564,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Baths"
@@ -22728,12 +22639,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-13"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-13"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Photography Classes"
@@ -22779,7 +22690,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Fitness Classes"
@@ -22845,7 +22756,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Dance Classes"
@@ -22897,7 +22808,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Workshops"
@@ -22983,12 +22894,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-14"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-14"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Combos"
@@ -23042,7 +22953,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Valentine's Day"
@@ -23083,7 +22994,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Coming Soon"
@@ -23143,7 +23054,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Digital Experiences"
@@ -23220,12 +23131,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-16"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-16"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="City"
@@ -23292,7 +23203,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Beach Staycations"
@@ -23352,7 +23263,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Mountains Staycations"
@@ -23405,7 +23316,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Wildlife Staycations"
@@ -23471,7 +23382,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="National Park Staycations"
@@ -23554,7 +23465,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Remote Working Staycations"
@@ -23630,12 +23541,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-19"
-          class="c84 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c83 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-19"
           role="tabpanel"
         >
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Formula 1"
@@ -23689,7 +23600,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Football"
@@ -23741,7 +23652,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Muay Thai"
@@ -23783,7 +23694,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c83"
+            class="c82"
           >
             <a
               aria-label="Baseball"
@@ -23873,7 +23784,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       />
     </div>
     <div
-      class="c85 c86"
+      class="c84 c85"
     >
       <h2
         class="title"

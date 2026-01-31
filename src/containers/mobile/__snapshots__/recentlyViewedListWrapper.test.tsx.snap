@@ -365,8 +365,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
         class="heading"
       >
         <h2
-          class="notranslate heading-text"
-          data-qa-marker="qaid-heading-2"
+          class="p_0 mx_0 my_0 text-align_initial textStyle_heading.regular"
         >
           Continue booking
         </h2>

@@ -686,8 +686,8 @@ export const globalStyles = defineGlobalStyles({
 			alignItems: 'center',
 			display: 'flex',
 			position: 'absolute',
-			right: '1.5rem',
-			top: '0.5rem',
+			right: '1rem',
+			top: '0.4rem',
 		},
 		'.circular-categories-container.view-all .view-all-link-wrapper a': {
 			alignItems: 'center',
@@ -712,13 +712,13 @@ export const globalStyles = defineGlobalStyles({
 		'.feed-container .feed-elements-heading': {
 			color: '#444',
 			margin: '1.5rem 0',
-			padding: '0 1.5rem',
+			padding: '0 1rem',
 		},
 		'.product-list-wrapper .product-grid-wrapper': {
 			WebkitOverflowScrolling: 'touch',
 			display: 'flex',
 			overflowX: 'auto',
-			padding: '0 1rem 1.5rem 1rem',
+			padding: '0 0rem 1.5rem 1rem',
 			transform: 'translateZ(0)',
 			flexWrap: 'nowrap',
 			width: 'unset',

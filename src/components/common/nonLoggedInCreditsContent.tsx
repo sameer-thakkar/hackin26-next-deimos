@@ -71,7 +71,7 @@ const ContentWrapper = styled.div<{ $isDesktop: boolean }>`
 					props.$isDesktop
 						? ''
 						: `margin-top: 3rem; 
-                            text-align: center;
+                        	text-align: center;
                         `};
 
 				${props =>

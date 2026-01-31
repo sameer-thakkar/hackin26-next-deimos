@@ -89,7 +89,6 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { collectionsPageRecipe } from './styles';
@@ -266,8 +265,6 @@ const CollectionWrapper = styled.div`
 	}
 
 	.feed-section-header-title {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		max-width: calc(100dvw - 130px);
 	}
 
@@ -338,13 +335,6 @@ const ExploreSectionContainer = styled.div`
 	&.plan-your-visit {
 		margin-block-start: 3rem;
 		margin-block-end: 1rem;
-
-		.feed-section-header-title {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-			@media (min-width: 768px) {
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-			}
-		}
 	}
 	&.plan-your-visit {
 		margin-left: 0;

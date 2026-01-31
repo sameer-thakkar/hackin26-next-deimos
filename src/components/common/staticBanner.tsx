@@ -62,7 +62,7 @@ const BannerTextContainer = styled.div`
 		align-items: left;
 		width: 100%;
 		max-width: 100%;
-		padding: 1.5rem;
+		padding: 1rem;
 		gap: 1.5rem;
 	}
 `;

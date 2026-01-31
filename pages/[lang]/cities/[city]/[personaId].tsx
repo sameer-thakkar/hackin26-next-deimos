@@ -4,7 +4,6 @@ import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { css } from '@headout/pixie/css';
 
 import withPageError from 'HOC/withPageError';
@@ -41,7 +40,6 @@ import {
 import { CURRENT_PAGE_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import TYPE_LABELS from 'Static/typography/labels';
 
 const ReviewSection = dynamic(
 	() =>
@@ -55,14 +53,6 @@ const HorizontalCityCardList = dynamic(
 			/* webpackChunkName: "HorizontalCityCardList" */ 'Components/mobile/horizontalCityCardList'
 		),
 );
-
-const PersonaPageWrapper = styled.div`
-	@media (max-width: 768px) {
-		.feed-section-header-title {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		}
-	}
-`;
 
 const PersonaPageComponentsWrapper = styled.div`
 	margin: auto auto 3.75rem;
@@ -168,7 +158,7 @@ const PersonaPage = ({
 	);
 
 	return (
-		<PersonaPageWrapper>
+		<>
 			<HelmetUtilities {...helmetFunctions} />
 			<Conditional if={isDesktop}>{breadcrumbs}</Conditional>
 			<Header currentPersonaId={personaId} />
@@ -249,7 +239,7 @@ const PersonaPage = ({
 				</RenderOneOf>
 			</PersonaPageComponentsWrapper>
 			<Conditional if={!isDesktop}>{breadcrumbs}</Conditional>
-		</PersonaPageWrapper>
+		</>
 	);
 };
 

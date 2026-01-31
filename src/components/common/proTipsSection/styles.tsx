@@ -31,11 +31,6 @@ export const StyledContainer = styled.div`
 				margin-block-end: 12px;
 				margin-inline: 24px;
 			}
-			.feed-section-header-title {
-				@media (max-width: 768px) {
-					${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-				}
-			}
 		}
 		.carousel-container {
 			width: calc(100% + 24px);

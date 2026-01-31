@@ -5,13 +5,13 @@ import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Text } from '@headout/eevee';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import DownloadAppSection from 'Components/common/downloadAppSection';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import Heading from 'Components/common/heading';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
@@ -92,10 +92,6 @@ const StyledHeading = styled.div`
 	padding: 0 1rem;
 	margin-bottom: 1.5rem;
 	max-width: 75%;
-	h2 {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	}
 `;
 
 type HomePageProps = {
@@ -168,7 +164,9 @@ class HomePage extends React.Component<HomePageProps> {
 				>
 					<div className='feed-container no-top-padding core-section-header-container'>
 						<StyledHeading>
-							<LH2>{strings.HOME_PAGE.CITIES_HEADING}</LH2>
+							<Text as='h2' textStyle={'heading.regular'}>
+								{strings.HOME_PAGE.CITIES_HEADING}
+							</Text>
 						</StyledHeading>
 						<HorizontalCityCardList
 							paramLang={paramLang}
@@ -191,9 +189,9 @@ class HomePage extends React.Component<HomePageProps> {
 				>
 					<div className='feed-container no-top-padding core-section-header-container'>
 						<Heading className='feed-elements-heading headout-picks-title'>
-							<LH2 className={'heading-text'}>
+							<Text as='h2' textStyle='heading.regular'>
 								{strings.CTP_CFP_HEADOUT_PICKS.title}
-							</LH2>
+							</Text>
 						</Heading>
 						<RevampedProductCardGrid
 							productIds={headoutPicksProductIds}

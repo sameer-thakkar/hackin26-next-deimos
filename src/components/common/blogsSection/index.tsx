@@ -1,6 +1,9 @@
 import React, { useRef } from 'react';
 import dynamic from 'next/dynamic';
 
+import { Text } from '@headout/eevee';
+import { cx } from '@headout/pixie/css';
+
 import BlogCard from 'Components/common/blogCard';
 import { BlogCardVariant } from 'Components/common/blogCard/interface';
 import type {
@@ -12,7 +15,7 @@ import {
 	MobileBlogsContainer,
 	NoCarouselBlogsContainer,
 	SectionHeaderContainer,
-	SectionHeading,
+	sectionHeadingStyles,
 } from 'Components/common/blogsSection/styles';
 import Conditional from 'Components/common/conditional';
 import type { CarouselRefActions } from 'Components/common/lateralCarousel';
@@ -310,9 +313,15 @@ const BlogsSection = ({
 				className='blogs-section-title'
 			>
 				<TrackScrollIntoView callback={onScrollIntoView}>
-					<SectionHeading className='core-section-header-container section-heading'>
+					<Text
+						as='h2'
+						className={cx(
+							sectionHeadingStyles,
+							'core-section-header-container section-heading',
+						)}
+					>
 						{getSectionHeading()}
-					</SectionHeading>
+					</Text>
 				</TrackScrollIntoView>
 				<Conditional if={totalBlogsInCarousel > 4}>
 					<NavigationButtons

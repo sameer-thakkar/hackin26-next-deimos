@@ -1,11 +1,8 @@
 /* eslint-disable no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { sva } from '@headout/pixie/css';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 export const collectionsPageRecipe = sva({
 	slots: ['floatingActionButtonContainer', 'floatingActionButton'],
@@ -56,11 +53,6 @@ export const CollectionWrapper = styled.div`
 	flex-direction: column;
 	justify-content: flex-start;
 	margin-bottom: 4.5rem;
-
-	.feed-section-header-title {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	}
 
 	.dummy-box {
 		min-width: 62.5rem;

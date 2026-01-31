@@ -2,7 +2,7 @@ import React, { useMemo, useRef } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Text } from '@headout/eevee';
 
 import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimation';
 import { generateRandomArray } from 'Utils/gen';
@@ -10,11 +10,8 @@ import { generateRandomArray } from 'Utils/gen';
 import { HEART_URL } from 'Constants/constants';
 
 import { REVIEWS_DATA } from 'Static/labels/reviewsLabels/english';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 import ReviewCard from '../common/globalCustomerReviewCard';
-import LH1 from '../common/localizedTags/localizedHeading1';
 import { TrackScrollIntoView } from '../common/trackInViewWrapper';
 
 const StyledContainer = styled.div`
@@ -79,11 +76,6 @@ const StyledHeadingContainer = styled.div`
 	justify-content: space-between;
 	padding: 0 1rem;
 	margin-bottom: 2rem;
-
-	h1 {
-		color: ${colors.WHITE};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	}
 `;
 const LottieContainer = styled.div`
 	display: inline-block;
@@ -112,9 +104,13 @@ const ReviewsSection = ({ onScrollIntoView }: any) => {
 			<StyledContainer className='core-section-header-container'>
 				<StyledReviewsGrid>
 					<StyledHeadingContainer>
-						<LH1>
-							Millions love <br /> heading out with us
-						</LH1>
+						<Text
+							as='h2'
+							textStyle='heading.regular'
+							color='semantic.text.white'
+						>
+							Millions love heading out with us
+						</Text>
 						<LottieContainer ref={lottieContainerRef} role='none' />
 					</StyledHeadingContainer>
 

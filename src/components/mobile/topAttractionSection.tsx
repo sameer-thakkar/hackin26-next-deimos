@@ -6,9 +6,9 @@ import Link from 'next/link';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Text } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
@@ -203,7 +203,9 @@ const TopAttractionSection = ({
 				>
 					<TrackScrollIntoView callback={onScrollIntoView}>
 						<FeedSectionHeader className='core-section-header-container'>
-							<LH2 className={'heading-text'}>{pageHeading}</LH2>
+							<Text as='h2' textStyle={'heading.regular'}>
+								{pageHeading}
+							</Text>
 							<Conditional
 								if={
 									!showRevampedCityPage &&

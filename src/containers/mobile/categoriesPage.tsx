@@ -65,6 +65,9 @@ export const CategoryBlock = styled.div`
 
 export const HeadingSection = styled.div`
 	margin: 1.5rem 1.5rem 0 1.5rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 	.name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};

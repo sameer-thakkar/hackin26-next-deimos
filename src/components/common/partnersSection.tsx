@@ -3,8 +3,6 @@ import Marquee from 'react-light-marquee';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Image from 'Components/common/image';
 
@@ -12,8 +10,6 @@ import useOnScreen from 'Hooks/useOnScreen';
 
 import { PARTNERS_IMAGES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import TYPE_LABELS from 'Static/typography/labels';
 
 import { SpaceBlock } from './spaceBlock';
 
@@ -39,19 +35,12 @@ const SectionContainer = styled.div`
 		}
 	}
 
-	.feed-section-header-title {
-		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
-	}
 	@media (max-width: 768px) {
 		min-width: auto;
 		margin: 3rem 0 0;
 
 		.core-section-header-container {
 			padding: 0 1rem 0 1rem;
-
-			.feed-section-header-title {
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-			}
 		}
 		.partner-image-container {
 			flex-shrink: 0;

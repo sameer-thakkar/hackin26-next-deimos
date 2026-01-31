@@ -121,7 +121,7 @@ export const Heading = styled.h2`
 
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-		margin: 0 1.5rem 1rem;
+		margin: 0 1rem 1rem;
 	}
 `;
 

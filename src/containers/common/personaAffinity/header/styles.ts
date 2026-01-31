@@ -168,7 +168,8 @@ export const MobileCarousel = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)}
 		height: 34px;
 		padding: 0.5rem;
-		margin: 0 0.25rem;
+		margin-right: 0.5rem;
+		margin-left: 0 !important;
 
 		${EntityIcon} {
 			margin-right: 0.25rem;

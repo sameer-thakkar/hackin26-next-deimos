@@ -1,13 +1,9 @@
 import React, { forwardRef } from 'react';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Text } from '@headout/eevee';
+import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 /**
  * This core component implements a section header with the
@@ -16,12 +12,14 @@ import TYPE_LABELS from 'Static/typography/labels';
  * @NOTE: Use "block" classes to allow overrides
  */
 
-const TitleText = styled.h1`
-	&.feed-section-header-title {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	}
-`;
+const feedSectionTitleStyles = css({
+	textStyle: 'heading.large',
+	color: 'semantic.text.grey.2',
+
+	'@media (max-width: 768px)': {
+		textStyle: 'heading.regular',
+	},
+});
 
 type Props = {
 	title?: string;
@@ -43,7 +41,11 @@ const SectionHeader = (props: Props, ref: any) => {
 		headingType,
 		dataQAMarker,
 	} = props;
+
 	const computedTitleClassName = `block core-text-header core-section-header ${titleStyleClassName}`;
+	const hasFeedSectionTitle =
+		titleStyleClassName === 'feed-section-header-title';
+
 	return (
 		<div
 			data-qa-marker={dataQAMarker}
@@ -53,12 +55,15 @@ const SectionHeader = (props: Props, ref: any) => {
 			<div className='core-section-header-main-content'>
 				<div className='core-section-text-container'>
 					<Conditional if={title}>
-						<TitleText
-							className={computedTitleClassName}
+						<Text
+							className={cx(
+								hasFeedSectionTitle && feedSectionTitleStyles,
+								computedTitleClassName,
+							)}
 							as={headingType || 'h2'}
 						>
 							{title}
-						</TitleText>
+						</Text>
 					</Conditional>
 
 					<Conditional if={subtitle}>

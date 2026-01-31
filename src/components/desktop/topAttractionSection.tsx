@@ -53,11 +53,6 @@ export const TopAttractionSectionContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-
-	.feed-section-header-title {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	}
 `;
 
 type TopAttractionSectionProps = {

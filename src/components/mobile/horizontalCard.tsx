@@ -5,6 +5,8 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Text } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 import { token } from '@headout/pixie/tokens';
 
 import Image from 'Components/common/image';
@@ -35,13 +37,13 @@ const ContentDescription = styled.div`
 const CityName = styled.div`
 	width: 100%;
 	margin: 0.5rem 0 0.25rem 0;
-
-	.city-name {
-		color: ${colors.GREY['44']};
-		white-space: normal;
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
-	}
 `;
+
+const cityNameStyles = css({
+	color: 'semantic.text.grey.2',
+	whiteSpace: 'normal',
+	textStyle: 'ui.label.large.heavy',
+});
 
 const CountryName = styled.div`
 	width: 100%;
@@ -100,12 +102,7 @@ const HorizontalCard = ({
 			<ContentDescription>
 				<CityName>
 					<Link prefetch={false} href={href} aria-label={title}>
-						<span
-							className='city-name'
-							onClick={e => e.stopPropagation()}
-						>
-							{title}
-						</span>
+						<Text className={cityNameStyles}>{title}</Text>
 					</Link>
 				</CityName>
 				<CountryName>

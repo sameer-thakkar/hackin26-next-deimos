@@ -2,9 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 
+import { Text } from '@headout/eevee';
+
 import DummyProductCard from 'Components/common/dummyProductCard';
 import Heading from 'Components/common/heading';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductCardComponent from 'Components/common/productCardComponent';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
@@ -103,7 +104,9 @@ const RecentlyViewedListWrapper = ({
 					dataQAMarker='recently-viewed-list-header'
 					className='feed-elements-heading '
 				>
-					<LH2 className={'heading-text'}>{pageHeading}</LH2>
+					<Text as='h2' textStyle='heading.regular'>
+						{pageHeading}
+					</Text>
 				</Heading>
 				<div
 					ref={productListRef}
