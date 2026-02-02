@@ -13,15 +13,21 @@ import { notify } from 'Components/common/notify';
 import { GoogleIconSvg } from 'Assets/svg/signIn';
 
 import { trackEvent } from 'Utils/analytics';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
+import { getGoogleLoginErrorMessage } from 'Utils/errorUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
-import { error as logError } from 'Utils/logUtils';
 import { getHost, getUser, showGoogleLoginButton } from 'Utils/stateUtils';
 
 import { fetchUserDetails, signInUser } from 'Thunks/user';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { LOGIN_EVENT, LOGIN_OPTION } from 'Constants/constants';
+import {
+	LOG_LEVELS,
+	LOG_TITLES,
+	LOGIN_EVENT,
+	LOGIN_OPTION,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 type GoogleLoginButtonElementsProps = {
@@ -194,18 +200,48 @@ class GoogleLoginButtonElements extends Component<
 	handleFailure = (error: any) => {
 		this.setState({ isProcessing: false });
 		if (error) {
-			logError(error);
 			const formattedAuthError = this.formatAuthError(error);
 			notify.showNetworkError(formattedAuthError);
+
+			const errorMessage = getGoogleLoginErrorMessage(
+				error,
+				formattedAuthError,
+			);
+
 			trackEvent({
 				eventName: LOGIN_EVENT.FAILED,
 				[ANALYTICS_PROPERTIES.SOURCE]: LOGIN_OPTION.GOOGLE,
-				[ANALYTICS_PROPERTIES.ERROR_MESSAGE]:
-					'message' in formattedAuthError
-						? formattedAuthError.message
-						: formattedAuthError.error ||
-						  JSON.stringify(formattedAuthError) ||
-						  'Unknown error',
+				[ANALYTICS_PROPERTIES.ERROR_MESSAGE]: errorMessage,
+			});
+
+			sendCoralogixLog({
+				title: LOG_TITLES.GOOGLE_AUTH_FAILED,
+				severity: LOG_LEVELS.ERROR,
+				metaData: {
+					// Error details
+					error,
+					errorCode: error?.error,
+					errorDetails: error?.details,
+
+					// Browser & network
+					userAgent: window?.navigator?.userAgent,
+					cookiesEnabled: window?.navigator?.cookieEnabled,
+					onLine: window?.navigator?.onLine,
+					connectionType: (window?.navigator as any)?.connection
+						?.effectiveType,
+
+					// Page context
+					currentUrl: window?.location?.href,
+
+					// Google API state (matching our implementation)
+					gapiScriptLoaded: !!(window as any)?.gapi, // platform.js loaded
+					auth2ModuleLoaded: !!(window as any)?.gapi?.auth2, // gapi.load('auth2') completed
+					auth2Initialized: !!(
+						window as any
+					)?.gapi?.auth2?.getAuthInstance?.(), // gapi.auth2.init() completed
+					buttonDisabled: this.state.disabled, // component state
+				},
+				category: LOGIN_OPTION.GOOGLE,
 			});
 		}
 	};

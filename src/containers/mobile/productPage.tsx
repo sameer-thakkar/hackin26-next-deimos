@@ -107,6 +107,7 @@ import {
 	LOCATION_MAP_SECTION_HASH,
 	QUERY_PARAM,
 	REVIEW_SECTION_HASH,
+	REVIEWS_PAGINATION_LIMIT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -975,6 +976,7 @@ class ProductPageElements extends ProductPageBase {
 					sortType={strings.MOST_RELEVANT}
 					product={product}
 					currentLanguage={this.props.lang}
+					paginationStep={REVIEWS_PAGINATION_LIMIT}
 				/>
 			</ReviewOverlayWrapper>
 		);

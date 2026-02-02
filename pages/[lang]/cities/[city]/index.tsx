@@ -353,8 +353,8 @@ const loadForMobile = async (ctx: any) => {
 	}
 
 	const sections = zStore.getState().citySections[currentCityCode] || [];
-	if (!sections.length) {
-		return renderError(res, 500);
+	if (!sections?.length) {
+		return renderError(res, 404);
 	}
 
 	// === PROCESS SECTIONS DATA LOADING ===

@@ -12,7 +12,10 @@ import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
 import type { TReview } from 'ReduxTypes/review';
 
-import { HEADOUT_REVIEWER_TAG } from 'Constants/constants';
+import {
+	HEADOUT_REVIEWER_TAG,
+	REVIEWS_PAGINATION_LIMIT,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from './urlUtils';
@@ -180,7 +183,7 @@ export const fetchFilteredReviews = async ({
 }) => {
 	const params = {
 		language,
-		limit: 5,
+		limit: REVIEWS_PAGINATION_LIMIT,
 		...(offset && {
 			offset: `${offset}`,
 		}),

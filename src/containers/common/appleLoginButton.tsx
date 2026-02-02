@@ -13,6 +13,8 @@ import { notify } from 'Components/common/notify';
 import { AppleLogoSvg } from 'Assets/svg/trust/AppleLogoSvg';
 
 import { trackEvent } from 'Utils/analytics';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
+import { getAppleLoginErrorMessage } from 'Utils/errorUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { error } from 'Utils/logUtils';
 import { getUser, showAppleLoginButton } from 'Utils/stateUtils';
@@ -22,6 +24,8 @@ import { signInUser } from 'Thunks/user';
 import {
 	APPLE_SIGN_IN,
 	LOCALE_MAP,
+	LOG_LEVELS,
+	LOG_TITLES,
 	LOGIN_EVENT,
 	LOGIN_OPTION,
 } from 'Constants/constants';
@@ -72,15 +76,47 @@ const AppleLoginButtonElements = ({
 		});
 	};
 
-	const failureCallback = () => {
+	const failureCallback = (err?: any) => {
+		const errorMessage = getAppleLoginErrorMessage(err);
+
 		trackEvent({
 			eventName: LOGIN_EVENT.FAILED,
 			source: LOGIN_OPTION.APPLE,
+			...(errorMessage && { errorMessage }),
 		});
+
 		notify.show({
 			text: strings.SIGN_IN_FAILED,
 			type: 'error',
 		});
+
+		if (err) {
+			sendCoralogixLog({
+				title: LOG_TITLES.APPLE_AUTH_FAILED,
+				severity: LOG_LEVELS.ERROR,
+				metaData: {
+					// Error details
+					error: err,
+					errorCode: err?.error,
+					errorMessage,
+
+					// Browser & network
+					userAgent: window?.navigator?.userAgent,
+					cookiesEnabled: window?.navigator?.cookieEnabled,
+					onLine: window?.navigator?.onLine,
+					connectionType: (window?.navigator as any)?.connection
+						?.effectiveType,
+
+					// Page context
+					currentUrl: window?.location?.href,
+
+					// Apple SDK state
+					appleIdLoaded: !!(window as any)?.AppleID,
+					appleAuthLoaded: !!(window as any)?.AppleID?.auth,
+				},
+				category: LOGIN_OPTION.APPLE,
+			});
+		}
 	};
 
 	const handleClick = () => {
@@ -104,6 +140,7 @@ const AppleLoginButtonElements = ({
 			.catch((err: any) => {
 				setIsProcessing(false);
 				error(err);
+				failureCallback(err);
 			});
 
 		trackEvent({

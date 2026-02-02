@@ -253,6 +253,9 @@ const CollectionWrapper = styled.div`
 	flex: 1;
 	flex-direction: column;
 	justify-content: flex-start;
+	/* Use clip (not hidden) so horizontal overflow is contained without creating a
+	   scroll container, which would prevent vertical page scroll on mobile. */
+	overflow-x: clip;
 
 	.mobile-grid-wrapper {
 		flex-direction: column;

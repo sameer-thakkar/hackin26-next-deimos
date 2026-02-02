@@ -1822,7 +1822,7 @@ export const LOG_LEVELS = {
 	WARNING: 'WARNING',
 	ERROR: 'ERROR',
 	CRITICAL: 'CRITICAL',
-};
+} as const;
 
 export const LOG_CATEGORIES = {
 	API_ERROR: 'API_ERROR',
@@ -1831,6 +1831,11 @@ export const LOG_CATEGORIES = {
 	EMAIL_CHECK_FAILED: 'EMAIL_CHECK_FAILED',
 	TGID_NOT_FOUND: 'TGID_NOT_FOUND',
 };
+
+export const LOG_TITLES = {
+	GOOGLE_AUTH_FAILED: 'Google Auth Failed',
+	APPLE_AUTH_FAILED: 'Apple Auth Failed',
+} as const;
 
 export const DESCRIPTORS_RANKING_LOGIC = [
 	'validity',
@@ -2875,6 +2880,8 @@ export const CITY_PAGE_APIS_INITIAL_OFFSET = 0;
 export const HEADOUT_REVIEWER_TAG = 'headout';
 
 export const DEFAULT_TOP_REVIEWS_COUNT = 5;
+
+export const REVIEWS_PAGINATION_LIMIT = 5;
 
 export const CoralogixLogSeverity: any = {
 	DEBUG: 1,
