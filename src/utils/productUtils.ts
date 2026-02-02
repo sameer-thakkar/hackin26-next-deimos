@@ -1266,7 +1266,7 @@ export const getBreadcrumbsForProductPage = ({
 	if (name) {
 		linkTexts.push(name);
 		linkTitles.push(name);
-		linkUrls.push(urlSlugs[lang] ?? url);
+		linkUrls.push(urlSlugs[apiLang] ?? url);
 		linkTypes.push('Product Page');
 	}
 

@@ -4408,7 +4408,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 					"Nous vous enverrons toujours des billets valides correspondant exactement à votre réservation et à temps pour votre visite. Si jamais nous ne parvenons pas à vous envoyer les bons billets, nous corrigerons le tir rapidement et bien avant votre visite. Si le problème n'est pas résolu, vous serez immédiatement remboursé·e.",
 			},
 			{
-				TITLE: 'Expérience garantie 100 %',
+				TITLE: 'Expérience garantie à 100 %',
 				DETAILS:
 					"Votre expérience se déroulera comme indiqué. Si une attraction est fermée ou si notre partenaire local annule, vous serez immédiatement redirigé·e vers une expérience similaire ou meilleure. Si vous n'êtes pas satisfait·e, vous serez immédiatement remboursé·e.",
 			},
