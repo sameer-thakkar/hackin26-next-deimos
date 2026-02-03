@@ -130,11 +130,6 @@ class EmailLoginBoxSection extends React.Component<
 			eventName: 'Sign In Clicked Step2',
 			type: LOGIN_OPTION.EMAIL,
 		});
-		notify.show({
-			text: strings.EMAIL_LOGIN.EMAIL_SENT,
-			type: 'success',
-			timeout: 3000,
-		});
 	};
 
 	setEmail = (email: any) => {

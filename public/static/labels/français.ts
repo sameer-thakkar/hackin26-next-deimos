@@ -1327,7 +1327,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		TITLE: 'Bienvenue',
 		SUBTITLE:
 			'Connectez-vous pour obtenir du cashback sous forme de crédits, des offres exclusives et des réductions spéciales.',
-		CONTINUE_BROWSING: 'Continuer à parcourir',
+		OKAY_GOT_IT: "D'accord, compris",
 	},
 
 	EMAIL_LOGIN: {
@@ -1337,10 +1337,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		FIELD_DESC:
 			'Nous vous enverrons un lien par e-mail qui vous permettra de vous connecter immédiatement',
 		SEND_LINK: 'Envoyer le lien',
-		CHECK: 'Vérifiez vos e-mails !',
+		CHECK_MESSAGE: 'Lien de connexion partagé par e-mail',
 		EMAIL_SENT: 'E-mail envoyé',
-		INSTRUCTIONS:
-			"Pour vous connecter, cliquez sur le bouton figurant dans l'e-mail que nous avons envoyé à {0}.",
+		INSTRUCTIONS_MESSAGE: 'Appuyez sur le lien envoyé à {0}',
 	},
 
 	ATTRACTION_TRACKER_PAGE: {

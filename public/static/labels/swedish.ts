@@ -957,7 +957,7 @@ export const SV = {
 		TITLE: 'Välkommen till Headout',
 		SUBTITLE:
 			'Logga in eller registrera dig för att få exklusiva erbjudanden som endast gäller medlemmar, personliga rekommendationer och mycket mer',
-		CONTINUE_BROWSING: 'Fortsätt bläddra',
+		OKAY_GOT_IT: 'Okej, förstått',
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'E-postadress',
@@ -966,10 +966,9 @@ export const SV = {
 		FIELD_DESC:
 			'Vi skickar en länk till din e-post så att du kan logga in direkt',
 		SEND_LINK: 'Skicka länk',
-		CHECK: 'Kolla din e-post!',
+		CHECK_MESSAGE: 'Inloggningslänk delad via e-post',
 		EMAIL_SENT: 'E-postmeddelandet har skickats',
-		INSTRUCTIONS:
-			'Logga in genom att trycka på knappen i e-postmeddelandet som vi skickade till {0}',
+		INSTRUCTIONS_MESSAGE: 'Tryck på länken som skickades till {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {

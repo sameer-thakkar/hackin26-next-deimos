@@ -1178,7 +1178,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		TITLE: 'Welcome to Headout',
 		SUBTITLE:
 			'Sign in or register to get exclusive members-only deals, personalised recommendations and so much more',
-		CONTINUE_BROWSING: 'Continue browsing',
+		OKAY_GOT_IT: 'Okay, got it',
 	},
 
 	EMAIL_LOGIN: {
@@ -1188,9 +1188,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		FIELD_DESC:
 			'We’ll send a link to your email that will instantly sign you in',
 		SEND_LINK: 'Send link',
-		CHECK: 'Check your email!',
+		CHECK_MESSAGE: 'Sign in link shared via email',
 		EMAIL_SENT: 'Email Sent',
-		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
+		INSTRUCTIONS_MESSAGE: 'Tap the link sent to {0}',
 	},
 
 	ATTRACTION_TRACKER_PAGE: {

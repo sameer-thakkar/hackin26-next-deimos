@@ -934,7 +934,7 @@ export const JA = {
 		TITLE: 'ヘッドアウトへようこそ',
 		SUBTITLE:
 			'サインインまたはご登録いただくと、会員様限定のお得な情報や、お客様一人ひとりに合わせたおすすめ商品など、さまざまな情報をお届けします。',
-		CONTINUE_BROWSING: '閲覧を続ける',
+		OKAY_GOT_IT: 'わかりました',
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'メール',
@@ -942,10 +942,9 @@ export const JA = {
 		INVALID: '無効なメールアドレス',
 		FIELD_DESC: 'お客様のEメールにリンクをお送りします。',
 		SEND_LINK: 'リンクを送る',
-		CHECK: 'メールをチェックする！',
+		CHECK_MESSAGE: 'サインインリンクがメールで共有されました',
 		EMAIL_SENT: 'Eメール送信',
-		INSTRUCTIONS:
-			'サインインするには、こちらからお送りしたメールに記載されているボタンをタップしてください。 {0}',
+		INSTRUCTIONS_MESSAGE: '{0}に送信されたリンクをタップしてください',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {

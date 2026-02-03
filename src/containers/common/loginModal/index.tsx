@@ -1,7 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
-import { Text } from '@headout/eevee';
+import { Box, Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import {
@@ -137,16 +137,19 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 				onClick={this.onOutsideClick}
 			>
 				<Modal open={isOpen}>
-					<div className='login-modal'>
-						<div
+					<Box as='div' className='login-modal'>
+						<Box
+							as='div'
 							className='login-modal-exit'
 							onClick={this.triggerClose}
 						>
 							<CloseSvg />
-						</div>
+						</Box>
 						{email ? (
 							<>
-								<LoginEmailSent email={email} />
+								<Box as='div' className='email-sent-wrapper'>
+									<LoginEmailSent email={email} />
+								</Box>
 
 								<Conditional if={isMobile}>
 									<button
@@ -154,10 +157,7 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 										onClick={this.triggerClose}
 									>
 										<Text as='span'>
-											{
-												strings.LOGIN_MODAL
-													.CONTINUE_BROWSING
-											}
+											{strings.LOGIN_MODAL.OKAY_GOT_IT}
 										</Text>
 									</button>
 								</Conditional>
@@ -166,7 +166,7 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 							// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
 							this.getLoginModalContent()
 						)}
-					</div>
+					</Box>
 					<Conditional if={isMobile && !email}>
 						<MobileHorizontalDivider />
 					</Conditional>

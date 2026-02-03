@@ -1451,7 +1451,7 @@ export const DE = {
 		TITLE: 'Willkommen',
 		SUBTITLE:
 			'Melden Sie sich an, um Cashback als Guthaben, Insider-Angebote und exklusive Deals zu erhalten.',
-		CONTINUE_BROWSING: 'Weitersuchen',
+		OKAY_GOT_IT: 'Okay, verstanden',
 	},
 
 	EMAIL_LOGIN: {
@@ -1461,10 +1461,9 @@ export const DE = {
 		FIELD_DESC:
 			'Wir senden Ihnen einen Link per E-Mail, mit dem Sie sich sofort anmelden können.',
 		SEND_LINK: 'Link senden',
-		CHECK: 'Prüfen Sie Ihre E-Mails',
+		CHECK_MESSAGE: 'Anmeldelink per E-Mail gesendet',
 		EMAIL_SENT: 'Die E-Mail wurde gesendet',
-		INSTRUCTIONS:
-			'Melden Sie sich über den Button in der E-Mail an, die wir an {0} geschickt haben.',
+		INSTRUCTIONS_MESSAGE: 'Tippen Sie auf den an {0} gesendeten Link',
 	},
 
 	ATTRACTION_TRACKER_PAGE: {

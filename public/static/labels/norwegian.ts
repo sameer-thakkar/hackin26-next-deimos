@@ -953,7 +953,7 @@ export const NO = {
 		TITLE: 'Velkommen til Headout',
 		SUBTITLE:
 			'Logg inn eller registrer deg for å få eksklusive medlemstilbud, personlige anbefalinger og mye mer',
-		CONTINUE_BROWSING: 'Fortsett å kikke',
+		OKAY_GOT_IT: 'Ok, forstått',
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'E-postadresse',
@@ -962,10 +962,9 @@ export const NO = {
 		FIELD_DESC:
 			'Vi sender en lenke til e-posten din som vil logge deg inn umiddelbart',
 		SEND_LINK: 'Send lenke',
-		CHECK: 'Sjekk e-posten din!',
+		CHECK_MESSAGE: 'Påloggingslenke delt via e-post',
 		EMAIL_SENT: 'E-posten er sendt',
-		INSTRUCTIONS:
-			'For å logge inn, trykker du på knappen i e-posten vi sendte til {0}',
+		INSTRUCTIONS_MESSAGE: 'Trykk på lenken sendt til {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {

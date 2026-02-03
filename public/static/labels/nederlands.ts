@@ -1149,7 +1149,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		TITLE: 'Welkom bij Headout',
 		SUBTITLE:
 			'Meld je aan of registreer je voor exclusieve deals, persoonlijke aanbevelingen en nog veel meer',
-		CONTINUE_BROWSING: 'Browse verder',
+		OKAY_GOT_IT: 'Oké, begrepen',
 	},
 
 	EMAIL_LOGIN: {
@@ -1158,10 +1158,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		INVALID: 'Ongeldig emailadres',
 		FIELD_DESC: 'We sturen je een link per mail die je direct aanmeldt',
 		SEND_LINK: 'Link verzenden',
-		CHECK: 'Check je email!',
+		CHECK_MESSAGE: 'Inloglink gedeeld via e-mail',
 		EMAIL_SENT: 'Email Verstuurd',
-		INSTRUCTIONS:
-			'Tik om in te loggen op de knop in de e-mail die we naar {0} hebben gestuurd',
+		INSTRUCTIONS_MESSAGE: 'Tik op de link die naar {0} is verzonden',
 	},
 
 	ATTRACTION_TRACKER_PAGE: {

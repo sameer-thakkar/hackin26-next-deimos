@@ -1543,7 +1543,7 @@ export const IT = {
 		TITLE: 'Ciao',
 		SUBTITLE:
 			'Accedi per approfittare di crediti Cashback, offerte esclusive e sconti speciali.',
-		CONTINUE_BROWSING: 'Continua la navigazione',
+		OKAY_GOT_IT: 'Ok, ho capito',
 	},
 
 	EMAIL_LOGIN: {
@@ -1553,10 +1553,9 @@ export const IT = {
 		FIELD_DESC:
 			'Ti invieremo un link via e-mail che ti permetterà di accedere immediatamente.',
 		SEND_LINK: 'Invia il link',
-		CHECK: 'Controlla la tua e-mail!',
+		CHECK_MESSAGE: 'Link di accesso condiviso via e-mail',
 		EMAIL_SENT: 'E-mail inviata',
-		INSTRUCTIONS:
-			"Per accedere, basta cliccare il pulsante nell'e-mail che abbiamo spedito all'indirizzo {0}",
+		INSTRUCTIONS_MESSAGE: 'Tocca il link inviato a {0}',
 	},
 
 	ATTRACTION_TRACKER_PAGE: {

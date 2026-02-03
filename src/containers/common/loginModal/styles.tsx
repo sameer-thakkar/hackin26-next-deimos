@@ -36,6 +36,13 @@ export const LoginModalWrapper = styled.div`
 					}
 				}
 
+				.email-sent-wrapper {
+					grid-column: 1 / -1;
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+				}
+
 				.email-sent-svg {
 					height: 2.5rem;
 					width: 2.5rem;
@@ -97,7 +104,8 @@ export const LoginModalWrapper = styled.div`
 			.login-modal {
 				width: 100%;
 				height: 100%;
-				display: block;
+				display: flex;
+				flex-direction: column;
 				overflow-y: hidden;
 				position: relative;
 
@@ -151,21 +159,33 @@ export const LoginModalWrapper = styled.div`
 				}
 
 				.email-sent-wrapper {
-					margin-top: 6.25rem;
+					margin-top: 2rem;
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					height: calc(100% - 4rem);
+					justify-content: flex-start;
 				}
 
 				.continue-browsing {
-					padding: 0.625rem;
-					margin-top: 1.875rem;
-					border: 1px solid ${colors.PURPS};
-					border-radius: 2px;
-					background: none;
+					width: 100%;
+					height: 48px;
+					padding: 12px 16px;
+					margin-top: 1.5rem;
+					border: none;
+					border-radius: 1rem;
+					background: ${colors.GREY[22]};
+					cursor: pointer;
 
 					span {
-						color: ${colors.PURPS};
-						font-size: 0.875rem;
-						line-height: 0.875rem;
-						font-weight: bold;
+						color: ${colors.WHITE};
+						font-size: space.16;
+						line-height: space.24;
+						font-weight: 600;
+					}
+
+					&:active {
+						opacity: 0.8;
 					}
 				}
 			}

@@ -967,7 +967,7 @@ export const RO = {
 		TITLE: 'Bun venit la Headout',
 		SUBTITLE:
 			'Conectați-vă sau înregistrați-vă pentru a beneficia de oferte exclusive pentru membri, recomandări personalizate și multe altele',
-		CONTINUE_BROWSING: 'Continuați să navigați',
+		OKAY_GOT_IT: 'Ok, am înțeles',
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'Adresa de e-mail',
@@ -976,10 +976,9 @@ export const RO = {
 		FIELD_DESC:
 			'Vă vom trimite un link pe e-mail care vă va permite să vă înregistrați instantaneu',
 		SEND_LINK: 'Trimiteți link-ul',
-		CHECK: 'Verificați-vă e-mailul!',
+		CHECK_MESSAGE: 'Link de conectare distribuit prin e-mail',
 		EMAIL_SENT: 'Email trimis',
-		INSTRUCTIONS:
-			'Pentru a vă înregistra, apăsați butonul din e-mailul pe care l-am trimis la {0}',
+		INSTRUCTIONS_MESSAGE: 'Atingeți link-ul trimis la {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {

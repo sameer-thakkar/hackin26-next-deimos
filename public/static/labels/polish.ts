@@ -974,7 +974,7 @@ export const PL = {
 		TITLE: 'Witaj w Headout',
 		SUBTITLE:
 			'Zaloguj się lub zarejestruj, aby cieszyć się wyjątkowymi ofertami dla członków, spersonalizowanymi rekomendacjami i więcej',
-		CONTINUE_BROWSING: 'Kontynuuj przeglądanie',
+		OKAY_GOT_IT: 'Ok, rozumiem',
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'Adres e-mail',
@@ -983,10 +983,9 @@ export const PL = {
 		FIELD_DESC:
 			'W wiadomości e-mail wyślemy Ci link, za pomocą którego natychmiast się zalogujesz',
 		SEND_LINK: 'Wyślij link',
-		CHECK: 'Sprawdź pocztę e-mail!',
+		CHECK_MESSAGE: 'Link logowania udostępniony przez e-mail',
 		EMAIL_SENT: 'Wysłano wiadomość e-mail',
-		INSTRUCTIONS:
-			'Żeby się zalogować, naciśnij przycisk w wiadomości e-mail wysłanej na {0}',
+		INSTRUCTIONS_MESSAGE: 'Dotknij linku wysłanego na {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {

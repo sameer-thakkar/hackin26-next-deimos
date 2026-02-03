@@ -841,7 +841,7 @@ export const ID = {
 		TITLE: 'Selamat datang',
 		SUBTITLE:
 			'Masuk untuk mendapatkan cashback sebagai kredit, penawaran khusus bagi anggota, dan diskon eksklusif',
-		CONTINUE_BROWSING: 'Lanjutkan penelusuran',
+		OKAY_GOT_IT: 'Oke, mengerti',
 	},
 
 	EMAIL_LOGIN: {
@@ -851,10 +851,9 @@ export const ID = {
 		FIELD_DESC:
 			'Kami akan mengirimkan tautan ke email Anda yang akan langsung membantu Anda login',
 		SEND_LINK: 'Kirim Tautan',
-		CHECK: 'Periksa email Anda!',
+		CHECK_MESSAGE: 'Tautan masuk dibagikan melalui email',
 		EMAIL_SENT: 'Email Terkirim',
-		INSTRUCTIONS:
-			'Untuk masuk, ketuk tombol di email yang kami kirim ke {0}',
+		INSTRUCTIONS_MESSAGE: 'Ketuk tautan yang dikirim ke {0}',
 	},
 
 	ATTRACTION_TRACKER_PAGE: {

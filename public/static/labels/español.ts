@@ -1532,7 +1532,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		TITLE: 'Bienvenido/a',
 		SUBTITLE:
 			'Inicia sesión para obtener cashback en forma de créditos, ofertas exclusivas y descuentos únicos',
-		CONTINUE_BROWSING: 'Continuar navegando',
+		OKAY_GOT_IT: 'Vale, entendido',
 	},
 
 	EMAIL_LOGIN: {
@@ -1543,9 +1543,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Te enviaremos un enlace a tu correo electrónico para que te conectes al instante',
 		SEND_LINK: 'Enviar enlace',
 		EMAIL_SENT: 'Correo electrónico enviado',
-		CHECK: 'Revisa tu correo',
-		INSTRUCTIONS:
-			'Para iniciar sesión, haz clic en el enlace enviado por correo electrónico a {0}',
+		CHECK_MESSAGE:
+			'Enlace de inicio de sesión compartido por correo electrónico',
+		INSTRUCTIONS_MESSAGE: 'Toca el enlace enviado a {0}',
 	},
 
 	ATTRACTION_TRACKER_PAGE: {

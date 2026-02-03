@@ -912,7 +912,7 @@ export const ZH_HANS = {
 	LOGIN_MODAL: {
 		TITLE: '欢迎访问 Headout',
 		SUBTITLE: '登录或注册，获取会员专享优惠、个性化推荐以及更多信息',
-		CONTINUE_BROWSING: '继续浏览',
+		OKAY_GOT_IT: '好的，知道了',
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: '电子邮件',
@@ -920,9 +920,9 @@ export const ZH_HANS = {
 		INVALID: '无效电子邮件地址',
 		FIELD_DESC: '我们会向您的电子邮件发送一个链接，让您立即登录',
 		SEND_LINK: '发送链接',
-		CHECK: '查看您的电子邮件！',
+		CHECK_MESSAGE: '通过电子邮件分享的登录链接',
 		EMAIL_SENT: '发送电子邮件',
-		INSTRUCTIONS: '要登录，请点击我们发送到以下地址的电子邮件中的按钮 {0}',
+		INSTRUCTIONS_MESSAGE: '请点击发送到 {0} 的链接',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {

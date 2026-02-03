@@ -1502,7 +1502,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		TITLE: 'Bem-vindo(a)',
 		SUBTITLE:
 			'Faça login para obter cashback em créditos, ofertas únicas e descontos exclusivos',
-		CONTINUE_BROWSING: 'Continue navegando',
+		OKAY_GOT_IT: 'Ok, entendi',
 	},
 
 	EMAIL_LOGIN: {
@@ -1513,11 +1513,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Enviaremos um link ao seu e-mail para a inscrição em instantes',
 
 		SEND_LINK: 'Enviar link',
-		CHECK: 'Verifique seu e-mail!',
+		CHECK_MESSAGE: 'Link de login compartilhado por e-mail',
 		EMAIL_SENT: 'E-mail enviado',
 
-		INSTRUCTIONS:
-			'Para completar o login, clique no botão de ativação do e-mail que enviamos para {0}',
+		INSTRUCTIONS_MESSAGE: 'Toque no link enviado para {0}',
 	},
 
 	ATTRACTION_TRACKER_PAGE: {

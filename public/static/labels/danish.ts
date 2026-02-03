@@ -956,7 +956,7 @@ export const DA = {
 		TITLE: 'Velkommen til Headout',
 		SUBTITLE:
 			'Log ind, eller registrer dig for at få eksklusive tilbud kun for medlemmer, personlige anbefalinger og meget mere.',
-		CONTINUE_BROWSING: 'Fortsæt med at kigge',
+		OKAY_GOT_IT: 'Okay, forstået',
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'E-mailadresse',
@@ -965,10 +965,9 @@ export const DA = {
 		FIELD_DESC:
 			'Vi sender et link til din e-mail, så du kan logge ind med det samme',
 		SEND_LINK: 'Send link',
-		CHECK: 'Tjek din e-mail!',
+		CHECK_MESSAGE: 'Log ind-link delt via e-mail',
 		EMAIL_SENT: 'E-mail sendt',
-		INSTRUCTIONS:
-			'For at logge ind skal du trykke på knappen i den e-mail, vi har sendt til {0}',
+		INSTRUCTIONS_MESSAGE: 'Tryk på linket sendt til {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {

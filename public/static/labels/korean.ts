@@ -942,7 +942,7 @@ export const KO = {
 		TITLE: '환영합니다',
 		SUBTITLE:
 			'로그인하여 할인 상품 확인, 크레딧 획득 및 독점 제공 서비스를 이용하세요',
-		CONTINUE_BROWSING: '계속 검색',
+		OKAY_GOT_IT: '알겠습니다',
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: '이메일 주소',
@@ -950,10 +950,9 @@ export const KO = {
 		INVALID: '잘못된 이메일 주소입니다',
 		FIELD_DESC: '즉시 로그인할 수 있는 이메일 링크를 보내드립니다',
 		SEND_LINK: '링크 전송',
-		CHECK: '이메일을 확인하세요!',
+		CHECK_MESSAGE: '이메일을 통해 로그인 링크가 공유되었습니다',
 		EMAIL_SENT: '이메일 전송 완료',
-		INSTRUCTIONS:
-			'로그인하려면 다음 주소로 보낸 이메일에 있는 버튼을 탭합니다 {0}',
+		INSTRUCTIONS_MESSAGE: '{0}(으)로 전송된 링크를 탭하세요',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {

@@ -359,6 +359,8 @@ export const BANNER_HOMEPAGE = {
 	redirectUrl: '',
 };
 
+export const EMAIL_SENT_BANNER = `https://${CDN_IMGIX_BASE_SERVER}/assets/images/emails/banners/email-sent-banner.png`;
+
 export const BANNER_HOMEPAGE_MOBILE = {
 	imageUrl:
 		'https://cdn-imgix-open.headout.com/flaps/non-city-specific/web/headout-default-banner-mobile-1.png',

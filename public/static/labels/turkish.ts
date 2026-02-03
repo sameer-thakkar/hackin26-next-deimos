@@ -962,7 +962,7 @@ export const TR = {
 		TITLE: "Headout'a Hoşgeldiniz",
 		SUBTITLE:
 			'Üye olun veya giriş yapın; size özel fırsatlar ve öneriler sizi bekliyor!',
-		CONTINUE_BROWSING: 'İncelemeye devam edin',
+		OKAY_GOT_IT: 'Tamam, anlaşıldı',
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'E-posta adresi',
@@ -971,10 +971,9 @@ export const TR = {
 		FIELD_DESC:
 			'E-postanıza anında oturum açmanızı sağlayacak bir bağlantı göndereceğiz',
 		SEND_LINK: 'Bağlantı gönder',
-		CHECK: 'E-posta adresinizi kontrol edin!',
+		CHECK_MESSAGE: 'E-posta ile paylaşılan giriş bağlantısı',
 		EMAIL_SENT: 'E-posta Gönderildi',
-		INSTRUCTIONS:
-			'Oturum açmak için {0} adresine gönderdiğimiz e-postadaki düğmeye dokunun',
+		INSTRUCTIONS_MESSAGE: '{0} adresine gönderilen bağlantıya dokunun',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {
