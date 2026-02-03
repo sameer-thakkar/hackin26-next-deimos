@@ -162,7 +162,7 @@ export const MobileCarousel = styled.div`
 	flex-direction: row;
 	overflow: auto;
 	margin-bottom: 1.75rem;
-	padding: 0 1rem;
+	padding: 0 0.75rem;
 
 	${CarouselItem} {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)}

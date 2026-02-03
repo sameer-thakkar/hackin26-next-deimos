@@ -99,7 +99,7 @@ export const SectionsCardCarousel = styled.button<{
 	justify-content: center;
 	align-items: center;
 	padding: 0.6875rem 0.9375rem;
-	border-radius: 0.25rem;
+	border-radius: 0.5rem;
 	background: ${colors.WHITE};
 	gap: ${({ $hasSectionIcon }) => ($hasSectionIcon ? '0.5rem' : '0')};
 
