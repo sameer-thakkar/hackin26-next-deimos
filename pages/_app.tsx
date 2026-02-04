@@ -36,6 +36,10 @@ import {
 import { mainContentStyles } from 'Components/common/loaderOverlay/styles';
 import ServiceWorker from 'Components/common/serviceWorker';
 
+import {
+	EXPERIMENT_GROUP_COOKIE_KEY_PREFIX,
+	getAndSetExperimentsFromHeaders,
+} from 'Hooks/useGetSetExperiment';
 import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
 	getLastVisitedCollectionId,
@@ -71,6 +75,7 @@ import {
 } from 'Utils/gen';
 import { isWhitelabel } from 'Utils/hostUtils';
 import initCookies from 'Utils/initialiseCookies';
+import { getSupportedLangFromAcceptLanguageHeader } from 'Utils/languageDetectionUtils';
 import {
 	getFirstValidLocale,
 	getLocalizationLabels,
@@ -90,6 +95,7 @@ import {
 	getCurrencyCodesList,
 	getCurrentCurrency,
 	getCurrentPage,
+	getLanguages,
 	getProduct,
 	getSubCategoriesInfoById,
 	getUser,
@@ -123,10 +129,11 @@ import { changePage } from 'Actions/page';
 import { setPromoDetails } from 'Actions/promo';
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { changeUserProfileType, setSandboxID } from 'Actions/user';
+import type { EXPERIMENT_VARIANTS } from 'Reducers/experiments';
 import { getExperiments } from 'Reducers/experiments';
 import { ECollectionType } from 'ReduxTypes/collection';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	ANALYTICS_FLOW_TYPE,
@@ -136,6 +143,7 @@ import {
 	COLLECTION_TYPE,
 	COOKIE,
 	CUSTOM_HEADER,
+	DEFAULT_LANG,
 	EVENTS,
 	GLOBAL_CITY_CODE,
 	HEADER,
@@ -153,6 +161,7 @@ import {
 	TIME,
 	UserProfileTypes,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { AccessibilityGlobalStyle } from 'Static/globalStyles/accessibility';
@@ -444,6 +453,7 @@ class AppElementsClass extends App<Props> {
 		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
 		initializeCoralogixRum();
 		store.dispatch(fetchUserGeoLocation());
+
 		const cookies = Cookies.get();
 		const state = store.getState();
 		const userAlreadyInStore = state?.user?.user?.customerId;
@@ -582,6 +592,27 @@ class AppElementsClass extends App<Props> {
 		window.addEventListener('beforeunload', () => {
 			this.componentMountedRouteStartHandler('', { shallow: false });
 		});
+
+		const browserLangDetectionExpVariant =
+			cookies[
+				`${EXPERIMENT_GROUP_COOKIE_KEY_PREFIX}${EXPERIMENT_NAMES.BROWSER_LANG_DETECTION_EXPERIMENT}`
+			];
+		const hasBrowserLangDetectionExpTracked =
+			cookies[COOKIE.BROWSER_LANG_DETECTION_EXP_TRACKED];
+
+		if (
+			browserLangDetectionExpVariant &&
+			!hasBrowserLangDetectionExpTracked
+		) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXPERIMENT_VIEWED,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.BROWSER_LANG_DETECTION_EXPERIMENT,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
+					browserLangDetectionExpVariant,
+			});
+			Cookies.set(COOKIE.BROWSER_LANG_DETECTION_EXP_TRACKED, 'true');
+		}
 	}
 
 	componentDidUpdate() {
@@ -1356,6 +1387,45 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				assignLocalizationLabels(parallelFetchesSpan),
 			]);
 			parallelFetchesSpan?.finish();
+
+			const languages = getLanguages(store.getState());
+			const experiments: Record<string, EXPERIMENT_VARIANTS> =
+				getAndSetExperimentsFromHeaders({
+					headers: req.headers,
+					dispatch: store.dispatch,
+				});
+			const browserLangDetectionExperimentVariant =
+				experiments[EXPERIMENT_NAMES.BROWSER_LANG_DETECTION_EXPERIMENT];
+			const affiliateCode = query[QUERY_PARAM.AFFILIATE_CODE];
+			const eligibleForBrowserLangDetection =
+				browserLangDetectionExperimentVariant === VARIANTS.TREATMENT &&
+				!isUABot &&
+				!(paramLang && !isRewriteFallbackLang) &&
+				!cookieLang &&
+				!affiliateCode;
+			const acceptLanguageHeader = req.headers[HEADER.ACCEPT_LANGUAGE];
+			if (acceptLanguageHeader && eligibleForBrowserLangDetection) {
+				const supportedLang = getSupportedLangFromAcceptLanguageHeader(
+					acceptLanguageHeader,
+					languages,
+				);
+				if (
+					supportedLang &&
+					supportedLang !== DEFAULT_LANG &&
+					!location?.asPath?.includes?.(`/${supportedLang}/`)
+				) {
+					store.dispatch(
+						changeLanguage({
+							code: supportedLang,
+							context: ctx,
+						}),
+					);
+					return redirectTo(
+						res,
+						`/${supportedLang}${location.asPath}`,
+					);
+				}
+			}
 
 			const currencyCodesList = getCurrencyCodesList(store.getState());
 			const currencyCode =

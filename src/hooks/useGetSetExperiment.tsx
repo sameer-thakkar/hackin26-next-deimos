@@ -10,7 +10,7 @@ import { sendCoralogixLog } from 'Utils/coralogix/log';
 
 import type { EXPERIMENT_VARIANTS } from 'Reducers/experiments';
 
-const EXPERIMENT_GROUP_COOKIE_KEY_PREFIX = 'statsig_';
+export const EXPERIMENT_GROUP_COOKIE_KEY_PREFIX = 'statsig_';
 
 export const getAndSetExperimentFromCookies = ({
 	docCookies,
