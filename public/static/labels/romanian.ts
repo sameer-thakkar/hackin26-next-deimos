@@ -1037,7 +1037,7 @@ export const RO = {
 			DESCRIPTION:
 				'Am făcut noi munca grea – găsiți doar cele mai bune experiențe {0} dintre sute de opțiuni, pentru ca dvs. să alegeți cu ușurință.',
 			RATINGS_LABEL: 'Peste {0} de călători adoră acest lucru',
-			RATINGS_DESCRIPTION: 'Vedeți ce au de spus',
+			RATINGS_DESCRIPTION: 'Citiți recenziile noastre recente',
 			OVERVIEW_LABEL: 'Ghid pentru vizitatori',
 			OVERVIEW_DESCRIPTION: 'Atracții de neratat & informații esențiale',
 		},
@@ -1581,7 +1581,7 @@ export const RO = {
 		},
 	},
 	REVIEWS_SECTION: {
-		SECTION_HEADING: 'Milioane de oameni iubesc să ne aleaga',
+		SECTION_HEADING: 'Ce spun oaspeții noștri',
 		SORTING: {
 			MOST_RELEVANT: 'Cel mai relevant',
 			MOST_RECENT: 'Cel mai recent',

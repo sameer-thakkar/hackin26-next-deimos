@@ -1032,7 +1032,7 @@ export const TR = {
 			DESCRIPTION:
 				'Zor kısmı biz hallettik - Yüzlercesi arasından en iyi {0} deneyimleri burada; daha kolay seçim yapıp daha çok gezme fırsatı.',
 			RATINGS_LABEL: '{0}+ gezginin favorisi',
-			RATINGS_DESCRIPTION: 'Gezi hikayelerini keşfedin',
+			RATINGS_DESCRIPTION: 'Güncel değerlendirmeleri inceleyin',
 			OVERVIEW_LABEL: 'Ziyaretçi rehberi',
 			OVERVIEW_DESCRIPTION:
 				'Mutlaka görmeniz gerekenler ve önemli bilgiler',
@@ -1563,7 +1563,7 @@ export const TR = {
 		},
 	},
 	REVIEWS_SECTION: {
-		SECTION_HEADING: 'Milyonlarca kişi bizimle yola çıkmayı seviyor',
+		SECTION_HEADING: 'Konuklarımızın görüşleri',
 		SORTING: {
 			MOST_RELEVANT: 'En alakalı',
 			MOST_RECENT: 'En güncel',

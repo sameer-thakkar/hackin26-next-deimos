@@ -1023,7 +1023,7 @@ export const NO = {
 			DESCRIPTION:
 				'Vi har tatt grovarbeidet. Finn bare de beste {0} opplevelsene av flere hundre, slik at det blir lett for deg å velge.',
 			RATINGS_LABEL: '{0}+ reisende elsker dette',
-			RATINGS_DESCRIPTION: 'Se hva de har å si om det',
+			RATINGS_DESCRIPTION: 'Les de nyligste anmeldelsene',
 			OVERVIEW_LABEL: 'Besøksguide',
 			OVERVIEW_DESCRIPTION: 'Høydepunkter og viktig informasjon',
 		},
@@ -1555,7 +1555,7 @@ export const NO = {
 		},
 	},
 	REVIEWS_SECTION: {
-		SECTION_HEADING: 'Millioner av mennesker elsker å reise med oss',
+		SECTION_HEADING: 'Dette sier gjestene våre',
 		SORTING: {
 			MOST_RELEVANT: 'Mest relevant',
 			MOST_RECENT: 'Nyest',

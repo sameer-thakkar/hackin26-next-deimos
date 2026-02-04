@@ -1258,7 +1258,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			DESCRIPTION:
 				'We’ve done the hard work - Find only the best {0} experiences from hundreds of them so you can choose easily.',
 			RATINGS_LABEL: '{0}+ travellers love this',
-			RATINGS_DESCRIPTION: 'See what they have to say',
+			RATINGS_DESCRIPTION: 'Read our recent reviews',
 			OVERVIEW_LABEL: "Visitor's guide",
 			OVERVIEW_DESCRIPTION: 'Must-see highlights & key info',
 		},
@@ -1916,7 +1916,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	REVIEWS_SECTION: {
 		HEADING: 'From the happy customers',
 		HEADING_BOOSTER_TEXT: 'Loved by 35 million+',
-		SECTION_HEADING: 'Millions love heading out with us',
+		SECTION_HEADING: 'What our guests say',
 		SORTING: {
 			MOST_RELEVANT: 'Most relevant',
 			MOST_RECENT: 'Most recent',

@@ -1026,7 +1026,7 @@ export const DA = {
 			DESCRIPTION:
 				'Vi har gjort det hårde arbejde. Find de bedste {0} oplevelser blandt flere hundrede, så du nemt kan vælge.',
 			RATINGS_LABEL: '{0}+ rejsende er vilde med dette',
-			RATINGS_DESCRIPTION: 'Se, hvad de siger',
+			RATINGS_DESCRIPTION: 'Læs vores seneste anmeldelser',
 			OVERVIEW_LABEL: 'Guide til besøgende',
 			OVERVIEW_DESCRIPTION: 'Must-see highlights & vigtig info',
 		},
@@ -1564,8 +1564,7 @@ export const DA = {
 		},
 	},
 	REVIEWS_SECTION: {
-		SECTION_HEADING:
-			'Millioner af mennesker benytter Headout, når de skal ud og opleve verden',
+		SECTION_HEADING: 'Det siger vores gæster',
 		SORTING: {
 			MOST_RELEVANT: 'Mest relevant',
 			MOST_RECENT: 'Seneste',

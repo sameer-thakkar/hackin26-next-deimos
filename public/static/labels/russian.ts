@@ -1046,7 +1046,7 @@ export const RU = {
 			DESCRIPTION:
 				'Мы всё подготовили - посетите {0}, мы подобрали лучшие развлечения чтобы вам было проще выбрать.',
 			RATINGS_LABEL: 'Более {0} путешественникам это понравилось',
-			RATINGS_DESCRIPTION: 'Посмотрите что они говорят',
+			RATINGS_DESCRIPTION: 'Прочитать свежие отзывы',
 			OVERVIEW_LABEL: 'Путеводитель путешественника',
 			OVERVIEW_DESCRIPTION:
 				'Основные достопримечательности и важная информация',
@@ -1584,7 +1584,7 @@ export const RU = {
 		},
 	},
 	REVIEWS_SECTION: {
-		SECTION_HEADING: 'Миллионы людей путешествуют с нами',
+		SECTION_HEADING: 'Что говорят наши гости',
 		SORTING: {
 			MOST_RELEVANT: 'Самые актуальные',
 			MOST_RECENT: 'Самые новые',

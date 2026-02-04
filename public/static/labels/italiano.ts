@@ -1663,7 +1663,7 @@ export const IT = {
 			DESCRIPTION:
 				'Ci abbiamo pensato noi. Ecco {0} esperienze top selezionate su centinaia.',
 			RATINGS_LABEL: 'Oltre {0} viaggiatori amano questa esperienza',
-			RATINGS_DESCRIPTION: 'Scopri cosa dicono',
+			RATINGS_DESCRIPTION: 'Leggi le ultime recensioni',
 			OVERVIEW_LABEL: 'Panoramica',
 			OVERVIEW_DESCRIPTION: '{0}: tutto quello che devi sapere',
 		},
@@ -2299,7 +2299,7 @@ export const IT = {
 	},
 
 	REVIEWS_SECTION: {
-		SECTION_HEADING: 'I nostri ospiti amano Headout',
+		SECTION_HEADING: 'Cosa dicono i nostri ospiti',
 		SORTING: {
 			MOST_RELEVANT: 'Più rilevanti',
 			MOST_RECENT: 'Più recenti',

@@ -1650,7 +1650,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			DESCRIPTION:
 				'Te hemos seleccionado las {0} mejores experiencias de entre cientos para ayudarte a tomar una decisión.',
 			RATINGS_LABEL: 'A más de {0} personas les encanta',
-			RATINGS_DESCRIPTION: 'Lee sus opiniones',
+			RATINGS_DESCRIPTION: 'Lee las reseñas más recientes',
 			OVERVIEW_LABEL: 'Información general',
 			OVERVIEW_DESCRIPTION: '{0}: todo lo que tienes que saber',
 		},
@@ -2304,8 +2304,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 
 	REVIEWS_SECTION: {
-		SECTION_HEADING:
-			'A millones de personas les encanta viajar con nosotros',
+		SECTION_HEADING: 'La opinión de nuestros viajeros',
 		SORTING: {
 			MOST_RELEVANT: 'Más relevante',
 			MOST_RECENT: 'Más reciente',

@@ -1411,7 +1411,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			DESCRIPTION:
 				"Nous avons fait le travail pour vous : voici notre sélection des {0} meilleures expériences parmi des centaines d'autres.",
 			RATINGS_LABEL: '{0} autres personnes ont adoré',
-			RATINGS_DESCRIPTION: "Regardez ce qu'elles en disent",
+			RATINGS_DESCRIPTION: 'Voir les avis récents',
 			OVERVIEW_LABEL: 'Aperçu',
 			OVERVIEW_DESCRIPTION: '{0} : Tout ce que vous devez savoir',
 		},
@@ -1960,7 +1960,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	REVIEWS_SECTION: {
-		SECTION_HEADING: 'Des millions de personnes adorent partir avec nous',
+		SECTION_HEADING: 'Les derniers avis',
 		SORTING: {
 			MOST_RELEVANT: 'Le plus pertinent',
 			MOST_RECENT: 'Le plus récent',

@@ -1044,7 +1044,7 @@ export const PL = {
 			DESCRIPTION:
 				'Wykonaliśmy trudną robotę za Ciebie – wybraliśmy tylko najlepsze wycieczki w: {0}, żeby ułatwić Ci wybór.',
 			RATINGS_LABEL: 'Ponad {0} podróżników to uwielbia',
-			RATINGS_DESCRIPTION: 'Zobacz, co mają do powiedzenia',
+			RATINGS_DESCRIPTION: 'Przeczytaj nasze ostatnie recenzje',
 			OVERVIEW_LABEL: 'Przewodnik dla odwiedzających',
 			OVERVIEW_DESCRIPTION: 'Obowiązkowe atrakcje i ważne informacje',
 		},
@@ -1587,7 +1587,7 @@ export const PL = {
 		},
 	},
 	REVIEWS_SECTION: {
-		SECTION_HEADING: 'Miliony ludzi uwielbiają podróże z nami',
+		SECTION_HEADING: 'Co mówią nasi klienci',
 		SORTING: {
 			MOST_RELEVANT: 'Najistotniejsze',
 			MOST_RECENT: 'Ostatnie',

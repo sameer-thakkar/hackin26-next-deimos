@@ -1230,7 +1230,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			DESCRIPTION:
 				'Wij hebben ons best gedaan. Hier zijn {0} topervaringen geselecteerd uit honderden.',
 			RATINGS_LABEL: 'Ruim {0} reizigers houden van deze ervaring',
-			RATINGS_DESCRIPTION: 'Lees wat zij zeggen',
+			RATINGS_DESCRIPTION: 'Lees onze recente beoordelingen',
 			OVERVIEW_LABEL: 'Overzicht',
 			OVERVIEW_DESCRIPTION: 'Alles wat je moet weten over {0}',
 		},
@@ -1804,7 +1804,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	REVIEWS_SECTION: {
-		SECTION_HEADING: 'Miljoenen zijn dol op Headout',
+		SECTION_HEADING: 'Wat onze gasten zeggen',
 		SORTING: {
 			MOST_RELEVANT: 'Meest relevant',
 			MOST_RECENT: 'Meest recent',

@@ -1622,7 +1622,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			DESCRIPTION:
 				'Fizemos o trabalho pesado por você: confira apenas as {0} melhores experiências entre centenas para facilitar sua escolha.',
 			RATINGS_LABEL: 'Mais de {0} viajantes curtiram',
-			RATINGS_DESCRIPTION: 'Veja o que eles têm a dizer',
+			RATINGS_DESCRIPTION: 'Leia nossas avaliações recentes',
 			OVERVIEW_LABEL: 'Visão geral',
 			OVERVIEW_DESCRIPTION: 'Saiba tudo sobre {0}',
 		},
@@ -2300,7 +2300,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	},
 
 	REVIEWS_SECTION: {
-		SECTION_HEADING: 'Milhões de pessoas adoram viajar com a gente',
+		SECTION_HEADING: 'O que nossos clientes dizem',
 		SORTING: {
 			MOST_RELEVANT: 'Mais relevante',
 			MOST_RECENT: 'Mais recente',

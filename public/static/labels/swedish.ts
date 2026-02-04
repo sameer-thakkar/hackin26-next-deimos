@@ -1027,7 +1027,7 @@ export const SV = {
 			DESCRIPTION:
 				'Vi har gjort jobbet! Välj helt enkelt de bästa {0}-upplevelserna bland hundratals alternativ.',
 			RATINGS_LABEL: 'Över {0} resenärer älskar detta',
-			RATINGS_DESCRIPTION: 'Så här säger de',
+			RATINGS_DESCRIPTION: 'Läs våra senaste recensioner',
 			OVERVIEW_LABEL: 'Besökarens guide',
 			OVERVIEW_DESCRIPTION: 'Absoluta höjdpunkter och viktig information',
 		},
@@ -1560,7 +1560,7 @@ export const SV = {
 		},
 	},
 	REVIEWS_SECTION: {
-		SECTION_HEADING: 'Miljontals älskar att resa med oss',
+		SECTION_HEADING: 'Det här säger våra gäster',
 		SORTING: {
 			MOST_RELEVANT: 'Mest relevant',
 			MOST_RECENT: 'Senaste',
