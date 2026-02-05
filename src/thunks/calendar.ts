@@ -25,6 +25,7 @@ import {
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 import { PAGE_TYPE } from 'Constants/constants';
+import { getLinkedTgidConfig, getPartnerTgid } from 'Constants/linkedTgids';
 
 export const fetchCalendarInventories =
 	({
@@ -118,4 +119,37 @@ export const fetchCalendarInventories =
 				error(err);
 				notify.showNetworkError(err);
 			});
+	};
+
+/**
+ * Fetch calendar inventories for linked TGIDs.
+ * If the TGID is part of a linked pair, fetches calendars for both TGIDs in parallel.
+ */
+export const fetchLinkedCalendarInventories =
+	(params: any) => async (dispatch: any) => {
+		const { id } = params;
+		const linkedConfig = getLinkedTgidConfig(id);
+
+		// Fetch primary TGID calendar
+		const primaryFetch = dispatch(fetchCalendarInventories(params));
+
+		// If linked, also fetch partner TGID calendar in parallel
+		if (linkedConfig) {
+			const partnerTgid = getPartnerTgid(id);
+			if (partnerTgid) {
+				const partnerFetch = dispatch(
+					fetchCalendarInventories({
+						...params,
+						id: partnerTgid,
+						// Don't pass tourId/variantId as they may not be valid for partner TGID
+						tourId: undefined,
+						variantId: undefined,
+					}),
+				);
+				await Promise.all([primaryFetch, partnerFetch]);
+				return;
+			}
+		}
+
+		await primaryFetch;
 	};

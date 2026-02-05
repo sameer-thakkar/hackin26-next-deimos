@@ -63,7 +63,14 @@ import {
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
 import type { ICurrency } from 'Constants/currency';
+import {
+	getLinkedTgidConfig,
+	getTgidForDate,
+	shouldRedirectForDate,
+} from 'Constants/linkedTgids';
 import { strings } from 'Constants/strings';
+
+import { getLinkedCalendarInventories } from 'Utils/linkedTgidCalendarUtils';
 
 const DateListWrapper = styled.div<{
 	isSelectPageExperimentFlow?: any;
@@ -378,6 +385,25 @@ class HorizontalDateList extends PureComponent<
 		const inventory = inventoryMap?.[selectedDateKey];
 		if (!inventory || selectedDateKey === prevDate) {
 			return;
+		}
+
+		// Check for linked TGID redirect (skip on default/mount selection)
+		if (!defaultSelection && !isOnMount && id) {
+			const linkedConfig = getLinkedTgidConfig(id);
+			if (linkedConfig && shouldRedirectForDate(id, selectedDateKey)) {
+				const targetTgid = getTgidForDate(id, selectedDateKey);
+				// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<H... Remove this comment to see the full error message
+				const { lang, couponCode } = this.props;
+				const url = getBookingFlowUrl({
+					id: targetTgid,
+					lang,
+					stage: BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
+					date: selectedDateKey,
+					couponCode,
+				});
+				window.location.href = url;
+				return;
+			}
 		}
 
 		onDateClick?.(selectedDateKey);
@@ -749,22 +775,31 @@ class HorizontalDateList extends PureComponent<
 	}
 }
 
-const mapStateToProps = (state: any, ownProps: any) => ({
-	id: ownProps.id,
-	pricing: getPricing(state, ownProps.id),
-	inventoryData: getCalendarInventories(state, ownProps.id),
-	citiesMap: getCitiesMap(state),
-	selectedDate:
-		ownProps.selectedDate ?? getBooking(state, ownProps.id)?.selectedDate,
-	currenciesMap: getCurrenciesMap(state),
-	product: getProduct(state, ownProps.id),
-	booking: getBooking(state, ownProps.id),
-	selectPageExperimentFlow: getSelectPageExperimentFlow(state, ownProps.id),
-	isCalendarFetchInProgress: getCalendarFetchStatus({
-		state,
-		id: ownProps.id,
-	}),
-});
+const mapStateToProps = (state: any, ownProps: any) => {
+	const { id } = ownProps;
+	// Use merged calendar data for linked TGIDs
+	const linkedConfig = id ? getLinkedTgidConfig(id) : null;
+	const inventoryData = linkedConfig
+		? getLinkedCalendarInventories(state, id)
+		: getCalendarInventories(state, id);
+
+	return {
+		id,
+		pricing: getPricing(state, id),
+		inventoryData,
+		citiesMap: getCitiesMap(state),
+		selectedDate:
+			ownProps.selectedDate ?? getBooking(state, id)?.selectedDate,
+		currenciesMap: getCurrenciesMap(state),
+		product: getProduct(state, id),
+		booking: getBooking(state, id),
+		selectPageExperimentFlow: getSelectPageExperimentFlow(state, id),
+		isCalendarFetchInProgress: getCalendarFetchStatus({
+			state,
+			id,
+		}),
+	};
+};
 
 const mapDispatchToProps = {
 	onDateChange: setBookingDate,

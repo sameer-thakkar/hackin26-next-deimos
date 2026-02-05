@@ -40,7 +40,10 @@ import {
 	isBot as checkIfBot,
 } from 'Utils/stateUtils';
 
-import { fetchCalendarInventories } from 'Thunks/calendar';
+import {
+	fetchCalendarInventories,
+	fetchLinkedCalendarInventories,
+} from 'Thunks/calendar';
 import { fetchProduct } from 'Thunks/product';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
@@ -54,6 +57,7 @@ import { changePage } from 'Actions/page';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
+import { getLinkedTgidConfig } from 'Constants/linkedTgids';
 import { strings } from 'Constants/strings';
 
 type ProductPageElementsProps = {
@@ -76,6 +80,7 @@ type ProductPageElementsProps = {
 	fetchProduct: (...args: any[]) => any;
 	fetchTravelerMediaByTgid: (...args: any[]) => any;
 	fetchCalendarInventories: (...args: any[]) => any;
+	fetchLinkedCalendarInventories: (...args: any[]) => any;
 	fetchSimilarProducts: (...args: any[]) => any;
 	setBookingStage: (...args: any[]) => any;
 	changeCity: (...args: any[]) => any;
@@ -109,6 +114,7 @@ class ProductPageElements extends Component<ProductPageElementsProps> {
 			fetchProduct,
 			fetchTravelerMediaByTgid,
 			fetchCalendarInventories,
+			fetchLinkedCalendarInventories,
 			fetchSimilarProducts,
 			resetBookingStore,
 		} = this.props;
@@ -119,7 +125,13 @@ class ProductPageElements extends Component<ProductPageElementsProps> {
 			secondaryCity,
 			message: `product page - client - ${window?.location?.href}`,
 		});
-		fetchCalendarInventories({ id, shouldFetchLivePrice: true });
+		// Use linked calendar fetch for linked TGIDs
+		const linkedConfig = id ? getLinkedTgidConfig(id) : null;
+		if (linkedConfig) {
+			fetchLinkedCalendarInventories({ id, shouldFetchLivePrice: true });
+		} else {
+			fetchCalendarInventories({ id, shouldFetchLivePrice: true });
+		}
 		fetchSimilarProducts({ id, lang });
 		resetBookingStore({ id });
 	};
@@ -413,6 +425,7 @@ const mapDispatchToProps = {
 	fetchTravelerMediaByTgid: fetchTravelerMediaByTgid,
 	fetchSimilarProducts: fetchSimilarProducts,
 	fetchCalendarInventories: fetchCalendarInventories,
+	fetchLinkedCalendarInventories: fetchLinkedCalendarInventories,
 	setBookingStage: setBookingStage,
 	setBookingVariantId: setBookingVariantId,
 	changeLocalizedContentLanguage: changeLocalizedContentLanguage,

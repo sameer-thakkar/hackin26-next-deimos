@@ -23,7 +23,10 @@ import {
 } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
-import { fetchCalendarInventories } from 'Thunks/calendar';
+import {
+	fetchCalendarInventories,
+	fetchLinkedCalendarInventories,
+} from 'Thunks/calendar';
 import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
@@ -32,6 +35,7 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
+import { getLinkedTgidConfig } from 'Constants/linkedTgids';
 
 type ReviewsPageElementsProps = {
 	citiesMap?: any;
@@ -113,13 +117,25 @@ const mapDispatchToProps = (dispatch: any) => ({
 				message: `reviews page - client - ${window?.location?.href}`,
 			}),
 		);
-		dispatch(fetchCalendarInventories({ id }));
+		// Use linked calendar fetch for linked TGIDs
+		const linkedConfig = id ? getLinkedTgidConfig(id) : null;
+		if (linkedConfig) {
+			dispatch(fetchLinkedCalendarInventories({ id }));
+		} else {
+			dispatch(fetchCalendarInventories({ id }));
+		}
 		dispatch(fetchTravelerMediaByTgid({ tgId: id }));
 	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	onUrlChange({ id }) {
 		dispatch(fetchProduct({ id }));
-		dispatch(fetchCalendarInventories({ id }));
+		// Use linked calendar fetch for linked TGIDs
+		const linkedConfig = id ? getLinkedTgidConfig(id) : null;
+		if (linkedConfig) {
+			dispatch(fetchLinkedCalendarInventories({ id }));
+		} else {
+			dispatch(fetchCalendarInventories({ id }));
+		}
 	},
 });
 

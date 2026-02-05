@@ -10,6 +10,7 @@ import { trackEvent } from 'Utils/analytics';
 import { arrayMedian } from 'Utils/arrayUtils';
 import {
 	getAnalyticsFlowType,
+	getBookingFlowUrl,
 	isExternalSeatmapProduct,
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
@@ -47,8 +48,15 @@ import {
 import { setBookingFilterValue } from 'Actions/booking';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { CALENDAR_CONSTS } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, CALENDAR_CONSTS } from 'Constants/constants';
+import {
+	getLinkedTgidConfig,
+	getTgidForDate,
+	shouldRedirectForDate,
+} from 'Constants/linkedTgids';
 import { strings } from 'Constants/strings';
+
+import { getLinkedCalendarInventories } from 'Utils/linkedTgidCalendarUtils';
 
 const RegularCalendar = dynamic(
 	() => import('Containers/desktop/regularCalendar'),
@@ -240,6 +248,26 @@ const Calendar = ({
 		const isCombo = hasComboVariants(product);
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd', true);
+
+		// Check for linked TGID redirect
+		const linkedConfig = id ? getLinkedTgidConfig(id) : null;
+		if (linkedConfig && shouldRedirectForDate(id, fullDateAsString)) {
+			const targetTgid = getTgidForDate(id, fullDateAsString);
+			const {
+				query: { lang, couponCode },
+			} = router;
+			const url = getBookingFlowUrl({
+				id: targetTgid,
+				lang,
+				stage: BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
+				date: fullDateAsString,
+				couponCode,
+			});
+			window.location.href = url;
+			closeCalendar({ isDelayed: false });
+			return;
+		}
+
 		if (selectedDateAsString === fullDateAsString && !showTimeSlots) {
 			closeCalendar({ isDelayed: !isSeatmap });
 		} else if (priceTag) {
@@ -723,7 +751,11 @@ const Calendar = ({
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { id, tourId, isCrossSell } = ownProps;
-	const inventoryData = getCalendarInventories(state, id, tourId);
+	// Use merged calendar data for linked TGIDs
+	const linkedConfig = id ? getLinkedTgidConfig(id) : null;
+	const inventoryData = linkedConfig
+		? getLinkedCalendarInventories(state, id)
+		: getCalendarInventories(state, id, tourId);
 	const booking = getBooking(state, id, isCrossSell);
 	const selectedDate = ownProps?.selectedDate ?? getSelectedDate(state, id);
 	const currentPage = getCurrentPage(state);
