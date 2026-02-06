@@ -604,12 +604,21 @@ class AppElementsClass extends App<Props> {
 			browserLangDetectionExpVariant &&
 			!hasBrowserLangDetectionExpTracked
 		) {
+			const browserLanguages = navigator?.languages?.map(lang =>
+				lang.toUpperCase(),
+			);
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.EXPERIMENT_VIEWED,
 				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
 					EXPERIMENT_NAMES.BROWSER_LANG_DETECTION_EXPERIMENT,
 				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
 					browserLangDetectionExpVariant,
+				[ANALYTICS_PROPERTIES.BROWSER_PREFERENCE_LANGUAGE_PRIMARY]:
+					browserLanguages?.[0],
+				[ANALYTICS_PROPERTIES.BROWSER_PREFERENCE_LANGUAGE_SECONDARY]:
+					browserLanguages?.[1],
+				[ANALYTICS_PROPERTIES.BROWSER_PREFERENCE_LANGUAGES]:
+					browserLanguages?.join(','),
 			});
 			Cookies.set(COOKIE.BROWSER_LANG_DETECTION_EXP_TRACKED, 'true');
 		}

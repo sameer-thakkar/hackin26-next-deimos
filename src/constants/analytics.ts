@@ -108,6 +108,10 @@ export const ANALYTICS_PROPERTIES = {
 	BANNER_TYPE: 'Banner Type',
 	HSID_LOAD_TIME: 'HSID Load Time',
 	EXPERIMENT_NAME: 'Experiment Name',
+	BROWSER_PREFERENCE_LANGUAGE_PRIMARY: 'Primary Browser Preference Language',
+	BROWSER_PREFERENCE_LANGUAGE_SECONDARY:
+		'Secondary Browser Preference Language',
+	BROWSER_PREFERENCE_LANGUAGES: 'Browser Preference Languages',
 	COMPONENT_NAME: 'Component Name',
 	LOAD_TIME: 'Load Time',
 	EFFECTIVE_LOAD_TIME: 'Effective Load Time',
