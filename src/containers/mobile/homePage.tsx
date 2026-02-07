@@ -12,6 +12,8 @@ import Conditional from 'Components/common/conditional';
 import DownloadAppSection from 'Components/common/downloadAppSection';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import Heading from 'Components/common/heading';
+import LazyComponent from 'Components/common/lazyComponent';
+import { SpaceBlock } from 'Components/common/spaceBlock';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
@@ -42,6 +44,12 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
+
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
+);
 
 const ReviewsSection = dynamic(
 	() =>
@@ -239,6 +247,13 @@ class HomePage extends React.Component<HomePageProps> {
 					isMobile
 					mwebPagePadding='16px'
 				/>
+
+				<Conditional if={!lang || lang === 'en'}>
+					<LazyComponent placeHolderHeight='417px'>
+						<HowHOWorksCarousel isMobile />
+					</LazyComponent>
+					<SpaceBlock space={4} />
+				</Conditional>
 
 				<DownloadAppSection />
 				<WhyHeadoutStrip />

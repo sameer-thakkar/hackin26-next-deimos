@@ -55,6 +55,9 @@ const CuratedCollectionHeader = ({
 	cityCode,
 	hasOverview,
 	hasReviews = false,
+	hideCityRanking = false,
+	hideButtonCards = false,
+	isCityPage = false,
 	collectionRanking,
 	onOverviewClick,
 	onReviewsClick,
@@ -67,7 +70,7 @@ const CuratedCollectionHeader = ({
 	}));
 	const isMobile = deviceType === DEVICE_TYPE.MOBILE;
 	const { displayName: cityDisplayName } = cityInfo || {};
-	const { rank, totalCount } = collectionRanking || {};
+	const { rank = 0, totalCount = 0 } = collectionRanking || {};
 
 	const isCurated = CURATED_HEADER_COLLECTION_IDS.includes(id);
 	const cityHref = getCityUrl({ city: cityInfo });
@@ -124,6 +127,7 @@ const CuratedCollectionHeader = ({
 			collectionHeaderText.length > DYNAMIC_HEADER_TEXT_LENGTH,
 		isMobile,
 		hasReadMore,
+		isCityPage,
 	});
 
 	const hasRanking = Boolean(
@@ -141,41 +145,44 @@ const CuratedCollectionHeader = ({
 			<div className={styles.content}>
 				<div className={styles.details}>
 					<div className={styles.textContent}>
-						<a
-							href={cityHref}
-							className={styles.ranking}
-							aria-label={strings.formatString(
-								strings.THINGS_TO_DO_IN_CITY,
-								cityDisplayName,
-							)}
-							onClick={
-								rank ? trackRankedInCityClicked : undefined
-							}
-							target={isMobile ? '_self' : '_blank'}
-							data-qa-marker='qaid-collection-header-ranking-link'
-							rel='noreferrer'
-						>
-							<Crown />
-							<Text as='span' className={styles.rankingText}>
-								<RenderOneOf
-									positionalConditions={[
-										hasRanking,
-										!hasRanking,
-									]}
-								>
-									{strings.formatString(
-										strings.COLLECTIONS_PAGE.HEADER.OUT_OF,
-										rank,
-										totalCount,
-										cityDisplayName,
-									)}
-									{strings.formatString(
-										strings.TOP_ATTRACTION.CITY,
-										cityDisplayName,
-									)}
-								</RenderOneOf>
-							</Text>
-						</a>
+						<Conditional if={!hideCityRanking}>
+							<a
+								href={cityHref}
+								className={styles.ranking}
+								aria-label={strings.formatString(
+									strings.THINGS_TO_DO_IN_CITY,
+									cityDisplayName,
+								)}
+								onClick={
+									rank ? trackRankedInCityClicked : undefined
+								}
+								target={isMobile ? '_self' : '_blank'}
+								data-qa-marker='qaid-collection-header-ranking-link'
+								rel='noreferrer'
+							>
+								<Crown />
+								<Text as='span' className={styles.rankingText}>
+									<RenderOneOf
+										positionalConditions={[
+											hasRanking,
+											!hasRanking,
+										]}
+									>
+										{strings.formatString(
+											strings.COLLECTIONS_PAGE.HEADER
+												.OUT_OF,
+											rank,
+											totalCount,
+											cityDisplayName,
+										)}
+										{strings.formatString(
+											strings.TOP_ATTRACTION.CITY,
+											cityDisplayName,
+										)}
+									</RenderOneOf>
+								</Text>
+							</a>
+						</Conditional>
 
 						<Text as='h1' className={styles.header}>
 							{collectionHeaderText}
@@ -203,77 +210,82 @@ const CuratedCollectionHeader = ({
 						</Conditional>
 					</div>
 
-					<div className={styles.buttonCards}>
-						<RenderOneOf
-							positionalConditions={[hasReviews, !hasReviews]}
-						>
-							<ButtonCard
-								label={strings.formatString(
-									strings.COLLECTIONS_PAGE.HEADER
-										.RATINGS_LABEL,
-									truncateNumber(ratingsInfo?.ratingsCount),
-								)}
-								subtext={
-									strings.COLLECTIONS_PAGE.HEADER
-										.RATINGS_DESCRIPTION
-								}
-								showDivider={true}
-								isClickable={hasReviews}
-								onClick={() => {
-									trackBannerCardClicked('Ratings');
-									onReviewsClick?.();
-								}}
-								dataQAMarker={`qaid-collection-header-ratings-button-card`}
+					<Conditional if={!hideButtonCards}>
+						<div className={styles.buttonCards}>
+							<RenderOneOf
+								positionalConditions={[hasReviews, !hasReviews]}
 							>
-								<div className={styles.starRating}>
-									<StarLaurel height={20} width={44} />
-									<Text
-										as='span'
-										className={styles.starRatingText}
-									>
-										{ratingsInfo?.averageRating}/5
-									</Text>
-								</div>
-							</ButtonCard>
+								<ButtonCard
+									label={strings.formatString(
+										strings.COLLECTIONS_PAGE.HEADER
+											.RATINGS_LABEL,
+										truncateNumber(
+											ratingsInfo?.ratingsCount,
+										),
+									)}
+									subtext={
+										strings.COLLECTIONS_PAGE.HEADER
+											.RATINGS_DESCRIPTION
+									}
+									showDivider={true}
+									isClickable={hasReviews}
+									onClick={() => {
+										trackBannerCardClicked('Ratings');
+										onReviewsClick?.();
+									}}
+									dataQAMarker={`qaid-collection-header-ratings-button-card`}
+								>
+									<div className={styles.starRating}>
+										<StarLaurel height={20} width={44} />
+										<Text
+											as='span'
+											className={styles.starRatingText}
+										>
+											{ratingsInfo?.averageRating}/5
+										</Text>
+									</div>
+								</ButtonCard>
 
-							<ButtonCard
-								label={strings.formatString(
-									strings.DAY_TRIPS.JUMP_LINK_ITEMS
-										.TESTIMONIALS.TITLE,
-									totalServed,
-								)}
-								subtext={
-									strings.DAY_TRIPS.JUMP_LINK_ITEMS
-										.TESTIMONIALS.SUBTITLE_WITHOUT_REVIEWS
-								}
-								dataQAMarker={`qaid-collection-header-testimonials-button-card`}
-								isClickable={false}
-							>
-								<HeartBlimp height={36} width={36} />
-							</ButtonCard>
-						</RenderOneOf>
+								<ButtonCard
+									label={strings.formatString(
+										strings.DAY_TRIPS.JUMP_LINK_ITEMS
+											.TESTIMONIALS.TITLE,
+										totalServed,
+									)}
+									subtext={
+										strings.DAY_TRIPS.JUMP_LINK_ITEMS
+											.TESTIMONIALS
+											.SUBTITLE_WITHOUT_REVIEWS
+									}
+									dataQAMarker={`qaid-collection-header-testimonials-button-card`}
+									isClickable={false}
+								>
+									<HeartBlimp height={36} width={36} />
+								</ButtonCard>
+							</RenderOneOf>
 
-						<Conditional if={hasOverview}>
-							<ButtonCard
-								label={
-									strings.COLLECTIONS_PAGE.HEADER
-										.OVERVIEW_LABEL
-								}
-								subtext={strings.formatString(
-									strings.COLLECTIONS_PAGE.HEADER
-										.OVERVIEW_DESCRIPTION,
-									displayName,
-								)}
-								onClick={() => {
-									trackBannerCardClicked('Overview');
-									onOverviewClick?.();
-								}}
-								dataQAMarker={`qaid-collection-header-overview-button-card`}
-							>
-								<BookOverview height={36} width={36} />
-							</ButtonCard>
-						</Conditional>
-					</div>
+							<Conditional if={hasOverview}>
+								<ButtonCard
+									label={
+										strings.COLLECTIONS_PAGE.HEADER
+											.OVERVIEW_LABEL
+									}
+									subtext={strings.formatString(
+										strings.COLLECTIONS_PAGE.HEADER
+											.OVERVIEW_DESCRIPTION,
+										displayName,
+									)}
+									onClick={() => {
+										trackBannerCardClicked('Overview');
+										onOverviewClick?.();
+									}}
+									dataQAMarker={`qaid-collection-header-overview-button-card`}
+								>
+									<BookOverview height={36} width={36} />
+								</ButtonCard>
+							</Conditional>
+						</div>
+					</Conditional>
 				</div>
 
 				<Conditional if={!isMobile && (video || image)}>

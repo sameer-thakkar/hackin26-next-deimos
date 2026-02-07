@@ -15,6 +15,7 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Heading from 'Components/common/heading';
+import LazyComponent from 'Components/common/lazyComponent';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
@@ -40,7 +41,6 @@ import {
 import { CURRENT_PAGE_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-
 const ReviewSection = dynamic(
 	() =>
 		import(
@@ -52,6 +52,11 @@ const HorizontalCityCardList = dynamic(
 		import(
 			/* webpackChunkName: "HorizontalCityCardList" */ 'Components/mobile/horizontalCityCardList'
 		),
+);
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
 );
 
 const PersonaPageComponentsWrapper = styled.div`
@@ -238,6 +243,17 @@ const PersonaPage = ({
 					</>
 				</RenderOneOf>
 			</PersonaPageComponentsWrapper>
+			<Conditional if={lang === 'en'}>
+				<Conditional if={!isDesktop}>
+					<SpaceBlock space={3} />
+				</Conditional>
+				<LazyComponent placeHolderHeight='417px'>
+					<HowHOWorksCarousel isMobile={!isDesktop} />
+				</LazyComponent>
+				<Conditional if={!isDesktop}>
+					<SpaceBlock space={3} />
+				</Conditional>
+			</Conditional>
 			<Conditional if={!isDesktop}>{breadcrumbs}</Conditional>
 		</>
 	);

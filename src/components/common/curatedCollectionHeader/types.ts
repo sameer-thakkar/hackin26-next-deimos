@@ -6,6 +6,9 @@ export type TCuratedCollectionHeaderProps = {
 	cityCode: string;
 	hasReviews: boolean;
 	hasOverview?: boolean;
+	hideCityRanking?: boolean;
+	hideButtonCards?: boolean;
+	isCityPage?: boolean;
 	image?: string;
 	video?: string;
 	ratingsInfo?: {

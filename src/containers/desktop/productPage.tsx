@@ -25,8 +25,10 @@ import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DownloadAppSection from 'Components/common/downloadAppSection';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import LazyComponent from 'Components/common/lazyComponent';
 import ProductPageContentSkeleton from 'Components/common/productPageContentSkeleton';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { SpaceBlock } from 'Components/common/spaceBlock';
 import ExperienceCategoryRating from 'Components/desktop/experienceCategoryRating';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
@@ -95,6 +97,12 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
+);
 
 const ProductMeetingPointMap = dynamic(
 	() =>
@@ -1715,6 +1723,12 @@ class ProductPageElements extends ProductPageBase {
 						product={product}
 						onClick={this.handleVariantBarClick}
 					/>
+				</Conditional>
+				<Conditional if={this.props.lang === 'en'}>
+					<LazyComponent placeHolderHeight='417px'>
+						<HowHOWorksCarousel />
+					</LazyComponent>
+					<SpaceBlock space={6} />
 				</Conditional>
 				<DownloadAppSection />
 			</div>

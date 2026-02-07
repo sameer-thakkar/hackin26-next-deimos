@@ -14,6 +14,7 @@ import type { TBlogPostType } from 'Components/common/blogsSection/interface';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
+import { SpaceBlock } from 'Components/common/spaceBlock';
 
 import { trackPageView, trackSectionViews } from 'Utils/analytics';
 import { getProductListCatSubcatId } from 'Utils/categoryUtils';
@@ -60,6 +61,12 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
+);
 
 const PopularAttractionSection = dynamic(
 	() =>
@@ -219,14 +226,6 @@ const BreadCrumbContainer = styled.div`
 	max-width: 75rem;
 	min-width: 62.5rem;
 	margin: 0 auto 1.5rem;
-`;
-
-const SpaceBlock = styled.div`
-	width: 100%;
-	height: ${({
-		// @ts-expect-error TS(2339): Property 'space' does not exist on type 'Pick<Deta... Remove this comment to see the full error message
-		space,
-	}) => `${space}rem`};
 `;
 
 const FeedSectionContainer = styled.div`
@@ -492,8 +491,13 @@ const GlobalCategoryPageElements = ({
 						</FeedSectionContainer>
 					</LazyComponent>
 				</Conditional>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
-				<SpaceBlock space={3.8} />
+				<SpaceBlock space={4} />
+				<Conditional if={lang === 'en'}>
+					<LazyComponent placeHolderHeight='417px'>
+						<HowHOWorksCarousel />
+					</LazyComponent>
+					<SpaceBlock space={4} />
+				</Conditional>
 				<LazyComponent>
 					<DownloadAppSection />
 				</LazyComponent>

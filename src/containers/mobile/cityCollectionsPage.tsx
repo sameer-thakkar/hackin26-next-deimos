@@ -1,6 +1,7 @@
 // @ts-nocheck
 import React from 'react';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -9,7 +10,11 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { mapStateToProps } from 'Containers/common/cityCollectionsPage';
 
 import BreadCrumb from 'Components/common/breadCrumb';
+import Conditional from 'Components/common/conditional';
+import DownloadAppSection from 'Components/common/downloadAppSection';
+import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import { SpaceBlock } from 'Components/common/spaceBlock';
 import CollectionCard from 'Components/mobile/collectionCard';
 
 import {
@@ -25,6 +30,12 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
+);
 
 /* Styled Components */
 const CityCollectionWrapper = styled.div`
@@ -106,6 +117,14 @@ const CityCollectionsPage = (props: Props) => {
 				</LH1>
 			</HeadingSection>
 			<CollectionCardsSection>{collectionCards}</CollectionCardsSection>
+
+			<Conditional if={lang === 'en'}>
+				<LazyComponent placeHolderHeight='417px'>
+					<HowHOWorksCarousel isMobile />
+				</LazyComponent>
+				<SpaceBlock space={3} />
+			</Conditional>
+
 			<BreadcrumbContainer>
 				<BreadCrumb
 					linkTexts={linkTexts}
@@ -113,6 +132,7 @@ const CityCollectionsPage = (props: Props) => {
 					isMobile
 				/>
 			</BreadcrumbContainer>
+			<DownloadAppSection />
 		</CityCollectionWrapper>
 	);
 };

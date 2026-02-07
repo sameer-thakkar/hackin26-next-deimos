@@ -12,6 +12,7 @@ import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { SpaceBlock } from 'Components/common/spaceBlock';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 
 import { isBlogSupportedLang } from 'Utils/gen';
@@ -54,6 +55,11 @@ const AppDownloadSection = dynamic(
 		import(
 			/* webpackChunkName: "AppDownloadSection" */ 'Components/common/downloadAppSection'
 		),
+);
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
 );
 const MobWhyHeadoutStrip = dynamic(
 	() =>
@@ -161,6 +167,14 @@ const CityCategoryAdditionalContentSections = ({
 					</div>
 				</LazyComponent>
 			</RenderOneOf>
+			<Conditional if={lang === 'en'}>
+				<Conditional if={!isDesktop}>
+					<SpaceBlock space={3} />
+				</Conditional>
+				<LazyComponent placeHolderHeight='417px'>
+					<HowHOWorksCarousel isMobile={!isDesktop} />
+				</LazyComponent>
+			</Conditional>
 			<LazyComponent>
 				<div className='download-app-section-wrapper'>
 					<AppDownloadSection />

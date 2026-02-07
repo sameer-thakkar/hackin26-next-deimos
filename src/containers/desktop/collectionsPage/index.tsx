@@ -79,6 +79,12 @@ import {
 	SpaceBlock,
 } from './styles';
 
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
+);
+
 const CuratedCollectionHeader = dynamic(
 	() =>
 		import(
@@ -925,6 +931,14 @@ const CollectionsPage = ({
 							/>
 						</SectionContainer>
 					</LazyComponent>
+				</Conditional>
+
+				<Conditional if={lang === 'en'}>
+					<SpaceBlock size={3} />
+					<LazyComponent placeHolderHeight='417px'>
+						<HowHOWorksCarousel />
+					</LazyComponent>
+					<SpaceBlock size={4} />
 				</Conditional>
 
 				<Conditional if={isPoiCollection || isDayTripCollection}>

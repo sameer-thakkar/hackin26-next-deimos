@@ -31,6 +31,7 @@ import {
 } from 'Components/common/proTipsSection/styles';
 import RenderOneOf from 'Components/common/renderOneOf';
 import SkeletonLoader from 'Components/common/skeletonLoader';
+import { SpaceBlock } from 'Components/common/spaceBlock';
 import CollectionDescriptionSwipesheet from 'Components/mobile/collectionDescriptionSwipesheet';
 import CollectionOverview from 'Components/mobile/collectionOverview';
 import { TopAttractionSectionWrapper } from 'Components/mobile/topAttractionSection';
@@ -190,6 +191,11 @@ const DownloadSection = dynamic(
 		import(
 			/* webpackChunkName: "download-section" */ 'Components/common/downloadAppSection'
 		),
+);
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
 );
 const TopAttractionSection = dynamic(
 	() =>
@@ -457,15 +463,6 @@ const CarouselSectionContainer = styled.div`
 
 	.product-list-wrapper {
 		width: 100%;
-	}
-`;
-
-const SpaceBlock = styled.div`
-	width: 100%;
-	height: 1.5rem;
-
-	&.pinned-cards {
-		height: 1rem;
 	}
 `;
 
@@ -1007,7 +1004,7 @@ const CollectionsPage = ({
 							newDesignSystem
 						/>
 					</Conditional>
-					<SpaceBlock className={'pinned-cards'} />
+					<SpaceBlock size={1} />
 					<ProductCard
 						id={pinnedCardId}
 						key={pinnedCardId}
@@ -1261,7 +1258,7 @@ const CollectionsPage = ({
 									headingType={'h2'}
 									newDesignSystem
 								/>
-								<SpaceBlock />
+								<SpaceBlock size={1.5} />
 							</>
 						</Conditional>
 						<ProductCardGrid
@@ -1446,6 +1443,13 @@ const CollectionsPage = ({
 				</LazyComponent>
 			</Conditional>
 
+			<Conditional if={lang === 'en'}>
+				<LazyComponent placeHolderHeight='417px'>
+					<HowHOWorksCarousel isMobile />
+				</LazyComponent>
+				<SpaceBlock space={3} />
+			</Conditional>
+
 			<Conditional if={isPoiCollection || isDayTripCollection}>
 				<LazyComponent className={breadCrumbWrapperStyles}>
 					<BreadCrumb
@@ -1453,7 +1457,7 @@ const CollectionsPage = ({
 						linkUrls={linkUrls}
 						isMobile
 					/>
-					<SpaceBlock />
+					<SpaceBlock space={1.5} />
 				</LazyComponent>
 			</Conditional>
 

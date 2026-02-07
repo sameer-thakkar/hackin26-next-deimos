@@ -12,7 +12,9 @@ import { BannerWrapper } from 'Containers/mobile/cityPage/components/bannerWrapp
 import { CityPageSection } from 'Containers/mobile/cityPage/components/cityPageSection';
 
 import BreadCrumb from 'Components/common/breadCrumb';
+import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
+import { SpaceBlock } from 'Components/common/spaceBlock';
 import { RecentlyViewedSection } from 'Components/mobile/recentlyViewedSection';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
@@ -39,6 +41,12 @@ import { strings } from 'Constants/strings';
 
 import { CITY_PAGE_PRE_LOAD_SECTION_COUNT } from './constants';
 import { breadCrumbContainerStyles, cityPageWrapper } from './styles';
+
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
+);
 
 const DownloadAppSection = dynamic(
 	/* webpackChunkName: "downloadAppSection" */
@@ -191,6 +199,14 @@ const CitiesPageElements = ({
 						lang={paramLang}
 					/>
 					{sectionsWithExperiments}
+
+					<Conditional if={paramLang === 'en'}>
+						<LazyComponent placeHolderHeight='417px'>
+							<HowHOWorksCarousel isMobile />
+						</LazyComponent>
+						<SpaceBlock space={3} />
+					</Conditional>
+
 					<div className={breadCrumbContainerStyles}>
 						<BreadCrumb
 							linkTexts={linkTexts}

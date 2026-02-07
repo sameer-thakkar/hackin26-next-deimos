@@ -154,6 +154,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   background: radial-gradient( 5rem 5rem at 35% 35%, #FFF266 0%, #FFF266 50%, rgba(255,255,255,0) 50% ), radial-gradient( 5rem 5rem at 20% 60%, #FFF266 0%, #FFF266 50%, rgba(255,255,255,0) 50% );
 }
 
+.c75 {
+  height: 2.4rem;
+}
+
+.c84 {
+  height: 4rem;
+}
+
 .c6 {
   position: relative;
   display: grid;
@@ -1126,20 +1134,20 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   flex-direction: column;
 }
 
-.c85 {
+.c86 {
   margin: 3rem 1rem;
   margin-top: 3rem;
 }
 
-.c85.is-collections-page {
+.c86.is-collections-page {
   margin: 0 1rem 3rem 1rem;
 }
 
-.payment-section-wrapper + .c84 {
+.payment-section-wrapper + .c85 {
   margin: 0 1rem 3rem;
 }
 
-.c85 .title {
+.c86 .title {
   font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 18px;
   font-weight: 500;
@@ -1153,7 +1161,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   color: #444444;
 }
 
-.c85 .content {
+.c86 .content {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1168,12 +1176,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   justify-content: space-between;
 }
 
-.c85 .why-headout-block {
+.c86 .why-headout-block {
   width: calc(50vw - 2rem);
   margin-bottom: 1.75rem;
 }
 
-.c85 .why-headout-block .block-title {
+.c86 .why-headout-block .block-title {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -1189,7 +1197,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   color: #444444;
 }
 
-.c85 .why-headout-block .block-description {
+.c86 .why-headout-block .block-description {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
   font-weight: 300;
@@ -1205,12 +1213,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   line-height: 1.25rem;
 }
 
-.c85 .why-headout-block .block-svg {
+.c86 .why-headout-block .block-svg {
   margin-bottom: 0.75rem;
   height: 3.75rem;
 }
 
-.c85 .trustpilot-container {
+.c86 .trustpilot-container {
   width: calc(50vw - 2rem);
   display: -webkit-box;
   display: -webkit-flex;
@@ -1806,10 +1814,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   display: inline-block;
   margin-left: 0.625rem;
   max-width: 2.25rem;
-}
-
-.c75 {
-  height: 2.4rem;
 }
 
 .c73 {
@@ -23767,6 +23771,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
+      class="c84"
+    />
+    <div
       class="d_grid rounded_18px overflow_hidden m_0_token(spacing.space.16)_token(spacing.space.48)"
       data-qa-marker="download-app-section"
     >
@@ -23784,7 +23791,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       />
     </div>
     <div
-      class="c84 c85"
+      class="c85 c86"
     >
       <h2
         class="title"

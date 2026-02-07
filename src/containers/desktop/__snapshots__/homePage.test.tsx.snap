@@ -12,32 +12,6 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   transform: translateX(-0.75rem);
 }
 
-.c6 {
-  position: relative;
-  display: grid;
-  justify-items: end;
-  width: 100%;
-}
-
-.c6 img {
-  z-index: 1;
-  object-fit: cover;
-  width: 100%;
-  height: 100% !important;
-}
-
-.c6 img,
-.c6 video {
-  grid-row: 1 / 2;
-  grid-column: 1 / 2;
-}
-
-.c7 {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .c19 {
   margin-left: 1rem;
   display: -webkit-box;
@@ -708,6 +682,32 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   filter: blur(40px);
   opacity: 0.2;
   background: radial-gradient( 5rem 5rem at 35% 35%, #FFF266 0%, #FFF266 50%, rgba(255,255,255,0) 50% ), radial-gradient( 5rem 5rem at 20% 60%, #FFF266 0%, #FFF266 50%, rgba(255,255,255,0) 50% );
+}
+
+.c6 {
+  position: relative;
+  display: grid;
+  justify-items: end;
+  width: 100%;
+}
+
+.c6 img {
+  z-index: 1;
+  object-fit: cover;
+  width: 100%;
+  height: 100% !important;
+}
+
+.c6 img,
+.c6 video {
+  grid-row: 1 / 2;
+  grid-column: 1 / 2;
+}
+
+.c7 {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .c0 {
@@ -1738,20 +1738,6 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   margin: 0 auto 2rem;
 }
 
-@media (min-width:768px) {
-  .c6 {
-    width: 100%;
-    height: 640px;
-  }
-}
-
-@media (min-width:768px) {
-  .c7 {
-    width: 100%;
-    height: 640px;
-  }
-}
-
 @media (max-width:768px) {
   .c82 .category-tabs-container-horizontal-line::after {
     height: 0.0625rem;
@@ -1917,6 +1903,20 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
     -moz-letter-spacing: 0px;
     -ms-letter-spacing: 0px;
     letter-spacing: 0px;
+  }
+}
+
+@media (min-width:768px) {
+  .c6 {
+    width: 100%;
+    height: 640px;
+  }
+}
+
+@media (min-width:768px) {
+  .c7 {
+    width: 100%;
+    height: 640px;
   }
 }
 
@@ -21443,6 +21443,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
       </div>
     </div>
+    <div
+      class="c90"
+    />
     <div
       class="c90"
     />

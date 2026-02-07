@@ -15,6 +15,7 @@ import Conditional from 'Components/common/conditional';
 import DownloadAppSection from 'Components/common/downloadAppSection';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
+import LazyComponent from 'Components/common/lazyComponent';
 import ProductCardList from 'Components/common/productCardList';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
@@ -41,6 +42,12 @@ import {
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
+);
 
 const ReviewsSection = dynamic(
 	() =>
@@ -222,6 +229,12 @@ const HomePage = ({
 				)}
 			/>
 			<SpaceBlock space={6} />
+			<Conditional if={!lang || lang === 'en'}>
+				<LazyComponent placeHolderHeight='417px'>
+					<HowHOWorksCarousel />
+				</LazyComponent>
+				<SpaceBlock space={6} />
+			</Conditional>
 			<DownloadAppSection />
 		</div>
 	);

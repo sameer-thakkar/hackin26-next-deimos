@@ -106,6 +106,16 @@ export const curatedCollectionHeaderRecipe = sva({
 				},
 			},
 		},
+		isCityPage: {
+			true: {
+				header: {
+					textStyle: 'display.medium',
+				},
+				subtext: {
+					textStyle: 'para.large',
+				},
+			},
+		},
 		// @TODO: Use media queries for mobile.
 		isMobile: {
 			true: {

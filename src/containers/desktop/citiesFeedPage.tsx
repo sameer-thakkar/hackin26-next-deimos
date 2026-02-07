@@ -14,7 +14,6 @@ import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
 import ProductCardList from 'Components/common/productCardList';
-import BannerCarousel from 'Components/desktop/bannerCarousel';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
@@ -29,11 +28,16 @@ import {
 	trackPageView,
 	trackSectionViews,
 } from 'Utils/analytics';
-import { getGlobalPageUrlAsPath, getSectionTabInfos } from 'Utils/cityUtils';
+import {
+	getCityDescription,
+	getGlobalPageUrlAsPath,
+	getSectionTabInfos,
+} from 'Utils/cityUtils';
 import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getAvailableProductIds,
+	getBanners,
 	getBlogsByCityCode,
 	getCategoryFeedSections,
 	getCitiesMap,
@@ -65,13 +69,32 @@ import {
 	CITY_PAGE,
 	HOME_PAGE,
 } from 'Constants/analytics';
-import { CURRENT_PAGE_URL, PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
+import {
+	BANNERS_PLATFORM,
+	CURRENT_PAGE_URL,
+	LANDING_PAGE_BANNER_TYPES,
+	PAGE_TYPE,
+	SORT_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
+);
 
 const BlogsSection = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: 'blogsSection' */ 'Components/common/blogsSection'
+		),
+);
+
+const CuratedCollectionHeader = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CuratedCollectionHeader' */ 'Components/common/curatedCollectionHeader'
 		),
 );
 const LongFormContent = dynamic(
@@ -207,6 +230,10 @@ const CitiesPageElements = ({
 	availableRecommendedProductIds,
 	cookies,
 	cityDisplayName,
+	headerImageUrl,
+	headerVideoUrl,
+	cityDescription,
+	cityId,
 	onCityChange,
 	cityCode,
 	location,
@@ -309,11 +336,36 @@ const CitiesPageElements = ({
 		});
 	}, [topExperiencesHeading]);
 
+	// Determine header display name based on whether there's a video banner
+	const headerDisplayName = strings.formatString(
+		strings.BANNER_CITY.VIDEO_HEADING,
+		cityDisplayName,
+	);
+
 	return (
 		<CityPageContainer className='feed-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
 			<div className='feed-page-wrapper'>
-				<BannerCarousel cityDisplayName={cityDisplayName} />
+				<CuratedCollectionHeader
+					id={cityId ?? 0}
+					poiCount={availableRecommendedProductIds?.length ?? 0}
+					displayName={headerDisplayName}
+					subtext={
+						cityDescription ||
+						(strings.formatString(
+							strings.THINGS_TO_DO_IN_CITY,
+							cityDisplayName,
+						) as string)
+					}
+					cityCode={cityCode}
+					image={headerImageUrl}
+					video={headerVideoUrl}
+					hasReviews={false}
+					hasOverview={false}
+					hideCityRanking
+					hideButtonCards
+					isCityPage
+				/>
 				<div>
 					<Conditional if={sectionTabInfos?.length < 4}>
 						<SpaceBlock space={4} />
@@ -513,6 +565,14 @@ const CitiesPageElements = ({
 						wrapInFAQSchema={wrapInFAQSchema}
 					/>
 				</Conditional>
+
+				<Conditional if={lang === 'en'}>
+					<SpaceBlock space={4} />
+					<LazyComponent placeHolderHeight='417px'>
+						<HowHOWorksCarousel />
+					</LazyComponent>
+				</Conditional>
+
 				<BreadCrumbContainer>
 					<LazyComponent>
 						<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
@@ -536,7 +596,20 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		section.title = section.title ?? '';
 	});
 
-	const cityDisplayName = state?.city?.citiesMap?.[cityCode]?.displayName;
+	const citiesMap = getCitiesMap(state);
+	const cityInfo = citiesMap?.[cityCode];
+	const cityDisplayName = cityInfo?.displayName;
+	const cityDescription = getCityDescription(citiesMap, cityCode);
+	const cityId = cityInfo?.id;
+
+	// Get first banner for header media
+	const banners = getBanners({ state, platform: BANNERS_PLATFORM.DESKTOP });
+	const firstBanner = banners?.[0];
+	const isVideoBanner = firstBanner?.type === LANDING_PAGE_BANNER_TYPES.VIDEO;
+	const headerVideoUrl = isVideoBanner ? firstBanner?.url : undefined;
+	const headerImageUrl = isVideoBanner
+		? firstBanner?.info?.videoFallbackUrl
+		: firstBanner?.url;
 	const recommendedProductIds =
 		state?.productList?.[cityCode]?.[`sort-type=${SORT_TYPE.RECOMMENDED}`]
 			?.productIdList || [];
@@ -550,9 +623,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		location,
 		lang,
 		query,
-		citiesMap: getCitiesMap(state),
+		citiesMap,
 		cityCode,
 		cityDisplayName,
+		headerImageUrl,
+		headerVideoUrl,
+		cityDescription,
+		cityId,
 		recommendedProductIds,
 		availableRecommendedProductIds: getAvailableProductIds(
 			state,

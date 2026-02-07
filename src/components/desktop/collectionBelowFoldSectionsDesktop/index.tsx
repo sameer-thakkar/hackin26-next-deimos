@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
+import { SpaceBlock } from 'Components/common/spaceBlock';
 import {
 	collectionBelowFoldSectionsDesktopStylesRecipe,
 	spaceBlockStylesRecipe,
@@ -34,6 +35,11 @@ const BreadCrumb = dynamic(
 		import(
 			/* webpackChunkName: "BreadCrumb" */ 'Components/common/breadCrumb'
 		),
+);
+const HowHOWorksCarousel = dynamic(() =>
+	import(
+		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
+	).then(mod => mod.HowHOWorksCarousel),
 );
 const BlogsSection = dynamic(
 	() =>
@@ -355,6 +361,13 @@ const CollectionBelowFoldSectionsDesktop = (
 						<NearByCitiesCarousel />
 					</div>
 				</LazyComponent>
+			</Conditional>
+			<Conditional if={lang === 'en'}>
+				<SpaceBlock space={3} />
+				<LazyComponent placeHolderHeight='417px'>
+					<HowHOWorksCarousel />
+				</LazyComponent>
+				<SpaceBlock space={4} />
 			</Conditional>
 			<Conditional if={consumer === 'entertainmentCollection'}>
 				<div className={breadCrumbContainerStyles}>
