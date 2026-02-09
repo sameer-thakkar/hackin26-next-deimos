@@ -782,6 +782,8 @@ export const TR = {
 	CMN_NEXT: 'SONRAKİ',
 	CMN_SELECT: 'SEÇ',
 	CMN_SOLD_OUT: 'TÜKENDİ',
+	PRICE_VARIES_BY_GROUP_SIZE:
+		'Fiyatlandırma grup büyüklüğüne göre değişiklik gösterir',
 	CMN_DETAILS: {
 		view: 'Detayları görüntüle',
 	},

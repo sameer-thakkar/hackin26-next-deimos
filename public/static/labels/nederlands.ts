@@ -919,6 +919,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CMN_NEXT: 'VOLGENDE',
 	CMN_SELECT: 'SELECTEER',
 	CMN_SOLD_OUT: 'UITVERKOCHT',
+	PRICE_VARIES_BY_GROUP_SIZE: 'De prijs hangt af van hoe groot de groep is',
 
 	CMN_DETAILS: {
 		view: 'Details weergeven',

@@ -1163,6 +1163,7 @@ export const DE = {
 	CMN_NEXT: 'WEITER',
 	CMN_SELECT: 'AUSWÄHLEN',
 	CMN_SOLD_OUT: 'AUSVERKAUFT',
+	PRICE_VARIES_BY_GROUP_SIZE: 'Der Preis variiert je nach Gruppengröße',
 	CMN_BOOK: 'BUCHEN',
 
 	CMN_DETAILS: {

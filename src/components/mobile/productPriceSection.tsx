@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
+import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
 
 import { formatPrice } from 'Utils/gen';
 
@@ -60,7 +61,12 @@ type Props = {
 const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 	if (!listingPrice) return null;
 
-	const { finalPrice, originalPrice, otherPricesExist } = listingPrice;
+	const {
+		finalPrice,
+		originalPrice,
+		otherPricesExist,
+		type: paxProfileType,
+	} = listingPrice;
 	const isDiscounted = originalPrice > finalPrice;
 
 	return (
@@ -88,6 +94,8 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 					</span>
 				</Conditional>
 			</FinalPriceWrapper>
+
+			<PriceVariesByGroupSize paxProfileType={paxProfileType} />
 		</div>
 	);
 };

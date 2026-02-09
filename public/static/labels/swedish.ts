@@ -779,6 +779,7 @@ export const SV = {
 	CMN_NEXT: 'NÄSTA',
 	CMN_SELECT: 'VÄLJ',
 	CMN_SOLD_OUT: 'SLUTSÅLT',
+	PRICE_VARIES_BY_GROUP_SIZE: 'Priset varierar beroende på gruppstorlek',
 	CMN_DETAILS: {
 		view: 'Visa information',
 	},

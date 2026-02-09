@@ -935,6 +935,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CMN_NEXT: 'NEXT',
 	CMN_SELECT: 'SELECT',
 	CMN_SOLD_OUT: 'SOLD OUT',
+	PRICE_VARIES_BY_GROUP_SIZE: 'Price varies by group size',
 
 	CMN_DETAILS: {
 		view: 'View details',

@@ -775,6 +775,7 @@ export const NO = {
 	CMN_NEXT: 'NESTE',
 	CMN_SELECT: 'VELG',
 	CMN_SOLD_OUT: 'UTSOLGT',
+	PRICE_VARIES_BY_GROUP_SIZE: 'Prisen varierer etter størrelsen på gruppen',
 	CMN_DETAILS: {
 		view: 'Vis detaljer',
 	},

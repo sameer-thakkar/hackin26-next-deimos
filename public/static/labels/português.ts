@@ -1205,6 +1205,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CMN_NEXT: 'CONTINUAR',
 	CMN_SELECT: 'SELECIONAR',
 	CMN_SOLD_OUT: 'ESGOTADO',
+	PRICE_VARIES_BY_GROUP_SIZE:
+		'O preço varia de acordo com o tamanho do grupo',
 	CMN_BOOK: 'RESERVAR',
 
 	CMN_DETAILS: {

@@ -185,7 +185,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 		if (!isTrackerInitialized) setIsTrackerInitialized(true);
 	}, []);
 
-	const labels = useMemo(() => getProductCardLabels(), []);
+	const labels = useMemo(() => getProductCardLabels(), [lang]);
 
 	const {
 		l1BoosterLabel,

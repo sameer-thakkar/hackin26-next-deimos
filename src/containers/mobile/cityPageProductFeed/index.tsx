@@ -563,6 +563,8 @@ const CityPageProductFeed = ({
 							offPercentage: strings.OFF_PERCENT,
 							cashbackText: strings.PRODUCT_CARD.CASHBACK,
 							seeMore: strings.SEE_MORE,
+							priceVariesByGroupSize:
+								strings.PRICE_VARIES_BY_GROUP_SIZE,
 						}}
 						currencyList={
 							currenciesMap ? Object.values(currenciesMap) : []

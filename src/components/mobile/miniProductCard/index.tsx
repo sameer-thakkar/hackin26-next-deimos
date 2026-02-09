@@ -85,15 +85,13 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 		],
 	);
 
-	const labelsProps = useMemo(
-		() => ({
-			new: strings.CMN_NEW,
-			from: strings.FROM,
-			offPercentage: strings.OFF_PERCENT,
-			cashbackText: strings.PRODUCT_CARD.CASHBACK,
-		}),
-		[],
-	);
+	const labelsProps = {
+		new: strings.CMN_NEW,
+		from: strings.FROM,
+		offPercentage: strings.OFF_PERCENT,
+		cashbackText: strings.PRODUCT_CARD.CASHBACK,
+		priceVariesByGroupSize: strings.PRICE_VARIES_BY_GROUP_SIZE,
+	};
 
 	const currencyList = useMemo(
 		() => (currenciesMap ? Object.values(currenciesMap) : []),

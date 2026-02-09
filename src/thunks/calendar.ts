@@ -92,7 +92,7 @@ export const fetchCalendarInventories =
 						state: getState(),
 				  });
 
-		const url = `${hostName}/api/v7/tour-groups/${id}/calendar/?${fromDateParam}${toDateParam}${currentCurrencyParam}${tourIdParam}${variantIdParam}${livePriceParam}`;
+		const url = `${hostName}/api/v8/tour-groups/${id}/calendar/?${fromDateParam}${toDateParam}${currentCurrencyParam}${tourIdParam}${variantIdParam}${livePriceParam}`;
 
 		dispatch(requestCalendarInventories({ id, tourId }));
 

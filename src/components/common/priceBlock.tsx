@@ -5,9 +5,12 @@ import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import Price from 'Components/common/price';
+import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
+import RenderOneOf from 'Components/common/renderOneOf';
 
 import {
 	getProductDiscountString,
@@ -91,6 +94,8 @@ const UnavailableTag = () => (
 	<StyledUnavailableTag>{strings.CMN_UNAVAILABLE}</StyledUnavailableTag>
 );
 
+const fitContentStyle = css({ width: 'fit-content' });
+
 type PriceBlockProps = {
 	showScratchPrice?: boolean;
 	listingPrice: any;
@@ -121,6 +126,7 @@ const PriceBlock = ({
 		bestDiscount,
 		currencyCode,
 		otherPricesExist,
+		type: paxProfileType,
 	} = listingPrice || {};
 
 	const savingsPercentage = showBestDiscount
@@ -165,25 +171,31 @@ const PriceBlock = ({
 		</>
 	);
 
-	return addOfferMetaData ? (
-		<StyledPriceBlock
-			itemScope
-			itemProp='offers'
-			itemType='https://schema.org/Offer'
-			$isPinnedCard={isPinnedCard}
-			className='price-block-container'
-		>
-			<meta itemProp='price' content={finalPrice} />
-			<meta itemProp='priceCurrency' content={currencyCode} />
-			{getStyledPriceBlockInternalMarkup()}
-		</StyledPriceBlock>
-	) : (
-		<StyledPriceBlock
-			className='price-block-container'
-			$isPinnedCard={isPinnedCard}
-		>
-			{getStyledPriceBlockInternalMarkup()}
-		</StyledPriceBlock>
+	return (
+		<div className={fitContentStyle}>
+			<RenderOneOf
+				positionalConditions={[addOfferMetaData, !addOfferMetaData]}
+			>
+				<StyledPriceBlock
+					itemScope
+					itemProp='offers'
+					itemType='https://schema.org/Offer'
+					$isPinnedCard={isPinnedCard}
+					className='price-block-container'
+				>
+					<meta itemProp='price' content={finalPrice} />
+					<meta itemProp='priceCurrency' content={currencyCode} />
+					{getStyledPriceBlockInternalMarkup()}
+				</StyledPriceBlock>
+				<StyledPriceBlock
+					className='price-block-container'
+					$isPinnedCard={isPinnedCard}
+				>
+					{getStyledPriceBlockInternalMarkup()}
+				</StyledPriceBlock>
+			</RenderOneOf>
+			<PriceVariesByGroupSize paxProfileType={paxProfileType} />
+		</div>
 	);
 };
 

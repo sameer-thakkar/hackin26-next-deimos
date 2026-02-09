@@ -687,30 +687,34 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
-                        />
-                        <div
-                          class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
+                          class="c15 price-block-container"
                         >
-                          <svg
-                            fill="none"
-                            height="20"
-                            width="10"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
-                              fill="#088943"
-                            />
-                          </svg>
                           <div
-                            class="c16 discount-tag"
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          />
+                          <div
+                            class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
                           >
-                            10% off
+                            <svg
+                              fill="none"
+                              height="20"
+                              width="10"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
+                                fill="#088943"
+                              />
+                            </svg>
+                            <div
+                              class="c16 discount-tag"
+                            >
+                              10% off
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -874,13 +878,17 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from 
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1044,13 +1052,17 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from 
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1249,32 +1261,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
-                        </div>
-                        <div
-                          class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
-                        >
-                          <svg
-                            fill="none"
-                            height="20"
-                            width="10"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
-                              fill="#088943"
-                            />
-                          </svg>
                           <div
-                            class="c16 discount-tag"
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
                           >
-                            10% off
+                            from 
+                          </div>
+                          <div
+                            class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
+                          >
+                            <svg
+                              fill="none"
+                              height="20"
+                              width="10"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
+                                fill="#088943"
+                              />
+                            </svg>
+                            <div
+                              class="c16 discount-tag"
+                            >
+                              10% off
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -1439,13 +1455,17 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from 
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1644,30 +1664,34 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
-                        />
-                        <div
-                          class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
+                          class="c15 price-block-container"
                         >
-                          <svg
-                            fill="none"
-                            height="20"
-                            width="10"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
-                              fill="#088943"
-                            />
-                          </svg>
                           <div
-                            class="c16 discount-tag"
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          />
+                          <div
+                            class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
                           >
-                            49% off
+                            <svg
+                              fill="none"
+                              height="20"
+                              width="10"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
+                                fill="#088943"
+                              />
+                            </svg>
+                            <div
+                              class="c16 discount-tag"
+                            >
+                              49% off
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -1861,13 +1885,17 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from 
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -2060,13 +2088,17 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from 
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -2259,13 +2291,17 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from 
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -2458,32 +2494,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
-                        </div>
-                        <div
-                          class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
-                        >
-                          <svg
-                            fill="none"
-                            height="20"
-                            width="10"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
-                              fill="#088943"
-                            />
-                          </svg>
                           <div
-                            class="c16 discount-tag"
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
                           >
-                            3% off
+                            from 
+                          </div>
+                          <div
+                            class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
+                          >
+                            <svg
+                              fill="none"
+                              height="20"
+                              width="10"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
+                                fill="#088943"
+                              />
+                            </svg>
+                            <div
+                              class="c16 discount-tag"
+                            >
+                              3% off
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -2683,13 +2723,17 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from 
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -2853,13 +2897,17 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from 
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -3052,13 +3100,17 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from 
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -3216,8 +3268,12 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
-                      />
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c15 price-block-container"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -3414,32 +3470,36 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
-                        </div>
-                        <div
-                          class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
-                        >
-                          <svg
-                            fill="none"
-                            height="20"
-                            width="10"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
-                              fill="#088943"
-                            />
-                          </svg>
                           <div
-                            class="c16 discount-tag"
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
                           >
-                            14% off
+                            from 
+                          </div>
+                          <div
+                            class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
+                          >
+                            <svg
+                              fill="none"
+                              height="20"
+                              width="10"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
+                                fill="#088943"
+                              />
+                            </svg>
+                            <div
+                              class="c16 discount-tag"
+                            >
+                              14% off
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -3639,13 +3699,17 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
-                        class="c15 price-block-container"
+                        class="w_fit-content"
                       >
                         <div
-                          class="tour-scratch-price"
-                          data-qa-marker="qaid-product-card-scratch-price"
+                          class="c15 price-block-container"
                         >
-                          from 
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from 
+                          </div>
                         </div>
                       </div>
                     </div>

@@ -777,6 +777,7 @@ export const DA = {
 	CMN_NEXT: 'NÆSTE',
 	CMN_SELECT: 'VÆLG',
 	CMN_SOLD_OUT: 'UDSOLGT',
+	PRICE_VARIES_BY_GROUP_SIZE: 'Prisen varierer efter gruppestørrelse',
 	CMN_DETAILS: {
 		view: 'Se detaljer',
 	},

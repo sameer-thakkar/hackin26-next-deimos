@@ -792,6 +792,7 @@ export const PL = {
 	CMN_NEXT: 'DALEJ',
 	CMN_SELECT: 'WYBIEZ',
 	CMN_SOLD_OUT: 'WYPRZEDANE',
+	PRICE_VARIES_BY_GROUP_SIZE: 'Cena zależy od wielkości grupy',
 	CMN_DETAILS: {
 		view: 'Wyświetl szczegóły',
 	},

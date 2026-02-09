@@ -149,6 +149,8 @@ const TopShows = ({
 								from: strings.FROM,
 								offPercentage: strings.HOHO.OFF_PERCENT,
 								cashbackText: strings.GET_CASHBACK,
+								priceVariesByGroupSize:
+									strings.PRICE_VARIES_BY_GROUP_SIZE,
 							}}
 							isMobile={isMobile}
 							domId={`vertical-top-shows-productCard-${productCard.id}`}

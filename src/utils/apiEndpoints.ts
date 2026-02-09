@@ -1,6 +1,6 @@
 export const ENDPOINTS = {
 	CART_RECOMMENDATIONS: '/api/v1/recommendations/',
-	BULK_CALENDAR: '/api/v7/tour-groups/calendar/',
+	BULK_CALENDAR: '/api/v8/tour-groups/calendar/',
 	CART: '/api/v1/user-cart/',
 	BULK_PRODUCT: '/api/v6/tour-groups/bulk/',
 	PRODUCT: '/api/v6/tour-groups/',

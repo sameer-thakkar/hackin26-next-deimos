@@ -90,6 +90,7 @@ export const getProductCardLabels = () => ({
 		from: strings.FROM,
 		offPercentage: strings.HOHO.OFF_PERCENT,
 		cashbackText: strings.GET_CASHBACK,
+		priceVariesByGroupSize: strings.PRICE_VARIES_BY_GROUP_SIZE,
 	},
 	more: strings.MORE,
 	yourPick: strings.PRODUCT_CARD.YOUR_PICK,

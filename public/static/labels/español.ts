@@ -1230,6 +1230,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CMN_NEXT: 'CONTINUAR',
 	CMN_SELECT: 'SELECCIONAR',
 	CMN_SOLD_OUT: 'AGOTADO',
+	PRICE_VARIES_BY_GROUP_SIZE: 'El precio varía según el tamaño del grupo',
 	CMN_BOOK: 'RESERVAR AHORA',
 
 	CMN_DETAILS: {

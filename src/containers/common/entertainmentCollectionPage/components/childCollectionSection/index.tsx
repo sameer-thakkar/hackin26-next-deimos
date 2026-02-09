@@ -133,6 +133,8 @@ const ChildCollectionSection = ({
 								from: strings.FROM,
 								offPercentage: strings.HOHO.OFF_PERCENT,
 								cashbackText: strings.GET_CASHBACK,
+								priceVariesByGroupSize:
+									strings.PRICE_VARIES_BY_GROUP_SIZE,
 							}}
 							labels={{
 								NEW: strings.CMN_NEW,

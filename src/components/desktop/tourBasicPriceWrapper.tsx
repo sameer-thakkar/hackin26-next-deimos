@@ -6,6 +6,7 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
 
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { getCurrentLanguageCode, getSelectedVariantId } from 'Utils/stateUtils';
@@ -17,9 +18,10 @@ import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const BasicPriceWrapper = styled.div`
+	width: fit-content;
 	.from-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		margin-bottom: 0.25rem;
+		margin-bottom: 0.125rem;
 	}
 `;
 
@@ -106,8 +108,13 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 		variants?.find((variant: any) => variant?.id === selectedVariantId) ??
 		{};
 
-	const { finalPrice, originalPrice, bestDiscount, otherPricesExist } =
-		selectedVariantListingPrice || listingPrice;
+	const {
+		finalPrice,
+		originalPrice,
+		bestDiscount,
+		otherPricesExist,
+		type: paxProfileType,
+	} = selectedVariantListingPrice || listingPrice;
 	const isDiscounted = originalPrice > finalPrice;
 	const finalPriceClass = isDiscounted ? 'discounted' : 'no-discount';
 
@@ -146,6 +153,8 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 					</ListingCTA>
 				)}
 			</PriceDiscountWrapper>
+
+			<PriceVariesByGroupSize paxProfileType={paxProfileType} />
 		</BasicPriceWrapper>
 	);
 };

@@ -169,6 +169,7 @@ export const ProductCardWrapper: React.FC<TProductCardWrapperProps> = ({
 				from: strings.FROM,
 				offPercentage: strings.OFF_PERCENT,
 				cashbackText: strings.PRODUCT_CARD.CASHBACK,
+				priceVariesByGroupSize: strings.PRICE_VARIES_BY_GROUP_SIZE,
 			}}
 			currencyList={currenciesMap ? Object.values(currenciesMap) : []}
 			l1Booster={

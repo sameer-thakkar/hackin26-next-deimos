@@ -57,7 +57,7 @@ const useAvailabilityFilter = (
 					'to-date': toDate,
 				}).toString();
 
-				const url = `${getApiBaseUrl()}/api/v7/tour-groups/calendar?${params}`;
+				const url = `${getApiBaseUrl()}/api/v8/tour-groups/calendar?${params}`;
 				const response = await fetch(url);
 				const data: ApiResponse = await response.json();
 

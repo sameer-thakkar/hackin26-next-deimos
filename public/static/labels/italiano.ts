@@ -1242,6 +1242,8 @@ export const IT = {
 	CMN_NEXT: 'CONTINUA',
 	CMN_SELECT: 'SELEZIONA',
 	CMN_SOLD_OUT: 'ESAURITO',
+	PRICE_VARIES_BY_GROUP_SIZE:
+		'Il prezzo varia in base alle dimensioni del gruppo',
 	CMN_BOOK: 'PRENOTA',
 
 	CMN_DETAILS: {

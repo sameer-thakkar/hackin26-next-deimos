@@ -787,6 +787,8 @@ export const RO = {
 	CMN_NEXT: 'URMĂTORUL',
 	CMN_SELECT: 'SELECTARE',
 	CMN_SOLD_OUT: 'EPUIZAT',
+	PRICE_VARIES_BY_GROUP_SIZE:
+		'Prețul variază în funcție de dimensiunea grupului',
 	CMN_DETAILS: {
 		view: 'Vedeți detalii',
 	},

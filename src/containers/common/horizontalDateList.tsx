@@ -29,6 +29,7 @@ import {
 import { getPricingTrimRule } from 'Utils/currencyUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
+import { getLinkedCalendarInventories } from 'Utils/linkedTgidCalendarUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
@@ -69,8 +70,6 @@ import {
 	shouldRedirectForDate,
 } from 'Constants/linkedTgids';
 import { strings } from 'Constants/strings';
-
-import { getLinkedCalendarInventories } from 'Utils/linkedTgidCalendarUtils';
 
 const DateListWrapper = styled.div<{
 	isSelectPageExperimentFlow?: any;

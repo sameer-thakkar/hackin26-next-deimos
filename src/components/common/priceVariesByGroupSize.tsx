@@ -1,0 +1,64 @@
+import React from 'react';
+import { useSelector } from 'react-redux';
+
+import { Text } from '@headout/eevee';
+import { sva } from '@headout/pixie/css';
+
+import Conditional from 'Components/common/conditional';
+
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
+
+import { PROFILE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+const priceVariesTextRecipe = sva({
+	slots: ['priceVariesText'],
+	base: {
+		priceVariesText: {
+			color: 'semantic.text.grey.3',
+			marginTop: 'space.2',
+			textWrap: 'wrap',
+		},
+	},
+	variants: {
+		isEnLang: {
+			true: {
+				priceVariesText: {
+					textStyle: 'ui.label.small',
+				},
+			},
+			false: {
+				priceVariesText: {
+					textStyle: 'ui.label.extraSmall',
+				},
+			},
+		},
+	},
+	defaultVariants: {
+		isEnLang: true,
+	},
+});
+
+type PriceVariesByGroupSizeProps = {
+	paxProfileType?: string;
+};
+
+const PriceVariesByGroupSize = ({
+	paxProfileType,
+}: PriceVariesByGroupSizeProps) => {
+	const languageCode = useSelector(state => getCurrentLanguageCode(state));
+	const isEnLang = languageCode === 'en';
+	const styles = priceVariesTextRecipe({
+		isEnLang,
+	});
+
+	return (
+		<Conditional if={paxProfileType === PROFILE_TYPE.PER_GROUP}>
+			<Text as='p' className={styles.priceVariesText}>
+				{strings.PRICE_VARIES_BY_GROUP_SIZE}
+			</Text>
+		</Conditional>
+	);
+};
+
+export default PriceVariesByGroupSize;

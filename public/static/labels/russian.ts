@@ -794,6 +794,7 @@ export const RU = {
 	CMN_NEXT: 'ДАЛЕЕ',
 	CMN_SELECT: 'ВЫБЕРИТЕ',
 	CMN_SOLD_OUT: 'ПРОДАНО',
+	PRICE_VARIES_BY_GROUP_SIZE: 'Цена зависит от размера группы',
 	CMN_DETAILS: {
 		view: 'Просмотреть детали',
 	},

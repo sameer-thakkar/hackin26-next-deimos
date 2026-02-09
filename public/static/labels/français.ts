@@ -1099,6 +1099,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CMN_NEXT: 'PROCHAINE',
 	CMN_SELECT: 'SÉLECTIONNER',
 	CMN_SOLD_OUT: 'ÉPUISÉ',
+	PRICE_VARIES_BY_GROUP_SIZE:
+		'Le prix varie en fonction de la taille du groupe',
 
 	CMN_DETAILS: {
 		view: 'Voir les détails',
