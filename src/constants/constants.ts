@@ -1497,26 +1497,6 @@ export const PLATFORM = {
 	WEB: 'web',
 };
 
-export const PRISMIC_CUSTOM_TYPES = {
-	HO_CATEGORY_CONTENT: 'ho_category_content',
-};
-
-export const PRISMIC_LOCALE_MAP = {
-	en: 'en-us',
-	es: 'es-es',
-	it: 'it-it',
-	fr: 'fr-fr',
-	pt: 'pt-pt',
-	nl: 'nl-nl',
-	pl: 'pl-pl',
-	ru: 'ru-ru',
-	de: 'de-de',
-	ja: 'ja-jp',
-	'zh-hans': 'zh-cn',
-	'zh-hant': 'zh-tw',
-	ar: 'ar-ae',
-};
-
 export const SORT_ORDER_KEY = {
 	ASC: 'ASC',
 	DESC: 'DESC',
@@ -2021,6 +2001,10 @@ export const LFC_SLICE_TYPES = {
 	ACCORDION: 'accordion',
 	ACCORDION_ROW: 'accordion_row',
 	FAQ_ROW: 'faq_row',
+};
+
+export const LFC_BLOCK_TYPES = {
+	ACCORDION: 'accordion',
 };
 
 export const ZENDESK_VALIDITY_REGEX = /^[a-zA-Z0-9~!$%^&*_=+}{'\?\-\.@]+$/;
@@ -3293,6 +3277,19 @@ export const CARD_DISCOUNT_CODE_BINS_MAPPING = {
 	HOHDFC20: ['472643', '476641', '473731'],
 };
 export const SUB_CATEGORY_ID_DAY_TRIPS = '1143';
+
+export const ESCAPE_ENTITIES = Object.freeze({
+	'&': '&amp;',
+	'<': '&lt;',
+	'>': '&gt;',
+	'"': '&quot;',
+	"'": '&apos;',
+});
+
+export const ESCAPE_REGEX = new RegExp(
+	`[${Object.keys(ESCAPE_ENTITIES).join('')}]`,
+	'g',
+);
 
 export const eligibleVariantIdsForGuideProfiles = [
 	33832, 65339, 76000, 75996, 61990,

@@ -9,6 +9,7 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
+import { findBlock } from 'Utils/blockUtils';
 import {
 	checkIfTicketCategory,
 	getCatSubCatOGImageParams,
@@ -26,8 +27,8 @@ import {
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
 } from 'Utils/metaTagUtils';
+import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCategoriesInfoById,
@@ -69,7 +70,6 @@ import {
 	DEVICE_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
-	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 	QUERY_PARAM,
@@ -97,16 +97,16 @@ const CityCategoryPage = dynamic(
 );
 
 const CategoryPage = (props: any) => {
-	const { prismicLongFormUID } = props;
-	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
+	const { payloadLongFormUID } = props;
+	const { serverPayloadLongFormContent, ...pagePropsWithoutLFC } = props;
 
-	const prismicLongFormContent = useCSRLongform(
-		prismicLongFormUID,
-		serverPrismicLongFormContent,
+	const payloadLongFormContent = useCSRLongform(
+		payloadLongFormUID,
+		serverPayloadLongFormContent,
 	);
 	const componentProps = {
 		...pagePropsWithoutLFC,
-		prismicLongFormContent,
+		payloadLongFormContent,
 	};
 
 	const { cityCode } = componentProps;
@@ -136,7 +136,7 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const state = store.getState();
 	const deviceType = getDeviceType(state);
-	const { lang, id, cityId, bypassCache = '', subCategoryIds } = query;
+	const { lang, id, cityId, subCategoryIds } = query;
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
@@ -300,25 +300,23 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 			}),
 		),
 	);
-	const prismicLongFormUID =
-		cityCode === GLOBAL_CITY_CODE ? `glca-${id}` : `ca-${id}-${cityId}`;
+	const payloadLongFormUID =
+		cityCode === GLOBAL_CITY_CODE ? `glca-${id}` : `ca-${id}-${cityCode}`;
 	const host = req ? req.headers.host : window.location.host;
 	if (isServer && !isUser) {
 		pagePromisesList.push(
-			getPrismicSlicesFromApi({
-				uid: prismicLongFormUID,
+			getPayloadLongFormContent({
+				uid: payloadLongFormUID,
+				draft: false,
 				lang,
-				bypassCache,
-				host,
 			}),
 		);
 	}
 
 	const promiseResponsesList = await Promise.all(pagePromisesList);
-
-	const serverPrismicLongFormContent =
-		promiseResponsesList.find(result => !!result?.slices) ?? {};
-	const { slices } = serverPrismicLongFormContent;
+	const serverPayloadLongFormContent =
+		promiseResponsesList.find(result => !!result?.payloadData) ?? {};
+	const { payloadData } = serverPayloadLongFormContent;
 
 	const categoryInfo = getCategoriesInfoById(store.getState(), id, cityCode);
 
@@ -349,11 +347,11 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 		getQueryParamsFromPath(asPath),
 	);
 
-	const faqSlices = slices?.length
-		? slices.filter(
-				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
-		  )
-		: [];
+	const payloadBlocks = payloadData?.data?.content?.blocks;
+	const faqBlocks = findBlock({
+		payloadBlocks,
+		targetBlock: 'accordion',
+	});
 	const isCategoryNoIndex =
 		cityCode && cityCode !== GLOBAL_CITY_CODE
 			? isNoIndex({
@@ -371,8 +369,8 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 		cityCode,
 		isCategoryPage: true,
 		pageType: FILTER_VIEW_PAGE_TYPE.CATEGORY,
-		prismicLongFormUID,
-		serverPrismicLongFormContent,
+		payloadLongFormUID,
+		serverPayloadLongFormContent,
 		productListLimit,
 		helmetFunctions: {
 			title: metaTitle || `${heading} | Headout`,
@@ -402,8 +400,8 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 					pageType: FILTER_VIEW_PAGE_TYPE.CATEGORY,
 					localizedStrings,
 				}),
-				...(faqSlices.length
-					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
+				...(faqBlocks?.length
+					? [getFaqSlicesScriptMeta(faqBlocks)]
 					: []),
 			],
 		},

@@ -44,10 +44,10 @@ const NearByCitiesCarousel = dynamic(
 			/* webpackChunkName: "nearByCitiesCarousel" */ 'Components/desktop/nearByCitiesCarousel'
 		),
 );
-const LongFormContent = dynamic(
+const Blocks = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "longFormContent" */ 'Components/common/longFormContent'
+			/* webpackChunkName: "Blocks" */ 'Components/common/longformBlocks'
 		),
 );
 const AppDownloadSection = dynamic(
@@ -76,10 +76,7 @@ const ReviewSection = dynamic(
 
 const CityCategoryAdditionalContentSections = ({
 	cityCode,
-	entityDisplayName,
-	slices,
-	lfcSuffixOverride,
-	wrapInFAQSchema,
+	payloadBlocks,
 	lang,
 	categoryId,
 	subCategoryId,
@@ -131,13 +128,8 @@ const CityCategoryAdditionalContentSections = ({
 					}}
 				/>
 			</LazyComponent>
-			<Conditional if={slices}>
-				<LongFormContent
-					slices={slices}
-					lfcSuffixOverride={lfcSuffixOverride}
-					entityDisplayName={entityDisplayName}
-					wrapInFAQSchema={wrapInFAQSchema}
-				/>
+			<Conditional if={payloadBlocks?.length}>
+				<Blocks blocks={payloadBlocks} />
 			</Conditional>
 			<RenderOneOf
 				positionalConditions={[

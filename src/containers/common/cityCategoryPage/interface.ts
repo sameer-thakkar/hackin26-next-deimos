@@ -13,7 +13,7 @@ export type TCategoryPageProps = {
 	helmetFunctions: any;
 	pageSortingParams: string;
 	lang: string;
-	prismicLongFormContent: Record<string, any>;
+	payloadLongFormContent: Record<string, any>;
 };
 
 export type TCategoryRatingsProps = {
@@ -60,10 +60,8 @@ export type TCityCategoryAdditionalSectionProps = {
 	lang: string;
 	categoryId: number;
 	subCategoryId?: number;
-	slices?: any;
-	lfcSuffixOverride?: any;
+	payloadBlocks?: any;
 	entityDisplayName?: string;
-	wrapInFAQSchema?: any;
 	pageType: string;
 	isDesktop: boolean;
 };

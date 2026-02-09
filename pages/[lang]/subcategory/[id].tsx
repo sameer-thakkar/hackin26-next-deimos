@@ -9,6 +9,7 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
+import { findBlock } from 'Utils/blockUtils';
 import { getCatSubCatOGImageParams } from 'Utils/categoryUtils';
 import { isCityCodeNotGlobal } from 'Utils/cityUtils';
 import {
@@ -23,8 +24,8 @@ import {
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
 } from 'Utils/metaTagUtils';
+import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCitiesMap,
@@ -58,7 +59,6 @@ import {
 	DEVICE_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
-	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 	QUERY_PARAM,
@@ -94,16 +94,15 @@ const CitySubCategoryPage = dynamic(
 );
 
 const SubCategoryPage = (props: any) => {
-	const { prismicLongFormUID } = props;
-	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
-
-	const prismicLongFormContent = useCSRLongform(
-		prismicLongFormUID,
-		serverPrismicLongFormContent,
+	const { payloadLongFormUID } = props;
+	const { serverPayloadLongFormContent, ...pagePropsWithoutLFC } = props;
+	const payloadLongFormContent = useCSRLongform(
+		payloadLongFormUID,
+		serverPayloadLongFormContent,
 	);
 	const componentProps = {
 		...pagePropsWithoutLFC,
-		prismicLongFormContent,
+		payloadLongFormContent,
 	};
 
 	const { isGlobalSubCategoryPage } = componentProps;
@@ -130,7 +129,7 @@ SubCategoryPage.getInitialProps = async (ctx: any) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { lang, id, cityId, bypassCache = '' } = query;
+	const { lang, id, cityId } = query;
 	const isServer = !!req;
 	const deviceType = getDeviceType(store.getState());
 	if (localizedStrings) {
@@ -223,25 +222,24 @@ SubCategoryPage.getInitialProps = async (ctx: any) => {
 		),
 	);
 
-	const prismicLongFormUID =
-		cityCode === GLOBAL_CITY_CODE ? `glsc-${id}` : `sc-${id}-${cityId}`;
+	const payloadLongFormUID =
+		cityCode === GLOBAL_CITY_CODE ? `glsc-${id}` : `sc-${id}-${cityCode}`;
 	const host = req ? req.headers.host : window.location.host;
 	if (isServer && !isUser) {
 		pagePromisesList.push(
-			getPrismicSlicesFromApi({
-				uid: prismicLongFormUID,
+			getPayloadLongFormContent({
+				uid: payloadLongFormUID,
+				draft: false,
 				lang,
-				bypassCache,
-				host,
 			}),
 		);
 	}
 
 	const promiseResponsesList = await Promise.all(pagePromisesList);
+	const serverPayloadLongFormContent =
+		promiseResponsesList.find(result => !!result?.payloadData) ?? {};
 
-	const serverPrismicLongFormContent =
-		promiseResponsesList.find(result => !!result?.slices) ?? {};
-	const { slices } = serverPrismicLongFormContent;
+	const { payloadData } = serverPayloadLongFormContent;
 
 	const subCategoryInfo = getSubCategoriesInfoById(
 		store.getState(),
@@ -281,11 +279,11 @@ SubCategoryPage.getInitialProps = async (ctx: any) => {
 				overrideNoIndexForOldQueryParams,
 		  })
 		: false;
-	const faqSlices = slices?.length
-		? slices.filter(
-				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
-		  )
-		: [];
+	const payloadBlocks = payloadData?.data?.content?.blocks;
+	const faqBlocks = findBlock({
+		payloadBlocks,
+		targetBlock: 'accordion',
+	});
 
 	return {
 		categoryId,
@@ -298,8 +296,8 @@ SubCategoryPage.getInitialProps = async (ctx: any) => {
 		isGlobalSubCategoryPage: cityCode === GLOBAL_CITY_CODE,
 		pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
 		subCategoryId: id,
-		serverPrismicLongFormContent,
-		prismicLongFormUID,
+		serverPayloadLongFormContent,
+		payloadLongFormUID,
 		helmetFunctions: {
 			title: metaTitle || `${heading} | Headout`,
 			metaDescription,
@@ -328,8 +326,8 @@ SubCategoryPage.getInitialProps = async (ctx: any) => {
 					pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
 					localizedStrings,
 				}),
-				...(faqSlices.length
-					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
+				...(faqBlocks?.length
+					? [getFaqSlicesScriptMeta(faqBlocks)]
 					: []),
 			],
 		},

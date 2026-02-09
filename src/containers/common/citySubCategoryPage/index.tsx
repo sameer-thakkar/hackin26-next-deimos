@@ -71,7 +71,7 @@ const CitySubCategoryPage = ({
 	pageType,
 	categoryId,
 	location,
-	prismicLongFormContent,
+	payloadLongFormContent,
 }: TSubCategoryPageProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const [pageSortingParams, setPageSortingParams] = useState(
@@ -145,8 +145,8 @@ const CitySubCategoryPage = ({
 		subCategoryDisplayName,
 	});
 
-	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
-		prismicLongFormContent || {};
+	const { payloadData } = payloadLongFormContent || {};
+	const payloadBlocks = payloadData?.data?.content?.blocks;
 
 	const sendPageViewEvent = () => {
 		trackPageView({
@@ -273,9 +273,7 @@ const CitySubCategoryPage = ({
 					cityCode={cityCode}
 					lang={lang}
 					entityDisplayName={categoryDisplayName}
-					slices={slices}
-					lfcSuffixOverride={lfcSuffixOverride}
-					wrapInFAQSchema={wrapInFAQSchema}
+					payloadBlocks={payloadBlocks}
 					pageType={pageType}
 					isDesktop={isDesktop}
 				/>

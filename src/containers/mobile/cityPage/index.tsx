@@ -72,7 +72,7 @@ const recentlyViewedSectionTracking = trackSectionViews(
 
 const CitiesPageElements = ({
 	helmetFunctions,
-	prismicLongFormContent,
+	payloadLongFormContent,
 	onMountDispatch,
 	onCityChange,
 }: any) => {
@@ -131,7 +131,7 @@ const CitiesPageElements = ({
 						sectionType={section.type}
 						sectionId={Number(section.id)}
 						pageProps={{
-							prismicLongFormContent,
+							payloadLongFormContent,
 						}}
 					/>
 				) : (
@@ -141,13 +141,13 @@ const CitiesPageElements = ({
 							sectionType={section.type}
 							sectionId={Number(section.id)}
 							pageProps={{
-								prismicLongFormContent,
+								payloadLongFormContent,
 							}}
 						/>
 					</LazyComponent>
 				);
 			}) ?? [],
-		[sectionList, cityCode, prismicLongFormContent],
+		[sectionList, cityCode, payloadLongFormContent],
 	);
 
 	const sectionsWithExperiments = useMemo(() => {

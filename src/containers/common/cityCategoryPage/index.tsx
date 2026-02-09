@@ -71,7 +71,7 @@ const CityCategoryPage = ({
 	lang,
 	location,
 	pageSortingParams: pageSortingParamsProp,
-	prismicLongFormContent,
+	payloadLongFormContent,
 }: TCategoryPageProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const SCROLL_OFFSET = isDesktop ? 234 : 142;
@@ -137,8 +137,8 @@ const CityCategoryPage = ({
 		name: categoryName,
 	});
 
-	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
-		prismicLongFormContent || {};
+	const { payloadData } = payloadLongFormContent || {};
+	const payloadBlocks = payloadData?.data?.content?.blocks;
 
 	useEffect(() => {
 		const topExperienceHeadingElemRect = document
@@ -290,9 +290,7 @@ const CityCategoryPage = ({
 					cityCode={cityCode}
 					lang={lang}
 					entityDisplayName={categoryDisplayName}
-					slices={slices}
-					lfcSuffixOverride={lfcSuffixOverride}
-					wrapInFAQSchema={wrapInFAQSchema}
+					payloadBlocks={payloadBlocks}
 					pageType={pageType}
 					isDesktop={isDesktop}
 				/>

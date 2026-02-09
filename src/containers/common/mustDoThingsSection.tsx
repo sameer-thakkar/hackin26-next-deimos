@@ -23,7 +23,6 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { MUST_DO_THINGS_CARDS_COUNT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-
 const SectionContainer = styled.div`
 	min-width: 62.5rem;
 	max-width: 75rem;

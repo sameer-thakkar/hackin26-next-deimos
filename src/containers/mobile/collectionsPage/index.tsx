@@ -162,10 +162,10 @@ const HorizontalCityCardList = dynamic(
 			/* webpackChunkName: "horizontal-city-card-list" */ 'Components/mobile/horizontalCityCardList'
 		),
 );
-const LongFormContent = dynamic(
+const Blocks = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "long-form-content" */ 'Components/common/longFormContent'
+			/* webpackChunkName: "longformBlocks" */ 'Components/common/longformBlocks'
 		),
 );
 const OperatingHourTag = dynamic(
@@ -511,7 +511,7 @@ const CollectionsPage = ({
 	collectionsInfo,
 	collectionType,
 	lang,
-	prismicLongFormContent,
+	payloadLongFormContent,
 	citiesMap,
 	helmetFunctions,
 	location,
@@ -614,8 +614,8 @@ const CollectionsPage = ({
 	});
 
 	const { displayName, cityCode: currentCityCode } = city;
-	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
-		prismicLongFormContent || {};
+	const { payloadData } = payloadLongFormContent || {};
+	const payloadBlocks = payloadData?.data?.content?.blocks;
 
 	// Tracking callbacks - memoized to prevent double-firing
 	const trackSimilarThingsView = useMemo(
@@ -1415,13 +1415,8 @@ const CollectionsPage = ({
 					onScrollIntoView={trackReviewsView}
 				/>
 			</LazyComponent>
-			<Conditional if={slices && !poiInfo}>
-				<LongFormContent
-					slices={slices}
-					lfcSuffixOverride={lfcSuffixOverride}
-					entityDisplayName={collectionDisplayName}
-					wrapInFAQSchema={wrapInFAQSchema}
-				/>
+			<Conditional if={payloadBlocks?.length}>
+				<Blocks blocks={payloadBlocks} />
 			</Conditional>
 			<Conditional if={nearByCityCodes?.length}>
 				<LazyComponent>

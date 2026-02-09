@@ -107,10 +107,10 @@ const HorizontalCityCardList = dynamic(
 			/* webpackChunkName: "horizontal-city-card-list" */ 'Components/mobile/horizontalCityCardList'
 		),
 );
-const LongFormContent = dynamic(
+const Blocks = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "long-form-content" */ 'Components/common/longFormContent'
+			/* webpackChunkName: "longformBlocks" */ 'Components/common/longformBlocks'
 		),
 );
 const PopUpSlide = dynamic(
@@ -317,7 +317,7 @@ const GlobalCategoryPageElements = ({
 	isSubCategoryPage,
 	subCategoryId,
 	categoryDetails,
-	prismicLongFormContent,
+	payloadLongFormContent,
 	collectionIds,
 	blogPosts,
 	nearByCityCodes,
@@ -507,8 +507,8 @@ const GlobalCategoryPageElements = ({
 	const categoryPageWrapperClass = classNames({
 		'tourlist-wrapper': true,
 	});
-	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
-		prismicLongFormContent || {};
+	const { payloadData } = payloadLongFormContent || {};
+	const payloadBlocks = payloadData?.data?.content?.blocks;
 
 	const showNearbyCities =
 		nearByCityCodes?.length &&
@@ -700,13 +700,8 @@ const GlobalCategoryPageElements = ({
 					/>
 				</LazyComponent>
 
-				<Conditional if={slices}>
-					<LongFormContent
-						slices={slices}
-						lfcSuffixOverride={lfcSuffixOverride}
-						entityDisplayName={nameFromEntityInfo}
-						wrapInFAQSchema={wrapInFAQSchema}
-					/>
+				<Conditional if={payloadBlocks?.length}>
+					<Blocks blocks={payloadBlocks} />
 				</Conditional>
 
 				<Conditional if={showNearbyCities}>

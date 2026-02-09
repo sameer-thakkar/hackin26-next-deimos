@@ -11,12 +11,13 @@ import {
 	ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_OFFSET,
 	ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_PRODUCT_LIST_IDENTIFIER,
 } from 'Containers/common/entertainmentCollectionPage/constants';
-import { UNSUPPORTED_PRISMIC_COLLECTION_LFC_LANGUAGES } from 'Containers/desktop/collectionsPage/constants';
+import { UNSUPPORTED_COLLECTION_LFC_LANGUAGES } from 'Containers/desktop/collectionsPage/constants';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
+import { findBlock } from 'Utils/blockUtils';
 import {
 	canShowRatingsLabelInProductsCard,
 	doesCollectionHavePinnedCards,
@@ -41,7 +42,7 @@ import {
 	getListPageScriptMeta,
 	getVideoScriptMeta,
 } from 'Utils/metaTagUtils';
-import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
+import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import { checkProductBoostersAvailability } from 'Utils/productBoostersUtils';
 import { getProductFeedSortKey } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -52,7 +53,6 @@ import {
 	getCurrentCity,
 	getDeviceType,
 	getExperimentsLoading,
-	getPoiInfo,
 	getProductBoostersExperimentBucket,
 	getProductCard,
 	getProductIdListByCollectionId,
@@ -108,7 +108,6 @@ import {
 	DEFAULT_LANG,
 	DEVICE_TYPE,
 	ENTERTAINMENT_COLLECTION_IDS,
-	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
@@ -178,13 +177,17 @@ const CollectionsPage = (props: any) => {
 	const {
 		id,
 		query = {},
-		prismicLongFormUID,
+		error,
+		statusCode,
+		payloadLongFormUID,
 		collectionType,
 		countryCode,
 		productIds = [],
 	} = props;
 
-	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
+	const hasError = error || (statusCode !== undefined && statusCode !== 200);
+
+	const { serverPayloadLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { lang = 'en' } = query;
 
 	const {
@@ -217,13 +220,13 @@ const CollectionsPage = (props: any) => {
 		};
 	});
 
-	const prismicLongFormContent = useCSRLongform(
-		prismicLongFormUID,
-		serverPrismicLongFormContent,
+	const payloadLongFormContent = useCSRLongform(
+		payloadLongFormUID,
+		serverPayloadLongFormContent,
 	);
 	const componentProps = {
 		...pagePropsWithoutLFC,
-		prismicLongFormContent,
+		payloadLongFormContent,
 	};
 
 	useEffect(() => {
@@ -667,7 +670,7 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		);
 	}
 
-	let prismicLongFormUID = `c-${id}`;
+	let payloadLongFormUID = `c-${id}`;
 
 	await Promise.all(pagePromisesList);
 
@@ -698,27 +701,21 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 			}),
 		);
 	}
-	const poiInfo = getPoiInfo(store.getState(), {
-		collectionID: Number(id),
-	})?.[0];
 
-	let serverPrismicLongFormContent: Record<string, any> = {};
-	const shouldFetchPrismicLongFormContent =
+	let serverPayloadLongFormContent: Record<string, any> = {};
+	const shouldFetchPayloadLongFormContent =
 		isServer &&
 		isBot &&
-		!poiInfo &&
-		!UNSUPPORTED_PRISMIC_COLLECTION_LFC_LANGUAGES.includes(lang);
+		!UNSUPPORTED_COLLECTION_LFC_LANGUAGES.includes(lang);
 
-	if (shouldFetchPrismicLongFormContent) {
-		const host = req ? req.headers.host : window.location.host;
-		const { bypassCache = '' } = query;
-		serverPrismicLongFormContent = await getPrismicSlicesFromApi({
-			uid: prismicLongFormUID,
+	if (shouldFetchPayloadLongFormContent) {
+		serverPayloadLongFormContent = await getPayloadLongFormContent({
+			uid: payloadLongFormUID,
+			draft: false,
 			lang,
-			bypassCache,
-			host,
 		});
 	}
+	const { payloadData } = serverPayloadLongFormContent;
 
 	const collectionInfo = store.getState()['collectionsStore']['byId'][id];
 	const productList = getProductListByParams(
@@ -758,8 +755,6 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		ratingsInfo,
 	} = collectionInfo;
 
-	const { slices } = serverPrismicLongFormContent;
-
 	const queryParamsString = getStringifiedQueryFromObject(
 		removeCategoryDefaultParamsKeys(query),
 	);
@@ -772,11 +767,11 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		noIndexTag: collectionNoIndexTag,
 	});
 
-	const faqSlices = slices?.length
-		? slices.filter(
-				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
-		  )
-		: [];
+	const payloadBlocks = payloadData?.data?.content?.blocks;
+	const faqBlocks = findBlock({
+		payloadBlocks,
+		targetBlock: 'accordion',
+	});
 	let videoData: VideoMetaInfo | null = null;
 	if (videos?.length > 0) {
 		const { url, metadata } = videos[0] as Video;
@@ -808,8 +803,8 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		cityCode,
 		countryCode,
 		paginationParams,
-		prismicLongFormUID,
-		serverPrismicLongFormContent,
+		payloadLongFormUID,
+		serverPayloadLongFormContent,
 		collectionBannerMedia,
 		collectionType,
 		productIds: productList.productIds,
@@ -849,8 +844,8 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 							}),
 					  ]
 					: []),
-				...(faqSlices.length
-					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
+				...(faqBlocks?.length
+					? [getFaqSlicesScriptMeta(faqBlocks)]
 					: []),
 				...(videoData ? [getVideoScriptMeta(videoData)] : []),
 			],

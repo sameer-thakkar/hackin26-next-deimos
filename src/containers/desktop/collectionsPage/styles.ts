@@ -3,7 +3,6 @@ import styled from 'styled-components';
 
 import { sva } from '@headout/pixie/css';
 
-
 export const collectionsPageRecipe = sva({
 	slots: ['floatingActionButtonContainer', 'floatingActionButton'],
 	base: {

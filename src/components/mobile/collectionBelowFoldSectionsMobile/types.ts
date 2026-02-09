@@ -1,6 +1,6 @@
 export type TCollectionBelowFoldSectionsMobileProps = {
 	collectionId: string;
 	lang: string;
-	prismicLongFormContent: any;
+	payloadLongFormContent: any;
 	consumer?: 'default' | 'entertainmentCollection';
 };

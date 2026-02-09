@@ -11,5 +11,5 @@ export type TEntertainmentCollectionPageProps = {
 	helmetFunctions: any;
 	lang: string;
 	onOverrideLazyload: () => void;
-	prismicLongFormContent: any;
+	payloadLongFormContent: any;
 };

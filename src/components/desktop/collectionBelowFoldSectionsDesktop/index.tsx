@@ -47,10 +47,10 @@ const BlogsSection = dynamic(
 			/* webpackChunkName: "blogsSection" */ 'Components/common/blogsSection'
 		),
 );
-const LongFormContent = dynamic(
+const Blocks = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "longFormContent" */ 'Components/common/longFormContent'
+			/* webpackChunkName: "Blocks" */ 'Components/common/longformBlocks'
 		),
 );
 
@@ -119,7 +119,7 @@ const TopAttractionSection = dynamic(
 const CollectionBelowFoldSectionsDesktop = (
 	props: TCollectionBelowFoldSectionsDesktopProps,
 ) => {
-	const { collectionId, lang, prismicLongFormContent, consumer } = props;
+	const { collectionId, lang, payloadLongFormContent, consumer } = props;
 	const collectionsInfo = useSelector(state =>
 		getCollectionById(state, collectionId),
 	);
@@ -162,8 +162,8 @@ const CollectionBelowFoldSectionsDesktop = (
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
 
-	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
-		prismicLongFormContent || {};
+	const { payloadData } = payloadLongFormContent || {};
+	const payloadBlocks = payloadData?.data?.content?.blocks;
 
 	const { linkTexts, linkUrls } =
 		consumer === 'entertainmentCollection'
@@ -345,14 +345,8 @@ const CollectionBelowFoldSectionsDesktop = (
 				</div>
 			</LazyComponent>
 
-			<Conditional if={slices && !poiInfo}>
-				<LongFormContent
-					slices={slices}
-					lfcSuffixOverride={lfcSuffixOverride}
-					entityDisplayName={collectionDisplayName}
-					wrapInFAQSchema={wrapInFAQSchema}
-					shouldOpenFirstAccordionPanel
-				/>
+			<Conditional if={payloadBlocks?.length}>
+				<Blocks blocks={payloadBlocks} />
 			</Conditional>
 
 			<Conditional if={nearByCityCodes?.length}>

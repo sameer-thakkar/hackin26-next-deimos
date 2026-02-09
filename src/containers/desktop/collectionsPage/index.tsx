@@ -142,10 +142,10 @@ const BlogsSection = dynamic(
 			/* webpackChunkName: 'blogsSection' */ 'Components/common/blogsSection'
 		),
 );
-const LongFormContent = dynamic(
+const Blocks = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'longFormContent' */ 'Components/common/longFormContent'
+			/* webpackChunkName: 'Blocks' */ 'Components/common/longformBlocks'
 		),
 );
 const Video = dynamic(
@@ -241,7 +241,7 @@ const CollectionsPage = ({
 	collectionType,
 	lang,
 	location,
-	prismicLongFormContent,
+	payloadLongFormContent,
 	paginationParams,
 	productListInfo,
 	helmetFunctions,
@@ -307,8 +307,8 @@ const CollectionsPage = ({
 
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
-	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
-		prismicLongFormContent || {};
+	const { payloadData } = payloadLongFormContent || {};
+	const payloadBlocks = payloadData?.data?.content?.blocks;
 
 	const pinnedCardsInfo =
 		collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.PINNED_CARDS] ||
@@ -914,14 +914,8 @@ const CollectionsPage = ({
 						onScrollIntoView={trackReviewsView}
 					/>
 				</LazyComponent>
-				<Conditional if={slices && !poiInfo}>
-					<LongFormContent
-						slices={slices}
-						lfcSuffixOverride={lfcSuffixOverride}
-						entityDisplayName={collectionDisplayName}
-						wrapInFAQSchema={wrapInFAQSchema}
-						shouldOpenFirstAccordionPanel
-					/>
+				<Conditional if={payloadBlocks?.length}>
+					<Blocks blocks={payloadBlocks} />
 				</Conditional>
 				<Conditional if={nearByCityCodes?.length}>
 					<LazyComponent>

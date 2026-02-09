@@ -1,4 +1,4 @@
-import { RichText } from 'prismic-reactjs';
+import type { TAccordion } from '@headout/espeon/components/LongformBlocks/LongformBlockAccordion';
 
 import embedStructuredData from 'Components/common/embedStructuredData';
 
@@ -22,6 +22,8 @@ import {
 } from 'Utils/urlUtils';
 
 import {
+	ESCAPE_ENTITIES,
+	ESCAPE_REGEX,
 	FILTER_VIEW_PAGE_TYPE,
 	OPENGRAPH_VIDEO_URL,
 	SEO_INDEXABLE_LANGUAGE_CODES,
@@ -286,22 +288,44 @@ export const getCollectionRatingsScriptMeta = ({ collection }: any) => {
 	});
 };
 
-export const getFaqSlicesScriptMeta = ({ slices }: any) => {
-	const faqItems = slices.reduce(
-		(acc: any, slice: any) => acc.concat(slice?.items ?? []),
-		[],
+export const ESCAPE_REPLACER = (t: string) =>
+	ESCAPE_ENTITIES[t as keyof typeof ESCAPE_ENTITIES];
+
+export const getFaqSchemaItems = (
+	accordions: NonNullable<TAccordion['blockData']>['items'],
+) => {
+	return (
+		accordions?.map(
+			(
+				acc: NonNullable<
+					NonNullable<TAccordion['blockData']>['items']
+				>[number],
+			) => {
+				const { title, richText } = acc;
+				return {
+					'@type': 'Question',
+					name: title?.replace(ESCAPE_REGEX, ESCAPE_REPLACER) ?? '',
+					acceptedAnswer: {
+						'@type': 'Answer',
+						text:
+							richText?.markdown?.replace(
+								ESCAPE_REGEX,
+								ESCAPE_REPLACER,
+							) ?? '',
+					},
+				};
+			},
+		) ?? []
 	);
+};
+
+export const getFaqSlicesScriptMeta = (blocks: any) => {
+	const { blockData: { items: accordions } = {} } = blocks ?? {};
+
 	const itemList = {
 		'@context': 'https://schema.org',
 		'@type': 'FAQPage',
-		mainEntity: faqItems.map((item: any) => ({
-			'@type': 'Question',
-			name: item?.question,
-			acceptedAnswer: {
-				'@type': 'Answer',
-				text: RichText.asText(item?.answer),
-			},
-		})),
+		mainEntity: getFaqSchemaItems(accordions),
 	};
 	return embedStructuredData({
 		id: 'faqSlicesMetadataScript',

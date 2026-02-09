@@ -1,34 +1,36 @@
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
+import type { TLanguages } from '@headout/espeon/constants/localisation';
 
-type PrismicResponse = Awaited<
-	Promise<ReturnType<typeof getPrismicSlicesFromApi>>
+import { getPayloadLongFormContent } from 'Utils/payloadUtils';
+
+type PayloadResponse = Awaited<
+	Promise<ReturnType<typeof getPayloadLongFormContent>>
 >;
 
 const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 	const { query } = useRouter();
-	const store = useSelector(state => state);
-	const [lfcContent, setLfcContent] = useState<PrismicResponse>(
+	const [lfcContent, setLfcContent] = useState<PayloadResponse>(
 		serverLFC ?? {},
 	);
-	const { lang, bypassCache = '' } = query;
+	const { lang, payloadPreview } = query;
 
 	useEffect(() => {
-		if (!currentLFCUID || serverLFC?.id === currentLFCUID) return;
+		if (
+			!currentLFCUID ||
+			serverLFC?.payloadData?.data?.uid === currentLFCUID
+		)
+			return;
 
-		const host = window?.location?.host || '';
-		getPrismicSlicesFromApi({
+		getPayloadLongFormContent({
 			uid: currentLFCUID,
-			lang: lang as string,
-			bypassCache: bypassCache as string,
-			host,
+			draft: !!payloadPreview,
+			lang: lang as TLanguages,
 		}).then(setLfcContent);
 	}, []);
-
-	return lfcContent?.id === currentLFCUID ? lfcContent : {};
+	const { payloadData } = lfcContent;
+	return payloadData?.data?.uid === currentLFCUID ? lfcContent : {};
 };
 
 export default useCSRLongform;

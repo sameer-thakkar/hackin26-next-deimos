@@ -92,12 +92,7 @@ const BlogsSection = dynamic(
 			/* webpackChunkName: "blogsSection" */ 'Components/common/blogsSection'
 		),
 );
-const LongFormContent = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "longFormContent" */ 'Components/common/longFormContent'
-		),
-);
+const Blocks = dynamic(() => import('Components/common/longformBlocks'));
 const SubCategoryCarousel = dynamic(
 	() =>
 		import(
@@ -159,7 +154,7 @@ export type TGlobalCategoryPageProps = {
 		queryParams: any;
 		nextPageUrl: any;
 	}) => void;
-	prismicLongFormContent: Record<string, any>;
+	payloadLongFormContent: Record<string, any>;
 	nearByCityCodes: Array<string>;
 	query: Record<string, any>;
 };
@@ -245,7 +240,7 @@ const GlobalCategoryPageElements = ({
 	isSubCategoryPage,
 	subCategoryId,
 	categoryDetails,
-	prismicLongFormContent,
+	payloadLongFormContent,
 	collectionIds,
 	pageSortingParams: pageSortingParamsProp,
 	blogPosts,
@@ -328,11 +323,12 @@ const GlobalCategoryPageElements = ({
 		cityCode,
 		name: name || nameFromEntityInfo,
 	});
-	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
-		prismicLongFormContent || {};
+	const { payloadData } = payloadLongFormContent || {};
 	const wrapperClassNames = `tourlist-wrapper ${
 		productsNotFound ? 'full-width' : ''
 	}`;
+
+	const payloadBlocks = payloadData?.data?.content?.blocks;
 	const isTourListPage = pageType === FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE;
 	const showNearbyCities = nearByCityCodes?.length && city && !isTourListPage;
 	const isNoIndex = doesUrlContainsSortingParams
@@ -459,6 +455,7 @@ const GlobalCategoryPageElements = ({
 						<BlogsSection posts={blogPosts} pageType={pageType} />
 					</LazyComponent>
 				</Conditional>
+
 				<LazyComponent>
 					<ThingsToDoSection
 						cityDisplayName={cityDisplayName}
@@ -468,16 +465,9 @@ const GlobalCategoryPageElements = ({
 						showStarredCategories={cityCode !== GLOBAL_CITY_CODE}
 					/>
 				</LazyComponent>
-
-				<Conditional if={slices}>
-					<LongFormContent
-						slices={slices}
-						lfcSuffixOverride={lfcSuffixOverride}
-						entityDisplayName={nameFromEntityInfo}
-						wrapInFAQSchema={wrapInFAQSchema}
-					/>
+				<Conditional if={payloadBlocks?.length}>
+					<Blocks blocks={payloadBlocks} />
 				</Conditional>
-
 				<Conditional if={showNearbyCities}>
 					<LazyComponent>
 						<FeedSectionContainer>

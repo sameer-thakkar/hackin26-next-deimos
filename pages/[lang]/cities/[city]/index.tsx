@@ -13,6 +13,7 @@ import { CITY_PAGE_PRE_LOAD_SECTION_COUNT } from 'Containers/mobile/cityPage/con
 import { BrandLoader } from 'Components/common/brandLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
+import { findBlock } from 'Utils/blockUtils';
 import {
 	getCanonicalUrl,
 	getMetaDescription,
@@ -26,8 +27,8 @@ import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
+import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCitiesMap,
@@ -61,7 +62,6 @@ import { changePage } from 'Actions/page';
 import {
 	BANNERS_PLATFORM,
 	DEVICE_TYPE,
-	LFC_SLICE_TYPES,
 	LOG_CATEGORIES,
 	LOG_LEVELS,
 	PAGE_TYPE,
@@ -82,20 +82,20 @@ const CityPageMobile = dynamic(() => import('Containers/mobile/cityPage'), {
 });
 
 const CityPage = (props: any) => {
-	const { prismicLongFormUID } = props;
-	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
+	const { payloadLongFormUID } = props;
+	const { serverPayloadLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { currentCity, lang } = useSelector(state => ({
 		currentCity: getCurrentCity(state),
 		lang: getCurrentLanguageCode(state),
 	}));
 
-	const prismicLongFormContent = useCSRLongform(
-		prismicLongFormUID,
-		serverPrismicLongFormContent,
+	const payloadLongFormContent = useCSRLongform(
+		payloadLongFormUID,
+		serverPayloadLongFormContent,
 	);
 	const componentProps = {
 		...pagePropsWithoutLFC,
-		prismicLongFormContent,
+		payloadLongFormContent,
 	};
 
 	useEffect(() => {
@@ -235,35 +235,34 @@ const loadForDesktop = async (ctx: any) => {
 		store.dispatch(fetchPersonasByCity({ city: currentCityCode })),
 	];
 
-	const prismicLongFormUID = `city-${cityCode}`;
+	const payloadLongFormUID = `city-${cityCode}`;
 	if (isServer && isBot) {
 		pagePromisesList.push(
-			getPrismicSlicesFromApi({
-				uid: prismicLongFormUID,
+			getPayloadLongFormContent({
+				uid: payloadLongFormUID,
+				draft: false,
 				lang,
-				bypassCache,
-				host,
 			}),
 		);
 	}
 
 	const promiseResponsesList = await Promise.all(pagePromisesList);
 
-	const serverPrismicLongFormContent =
-		promiseResponsesList.find(result => !!result?.slices) ?? {};
-	const { slices } = serverPrismicLongFormContent;
+	const serverPayloadLongFormContent =
+		promiseResponsesList.find(result => !!result?.payloadData) ?? {};
 
-	const faqSlices = slices?.length
-		? slices.filter(
-				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
-		  )
-		: [];
+	const { payloadData } = serverPayloadLongFormContent;
+	const payloadBlocks = payloadData?.data?.content?.blocks;
+	const faqBlocks = findBlock({
+		payloadBlocks,
+		targetBlock: 'accordion',
+	});
 
 	return {
 		params: query,
 		cityCode,
-		serverPrismicLongFormContent,
-		prismicLongFormUID,
+		serverPayloadLongFormContent,
+		payloadLongFormUID,
 		helmetFunctions: {
 			title: getTitle({ store, lang, host }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),
@@ -278,8 +277,8 @@ const loadForDesktop = async (ctx: any) => {
 			currentUrl,
 			isNoIndex: noIndex,
 			scripts: [
-				...(faqSlices.length
-					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
+				...(faqBlocks?.length
+					? [getFaqSlicesScriptMeta(faqBlocks)]
 					: []),
 			],
 		},
@@ -388,24 +387,22 @@ const loadForMobile = async (ctx: any) => {
 		pagePromisesList.push(dataLoadingPromise);
 	});
 
-	// === LOAD PRISMIC LONGFORM CONTENT ===
-	let serverPrismicLongFormContent: any = {};
-	const prismicLongFormUID = `city-${cityCode}`;
-	const host = req ? req.headers.host : window.location.host;
+	// === LOAD PAYLOAD LONGFORM CONTENT ===
+	let serverPayloadLongFormContent: any = {};
+	const payloadLongFormUID = `city-${cityCode}`;
 	if (isServer && isBot) {
 		pagePromisesList.push(
-			getPrismicSlicesFromApi({
-				uid: prismicLongFormUID,
+			getPayloadLongFormContent({
+				uid: payloadLongFormUID,
+				draft: false,
 				lang,
-				bypassCache,
-				host,
 			})
 				.then(res => {
-					serverPrismicLongFormContent = res;
+					serverPayloadLongFormContent = res;
 				})
 				.catch(e => {
 					sendCoralogixLog({
-						title: `[City Page] Error fetching Prismic Slices`,
+						title: `[City Page] Error fetching Payload Slices`,
 						severity: LOG_LEVELS.ERROR as any,
 						methodName: 'CityPage.getInitialProps',
 						metaData: e,
@@ -420,18 +417,19 @@ const loadForMobile = async (ctx: any) => {
 	await Promise.all(pagePromisesList);
 
 	// Extract FAQ slices for structured data
-	const { slices } = serverPrismicLongFormContent;
-	const faqSlices =
-		slices?.filter(
-			({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
-		) || [];
+	const { payloadData } = serverPayloadLongFormContent;
+	const payloadBlocks = payloadData?.data?.content?.blocks;
+	const faqBlocks = findBlock({
+		payloadBlocks,
+		targetBlock: 'accordion',
+	});
 
 	// === RETURN PAGE PROPS ===
 	return {
 		params: query,
 		cityCode,
-		serverPrismicLongFormContent,
-		prismicLongFormUID,
+		serverPayloadLongFormContent,
+		payloadLongFormUID,
 		helmetFunctions: {
 			title: getTitle({ store, lang }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),
@@ -445,8 +443,8 @@ const loadForMobile = async (ctx: any) => {
 			currentUrl,
 			isNoIndex: noIndex,
 			scripts: [
-				...(faqSlices.length
-					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
+				...(faqBlocks?.length
+					? [getFaqSlicesScriptMeta(faqBlocks)]
 					: []),
 			],
 		},

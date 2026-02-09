@@ -9,6 +9,7 @@ import withPageError from 'HOC/withPageError';
 import { BrandLoader } from 'Components/common/brandLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
+import { findBlock } from 'Utils/blockUtils';
 import {
 	getCanonicalUrl,
 	getMetaDescription,
@@ -18,8 +19,8 @@ import {
 import { getSanitizedCityName } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
+import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCitiesMap,
@@ -53,7 +54,6 @@ import {
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
 	DEVICE_TYPE,
-	LFC_SLICE_TYPES,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
@@ -76,16 +76,16 @@ const CityPage = (props: any) => {
 		currentCity: getCurrentCity(state),
 		lang: getCurrentLanguageCode(state),
 	}));
-	const { prismicLongFormUID } = props;
-	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
+	const { payloadLongFormUID } = props;
+	const { serverPayloadLongFormContent, ...pagePropsWithoutLFC } = props;
 
-	const prismicLongFormContent = useCSRLongform(
-		prismicLongFormUID,
-		serverPrismicLongFormContent,
+	const payloadLongFormContent = useCSRLongform(
+		payloadLongFormUID,
+		serverPayloadLongFormContent,
 	);
 	const componentProps = {
 		...pagePropsWithoutLFC,
-		prismicLongFormContent,
+		payloadLongFormContent,
 	};
 
 	useEffect(() => {
@@ -245,36 +245,34 @@ CityPage.getInitialProps = async (ctx: any) => {
 		store.dispatch(fetchReviewsByCity({ city: currentCityCode })),
 	];
 
-	const prismicLongFormUID = `city-${cityCode}`;
-	const host = req ? req.headers.host : window.location.host;
+	const payloadLongFormUID = `city-${cityCode}`;
 	if (isServer && isBot) {
 		pagePromisesList.push(
-			getPrismicSlicesFromApi({
-				uid: prismicLongFormUID,
+			getPayloadLongFormContent({
+				uid: payloadLongFormUID,
+				draft: false,
 				lang,
-				bypassCache,
-				host,
 			}),
 		);
 	}
 
 	const promiseResponsesList = await Promise.all(pagePromisesList);
 
-	const serverPrismicLongFormContent =
-		promiseResponsesList.find(result => !!result?.slices) ?? {};
-	const { slices } = serverPrismicLongFormContent;
+	const serverPayloadLongFormContent =
+		promiseResponsesList.find(result => !!result?.payloadData) ?? {};
+	const { payloadData } = serverPayloadLongFormContent;
+	const payloadBlocks = payloadData?.data?.content?.blocks;
 
-	const faqSlices = slices?.length
-		? slices.filter(
-				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
-		  )
-		: [];
+	const faqBlocks = findBlock({
+		payloadBlocks,
+		targetBlock: 'accordion',
+	});
 
 	return {
 		params: query,
 		cityCode,
-		serverPrismicLongFormContent,
-		prismicLongFormUID,
+		serverPayloadLongFormContent,
+		payloadLongFormUID,
 		helmetFunctions: {
 			title: getTitle({ store, lang }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),
@@ -288,8 +286,8 @@ CityPage.getInitialProps = async (ctx: any) => {
 			currentUrl,
 			isNoIndex: noIndex,
 			scripts: [
-				...(faqSlices.length
-					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
+				...(faqBlocks?.length
+					? [getFaqSlicesScriptMeta(faqBlocks)]
 					: []),
 			],
 		},

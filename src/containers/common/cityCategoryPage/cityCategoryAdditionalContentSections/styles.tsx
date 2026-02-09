@@ -5,7 +5,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { sva } from '@headout/pixie/css';
 
 import { BlogsContainer } from 'Components/common/blogsSection/styles';
-import { LongformWrapper } from 'Components/common/longFormContent';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -15,10 +14,6 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-
-	${LongformWrapper} {
-		padding: 3rem 1.5rem 0;
-	}
 
 	${BlogsContainer} {
 		margin-top: 0.5rem;
@@ -42,10 +37,6 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 	@media only screen and (min-width: 768px), print {
 		${BlogsContainer} {
 			margin: 3.875rem 0 0 0;
-		}
-
-		${LongformWrapper} {
-			padding: 3.875rem 0 0;
 		}
 
 		.nearby-cities-carousel-wrapper {

@@ -97,10 +97,11 @@ const CuratedCollectionHeader = dynamic(
 			/* webpackChunkName: 'CuratedCollectionHeader' */ 'Components/common/curatedCollectionHeader'
 		),
 );
-const LongFormContent = dynamic(
+
+const Blocks = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'longFormContent' */ 'Components/common/longFormContent'
+			/* webpackChunkName: 'Blocks' */ 'Components/common/longformBlocks'
 		),
 );
 
@@ -239,7 +240,7 @@ const CitiesPageElements = ({
 	location,
 	lang,
 	helmetFunctions,
-	prismicLongFormContent,
+	payloadLongFormContent,
 	sections,
 	onMountDispatch,
 	pageType,
@@ -268,8 +269,8 @@ const CitiesPageElements = ({
 		});
 	}, [cityCode]);
 
-	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
-		prismicLongFormContent || {};
+	const { payloadData } = payloadLongFormContent || {};
+	const payloadBlocks = payloadData?.data?.content?.blocks;
 
 	const linkTexts = [
 		strings.BREADCRUMB_HOME,
@@ -557,13 +558,8 @@ const CitiesPageElements = ({
 					</LazyComponent>
 				</div>
 
-				<Conditional if={slices}>
-					<LongFormContent
-						slices={slices}
-						lfcSuffixOverride={lfcSuffixOverride}
-						entityDisplayName={cityDisplayName}
-						wrapInFAQSchema={wrapInFAQSchema}
-					/>
+				<Conditional if={payloadBlocks?.length}>
+					<Blocks blocks={payloadBlocks} />
 				</Conditional>
 
 				<Conditional if={lang === 'en'}>

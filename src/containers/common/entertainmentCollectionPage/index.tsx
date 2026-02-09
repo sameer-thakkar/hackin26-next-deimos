@@ -101,7 +101,7 @@ const EntertainmentCollectionPage = (
 		lang,
 		onOverrideLazyload,
 		id: collectionId,
-		prismicLongFormContent,
+		payloadLongFormContent,
 	} = props;
 
 	const city = useSelector(getCurrentCity);
@@ -324,7 +324,7 @@ const EntertainmentCollectionPage = (
 				<CollectionBelowFoldSectionsDesktop
 					collectionId={collectionId}
 					lang={lang}
-					prismicLongFormContent={prismicLongFormContent}
+					payloadLongFormContent={payloadLongFormContent}
 					consumer='entertainmentCollection'
 				/>
 			</Conditional>
@@ -332,7 +332,7 @@ const EntertainmentCollectionPage = (
 				<CollectionBelowFoldSectionsMobile
 					collectionId={collectionId}
 					lang={lang}
-					prismicLongFormContent={prismicLongFormContent}
+					payloadLongFormContent={payloadLongFormContent}
 					consumer='entertainmentCollection'
 				/>
 			</Conditional>
