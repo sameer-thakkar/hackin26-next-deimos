@@ -159,7 +159,7 @@ const TermsOfUsePage = ({
 			text={linkText}
 			href={linkUrl}
 			size='regular'
-			linkType='linkblue'
+			linkType='candy'
 			heavy
 		/>
 	</PageWrapper>

@@ -2736,10 +2736,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 								text: 'Headout is waakzaam en toegewijd aan de bescherming en het beheer van uw Persoonsgegevens. Om die reden heeft Headout dit Privacybeleid opgesteld, met als doel de bescherming van uw Persoonsgegevens.',
 							},
 							{
-								text: 'Dit beleid beschrijft onder andere de procedures van Headout voor het verzamelen, verwerken, openbaar maken en beschermen van uw persoonlijke gegevens wanneer u i.) als gebruiker onze website www.headout.com of de mobiele applicatie (“Platform”) bezoekt, of ii.) als Supply Partner https://hub.headout.com/ (“Headout Hub”) bezoekt, of iii.) als Affiliate Partner https://partner.headout.com/affiliate/ (“Headout Partner Platform”) bezoekt, of iv.) als Creator Partner onze creatorsite (“Creator Platform”) bezoekt [Platform, Supply Partner Platform, Affiliate Partner Platform en Creator Platform worden gezamenlijk aangeduid als “Headout Platform”]. Dit Privacybeleid is ook bedoeld om u te informeren over uw privacyrechten. In het kader van dit beleid hebben wij ook aangegeven hoe u contact met ons kunt opnemen indien u vragen of twijfels heeft.',
+								text: 'Dit beleid beschrijft onder andere de procedures van Headout voor het verzamelen, verwerken, openbaar maken en beschermen van uw persoonlijke gegevens wanneer u i.) als gebruiker onze website www.headout.com of de mobiele applicatie ("Platform") bezoekt, of ii.) als Supply Partner https://hub.headout.com/ ("Headout Hub") bezoekt, of iii.) als Affiliate Partner https://partner.headout.com/affiliate/ ("Headout Partner Platform") bezoekt, of iv.) als Creator Partner onze creatorsite ("Creator Platform") bezoekt [Platform, Supply Partner Platform, Affiliate Partner Platform en Creator Platform worden gezamenlijk aangeduid als "Headout Platform"]. Dit Privacybeleid is ook bedoeld om u te informeren over uw privacyrechten. In het kader van dit beleid hebben wij ook aangegeven hoe u contact met ons kunt opnemen indien u vragen of twijfels heeft.',
 							},
 							{
-								text: 'Houd er rekening mee dat wij uw Persoonsgegevens onder andere gebruiken om u te voorzien van de dienst(en) die beschikbaar zijn op het Headout-platform op de best mogelijke manier, om het algemene gebruik van het >Headout-platform te verbeteren en om andere verwerkingsactiviteiten uit te voeren die in dit Privacybeleid worden beschreven.',
+								text: 'Houd er rekening mee dat wij uw Persoonsgegevens onder andere gebruiken om u te voorzien van de dienst(en) die beschikbaar zijn op het Headout-platform op de best mogelijke manier, om het algemene gebruik van het Headout-platform te verbeteren en om andere verwerkingsactiviteiten uit te voeren die in dit Privacybeleid worden beschreven.',
 							},
 							{
 								text: 'Dit Privacybeleid is niet van toepassing op websites/apps van derden die gekoppeld kunnen zijn aan het Headout-platform. Gebruikers worden verzocht om het privacybeleid van de respectievelijke websites/apps van derden te raadplegen om te begrijpen hoe hun Persoonsgegevens worden verzameld en verwerkt door dergelijke websites/apps.',
@@ -2751,7 +2751,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
-
 			{
 				title: 'Hoe bent u gebonden aan de voorwaarden van dit Privacybeleid?',
 				content: [
@@ -2759,13 +2758,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 						type: 'list',
 						items: [
 							{
-								text: 'Door gebruik te maken of toegang te verkrijgen tot het Headout-platform, gaat u akkoord met de verzameling en het gebruik/verwerking van Persoonsgegevens in overeenstemming met dit Privacybeleid.  Deze verzameling van gegevens is noodzakelijk om de diensten op het Headout-platform aan te kunnen bieden. Neem bij twijfel contact met ons op via privacy@headout.com.',
+								text: 'Door gebruik te maken of toegang te verkrijgen tot het Headout-platform, gaat u akkoord met de verzameling en het gebruik/verwerking van Persoonsgegevens in overeenstemming met dit Privacybeleid. Deze verzameling van gegevens is noodzakelijk om de diensten op het Headout-platform aan te kunnen bieden. Neem bij twijfel contact met ons op via privacy@headout.com.',
 							},
 						],
 					},
 				],
 			},
-
 			{
 				title: 'Voorwaarden waarnaar wordt verwezen in Privacybeleid',
 				content: [
@@ -2784,7 +2782,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 								text: 'Account betekent een uniek account dat voor uw is aangemaakt op het Headout-platform om toegang te krijgen tot onze service of delen van onze service.',
 							},
 							{
-								text: 'Bedrijf (in deze overeenkomst aangeduid als “Headout”, “het bedrijf”, “wij”, “ons” of “onze”) verwijst naar Headout. Inc, filialen, dochterondernemingen en/of andere rechtspersonen met betrekking tot Headout.',
+								text: 'Bedrijf (in deze overeenkomst aangeduid als "Headout", "het bedrijf", "wij", "ons" of "onze") verwijst naar Headout. Inc, filialen, dochterondernemingen en/of andere rechtspersonen met betrekking tot Headout.',
 							},
 							{
 								text: 'Cookies zijn kleine bestanden die door het Headout-platform op uw computer, mobiele apparaat of een ander apparaat worden geplaatst en die onder andere de details van uw browsergeschiedenis bevatten.',
@@ -2793,7 +2791,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 								text: 'Apparaat betekent elk apparaat dat kan worden gebruikt om toegang te krijgen tot het Headout-platform, zoals een computer, een mobiele telefoon of een digitale tablet.',
 							},
 							{
-								text: 'Persoonsgegevens omvat alle informatie die betrekking heeft op u en die helpt bij uw identificatie. Persoonsgegevensworden door u gedeeld terwijl u gebruikmaakt van diensten die beschikbaar zijn op het Headout-platform. Headout verzamelt deze gegevens van u om u diensten te kunnen aanbieden die beschikbaar zijn op het Headout-platform en om aan verschillende wettelijke verplichtingen te voldoen. Zie punt 5 (Wat voor soort persoonsgegevens worden er verzameld door Headout?) voor gedetailleerde informatie.',
+								text: 'Persoonsgegevens omvat alle informatie die betrekking heeft op u en die helpt bij uw identificatie. Persoonsgegevens worden door u gedeeld terwijl u gebruikmaakt van diensten die beschikbaar zijn op het Headout-platform. Headout verzamelt deze gegevens van u om u diensten te kunnen aanbieden die beschikbaar zijn op het Headout-platform en om aan verschillende wettelijke verplichtingen te voldoen. Zie punt 5 (Wat voor soort persoonsgegevens worden er verzameld door Headout?) voor gedetailleerde informatie.',
 							},
 							{
 								text: 'Privacybeleid/Beleid betekent en omvat dit document en wijzigingen die in de toekomst in dit document kunnen worden aangebracht. Dit omvat ook elk ander document dat Headout in de toekomst rond dit beleid kan opstellen.',
@@ -2810,7 +2808,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 							{
 								text: 'Gebruiker verwijst naar elke persoon die een bezoek brengt aan/interesse toont in/gebruikmaakt van een dienst die beschikbaarheid heeft op het platform.',
 							},
-							{ text: 'Website verwijst naar www.headout.com' },
+							{
+								text: 'Website verwijst naar www.headout.com',
+							},
 							{
 								text: 'U/uw betekent de Gebruiker, Service Provider en Creator Partner',
 							},
@@ -2818,7 +2818,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
-
 			{
 				title: 'Waarom verzamelt Headout uw Persoonsgegevens?',
 				content: [
@@ -2832,97 +2831,93 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
-
 			{
 				title: 'Wat voor soort gegevens worden er verzameld door Headout?',
 				content: [
 					{
 						type: 'list',
 						items: [
-							{ text: 'Persoonsgegevens:' },
 							{
-								text: 'De Persoonsgegevens die wij over u verzamelen zijn afhankelijk van verschillende variabelen, inclusief maar niet beperkt tot de context van uw interacties met ons, de producten, diensten en functies die u gebruikt, uw locatie en de toepasselijke wetgeving. De Persoonlijke Gegevens die door ons worden verzameld, kunnen in twee categorieën worden onderverdeeld, namelijk Niet-identificeerbare persoonlijke informatie en persoonlijk identificeerbare informatie.',
+								text: 'Persoonsgegevens:',
+								subItems: [
+									{
+										text: 'De Persoonsgegevens die wij over u verzamelen zijn afhankelijk van verschillende variabelen, inclusief maar niet beperkt tot de context van uw interacties met ons, de producten, diensten en functies die u gebruikt, uw locatie en de toepasselijke wetgeving. De Persoonlijke Gegevens die door ons worden verzameld, kunnen in twee categorieën worden onderverdeeld, namelijk Niet-identificeerbare persoonlijke informatie en persoonlijk identificeerbare informatie.',
+									},
+									{
+										text: '"Niet-identificeerbare Persoonsgegevens" omvat informatie die niet kan worden gebruikt om u of een persoon in het bijzonder te identificeren. Deze gegevens kunnen ook anoniem zijn. Deze gegevens omvatten, maar zijn niet beperkt tot, geaggregeerde gegevens over het gebruik van diensten beschikbaar op het Platform, gemaskeerde IP-adressen, enz. "Persoonlijk identificeerbare gegevens" is informatie die voor u persoonlijk identificeerbaar is en die gebruikt kan worden om uw identiteit te onderscheiden of te achterhalen. Deze informatie wordt ook door ons verzameld om u toegang te verlenen tot bepaalde functies van het Headout-platform. Deze informatie omvat, maar is niet beperkt tot, gegevens zoals uw naam, burgerservicenummer, geboortedatum en -plaats, telefoonnummer, adres, e-mailadres, betalings-/kaartgegevens, enz.',
+									},
+								],
 							},
 							{
-								text: '"Niet-identificeerbare Persoonsgegevens" omvat informatie die niet kan worden gebruikt om u of een persoon in het bijzonder te identificeren. Deze gegevens kunnen ook anoniem zijn. Deze gegevens omvatten, maar zijn niet beperkt tot, geaggregeerde gegevens over het gebruik van diensten beschikbaar op het Platform, gemaskeerde IP-adressen, enz. "Persoonlijk identificeerbare gegevens" is informatie die voor u persoonlijk identificeerbaar is en die gebruikt kan worden om uw identiteit te onderscheiden of te achterhalen. Deze informatie wordt ook door ons verzameld om u toegang te verlenen tot bepaalde functies van het Headout-platform. Deze informatie omvat, maar is niet beperkt tot, gegevens zoals uw naam, burgerservicenummer, geboortedatum en -plaats, telefoonnummer, adres, e-mailadres, betalings-/kaartgegevens, enz.',
-							},
-							{ text: 'Geautomatiseerde informatie:' },
-							{
-								text: 'Wanneer u toegang krijgt tot het Headout-platform worden sommige van uw gegevens automatisch vastgelegd. Deze geautomatiseerde gegevens die wij verzamelen valt onder de categorie niet-identificeerbare Persoonsgegevens. Hieronder volgen de algemene soorten informatie die automatisch worden vastgelegd:',
-							},
-							{
-								text: 'Apparaatinformatie zoals de browser die gebruikt wordt voor toegang tot het Headout-platform, het apparaat dat gebruikt wordt voor toegang tot het Headout-platform, het besturingssysteem, het versienummer van de applicatie, enz.',
-							},
-							{
-								text: 'IP-informatie wordt ook vastgelegd wanneer u het Headout-platform bezoekt.',
-							},
-							{
-								text: 'Gedragsinformatie, d.w.z. d.w.z. hoe u het Headout-platform bezoekt, welke verschillende secties van het Headout-platform u bezoekt, de duur van uw toegang, enz.',
-							},
-							{
-								text: 'De datum en tijd waarop u toegang verkrijgt tot het Headout-platform.',
-							},
-							{
-								text: 'Alle bovengenoemde automatisch vastgelegde informatie wordt voor de volgende doeleinden gebruikt:',
-							},
-							{
-								text: 'Om de beveiliging van onze IT-systemen te waarborgen, bijvoorbeeld om ons te verdedigen tegen specifieke aanvallen op onze systemen en om aanvalspatronen te herkennen;',
+								text: 'Geautomatiseerde informatie:',
+								subItems: [
+									{
+										text: 'Wanneer u toegang krijgt tot het Headout-platform worden sommige van uw gegevens automatisch vastgelegd. Deze geautomatiseerde gegevens die wij verzamelen valt onder de categorie niet-identificeerbare Persoonsgegevens. Hieronder volgen de algemene soorten informatie die automatisch worden vastgelegd:',
+										bulletPoints: [
+											'Apparaatinformatie zoals de browser die gebruikt wordt voor toegang tot het Headout-platform, het apparaat dat gebruikt wordt voor toegang tot het Headout-platform, het besturingssysteem, het versienummer van de applicatie, enz.',
+											'IP-informatie wordt ook vastgelegd wanneer u het Headout-platform bezoekt.',
+											'Gedragsinformatie, d.w.z. hoe u het Headout-platform bezoekt, welke verschillende secties van het Headout-platform u bezoekt, de duur van uw toegang, enz.',
+											'De datum en tijd waarop u toegang verkrijgt tot het Headout-platform.',
+										],
+									},
+									{
+										text: 'Alle bovengenoemde automatisch vastgelegde informatie wordt voor de volgende doeleinden gebruikt:',
+										bulletPoints: [
+											'Om de beveiliging van onze IT-systemen te waarborgen, bijvoorbeeld om ons te verdedigen tegen specifieke aanvallen op onze systemen en om aanvalspatronen te herkennen;',
+											'Om de belasting te verdelen, d.w.z. om de toegang tot het Headout-platform over verschillende apparaten te verdelen en om u de snelste laadtijden te kunnen bieden;',
+											'Om inzicht te krijgen in uw demografische gegevens, interesses en gedrag, zodat we u de beste diensten kunnen leveren;',
+											'In het geval van specifieke aanwijzingen van strafbare feiten, om strafrechtelijke vervolging mogelijk te maken, schade te voorkomen of wettelijke straffen op te leggen.',
+										],
+									},
+								],
 							},
 							{
-								text: 'Om de belasting te verdelen, d.w.z. om de toegang tot het Headout-platform over verschillende apparaten te verdelen en om u de snelste laadtijden te kunnen bieden;',
+								text: 'Apparaatrechten:',
+								subItems: [
+									{
+										text: 'Naast de hierboven beschreven informatie kunnen bepaalde functies van het Headout-platform toegang vereisen tot specifieke functionaliteiten van Uw Apparaat. Deze opties zijn optioneel en zijn alleen toegankelijk met Uw uitdrukkelijke toestemming. U kunt dergelijke machtigingen op elk gewenst moment beheren of intrekken via de instellingen van Uw apparaat.',
+									},
+									{
+										text: 'Microfoon (inclusief audio-opname)- Toegang tot de microfoon (inclusief audio-opnamefunctionaliteit) is uitsluitend vereist om interactieve audiogidservaringen mogelijk te maken, spraakgestuurde navigatie of assistentie te bieden; en audio op te nemen als een dergelijke opname nodig is voor het leveren of verbeteren van de betreffende dienst. Als er audio wordt opgenomen, worden deze opnames opgeslagen en verwerkt om de gevraagde dienst te kunnen leveren.',
+									},
+									{
+										text: "Camera, Fotogalerij/Media- Toegang tot uw camera is uitsluitend nodig om U in staat te stellen inhoud met betrekking tot een ervaring te delen, waar een dergelijke functionaliteit wordt aangeboden op het Headout-platform of om augmented reality of andere visuele-inhoudsfuncties te ondersteunen, om Uw ervaring te verbeteren of de gevraagde dienst te vervullen. Dergelijke beelden of video's worden alleen verwerkt om de gevraagde functies te bieden en/of te verbeteren Headout Diensten.",
+									},
+									{
+										text: 'Locatie- We kunnen precieze of geschatte locatiegegevens verzamelen om: (a) U relevante beschikbare ervaringen, diensten of evenementen te tonen in de buurt van Uw huidige locatie; (b) locatiegebaseerde audio- en informatiefuncties mogelijk maken; (c) Uw algemene ervaring verbeteren en (d) Headout Diensten verbeteren.',
+									},
+								],
 							},
 							{
-								text: 'Om inzicht te krijgen in uw demografische gegevens, interesses en gedrag, zodat we u de beste diensten kunnen leveren;',
-							},
-							{
-								text: 'In het geval van specifieke aanwijzingen van strafbare feiten, om strafrechtelijke vervolging mogelijk te maken, schade te voorkomen of wettelijke straffen op te leggen;',
-							},
-							{ text: 'Apparaatrechten:' },
-							{
-								text: 'Naast de hierboven beschreven informatie kunnen bepaalde functies van het Headout-platform toegang vereisen tot specifieke functionaliteiten van Uw Apparaat. Deze opties zijn optioneel en zijn alleen toegankelijk met Uw uitdrukkelijke toestemming. U kunt dergelijke machtigingen op elk gewenst moment beheren of intrekken via de instellingen van Uw apparaat.',
-							},
-							{
-								text: 'Microfoon (inclusief audio-opname)- Toegang tot de microfoon (inclusief audio-opnamefunctionaliteit) is uitsluitend vereist om interactieve audiogidservaringen mogelijk te maken, spraakgestuurde navigatie of assistentie te bieden; en audio op te nemen als een dergelijke opname nodig is voor het leveren of verbeteren van de betreffende dienst. Als er audio wordt opgenomen, worden deze opnames opgeslagen en verwerkt om de gevraagde dienst te kunnen leveren.',
-							},
-							{
-								text: "Camera, Fotogalerij/Media- Toegang tot uw camera is uitsluitend nodig om U in staat te stellen inhoud met betrekking tot een ervaring te delen, waar een dergelijke functionaliteit wordt aangeboden op het Headout-platform of om augmented reality of andere visuele-inhoudsfuncties te ondersteunen, om Uw ervaring te verbeteren of de gevraagde dienst te vervullen. Dergelijke beelden of video's worden alleen verwerkt om de gevraagde functies te bieden en / of te verbeteren Headout Diensten.",
-							},
-							{
-								text: 'Locatie- We kunnen precieze of geschatte locatiegegevens verzamelen om: (a) U relevante beschikbare ervaringen, diensten of evenementen te tonen in de buurt van Uw huidige locatie; (b) locatiegebaseerde audio- en informatiefuncties mogelijk maken; (c) Uw algemene ervaring verbeteren en (d) Headout Diensten verbeteren.',
-							},
-							{ text: 'Cookies:' },
-							{
-								text: 'Daarnaast gebruiken wij ook verschillende soorten cookies om uw gebruik van het Headout-platform bij te houden en bepaalde informatie op te slaan die ons verder helpt om u meer gepersonaliseerde diensten te verlenen. Er zijn bepaalde cookies die op uw apparaat geplaatst kunnen worden vanwege uw gebruik van diensten die beschikbaar zijn op het Headout-platform.',
-							},
-							{
-								text: 'In grote lijnen gebruiken we twee verschillende soorten technologieën onder deze noemer, namelijk:',
-							},
-							{
-								text: 'Cookies of Browser Cookies. Dit is een klein bestand dat automatisch op uw apparaat wordt geplaatst wanneer u toegang verkrijgt tot het Headout-platform. Uw kunt uw browser de opdracht geven om alle cookies te weigeren of om aan te geven wanneer een cookie moet worden opgeslagen. In het geval dat u onze cookies niet accepteert, is het mogelijk dat u sommige delen van het Headout-platform niet kunt gebruiken.',
-							},
-							{
-								text: 'Webbakens. Ook wel clear gifs, pixel tags en single-pixel gifs genoemd, die worden bijgevoegd in verschillende secties van het Headout-platform en onze e-mails waarmee wij de activiteiten van Gebruikers kunnen controleren en begrijpen.',
-							},
-							{
-								text: 'Deze cookies die op uw apparaat worden opgeslagen kunnen "permanente" of "sessiecookies" zijn. Permanente cookies blijven op uw apparaat staan, zelfs wanneer u offline gaat, terwijl sessiecookies automatisch worden verwijderd zodra u uw webbrowser afsluit.',
-							},
-							{
-								text: 'We gebruiken zowel sessiecookies als permanente cookies voor de hieronder beschreven doeleinden:',
-							},
-							{
-								text: 'Noodzakelijke/essentiële cookies Type: Sessiecookies Doel: deze cookies zijn essentieel om toegang te verkrijgen tot verschillende onderdelen van het Headout-platform. Indien deze niet worden toegestaan, is het mogelijk dat u geen toegang krijgt tot de diensten die beschikbaarheid hebben op het Headout-platform. Deze cookies helpen ons verder om uw identiteit te verifiëren en frauduleuze activiteiten op het Headout-platform te voorkomen.',
-							},
-							{
-								text: 'Cookiesbeleid / Kennisgeving Acceptatie Cookies Type: Persistente cookies Doel: deze cookies identificeren of je het gebruik van cookies hebt geaccepteerd.',
-							},
-							{
-								text: 'Functionele cookies Type: Permanente cookies Doel: deze cookies stellen ons in staat om keuzes te onthouden die u maakt wanneer u het Headout-platform gebruikt, zoals uw inloggegevens of taalvoorkeur. Het grotere doel van deze cookies is om u een meer gepersonaliseerde ervaring te bieden telkens wanneer u het Headout-platform gebruikt.',
+								text: 'Cookies:',
+								subItems: [
+									{
+										text: 'Daarnaast gebruiken wij ook verschillende soorten cookies om uw gebruik van het Headout-platform bij te houden en bepaalde informatie op te slaan die ons verder helpt om u meer gepersonaliseerde diensten te verlenen. Er zijn bepaalde cookies die op uw apparaat geplaatst kunnen worden vanwege uw gebruik van diensten die beschikbaar zijn op het Headout-platform.',
+									},
+									{
+										text: 'In grote lijnen gebruiken we twee verschillende soorten technologieën onder deze noemer, namelijk:',
+										bulletPoints: [
+											'Cookies of Browser Cookies. Dit is een klein bestand dat automatisch op uw apparaat wordt geplaatst wanneer u toegang verkrijgt tot het Headout-platform. Uw kunt uw browser de opdracht geven om alle cookies te weigeren of om aan te geven wanneer een cookie moet worden opgeslagen. In het geval dat u onze cookies niet accepteert, is het mogelijk dat u sommige delen van het Headout-platform niet kunt gebruiken.',
+											'Webbakens. Ook wel clear gifs, pixel tags en single-pixel gifs genoemd, die worden bijgevoegd in verschillende secties van het Headout-platform en onze e-mails waarmee wij de activiteiten van Gebruikers kunnen controleren en begrijpen.',
+										],
+									},
+									{
+										text: 'Deze cookies die op uw apparaat worden opgeslagen kunnen "permanente" of "sessiecookies" zijn. Permanente cookies blijven op uw apparaat staan, zelfs wanneer u offline gaat, terwijl sessiecookies automatisch worden verwijderd zodra u uw webbrowser afsluit.',
+									},
+									{
+										text: 'We gebruiken zowel sessiecookies als permanente cookies voor de hieronder beschreven doeleinden:',
+										bulletPoints: [
+											'Noodzakelijke/essentiële cookies Type: Sessiecookies Doel: deze cookies zijn essentieel om toegang te verkrijgen tot verschillende onderdelen van het Headout-platform. Indien deze niet worden toegestaan, is het mogelijk dat u geen toegang krijgt tot de diensten die beschikbaarheid hebben op het Headout-platform. Deze cookies helpen ons verder om uw identiteit te verifiëren en frauduleuze activiteiten op het Headout-platform te voorkomen.',
+											'Cookiesbeleid / Kennisgeving Acceptatie Cookies Type: Persistente cookies Doel: deze cookies identificeren of je het gebruik van cookies hebt geaccepteerd.',
+											'Functionele cookies Type: Permanente cookies Doel: deze cookies stellen ons in staat om keuzes te onthouden die u maakt wanneer u het Headout-platform gebruikt, zoals uw inloggegevens of taalvoorkeur. Het grotere doel van deze cookies is om u een meer gepersonaliseerde ervaring te bieden telkens wanneer u het Headout-platform gebruikt.',
+										],
+									},
+								],
 							},
 						],
 					},
 				],
 			},
-
 			{
 				title: 'Waarvoor gebruiken wij uw Persoonsgegevens en met wie delen wij deze informatie?',
 				content: [
@@ -2934,88 +2929,79 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 							},
 							{
 								text: 'De Persoonsgegevens die van u worden verzameld, worden op de volgende manier gebruikt:',
-							},
-							{
-								text: 'Voor boekingdoeleinden: wij gebruiken uw persoonlijke gegevens, waaronder mogelijk uw naam en die van uw medereizigers, e-mail, betalingsgegevens enz., om ervoor te zorgen dat alle boekingen die op het Headout-platform worden gemaakt, naar tevredenheid worden afgerond en uitgevoerd.',
-							},
-							{
-								text: "Voor marketingdoeleinden: wij voeren marketing- en promotiecampagnes samen met de dienstverleners en/of andere derde partijen en kunnen persoonlijke gegevens gebruiken, waaronder naam, e-mail, contactgegevens, enzovoort, om ervoor te zorgen dat de vereiste voordelen worden doorgegeven aan gebruikers in het kader van dergelijke marketing- en promotiecampagnes. Daarnaast kunnen Gebruikers ook e-mails/berichten ontvangen over marketingcampagnes, nieuwsbrieven, beloningsprogramma's en exclusieve promoties met speciale aanbiedingen. In dit gedeelte zullen wij de door de Content Creator ingediende inhoud ook gebruiken voor het uitvoeren van promotionele activiteiten voor Headout. U kunt zich op elk moment afmelden voor marketingcommunicatie door gebruik te maken van de link ‘afmelden’ in de e-mail.",
-							},
-							{
-								text: 'Klantenservice: Headout maakt ook gebruik van de informatie die door de dienstverleners wordt verstrekt (waaronder mogelijk persoonsgegevens) om diverse ondersteunende diensten te verlenen. Dit kan omvatten, maar is niet beperkt tot, het reageren op verzoeken, vragen of zorgen van Service Providers of Gebruikers.',
-							},
-							{
-								text: 'Registratie en administratieve doeleinden: Headout gebruikt ook contactgegevens, en financiële gegevens om de commerciële overeenkomst met de Service Provider effectief te beheren. Alle informatie, inclusief de naam en het adres van een Service Provider, zal worden gebruikt in overeenstemming met dit Beleid en de overeenkomst die met de Service Provider is aangegaan.',
-							},
-							{
-								text: 'Om andere redenen: we kunnen uw Persoonsgegevens ook om verschillende andere redenen gebruiken, waaronder, maar niet beperkt tot:',
-							},
-							{
-								text: 'Het leveren, onderhouden en verbeteren van onze diensten;',
-							},
-							{
-								text: 'Uw ervaring te personaliseren of te verbeteren;',
-							},
-							{
-								text: 'Communiceren met u voor verschillende doeleinden, met inbegrip van maar niet beperkt tot u op de hoogte houden van eventuele updates met betrekking tot de diensten die worden aangeboden op het Headout-platform;',
-							},
-							{
-								text: 'Alle wijzigingen die op het Headout-platform worden aangebracht;',
-							},
-							{ text: 'Voor klantenservice-doeleinden;' },
-							{
-								text: 'Voor het zoeken naar beoordelingen van diensten;',
-							},
-							{ text: 'Voor enquêtedoeleinden;' },
-							{ text: 'Voor bankdoeleinden;' },
-							{
-								text: 'Voor enig ander doel om u de beste diensten te leveren.',
+								subItems: [
+									{
+										text: 'Voor boekingdoeleinden: wij gebruiken uw persoonlijke gegevens, waaronder mogelijk uw naam en die van uw medereizigers, e-mail, betalingsgegevens enz., om ervoor te zorgen dat alle boekingen die op het Headout-platform worden gemaakt, naar tevredenheid worden afgerond en uitgevoerd.',
+									},
+									{
+										text: "Voor marketingdoeleinden: wij voeren marketing- en promotiecampagnes samen met de dienstverleners en/of andere derde partijen en kunnen persoonlijke gegevens gebruiken, waaronder naam, e-mail, contactgegevens, enzovoort, om ervoor te zorgen dat de vereiste voordelen worden doorgegeven aan gebruikers in het kader van dergelijke marketing- en promotiecampagnes. Daarnaast kunnen Gebruikers ook e-mails/berichten ontvangen over marketingcampagnes, nieuwsbrieven, beloningsprogramma's en exclusieve promoties met speciale aanbiedingen. In dit gedeelte zullen wij de door de Content Creator ingediende inhoud ook gebruiken voor het uitvoeren van promotionele activiteiten voor Headout. U kunt zich op elk moment afmelden voor marketingcommunicatie door gebruik te maken van de link 'afmelden' in de e-mail.",
+									},
+									{
+										text: 'Klantenservice: Headout maakt ook gebruik van de informatie die door de dienstverleners wordt verstrekt (waaronder mogelijk persoonsgegevens) om diverse ondersteunende diensten te verlenen. Dit kan omvatten, maar is niet beperkt tot, het reageren op verzoeken, vragen of zorgen van Service Providers of Gebruikers.',
+									},
+									{
+										text: 'Registratie en administratieve doeleinden: Headout gebruikt ook contactgegevens, en financiële gegevens om de commerciële overeenkomst met de Service Provider effectief te beheren. Alle informatie, inclusief de naam en het adres van een Service Provider, zal worden gebruikt in overeenstemming met dit Beleid en de overeenkomst die met de Service Provider is aangegaan.',
+									},
+									{
+										text: 'Om andere redenen: we kunnen uw Persoonsgegevens ook om verschillende andere redenen gebruiken, waaronder, maar niet beperkt tot:',
+										bulletPoints: [
+											'Het leveren, onderhouden en verbeteren van onze diensten;',
+											'Uw ervaring te personaliseren of te verbeteren;',
+											'Communiceren met u voor verschillende doeleinden, met inbegrip van maar niet beperkt tot u op de hoogte houden van eventuele updates met betrekking tot de diensten die worden aangeboden op het Headout-platform;',
+											'Alle wijzigingen die op het Headout-platform worden aangebracht;',
+											'Voor klantenservice-doeleinden;',
+											'Voor het zoeken naar beoordelingen van diensten;',
+											'Voor enquêtedoeleinden;',
+											'Voor bankdoeleinden;',
+											'Voor enig ander doel om u de beste diensten te leveren.',
+										],
+									},
+								],
 							},
 							{
 								text: 'Wij delen uw gegevens met verschillende derde partijen, waaronder partijen in derde landen buiten de Verenigde Staten van Amerika, voor doeleinden zoals hieronder vermeld:',
+								subItems: [
+									{
+										text: 'Met Service Providers: Wij kunnen Persoonsgegevens van Gebruikers delen met Service Providers om Gebruikers bepaalde producten, diensten of promoties aan te bieden.',
+									},
+									{
+										text: 'Met Third Party Vendors: Wij kunnen uw Persoonsgegevens delen met Third Party Vendors om het gebruik van onze dienst te controleren en te analyseren, om contact met u op te nemen of om de juiste actie te ondernemen die nodig is om u onze diensten te leveren.',
+									},
+									{
+										text: 'Met gelieerde bedrijven: Wij kunnen Je Persoonsgegevens delen met aan ons gelieerde bedrijven, in welk geval Wij van die bedrijven zullen eisen dat zij dit Privacybeleid naleven. Gelieerde ondernemingen omvatten ons moederbedrijf en alle andere dochterondernemingen, joint venture-partners of andere ondernemingen waarover wij zeggenschap hebben of waarover wij gezamenlijk zeggenschap hebben. Ter referentie, de lijst van onze dochterondernemingen waarmee we uw Persoonsgegevens kunnen delen als onderdeel van onze activiteiten zijn:',
+										bulletPoints: [
+											'Tourlandish Online Ventures Private Limited',
+											'Headout Europe GmbH',
+											'Headout Events Tickets LLC',
+											'Headout UK Limited',
+										],
+									},
+									{
+										text: 'Met betalingspartners: voor het afsluiten van de diensten aangeboden via het Headout-platform wordt u gevraagd om een betaling te doen of uw financiële gegevens met ons te delen, zoals bankrekening-/kaartgegevens. Wij verwerken de relevante Persoonsgegevens die nodig zijn in elk geval afhankelijk van de diensten die worden gebruikt op het Headout-platform. Evenzo worden sommige van uw Persoonsgegevens verwerkt door partijen die helpen bij het verwerken van de betaling, inclusief maar niet beperkt tot betalingsgateways, bankpartners of andere derden die bij een dergelijk proces betrokken kunnen zijn.',
+									},
+									{
+										text: 'Met een bedrijf: Wij kunnen Je Persoonlijke Gegevens delen met of transfereren naar een bedrijf in verband met, of tijdens onderhandelingen over, een fusie, verkoop van bedrijfsactiva, financiering of overname van ons bedrijf of een deel daarvan aan een ander bedrijf.',
+									},
+									{
+										text: "Met andere Gebruikers: wanneer de Gebruiker Persoonsgegevens deelt of anderszins in het openbaar communiceert met andere Gebruikers op het Platform of andere platforms van derden/social media, kan dergelijke informatie door alle Gebruikers worden bekeken en publiekelijk worden verspreid. Indien de gebruiker communiceert met andere gebruikers of zich registreert via platforms van derden/sociale media, kunnen de contacten van de gebruiker op de platforms van derden/sociale media de naam, het Profiel, de foto's en de beschrijving van de activiteiten van de gebruiker zien.",
+									},
+									{
+										text: "Afgezien van de scenario's die hierboven worden opgesomd, kunnen uw Persoonsgegevens indien nodig verder openbaar worden gemaakt:",
+										bulletPoints: [
+											'Door de wet, door een gerechtelijk bevel, door een handhavingsinstantie of in verband met wettelijke doeleinden;',
+											'Voor audit- en nalevingsdoeleinden;',
+											'Voor elk ander doel dat in het grotere belang is van u als Gebruiker.',
+										],
+									},
+								],
 							},
 							{
-								text: 'Met Service Providers: Wij kunnen Persoonsgegevens van Gebruikers delen met Service Providers om Gebruikers bepaalde producten, diensten of promoties aan te bieden.',
-							},
-							{
-								text: 'Met Third Party Vendors: Wij kunnen uw Persoonsgegevens delen met Third Party Vendors om het gebruik van onze dienst te controleren en te analyseren, om contact met u op te nemen of om de juiste actie te ondernemen die nodig is om u onze diensten te leveren.',
-							},
-							{
-								text: 'Met gelieerde bedrijven: Wij kunnen Je Persoonsgegevens delen met aan ons gelieerde bedrijven, in welk geval Wij van die bedrijven zullen eisen dat zij dit Privacybeleid naleven. Gelieerde ondernemingen omvatten ons moederbedrijf en alle andere dochterondernemingen, joint venture-partners of andere ondernemingen waarover wij zeggenschap hebben of waarover wij gezamenlijk zeggenschap hebben. Ter referentie, de lijst van onze dochterondernemingen waarmee we uw Persoonsgegevens kunnen delen als onderdeel van onze activiteiten zijn:',
-							},
-							{
-								text: 'Tourlandish Online Ventures Private Limited',
-							},
-							{ text: 'Headout Europe GmbH' },
-							{ text: 'Headout Events Tickets LLC' },
-							{ text: 'Headout UK Limited' },
-							{
-								text: 'Met betalingspartners: voor het afsluiten van de diensten aangeboden via het Headout-platform wordt u gevraagd om een betaling te doen of uw financiële gegevens met ons te delen, zoals bankrekening-/kaartgegevens.  Wij verwerken de relevante Persoonsgegevens die nodig zijn in elk geval afhankelijk van de diensten die worden gebruikt op het Headout-platform. Evenzo worden sommige van uw Persoonsgegevens verwerkt door partijen die helpen bij het verwerken van de betaling, inclusief maar niet beperkt tot betalingsgateways, bankpartners of andere derden die bij een dergelijk proces betrokken kunnen zijn.',
-							},
-							{
-								text: 'Met een bedrijf: Wij kunnen Je Persoonlijke Gegevens delen met of transfereren naar een bedrijf in verband met, of tijdens onderhandelingen over, een fusie, verkoop van bedrijfsactiva, financiering of overname van ons bedrijf of een deel daarvan aan een ander bedrijf.',
-							},
-							{
-								text: "Met andere Gebruikers:  wanneer de Gebruiker Persoonsgegevens deelt of anderszins in het openbaar communiceert met andere Gebruikers op het Platform of andere platforms van derden/social media, kan dergelijke informatie door alle Gebruikers worden bekeken en publiekelijk worden verspreid. Indien de gebruiker communiceert met andere gebruikers of zich registreert via platforms van derden/sociale media, kunnen de contacten van de gebruiker op de platforms van derden/sociale media de naam, het Profiel, de foto's en de beschrijving van de activiteiten van de gebruiker zien.",
-							},
-							{
-								text: "Afgezien van de scenario's die hierboven worden opgesomd, kunnen uw Persoonsgegevens indien nodig verder openbaar worden gemaakt:",
-							},
-							{
-								text: 'Door de wet, door een gerechtelijk bevel, door een handhavingsinstantie of in verband met wettelijke doeleinden;',
-							},
-							{ text: 'Voor audit- en nalevingsdoeleinden;' },
-							{
-								text: 'Voor elk ander doel dat in het grotere belang is van u als Gebruiker.',
-							},
-							{
-								text: 'Sommige derden/vendors kunnen ervoor kiezen om sommige van uw persoonsgegevens te bewaren. Echter, dat is voor beperkte doeleinden om u te voorzien van diensten in overeenstemming met dit Beleid of enige andere voorwaarden die van toepassing kunnen zijn op u door middel van afzonderlijke regelingen met u overeengekomen door Headout. Houd er rekening mee dat deze derde partijen/vendors ons hebben laten weten dat zij voldoen aan de respectieve privacywetten en een gedetailleerd privacybeleid hebben. Als Je meer wilt weten over deze derde partijen/verkopers kun Je een verzoek indienen door te schrijven op privacy@headout.com . Wij zullen proberen dergelijke verzoeken op de best mogelijke manier te behandelen.',
+								text: 'Sommige derden/vendors kunnen ervoor kiezen om sommige van uw persoonsgegevens te bewaren. Echter, dat is voor beperkte doeleinden om u te voorzien van diensten in overeenstemming met dit Beleid of enige andere voorwaarden die van toepassing kunnen zijn op u door middel van afzonderlijke regelingen met u overeengekomen door Headout. Houd er rekening mee dat deze derde partijen/vendors ons hebben laten weten dat zij voldoen aan de respectieve privacywetten en een gedetailleerd privacybeleid hebben. Als Je meer wilt weten over deze derde partijen/verkopers kun Je een verzoek indienen door te schrijven op privacy@headout.com. Wij zullen proberen dergelijke verzoeken op de best mogelijke manier te behandelen.',
 							},
 						],
 					},
 				],
 			},
-
 			{
 				title: 'Door Gebruikers gegenereerde inhoud en socialmedia-platforms:',
 				content: [
@@ -3038,7 +3024,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
-
 			{
 				title: 'Gegevens verzamelen van kinderen',
 				content: [
@@ -3046,13 +3031,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 						type: 'list',
 						items: [
 							{
-								text: "Volgens onze Gebruiksvoorwaarden stellen wij voor dat enkel een meerderjarig persoon de boeking op het Platform maakt. Er kunnen zich echter bepaalde scenario's voordoen waarbij een boeking voor kinderen wordt gemaakt door een persoon die meerderjarig is. Voor dergelijke scenario's  willen wij verklaren dat bij wij bij Headout waarde hechten aan de privacy van iedereen, met inbegrip van kinderen. Als wij Persoonsgegevens van een kind/minderjarige ontvangen, zorgen wij ervoor dat dergelijke gegevens rechtmatig worden verwerkt en voor zover toestemming voor de verwerking van dergelijke gegevens is ontvangen van een meerderjarig persoon. Indien Headout verneemt dat de Gebruiker minderjarig is of beneden de wettelijke leeftijd om toestemming te geven in de betrokken jurisdictie, behoudt Headout zich het recht voor om alle diensten aan deze Gebruiker/dit Account te beëindigen zonder voorafgaande kennisgeving.",
+								text: "Volgens onze Gebruiksvoorwaarden stellen wij voor dat enkel een meerderjarig persoon de boeking op het Platform maakt. Er kunnen zich echter bepaalde scenario's voordoen waarbij een boeking voor kinderen wordt gemaakt door een persoon die meerderjarig is. Voor dergelijke scenario's willen wij verklaren dat bij wij bij Headout waarde hechten aan de privacy van iedereen, met inbegrip van kinderen. Als wij Persoonsgegevens van een kind/minderjarige ontvangen, zorgen wij ervoor dat dergelijke gegevens rechtmatig worden verwerkt en voor zover toestemming voor de verwerking van dergelijke gegevens is ontvangen van een meerderjarig persoon. Indien Headout verneemt dat de Gebruiker minderjarig is of beneden de wettelijke leeftijd om toestemming te geven in de betrokken jurisdictie, behoudt Headout zich het recht voor om alle diensten aan deze Gebruiker/dit Account te beëindigen zonder voorafgaande kennisgeving.",
 							},
 						],
 					},
 				],
 			},
-
 			{
 				title: 'Hoe lang bewaren we uw Persoonsgegevens?',
 				content: [
@@ -3061,38 +3045,32 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 						items: [
 							{
 								text: 'Uw Persoonsgegevens worden op onze servers bewaard gedurende de periode die nodig is voor het doel waarvoor deze gegevens zijn verzameld. Wij kunnen uw Persoonsgegevens echter voor een langere periode bewaren, indien de wet dit vereist. Hier vindt u een schema voor het bewaren van gegevens waarin de bewaarperiode voor elke categorie van informatie die van u wordt verzameld verder wordt uitgelegd:',
+								tableData: {
+									headers: ['Informatie', 'Bewaarperiode'],
+									rows: [
+										[
+											'Boekingsgegevens, check-in gegevens, gegevens over speciale verzoeken',
+											'Zolang de Gebruiker klant blijft',
+										],
+										[
+											'Contactgegevens van Gebruiker',
+											'Zolang de Gebruiker klant blijft',
+										],
+										[
+											'Betalingsinformatie',
+											'Zo lang als nodig is om de transactie/boeking te verwerken, inclusief eventuele vragen.',
+										],
+										[
+											'Systeemlogboeken',
+											'10 jaar of zoveel langer als nodig is',
+										],
+										[
+											'Informatie met betrekking tot Supply Partners of andere derden die commercieel met ons hebben gehandeld',
+											'Afloop van het contract of voor een periode van 7 jaar, afhankelijk van welke periode later valt.',
+										],
+									],
+								},
 							},
-						],
-					},
-					{
-						type: 'table',
-						header: ['Informatie', 'Bewaarperiode'],
-						rows: [
-							[
-								'Boekingsgegevens, check-in gegevens, gegevens over speciale verzoeken',
-								'Zolang de Gebruiker klant blijft',
-							],
-							[
-								'Contactgegevens van Gebruiker',
-								'Zolang de Gebruiker klant blijft',
-							],
-							[
-								'Betalingsinformatie',
-								'Zo lang als nodig is om de transactie/boeking te verwerken, inclusief eventuele vragen.',
-							],
-							[
-								'Systeemlogboeken',
-								'10 jaar of zoveel langer als nodig is',
-							],
-							[
-								'Informatie met betrekking tot Supply Partners of andere derden die commercieel met ons hebben gehandeld',
-								'Afloop van het contract of voor een periode van 7 jaar, afhankelijk van welke periode later valt.',
-							],
-						],
-					},
-					{
-						type: 'list',
-						items: [
 							{
 								text: 'De Bewaarperiode kan variëren indien u uw rechten uitoefent zoals bepaald in artikel 12 hieronder.',
 							},
@@ -3106,7 +3084,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
-
 			{
 				title: 'Hoe beschermen we uw persoonsgegevens?',
 				content: [
@@ -3120,7 +3097,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
-
 			{
 				title: 'Waar slaan we uw Persoonsgegevens op?',
 				content: [
@@ -3134,7 +3110,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					},
 				],
 			},
-
 			{
 				title: 'Uw rechten met betrekking tot uw Persoonsgegevens',
 				content: [
@@ -3142,37 +3117,38 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 						type: 'list',
 						items: [
 							{
-								text: 'Als u een privacyverzoek heeft, zoals het inzien of verwijderen van uw gegevens, neem dan contact met ons op via privacy@headout.com. Wij zullen uw verzoek behandelen en binnen de toepasselijke wettelijke termijn reageren. U kunt ook een kopie aanvragen van de informatie die wij over u bewaren door een e-mail te sturen naar hetzelfde adres. Voor klachten over de verwerking van uw Persoonsgegevens kunt u contact met ons opnemen via hetzelfde e-mailadres. Als u vragen of opmerkingen hebt die de aandacht van onze functionaris voor gegevensbescherming (DPO) vereisen, kunt u uw verzoek richten aan dpo@headout.com. Onze DPO zal u dan verder helpen.  Bij het behandelen van een van deze verzoeken zoals hierboven beschreven, hebben wij het recht om de identiteit van de verzoeker te controleren om er zeker van te zijn dat hij/zij de persoon is die gerechtigd is om het verzoek in te dienen. In geval van klachten/geschillen hebt Je het recht om contact op te nemen met de toezichthoudende autoriteit van Je keuze.',
+								text: 'Als u een privacyverzoek heeft, zoals het inzien of verwijderen van uw gegevens, neem dan contact met ons op via privacy@headout.com. Wij zullen uw verzoek behandelen en binnen de toepasselijke wettelijke termijn reageren. U kunt ook een kopie aanvragen van de informatie die wij over u bewaren door een e-mail te sturen naar hetzelfde adres. Voor klachten over de verwerking van uw Persoonsgegevens kunt u contact met ons opnemen via hetzelfde e-mailadres. Als u vragen of opmerkingen hebt die de aandacht van onze functionaris voor gegevensbescherming (DPO) vereisen, kunt u uw verzoek richten aan dpo@headout.com. Onze DPO zal u dan verder helpen. Bij het behandelen van een van deze verzoeken zoals hierboven beschreven, hebben wij het recht om de identiteit van de verzoeker te controleren om er zeker van te zijn dat hij/zij de persoon is die gerechtigd is om het verzoek in te dienen. In geval van klachten/geschillen hebt Je het recht om contact op te nemen met de toezichthoudende autoriteit van Je keuze.',
 							},
 							{
 								text: 'Bovendien beschikt u, volgens de wet, over de onderstaande rechten. Om deze rechten uit te oefenen, kunt u een verzoek indienen door ons te schrijven op privacy@headout.com:',
-							},
-							{
-								text: 'Recht op toegang tot informatie - U hebt het recht om op elk moment een volledig overzicht op te vragen van de persoonlijke gegevens die wij over u bewaren.',
-							},
-							{
-								text: 'Recht op correctie van onjuiste gegevens - Indien u van mening bent dat de persoonlijke gegevens die wij over u bewaren onjuist of onvolledig zijn, kunt u verzoeken om onmiddellijke correctie.',
-							},
-							{
-								text: 'Recht op verwijdering - U hebt het recht om ons te verzoeken uw persoonsgegevens te verwijderen wanneer deze niet langer nodig zijn voor het oorspronkelijke doel, onrechtmatig zijn verwerkt of wanneer er een toepasselijke wettelijke vereiste voor verwijdering bestaat.',
-							},
-							{
-								text: 'Recht op beperking van de verwerking - U kunt ons verzoeken om de verwerking van uw persoonsgegevens te beperken onder de voorwaarden die zijn vastgelegd in de relevante wetgeving. Dit recht kan bijvoorbeeld worden ingeroepen als u de juistheid van uw gegevens betwist of als u deze gegevens uitsluitend nodig hebt voor het vaststellen, uitoefenen of verdedigen van juridische claims.',
-							},
-							{
-								text: 'Recht op gegevensoverdraagbaarheid - U hebt het recht om de persoonlijke gegevens die u aan ons hebt verstrekt te ontvangen in een gestructureerd, gangbaar en machinaal leesbaar formaat, zodat u deze gegevens kunt overdragen aan een andere dienstverlener.',
-							},
-							{
-								text: 'Recht van bezwaar - U kunt te allen tijde en op gronden die specifiek zijn voor uw situatie bezwaar maken tegen de verwerking van uw persoonsgegevens. In dergelijke gevallen zullen wij de verwerking van uw gegevens stopzetten, tenzij wij dwingende legitieme redenen kunnen aantonen voor het voortgezette gebruik ervan of dat dit noodzakelijk is voor de uitoefening of verdediging van rechtsvorderingen.',
-							},
-							{
-								text: 'Recht om toestemming in te trekken - U hebt het recht om elke toestemming die u eerder hebt gegeven voor de verwerking van uw persoonlijke gegevens op elk moment in te trekken.',
+								subItems: [
+									{
+										text: 'Recht op toegang tot informatie - U hebt het recht om op elk moment een volledig overzicht op te vragen van de persoonlijke gegevens die wij over u bewaren.',
+									},
+									{
+										text: 'Recht op correctie van onjuiste gegevens - Indien u van mening bent dat de persoonlijke gegevens die wij over u bewaren onjuist of onvolledig zijn, kunt u verzoeken om onmiddellijke correctie.',
+									},
+									{
+										text: 'Recht op verwijdering - U hebt het recht om ons te verzoeken uw persoonsgegevens te verwijderen wanneer deze niet langer nodig zijn voor het oorspronkelijke doel, onrechtmatig zijn verwerkt of wanneer er een toepasselijke wettelijke vereiste voor verwijdering bestaat.',
+									},
+									{
+										text: 'Recht op beperking van de verwerking - U kunt ons verzoeken om de verwerking van uw persoonsgegevens te beperken onder de voorwaarden die zijn vastgelegd in de relevante wetgeving. Dit recht kan bijvoorbeeld worden ingeroepen als u de juistheid van uw gegevens betwist of als u deze gegevens uitsluitend nodig hebt voor het vaststellen, uitoefenen of verdedigen van juridische claims.',
+									},
+									{
+										text: 'Recht op gegevensoverdraagbaarheid - U hebt het recht om de persoonlijke gegevens die u aan ons hebt verstrekt te ontvangen in een gestructureerd, gangbaar en machinaal leesbaar formaat, zodat u deze gegevens kunt overdragen aan een andere dienstverlener.',
+									},
+									{
+										text: 'Recht van bezwaar - U kunt te allen tijde en op gronden die specifiek zijn voor uw situatie bezwaar maken tegen de verwerking van uw persoonsgegevens. In dergelijke gevallen zullen wij de verwerking van uw gegevens stopzetten, tenzij wij dwingende legitieme redenen kunnen aantonen voor het voortgezette gebruik ervan of dat dit noodzakelijk is voor de uitoefening of verdediging van rechtsvorderingen.',
+									},
+									{
+										text: 'Recht om toestemming in te trekken - U hebt het recht om elke toestemming die u eerder hebt gegeven voor de verwerking van uw persoonlijke gegevens op elk moment in te trekken.',
+									},
+								],
 							},
 						],
 					},
 				],
 			},
-
 			{
 				title: 'Interpretatie van het privacybeleid en wijzigingen daarin',
 				content: [
