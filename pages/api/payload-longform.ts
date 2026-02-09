@@ -31,8 +31,16 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 		}
 
 		const baseUrl = process.env.PAYLOAD_API_URL;
+		const apiKey = process.env.PAYLOAD_API_KEY;
+
+		if (!baseUrl || !apiKey) {
+			return res
+				.status(500)
+				.json({ error: 'Server configuration error; missing secrets' });
+		}
+
 		const headers = {
-			Authorization: `users API-Key ${process.env.PAYLOAD_API_KEY}`,
+			Authorization: `users API-Key ${apiKey}`,
 		};
 
 		const params = new URLSearchParams();
@@ -46,25 +54,48 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 		const response = await fetch(endpoint, { headers });
 
 		if (!response.ok) {
-			throw new Error(`HTTP error! status: ${response.status}`);
+			const { status, statusText } = response;
+
+			sendCoralogixLog({
+				title: 'Payload LFC API Proxy Error',
+				severity: LOG_LEVELS.ERROR as keyof typeof LOG_LEVELS,
+				methodName: 'payloadLongformHandler',
+				category: LOG_CATEGORIES.API_ERROR,
+				metaData: {
+					status,
+					statusText,
+					error: statusText,
+					requestQuery: req.query,
+					endpoint,
+				},
+			});
+
+			return res.status(status).json({
+				error: `Upstream API error: ${statusText}`,
+			});
 		}
 
 		const data = await response.json();
 
 		res.status(200).json({ payloadData: data });
 	} catch (e) {
+		const error = e as Error & { status?: number };
+
 		sendCoralogixLog({
 			title: 'Payload LFC API Proxy Error',
 			severity: LOG_LEVELS.ERROR as keyof typeof LOG_LEVELS,
 			methodName: 'payloadLongformHandler',
 			category: LOG_CATEGORIES.API_ERROR,
 			metaData: {
-				error: e,
+				error: error.message || String(error),
+				stack: error.stack,
 				requestQuery: req.query,
 			},
 		});
 
-		res.status(500).send(e);
+		res.status(error.status || 500).json({
+			error: error || 'Internal server error',
+		});
 	}
 };
 
