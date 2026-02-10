@@ -29,7 +29,7 @@ const GenericDrawerWrapper = styled.div<{
 	display: ${({ visible }) => (visible ? `block` : `none`)};
 `;
 
-export const GenericDrawerContainer = styled.div<{
+const GenericDrawerContainer = styled.div<{
 	$containerStyles?: FlattenSimpleInterpolation | null;
 	$isOverHeader?: boolean;
 }>`

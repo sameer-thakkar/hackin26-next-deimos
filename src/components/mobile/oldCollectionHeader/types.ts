@@ -20,7 +20,7 @@ export interface TOldCollectionHeaderProps {
 	};
 }
 
-export interface TCollectionRatingProps {
+interface TCollectionRatingProps {
 	showCollectionRating: boolean;
 	ratingsInfo?: TRatingsInfo;
 }

@@ -17,7 +17,7 @@ export type TOnZoomTrackEvent = {
 	zoomType: 'Zoom In' | 'Zoom Out';
 };
 
-export type TNumberedMarkerIcon = {
+type TNumberedMarkerIcon = {
 	title: string;
 	stopNumber: number | string;
 	color?: string;
@@ -30,7 +30,7 @@ export type TMapController = {
 	calculateBounds: TCalculateBoundsCallback;
 };
 
-export type TMapProps = {
+type TMapProps = {
 	itinerary: Itinerary;
 	showRoutesTimeline?: boolean;
 	activeSectionId?: number;
@@ -43,14 +43,14 @@ export type TMapProps = {
 	onZoomTrackEvent?: ({ zoomType }: TOnZoomTrackEvent) => void;
 };
 
-export type TGetMarkerIconProps = {
+type TGetMarkerIconProps = {
 	type: string;
 	title: string;
 	stopNumber: number;
 	color?: string;
 };
 
-export type TZoomInfo = Record<
+type TZoomInfo = Record<
 	number,
 	{ zoom: number; bounds: L.LatLngBounds }
 > | null;

@@ -9,11 +9,7 @@ type GradientTextProps = {
 	children: React.ReactNode;
 };
 
-export const GradientText = ({
-	as,
-	className,
-	children,
-}: GradientTextProps) => (
+const GradientText = ({ as, className, children }: GradientTextProps) => (
 	<Text as={as} className={cx(className, css(gradientTextStyles))}>
 		{children}
 	</Text>

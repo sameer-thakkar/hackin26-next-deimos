@@ -12,7 +12,7 @@ import PlatformUtils from 'Utils/platformUtils';
 
 import { strings } from 'Constants/strings';
 
-export const container = css({
+const container = css({
 	paddingX: '1rem',
 	paddingY: '0.5rem',
 	backgroundColor: 'core.grey.200',
@@ -30,7 +30,7 @@ export const container = css({
 	boxShadow: '0px -2px 6px rgba(0,0,0,0.1)',
 });
 
-export const containerHidden = css({
+const containerHidden = css({
 	transform: 'translateY(100%)',
 	opacity: 0,
 });

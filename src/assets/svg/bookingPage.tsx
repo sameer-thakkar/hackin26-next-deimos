@@ -112,7 +112,7 @@ export const ClockIcon = ({
 	</svg>
 );
 
-export const UserIcon = ({ color = '#444444' }) => (
+const UserIcon = ({ color = '#444444' }) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'
@@ -143,7 +143,7 @@ export const UserIcon = ({ color = '#444444' }) => (
 		</defs>
 	</svg>
 );
-export const ChairIcon = ({ color = '#444444' }) => (
+const ChairIcon = ({ color = '#444444' }) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'
@@ -206,7 +206,7 @@ export const ChairIcon = ({ color = '#444444' }) => (
 	</svg>
 );
 
-export const TickIcon = () => (
+const TickIcon = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='20'
@@ -222,7 +222,7 @@ export const TickIcon = () => (
 		/>
 	</svg>
 );
-export const TicketIcon = ({ color = '#666666' }) => (
+const TicketIcon = ({ color = '#666666' }) => (
 	<svg
 		width='20'
 		height='20'
@@ -247,7 +247,7 @@ export const TicketIcon = ({ color = '#666666' }) => (
 	</svg>
 );
 
-export const LocationPinIcon = () => (
+const LocationPinIcon = () => (
 	<svg
 		width='12'
 		height='12'

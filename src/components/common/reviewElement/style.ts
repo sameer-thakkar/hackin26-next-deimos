@@ -104,7 +104,7 @@ export const ReviewContentWrapper = styled.div`
 	}
 `;
 
-export const reviewContentExpanded = css`
+const reviewContentExpanded = css`
 	max-height: 10rem;
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	text-overflow: ellipsis;

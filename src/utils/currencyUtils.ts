@@ -104,7 +104,7 @@ export const getPricingTrimRule = (
 	return currentTruncateRule;
 };
 
-export const isValidFormatWithTrim = (
+const isValidFormatWithTrim = (
 	price: number,
 	currency: ICurrency,
 	trimRule: TRIM_RULES,
@@ -143,7 +143,7 @@ export const isValidFormatWithTrim = (
 	return true;
 };
 
-export const getPricePartsExcluding = (
+const getPricePartsExcluding = (
 	priceParts: Intl.NumberFormatPart[],
 	excludingParts: string[],
 ) => {
@@ -190,7 +190,7 @@ export const getPriceFormatWithTrimRule = (
 	This function return price parts and use short-abbrevation
 	notations like K, M
 */
-export const getShortPriceParts = (() => {
+const getShortPriceParts = (() => {
 	const memoizedValue: Record<string, Intl.NumberFormatPart[] | null> = {};
 	const computeShortPriceParts = (
 		price: number,
@@ -279,7 +279,7 @@ function joinPriceParts(parts: string[], currencyCode: string, lang: string) {
 	return parts.join('');
 }
 
-export function getCurrencySymbol(
+function getCurrencySymbol(
 	currency: ICurrency,
 	language: string,
 	isShortPrice: boolean,
@@ -296,9 +296,6 @@ export function getCurrencySymbol(
 	return currency.localSymbol;
 }
 
-export const getCurrencyLocalSymbolByCode = (
-	state: any,
-	currencyCode: string,
-) => {
+const getCurrencyLocalSymbolByCode = (state: any, currencyCode: string) => {
 	return state?.currencies?.currenciesMap?.[currencyCode]?.localSymbol;
 };

@@ -113,7 +113,7 @@ const Background = styled.div`
 	transition: 300ms cubic-bezier(0.7, 0, 0.3, 1);
 `;
 
-export const Header = styled.div<{ headerPaddingBottom?: number }>`
+const Header = styled.div<{ headerPaddingBottom?: number }>`
 	display: grid;
 	grid-template-columns: 1fr 1.25rem;
 	padding: 1rem;

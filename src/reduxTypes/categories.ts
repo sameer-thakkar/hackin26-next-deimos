@@ -46,7 +46,6 @@ export type TStarredCategoryOrSubCategory = {
 
 export enum CategoryType {
 	CATEGORY = 'CATEGORY',
-	SUB_CATEGORY = 'SUB_CATEGORY',
 }
 
 export type TCategory = {

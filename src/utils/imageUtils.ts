@@ -9,7 +9,7 @@ import {
 } from 'Constants/constants';
 
 // Some Imgix URls being called have prefxied Query Params. Remove them.
-export const getSanitizedImgixUrl = (url?: string) => {
+const getSanitizedImgixUrl = (url?: string) => {
 	return url ? url.split('?')[0] : '';
 };
 
@@ -40,7 +40,7 @@ export const getImgixImageUrlFixed = ({
 };
 
 // Add the Suffix to Image Url for imgix images
-export const getImgixCompressedImageUrl = (url: string) => {
+const getImgixCompressedImageUrl = (url: string) => {
 	const urlCopy = getSanitizedImgixUrl(url).replace(
 		/cdn-s3.headout.com|headout-s3.imgix.net/,
 		CDN_IMGIX_BASE_SERVER,
@@ -73,19 +73,19 @@ export const getImgixUrl = ({
 };
 
 // Add the Suffix to Image Url for imgix images
-export const getImgixImageUrl = (url: string) => {
+const getImgixImageUrl = (url: string) => {
 	return getImgixImageUrlFixed({ url, width: 336, height: 210 });
 };
 
-export const getImgixCarouselImageUrl = (url: string) => {
+const getImgixCarouselImageUrl = (url: string) => {
 	return getImgixImageUrlFixed({ url, width: 560, height: 321 });
 };
 
-export const getImgixCategoryCardImageUrl = (url: string) => {
+const getImgixCategoryCardImageUrl = (url: string) => {
 	return getImgixImageUrlFixed({ url, width: 266, height: 160 });
 };
 
-export const getLargerFacebookImage = (
+const getLargerFacebookImage = (
 	width: string,
 	height: string,
 	imageUrl: string,
@@ -208,10 +208,7 @@ export const getCountryFlagUrl = (countryCode?: string) =>
 export const getPersonaIconById = (id: number) =>
 	`${PERSONA_ASSETS_FOLDER_LINK}/icons/${id}.svg`;
 
-export const applyPrimaryColorFromImage = (
-	imageUrl: string,
-	container: any,
-) => {
+const applyPrimaryColorFromImage = (imageUrl: string, container: any) => {
 	if (!imageUrl) return;
 
 	let primaryColor: any;

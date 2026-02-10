@@ -36,7 +36,7 @@ export type TReviewSectionProps = {
 	isPopupOpen?: boolean;
 };
 
-export type TUseReviewsProps = {
+type TUseReviewsProps = {
 	id: string;
 	initialReviews?: TReviewMediasResponse['items'];
 	initialShowCount?: number;

@@ -1,6 +1,6 @@
 import { sva } from '@headout/pixie/css';
 
-export const singleTimeSingleVariantCardRecipe = sva({
+const singleTimeSingleVariantCardRecipe = sva({
 	slots: [
 		'cardWrapper',
 		'cardHead',

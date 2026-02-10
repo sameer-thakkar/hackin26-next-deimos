@@ -43,15 +43,13 @@ export function getExtendedBoundsFromBoundaries(
 	};
 }
 
-export const getGeoJSONFromBoundaries = (
-	boundaries: Boundary[],
-): PolygonFeature[] => {
+const getGeoJSONFromBoundaries = (boundaries: Boundary[]): PolygonFeature[] => {
 	return boundaries?.map((boundary: Boundary) => {
 		return getGeoJSONFromBoundary(boundary);
 	});
 };
 
-export const getGeoJSONFromBoundary = (boundary: Boundary): PolygonFeature => {
+const getGeoJSONFromBoundary = (boundary: Boundary): PolygonFeature => {
 	const metadata = boundary.metadata;
 	const geojson = metadata.geojson;
 	return {
@@ -102,7 +100,7 @@ export const getMergedGeoJSON = (
 	return mergedBoundaries;
 };
 
-export const getPolygonFromBoundary = (
+const getPolygonFromBoundary = (
 	boundary: PolygonFeature,
 ): google.maps.Polygon | null => {
 	if (!boundary || !boundary.geometry) return null;
@@ -327,7 +325,7 @@ export const parseDistanceToMeters = (
 	}
 };
 
-export const isInvalidSelectedLocation = (
+const isInvalidSelectedLocation = (
 	location: TPickupLocation | null,
 ): boolean => {
 	return location?.invalidLocation ?? false;

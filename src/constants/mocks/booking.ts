@@ -86816,7 +86816,7 @@ export const initialStateForSelect = {
 	currencies: getCurrencies(),
 };
 
-export const mockSavedCardsResponse = {
+const mockSavedCardsResponse = {
 	paymentMethod: 'CARD',
 	savedCards: [
 		{

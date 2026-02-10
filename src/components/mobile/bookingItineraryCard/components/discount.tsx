@@ -13,7 +13,7 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-export const DiscountLayout = styled.div<{ $hideBorder?: boolean }>`
+const DiscountLayout = styled.div<{ $hideBorder?: boolean }>`
 	background: linear-gradient(
 		90deg,
 		rgba(242, 253, 235, 0) 0%,

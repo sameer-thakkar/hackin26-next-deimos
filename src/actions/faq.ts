@@ -3,11 +3,11 @@ export const faqActions = {
 	RECEIVE_FAQS: 'RECEIVE_FAQS',
 };
 
-export const requestFaqs = () => ({
+const requestFaqs = () => ({
 	type: faqActions.REQUEST_FAQS,
 });
 
-export const receiveFaqs = ({ generalFaqs, categoryFaqs }: any) => ({
+const receiveFaqs = ({ generalFaqs, categoryFaqs }: any) => ({
 	generalFaqs,
 	categoryFaqs,
 	type: faqActions.RECEIVE_FAQS,

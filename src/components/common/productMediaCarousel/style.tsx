@@ -7,7 +7,7 @@ import { ArrowButton } from 'Components/desktop/carousel';
 
 import colors from 'Static/typography/colors';
 
-export const StyledArrowButton = styled.button`
+const StyledArrowButton = styled.button`
 	@media (max-width: 768px) {
 		display: none;
 	}
@@ -117,7 +117,7 @@ export const StyledContainer = styled.div`
 	}
 `;
 
-export const PagintorContainer = styled.div`
+const PagintorContainer = styled.div`
 	position: absolute;
 	bottom: 0;
 	padding-bottom: 8px;
@@ -134,7 +134,7 @@ export const PagintorContainer = styled.div`
 	align-items: flex-end;
 `;
 
-export const OpacityAnimation = keyframes`
+const OpacityAnimation = keyframes`
 	0% {
 		opacity: 0;
 	}

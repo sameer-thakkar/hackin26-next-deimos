@@ -19,7 +19,7 @@ export type commonProps = {
 	isNewSelectPage?: boolean;
 };
 
-export type AdditionalProperty = {
+type AdditionalProperty = {
 	type: string;
 	value: string;
 };

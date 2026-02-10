@@ -12,7 +12,7 @@ import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
  * @property {string} [resultCode] - Result code from payment gateway
  * @property {string} [verificationStatus] - Verification status from Checkout.com gateway ('success' or 'fail')
  */
-export type TPaymentVerificationQueryParams = {
+type TPaymentVerificationQueryParams = {
 	secureId?: string;
 	'cko-session-id'?: string;
 	source?: string;

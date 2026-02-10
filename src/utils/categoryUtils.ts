@@ -13,13 +13,13 @@ import { TICKET_CATEGORY_ID } from 'Constants/constants';
 
 import { getWhitelistedCategoryIds } from './hostUtils';
 
-export const getParams = (category: any) => {
+const getParams = (category: any) => {
 	if (!category) return ``;
 	const { tags = [], id } = category;
 	return `tags=${tags.join(',')}&categoryId=${id}`;
 };
 
-export const getCategoryId = ({ location, params }: any) => {
+const getCategoryId = ({ location, params }: any) => {
 	return (params && params.id) || location.query.id;
 };
 
@@ -43,7 +43,7 @@ export const getCategoryUrl = ({
 	return `${withBase ? getBaseUrl() : ''}${entitySlug}`;
 };
 
-export const isNoIndex = ({ category, paramLang }: any) => {
+const isNoIndex = ({ category, paramLang }: any) => {
 	if (!category) return true; // tour-list pages
 	const { supportedLanguages, noIndex } = category;
 	if (noIndex === true) return true;
@@ -53,7 +53,7 @@ export const isNoIndex = ({ category, paramLang }: any) => {
 	return true;
 };
 
-export const getCategoryMetaTags = ({ category }: any) => {
+const getCategoryMetaTags = ({ category }: any) => {
 	if (!category) return null;
 	const { supportedLanguages } = category;
 	const tags = supportedLanguages.map((lang: any) => {

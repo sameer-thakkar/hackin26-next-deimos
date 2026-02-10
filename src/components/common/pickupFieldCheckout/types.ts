@@ -167,7 +167,7 @@ export type TPredefinedLocationPickerProps = {
 	predefinedLocations: PredefinedLocation[];
 };
 
-export type TConfirmLocationPopupProps = {
+type TConfirmLocationPopupProps = {
 	isMobile?: boolean;
 	onSetUserDetails?: (
 		bookingId: number,

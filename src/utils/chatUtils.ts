@@ -21,13 +21,13 @@ export const openChat = () => {
 	}
 };
 
-export const openChatWithCustomMessage = (_msg: any) => {
+const openChatWithCustomMessage = (_msg: any) => {
 	if ((window as any).LC_API && (window as any).LC_API.open_chat_window) {
 		openChatPopUp();
 	}
 };
 
-export const openChatWithCustomVariables = (customVariables: any) => {
+const openChatWithCustomVariables = (customVariables: any) => {
 	if (
 		typeof window !== 'undefined' &&
 		(window as any).LC_API &&
@@ -92,7 +92,7 @@ const loadLiveChatScript = (
 	}
 };
 
-export const loadChat = ({
+const loadChat = ({
 	isDelayed,
 	trackSales,
 	customVariables,
@@ -119,16 +119,16 @@ export const loadChat = ({
 	}
 };
 
-export const getLiveChatUrlViaGroup = (group: number) =>
+const getLiveChatUrlViaGroup = (group: number) =>
 	`https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=${group}`;
 
-export const hideChatWidget = () => {
+const hideChatWidget = () => {
 	const chatContainer = document.getElementById('chat-widget-container');
 	if (!chatContainer) return;
 	chatContainer.style.display = 'none';
 };
 
-export const addStyleToHideChatWidget = () => {
+const addStyleToHideChatWidget = () => {
 	if (!document.getElementById('hideChatWidgetStyle')) {
 		const styleTag = document.createElement('style');
 		styleTag.id = 'hideChatWidgetStyle';

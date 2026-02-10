@@ -98,7 +98,7 @@ export const MinusIcon = ({ disabled }) => (
 	</svg>
 );
 
-export const Undo = (props: React.SVGProps<SVGSVGElement>) => (
+const Undo = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='16'
 		height='16'
@@ -124,7 +124,7 @@ export const Undo = (props: React.SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
-export const TrashCircle = (props: React.SVGProps<SVGSVGElement>) => (
+const TrashCircle = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='20'
 		height='20'
@@ -165,7 +165,7 @@ export const TrashCircle = (props: React.SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
-export const SeatmapExpand = () => (
+const SeatmapExpand = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='13'

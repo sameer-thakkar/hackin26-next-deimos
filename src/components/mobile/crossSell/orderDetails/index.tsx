@@ -32,7 +32,7 @@ import {
 	TotalPayableWrapper,
 } from './styles';
 
-export const StyledContainer = styled.div<{
+const StyledContainer = styled.div<{
 	$showIndividualBreakup?: boolean;
 	$isTotalPayableSticky?: boolean;
 	$isCheckoutPage?: boolean;

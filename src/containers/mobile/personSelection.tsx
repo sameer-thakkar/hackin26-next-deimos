@@ -420,7 +420,7 @@ export const TourPersonSelectionWrapper = styled.div`
 	}
 `;
 
-export const RemainingPaxCount = styled.div`
+const RemainingPaxCount = styled.div`
 	display: flex;
 	justify-content: start;
 	align-items: center;

@@ -557,7 +557,7 @@ const ChooseAlternativePage = ({
 	);
 };
 
-export const mapStateToProps = (state: any, ownProps: any) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const id = getItineraryProductId(state, query.piid);
 
@@ -576,7 +576,7 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-export const mapDispatchToProps = {
+const mapDispatchToProps = {
 	fetchItineraryDetails,
 	confirmAlternateSlot,
 	rescheduleBooking,

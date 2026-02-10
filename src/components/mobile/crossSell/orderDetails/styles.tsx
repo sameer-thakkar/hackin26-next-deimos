@@ -56,7 +56,7 @@ export const Heading = styled.div`
 	color: ${colors.GREY_DS.G2};
 `;
 
-export const StyledContainer = styled.div<{ $showIndividualBreakup?: boolean }>`
+const StyledContainer = styled.div<{ $showIndividualBreakup?: boolean }>`
 	.overflow-container {
 		position: relative;
 		top: 0;

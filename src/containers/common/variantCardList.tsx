@@ -40,7 +40,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-export const StyledWrapper = styled.div`
+const StyledWrapper = styled.div`
 	.next-button,
 	.prev-button {
 		svg {

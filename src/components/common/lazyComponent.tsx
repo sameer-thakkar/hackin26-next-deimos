@@ -89,6 +89,6 @@ const LazyComponent = ({
 
 export default LazyComponent;
 
-export const WrapInLazyComponent = (children: any) => {
+const WrapInLazyComponent = (children: any) => {
 	return <LazyComponent>{children}</LazyComponent>;
 };

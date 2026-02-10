@@ -127,7 +127,7 @@ export const PricingSection = styled.div<{
     `}
 `;
 
-export const PriceTagSection = ({
+const PriceTagSection = ({
 	currencyCode,
 	originalPrice,
 	bestDiscount = 0,

@@ -1,5 +1,4 @@
 import Router from 'next/router';
-import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 
 import fetch from 'Utils/fetchWrapper';
@@ -10,24 +9,6 @@ import { getPostRequest } from '../fetchUtils';
 import { getBaseHost } from '../urlUtils';
 
 import type { TAirportTransfersFetchQuotesResponse } from './types';
-
-export function generateDaysInMonth(currentMonth: Dayjs) {
-	const daysInMonth = currentMonth.daysInMonth();
-	const firstWeekday = currentMonth.startOf('month').weekday();
-	const arr = [];
-
-	// Fill empty days before the first day of the month
-	for (let i = 0; i < firstWeekday; i++) {
-		arr.push(null);
-	}
-
-	// Fill actual days
-	for (let i = 1; i <= daysInMonth; i++) {
-		arr.push(i);
-	}
-
-	return arr;
-}
 
 export const isSearchFormComplete = (
 	state: TAirportTransfersSearchFormState,
@@ -80,7 +61,7 @@ export type TAirportTransfersFetchQuotesPayload = {
 	currencyCode: string;
 };
 
-export const getFetchQuotesPayload = (
+const getFetchQuotesPayload = (
 	tourGroupId: number,
 	state: TAirportTransfersSearchFormState,
 	currencyCode: string,
@@ -137,7 +118,7 @@ export const getFetchQuotesPayload = (
 	};
 };
 
-export const fetchQuotes = async (
+const fetchQuotes = async (
 	payload: TAirportTransfersFetchQuotesPayload,
 ): Promise<TAirportTransfersFetchQuotesResponse> => {
 	const url = `https://${getBaseHost()}/api/v1/airport-transfers/fetch-quotes`;
@@ -154,7 +135,7 @@ export const fetchQuotes = async (
  * @param pickupDate date in YYYY-MM-DD format
  * @returns date in ddd, MMM Do YYYY format
  */
-export function getOrdinatedDate(pickupDate: string, showYear = true) {
+function getOrdinatedDate(pickupDate: string, showYear = true) {
 	const parsedDate = dayjs(pickupDate);
 	const pickupDateFormatted = parsedDate.format(
 		`ddd, MMM Do ${showYear ? 'YYYY' : ''}`,
@@ -162,14 +143,14 @@ export function getOrdinatedDate(pickupDate: string, showYear = true) {
 	return pickupDateFormatted;
 }
 
-export const getMobileOrdinatedDate = (pickupDate: string) => {
+const getMobileOrdinatedDate = (pickupDate: string) => {
 	const parsedDate = dayjs(pickupDate);
 	const pickupDateFormatted = parsedDate.format(`Do MMM, YYYY`);
 
 	return pickupDateFormatted;
 };
 
-export const parseQueryParams = (search: string) => {
+const parseQueryParams = (search: string) => {
 	const stateFromQuery = new URLSearchParams(search);
 
 	const params = Object.fromEntries(stateFromQuery);
@@ -185,7 +166,7 @@ export const parseQueryParams = (search: string) => {
 	return params;
 };
 
-export const pushStateToQuery = async (query: Record<string, any>) => {
+const pushStateToQuery = async (query: Record<string, any>) => {
 	const existingQuery = Router.query;
 
 	// Stringify object values within the query

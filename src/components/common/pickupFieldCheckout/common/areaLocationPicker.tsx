@@ -502,5 +502,3 @@ export const AreaLocationPicker = ({
 		</Box>
 	);
 };
-
-export default AreaLocationPicker;

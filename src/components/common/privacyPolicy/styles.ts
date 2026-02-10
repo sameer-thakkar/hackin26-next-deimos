@@ -97,7 +97,7 @@ export const policySectionStyles = css({
 	},
 });
 
-export const italicUnderlineStyles = css({
+const italicUnderlineStyles = css({
 	fontStyle: 'italic',
 	textDecoration: 'underline',
 	textStyle: 'para.medium',

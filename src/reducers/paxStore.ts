@@ -51,11 +51,11 @@ export const paxTypesReducer = (
 };
 
 // Selectors
-export const getPaxType = (
+const getPaxType = (
 	state: RootStateOrAny,
 	paxCode: string,
 ): PaxType | undefined => state.paxStore.paxTypes[paxCode];
-export const getIsFetching = (state: RootStateOrAny): boolean =>
+const getIsFetching = (state: RootStateOrAny): boolean =>
 	state.paxStore.isFetching;
 export const getAllPaxTypes = (state: RootStateOrAny): PaxTypes | undefined =>
 	state.paxStore.paxTypes;

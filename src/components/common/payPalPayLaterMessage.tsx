@@ -17,7 +17,7 @@ type TPayPalPayLaterMessageProps = {
 
 const paypalPayLaterMessageContainerId = 'paypal-pay-later-message-container';
 
-export const PayPalPayLaterMessage = ({
+const PayPalPayLaterMessage = ({
 	supportedPaymentMethods,
 	checkoutAmount,
 }: TPayPalPayLaterMessageProps) => {

@@ -84,5 +84,3 @@ const CookieBanner = ({ hideCookieBanner }: TProps) => {
 		</CookieContainer>
 	);
 };
-
-export default CookieBanner;

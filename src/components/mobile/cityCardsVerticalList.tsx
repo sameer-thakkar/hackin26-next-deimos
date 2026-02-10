@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -170,5 +169,3 @@ const mapStateToProps = (state: any, ownProps: TCityCardVerticalListProps) => ({
 	cityCodes: getDiscoverableCityCodes(state),
 	citiesMap: getCitiesMap(state),
 });
-
-export default connect(mapStateToProps)(CityCardVerticalList);

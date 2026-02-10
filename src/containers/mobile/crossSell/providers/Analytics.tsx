@@ -41,54 +41,24 @@ enum EVENT_NAMES {
 export enum CROSS_SELL_EVENT_PROPERTIES {
 	RECOMMENDATIONS_PRESENT = 'Number of Recommendations Present',
 	CART_ITEMS = 'Number of TGIDs in Cart',
-	ADD_TO_ORDER = 'Add to Order',
-	ORDER_DETAILS = 'Order Details',
-	DELETE = 'DELETE',
-	EXPAND_ORDER_SUMMARY = 'EXPAND_ORDER_SUMMARY',
-	EXPAND_DETAILS = 'EXPAND_DETAILS',
 	CTA_TYPES = 'CTA Type',
 	TGID = 'TGID',
-	RANK_OF_TGID = 'Rank of TGID',
 	PRICE = 'Price',
-	AVG_RATING = 'Average Rating',
 	SWIPESHEET_TYPE = 'Swipesheet Type',
 	NUMBER_OF_VARIANTS = 'Number of Variants',
 	TRIGGERED_BY = 'Triggered By',
 	ERROR = 'Error Message',
-	EXPERIMENT_NAME = 'Experiment Name',
-	EXPERIMENT_VARIANT = 'Experiment Variant',
-	CATEGORY = 'Category of the TGID',
-	TOUR_ID = 'Tour Id',
-	VARIANT_ID = 'Variant Id',
-	PAX_TYPE = 'Pax Type',
-	PAX_COUNT = 'Pax Count',
-	EXPERIENCE_DATE_TIME = 'Experience Date Time',
-	CART_VALUE = 'Cart Value',
-	FLOW_TYPE = 'Flow Type',
-	IS_GROUP = 'Is Group',
-	LEAD_TIME_DAYS = 'Lead Time Days',
-	TOUR_GROUP_ID = 'Tour Group ID',
 	IS_BASE_TGID = 'Is Base Tgid',
-	CATEGORY_ID = 'Category ID',
-	CATEGORY_NAME = 'Category Name',
-	SUB_CATEGORY_ID = 'Sub-Category ID',
-	SUB_CATEGORY_NAME = 'Sub-Category Name',
-	CITY = 'City',
-	EXPERIENCE_NAME = 'Experience Name',
-	EXPERIENCE_DATE = 'Experience Date',
-	TIMESLOTS_AVAILABLE = 'Timeslots Available',
-	AVAILABLE_TOURS = 'Available Tours',
-	NUMBER_OF_TOURS = 'No of Tours',
 }
 
-export enum CROSS_SELL_CTA_TYPES {
+enum CROSS_SELL_CTA_TYPES {
 	NEXT = 'Next',
 	SKIP_TO_PAYMENT = 'Skip to Payment',
 	MORE_DETAILS = 'More Details',
 	ORDER_DETAILS = 'Order Details',
 }
 
-export enum CROSS_SELL_SWIPESHEET_TYPES {
+enum CROSS_SELL_SWIPESHEET_TYPES {
 	DATE_SELECTION = 'Date Selection',
 	VARIANT_SELECTION = 'Variant Selection',
 	TIME_SELECTION = 'Time Selection',
@@ -594,4 +564,3 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 };
 
 export { AnalyticsContext };
-export default CrossSellAnalyticsProvider;

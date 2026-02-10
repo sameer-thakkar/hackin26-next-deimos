@@ -31,7 +31,7 @@ const selectedAndHoveredDate = css`
 	}
 `;
 
-export const DateBigWrapper = styled.div`
+const DateBigWrapper = styled.div`
 	text-align: center;
 	opacity: 1;
 	display: flex;

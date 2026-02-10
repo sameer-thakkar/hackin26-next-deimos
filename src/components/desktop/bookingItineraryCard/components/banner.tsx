@@ -20,7 +20,7 @@ import type { BannerVariant } from '../types';
 
 import { DiscountStrip } from './discountStrip';
 
-export const BannerContainer = styled.div`
+const BannerContainer = styled.div`
 	position: relative;
 	width: 100%;
 	border-top-left-radius: 12px;

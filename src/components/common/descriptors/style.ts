@@ -189,7 +189,7 @@ export const DescriptorActionTitle = styled.button<{ $labelColor?: string }>`
 	}
 `;
 
-export const DescriptorAction = styled.button`
+const DescriptorAction = styled.button`
 	flex-shrink: 0;
 	display: flex;
 	gap: 0.25rem;

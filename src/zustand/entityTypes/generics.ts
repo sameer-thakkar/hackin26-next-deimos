@@ -3,14 +3,10 @@ import type { TOperatingSchedule } from 'Components/desktop/operatingHoursTable/
 export enum MediaType {
 	IMAGE = 'IMAGE',
 	VIDEO = 'VIDEO',
-	PDF = 'PDF',
 }
 
 export enum MediaSourceType {
-	PARTNER = 'PARTNER',
-	SOURCED = 'SOURCED',
 	IN_HOUSE = 'IN_HOUSE',
-	HEADOUT_GUEST = 'HEADOUT_GUEST',
 }
 
 export type TMedia<T = null> = {

@@ -6,7 +6,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const BOTTOM_BAR_Z_INDEX = 100;
+const BOTTOM_BAR_Z_INDEX = 100;
 
 export const StyledBottomBar = styled.div<{
 	$hideSelectionDetails?: boolean;
@@ -69,7 +69,7 @@ export const ButtonWrapper = styled.div<{
 		$isExperimentalCard ? 'margin-left: auto;' : ''}
 `;
 
-export const PriceWrapper = styled.div`
+const PriceWrapper = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;

@@ -8,6 +8,6 @@ export type BottomSheetProps = {
 	hidePill?: boolean;
 };
 
-export type BottomSheetHandle = {
+type BottomSheetHandle = {
 	closeSheet: () => void;
 };

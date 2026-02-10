@@ -22,9 +22,7 @@ interface Props {
 	onChange: (page: number) => void;
 }
 
-export const PaginatorWrapper = styled.ul<
-	Pick<Props, 'rtl' | 'isOverlay' | 'bottom'>
->`
+const PaginatorWrapper = styled.ul<Pick<Props, 'rtl' | 'isOverlay' | 'bottom'>>`
 	bottom: ${props => props.bottom}rem;
 	left: 0;
 	right: 0;
@@ -55,7 +53,7 @@ const progressAnimation = keyframes`
 		width: 100%;
 	}
 `;
-export const PaginatorDot = styled.li<PaginatorButtonProps>`
+const PaginatorDot = styled.li<PaginatorButtonProps>`
 	position: relative;
 	overflow: hidden;
 	isolation: isolate;

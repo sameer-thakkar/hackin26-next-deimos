@@ -437,4 +437,4 @@ const serverFunctions = {};
 
 export default ProductPageElements;
 
-export { connectProductPage, serverFunctions };
+export { connectProductPage };

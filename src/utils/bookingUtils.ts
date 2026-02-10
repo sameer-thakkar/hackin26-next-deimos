@@ -168,7 +168,7 @@ export const getGuestList = ({
  * @param name the user field or just the name of the user field as an object
  * @returns {string} the error message for that user field
  */
-export const getUserFieldErrorMessage = ({ name }: any) => {
+const getUserFieldErrorMessage = ({ name }: any) => {
 	switch (name) {
 		case FIELD_NAME.NAME:
 			return FIELD_ERROR.NAME;
@@ -243,7 +243,7 @@ export const getBookingId = (bookingResponse: any, tourId?: any) =>
 		  )?.id
 		: bookingResponse.bookings[0].id;
 
-export const getScheduleInfoList = (pricing: any, date: any) => {
+const getScheduleInfoList = (pricing: any, date: any) => {
 	const { tours } = pricing;
 	return tours
 		.map((tour: any) => tour?.id)
@@ -404,7 +404,7 @@ export const getSelectSlotDateTime = ({
 	};
 };
 
-export const isFixedStart = (tour: any) => {
+const isFixedStart = (tour: any) => {
 	const { inventoryType } = tour;
 	return (
 		inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
@@ -416,7 +416,7 @@ export const isFixedStart = (tour: any) => {
 	Return an object with keys:
 	dateOfMonth, monthName, expandedDate, timeWithoutSeconds
 */
-export const getConstructedDateTimeData = (booking: any, pricing: any) => {
+const getConstructedDateTimeData = (booking: any, pricing: any) => {
 	const { id, selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimetoJSDate(selectedDate, selectedTime);
 	const expandedDate = formatUsingDayJS(dateTime, 'ddd, MMM D, YYYY');
@@ -529,7 +529,7 @@ export const getPeopleDescription = (booking: any, pricing: any) => {
  * @param selectedTourId
  * returns {Object} {nos: [2, 1], types: ['ADULT', 'CHILD']} or {nos: [3], types: ['Tickets']}
  */
-export const getPeopleSelections = (
+const getPeopleSelections = (
 	booking: any,
 	pricing: any,
 	selectedTourId?: string,
@@ -641,7 +641,7 @@ export const getPricesWithSelections = (
 	return pricesWithSelections;
 };
 
-export const getGroupForNumPeople = (groups: any, numPeople: any) => {
+const getGroupForNumPeople = (groups: any, numPeople: any) => {
 	// reverse-sorting w.r.t. size of group
 	const sortedPriceProfile = groups.sort(
 		(a: any, b: any) => a?.people - b?.people,
@@ -717,7 +717,7 @@ export const getTourPriceProfile = (
 	return null;
 };
 
-export const getPaxValidation = (pricing: any, booking: any) => {
+const getPaxValidation = (pricing: any, booking: any) => {
 	const inventory = getSelectedInventory(pricing, booking);
 
 	if (inventory) {
@@ -746,11 +746,7 @@ export const getPaxValidation = (pricing: any, booking: any) => {
 	return null;
 };
 
-export const getTourPaxValidation = (
-	pricing: any,
-	booking: any,
-	tourId: any,
-) => {
+const getTourPaxValidation = (pricing: any, booking: any, tourId: any) => {
 	const selectionState = getTourSelectionState(booking, tourId);
 	const { selectedTourDate, selectedTourTime } = selectionState;
 	const inventory = getAvailableInventory(
@@ -769,7 +765,7 @@ export const getTourPaxValidation = (
 	return null;
 };
 
-export const getNetPricePayable = ({
+const getNetPricePayable = ({
 	// @ts-expect-error TS(7031): Binding element 'pricing' implicitly has an 'any' ... Remove this comment to see the full error message
 	pricing,
 	// @ts-expect-error TS(7031): Binding element 'booking' implicitly has an 'any' ... Remove this comment to see the full error message
@@ -790,7 +786,7 @@ export const getNetPricePayable = ({
 	return totalPrice;
 };
 
-export const getTotalPriceForProfile = (
+const getTotalPriceForProfile = (
 	booking: any,
 	pricing: any,
 	priceProfile: any,
@@ -836,11 +832,7 @@ export const getAMGroupProfile = (groupSize: any) => ({
 	people: groupSize,
 });
 
-export const getPeopleProfile = ({
-	selectionMap,
-	groupSize,
-	priceProfile,
-}: any) => {
+const getPeopleProfile = ({ selectionMap, groupSize, priceProfile }: any) => {
 	const type =
 		groupSize > 0 ? PROFILE_TYPE.PER_GROUP : PROFILE_TYPE.PER_PERSON;
 	const groupProfile = getAMGroupProfile(groupSize);
@@ -858,7 +850,7 @@ export const getPeopleProfile = ({
 	};
 };
 
-export const getAMCustomerUser = ({ booking }: any) => {
+const getAMCustomerUser = ({ booking }: any) => {
 	// @ts-expect-error TS(7034): Variable 'keyValueUserDetails' implicitly has type... Remove this comment to see the full error message
 	const keyValueUserDetails = [];
 	booking?.userFields.forEach((user: any, index: any) => {
@@ -890,7 +882,7 @@ export const getAMCustomerUser = ({ booking }: any) => {
 	return keyValueUserDetails;
 };
 
-export const getTourUserDetails = ({ booking, tourId }: any) => {
+const getTourUserDetails = ({ booking, tourId }: any) => {
 	// @ts-expect-error TS(7034): Variable 'keyValueUserDetails' implicitly has type... Remove this comment to see the full error message
 	const keyValueUserDetails = [];
 	const tourUserFields = getTourSelectionState(
@@ -926,7 +918,7 @@ export const getTourUserDetails = ({ booking, tourId }: any) => {
 	return keyValueUserDetails;
 };
 
-export const updateBookingDateTimezone = (bookingDetails: any) => {
+const updateBookingDateTimezone = (bookingDetails: any) => {
 	const { booking, originalTimezone, targetTimezone } = bookingDetails;
 	const { selectedDate: viewSelectedDate, selectedTime: viewSelectedTime } =
 		booking;
@@ -943,7 +935,7 @@ export const updateBookingDateTimezone = (bookingDetails: any) => {
 	};
 };
 
-export const getBookingDetails = ({
+const getBookingDetails = ({
 	pricing,
 	booking,
 	comment,
@@ -1931,10 +1923,7 @@ export const getTimeSlot = (
 	return { time, priceTag, availability };
 };
 
-export const getCombinedAvailability = (
-	inventories: any,
-	availableSeatsMap: any,
-) => {
+const getCombinedAvailability = (inventories: any, availableSeatsMap: any) => {
 	if (!inventories)
 		return {
 			isLimited: true,
@@ -1975,7 +1964,7 @@ export const getCombinedAvailability = (
 		.reduce(combineAvailability, { isLimited: true, seatsLeft: 0 });
 };
 
-export const formatUserFields = (
+const formatUserFields = (
 	userFields: customUserFieldType[],
 	selectedVendorId: number,
 ): customUserFieldModelType[] =>
@@ -1983,7 +1972,7 @@ export const formatUserFields = (
 		createUserFieldModel(field, selectedVendorId),
 	);
 
-export const getFreshUserFieldsArray = ({
+const getFreshUserFieldsArray = ({
 	pricing,
 	booking,
 	tourId,
@@ -2144,7 +2133,7 @@ export const getUserFieldsArray = ({
 };
 
 // Wallet credits a user has.
-export const getWalletCredits = (user: any) => {
+const getWalletCredits = (user: any) => {
 	if (!user) return 0;
 	const { walletCredits, walletToBaseCurrencyConversionRate } = user;
 	if (walletToBaseCurrencyConversionRate) {
@@ -2201,7 +2190,7 @@ export const getUserFieldIndex = (userFields: any, fieldName: any) => {
 	return userFields?.[0].findIndex((item: any) => item?.name === fieldName);
 };
 
-export const getPaxCount = (selectionMap: any) => {
+const getPaxCount = (selectionMap: any) => {
 	let paxCount = 0;
 	selectionMap.forEach((value: any) => {
 		paxCount += value;
@@ -2209,7 +2198,7 @@ export const getPaxCount = (selectionMap: any) => {
 	return paxCount;
 };
 
-export const getAddressLine = (startPoint: any) => {
+const getAddressLine = (startPoint: any) => {
 	let { addressLine1: address } = startPoint;
 	const { addressLine2, cityName, postalCode, state, countryCode } =
 		startPoint;
@@ -2229,8 +2218,7 @@ export const isBroadwayShow = (product: any) => {
 
 export const isLttShow = (host: any) => host.includes('london-theater-tickets');
 
-export const isBroadwayMB = (host: any) =>
-	host.includes('broadway-show-tickets');
+const isBroadwayMB = (host: any) => host.includes('broadway-show-tickets');
 
 export const getTourSelectionState = (booking: any, tourId: any) =>
 	booking?.comboSelections?.[String(tourId)];
@@ -2386,7 +2374,7 @@ export const getPrimaryUserTraitsFromBooking = ({ booking, isCombo }: any) => {
 	}, {});
 };
 
-export const shouldShowValidity = (validityType: any) => {
+const shouldShowValidity = (validityType: any) => {
 	return (
 		validityType === VALIDITY_TYPES.UNTIL_DATE ||
 		validityType === VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE
@@ -2407,7 +2395,7 @@ export const getUnchosenTours = (tourIds: number[], tourSelections: any) => {
 		);
 };
 
-export const getTotalPriceForAllSeats = (seats: any, currency: ICurrency) => {
+const getTotalPriceForAllSeats = (seats: any, currency: ICurrency) => {
 	let totalPrice = 0,
 		scratchPrice = 0;
 	if (seats && seats.length > 0) {
@@ -2429,7 +2417,7 @@ export const getTotalPriceForAllSeats = (seats: any, currency: ICurrency) => {
 	};
 };
 
-export const getComboSelectedTourVendorId = ({
+const getComboSelectedTourVendorId = ({
 	booking,
 	tourId,
 	pricing,
@@ -2447,11 +2435,7 @@ export const getComboSelectedTourVendorId = ({
 	return inventory.vendorId;
 };
 
-export function findTourId(
-	pricing: any,
-	selectedDate: string,
-	selectedTime: string,
-) {
+function findTourId(pricing: any, selectedDate: string, selectedTime: string) {
 	const entries = pricing.inventoryMapByDateTime[selectedDate];
 	if (!entries) return null;
 
@@ -2461,7 +2445,7 @@ export function findTourId(
 	return foundEntry ? foundEntry.tourId : null;
 }
 
-export function findVariantId(pricing: any, tourId: string) {
+function findVariantId(pricing: any, tourId: string) {
 	const tours = pricing.tourMap[tourId];
 	if (!tours) return null;
 
@@ -2470,12 +2454,12 @@ export function findVariantId(pricing: any, tourId: string) {
 	return foundTour ? foundTour.variantId : null;
 }
 
-export function getBookingReserveSessionId(booking: any, id: number) {
+function getBookingReserveSessionId(booking: any, id: number) {
 	return booking?.reserveSessions?.sessions?.[id][booking?.selectedVariantId]
 		?.reserveSessionId;
 }
 
-export const isGuidedTourExperiment = (product: any) => {
+const isGuidedTourExperiment = (product: any) => {
 	const tourVariants = product?.variants?.map(({ tours }: any) => tours[0]);
 	const isGuidedTour = Object.keys(
 		generatePotentialPropertyValuesMap(tourVariants),
@@ -2577,7 +2561,7 @@ type TValidateMobileBookingFlowParams = {
 	tourMinInventoryData: any;
 };
 
-export const validateMobileBookingFlow = ({
+const validateMobileBookingFlow = ({
 	pricing,
 	booking,
 	id,

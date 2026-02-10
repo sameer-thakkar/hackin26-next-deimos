@@ -54,7 +54,7 @@ interface MobileViewHeaderProps {
 	children: React.ReactNode;
 }
 
-export const MobileViewHeader = ({
+const MobileViewHeader = ({
 	showHelpLink = false,
 	children,
 }: MobileViewHeaderProps) => {

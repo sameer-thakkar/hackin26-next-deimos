@@ -12,7 +12,7 @@ import type { EXPERIMENT_VARIANTS } from 'Reducers/experiments';
 
 export const EXPERIMENT_GROUP_COOKIE_KEY_PREFIX = 'statsig_';
 
-export const getAndSetExperimentFromCookies = ({
+const getAndSetExperimentFromCookies = ({
 	docCookies,
 	dispatch,
 }: {

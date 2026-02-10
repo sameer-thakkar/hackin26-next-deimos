@@ -13,7 +13,7 @@ import { HOLIDAY_CONFIG_LIST } from './constants';
  * - The `primaryCollectionId` is in the sensitive collection list.
  * - The `country` is not in the `includedCountries` list.
  */
-export const shouldExcludeHolidayTheming = (
+const shouldExcludeHolidayTheming = (
 	country: string,
 	includedCountries?: string[],
 	includedCollectionIDs?: number[],

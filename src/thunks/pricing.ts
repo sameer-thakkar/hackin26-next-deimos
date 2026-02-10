@@ -254,7 +254,7 @@ export type TUserFieldsAPIResponse = Record<
 >;
 
 // TODO: move this function to somewhere more appropriate since this is not a thunk or (directly) related to pricing
-export const fetchBulkUserFields = async (
+const fetchBulkUserFields = async (
 	productIds: (number | string)[],
 	state: RootStateOrAny,
 ) => {

@@ -27,7 +27,7 @@ export const CategoryRatingText = styled.div`
 	pointer-events: none;
 `;
 
-export const PrimarySubCategoryIcon = styled.div<{ $svgUrl: string | false }>`
+const PrimarySubCategoryIcon = styled.div<{ $svgUrl: string | false }>`
 	background-color: ${colors.WHITE};
 	height: 0.875rem;
 	width: 0.875rem;

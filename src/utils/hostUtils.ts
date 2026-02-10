@@ -40,7 +40,7 @@ export const isWhitelabel = ({ host }: { host?: string }) => {
 	}
 };
 
-export const isExternalWhitelabel = ({ host }: { host?: string }) => {
+const isExternalWhitelabel = ({ host }: { host?: string }) => {
 	switch (host) {
 		case 'book.tickets.co.uk':
 		case 'margotickets.headout.com':
@@ -57,10 +57,8 @@ export const isNonHeadoutWhitelabel = ({ host }: { host?: string }) =>
 	!(host?.includes('headout') || host?.includes('localhost')) ||
 	isExternalWhitelabel({ host });
 
-export const showCashbackInfoSection = (
-	cookies: Record<string, any>,
-	host: string,
-) => !isAffiliate(cookies) && !isExternalWhitelabel({ host });
+const showCashbackInfoSection = (cookies: Record<string, any>, host: string) =>
+	!isAffiliate(cookies) && !isExternalWhitelabel({ host });
 
 export const getHostPrimaryDomainName = (host?: string) =>
 	host?.replace(/www.|book./g, '')?.toUpperCase();

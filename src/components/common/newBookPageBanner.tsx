@@ -9,7 +9,7 @@ import { PaxInfoSection } from 'Components/mobile/experimentalSelectScreen/paxIn
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const StyledBanner = styled.div<{
+const StyledBanner = styled.div<{
 	showPromoBanner: boolean;
 	clampText: boolean;
 	isSingleItem: boolean;

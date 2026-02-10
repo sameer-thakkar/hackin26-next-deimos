@@ -17,7 +17,7 @@ export type TProduct = {
 		description?: string | null;
 		type?: string;
 	}[];
-	medias: TMedia<MediaType.IMAGE | MediaType.VIDEO | MediaType.PDF>[];
+	medias: TMedia<MediaType.IMAGE | MediaType.VIDEO>[];
 	listingPrice: TListingPrice;
 	primaryCollection?: TCatObj;
 	primaryCategory?: TCatObj;

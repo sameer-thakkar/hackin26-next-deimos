@@ -11,7 +11,7 @@ import { sendException } from './coralogix/log';
  * So be careful what kind of data you want to store here.
  */
 
-export const clear = () => {
+const clear = () => {
 	sessionStore.clear();
 };
 
@@ -19,7 +19,7 @@ export const read = (key: any) => {
 	return sessionStore.getItem(key);
 };
 
-export const write = (key: any, value: any) => {
+const write = (key: any, value: any) => {
 	try {
 		sessionStore.setItem(key, value);
 	} catch (e) {

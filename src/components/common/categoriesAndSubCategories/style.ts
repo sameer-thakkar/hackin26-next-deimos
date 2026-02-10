@@ -103,7 +103,7 @@ export const HorizontalTabSection = styled.div`
 	}
 `;
 
-export const TabSectionMobile = styled.ul`
+const TabSectionMobile = styled.ul`
 	width: 100%;
 	position: relative;
 	overflow-x: auto;
@@ -169,7 +169,7 @@ export const SubCategoriesContainer = styled.div<{
 	}
 `;
 
-export const SubCategory = styled.a`
+const SubCategory = styled.a`
 	display: flex;
 	flex-direction: row;
 	flex-wrap: nowrap;

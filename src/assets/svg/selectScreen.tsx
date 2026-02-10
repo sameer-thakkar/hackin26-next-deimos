@@ -10,7 +10,7 @@ export const TickSvg = (props: any) => (
 	</svg>
 );
 
-export const SeatmapTickSvg = ({
+const SeatmapTickSvg = ({
 	width,
 	height,
 	id,
@@ -175,7 +175,7 @@ export const CloseMin = (props: React.SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
-export const SeatIcon = () => (
+const SeatIcon = () => (
 	<svg
 		width='16'
 		height='24'
@@ -212,7 +212,7 @@ export const SeatIcon = () => (
 	</svg>
 );
 
-export const ZoomIn = () => (
+const ZoomIn = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='21'
@@ -229,7 +229,7 @@ export const ZoomIn = () => (
 	</svg>
 );
 
-export const ZoomOut = () => (
+const ZoomOut = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='21'

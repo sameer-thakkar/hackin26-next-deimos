@@ -6,7 +6,7 @@ export const setThunkErrorByCategory = (errorCategory: any, error: any) => ({
 	type: ActionTypes.SET_THUNK_ERROR,
 });
 
-export const clearThunkErrorByCategory = (errorCategory: any) => ({
+const clearThunkErrorByCategory = (errorCategory: any) => ({
 	errorCategory,
 	type: ActionTypes.CLEAR_THUNK_ERROR,
 });

@@ -15,7 +15,7 @@ import {
 	StyledLinkWrapper,
 } from '../../reviewElement/style';
 
-export const Container = styled.div`
+const Container = styled.div`
 	margin: auto auto 0;
 	padding: 4.5rem 0 2.625rem;
 	max-width: 75rem;
@@ -30,7 +30,7 @@ export const Container = styled.div`
 	}
 `;
 
-export const HeadingWrapper = styled.div`
+const HeadingWrapper = styled.div`
 	display: flex;
 	flex-direction: row;
 	width: 100%;
@@ -43,7 +43,7 @@ export const HeadingWrapper = styled.div`
 	}
 `;
 
-export const Heading = styled.h2`
+const Heading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 
 	@media (max-width: 768px) {
@@ -114,7 +114,7 @@ export const GradientWrapper = styled.div<{
 	}
 `;
 
-export const LottieContainer = styled.div`
+const LottieContainer = styled.div`
 	display: inline-block;
 	max-width: 2rem;
 	margin-left: 0.625rem;
@@ -125,7 +125,7 @@ export const LottieContainer = styled.div`
 	}
 `;
 
-export const MobileCarousel = styled.div`
+const MobileCarousel = styled.div`
 	display: flex;
 	flex-direction: row;
 	overflow-x: auto;

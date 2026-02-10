@@ -80,7 +80,7 @@ import {
 } from '../affirmPromotionalMessages';
 import { RadioButton } from '../radioButton';
 
-export const StyledPaymentMethodCard = styled.div<{
+const StyledPaymentMethodCard = styled.div<{
 	isSelected?: boolean;
 	$hasOnlySinglePaymentMethod?: boolean;
 	$decreaseOpacity?: boolean;
@@ -192,7 +192,7 @@ const StyledPaymentMethodsWrapper = styled.div<{ $removeTopMargin?: boolean }>`
 	${({ $removeTopMargin }) => $removeTopMargin && `margin-top: 0;`}
 `;
 
-export const otherPaymentMethodStyles = {
+const otherPaymentMethodStyles = {
 	container: css({
 		display: 'flex',
 		flexDirection: 'column',
@@ -253,7 +253,7 @@ type Props = {
 	showBnplSavedCard?: boolean;
 };
 
-export const PAYMENT_METHOD_ICONS = {
+const PAYMENT_METHOD_ICONS = {
 	[PAYMENT_METHOD.CARD]: <Icon svg={CreditCard} height={24} width={24} />,
 	[PAYMENT_METHOD.APPLE_PAY]: <Icon svg={ApplePay} height={20} width={20} />,
 	[PAYMENT_METHOD.GOOGLE_PAY]: <Icon svg={GPay} height={24} width={24} />,

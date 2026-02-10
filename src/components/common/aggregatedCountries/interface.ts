@@ -8,7 +8,7 @@ export type TReviewCountries = {
 	count: number;
 };
 
-export type TAggregatedCountriesProps = {
+type TAggregatedCountriesProps = {
 	slideAnimation?: boolean;
 	lang?: string;
 	reviewCountries: TReviewCountries;

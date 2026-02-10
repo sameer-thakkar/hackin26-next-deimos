@@ -1,6 +1,6 @@
 import { read, write } from './localStorageUtils';
 
-export const constructSurveyStoreKey = (survey: any) => `${survey}SuveyShown`;
+const constructSurveyStoreKey = (survey: any) => `${survey}SuveyShown`;
 
 export const isSurveyDone = (survey: any) =>
 	!!read(constructSurveyStoreKey(survey));

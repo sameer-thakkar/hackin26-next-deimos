@@ -41,12 +41,12 @@ export function getTicketLabel({
 	);
 }
 
-export const priceOf = (inventory: Record<string, any>) => {
+const priceOf = (inventory: Record<string, any>) => {
 	if (!inventory?.priceProfile) return Number.MAX_SAFE_INTEGER;
 	return getListingPriceFromPriceProfile(inventory?.priceProfile);
 };
 
-export const sortTiers = (a: TClassCardData, b: TClassCardData) => {
+const sortTiers = (a: TClassCardData, b: TClassCardData) => {
 	if (a.inventory && b.inventory) {
 		return (
 			getListingPriceFromPriceProfile(a.inventory.priceProfile) -

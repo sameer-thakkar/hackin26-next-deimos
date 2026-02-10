@@ -28,7 +28,7 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import HeaderLoginBox from './headerLoginBox';
 
-export const CheckoutHeader = styled.div`
+const CheckoutHeader = styled.div`
 	top: 0;
 	z-index: 999;
 	.core-loading-dots {

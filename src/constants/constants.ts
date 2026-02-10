@@ -307,9 +307,9 @@ export const GTM_KEY_TEST = {
 	COMMON: 'GTM-5NXSKCP',
 };
 
-export const GTM_AUTH_DEV = '8pwO-VJc8ITZdfyLd4gB9g';
+const GTM_AUTH_DEV = '8pwO-VJc8ITZdfyLd4gB9g';
 export const GTM_AUTH_PROD = 'gjKqx84Vs2f3zwF3HUVSdg';
-export const GTM_PREVIEW_DEV = 'env-305';
+const GTM_PREVIEW_DEV = 'env-305';
 export const GTM_PREVIEW_PROD = 'env-1';
 
 export const GTM_KEY_EXT = {
@@ -325,7 +325,7 @@ export const GCLOUD_KEY = {
 	DEV: 'AIzaSyBmvsC5WXgrpLMSYDt7VCF1IiIKpUQS818',
 };
 
-export const AMPLITUDE_KEY = {
+const AMPLITUDE_KEY = {
 	PROD: '0d0bf3b04d91a9a79926398eca5cac45',
 	SANDBOX: '9d33325a1028921e1dc2174dc0527722',
 };
@@ -369,7 +369,7 @@ export const BANNER_HOMEPAGE_MOBILE = {
 	redirectUrl: '',
 };
 
-export const BANNER_IMAGE_URLS = [
+const BANNER_IMAGE_URLS = [
 	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/desktop/headout-default-banner-desktop.png',
 ];
 
@@ -385,7 +385,7 @@ export const BANNER_IMAGE_URLS_CITY_PAGE_MOBILE = [
 	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/web/headout-default-banner-mobile-1.png',
 ];
 
-export const ACTIVITY_TYPES = {
+const ACTIVITY_TYPES = {
 	KEY_PRESS: 'Key Press',
 	SCROLL: 'Scroll',
 	CLICK: 'Click',
@@ -460,7 +460,7 @@ export const CUSTOM_HEADER = {
 	CHANNEL: 'x-channel',
 };
 
-export const CHANNEL_NAME_ID_MAP = {
+const CHANNEL_NAME_ID_MAP = {
 	TTD: '6',
 };
 
@@ -471,12 +471,12 @@ export const HEADER = {
 	ACCEPT_LANGUAGE: 'accept-language',
 };
 
-export const SESSION_TIME = {
+const SESSION_TIME = {
 	START_TIME: 'start_time',
 	LAST_UPDATE_TIME: 'last_update_time',
 };
 
-export const SEO_META_DESC =
+const SEO_META_DESC =
 	'✔ Best Price Guaranteed ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
 
 export const HASOFFER_TRANSACTION_ID_KEY = 'transaction_id';
@@ -625,7 +625,7 @@ export const FIELD_ERROR = {
 	WEIGHT: strings.CPUD_ERROR_WEIGHT,
 };
 
-export const FIELD_DESCRIPTION = {
+const FIELD_DESCRIPTION = {
 	EMAIL: strings.CPUD_YOUR_TICKETS_SENT_HERE,
 	PHONE: strings.CPUD_MENTION_COUNTRY,
 };
@@ -660,7 +660,7 @@ export const SORT_TYPE = {
 	DISCOUNT: 'DISCOUNT',
 };
 
-export const CITY_FILTER_TYPE = {
+const CITY_FILTER_TYPE = {
 	CITY_TOP_OFFERS: 'CITY_TOP_OFFERS',
 	COMBOS: 'COMBOS',
 };
@@ -727,7 +727,7 @@ export const FILTER_SORT_AND_OFFSET_KEYS = [
 
 export const HSID_COOKIE_NAME = 'h-sid';
 
-export const GMAPS_PARAM = {
+const GMAPS_PARAM = {
 	v: '3.exp',
 	key: 'AIzaSyASJdYx_PaF1NYURepT0FuEgqJIgy0wt30',
 };
@@ -818,7 +818,7 @@ export const LANGUAGE_SORT_ORDER = [
 	'ru',
 ];
 
-export const CALENDAR = {
+const CALENDAR = {
 	GOOGLE: 'GOOGLE',
 	OUTLOOK: 'OUTLOOK',
 	ICAL: 'ICAL',
@@ -826,11 +826,11 @@ export const CALENDAR = {
 
 export const TIMER_INFO_EXPERIMENT = 'TIMER_INFO_EXPERIMENT';
 
-export const EXIT_INTENT_EXPERIMENT_KEY = 'exit_intent_shown_v1';
+const EXIT_INTENT_EXPERIMENT_KEY = 'exit_intent_shown_v1';
 
-export const REFERRAL_LOGIN = 'REFERRAL_LOGIN';
+const REFERRAL_LOGIN = 'REFERRAL_LOGIN';
 
-export const INVENTORY_STRUCTURE = {
+const INVENTORY_STRUCTURE = {
 	SD_St_ST: 'SD_St_ST',
 	SD_St_MT: 'SD_St_MT',
 	SD_Mt_ST: 'SD_Mt_ST',
@@ -885,9 +885,9 @@ export const MWEB_DRAWER_TYPES = {
 
 export const SEARCH_DEBOUNCE_DELAY = 250;
 
-export const LIVE_CHAT_DELAY = 7000;
+const LIVE_CHAT_DELAY = 7000;
 
-export const GTM_INITIALIZATION_DELAY = 0;
+const GTM_INITIALIZATION_DELAY = 0;
 
 export const TOUR_FLOW_TYPE = {
 	MULTI_TOUR_FLOW: 'multi tour flow',
@@ -899,7 +899,7 @@ export const ANALYTICS_PLATFORM = {
 	MOBILE: 'Mobile',
 };
 
-export const BANNER_POSITION = {
+const BANNER_POSITION = {
 	TOP: 'TOP',
 	BOTTOM: 'BOTTOM',
 	NONE: 'NONE',
@@ -920,7 +920,7 @@ export const BANNER_TYPES = {
 	INFORMATION: 'INFORMATION',
 };
 
-export const BANNER_DISPLAY_SIZE = {
+const BANNER_DISPLAY_SIZE = {
 	PARTIAL: 'PARTIAL',
 	FULL: 'FULL',
 	TOP: 'TOP',
@@ -960,7 +960,7 @@ export const LOGIN_EVENT = {
 	FAILED: 'Sign In Failed',
 };
 
-export const ORDER_STATUS_API_POLLING_INTERVAL = 5000;
+const ORDER_STATUS_API_POLLING_INTERVAL = 5000;
 
 export const LIVE_CHAT_LICENCE_KEY = '8339531';
 
@@ -976,12 +976,11 @@ export const PREFERRED_COUNTRIES_CODES = [
 	'th',
 ];
 
-export const FLAGS_IMAGE =
-	'https://cdn-imgix-open.headout.com/flags/flags@2x.png';
+const FLAGS_IMAGE = 'https://cdn-imgix-open.headout.com/flags/flags@2x.png';
 
 export const CARD_BIN_LENGTH = 6;
 
-export const USER_STATUS_WHILE_BOOKING = {
+const USER_STATUS_WHILE_BOOKING = {
 	LOGGED_IN: 'LOGGED_IN',
 	NOT_LOGGED_IN: 'NOT_LOGGED_IN',
 };
@@ -990,7 +989,7 @@ export const MAX_LENGTH_FOR_PHONE_NUMBER = 18;
 
 export const HEADOUT_SUPPORT_LINE = '+1 347-897-0100';
 
-export const PERSONA = {
+const PERSONA = {
 	TOURIST: 'tourist',
 	LOCAL: 'local',
 };
@@ -1016,9 +1015,9 @@ export const HARRY_POTTER_CURSED_CHILD_TGID = '16816';
 
 export const BROADWAY_MAX_PAX = 6;
 
-export const BROADWAY_TIMER_DEFAULT = 480000;
+const BROADWAY_TIMER_DEFAULT = 480000;
 
-export const BROADWAY_ACCORDION = {
+const BROADWAY_ACCORDION = {
 	DATE: 'Date',
 	TIME: 'Time',
 	PAX: 'Pax',
@@ -1026,7 +1025,7 @@ export const BROADWAY_ACCORDION = {
 };
 
 export const RESERVATION_SESSION_STORAGE_KEY = 'reservationSessions';
-export const ADYEN_NATIVE3DS_RESULT_SESSION_KEY = '@h0_pv_n3ds_rtk_v2';
+const ADYEN_NATIVE3DS_RESULT_SESSION_KEY = '@h0_pv_n3ds_rtk_v2';
 /**
  * Session storage key used to indicate that the confirmation page should show the spinner loader.
  * This flag is set when the new payment verification flow is enabled for a TGID and the payment method is Apple Pay.
@@ -1098,15 +1097,15 @@ export const PROFILE_PAGE_TAB = {
 	SAVED_CARDS: 'saved-cards',
 };
 
-export const SEATMAP_RESIZE_THRESHOLD = 100;
+const SEATMAP_RESIZE_THRESHOLD = 100;
 
-export const ATTRACTION_TRACKER_AIRTABLE_LINK = {
+const ATTRACTION_TRACKER_AIRTABLE_LINK = {
 	DESKTOP:
 		'https://airtable.com/embed/shrxPunRNi4o7WOoD?backgroundColor=gray&viewControls=on',
 	MOBILE: 'https://airtable.com/embed/shraqmmKupJPPesvY?backgroundColor=gray&viewControls=on',
 };
 
-export const COVID_PAGES_MORE_READS = [
+const COVID_PAGES_MORE_READS = [
 	{
 		heading: 'Post COVID 19 Packing Essentials',
 		link: 'https://www.headout.com/blog/post-covid-travel-packing-checklist/',
@@ -1137,11 +1136,10 @@ export const COVID_PAGES_MORE_READS = [
 	},
 ];
 
-export const SLIDERS_X_AXIS_SCROLL_MIN_THRESHOLD = 5;
-export const SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD = 50;
+const SLIDERS_X_AXIS_SCROLL_MIN_THRESHOLD = 5;
+const SLIDERS_Y_AXIS_SCROLL_MIN_THRESHOLD = 50;
 
-export const AIRTABLE_BASE_LINK =
-	'https://api.airtable.com/v0/appCiV6q7KyN8meXg';
+const AIRTABLE_BASE_LINK = 'https://api.airtable.com/v0/appCiV6q7KyN8meXg';
 
 export const QUERY_PARAM = {
 	CURRENCY_CODE: 'currencyCode',
@@ -1218,7 +1216,7 @@ export const QUERY_PARAM_WHITELIST = [
 	QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX,
 ];
 
-export const HEADOUT_FROM_HOME = {
+const HEADOUT_FROM_HOME = {
 	IMAGE: 'https://cdn-imgix-open.headout.com/headout-from-home/popup.jpg',
 	LINK: 'https://www.headout.com/blog/virtual-tour-world/',
 	LOCAL_STORE_KEY: 'headout_from_home_popup_closed',
@@ -1430,7 +1428,7 @@ export const DOWNLOAD_APP_SECTION_BACKGROUND_IMAGE = {
 	mobile: 'https://cdn-imgix.headout.com/assets/images/banner/app_download_bg_mobile.png',
 };
 
-export const CONTACT_ICONS = {
+const CONTACT_ICONS = {
 	EMAIL: 'https://cdn-imgix-open.headout.com/headout-connect/contact-icons/Mail.svg',
 	PHONE: 'https://cdn-imgix-open.headout.com/headout-connect/contact-icons/Phone.svg',
 	HELP: 'https://cdn-imgix-open.headout.com/headout-connect/contact-icons/Help.svg',
@@ -1459,14 +1457,14 @@ export const INFORMATION_BANNER_TYPE = {
 
 export const BLOG_LINK = 'https://www.headout.com/blog/';
 
-export const COMPANY_BLOG_LINK = 'https://backstage.headout.com/';
+const COMPANY_BLOG_LINK = 'https://backstage.headout.com/';
 
 export const HEADOUT_STUDIO_LINK = 'https://www.headout.studio/';
 
 export const INFLUENCER_PROGRAM_LINK =
 	'https://creators.headout.com/?utm_source=footer&utm_medium=web&utm_campaign=hfc';
 
-export const HUB_LINK = 'https://hub.headout.com/login/';
+const HUB_LINK = 'https://hub.headout.com/login/';
 
 export const JOIN_HEADOUT_LINK = 'https://hub.headout.com/';
 
@@ -1502,7 +1500,7 @@ export const SORT_ORDER_KEY = {
 	DESC: 'DESC',
 };
 
-export const SORT_TYPE_KEY = {
+const SORT_TYPE_KEY = {
 	RECOMMENDED: 'RECOMMENDED',
 	POPULARITY: 'POPULARITY',
 	PRICE: 'PRICE',
@@ -1533,7 +1531,7 @@ export const SORT_MODE_KEY = {
 	PRICE_HIGH_TO_LOW: 'PRICE_HIGH_TO_LOW',
 };
 
-export const SORT_MODE = {
+const SORT_MODE = {
 	RECOMMENDED: {
 		key: SORT_MODE_KEY.RECOMMENDED,
 		label: 'CP_PICKED_FOR_YOU', // cannot localize here since this gets pre-computed
@@ -1562,14 +1560,14 @@ export const SORT_MODE = {
 
 export const BARCELONA_PASS_URL = 'https://www.barcelonapass.com/';
 
-export const PRODUCT_CARD_TYPES = {
+const PRODUCT_CARD_TYPES = {
 	SEARCH_CARD: 'search_card',
 	REGULAR: 'regular',
 };
 
 export const RECENTLY_VIEWED_ENTITIES = 'recentlyViewedEntities';
 
-export const INSTANT_CHECKOUT_TOUR_IDS = 'instantCheckoutTourIds';
+const INSTANT_CHECKOUT_TOUR_IDS = 'instantCheckoutTourIds';
 
 export const RECENTLY_VIEWED_CITIES_KEY = 'recentlyViewedCities';
 
@@ -1639,7 +1637,7 @@ export const FILTER_VIEW_PAGE_TYPE = {
 	PERSONA: 'Persona Page',
 };
 
-export const CANCELLATION_POLICY = {
+const CANCELLATION_POLICY = {
 	FULL: 'FULL',
 	PARTIAL: 'PARTIAL',
 };
@@ -1671,12 +1669,12 @@ export const PRODUCTS_GRID_DEFAULT_COUNT = 8;
 export const HEADOUT_PICKS_EXPERIENCES = 50;
 export const TOP_DESTINATIONS_COUNT = 30;
 export const TOP_ATTRACTIONS_COUNT = 10;
-export const TOP_EXPERIENCES_COUNT = 10;
-export const NEW_EXPERIENCES_CARD_COUNT = 12;
+const TOP_EXPERIENCES_COUNT = 10;
+const NEW_EXPERIENCES_CARD_COUNT = 12;
 export const TOP_EXPERIENCES_CARDS_COUNT = 12;
 export const NEAR_BY_CITIES_COUNT = 10;
 export const COLLECTION_PAGE_PRODUCT_CARD_COUNT = 9;
-export const TOP_OFFERS_COUNT = 6;
+const TOP_OFFERS_COUNT = 6;
 export const AUTOMATED_PRODUCT_RANKING_VERSION = 'v3';
 export const AUTOMATED_PRODUCT_RANKING_BY_CATEGORY_VERSION = 'v3';
 export const AUTOMATED_PRODUCT_RANKING_BY_SUBCATEGORY_VERSION = 'v3';
@@ -1690,14 +1688,14 @@ export const COMBO_SUBSTEP = {
 	PAX_FIELDS: 'PAX_FIELDS',
 };
 
-export const RESERVATION_TYPE = {
+const RESERVATION_TYPE = {
 	UPCOMING: 'UPCOMING',
 	PREVIOUS: 'PREVIOUS',
 };
 
 export const DAY_MONTH_DATE_YEAR_FORMAT = 'ddd, MMM D, YYYY';
 
-export const TRAILING_CURRENCY_SYMBOLS_LANGS = ['it', 'de', 'fr', 'es'];
+const TRAILING_CURRENCY_SYMBOLS_LANGS = ['it', 'de', 'fr', 'es'];
 
 export const LANGS_WITH_COMMA_IN_PRICE = ['de', 'es', 'fr', 'pt', 'it', 'nl'];
 
@@ -1707,7 +1705,7 @@ export const DE_TIME_SUFFIX = 'Uhr';
 
 export const NL_TIME_SUFFIX = 'uur';
 
-export const DEFAULT_REVIEWER_DP =
+const DEFAULT_REVIEWER_DP =
 	'https://cdn-s3-open.headout.com/reviews/default.png';
 
 export const CALENDAR_CONSTS = {
@@ -1797,7 +1795,7 @@ export const THREE_DS_REDIRECT_TYPE = {
 	SUCCESS: '3DS_SUCCESS',
 };
 
-export const ALTS_CANCELLATION_SLACK_CHANNEL_ID = 'G2DLJQC14';
+const ALTS_CANCELLATION_SLACK_CHANNEL_ID = 'G2DLJQC14';
 
 export const BOOKING_SELECTION_LSCACHE_EXPIRY = 30;
 
@@ -1843,7 +1841,7 @@ export const MODAL_CLOSE_REASON = {
 
 export const MAX_DESCRIPTORS_DISPLAYED = 6;
 
-export enum seatMapListenerType {
+enum seatMapListenerType {
 	iframeInitCompleted = 'iframeInitCompleted',
 	initializingSeatmapStarted = 'initializingSeatmapStarted',
 	initializingSeatmapCompleted = 'initializingSeatmapCompleted',
@@ -2011,9 +2009,7 @@ export const ZENDESK_VALIDITY_REGEX = /^[a-zA-Z0-9~!$%^&*_=+}{'\?\-\.@]+$/;
 
 export const HSID_DEFAULT_VALUE = 'HSID_DEFAULT_VALUE';
 
-export const DOMAINS_WITH_INDEXED_BOOKING_FLOWS = [
-	'book.london-theater-tickets.com',
-];
+const DOMAINS_WITH_INDEXED_BOOKING_FLOWS = ['book.london-theater-tickets.com'];
 
 export const SEARCH_RESULT_TYPE = {
 	CITY_COLLECTION: 'City Collection',
@@ -2027,10 +2023,10 @@ export const DINO_LOTTIE_URL =
 
 export const CASHBACK_LOTTIE_URL = `https://cdn-imgix.headout.com/assets/lottie/cashbackCoinAnimation.json`;
 
-export const HEARTS_LOTTIE_URL =
+const HEARTS_LOTTIE_URL =
 	'https://cdn-imgix.headout.com/assets/lottie/reviewCountryBannerBackgroundHearts.json';
 
-export const FIREWORKS_LOTTIE_URL =
+const FIREWORKS_LOTTIE_URL =
 	'https://cdn-imgix.headout.com/assets/lottie/fireworksAnimation.json';
 
 export const STUDENTBEANS_CONNECT_LINK = {
@@ -2248,7 +2244,7 @@ export const HOME_PAGE_FALLBACK_BANNER_MWEB =
 export const HEART_URL =
 	'https://cdn-imgix-open.headout.com/home/lottie-json/heart.json';
 
-export const CASHBACK_COIN_ANIMATION_URL =
+const CASHBACK_COIN_ANIMATION_URL =
 	'https://cdn-s3.headout.com/assets/lottie/cashbackCoinAnimation.json';
 
 export const FLAGS_FOLDER_URL =
@@ -2327,7 +2323,7 @@ export const SEARCH_ENTITY_TYPE = {
 	COLLECTION: 'collections',
 };
 
-export const SEARCH_INDEX_SETTINGS = {
+const SEARCH_INDEX_SETTINGS = {
 	CITY: {
 		searchableAttributes: [
 			'displayName',
@@ -2392,7 +2388,7 @@ export const CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES = [
 	'LISBON',
 ];
 
-export const COMBO_UPSELL_TGID_TID_MAP: { [key: string]: string | string[] } = {
+const COMBO_UPSELL_TGID_TID_MAP: { [key: string]: string | string[] } = {
 	'3437': '5310',
 	'1866': '2638',
 	'6732': '17521',
@@ -2407,7 +2403,7 @@ export const COMBO_UPSELL_TGID_TID_MAP: { [key: string]: string | string[] } = {
 	'3394': '5251',
 };
 
-export const COMBO_UPSELL_NON_FEE_TGIDS = [
+const COMBO_UPSELL_NON_FEE_TGIDS = [
 	'3437',
 	'1866',
 	'6732',
@@ -2417,11 +2413,11 @@ export const COMBO_UPSELL_NON_FEE_TGIDS = [
 	'3394',
 ];
 
-export const BLIMP_ANIMATION_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/blimpAnimation.json`;
+const BLIMP_ANIMATION_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/blimpAnimation.json`;
 
-export const COMBO_UPSELL_ANIMATION_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/comboUpsell.json`;
+const COMBO_UPSELL_ANIMATION_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/comboUpsell.json`;
 
-export const CONFUSED_DINO_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/confusedDinoLottie.json`;
+const CONFUSED_DINO_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/confusedDinoLottie.json`;
 
 export const F1_EXPERIENCE_DATE_MAP = {
 	'6735': '2023-11-24',
@@ -2435,14 +2431,14 @@ export const F1_EXPERIENCE_DATE_MAP = {
 	'21071': '2023-09-01',
 	'23520': '2023-07-30',
 };
-export const UAE_COUNTRY_CODE = 'ae';
+const UAE_COUNTRY_CODE = 'ae';
 export const COLLECTIONS_LIMIT = {
 	PLACES_TO_VISIT: 100,
 	GLOBAL_HOMEPAGE: 50,
 	DEFAULT: 20,
 };
 
-export const PRODUCT_LIST_LIMIT = {
+const PRODUCT_LIST_LIMIT = {
 	DEFAULT: 30,
 };
 
@@ -2510,7 +2506,7 @@ export const COLLECTIONS_SITEMAP_FILTERS = [
 	},
 ];
 
-export const FPX_RESULT_CODE = {
+const FPX_RESULT_CODE = {
 	AUTHORISED: 'authorised',
 	REFUSED: 'refused',
 	CANCELLED: 'cancelled',
@@ -2587,7 +2583,7 @@ export const ERROR_MESSAGES = Object.freeze({
 	USER_ABORTED: 'The user aborted a request.',
 });
 
-export const RIV_CHAIR_ANIMATION =
+const RIV_CHAIR_ANIMATION =
 	'https://cdn-imgix.headout.com/assets/rive/seatLoader.riv';
 
 export const HARDCODED_BILINKS = {
@@ -2595,13 +2591,13 @@ export const HARDCODED_BILINKS = {
 		'JTdCJTIydCUyMiUzQSUyMkV4dHJhJTIwMTUlMjUlMjBPZmYlMjBvbiUyMFlvdXIlMjBGaXJzdCUyMFB1cmNoYXNlJTIwb2YlMjBWaWV3JTIwQXQlMjBUaGUlMjBQYWxtJTIwVGlja2V0cyUyMiUyQyUyMmRlc2MlMjIlM0ElMjJVc2UlMjBjb2RlJTIwRlJFU0gxNSUyMHVwb24lMjBjaGVja291dC4lMjBIdXJyeSUyQyUyMGxpbWl0ZWQlMjB0aW1lJTIwb2ZmZXIlMjBvbmx5LiUyMiUyQyUyMmMlMjIlM0ElMjJGUkVTSDE1JTIyJTJDJTIydHlwZSUyMiUzQSUyMlBST01PX01BTlVBTCUyMiUyQyUyMndpbGRDYXJkJTIyJTNBJTIyREFJTFklMjIlN0Q%3D',
 };
 
-export const BROADWAY_SEAT_SELECTION_VISUALIZATION = [
+const BROADWAY_SEAT_SELECTION_VISUALIZATION = [
 	10017, 11340, 1293, 19633, 23939, 24671, 24920, 25023, 519, 5838, 10069,
 	11845, 17676, 19636, 24533, 24863, 24929, 512, 5806, 730, 508, 507, 24867,
 	25023, 25380, 25633, 25673, 25746, 25747, 25949, 26404, 26501,
 ];
 
-export const BRAND_EXPERIMENT_EXEMPTED_CITIES = ['ROME', 'PARIS', 'DUBAI'];
+const BRAND_EXPERIMENT_EXEMPTED_CITIES = ['ROME', 'PARIS', 'DUBAI'];
 
 export const MICROSOFT_LCID_MAP: { [key: string]: number } = {
 	en: 1033,
@@ -2625,7 +2621,7 @@ export const CTA_TYPE = {
 
 export const SHORTER_CACHE_AGE = 10;
 
-export const LOCALHOST = 'http://localhost:4000';
+const LOCALHOST = 'http://localhost:4000';
 
 export const COOKIE_DELIMITER = '-';
 
@@ -2641,13 +2637,13 @@ export enum broadwaySectionNames {
 
 export const PAYMENT_METHODS_CONTAINER_ID = 'payment-methods-wrapper';
 
-export const APP_VENDOR_IMAGE_HEIGHT = 45;
-export const APP_VENDOR_IMAGE_WIDTH = 140;
+const APP_VENDOR_IMAGE_HEIGHT = 45;
+const APP_VENDOR_IMAGE_WIDTH = 140;
 export const DOWNLOAD_APP_QR_DIM = 84;
 
 export const DEFAULT_IMAGE_DENSITY = 1.5;
 
-export const MULTI_SELECTION_FILTER_ANIMATION_TIMEOUT = 315;
+const MULTI_SELECTION_FILTER_ANIMATION_TIMEOUT = 315;
 
 export const TICKET_CATEGORY_PAGE_SUBCATEGORIES_SECTION_INITIAL_FETCH_COUNT = 3;
 
@@ -2682,8 +2678,8 @@ export const COUPON_ERROR = {
 	LIMIT_REACHED_ERROR_CODE: 'CAL-0415',
 };
 
-export const DISABLE_SELECT_PAGE_COLLECTIONS = [1011, 1019, 1143];
-export const DISABLE_SELECT_PAGE_TGIDS = [
+const DISABLE_SELECT_PAGE_COLLECTIONS = [1011, 1019, 1143];
+const DISABLE_SELECT_PAGE_TGIDS = [
 	'25089',
 	'2449',
 	'7148',
@@ -2717,7 +2713,7 @@ export const FEE_LABELS = {
 };
 
 // this is also getting used to control the checkout screen experiment
-export const EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP = [1019, 1011];
+const EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP = [1019, 1011];
 
 //#TODO: can be moved to the backend if we get more such requests
 export const SKIP_FLEXI_DESCRIPTOR_LIST = [
@@ -2729,7 +2725,7 @@ export const customEvents = {
 	ADTEN_CHALLENGE_MODAL_CLOSE: 'adyen::challengeModal:close',
 } as const;
 
-export const CONFETTI_LOTTIE = `https://tourlandish.s3.amazonaws.com/assets/lottie/confetti.json?fslkafjd`;
+const CONFETTI_LOTTIE = `https://tourlandish.s3.amazonaws.com/assets/lottie/confetti.json?fslkafjd`;
 
 export const LANDMARK_MAP_MARKER_URL =
 	'https://cdn-imgix-open.headout.com/itinerary/map/pass-by-landmark.svg';
@@ -2868,7 +2864,7 @@ export const CITY_PAGE_APIS_INITIAL_OFFSET = 0;
 
 export const HEADOUT_REVIEWER_TAG = 'headout';
 
-export const DEFAULT_TOP_REVIEWS_COUNT = 5;
+const DEFAULT_TOP_REVIEWS_COUNT = 5;
 
 export const REVIEWS_PAGINATION_LIMIT = 5;
 
@@ -2881,7 +2877,7 @@ export const CoralogixLogSeverity: any = {
 	CRITICAL: 6,
 };
 
-export const HOHO_ORDERED_ATTRACTIONS: Record<number, string[]> = {
+const HOHO_ORDERED_ATTRACTIONS: Record<number, string[]> = {
 	3436: [
 		'Sagrada Familia',
 		'Park Güell',
@@ -3020,15 +3016,7 @@ export const HOHO_ORDERED_ATTRACTIONS: Record<number, string[]> = {
 	],
 };
 
-export const HOME_CURRENCY_COUNTRY_LIST = [
-	'US',
-	'GB',
-	'FR',
-	'DE',
-	'IT',
-	'ES',
-	'PT',
-];
+const HOME_CURRENCY_COUNTRY_LIST = ['US', 'GB', 'FR', 'DE', 'IT', 'ES', 'PT'];
 
 export const FALLBACK_GUEST_COUNT = 45;
 
@@ -3061,7 +3049,7 @@ export const BROADWAY_SECTION_STATES = {
 	DEFAULT: 'default',
 };
 
-export const sectionList = [
+const sectionList = [
 	'inclusions',
 	'exclusions',
 	'highlights',
@@ -3112,7 +3100,7 @@ export const MARKET_WISE_COUNTRIES: Record<
 	OCEANIA: ['AU', 'NZ'],
 };
 
-export const EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE = ['BARCELONA'];
+const EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE = ['BARCELONA'];
 
 export const COMPANY_DETAILS = {
 	ROW: {
@@ -3310,7 +3298,7 @@ export enum BOOKING_TYPE {
 export const DEX_BY_HEADOUT_LOGO_URL =
 	'https://cdn-imgix-open.headout.com/dex-assets/dex-headout-logo-dark.svg';
 
-export const HIDE_UNAVAILABLE_SECTIONS_FOR_SVG_TGIDS = [37513];
+const HIDE_UNAVAILABLE_SECTIONS_FOR_SVG_TGIDS = [37513];
 
 export enum POST_PAYMENT_REDIRECTION_TYPE {
 	MANAGE_BOOKING = 'MANAGE_BOOKING',

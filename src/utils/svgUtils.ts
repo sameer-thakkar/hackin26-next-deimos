@@ -12,7 +12,7 @@ export const cleanSeatMapSvg = (svg: any) => {
 	return cleanSvg;
 };
 
-export const filterAndRemovePolygons = (
+const filterAndRemovePolygons = (
 	svgString: string,
 	selectedClasses: string[],
 ) => {

@@ -62,7 +62,7 @@ export const formatDurationToHoursMinutes = (durationInMillis: number) => {
 	return res.trim();
 };
 
-export const formatDateToYYYYMMDD = (myDate: any) => {
+const formatDateToYYYYMMDD = (myDate: any) => {
 	return `${myDate.getFullYear()}-${`0${myDate.getMonth() + 1}`.slice(
 		-2,
 	)}-${`0${myDate.getDate()}`.slice(-2)}`;
@@ -160,7 +160,7 @@ export const timeComparator = (a: any, b: any) => {
 	return dayjs(a.key, 'H:m:s').unix() - dayjs(b.key, 'H:m:s').unix();
 };
 
-export const getLocalTimezoneSuffix = () => {
+const getLocalTimezoneSuffix = () => {
 	const timezoneAndDateString = dayjs()
 		.tz(dayjs.tz.guess())
 		.format('DD/MM/YYYY z');
@@ -228,7 +228,7 @@ export const getDurationInHours = (duration: number) =>
 export const getDurationInDays = (duration: number) =>
 	Math.round(duration / 1440);
 
-export const toLocalDateTime = (
+const toLocalDateTime = (
 	dateStr: string,
 	timeStr: string,
 	originalTimezone: string,
@@ -303,7 +303,7 @@ export const experienceDateTimeToUTC = ({
  * @param {string} timeAsString in HH:MM:SS format
  * @param {string} lang language code - en, fr, it, de, etc.
  */
-export const formatTimeLocalised = (
+const formatTimeLocalised = (
 	timeAsString: string | undefined,
 	lang: string | undefined,
 ) => {
@@ -409,7 +409,7 @@ export const countNoOfDaysFromToday = (targetDate: string) => {
 	return dayjs(targetDate, 'YYYY-MM-DD').diff(currentDate, 'day');
 };
 
-export const getDateWeekRange = (selectedDate: string) => ({
+const getDateWeekRange = (selectedDate: string) => ({
 	fromDate: dayjs(selectedDate).subtract(6, 'day').format('YYYY-MM-DD'),
 	toDate: dayjs(selectedDate).add(6, 'day').format('YYYY-MM-DD'),
 });
@@ -417,7 +417,7 @@ export const getDateWeekRange = (selectedDate: string) => ({
 export const countNoOfDaysFromDate = (date1: string, date2: string) =>
 	dayjs(date1, 'YYYY-MM-DD').diff(dayjs(date2).format('YYYY-MM-DD'), 'day');
 
-export function categorizeDates(
+function categorizeDates(
 	availableDates: string[],
 	timeZone: string,
 ): {
@@ -454,7 +454,7 @@ export function categorizeDates(
 	return result;
 }
 
-export const getNextTwoDates = (date: string) => {
+const getNextTwoDates = (date: string) => {
 	const formattedDate = dayjs(date);
 	const tomorrow = formattedDate.add(1, 'day').format('YYYY-MM-DD');
 	const dayAfter = formattedDate.add(2, 'day').format('YYYY-MM-DD');
@@ -462,7 +462,7 @@ export const getNextTwoDates = (date: string) => {
 	return [date, tomorrow, dayAfter];
 };
 
-export function formatDate(date: string, timeZone: string) {
+function formatDate(date: string, timeZone: string) {
 	if (!date) return;
 
 	const currentDate = getCurrentDateInTimezone(timeZone);
@@ -481,7 +481,7 @@ export function formatDate(date: string, timeZone: string) {
 
 export const getDateMonth = (date: string) => dayjs(date).format('DD MMMM');
 
-export const generateNextXDays = ({
+const generateNextXDays = ({
 	numberOfDays,
 	startDate,
 	dayFormat = 'ddd',
@@ -528,7 +528,7 @@ interface LocalisedRelativeTimeFormat {
 	formatToParts?: boolean;
 }
 
-export const localisedRelativeTimeFormat = ({
+const localisedRelativeTimeFormat = ({
 	locale,
 	value,
 	unit,
@@ -551,7 +551,7 @@ export const localisedRelativeTimeFormat = ({
 	}
 };
 
-export const formatDurationToString = ({
+const formatDurationToString = ({
 	hour,
 	minute,
 	lang = 'en',
@@ -598,7 +598,7 @@ const formatPartsToDuration = (arr: Array<Intl.RelativeTimeFormatPart>) => {
 	}
 };
 
-export const getOperatingHoursString = ({
+const getOperatingHoursString = ({
 	startTime,
 	endTime,
 }: {
@@ -617,7 +617,7 @@ export const getOperatingHoursString = ({
  *
  * @returns {string} - Current date in 'YYYY-MM-DD' format.
  */
-export const getCurrentDate = () => {
+const getCurrentDate = () => {
 	const today = dayjs();
 	const formattedToday = today.format('YYYY-MM-DD');
 	return formattedToday;
@@ -639,7 +639,7 @@ export const addDurationToDate = (
 	return dayjs(date).add(duration, unit).format('YYYY-MM-DD');
 };
 
-export const subtractDurationFromDate = (
+const subtractDurationFromDate = (
 	date: string | Date | dayjs.Dayjs,
 	duration: number,
 	unit: 'day' | 'week' | 'month' | 'year',

@@ -106,7 +106,7 @@ export const trackPageLoaded = ({ pageType, ...otherProps }) => {
 	});
 };
 
-export const trackButtonClick = ({ buttonText, intent }: any) => {
+const trackButtonClick = ({ buttonText, intent }: any) => {
 	trackEvent({
 		eventName: 'ButtonClicked',
 		'Button Text': buttonText,
@@ -217,7 +217,7 @@ export const identifyUser = ({
 	});
 };
 
-export const setUserAttributes = (attributes: any) => {
+const setUserAttributes = (attributes: any) => {
 	const { name, email, phone, phoneCountryName, countryDialCode } =
 		attributes;
 	const { firstName, lastName } = getFirstLastName(name);
@@ -402,13 +402,13 @@ export const getExperiencePageEventCommonProperties = (
 	};
 };
 
-export const clearLastVisitedCollectionId = () =>
+const clearLastVisitedCollectionId = () =>
 	remove(ANALYTICS_PROPERTIES.COLLECTION_ID);
 
-export const clearLastVisitedCollectionValue = () =>
+const clearLastVisitedCollectionValue = () =>
 	remove(ANALYTICS_PROPERTIES.COLLECTION_NAME);
 
-export const getFireAdwordConversionParams = ({
+const getFireAdwordConversionParams = ({
 	pricePayableUsd,
 	itineraryId,
 }: any) => {
@@ -419,7 +419,7 @@ export const getFireAdwordConversionParams = ({
 	};
 };
 
-export const setBookingFlowVariablesInDataLayer = (
+const setBookingFlowVariablesInDataLayer = (
 	product: any,
 	pricing: any,
 	currencyCode: any,
@@ -705,7 +705,7 @@ export const handleSearchBarDropdownEvent = ({
 
 type TOrNull<T> = T | null;
 
-export const getCommonUpsellAnalyticsProperties = (
+const getCommonUpsellAnalyticsProperties = (
 	{
 		averageRating = null,
 		comboDiscount = null,
@@ -755,7 +755,7 @@ export const trackCityBannerClick = ({
 	});
 };
 
-export const getFingerprintVisitorId = async (extendedResult = true) => {
+const getFingerprintVisitorId = async (extendedResult = true) => {
 	try {
 		const isProductionEnv =
 			isProductionEnvironment() ||
@@ -802,16 +802,13 @@ export const getFingerprintVisitorId = async (extendedResult = true) => {
 	}
 };
 
-export const trackItineraryEditButtonClicked = (type: string) =>
+const trackItineraryEditButtonClicked = (type: string) =>
 	trackEvent({
 		eventName: 'Itinerary Card Edit Button Clicked',
 		[ANALYTICS_PROPERTIES.TYPE]: type,
 	});
 
-export const trackSectionViewedEvent = (
-	sectionIds: string[],
-	threshold = 0.25,
-) => {
+const trackSectionViewedEvent = (sectionIds: string[], threshold = 0.25) => {
 	const observedElements = sectionIds.map(id => document.getElementById(id));
 	const observer = new IntersectionObserver(
 		entries => {

@@ -15,7 +15,7 @@ export const breadCrumbContainerStyles = css({
 	paddingInline: 'space.16',
 });
 
-export const longFormWrapperStyles = css({
+const longFormWrapperStyles = css({
 	'@media (max-width: 768px)': {
 		padding: '0 1rem 3rem !important',
 	},

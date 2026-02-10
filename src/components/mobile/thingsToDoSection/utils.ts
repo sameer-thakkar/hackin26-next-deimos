@@ -8,7 +8,7 @@ import type { CategoryInfo, EntityItem, SubCategoryInfo } from './types';
 /**
  * Transforms category information into the entity format
  */
-export const transformCategoryToEntity = (
+const transformCategoryToEntity = (
 	categoryInfo: CategoryInfo,
 	categoryId: string,
 	lang: string,
@@ -32,7 +32,7 @@ export const transformCategoryToEntity = (
 /**
  * Transforms subcategory information into the entity format
  */
-export const transformSubCategoryToEntity = (
+const transformSubCategoryToEntity = (
 	subCategoryInfo: SubCategoryInfo,
 	subCategoryId: string,
 	categoryId: string,

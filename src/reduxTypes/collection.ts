@@ -122,12 +122,11 @@ export type TCollectionBasics = Pick<
 > & { primaryCityCode: string; type: ECollectionType };
 
 export enum ECollectionType {
-	GENERIC = 'GENERIC',
 	POI = 'POI',
 	DAY_TRIP = 'DAY_TRIP',
 }
 
-export type TPrimaryCollection = {
+type TPrimaryCollection = {
 	id: number;
 	name: string;
 	displayName: string;

@@ -88,7 +88,7 @@ export const smoothScroll = function (
 
 /* @deprecated */
 // @ts-expect-error TS(7006): Parameter 'callback' implicitly has an 'any' type.
-export const scrollTo = (callback, scrollDuration = 150, toValue = 0) => {
+const scrollTo = (callback, scrollDuration = 150, toValue = 0) => {
 	const scrollFrom = document.body.scrollTop;
 	const scrollTo = toValue;
 	const scrollDiff = scrollFrom - scrollTo;
@@ -115,7 +115,7 @@ export const scrollTo = (callback, scrollDuration = 150, toValue = 0) => {
 };
 
 // @ts-expect-error TS(7023): 'topPosition' implicitly has return type 'any' bec... Remove this comment to see the full error message
-export const topPosition = domElement => {
+const topPosition = domElement => {
 	if (!domElement) {
 		return 0;
 	}
@@ -228,7 +228,7 @@ export const moveContainer = (
 	});
 };
 
-export const autoScrollToView = (
+const autoScrollToView = (
 	element: HTMLElement,
 	condition: boolean,
 	delay = 0,

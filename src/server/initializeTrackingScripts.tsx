@@ -115,9 +115,4 @@ const initializeClarity = (key: string) => {
 	})(window, document, 'clarity', 'script', key);
 };
 
-export {
-	initializeGTM,
-	initializeNoScriptGTM,
-	initializeAmplitude,
-	initializeClarity,
-};
+export { initializeGTM, initializeNoScriptGTM, initializeClarity };

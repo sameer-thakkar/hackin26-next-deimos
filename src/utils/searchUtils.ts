@@ -2,7 +2,7 @@ import { getWebPathString } from 'Utils/urlUtils';
 
 import { SEARCH_DEBOUNCE_DELAY, SEARCH_ENTITY_TYPE } from 'Constants/constants';
 
-export const doesCityMatchesQuery = ({
+const doesCityMatchesQuery = ({
 	query,
 	cityResult,
 }: {

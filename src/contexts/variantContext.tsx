@@ -70,7 +70,7 @@ interface IVariantCardProvider {
 	isCrossSell?: boolean;
 }
 
-export const VariantCardProvider: React.FC<IVariantCardProvider> = ({
+const VariantCardProvider: React.FC<IVariantCardProvider> = ({
 	children,
 	tourGroupId = null,
 	isCrossSell = false,

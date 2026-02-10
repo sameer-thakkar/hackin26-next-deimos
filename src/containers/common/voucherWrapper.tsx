@@ -101,7 +101,7 @@ const mapDispatchToProps = {
 	changeVoucherLanguage: changeLocalizedContentLanguage,
 };
 
-export const mapStateToProps = (state: any) => {
+const mapStateToProps = (state: any) => {
 	return {
 		voucherData: getVoucherData(state),
 	};

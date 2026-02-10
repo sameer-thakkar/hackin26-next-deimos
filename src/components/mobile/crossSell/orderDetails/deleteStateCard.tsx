@@ -12,7 +12,7 @@ import { getImgixUrl } from 'Utils/imageUtils';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const DeleteStateWrapper = styled.div<{ $isChildExperience: boolean }>`
+const DeleteStateWrapper = styled.div<{ $isChildExperience: boolean }>`
 	width: 100%;
 	height: 100%;
 	display: flex;

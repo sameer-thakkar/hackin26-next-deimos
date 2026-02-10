@@ -55,7 +55,7 @@ export const receiveCities = (json: any, url: any) => ({
 	receivedAt: Date.now(),
 });
 
-export const receiveCloseByCities = (cities: any) => ({
+const receiveCloseByCities = (cities: any) => ({
 	type: ActionTypes.RECEIVE_CLOSEBY_CITY_CODES,
 	cities,
 });

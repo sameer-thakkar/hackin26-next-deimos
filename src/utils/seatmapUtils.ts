@@ -25,7 +25,7 @@ import { getClientCurrency, getTour } from './pricingUtils';
 import { getSmartLookUrl } from './smartLookUtils';
 import { capitalizeFirstLetter } from './stringUtils';
 
-export const getAMPeopleProfile = ({ groupSize, seatMapInfo }: any) => {
+const getAMPeopleProfile = ({ groupSize, seatMapInfo }: any) => {
 	const type =
 		groupSize > 0 ? PROFILE_TYPE.PER_GROUP : PROFILE_TYPE.PER_PERSON;
 	const groupProfile = getAMGroupProfile(groupSize);
@@ -45,7 +45,7 @@ export const getAMPeopleProfile = ({ groupSize, seatMapInfo }: any) => {
 	};
 };
 
-export const getBookables = (seatMapInfo: any) => {
+const getBookables = (seatMapInfo: any) => {
 	if (seatMapInfo) {
 		return seatMapInfo.map((seatInfo: any) => ({
 			bookableId: seatInfo.id,
@@ -157,7 +157,7 @@ export const getSeatmapBookingDetails = ({
 	};
 };
 
-export const getNetPricePayable = ({
+const getNetPricePayable = ({
 	// @ts-expect-error TS(7031): Binding element 'booking' implicitly has an 'any' ... Remove this comment to see the full error message
 	booking,
 	deductPromoCodeDiscount = true,
@@ -182,7 +182,7 @@ export const getNetPricePayable = ({
  * @param booking
  * @returns {Array} [{number: 2, type: ADULT, price: 80.50},...] or [{number: 3, type: Tickets, price: 200}]
  */
-export const getPricesWithSelections = (booking: any) => {
+const getPricesWithSelections = (booking: any) => {
 	const { seatMapInfo } = booking;
 	// @ts-expect-error TS(7034): Variable 'pricesWithSelections' implicitly has typ... Remove this comment to see the full error message
 	let pricesWithSelections = [];
@@ -205,7 +205,7 @@ export const getPricesWithSelections = (booking: any) => {
 	return pricesWithSelections;
 };
 
-export const getSlotDescription = (booking: any, pricing: any) => {
+const getSlotDescription = (booking: any, pricing: any) => {
 	const { selectedDate, selectedTime } = booking;
 	const dateTime = localDateTimetoJSDate(selectedDate, selectedTime);
 	const date = format(dateTime, 'd mmm, dddd');
@@ -225,7 +225,7 @@ export const getSlotDescription = (booking: any, pricing: any) => {
 	return isFixedStart ? `${date},   ${time}` : `${date}`;
 };
 
-export const getTicketDescription = (booking: any) => {
+const getTicketDescription = (booking: any) => {
 	const { seatMapInfo } = booking;
 	let seatsList = '';
 	const groupedSeatSelections = groupBy(seatMapInfo, 'seatSection');
@@ -247,7 +247,7 @@ export const getTicketDescription = (booking: any) => {
  * @param booking
  * @returns string 2 Adult, 1 Child or 3 tickets
  */
-export const getPeopleDescription = (booking: any) => {
+const getPeopleDescription = (booking: any) => {
 	const { seatMapInfo } = booking;
 	const numPeople = seatMapInfo.length;
 	return `${numPeople} ${numPeople > 1 ? 'Adults' : 'Adult'}`;
@@ -279,7 +279,7 @@ export const filterSeatMapBySlot = ({
 };
 
 // @ts-expect-error TS(7031): Binding element 'time' implicitly has an 'any' typ... Remove this comment to see the full error message
-export const getAvailableTourId = ({ time, date }, pricing) => {
+const getAvailableTourId = ({ time, date }, pricing) => {
 	return pricing?.availabilities
 		.filter((x: any) => x?.startDate === date)
 		.filter((x: any) => x?.startTime === time)?.[0]?.tourId;
@@ -327,7 +327,7 @@ export const getSeatDetails = ({
 		.join();
 };
 
-export const getStructuredSelectedSeats = (seatsInfo: any) => {
+const getStructuredSelectedSeats = (seatsInfo: any) => {
 	// @ts-expect-error TS(7034): Variable 'structuredSelectedSeats' implicitly has ... Remove this comment to see the full error message
 	const structuredSelectedSeats = [];
 	seatsInfo.forEach((seat: any) => {
@@ -337,7 +337,7 @@ export const getStructuredSelectedSeats = (seatsInfo: any) => {
 	return structuredSelectedSeats;
 };
 
-export const getGroupedSelectedSeats = (seatsInfo: any) => {
+const getGroupedSelectedSeats = (seatsInfo: any) => {
 	let groupedSelectedSeats = {};
 	seatsInfo.forEach((seat: any) => {
 		groupedSelectedSeats = {
@@ -348,7 +348,7 @@ export const getGroupedSelectedSeats = (seatsInfo: any) => {
 	return groupedSelectedSeats;
 };
 
-export const getSeatSelectionInfo = (seatsSelected: any) => {
+const getSeatSelectionInfo = (seatsSelected: any) => {
 	return seatsSelected.length > 0
 		? strings.formatString(
 				strings.VPSM_SEATS_SELECTED[
@@ -389,7 +389,7 @@ export const getSeatSelectionValidationData = (validationData: any) => {
 	};
 };
 
-export const getOrderedSeatSelection = (seats: any, validationData: any) => {
+const getOrderedSeatSelection = (seats: any, validationData: any) => {
 	if (!validationData || (validationData && validationData.length === 0))
 		return seats;
 	const invalidSeats = Object.keys(validationData);

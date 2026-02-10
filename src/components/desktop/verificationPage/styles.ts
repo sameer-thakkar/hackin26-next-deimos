@@ -116,7 +116,7 @@ export const logoShineOverlayStyles = css({
 /*
  * Payment in progress Text shine wave animation
  */
-export const paymentInProgressTextShineWave = {
+const paymentInProgressTextShineWave = {
 	'0%': {
 		backgroundPosition: '200% 0',
 	},
@@ -131,7 +131,7 @@ export const paymentInProgressTextShineWave = {
 /**
  * Payment in progress Text slide up scale down animation
  */
-export const paymentInProgressSlideUpScaleDown = {
+const paymentInProgressSlideUpScaleDown = {
 	'0%': {
 		transform: 'translate(-50%, -50%) scale(1)',
 		opacity: 1,
@@ -149,7 +149,7 @@ export const paymentInProgressSlideUpScaleDown = {
 /**
  * Loader fade out animation
  */
-export const loaderFadeOut = {
+const loaderFadeOut = {
 	'0%': {
 		opacity: 1,
 	},
@@ -165,7 +165,7 @@ export const loaderFadeOut = {
 /**
  * Payment in progress Text move up and fade out animation
  */
-export const paymentTextMoveUpFadeOut = {
+const paymentTextMoveUpFadeOut = {
 	'0%': {
 		transform: 'translate(-50%, calc(-50dvh + 52px)) scale(0.8)',
 		opacity: 0.6,
@@ -179,7 +179,7 @@ export const paymentTextMoveUpFadeOut = {
 /**
  * Continuous gradient animation - shifts the orbs to opposite corners
  */
-export const gradientShift = {
+const gradientShift = {
 	'0%': {
 		backgroundPosition: '0% 50%',
 	},
@@ -195,7 +195,7 @@ export const gradientShift = {
  * Animated gradient background styles
  * Uses safe-area-inset-bottom to respect browser chrome on iOS Safari
  */
-export const gradientBackgroundStyles = css({
+const gradientBackgroundStyles = css({
 	position: 'fixed',
 	bottom: 'env(safe-area-inset-bottom, 0px)',
 	left: 0,

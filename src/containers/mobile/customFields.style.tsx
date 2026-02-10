@@ -36,7 +36,7 @@ export const UserFieldsLayout = styled(ColumnLayout)`
 	gap: 12px;
 `;
 
-export const HeadingRegular = styled.h3`
+const HeadingRegular = styled.h3`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	color: ${colors.GREY_DS.G2};
 `;

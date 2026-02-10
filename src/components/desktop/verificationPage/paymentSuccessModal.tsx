@@ -102,6 +102,6 @@ const PaymentSuccessModalComponent: React.FC<PaymentSuccessModalProps> = ({
 	);
 };
 
-export const PaymentSuccessModal = memo(PaymentSuccessModalComponent);
+const PaymentSuccessModal = memo(PaymentSuccessModalComponent);
 
 export default PaymentSuccessModal;

@@ -159,7 +159,7 @@ export const getFirstValidLocale = (localeCodesArray: string[] = []) =>
 		ACTIVE_LANGUAGE_CODES.includes(locale),
 	)[0];
 
-export const getMicrosoftLCID = (langCode: string): number | undefined => {
+const getMicrosoftLCID = (langCode: string): number | undefined => {
 	return MICROSOFT_LCID_MAP[langCode];
 };
 
@@ -183,7 +183,7 @@ export const getMicrosoftLCID = (langCode: string): number | undefined => {
  * - Objects: Recursively formats each object property
  * - Other values: Returns as-is
  */
-export const getValueFormattedLabels = (
+const getValueFormattedLabels = (
 	labels: Record<string, any>,
 	replacements: Record<string, any>,
 ): Record<string, any> => {

@@ -16,7 +16,7 @@ import { getBrandIcon } from 'Utils/cardUtils';
 
 import { strings } from 'Constants/strings';
 
-export const listContainerStyles = css({
+const listContainerStyles = css({
 	display: 'flex',
 	flexDirection: 'column',
 	gap: 'space.12',

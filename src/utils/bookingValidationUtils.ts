@@ -42,7 +42,7 @@ const isNumberExcludedFromValidation = (
 	);
 };
 
-export const checkPhoneNumberValidity = (field: any) => {
+const checkPhoneNumberValidity = (field: any) => {
 	const { value, countryDialCode, phoneNumber } = field ?? {};
 	if (phoneNumber && !value && !countryDialCode) {
 		return true;
@@ -333,7 +333,7 @@ const validateCombosBookingDataOnSelectPage = (booking: any) => {
 	return { isValid, error };
 };
 
-export const validateBookingDataOnCheckoutPage = ({
+const validateBookingDataOnCheckoutPage = ({
 	booking,
 	paymentCard,
 	finalPrice,

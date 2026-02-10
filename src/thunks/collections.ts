@@ -550,7 +550,7 @@ export const fetchCollections =
  * Don't use this API for prices or localised content.
  * It is only intended to check whether the collection exists or not (and/or basic info around it)
  */
-export const fetchCollectionBasicsByIds =
+const fetchCollectionBasicsByIds =
 	({ collectionIds }: FetchCollectionBasicArgs) =>
 	(dispatch, getState) => {
 		const collectionIdParam =

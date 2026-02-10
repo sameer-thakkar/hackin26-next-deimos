@@ -147,7 +147,7 @@ export const isNoIndex = ({
 	);
 };
 
-export const isProductSupportedInCurrentLanguage = ({
+const isProductSupportedInCurrentLanguage = ({
 	paramLang = 'en',
 	// @ts-expect-error TS(7031): Binding element 'supportedLanguages' implicitly ha... Remove this comment to see the full error message
 	supportedLanguages,
@@ -189,7 +189,7 @@ export const getProductCardClickUrlV2 = ({
 };
 
 // @ts-expect-error TS(7031): Binding element 'product' implicitly has an 'any' ... Remove this comment to see the full error message
-export const getReviewsPageUrl = ({ product, paramLang, withBase = false }) => {
+const getReviewsPageUrl = ({ product, paramLang, withBase = false }) => {
 	if (!product) return null;
 	const langPrefix = paramLang && paramLang !== 'en' ? `/${paramLang}` : '';
 	return `${withBase ? getBaseUrl() : ''}${langPrefix}${product?.url.replace(
@@ -328,7 +328,7 @@ export const getSiteMapMetaData = ({
 
 	return [metaData, breadcrumbData, ...eventData].filter(data => data);
 };
-export const getLocationSchema = (product: any) => {
+const getLocationSchema = (product: any) => {
 	const { startLocation } = product;
 	const { addressLine1, addressLine2, postalCode, state, countryCode } =
 		startLocation;
@@ -402,7 +402,7 @@ export const getProductMetaDescription = (product: any) => {
 	);
 };
 
-export const htmlEscapeQuotes = (str: any) => str.replace(/\"/g, '&quot;');
+const htmlEscapeQuotes = (str: any) => str.replace(/\"/g, '&quot;');
 
 export const getProductMetaTags = ({ product, paramLang }: any) => {
 	if (!product) return null;
@@ -506,14 +506,14 @@ export const getProductMetaTags = ({ product, paramLang }: any) => {
 	return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
 };
 
-export const isOneTimeEvent = (product: any) => {
+const isOneTimeEvent = (product: any) => {
 	// @NOTE wrap product with Map as some function calls not passing immutable object, just plain JS object
 	return product
 		? product?.allTags?.indexOf(TOUR_TYPE.ONE_TIME) !== -1
 		: false;
 };
 
-export const getProductListingPriceValue = (product: any) => {
+const getProductListingPriceValue = (product: any) => {
 	const { listingPrice } = product;
 	return listingPrice?.finalPrice;
 };
@@ -536,7 +536,7 @@ export const getPrimarySubCategoryId = (product: any) =>
 export const getPrimarySubCategoryName = (product: any) =>
 	product?.primarySubCategory?.name || null;
 
-export const getReviewsSchema = ({ topReviews, name }: any) => {
+const getReviewsSchema = ({ topReviews, name }: any) => {
 	if (!topReviews) return null;
 	// @ts-expect-error TS(7034): Variable 'reviewsSchema' implicitly has type 'any[... Remove this comment to see the full error message
 	const reviewsSchema = [];
@@ -547,7 +547,7 @@ export const getReviewsSchema = ({ topReviews, name }: any) => {
 	return reviewsSchema;
 };
 
-export const getIndividualReviewSchema = (reviewDetails: any, name: any) => {
+const getIndividualReviewSchema = (reviewDetails: any, name: any) => {
 	const { nonCustomerName, rating, reviewTime, content } = reviewDetails;
 	return {
 		'@type': 'Review',
@@ -567,7 +567,7 @@ export const getIndividualReviewSchema = (reviewDetails: any, name: any) => {
 	};
 };
 
-export const getGroupedSelectedSeats = (seatsInfo: any) => {
+const getGroupedSelectedSeats = (seatsInfo: any) => {
 	let groupedSelectedSeats = {};
 	seatsInfo.forEach((seat: any) => {
 		let seatDetails = {};
@@ -580,7 +580,7 @@ export const getGroupedSelectedSeats = (seatsInfo: any) => {
 	return groupedSelectedSeats;
 };
 
-export const getPaxDetails = ({ booking, pricing }: any) => {
+const getPaxDetails = ({ booking, pricing }: any) => {
 	const { selectionMap, seatMapInfo, groupSize, selectedVariantId } = booking;
 	const priceProfile = getPriceProfile(pricing, booking);
 	if (!priceProfile || isComboVariant(pricing, selectedVariantId)) {
@@ -602,7 +602,7 @@ export const getPaxDetails = ({ booking, pricing }: any) => {
 	return paxDetails;
 };
 
-export const getStructuredFilters = (filters: any) => {
+const getStructuredFilters = (filters: any) => {
 	const { POPULARITY, PRICE } = SORT_TYPE;
 	const { ASC } = SORT_ORDER;
 	if (filters?.['sort-type']) {
@@ -688,7 +688,7 @@ export const getStructuredFilters = (filters: any) => {
 	}
 };
 
-export const getStructuredTourList = (
+const getStructuredTourList = (
 	selectedDate: any,
 	selectedTime: any,
 	pricing: any,
@@ -761,10 +761,7 @@ export const getStructuredTourList = (
 	return groupBy(toursList, 'id');
 };
 
-export const getStructuredTourListMobile = (
-	selectedDate: any,
-	pricing: any,
-) => {
+const getStructuredTourListMobile = (selectedDate: any, pricing: any) => {
 	const { inventoryMap, tourMap, currency } = pricing;
 	const allKeys = Object.keys(tourMap);
 	// @ts-expect-error TS(7034): Variable 'toursList' implicitly has type 'any[]' i... Remove this comment to see the full error message
@@ -808,7 +805,7 @@ export const getStructuredTourListMobile = (
 	return groupBy(toursList, 'id');
 };
 
-export const getExtraCharges = (breakup: any) => {
+const getExtraCharges = (breakup: any) => {
 	if (!breakup) return null;
 	let extraCharges = 0;
 	getExtraChargesList(breakup).forEach((item: any) => {
@@ -817,7 +814,7 @@ export const getExtraCharges = (breakup: any) => {
 	return extraCharges;
 };
 
-export const getProductPropertiesForConversionEvent = (product: any) => {
+const getProductPropertiesForConversionEvent = (product: any) => {
 	const { id, name, listingPrice } = product;
 	const properties = {
 		id,
@@ -846,13 +843,12 @@ export const getProductPropertiesForConversionEvent = (product: any) => {
 	return properties;
 };
 
-export const getPrimaryImageUrl = (product: any) =>
-	product?.imageUploads?.[0]?.url;
+const getPrimaryImageUrl = (product: any) => product?.imageUploads?.[0]?.url;
 
 export const getTourCountryCode = (product: any): string =>
 	product?.city?.country?.code;
 
-export const getTourCountryDisplayName = (product: any): string =>
+const getTourCountryDisplayName = (product: any): string =>
 	product?.city?.country?.displayName;
 
 export const getTourCityCode = (product: any) => product?.city?.code;
@@ -860,7 +856,7 @@ export const getTourCityCode = (product: any) => product?.city?.code;
 export const getCityDisplayName = (product: any): string =>
 	product?.city?.displayName;
 
-export const getCashbackString = (product: any, stringTemplate?: string) => {
+const getCashbackString = (product: any, stringTemplate?: string) => {
 	// show max cashbackValue available
 	const { language, listingPrice } = product ?? {};
 
@@ -902,7 +898,7 @@ export const getDescriptorObject = (descriptor: any) => {
 	return DESCRIPTOR_MAP[descriptor];
 };
 
-export const rankDescriptorList = (descriptorList: any) => {
+const rankDescriptorList = (descriptorList: any) => {
 	const rankedDescriptorList = descriptorList.sort(
 		(a: any, b: any) =>
 			DESCRIPTORS_RANKING_LOGIC.indexOf(a?.icon) -
@@ -968,13 +964,13 @@ export const getProductCashback = (product: any) => {
 };
 
 // @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const getExperiencePageUrl = ({ id, lang = 'en', query = '' }) => {
+const getExperiencePageUrl = ({ id, lang = 'en', query = '' }) => {
 	const langPrefix = `/${lang}`;
 	const routeWithId = `/e-${id}`;
 	return `${langPrefix}${routeWithId}${query}`;
 };
 
-export const getExperienceLinkHref = (lang: any) => {
+const getExperienceLinkHref = (lang: any) => {
 	const langPrefix = lang ? `/[lang]` : '';
 	return `${langPrefix}/e-[id]`;
 };
@@ -1030,7 +1026,7 @@ export const hasComboVariants = (product: any) =>
 		(variant: any) => variant?.tours?.length > 1,
 	);
 
-export const hasComboVariantsInPricing = (pricing: any) =>
+const hasComboVariantsInPricing = (pricing: any) =>
 	getAvailableVariants(pricing)?.some(
 		(variant: any) => variant?.tours?.length > 1,
 	);
@@ -1068,7 +1064,7 @@ export const getSuffixNameFromTag = ({
 		: '';
 };
 
-export const getProductImage = ({ product }: any) => {
+const getProductImage = ({ product }: any) => {
 	const imageUrl = getPrimaryImageUrl(product);
 
 	return getImgixImageUrlFixed({
@@ -1113,7 +1109,7 @@ export const productHasSpecialOffer = ({ microBrandsHighlight }: any) => {
 	return offerStillValid && specialOfferExists;
 };
 
-export const getHohoDescriptors = (microBrandsHighlight: string) => {
+const getHohoDescriptors = (microBrandsHighlight: string) => {
 	const operatingHoursRegex =
 		/operating hours DoNotTranslate\s*([\d\w\s\-:]+)\s*/;
 	const frequencyRegex = /frequency DoNotTranslate\s*([\d\w\s\-]+)\s*/;
@@ -1437,7 +1433,7 @@ export const getCancellationPolicyContent = ({
 		bookingId,
 	})}</p>`;
 
-export const getTicketValidityString = ({ ticketValidity = {} }) => {
+const getTicketValidityString = ({ ticketValidity = {} }) => {
 	const {
 		// @ts-expect-error TS(2339): Property 'ticketValidityType' does not exist on ty... Remove this comment to see the full error message
 		ticketValidityType: validityType,
@@ -1533,7 +1529,7 @@ export const getOpenDatedValidity = ({
 	else return '';
 };
 
-export const getNextAvailableDateInHumanReadableFormat = ({
+const getNextAvailableDateInHumanReadableFormat = ({
 	nextAvailableDate,
 	lang,
 }: any) => {
@@ -1679,7 +1675,7 @@ export const getFirstAvailableTour = ({
 	return null;
 };
 
-export const getUniqueRandomOutputs = ({
+const getUniqueRandomOutputs = ({
 	numArraySize = 0,
 	outputCount,
 	sampleArray,
@@ -2015,7 +2011,7 @@ export const getThumbnailFromYTVideoUrl = (videoUrl: string) => {
 export const isLttCollectionId = (product: any) =>
 	getPrimaryCollectionId(product) === LTD_COLLECTION_ID;
 
-export const isHopOnHopOffRevampEligible = (product: any) =>
+const isHopOnHopOffRevampEligible = (product: any) =>
 	getPrimarySubCategoryId(product) === 1011 ||
 	getPrimarySubCategoryId(product) === 1009;
 
@@ -2029,7 +2025,7 @@ export const getProductFeedSortKey = (options: {
 	return `${baseKey}-${generateFilterKey(...[...ids].sort()) || 'ALL'}`;
 };
 
-export const fetchBulkProducts = async ({
+const fetchBulkProducts = async ({
 	tgids,
 	lang,
 	currencyCode,
@@ -2087,7 +2083,7 @@ export const isGuidedTourFlow = (product: any) =>
 export const isFilterPropertiesFlow = (product: any) =>
 	product?.flowType === BOOKING_FLOW_TYPE.PROPERTY_SELECTION;
 
-export const isHopOnHopOffFlow = (product: any) =>
+const isHopOnHopOffFlow = (product: any) =>
 	product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF;
 
 export const getPropertyTypeLocalisation = ({

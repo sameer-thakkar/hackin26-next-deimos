@@ -2,7 +2,6 @@ import type { TBlogPostType } from 'Components/common/blogsSection/interface';
 
 export enum BlogCardVariant {
 	SMALL = 'small',
-	DEFAULT = 'DEFAULT',
 }
 
 export interface TStyledComponentsPropTypes {

@@ -111922,7 +111922,7 @@ export const soldOutVariantObject = {
 	offer: false,
 };
 
-export const initialStateForSingleLanguageGuidedTour = {
+const initialStateForSingleLanguageGuidedTour = {
 	currencies: {
 		currentCurrencyCode: 'EUR',
 		locationCurrencyCode: null,

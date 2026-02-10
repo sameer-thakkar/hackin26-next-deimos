@@ -23,7 +23,7 @@ type CommonStyleProps = {
 	experimentalTimer?: boolean;
 };
 
-export const TimerWrapper = styled.div<CommonStyleProps>`
+const TimerWrapper = styled.div<CommonStyleProps>`
 	background-color: ${colors.FADED_PALE};
 	${({ isDesktop }) =>
 		getRemValuesForStyling(

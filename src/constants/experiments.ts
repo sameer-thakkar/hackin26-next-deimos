@@ -1,7 +1,7 @@
 /*eslint sort-keys: ["error", "asc", {natural: true}]*/
 import Experiment from 'Utils/experiments/experiment';
 
-export const VFS_ENABLED_TOUR_IDS = ['3023'];
+const VFS_ENABLED_TOUR_IDS = ['3023'];
 
 export const VARIANTS = {
 	CITY_PAGE_OLD: 'Control',

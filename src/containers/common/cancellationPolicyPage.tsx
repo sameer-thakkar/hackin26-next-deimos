@@ -15,7 +15,7 @@ export type CancellationPolicyElementsProps = {
 	onMountDispatch?: (...args: any[]) => any;
 };
 
-export const StyledTermsList = styled.ol`
+const StyledTermsList = styled.ol`
 	margin-left: 0.625rem;
 	padding-left: 0.9375rem;
 	list-style-type: none;

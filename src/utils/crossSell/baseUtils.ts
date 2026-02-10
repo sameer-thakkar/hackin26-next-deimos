@@ -29,7 +29,7 @@ import type {
 
 dayJsExtend(isBetween);
 
-export const STANDARD_DAYJS_DATE_FORMAT = 'YYYY-MM-DD';
+const STANDARD_DAYJS_DATE_FORMAT = 'YYYY-MM-DD';
 
 /**
  * Constructs a URL for fetching cart recommendations.
@@ -42,7 +42,7 @@ export const STANDARD_DAYJS_DATE_FORMAT = 'YYYY-MM-DD';
  * @param {string} params.locationParam - The location parameter for the URL.
  * @returns {string} - The complete URL for the fetch call.
  */
-export const getFormattedCartRecommendationUrl = ({
+const getFormattedCartRecommendationUrl = ({
 	hostName,
 	tourGroupParam,
 	currencyParam,
@@ -80,7 +80,7 @@ function checkAllTGIDCalendarInventory(
  * @param {Array} keys - The array of keys to filter the object by.
  * @returns {Object|null} - Returns a new object with the filtered key-value pairs, or null if any key is not present.
  */
-export const getRelevantCalendarInventories = (
+const getRelevantCalendarInventories = (
 	tourGroupIds: Array<string | number>,
 	calendarInventoriesData: { [key: string | number]: any },
 ) => {
@@ -132,7 +132,7 @@ const calculateAdjacentDates = (
  * @param {string} baseExperienceDate - Base date to check around in 'YYYY-MM-DD' format.
  * @returns {boolean} - True if a date within +/- 2 days of the base date exists, false otherwise.
  */
-export const isExperienceAvailableWithinTwoDays = (
+const isExperienceAvailableWithinTwoDays = (
 	sortedInventoryDates: string[],
 	baseExperienceDate: string,
 ): boolean => {
@@ -171,7 +171,7 @@ export const isExperienceAvailableWithinTwoDays = (
  * @param {any} relevantCalendarInventories - Relevant calendar inventories data.
  * @returns {any[]} - Array of product items filtered based on availability within two days.
  */
-export const filterOutAvailableProductsUsingBaseExperience = (
+const filterOutAvailableProductsUsingBaseExperience = (
 	cartRecommendationsData: MCrossSellRecommendations.ICrossSellRecommendations | null,
 	baseSelectedExperienceDate: string,
 	relevantCalendarInventories: any,
@@ -268,7 +268,7 @@ export const checkIsEmptyObject = (obj = {}) => Object.keys(obj)?.length === 0;
  * @returns {string} The closest available date in the inventory, formatted as a string in 'YYYY-MM-DD' format.
  *
  */
-export const calculateClosestAvailableDate = (
+const calculateClosestAvailableDate = (
 	baseExperienceSelectedDate: string,
 	sortedInventoryDates: Array<string>,
 ) => {
@@ -304,7 +304,7 @@ export const calculateClosestAvailableDate = (
  * @param params.selectionMap - A map containing selected passenger types and their counts.
  * @returns {string} The formatted pax string or null if priceProfile is not provided.
  */
-export const getFormattedPaxString = ({
+const getFormattedPaxString = ({
 	groupSize = 0,
 	priceProfile,
 	paxValidation,
@@ -351,7 +351,7 @@ export const getFormattedPaxString = ({
 const BANNER_IMAGE_BASE_URL =
 	'https://cdn-imgix.headout.com/assets/svg/cross-sell-cart-recomm';
 
-export const getHeroBannerSVGUrl = (languageCode: string) => {
+const getHeroBannerSVGUrl = (languageCode: string) => {
 	if (!languageCode) {
 		return `${BANNER_IMAGE_BASE_URL}/EN.svg`;
 	}
@@ -359,7 +359,7 @@ export const getHeroBannerSVGUrl = (languageCode: string) => {
 	return `${BANNER_IMAGE_BASE_URL}/${languageCode?.toUpperCase()}.svg/`;
 };
 
-export const getMinMaxSelectedDate = (bookings: Record<number, any>) => {
+const getMinMaxSelectedDate = (bookings: Record<number, any>) => {
 	const sortedBookingDates = Object.values(bookings ?? {})
 		.map(booking => booking?.selectedDate as string)
 		.filter(Boolean)
@@ -387,7 +387,7 @@ type QueryConfig<
 	onSettled?: (data: TData | undefined, error: TError | null) => void;
 };
 
-export const createQuery = <
+const createQuery = <
 	TQueryFnData = unknown,
 	TError = unknown,
 	TData = TQueryFnData,
@@ -408,7 +408,7 @@ export const createQuery = <
 	};
 };
 
-export const onAPIFetchError = (
+const onAPIFetchError = (
 	dispatch: Dispatch,
 	error: { status: any },
 	url: string,
@@ -417,7 +417,7 @@ export const onAPIFetchError = (
 	notify.showNetworkError(error);
 };
 
-export const getCurrentCurrencyCode = (
+const getCurrentCurrencyCode = (
 	stateCurrencyCode: string,
 	fallbackCurrencyCode: string,
 ) => {
@@ -429,17 +429,17 @@ export const getCurrentCurrencyCode = (
 	return currencyCode;
 };
 
-export const filterMissingTGIDsFromStore = (
+const filterMissingTGIDsFromStore = (
 	tgids: Array<number | string>,
 	store: Record<string, any> | null = {},
 ): Array<string | number> =>
 	tgids.filter(tgid => !store?.[String(tgid)] || !(String(tgid) in store));
 
-export const getCumulativeGroupSize = (groupSize: number) => {
+const getCumulativeGroupSize = (groupSize: number) => {
 	return groupSize ?? 1;
 };
 
-export const getCumulativeSelectionMap = (
+const getCumulativeSelectionMap = (
 	selectionMap: Record<string, number> = {},
 ): number => {
 	return Object.values(selectionMap).reduce(
@@ -448,7 +448,7 @@ export const getCumulativeSelectionMap = (
 	);
 };
 
-export const getCumulativeNumberOfGuests = ({
+const getCumulativeNumberOfGuests = ({
 	groupSize = 0,
 	priceProfile,
 	selectionMap,
@@ -465,7 +465,7 @@ export const getCumulativeNumberOfGuests = ({
 		: getCumulativeSelectionMap(selectionMap);
 };
 
-export const getFirstAvailablePaxType = (priceProfile: IPriceProfile) => {
+const getFirstAvailablePaxType = (priceProfile: IPriceProfile) => {
 	const firstAvailablePriceProfileType = priceProfile?.persons[0]?.type;
 	return firstAvailablePriceProfileType;
 };
@@ -475,7 +475,7 @@ export const getFirstAvailablePaxType = (priceProfile: IPriceProfile) => {
  * @param
  * @returns
  */
-export const getUpdatedAddOnSelectionMap = ({
+const getUpdatedAddOnSelectionMap = ({
 	selectionMap,
 	priceProfile,
 	updatedValue,
@@ -492,7 +492,7 @@ export const getUpdatedAddOnSelectionMap = ({
 	return { [selectionKey]: updatedValue };
 };
 
-export const generateCrossSellCheckoutRoute = ({
+const generateCrossSellCheckoutRoute = ({
 	tourGroupId,
 	currencyCode,
 	isAddOnFlow = false,
@@ -514,7 +514,7 @@ export const getDiscountedPrice = (
 	return Math.round(discountedValue * 100) / 100;
 };
 
-export const calculateAllowedGuestsNumber = (
+const calculateAllowedGuestsNumber = (
 	pricingDetails: any,
 	selectedTourId: string | number,
 	baseExperienceBooking: any,

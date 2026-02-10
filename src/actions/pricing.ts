@@ -46,7 +46,7 @@ export const receivePricingForRange = ({
 	},
 });
 
-export const receiveBulkPricing = ({ pricingData }: any) => ({
+const receiveBulkPricing = ({ pricingData }: any) => ({
 	type: pricingActions.RECEIVE_BULK_PRICING_FOR_RANGE,
 	payload: {
 		pricingData,
@@ -67,7 +67,7 @@ export const recieveUserFields = ({
 	},
 });
 
-export const receiveBulkUserFields = ({
+const receiveBulkUserFields = ({
 	productIdUserFieldsMap,
 }: {
 	productIdUserFieldsMap: TUserFieldsAPIResponse;

@@ -154,7 +154,7 @@ const createUserFieldsHash = (userFields: UserField[][]): string => {
 
 const schemaCache = new Map<string, MultiUserSchema>();
 
-export const generateMultiUserSchema = (
+const generateMultiUserSchema = (
 	userFields: UserField[][],
 ): MultiUserSchema => {
 	const cacheKey = createUserFieldsHash(userFields);

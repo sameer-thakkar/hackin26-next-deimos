@@ -167,7 +167,7 @@ const PaxSelectionWrapper = styled.div<{
 	}
 `;
 
-export const PaxSelectionHeading = styled.h3<{
+const PaxSelectionHeading = styled.h3<{
 	$isExperimentalSelectScreen?: boolean;
 }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};

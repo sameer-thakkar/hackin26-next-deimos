@@ -1,6 +1,6 @@
 import { NODE_ENV } from 'Constants/constants';
 
-export const getNodeEnvironment = () => process.env.NEXT_PUBLIC_NODE_ENV;
+const getNodeEnvironment = () => process.env.NEXT_PUBLIC_NODE_ENV;
 
 export const isDevelopmentEnvironment = () =>
 	process.env.NEXT_PUBLIC_NODE_ENV === NODE_ENV.DEV;

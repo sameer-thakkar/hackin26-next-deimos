@@ -47,7 +47,7 @@ export const MainContainer = styled.div`
 	}
 `;
 
-export const SpaceBlock = styled.div`
+const SpaceBlock = styled.div`
 	height: 1.5rem;
 `;
 

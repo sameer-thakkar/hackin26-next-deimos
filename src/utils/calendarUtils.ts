@@ -78,7 +78,7 @@ export const getCalendarFetchStatus = ({
 	return state?.calendarInvsStore?.isFetching[id];
 };
 
-export const getParallelCalendarFetchStatus = ({
+const getParallelCalendarFetchStatus = ({
 	state,
 	tourId,
 	id,

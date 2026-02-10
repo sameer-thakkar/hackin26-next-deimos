@@ -129,7 +129,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	inventoryData: getCalendarInventories(state, ownProps.id),
 });
 
-export const mapDispatchToProps = {
+const mapDispatchToProps = {
 	changeDate: setBookingDate,
 	changeTime: setBookingTime,
 };

@@ -35,7 +35,7 @@ export const Info = (props: React.SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
-export const InfoSmall = () => (
+const InfoSmall = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='14'

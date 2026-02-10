@@ -53,7 +53,7 @@ export const startsWith = (str: any, prefixes: any) => {
 	return false;
 };
 
-export const stripNonIntegers = (value: any) => {
+const stripNonIntegers = (value: any) => {
 	return value.replace(/[^0-9]/g, '');
 };
 
@@ -81,11 +81,11 @@ export const truncateToWord = (str: any, maxLength: any) => {
 };
 
 // @ts-expect-error TS(7019): Rest parameter 'params' implicitly has an 'any[]' ... Remove this comment to see the full error message
-export const joinWithDot = (...params) => {
+const joinWithDot = (...params) => {
 	return params.join('.');
 };
 
-export const getArrayFromString = (arrayAsString: any) => {
+const getArrayFromString = (arrayAsString: any) => {
 	if (!arrayAsString || !(typeof arrayAsString === 'string')) return [];
 	return arrayAsString.split(',').filter(s => s);
 };
@@ -96,21 +96,21 @@ export const stripUnnecessaryDecimals = (string: any) => {
 
 export const replaceDotByComma = (string: any) => string.replace(/\./, ',');
 
-export const joinScripts = (scripts: any) =>
+const joinScripts = (scripts: any) =>
 	scripts.reduce(
 		(script: any, allScripts: any) => `${allScripts} \n ${script}`,
 		'',
 	);
 
-export const joinStyles = (styles: any) =>
+const joinStyles = (styles: any) =>
 	styles.reduce(
 		(style: any, allStyles: any) => `${allStyles} \n ${style}`,
 		'',
 	);
 
-export const isAlphabeticString = (str: any) => /^[a-z]*$/gi.test(str);
+const isAlphabeticString = (str: any) => /^[a-z]*$/gi.test(str);
 
-export const removeScripts = (html: string) => {
+const removeScripts = (html: string) => {
 	const scriptTagPattern = /<script[\s\S]*?>[\s\S\n]*?<\/script>/gi;
 	const modifiedHTML = html.replace(scriptTagPattern, '');
 
@@ -140,11 +140,7 @@ export const extractInnerTextFromHTMLString = (htmlString: string) => {
 	return trimmedText;
 };
 
-export const truncateText = (
-	text: string,
-	maxLength: number,
-	suffix = '...',
-) => {
+const truncateText = (text: string, maxLength: number, suffix = '...') => {
 	if (text.length <= maxLength) {
 		return text;
 	}
@@ -152,7 +148,7 @@ export const truncateText = (
 	return text.substring(0, maxLength - suffix.length) + suffix;
 };
 
-export const extractFirstListItem = (markdown: any) => {
+const extractFirstListItem = (markdown: any) => {
 	// @ts-expect-error
 	const listItemRegex = /^\s*-\s+(.*?)(?=\n\s*-|\n\n|$)/s;
 	const match = listItemRegex.exec(markdown);
@@ -168,7 +164,7 @@ export const extractFirstListItem = (markdown: any) => {
  * Removes all characters after the specified character in a string. including the character itself.
  * If the specified character is not found, the original string is returned.
  */
-export function removeAfterCharacter(str: string, char: string) {
+function removeAfterCharacter(str: string, char: string) {
 	return str.slice(0, str.indexOf(char) || str.length);
 }
 

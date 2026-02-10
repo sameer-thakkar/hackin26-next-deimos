@@ -38,7 +38,7 @@ export type TReview = {
 	tourGroup?: TTourGroupInfo;
 };
 
-export type TReducedReviewWithMedia = {
+type TReducedReviewWithMedia = {
 	id?: number;
 	nonCustomerName: string;
 	reviewerImgUrl?: string | null;

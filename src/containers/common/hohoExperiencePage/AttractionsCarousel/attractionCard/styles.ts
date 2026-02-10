@@ -6,7 +6,7 @@ import { COLORS } from '@headout/fresh-aer';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const CardWrapper = styled.div`
+const CardWrapper = styled.div`
 	width: 8.313rem;
 	margin-right: 0.75rem;
 	display: flex;
@@ -33,7 +33,7 @@ export const ImageWrapper = styled.div`
 	}
 `;
 
-export const CardContent = styled.div`
+const CardContent = styled.div`
 	padding-top: 0.375rem;
 	white-space: break-spaces;
 	display: grid;

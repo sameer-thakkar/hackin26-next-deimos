@@ -69,7 +69,7 @@ export const getExternalGTMKey = (host: any) => {
 	}
 };
 
-export const getGCloudApiKey = () => {
+const getGCloudApiKey = () => {
 	if (isProductionEnvironment()) {
 		return GCLOUD_KEY.PROD;
 	} else if (isTestingEnvironment()) {

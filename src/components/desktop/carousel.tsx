@@ -226,5 +226,3 @@ class Carousel extends React.PureComponent<Props, State> {
 		);
 	}
 }
-
-export default Carousel;

@@ -201,7 +201,7 @@ export const getCustomPaymentFieldLabel = (
 	selectedOption: any, // @ts-expect-error TS(7031): Binding element 'value' implicitly has an 'any' ty... Remove this comment to see the full error message
 ) => options?.find(({ value }) => selectedOption === value)?.label || '';
 
-export const isApplePaySupported = () =>
+const isApplePaySupported = () =>
 	!isServer() &&
 	(window as any)?.ApplePaySession?.supportsVersion(APPLE_PAY.VERSION) &&
 	(window as any)?.ApplePaySession?.canMakePayments();
@@ -651,7 +651,7 @@ export const shouldAllowPaymentRetry = (flowType?: string): boolean => {
 	);
 };
 
-export const getPaymentFailureRedirectConfig = (
+const getPaymentFailureRedirectConfig = (
 	flowType?: string,
 ): {
 	stage: string;
@@ -692,7 +692,7 @@ export const isPaymentVerificationFlowEnabled = ({
 	return NEW_PAYMENT_VERIFICATION_FLOW_ENABLED_TGIDS.includes(String(tgid));
 };
 
-export const onRetryCTAClicked = ({
+const onRetryCTAClicked = ({
 	id,
 	flowType,
 	paymentMethod,

@@ -142,7 +142,7 @@ const shine = keyframes`
   }
 `;
 
-export const Shimmer = styled.div`
+const Shimmer = styled.div`
 	animation: ${shine} 2s infinite linear forwards;
 	background: linear-gradient(to right, #f0f0f0 8%, #f9f7f7 38%, #f0f0f0 54%);
 	background-size: 400px 100%;

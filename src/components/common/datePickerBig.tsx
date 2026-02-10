@@ -41,7 +41,7 @@ type DatePickerBigProps = {
 
 type DatePickerBigState = any;
 
-export class DatePickerBig extends React.Component<
+class DatePickerBig extends React.Component<
 	DatePickerBigProps,
 	DatePickerBigState
 > {
@@ -237,7 +237,7 @@ export class DatePickerBig extends React.Component<
 	}
 }
 
-export const mapStateToProps = (state: any, ownProps: any) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const {
 		router: { query, pathname, asPath },
 	} = ownProps;
@@ -253,7 +253,7 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-export const mapDispatchToProps = (dispatch: any) => ({
+const mapDispatchToProps = (dispatch: any) => ({
 	onDateSelected(product: any, date: any) {
 		const { id } = product;
 		dispatch(setBookingDate({ id, date }));

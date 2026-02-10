@@ -176,7 +176,7 @@ export const RightArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	);
 };
 
-export const SeatIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
+const SeatIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 12 16' {...props}>
 			<g fill='none' fillRule='nonzero'>
@@ -228,7 +228,7 @@ export const ChevronUpSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	);
 };
 
-export const PlusIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
+const PlusIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg width={15} height={15} viewBox='0 0 24 24' fill='none' {...props}>
 			<path
@@ -270,7 +270,7 @@ export const TickSvg = (props: React.SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
-export const Chevron = (props: React.SVGProps<SVGSVGElement>) => (
+const Chevron = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='16'
 		height='11'
@@ -283,9 +283,7 @@ export const Chevron = (props: React.SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
-export const ChevronWithBoundingBox = (
-	props: React.SVGProps<SVGSVGElement>,
-) => (
+const ChevronWithBoundingBox = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		width='16'
 		height='16'

@@ -55,6 +55,6 @@ export const getExperiments = (state: any) => {
 	return state?.experiments?.experiments;
 };
 
-export const getExperimentTracked = (state: any, experimentName: string) => {
+const getExperimentTracked = (state: any, experimentName: string) => {
 	return state?.experiments?.experimentTracked?.[experimentName];
 };

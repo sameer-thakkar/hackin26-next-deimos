@@ -48,7 +48,7 @@ export const Heading = styled.h2`
 	}
 `;
 
-export const PersonaTitle = styled.div`
+const PersonaTitle = styled.div`
 	color: ${colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 	text-align: center;
@@ -58,7 +58,7 @@ export const PersonaTitle = styled.div`
 	}
 `;
 
-export const SwiperItemContainer = styled.div`
+const SwiperItemContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 `;
@@ -86,7 +86,7 @@ export const pill = css`
 	border-radius: 0.5rem;
 `;
 
-export const PersonaImage = styled.div`
+const PersonaImage = styled.div`
 	${pill};
 	overflow: hidden;
 

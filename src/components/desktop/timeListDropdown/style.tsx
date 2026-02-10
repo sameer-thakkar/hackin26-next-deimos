@@ -166,7 +166,7 @@ export const StyledTimeListDropdown = styled.div<{
 	}
 `;
 
-export const TimeSelectionWrapper = styled.div<{
+const TimeSelectionWrapper = styled.div<{
 	isSingleTimeSingleTour: boolean;
 }>`
 	display: grid;

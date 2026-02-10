@@ -197,7 +197,7 @@ export const doesCurrentTimeslotHaveLikelyToSellOutBooster = ({
 	return inventory?.boosters?.likelyToSellout;
 };
 
-export const shouldShowTimeslotLevelTicketsRemainingBooster = ({
+const shouldShowTimeslotLevelTicketsRemainingBooster = ({
 	inventory,
 }: {
 	inventory: any;

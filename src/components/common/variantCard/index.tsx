@@ -78,7 +78,7 @@ const GuideProfilesBanner = dynamic(
 	},
 );
 
-export const StyledVariantCardWrapper = styled.div<{
+const StyledVariantCardWrapper = styled.div<{
 	hideBody: boolean;
 	$isNewSelectPage: boolean;
 	$isDexVariant?: boolean;
@@ -107,7 +107,7 @@ export const StyledVariantCardWrapper = styled.div<{
 	`}
 `;
 
-export const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
+const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
 	${({ isAvailable }) => (isAvailable ? `` : `filter: grayscale(1);`)};
 
 	.tour-scratch-price {

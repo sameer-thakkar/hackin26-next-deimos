@@ -56,7 +56,7 @@ export const StyledCityCategoryTopExperiences = styled.div<{
 	}
 `;
 
-export const StyledCategoryModalDivider = styled.div`
+const StyledCategoryModalDivider = styled.div`
 	width: calc(100vw - 3rem);
 	height: 0.0625rem;
 	background: ${Colors.GREY['E2']};

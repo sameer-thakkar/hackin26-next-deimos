@@ -195,4 +195,3 @@ export const Crown = (props: SVGProps<SVGSVGElement>) => (
 		</defs>
 	</svg>
 );
-export default Crown;

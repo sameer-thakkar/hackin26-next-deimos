@@ -306,7 +306,7 @@ export const getCategoryUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
 	urlSlugs?.[getApiString(lang) || 'EN'];
 
 // @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const getCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
+const getCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 	`/[lang]/category/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
 
 // @ts-expect-error TS(7031): Binding element 'urlSlugs' implicitly has an 'any'... Remove this comment to see the full error message
@@ -314,7 +314,7 @@ export const getSubCategoryUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
 	urlSlugs?.[getApiString(lang) || 'EN'];
 
 // @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
+const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
 	`/[lang]/subcategory/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
 
 export const getAllPlacesToVisitURL = ({ lang, cityCode }: any) =>
@@ -323,13 +323,13 @@ export const getAllPlacesToVisitURL = ({ lang, cityCode }: any) =>
 		lang,
 	)}-pv-${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}/`;
 
-export const getTourListPageAsPath = ({ lang, cityCode }: any) =>
+const getTourListPageAsPath = ({ lang, cityCode }: any) =>
 	cityCode &&
 	`${
 		lang && lang !== 'en' ? `/${lang}` : ''
 	}/tours/${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}/`;
 
-export const getTourListPageHref = ({ lang }: any) =>
+const getTourListPageHref = ({ lang }: any) =>
 	`${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]/`;
 
 export const getSubCategoryCanonicalUrl = ({ urlSlugs, lang }: any) =>
@@ -413,7 +413,7 @@ export const isNoIndex = ({
 	return isCityNoIndex || noIndexTag || overrideNoIndexForOldQueryParams;
 };
 
-export const getCityPageCanonicalUrl = ({ urlSlugs, lang }: any) =>
+const getCityPageCanonicalUrl = ({ urlSlugs, lang }: any) =>
 	`${getBaseUrl()}${getCityUrlAsPath({
 		urlSlugs,
 		lang,
@@ -895,7 +895,7 @@ export const getCollectionListSortKey = (sortType: string) => {
 	return `sort-type=${sortType}`;
 };
 
-export const getCollectionSectionProductMap = (
+const getCollectionSectionProductMap = (
 	collection: TCollectionWithSections,
 ) => {
 	return collection.collectionSectionProductMap;

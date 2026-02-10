@@ -64,60 +64,60 @@ export type TAirportTransfersSearchActions =
 	| SetTransferTypeAction
 	| SetAirportListAction;
 
-export function searchFormNextStep(): TNextStepAction {
+function searchFormNextStep(): TNextStepAction {
 	return { type: MWEB_NEXT_STEP };
 }
 
-export function searchFormPrevStep(): TPrevStepAction {
+function searchFormPrevStep(): TPrevStepAction {
 	return { type: MWEB_PREV_STEP };
 }
 
-export function setCurrentFormStep(
+function setCurrentFormStep(
 	formStep: TSearchFormStep,
 ): SetCurrentFormStepAction {
 	return { type: SET_MWEB_CURRENT_FORM_STEP, payload: formStep };
 }
 
-export function setAirportData(
+function setAirportData(
 	address: TAirportTransfersSearchFormState['airportData'],
 ): SetAirportDataAction {
 	return { type: SET_AIRPORT_DATA, payload: address };
 }
 
-export function setLocationData(
+function setLocationData(
 	address: Partial<TAirportTransfersSearchFormState['locationData']>,
 ): SetLocationDataAction {
 	return { type: SET_LOCATION_DATA, payload: address };
 }
 
-export function setPaxAndLuggage(
+function setPaxAndLuggage(
 	paxAndLuggage: Partial<TAirportTransfersSearchFormState['paxAndLuggage']>,
 ): SetPaxAndLuggageAction {
 	return { type: SET_PAX_AND_LUGGAGE, payload: paxAndLuggage };
 }
 
-export function setPickupDate(date: string): SetPickupDateAction {
+function setPickupDate(date: string): SetPickupDateAction {
 	return { type: SET_PICKUP_DATE, payload: date };
 }
 
-export function setPickupTime(time: string): SetPickupTimeAction {
+function setPickupTime(time: string): SetPickupTimeAction {
 	return { type: SET_PICKUP_TIME, payload: time };
 }
 
-export function setAirportTranferSearchFormState(
+function setAirportTranferSearchFormState(
 	newState: Partial<TAirportTransfersSearchFormState>,
 ): SetStateAction {
 	return { type: SET_STATE, payload: newState };
 }
 
-export const setTransferType = (
+const setTransferType = (
 	transferType: TTransferType,
 ): SetTransferTypeAction => ({
 	type: SET_TRANSFER_TYPE,
 	payload: transferType,
 });
 
-export const setAirportsList = (airportsList: any): SetAirportListAction => ({
+const setAirportsList = (airportsList: any): SetAirportListAction => ({
 	type: SET_AIRPORTS_LIST,
 	payload: airportsList,
 });

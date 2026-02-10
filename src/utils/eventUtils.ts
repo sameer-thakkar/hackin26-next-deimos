@@ -35,7 +35,7 @@ export const waitForEventWithTimeout = ({
 	});
 };
 
-export const waitForElement = (
+const waitForElement = (
 	document: Document,
 	selector: string,
 ): Promise<Element> => {

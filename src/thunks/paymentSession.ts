@@ -18,7 +18,7 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import type { TPaymentMethod } from 'Constants/constants';
 import { CUSTOM_HEADER, LOG_CATEGORIES } from 'Constants/constants';
 
-export const fetchPaymentSession =
+const fetchPaymentSession =
 	({
 		paymentMethods,
 		lang = 'en',

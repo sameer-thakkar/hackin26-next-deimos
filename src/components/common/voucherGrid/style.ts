@@ -71,7 +71,7 @@ export const SpanTwoResponsiveContainerFixedRowThree = styled.div`
 	}
 `;
 
-export const SpanFourResponsiveContainer = styled.div`
+const SpanFourResponsiveContainer = styled.div`
 	grid-column: span 2 / span 2;
 
 	@media only screen and (min-width: 720px), print {

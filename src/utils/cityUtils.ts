@@ -43,7 +43,7 @@ export const getCityPageHref = ({ city, paramLang }: any) => {
 export const getDefaultCurrency = (city: any) =>
 	city && city?.country?.currency?.code && city?.country?.currency;
 
-export const getPhoneNumber = (city: any) => city?.phoneNumber;
+const getPhoneNumber = (city: any) => city?.phoneNumber;
 
 export const getCityDisplayName = (citiesMap: any, cityCode: any) =>
 	citiesMap?.[cityCode]?.displayName;
@@ -63,7 +63,7 @@ export const getCityCountryName = (citiesMap: any, cityCode: any) =>
 export const getCityCountryCode = (citiesMap: any, cityCode: any) =>
 	cityCode ? citiesMap?.[cityCode]?.country?.code : null;
 
-export const getCitiesList = () => {
+const getCitiesList = () => {
 	const url = `${getApiCDNBaseUrlV2({})}/api/v2/city/list`;
 
 	return fetch(url)
@@ -88,7 +88,7 @@ export const saveCityToLocalStorage = ({ key, value }: any) => {
 	write(key, recentlyViewedCitiesArray.toString());
 };
 
-export const getRecentCitiesFromLocalStore = (noOfHits: any) => {
+const getRecentCitiesFromLocalStore = (noOfHits: any) => {
 	if (isServer()) return;
 	const recentlyViewedCities = read(RECENTLY_VIEWED_CITIES_KEY);
 	if (!recentlyViewedCities) return;

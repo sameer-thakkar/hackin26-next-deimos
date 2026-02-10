@@ -50,7 +50,7 @@ export const getReviewsWithImageUrls = (
 	}));
 };
 
-export const getReviewsCount = (reviews: any) => {
+const getReviewsCount = (reviews: any) => {
 	if (!reviews) return 0;
 
 	return reviews.filter((review: any) => !!review?.content.length).length;
@@ -210,7 +210,7 @@ export const fetchFilteredReviews = async ({
 	return await reviewsResponse.json();
 };
 
-export const getTopReviews = (allReviews: TReview[], limit = 5) => {
+const getTopReviews = (allReviews: TReview[], limit = 5) => {
 	const filteredReviews = allReviews?.filter(review => {
 		// Check if review has rating 4 or 5
 		const hasHighRating = review.rating >= 4;

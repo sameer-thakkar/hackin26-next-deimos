@@ -33,7 +33,7 @@ export const containerGradient = pixiecss({
 export const containerDeskTop = pixiecss({
 	height: 744,
 });
-export const imageContainer = pixiecss({
+const imageContainer = pixiecss({
 	height: '100%',
 });
 export const textHeading = pixiecss({
@@ -72,13 +72,13 @@ export const inputField = pixiecss({
 		outline: 'none',
 	},
 });
-export const orText = pixiecss({
+const orText = pixiecss({
 	textStyle: 'ui.label.medium.heavy',
 	color: 'semantic.text.grey.3',
 	marginTop: 12,
 	width: 25,
 });
-export const orTextDesktop = pixiecss({
+const orTextDesktop = pixiecss({
 	textStyle: 'ui.label.medium.heavy',
 	color: 'semantic.text.grey.3',
 	marginTop: 42,
@@ -150,13 +150,13 @@ export const yourFeedbackTextMobile = pixiecss({
 	marginLeft: 16,
 	position: 'absolute',
 });
-export const emailBookingContainerMobile = pixiecss({
+const emailBookingContainerMobile = pixiecss({
 	flexDirection: 'column',
 	display: 'flex',
 	marginTop: 24,
 	justifyContent: 'space-between',
 });
-export const emailBookingContainerWeb = pixiecss({
+const emailBookingContainerWeb = pixiecss({
 	flexDirection: 'row',
 	display: 'flex',
 	marginTop: 24,
@@ -176,10 +176,10 @@ export const logoDesktop = pixiecss({
 	height: 24,
 	width: 153,
 });
-export const inputEmailWidthMobile = pixiecss({
+const inputEmailWidthMobile = pixiecss({
 	width: '100%',
 });
-export const inputEmailWidthDesktop = pixiecss({
+const inputEmailWidthDesktop = pixiecss({
 	width: 223,
 });
 export const alertBorder = pixiecss({
@@ -271,10 +271,10 @@ export const imageErrorContainer = pixiecss({
 	display: 'flex',
 	justifyContent: 'space-between',
 });
-export const marginTopBookingTextWeb = pixiecss({
+const marginTopBookingTextWeb = pixiecss({
 	marginTop: 0,
 });
-export const marginTopBookingTextMobile = pixiecss({
+const marginTopBookingTextMobile = pixiecss({
 	marginTop: 'space.12',
 });
 

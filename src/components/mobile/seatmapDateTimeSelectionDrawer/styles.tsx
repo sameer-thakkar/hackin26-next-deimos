@@ -152,7 +152,7 @@ export const BroadwaySelectionLoaderContainer = styled.div`
 	left: 0;
 `;
 
-export const CalendarContainer = styled.div<{ zIndex: number }>`
+const CalendarContainer = styled.div<{ zIndex: number }>`
 	z-index: ${({ zIndex }) => zIndex};
 	position: fixed;
 	top: 0;

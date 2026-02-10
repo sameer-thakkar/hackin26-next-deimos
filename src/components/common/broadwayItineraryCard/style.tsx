@@ -7,7 +7,7 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const ItineraryCard = styled.div<{
+const ItineraryCard = styled.div<{
 	$displayBorder?: boolean;
 	$addPadding?: boolean;
 	$isMinimapExperiment?: boolean;
@@ -27,7 +27,7 @@ export const ItineraryCard = styled.div<{
 	}
 `;
 
-export const ItineraryCardHeading = styled.h3<{
+const ItineraryCardHeading = styled.h3<{
 	$isMinimapExperiment?: boolean;
 }>`
 	${({ $isMinimapExperiment }) =>
@@ -41,7 +41,7 @@ export const ItineraryCardHeading = styled.h3<{
 	
 `;
 
-export const ItineraryCardBody = styled.div<{ $isMinimapExperiment?: boolean }>`
+const ItineraryCardBody = styled.div<{ $isMinimapExperiment?: boolean }>`
 	display: flex;
 	flex-direction: column;
 	padding: 1.5rem 0 0;
@@ -62,7 +62,7 @@ export const ItineraryCardBody = styled.div<{ $isMinimapExperiment?: boolean }>`
 	}
 `;
 
-export const ItineraryDetail = styled.div<{
+const ItineraryDetail = styled.div<{
 	$isLast?: boolean;
 	$displayBorder?: boolean;
 	$isMinimapExperiment?: boolean;
@@ -82,7 +82,7 @@ export const ItineraryDetail = styled.div<{
 	}
 `;
 
-export const ItineraryDetailWrapper = styled.div<{
+const ItineraryDetailWrapper = styled.div<{
 	$isMinimapExperiment?: boolean;
 }>`
 	display: flex;
@@ -104,7 +104,7 @@ export const ItineraryDetailWrapper = styled.div<{
 	}
 `;
 
-export const ItineraryDisclaimer = styled.div<{
+const ItineraryDisclaimer = styled.div<{
 	$displayBorder?: boolean;
 }>`
 	padding: 1rem;
@@ -119,14 +119,14 @@ export const ItineraryDisclaimer = styled.div<{
 	}
 `;
 
-export const SeatDetailsContainer = styled.div`
+const SeatDetailsContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	margin-bottom: 0.75rem;
 	position: relative;
 `;
 
-export const TicketTearPoint = styled.div`
+const TicketTearPoint = styled.div`
 	display: flex;
 	align-items: center;
 	position: absolute;
@@ -134,7 +134,7 @@ export const TicketTearPoint = styled.div`
 	top: 3.875rem;
 `;
 
-export const Ellipse = styled.div<{ $left?: string; $right?: string }>`
+const Ellipse = styled.div<{ $left?: string; $right?: string }>`
 	width: 1rem;
 	height: 1rem;
 	border-radius: 50%;
@@ -144,12 +144,12 @@ export const Ellipse = styled.div<{ $left?: string; $right?: string }>`
 	right: ${({ $right }) => $right};
 `;
 
-export const DashedBorder = styled.div`
+const DashedBorder = styled.div`
 	border-bottom: 1px dashed ${colors.GREY.E2};
 	width: 100%;
 `;
 
-export const SeatBoxWrapper = styled.div<{
+const SeatBoxWrapper = styled.div<{
 	$paddingBottom?: string;
 }>`
 	background-color: ${colors.GREY.F8};
@@ -177,7 +177,7 @@ export const SeatBoxWrapper = styled.div<{
 	}
 `;
 
-export const DisclaimerBoxDetail = styled.div<{
+const DisclaimerBoxDetail = styled.div<{
 	customDisclaimerHeadingFontStyling?: string;
 }>`
 	display: flex;
@@ -190,7 +190,7 @@ export const DisclaimerBoxDetail = styled.div<{
 	}
 `;
 
-export const EditLink = styled.div`
+const EditLink = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	color: ${colors.TEXT_BEACH};
 	cursor: pointer;
@@ -213,11 +213,11 @@ export const PayableWrapper = styled.div<{ $disableTopBorder?: boolean }>`
 	}
 `;
 
-export const PriceBreakupWrapper = styled.div`
+const PriceBreakupWrapper = styled.div`
 	margin-bottom: 1.5rem;
 `;
 
-export const SeatMapContainer = styled.div`
+const SeatMapContainer = styled.div`
 	display: flex;
 	gap: 12px;
 	padding: 8px;
@@ -229,7 +229,7 @@ export const SeatMapContainer = styled.div`
 	width: 100%;
 `;
 
-export const SeatsContainer = styled.div`
+const SeatsContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;

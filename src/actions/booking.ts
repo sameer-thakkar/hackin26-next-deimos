@@ -38,16 +38,12 @@ export const removeAllRecommendationBookingStore = (baseTgid: string) => ({
 	type: ActionTypes.REMOVE_ALL_RECOMMENDATIONS_BOOKINGS,
 });
 
-export const bulkResetBookingStore = ({
-	tgids,
-}: {
-	tgids: (string | number)[];
-}) => ({
+const bulkResetBookingStore = ({ tgids }: { tgids: (string | number)[] }) => ({
 	ids: tgids,
 	type: ActionTypes.RESET_BULK_BOOKING,
 });
 
-export const setCartBookingObjects = ({
+const setCartBookingObjects = ({
 	bookingObjects,
 	lang,
 }: {
@@ -278,7 +274,7 @@ export const setBookingStage = ({ id, stage }: any) => ({
 	type: ActionTypes.SET_BOOKING_STAGE,
 });
 
-export const setItineraryComment = ({ id, comment }: any) => ({
+const setItineraryComment = ({ id, comment }: any) => ({
 	id: String(id),
 	comment,
 	type: ActionTypes.SET_BOOKING_ITINERARY_COMMENT,
@@ -319,7 +315,7 @@ export const setHasShownPromoSuccessModal = ({ id, hasShown }: any) => ({
 	hasShown,
 });
 
-export const setAutoAppliedCoupon = ({ id, couponCode }: any) => ({
+const setAutoAppliedCoupon = ({ id, couponCode }: any) => ({
 	id: String(id),
 	couponCode,
 	type: ActionTypes.SET_AUTO_APPLIED_COUPON,
@@ -497,7 +493,7 @@ export const setPaymentError = ({ id, error }: any) => ({
 	type: ActionTypes.SET_PAYMENT_ERROR,
 });
 
-export const setFingerprintVisitorDetails = ({ id, details }: any) => ({
+const setFingerprintVisitorDetails = ({ id, details }: any) => ({
 	payload: {
 		id: String(id),
 		details,
@@ -511,12 +507,12 @@ export const setItineraryDetails = ({ id, itineraryDetails }: any) => ({
 	type: ActionTypes.SET_ITINERARY_DETAILS,
 });
 
-export const setInstantCheckoutType = ({ id }: any) => ({
+const setInstantCheckoutType = ({ id }: any) => ({
 	id: String(id),
 	type: ActionTypes.SET_INSTANT_CHECKOUT_TYPE,
 });
 
-export const requestComboUpsellData = ({
+const requestComboUpsellData = ({
 	id,
 	tourId,
 	lang,
@@ -538,7 +534,7 @@ export const requestComboUpsellData = ({
 	};
 };
 
-export const receiveComboUpsellData = ({
+const receiveComboUpsellData = ({
 	id,
 	tourId,
 	currency,
@@ -563,7 +559,7 @@ export const receiveComboUpsellData = ({
 	};
 };
 
-export const setAirportTransfersBookingQuoteId = ({ id, quoteId }: any) => ({
+const setAirportTransfersBookingQuoteId = ({ id, quoteId }: any) => ({
 	id: String(id),
 	quoteId,
 	type: ActionTypes.SET_AIRPORT_TRANSFERS_BOOKING_QUOTE_ID,
@@ -587,7 +583,7 @@ export const setBookingUserFields = ({
 	type: ActionTypes.SET_BOOKING_USER_FIELDS,
 });
 
-export const setBulkBookingUserFields = (
+const setBulkBookingUserFields = (
 	productIds: (number | string)[],
 	pricingStore: {
 		[productId: string]: Pricing;
@@ -598,7 +594,7 @@ export const setBulkBookingUserFields = (
 	type: ActionTypes.SET_BULK_BOOKING_USER_FIELDS,
 });
 
-export const setVariantFlow = ({
+const setVariantFlow = ({
 	id,
 	isSelectPageExperimentalFlow,
 }: {
@@ -627,7 +623,7 @@ export const setBookingBrowserInfo = ({
 	type: ActionTypes.SET_ADYEN_BROWSER_INFO,
 });
 
-export const transferCartSelections = (
+const transferCartSelections = (
 	bookingDetails: ICartSelectionItemDetails,
 	language: string,
 ) => {
@@ -653,7 +649,7 @@ export const setBookingFlexiCancellationOptIn = ({
 	type: ActionTypes.SET_BOOKING_FLEXI_CANCELLATION_OPT_IN,
 });
 
-export const setAllBookingUserFields = (
+const setAllBookingUserFields = (
 	id: string,
 	bookingUserFields: any,
 	tourId?: string,

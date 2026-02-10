@@ -10,7 +10,7 @@ import type { TTourIdPropertiesMap } from './types';
 /**
  * Matches the `TO_FROM_AIRPORT` tour direction property with `FROM_AIRPORT` or `TO_AIRPORT` selection state.
  */
-export function isDirectionCompatibleWithBothAirportDirections(
+function isDirectionCompatibleWithBothAirportDirections(
 	selectedProperty: {
 		value: string | null;
 		type: string;

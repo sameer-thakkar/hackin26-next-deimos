@@ -115,7 +115,7 @@ const space2 = css({
 	marginTop: '0 !important',
 });
 
-export const PaymentMethod = ({
+const PaymentMethod = ({
 	isSelected,
 	title,
 	desc,

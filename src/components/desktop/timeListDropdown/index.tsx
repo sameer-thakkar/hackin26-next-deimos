@@ -550,7 +550,7 @@ const TimeListDropdown = ({
 	return null;
 };
 
-export const getComboTimeSlotsList = ({
+const getComboTimeSlotsList = ({
 	id,
 	product,
 	pricing,

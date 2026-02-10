@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import colors from 'Static/typography/colors';
 
-export const HelpBlackSvg = (props: any) => {
+const HelpBlackSvg = (props: any) => {
 	return (
 		<svg viewBox='0 0 16 16' fill='none' {...props}>
 			<g clipPath='url(#clipHelpSvg)'>
@@ -32,7 +32,7 @@ export const HelpBlackSvg = (props: any) => {
 	);
 };
 
-export const PromoSvg = (props: React.SVGProps<SVGSVGElement>) => {
+const PromoSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 17 16' fill='none' {...props}>
 			<path

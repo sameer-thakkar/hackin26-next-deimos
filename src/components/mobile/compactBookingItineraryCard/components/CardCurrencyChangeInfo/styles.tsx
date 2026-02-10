@@ -22,7 +22,7 @@ export const containerHidden = css({
 	opacity: 0,
 });
 
-export const iconContainer = css({
+const iconContainer = css({
 	position: 'absolute',
 	right: '-0.5rem',
 	top: 0,

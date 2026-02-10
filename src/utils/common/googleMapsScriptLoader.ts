@@ -3,7 +3,7 @@ import React from 'react';
 import embedScript from 'Components/common/embedScript';
 
 // Define available libraries that can be loaded
-export const GOOGLE_MAPS_LIBRARIES = {
+const GOOGLE_MAPS_LIBRARIES = {
 	PLACES: 'places' as const,
 	MAPS: 'maps' as const,
 	MARKER: 'marker' as const,
@@ -67,7 +67,7 @@ export const useGoogleMapsScript = () => {
  * @param libraries - The libraries to load.
  * @returns The loading state and error.
  */
-export const loadGoogleMapsScript = () => {
+const loadGoogleMapsScript = () => {
 	if (isScriptLoaded) return;
 
 	embedScript({

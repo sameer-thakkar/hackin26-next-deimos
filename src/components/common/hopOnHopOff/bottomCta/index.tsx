@@ -245,8 +245,6 @@ const BottomCta = ({
 	);
 };
 
-export default BottomCta;
-
 export const AnimatedArrow = () => {
 	return (
 		<span className='arrow-wrapper'>

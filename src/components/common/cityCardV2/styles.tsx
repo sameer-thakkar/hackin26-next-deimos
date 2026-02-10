@@ -7,7 +7,7 @@ import { css } from '@headout/pixie/css';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const CityDisplayName = styled.div`
+const CityDisplayName = styled.div`
 	&.city-display-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};

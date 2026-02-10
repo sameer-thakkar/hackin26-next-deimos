@@ -42,7 +42,7 @@ type TBoosterLabelType = 'l1' | 'l2';
  * @param tgid - The product's tour group ID
  * @returns Booking statistics or undefined if insufficient data
  */
-export const getProductBoosterData = (
+const getProductBoosterData = (
 	collectionId: number,
 	tgid: number,
 	variant: TProductBoostersExperimentBucket,

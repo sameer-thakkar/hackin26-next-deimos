@@ -9,7 +9,7 @@ import colors from 'Static/typography/colors';
 
 import ArrowButton from './arrowButton';
 
-export const CardSliderWrapper = styled.div<{
+const CardSliderWrapper = styled.div<{
 	isMobile: boolean;
 	columnGap: number;
 	isSelectPageExperimentalFlow?: boolean;

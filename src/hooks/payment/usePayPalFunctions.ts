@@ -29,7 +29,7 @@ type UsePayPalFunctionsProps = {
 	resetBookingResponseOnError?: boolean;
 };
 
-export const failureMessage = {
+const failureMessage = {
 	message: strings.FAILED_PAYMENT_RETRY,
 	code: 8000,
 };

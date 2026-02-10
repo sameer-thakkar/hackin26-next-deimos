@@ -293,13 +293,10 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 });
 
 export {
-	backClick,
 	filterSearchResults,
 	getTotalUnavailableResults,
-	hasAvailableSearchResults,
 	hasSearchResults,
 	haveSearchResultsLoaded,
-	isNoIndex,
 	mapDispatchToProps,
 	mapStateToProps,
 	sendAnalyticsSearchEvents,

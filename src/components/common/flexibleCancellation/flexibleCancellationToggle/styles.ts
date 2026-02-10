@@ -1,11 +1,11 @@
 import { css } from '@headout/pixie/css';
 
-export const flexibleCancellationContainer = css({
+const flexibleCancellationContainer = css({
 	display: 'flex',
 	gap: 'space.12',
 });
 
-export const toggleContainerStyles = css({
+const toggleContainerStyles = css({
 	padding: 'space.16 !important',
 	borderBottom: '6px solid #f8f8f8',
 
@@ -36,7 +36,7 @@ export const toggleContainerStyles = css({
 	},
 });
 
-export const infoButtonStyles = css({
+const infoButtonStyles = css({
 	color: 'semantic.link.candy',
 	display: 'inline',
 });
@@ -56,7 +56,7 @@ export const infoPopupStyles = css({
 	},
 });
 
-export const flexContentStyles = {
+const flexContentStyles = {
 	textContainer: css({
 		display: 'flex',
 		flexDirection: 'column',
@@ -189,7 +189,7 @@ export const refundGuaranteedCardStyles = css({
 	},
 });
 
-export const disabledRefundGuaranteedCardStyles = css({
+const disabledRefundGuaranteedCardStyles = css({
 	flex: 1,
 	padding: 'space.16',
 	border: '1px solid',
@@ -242,7 +242,7 @@ export const selectedRadioButtonStyles = css({
 	},
 });
 
-export const disabledRadioButtonStyles = css({
+const disabledRadioButtonStyles = css({
 	width: '20px',
 	height: '20px',
 	borderRadius: '50%',
@@ -330,7 +330,7 @@ export const detailItemStyles = css({
 	},
 });
 
-export const detailIconStyles = css({
+const detailIconStyles = css({
 	width: '16px',
 	height: '16px',
 	minWidth: '16px',

@@ -13,7 +13,7 @@ import { BANNER_TYPES, TIMER_INFO_EXPERIMENT } from 'Constants/constants';
 import PlatformUtils from './platformUtils';
 import { checkRouteMatch } from './urlUtils';
 
-export const getValidBannerInfoFromLocalStore = (
+const getValidBannerInfoFromLocalStore = (
 	location: any,
 	currentCity: any,
 	bannerDataFromLocalStore: any,
@@ -37,7 +37,7 @@ export const getValidBannerInfoFromLocalStore = (
 	}
 };
 
-export const checkBannerInfoInLocalStore = (bannerInfo: any, storeValue: any) =>
+const checkBannerInfoInLocalStore = (bannerInfo: any, storeValue: any) =>
 	storeValue.d === bannerInfo.d &&
 	storeValue.c === bannerInfo.c &&
 	storeValue.t === bannerInfo.t &&
@@ -58,7 +58,7 @@ export const checkBannerInfoInLocalStore = (bannerInfo: any, storeValue: any) =>
 	storeValue.enableGeoLocationDiscount ===
 		bannerInfo.enableGeoLocationDiscount;
 
-export const getBannerInfo = (location: any, city: any) => {
+const getBannerInfo = (location: any, city: any) => {
 	const bannerInfoRaw = location.query.bi;
 	const currentCity = city?.currentCityCode;
 	let bannerInfo;

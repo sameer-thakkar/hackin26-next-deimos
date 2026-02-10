@@ -2,7 +2,7 @@ import { LOG_CATEGORIES } from 'Constants/constants';
 
 import { sendCoralogixLog } from './coralogix/log';
 
-export const getRecaptchaToken = async (): Promise<string> => {
+const getRecaptchaToken = async (): Promise<string> => {
 	return new Promise(resolve => {
 		(window as any).grecaptcha?.enterprise.ready(async () => {
 			try {

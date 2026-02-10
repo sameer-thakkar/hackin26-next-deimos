@@ -18,21 +18,21 @@ export enum pricePaybleDiscountTypes {
 export const getBreakupObject = (state: any): BreakupResponse =>
 	state?.breakupStore?.breakupResponse;
 
-export const getPriceBreakup = (breakup: any) => {
+const getPriceBreakup = (breakup: any) => {
 	if (!breakup) return undefined;
 	return breakup?.priceBreakup ? breakup?.priceBreakup : undefined;
 };
 
-export const getPricePayableBreakup = (breakup: any) =>
+const getPricePayableBreakup = (breakup: any) =>
 	breakup?.priceBreakup?.pricePayableBreakup;
 
-export const getVariantBookingPriceBreakupList = (breakup: any) =>
+const getVariantBookingPriceBreakupList = (breakup: any) =>
 	breakup?.priceBreakup?.variantBookingPriceBreakupList;
 
 export const getBookingPriceBreakupList = (breakup: any) =>
 	getVariantBookingPriceBreakupList(breakup)?.[0]?.bookingPriceBreakupList;
 
-export const getFirstBookingPricePayableBreakup = (breakup: any) =>
+const getFirstBookingPricePayableBreakup = (breakup: any) =>
 	getBookingPriceBreakupList(breakup)?.[0]?.pricePayableBreakup;
 
 export const getBookingPriceBreakup = (breakup: any, tourId: string) => {
@@ -44,19 +44,19 @@ export const getBookingPriceBreakup = (breakup: any, tourId: string) => {
 export const getBookingPriceBreakupByPaxType = (breakup: any, tourId: string) =>
 	getBookingPriceBreakup(breakup, tourId)?.priceBreakupByPaxType;
 
-export const getBookingPricePayableBreakup = (
+const getBookingPricePayableBreakup = (
 	breakup: BreakupResponse,
 	tourId: string,
 ) => getBookingPriceBreakup(breakup, tourId)?.pricePayableBreakup;
 
-export const getPricePayableUsd = (booking: any) => {
+const getPricePayableUsd = (booking: any) => {
 	if (!booking) return null;
 	return booking?.bookingResponse?.pricePayableUsd
 		? booking?.bookingResponse?.pricePayableUsd
 		: null;
 };
 
-export const getAdditionalInfoBreakup = (breakup: any) => {
+const getAdditionalInfoBreakup = (breakup: any) => {
 	if (!breakup) return undefined;
 	return breakup?.priceBreakup?.additionalInfo
 		? breakup?.priceBreakup?.additionalInfo
@@ -89,7 +89,7 @@ export const getCashbackAmount = (breakup: any) => {
 	return cashbackObj ? cashbackObj?.value : null;
 };
 
-export const getProductCashbackAmount = (breakup: any) => {
+const getProductCashbackAmount = (breakup: any) => {
 	if (!breakup) return null;
 	const additionalInfo = getAdditionalInfoBreakup(breakup);
 	const cashbackObj = additionalInfo
@@ -251,14 +251,14 @@ export const getOriginalPrice = (breakup: any) => {
 		: undefined;
 };
 
-export const getFinalPrice = (breakup: any) => {
+const getFinalPrice = (breakup: any) => {
 	if (!breakup) return undefined;
 	return breakup?.priceBreakup?.finalPrice
 		? breakup?.priceBreakup?.finalPrice
 		: undefined;
 };
 
-export const getUsingCoupon = (breakup: any) => {
+const getUsingCoupon = (breakup: any) => {
 	if (!breakup) return undefined;
 	return breakup?.usingCoupon ? breakup?.usingCoupon : undefined;
 };
@@ -287,7 +287,7 @@ export const getPriceSaved = (breakup: any) => {
 	return totalDiscount;
 };
 
-export const getTotalPriceOfSeats = (seats: any, currency: any) => {
+const getTotalPriceOfSeats = (seats: any, currency: any) => {
 	if (Array.isArray(seats) && seats.length) {
 		let totalPrice = 0;
 		for (let i = 0; i < seats.length; i++) {

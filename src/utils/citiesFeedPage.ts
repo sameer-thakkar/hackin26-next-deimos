@@ -95,10 +95,8 @@ const getOGImageParams = ({ store, lang, url }: any) => {
 
 export {
 	getCanonicalUrl,
-	getCityDisplayName,
 	getMetaDescription,
 	getMetaTags,
-	getOGimage,
 	getOGImageParams,
 	getTitle,
 };

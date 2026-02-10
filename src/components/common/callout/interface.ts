@@ -5,13 +5,6 @@ export enum CalloutBannerTypes {
 	isPseudoOpenDated = 'isPseudoOpenDated',
 	isMachineTranslatedContent = 'isMachineTranslatedContent',
 	isHTMLBasedContent = 'isHTMLBasedContent',
-	isRedemptionTypeScan = 'isRedemptionTypeScan',
-	isRedemptionTypeShow = 'isRedemptionTypeShow',
-	isRedemptionTypeExchange = 'isRedemptionTypeExchange',
-	isRedemptionTypeHOHO = 'isRedemptionTypeHOHO',
-	isRedemptionTypeHosted = 'isRedemptionTypeHosted',
-	isRedemptionTypeLive = 'isRedemptionTypeLive',
-	isRedemptionTypeGuidedTour = 'isRedemptionTypeGuidedTour',
 }
 
 export type CalloutBannerProps = {

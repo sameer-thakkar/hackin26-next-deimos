@@ -17,7 +17,7 @@ import {
 import { sendException } from './coralogix/log';
 import { getNakedDomain } from './urlUtils';
 
-export const isEnabled = () => {
+const isEnabled = () => {
 	return store.enabled;
 };
 
@@ -52,7 +52,7 @@ export const remove = (key: any) => {
 	}
 };
 
-export const getAllBookingsFromStore = () => {
+const getAllBookingsFromStore = () => {
 	const bookings = read(STORE_ENTITY_TYPE.BOOKINGS);
 	if (bookings) {
 		const bookingsMap = {};

@@ -15,7 +15,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-export const BnplTermsModal = ({
+const BnplTermsModal = ({
 	showBnplTermsInfo,
 	closeModal,
 }: {

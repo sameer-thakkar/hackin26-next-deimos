@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-export const BoltIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
+const BoltIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -69,9 +69,7 @@ export const PriceDecreaseIcon = (props: React.SVGProps<SVGSVGElement>) => {
 	);
 };
 
-export const ChevronRightPurpleIcon = (
-	props: React.SVGProps<SVGSVGElement>,
-) => {
+const ChevronRightPurpleIcon = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'

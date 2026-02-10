@@ -9,7 +9,7 @@ export const TOUR_PROPERTY_TYPE = {
 	TO_DESTINATION: 'TO_DESTINATION',
 } as const;
 
-export const TRIP_TYPE_OPTIONS = {
+const TRIP_TYPE_OPTIONS = {
 	ONE_WAY: 'ONE_WAY',
 	ROUND_TRIP: 'ROUND_TRIP',
 } as const;
@@ -21,4 +21,4 @@ export const DIRECTION_OPTIONS = {
 	TO_SOURCE_FROM_DESTINATION: 'TO_SOURCE_FROM_DESTINATION',
 } as const;
 
-export const VARIANT_INFO_FIRST_LINE_REGEX = /^-\s.*?(?=\r\n|\n|$)/;
+const VARIANT_INFO_FIRST_LINE_REGEX = /^-\s.*?(?=\r\n|\n|$)/;

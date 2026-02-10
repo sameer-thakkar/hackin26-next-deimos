@@ -150,12 +150,12 @@ export const getZendeskInvalidCharacters = (email: string) => {
 		.join(', ')}${invalidCharacters.length <= 4 ? '' : '....'}`;
 };
 
-export const checkPhone = (phone: any) => {
+const checkPhone = (phone: any) => {
 	const regex = /^[-+ \d]+$/;
 	return phone && regex.test(phone);
 };
 
-export const checkAmount = (amount: any) => {
+const checkAmount = (amount: any) => {
 	const regex = /^[\d]+$/;
 	return regex.test(amount) && Number(amount) > 0;
 };
@@ -186,7 +186,7 @@ export const getUserFieldErrorMessage = (field: any) => {
 	}
 };
 
-export const getPaymentFieldErrorMessage = (field: string): string => {
+const getPaymentFieldErrorMessage = (field: string): string => {
 	switch (field) {
 		case PAYMENT_FIELD_NAME.CARD_HOLDER_NAME:
 			return strings.CPUD_CARD_ERROR_NAME;
@@ -279,7 +279,7 @@ export const getRequiredCvvLength = (cardScheme: string): number =>
  * @param cardScheme - Card scheme to check
  * @returns Boolean indicating if the card is American Express
  */
-export const isAmericanExpress = (cardScheme: string): boolean =>
+const isAmericanExpress = (cardScheme: string): boolean =>
 	cardScheme === 'AMERICAN_EXPRESS';
 
 /**
@@ -392,12 +392,12 @@ export const validateTime = (timeString: any) =>
 	dayjs(timeString, 'HH:mm:ss').isValid() ||
 	dayjs(timeString, 'HH:mm').isValid();
 
-export const isValidAmount = (amount: any) => {
+const isValidAmount = (amount: any) => {
 	const regex = /^\d*(\.\d{0,2})?$/;
 	return regex.test(amount);
 };
 
-export const parseValidatedAmount = (validatedAmount: any, scale: any) => {
+const parseValidatedAmount = (validatedAmount: any, scale: any) => {
 	if (validatedAmount) {
 		return scale === 2
 			? parseFloat(validatedAmount).toFixed(2)
@@ -406,7 +406,7 @@ export const parseValidatedAmount = (validatedAmount: any, scale: any) => {
 	return '';
 };
 
-export const isParsedAmountValid = (parsedAmount: any, scale: any) => {
+const isParsedAmountValid = (parsedAmount: any, scale: any) => {
 	const regex = scale === 2 ? /^[0-9]\d*((\.\d{0,2})?)$/ : /^[1-9][0-9]*$/;
 	return parsedAmount && regex.test(parsedAmount);
 };

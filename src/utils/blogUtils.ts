@@ -5,7 +5,7 @@ import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 import { BLOG_PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-export const normaliseBlogSummary = (str: string) => {
+const normaliseBlogSummary = (str: string) => {
 	return extractInnerTextFromHTMLString(str).replace('[&helip;]', '...');
 };
 

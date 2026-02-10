@@ -426,5 +426,3 @@ const TravelerMedia = ({
 		</StyledContainer>
 	);
 };
-
-export default TravelerMedia;

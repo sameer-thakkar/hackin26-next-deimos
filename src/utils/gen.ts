@@ -82,7 +82,7 @@ export const floorPrice = (price: any) => {
 	return Math.floor(parseFloat(price));
 };
 
-export const formatPriceValue = (
+const formatPriceValue = (
 	price: any,
 	currency: any,
 	truncate = false,
@@ -135,7 +135,7 @@ export const truncateNumber = (num = 0, truncateAfter = 3) => {
 	return truncatedNumber.toString();
 };
 
-export const toFixedWithPrecision = (num: any, precision: any) => {
+const toFixedWithPrecision = (num: any, precision: any) => {
 	const precisionExp = 10 ** precision;
 	return Math.trunc(Math.round(num * precisionExp)) / precisionExp;
 };
@@ -149,11 +149,11 @@ export const convertToMillions = (count: number | string): number => {
 };
 
 /* @deprecated */
-export const clone = (obj: any) => {
+const clone = (obj: any) => {
 	return obj;
 };
 
-export const sanitizeStore = () => {
+const sanitizeStore = () => {
 	const storejsVersionInBrowser = read(`${STORE_ENTITY_TYPE.STORE_VERSION}`);
 	if (storejsVersionInBrowser) {
 		if (storejsVersionInBrowser !== STORE_JS_VERSION) {
@@ -163,7 +163,7 @@ export const sanitizeStore = () => {
 	write(`${STORE_ENTITY_TYPE.STORE_VERSION}`, STORE_JS_VERSION);
 };
 
-export const isObject = (item: any) => {
+const isObject = (item: any) => {
 	return item && typeof item === 'object' && !Array.isArray(item);
 };
 
@@ -187,7 +187,7 @@ export const getSanitizedCityName = (cityName: any) => {
 	return cityName.toUpperCase().replace(/-/g, '_');
 };
 
-export const selectTextInNode = (node: any) => {
+const selectTextInNode = (node: any) => {
 	if ((document as any).selection) {
 		const range = (document.body as any).createTextRange();
 		range.moveToElementText(node);
@@ -202,7 +202,7 @@ export const selectTextInNode = (node: any) => {
 	}
 };
 
-export const htmlToString = (html: any) => {
+const htmlToString = (html: any) => {
 	if (!html) return html;
 	const str = html.replace(/<\/?[^>]+(>|$)/g, ' ');
 	return str.replace(/"/g, '“');
@@ -235,7 +235,7 @@ export const combineUnique = (oldItems: string[] = [], newItems: string[]) =>
  * @param end integer
  * @returns array of numbers from minOf(start, end) to maxOf(start, end)(exclusive)
  */
-export const range = (start: any, end: any) => {
+const range = (start: any, end: any) => {
 	let s = start;
 	let e = end;
 	if (e < s) {
@@ -249,11 +249,11 @@ export const range = (start: any, end: any) => {
 export const checkTimerBannerStrip = () =>
 	!!document?.querySelector('.timer-banner');
 
-export const isEven = (n: any) => {
+const isEven = (n: any) => {
 	return n === 0 || !!(n && !(n % 2));
 };
 
-export const getFirstOccurringDate = (datesArray: any) => {
+const getFirstOccurringDate = (datesArray: any) => {
 	if (datesArray?.length === 0) return null;
 	let closestDateIndex = 0;
 	let closestDate = Infinity;
@@ -271,19 +271,19 @@ export const getFirstOccurringDate = (datesArray: any) => {
 	);
 };
 
-export const ifIntersectionBetweenArraysExists = (a: any, b: any) => {
+const ifIntersectionBetweenArraysExists = (a: any, b: any) => {
 	// @ts-expect-error TS(2802): Type 'Set<unknown>' can only be iterated through w... Remove this comment to see the full error message
 	return [...new Set(a)].filter(x => new Set(b)?.[x]).length > 0;
 };
 
-export const removeSubArrayFromArray = (a: any, b: any) => {
+const removeSubArrayFromArray = (a: any, b: any) => {
 	// @ts-expect-error TS(2802): Type 'Set<unknown>' can only be iterated through w... Remove this comment to see the full error message
 	return Array.from(new Set([...new Set(a)].filter(x => !new Set(b)?.[x])));
 };
 
-export const makeTwoDigit = (number: any) => `0${number}`.slice(-2);
+const makeTwoDigit = (number: any) => `0${number}`.slice(-2);
 
-export const assignPositiveValuedPropertyToObject = (
+const assignPositiveValuedPropertyToObject = (
 	object: any,
 	value: any,
 	key: any,
@@ -301,12 +301,12 @@ export const getHeightForContainerInPixels = (node: any) =>
 		? node.getBoundingClientRect().height
 		: 0;
 
-export const getWidthForContainerInPixels = (node: any) =>
+const getWidthForContainerInPixels = (node: any) =>
 	node && node.getBoundingClientRect()
 		? node.getBoundingClientRect().width
 		: 0;
 
-export const getLeftForContainerInPixels = (node: any) =>
+const getLeftForContainerInPixels = (node: any) =>
 	node && node.getBoundingClientRect()
 		? node.getBoundingClientRect().left
 		: 0;
@@ -362,7 +362,7 @@ export const filterPredicateFactory = () => {
 	};
 };
 
-export const getAppMetaTags = () => {
+const getAppMetaTags = () => {
 	const tags = [
 		'<meta name="twitter:card" content="app" />',
 		'<meta name="twitter:site" content="@headout" />',
@@ -374,7 +374,7 @@ export const getAppMetaTags = () => {
 	return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
 };
 
-export const getMobileHeaderHeight = () => {
+const getMobileHeaderHeight = () => {
 	const headerNode = document.querySelector('.mobile-header');
 	return (headerNode as any).offsetHeight;
 };
@@ -452,7 +452,7 @@ export const throttle = (func: any, delay: any) => {
 	};
 };
 
-export const throttleAdv = (
+const throttleAdv = (
 	func: any,
 	wait: any,
 	option = { leading: true, trailing: true },
@@ -495,8 +495,7 @@ export const throttleAdv = (
 export const isWhatsAppUser = (userCountryCode: any) =>
 	userCountryCode !== COUNTRY_CODES.US.ISO2;
 
-export const isErrorStatusCode = (statusCode: any) =>
-	/[45][\d]{2}/.test(statusCode);
+const isErrorStatusCode = (statusCode: any) => /[45][\d]{2}/.test(statusCode);
 
 export const checkIfErrorPage = (pageType: any) =>
 	[PAGE_TYPE.ERROR, PAGE_TYPE.NOT_FOUND].includes(pageType);
@@ -641,7 +640,7 @@ export const getAccordionIndex = ({
 	);
 };
 
-export const stopEventPropagation = (
+const stopEventPropagation = (
 	event: React.MouseEvent<HTMLDivElement>,
 	action: (...args: any) => void,
 ) => {
@@ -659,7 +658,7 @@ export const onEnterKeyPress = (
 	if (e.key === 'Enter') callbackFunction(...args);
 };
 
-export const onEnterAndSpaceKeyPress = (
+const onEnterAndSpaceKeyPress = (
 	e: React.KeyboardEvent,
 	callbackFunction: Function,
 	...args: any[]
@@ -676,7 +675,7 @@ export const createSanitisedIdentifer = (str: string) =>
 export const generateFilterKey = (...ids: Array<string | number>) =>
 	ids.join('-');
 
-export function getRandomNumberBetween(from: number, to: number): number {
+function getRandomNumberBetween(from: number, to: number): number {
 	if (from > to) {
 		[from, to] = [to, from];
 	}
@@ -734,10 +733,7 @@ export const partialObjectEquals = <
 	});
 };
 
-export const buildDateListEntry = (
-	date: string,
-	label: string | null = null,
-) => ({
+const buildDateListEntry = (date: string, label: string | null = null) => ({
 	label: label || getDateMonth(date),
 	value: date,
 });
@@ -757,7 +753,7 @@ export function isElementInViewport(
 	);
 }
 
-export function isFirstElementNested(markdown: string): boolean {
+function isFirstElementNested(markdown: string): boolean {
 	const lines: string[] = markdown.split('\n');
 	const nonEmptyLines: string[] = lines.filter(
 		(line: string) => line.trim() !== '',
@@ -871,7 +867,7 @@ export const checkIframeEmbedValid = (headers: any, origin: any) => {
  * @param {number} pixelValue - The value in pixels to be converted.
  * @returns {number} - The value in rem units.
  */
-export const convertPixelToRem = (pixelValue: number) => {
+const convertPixelToRem = (pixelValue: number) => {
 	const baseFontSize = 16;
 	return pixelValue / baseFontSize;
 };
@@ -884,7 +880,7 @@ export const generateUniqueClassName = (str: string) => {
 	return `class-${className}`;
 };
 
-export const getNestedValue = (obj: Record<string, unknown>, path: string) => {
+const getNestedValue = (obj: Record<string, unknown>, path: string) => {
 	return path
 		.split('.')
 		.reduce((current: Record<string, unknown> | unknown, key) => {

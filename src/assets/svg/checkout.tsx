@@ -46,7 +46,7 @@ export const InfoIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	);
 };
 
-export const EmojiCrySvg = (props: React.SVGProps<SVGSVGElement>) => {
+const EmojiCrySvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg viewBox='0 0 120 120' {...props}>
 			<g fill='none' fillRule='nonzero'>

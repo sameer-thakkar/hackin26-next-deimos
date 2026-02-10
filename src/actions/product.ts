@@ -23,7 +23,7 @@ export const receiveProducts = ({ productCards }) => ({
 	type: ActionTypes.RECEIVE_PRODUCTS,
 });
 
-export const receiveBulkProducts = ({
+const receiveBulkProducts = ({
 	productsJson,
 }: {
 	productsJson: Record<string, any>;
@@ -252,7 +252,7 @@ export const receiveRecentProductIdList = (payload: {
 };
 
 // @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const resetProductStore = ({ id }) => ({
+const resetProductStore = ({ id }) => ({
 	type: ActionTypes.RESET_PRODUCT,
 	payload: {
 		id: String(id),

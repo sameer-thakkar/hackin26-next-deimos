@@ -7,13 +7,13 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const SelectionList = styled.div<{ $isSelected?: boolean }>`
+const SelectionList = styled.div<{ $isSelected?: boolean }>`
 	border: 0.0625rem solid ${colors.GREY.E2};
 	border-radius: 0.5rem;
 	margin-top: 1rem;
 `;
 
-export const AvailabilityContainer = styled.div<{
+const AvailabilityContainer = styled.div<{
 	$disableUnderline?: boolean;
 }>`
 	display: flex;
@@ -42,7 +42,7 @@ export const AvailabilityContainer = styled.div<{
 	}
 `;
 
-export const SelectionText = styled.div`
+const SelectionText = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
@@ -67,7 +67,7 @@ const scaleAnimation = keyframes`
   }
 `;
 
-export const Selection = styled.div<{
+const Selection = styled.div<{
 	$disabled: boolean;
 	$isNextTab?: boolean;
 	$isPaxSelection?: boolean;
@@ -147,7 +147,7 @@ export const ReadMoreButton = styled.div<{
 	}
 `;
 
-export const PricingAndCTASection = styled.div`
+const PricingAndCTASection = styled.div`
 	display: flex;
 	width: 100%;
 	justify-content: space-between;
@@ -177,7 +177,7 @@ export const PricingAndCTASection = styled.div`
 	}
 `;
 
-export const PriceSection = styled.div<{
+const PriceSection = styled.div<{
 	$isUnavailable?: boolean;
 	$disablePriceMargin?: boolean;
 	$marginTop?: string | number | null;
@@ -232,7 +232,7 @@ export const PriceSection = styled.div<{
 	}
 `;
 
-export const SavingTag = styled.div<{ $isUnavailable?: boolean }>`
+const SavingTag = styled.div<{ $isUnavailable?: boolean }>`
 	display: flex;
 	align-items: center;
 	p {
@@ -249,12 +249,12 @@ export const SavingTag = styled.div<{ $isUnavailable?: boolean }>`
 	}
 `;
 
-export const CardHeader = styled.div`
+const CardHeader = styled.div`
 	padding: 0.75rem;
 	padding-top: 0.5rem;
 `;
 
-export const VariantCardWrapper = styled.div<{
+const VariantCardWrapper = styled.div<{
 	$isSelected?: boolean;
 	$isAvailable?: boolean;
 	$isClicked?: boolean;
@@ -270,7 +270,7 @@ export const VariantCardWrapper = styled.div<{
 	transition: all 150ms ease-in-out;
 `;
 
-export const TitleSection = styled.div<{ $isUnavailable?: boolean }>`
+const TitleSection = styled.div<{ $isUnavailable?: boolean }>`
 	display: flex;
 	gap: 0.75rem;
 	justify-content: space-between;
@@ -294,13 +294,13 @@ const bounceAlpha = keyframes`
   100% { opacity: 0; transform: translateX(8px); }
 `;
 
-export const ChevronWrapper = styled.div`
+const ChevronWrapper = styled.div`
 	height: 1rem;
 	width: 1rem;
 	position: relative;
 `;
 
-export const Arrow = styled.span`
+const Arrow = styled.span`
 	position: absolute;
 	top: 0.375rem;
 	left: 0;
@@ -311,7 +311,7 @@ export const Arrow = styled.span`
 	animation: ${bounceAlpha} 1.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
 `;
 
-export const SelectionDetails = styled.div<{
+const SelectionDetails = styled.div<{
 	$showItem?: boolean;
 	$isMultiTime: boolean;
 }>`
@@ -322,7 +322,7 @@ export const SelectionDetails = styled.div<{
 	gap: 0.75rem;
 `;
 
-export const DashedSeparatorHorizontal = styled.div`
+const DashedSeparatorHorizontal = styled.div`
 	height: 1px;
 	width: 92%;
 

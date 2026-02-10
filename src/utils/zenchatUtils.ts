@@ -13,7 +13,7 @@ declare global {
 	}
 }
 
-export const hideZendeskChatWidget = () => {
+const hideZendeskChatWidget = () => {
 	ZendeskApi('messenger', 'hide');
 };
 

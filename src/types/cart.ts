@@ -4,7 +4,7 @@ import type {
 	PriceBreakup,
 } from 'src/types/breakup';
 
-export interface CartResponse {
+interface CartResponse {
 	id: number;
 	userHsid: string | null;
 	calipsoUserId: string | null;

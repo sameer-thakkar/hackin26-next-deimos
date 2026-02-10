@@ -2,7 +2,7 @@ import { type FieldValues } from 'react-hook-form';
 
 export type FieldDataType = 'STRING' | 'NUMBER' | 'BOOLEAN' | 'DATE' | 'ENUM';
 
-export interface FormData extends FieldValues {
+interface FormData extends FieldValues {
 	firstName: string;
 	email: string;
 	phoneNumber?: string;
@@ -55,7 +55,7 @@ export interface FieldRendererProps {
 	subText?: string;
 }
 
-export interface CustomFieldsProps {
+interface CustomFieldsProps {
 	schema: MultiUserSchema;
 }
 

@@ -78,11 +78,11 @@ export const ReviewCaptionContainer = styled.div<{
 	}
 `;
 
-export const ReviewerNameRatingContainer = styled.div`
+const ReviewerNameRatingContainer = styled.div`
 	width: 100%;
 `;
 
-export const ReviewerNameTimeContainer = styled.div`
+const ReviewerNameTimeContainer = styled.div`
 	display: flex;
 	justify-content: start;
 	align-items: start;
@@ -290,7 +290,7 @@ export const StoryTimerBar = styled.div<{
 	}
 `;
 
-export const timerIndicator = keyframes`
+const timerIndicator = keyframes`
 	from {
 		width: 0;
 	}

@@ -657,5 +657,3 @@ export const PredefinedLocationPicker = ({
 		</Box>
 	);
 };
-
-export default PredefinedLocationPicker;

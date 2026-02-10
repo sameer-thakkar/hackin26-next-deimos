@@ -108,7 +108,7 @@ const SingleTourDateSection = ({
 	);
 };
 
-export const mapDispatchToProps = {
+const mapDispatchToProps = {
 	changeTourDate: setTourDate,
 	changeTourTime: setTourTime,
 };

@@ -267,7 +267,7 @@ export const ChevronSmall = () => (
 	</svg>
 );
 
-export const WalletOpen = () => (
+const WalletOpen = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='30'
@@ -303,7 +303,7 @@ export const WalletOpen = () => (
 	</svg>
 );
 
-export const FailedExclamation = () => (
+const FailedExclamation = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='82'

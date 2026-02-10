@@ -35,7 +35,7 @@ export const storeUserShownIntent = () => {
  * @param cityCode - The unique identifier of the page
  * @returns boolean - Whether the page is eligible for Drops banner
  */
-export const checkDropsEligibility = (cityCode: string): boolean => {
+const checkDropsEligibility = (cityCode: string): boolean => {
 	if (!cityCode) return false;
 	return eligibleCitiesForDrops.includes(cityCode);
 };
@@ -46,7 +46,7 @@ export const checkDropsEligibility = (cityCode: string): boolean => {
  * @param countryCode - The country code of the user
  * @returns boolean - Whether the user is eligible for the global exit intent
  */
-export const checkIsEligibleForExitIntent = (
+const checkIsEligibleForExitIntent = (
 	cityCode: string,
 	countryCode: string,
 ) => {
@@ -77,7 +77,7 @@ export const checkIsEligibleForExitIntent = (
  * @param strings - The strings object containing experience names
  * @param isMobile - Whether the platform is mobile
  */
-export const setRiveExperienceNames = (
+const setRiveExperienceNames = (
 	rive: any,
 	cityCode: string | null,
 	strings: any,

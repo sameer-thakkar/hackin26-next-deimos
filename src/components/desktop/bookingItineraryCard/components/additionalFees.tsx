@@ -49,7 +49,7 @@ export const FeeText = styled(Fees)<{ $disableTooltip?: boolean }>`
 		$disableTooltip ? 'none' : 'underline'};
 `;
 
-export const FeeValue = styled(Fees)`
+const FeeValue = styled(Fees)`
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	position: relative;
 	${({ $isLoading }) =>

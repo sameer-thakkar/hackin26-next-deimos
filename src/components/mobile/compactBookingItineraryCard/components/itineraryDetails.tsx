@@ -132,7 +132,7 @@ const MultipleTGIDItinerarySection = styled.section`
 	}
 `;
 
-export const HeadingContainer = styled.div`
+const HeadingContainer = styled.div`
 	display: flex;
 
 	.delete-icon {
@@ -171,7 +171,7 @@ export const PricePayable = styled.div<{
 	${({ $addBottomSpacing }) => $addBottomSpacing && 'padding-bottom: 0.5rem'};
 `;
 
-export const PricePayableContainer = styled.div`
+const PricePayableContainer = styled.div`
 	display: flex;
 	gap: 6px;
 	align-items: center;

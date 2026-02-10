@@ -21,14 +21,6 @@ describe('test > metaTagUtils', () => {
 				{
 					title: 'How long do Bosphorus cruises in Istanbul last?',
 					richText: {
-						root: {
-							children: [],
-							direction: null,
-							format: '',
-							indent: 0,
-							type: 'root',
-							version: 1,
-						},
 						markdown:
 							'Sightseeing cruises are usually 1.5 hours, while dinner cruises take 3 hours.',
 					},
@@ -37,14 +29,6 @@ describe('test > metaTagUtils', () => {
 				{
 					title: 'Where do Istanbul cruises depart from?',
 					richText: {
-						root: {
-							children: [],
-							direction: null,
-							format: '',
-							indent: 0,
-							type: 'root',
-							version: 1,
-						},
 						markdown:
 							'Popular departure points include Eminonu, Kabatas, and Karakoy piers along the Bosphorus.',
 					},
@@ -98,14 +82,6 @@ describe('test > metaTagUtils', () => {
 			const accordions: any = [
 				{
 					richText: {
-						root: {
-							children: [],
-							direction: null,
-							format: '',
-							indent: 0,
-							type: 'root',
-							version: 1,
-						},
 						markdown: 'This is an answer without a question.',
 					},
 					id: 'test-id-1',
@@ -408,9 +384,15 @@ describe('test > metaTagUtils', () => {
 
 	describe('utility > getFaqSlicesScriptMeta', () => {
 		beforeEach(() => {
-			mockEmbedStructuredData.mockReturnValue(
-				'<script type="application/ld+json">...</script>',
-			);
+			mockEmbedStructuredData.mockReturnValue({
+				scriptAsyncText: '',
+				src: undefined,
+				dangerouslySetInnerHTML: {
+					__html: '<script type="application/ld+json">...</script>',
+				},
+				id: 'faq-schema',
+				type: 'application/ld+json',
+			});
 		});
 
 		it('should create FAQ schema and call embedStructuredData with correct parameters', () => {
@@ -480,9 +462,15 @@ describe('test > metaTagUtils', () => {
 				],
 			});
 
-			expect(result).toBe(
-				'<script type="application/ld+json">...</script>',
-			);
+			expect(result).toEqual({
+				scriptAsyncText: '',
+				src: undefined,
+				dangerouslySetInnerHTML: {
+					__html: '<script type="application/ld+json">...</script>',
+				},
+				id: 'faq-schema',
+				type: 'application/ld+json',
+			});
 		});
 
 		it('should handle null blocks', () => {
@@ -618,9 +606,16 @@ describe('test > metaTagUtils', () => {
 		});
 
 		it('should return the value from embedStructuredData', () => {
-			mockEmbedStructuredData.mockReturnValue(
-				'<script id="custom">test</script>',
-			);
+			const mockReturnVal = {
+				scriptAsyncText: '',
+				src: undefined,
+				dangerouslySetInnerHTML: {
+					__html: '<script id="custom">test</script>',
+				},
+				id: 'custom',
+				type: 'application/ld+json',
+			};
+			mockEmbedStructuredData.mockReturnValue(mockReturnVal);
 
 			const blocks = {
 				blockData: {
@@ -630,7 +625,7 @@ describe('test > metaTagUtils', () => {
 
 			const result = getFaqSlicesScriptMeta(blocks);
 
-			expect(result).toBe('<script id="custom">test</script>');
+			expect(result).toBe(mockReturnVal);
 		});
 
 		it('should handle complex real-world accordion structure', () => {

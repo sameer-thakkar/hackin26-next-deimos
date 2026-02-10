@@ -27,8 +27,6 @@ const LH4 = ({ id, className, onClick, children, testId }: Props) => (
 	</h4>
 );
 
-export default LH4;
-
 export const NewLH4 = ({
 	className,
 	testId,
@@ -43,3 +41,5 @@ export const NewLH4 = ({
 		as='h4'
 	/>
 );
+
+export default LH4;

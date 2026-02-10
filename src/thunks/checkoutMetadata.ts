@@ -27,7 +27,7 @@ interface TfetchCheckoutMetadataParams {
 	additionalParams?: Record<string, any>;
 }
 
-export const triggerFetchCancellationPolicy = ({
+const triggerFetchCancellationPolicy = ({
 	requestArray,
 	state,
 	additionalParams,

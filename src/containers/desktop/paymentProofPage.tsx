@@ -399,7 +399,7 @@ function PaymentProofPage({ booking, itineraryId, paxTypes }) {
 	);
 }
 
-export const mapStateToProps = (state: any, ownProps: any) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	const id = getItineraryProductId(state, ownProps.secureItineraryId);
 	const paxTypes = getAllPaxTypes(state);
 	return {

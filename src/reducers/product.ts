@@ -26,7 +26,7 @@ export interface State extends DefaultRootState {
 	productFeatureFlags: { [id: string | number]: Record<string, boolean> };
 }
 
-export const initialState: State = {
+const initialState: State = {
 	byId: {},
 	byCardId: {},
 	byCardIdV2: {},

@@ -108,7 +108,7 @@ export const addQueryParamToString = (
 	return queryParser.stringify(parsed);
 };
 
-export const getPathnameFromUrl = (url: string) => {
+const getPathnameFromUrl = (url: string) => {
 	try {
 		return new URL(url).pathname;
 	} catch {
@@ -212,7 +212,7 @@ export const getTourDateFromUrl = (location: any, tourId: any) => {
 	return null;
 };
 
-export const getTourTimeFromUrl = (location: any, tourId: any) => {
+const getTourTimeFromUrl = (location: any, tourId: any) => {
 	const query = getQueryObject(location);
 	const queryParam = `${QUERY_PARAM.TIME}.${tourId}`;
 	if (isQueryValid(query, queryParam)) {
@@ -226,7 +226,7 @@ export const getTourTimeFromUrl = (location: any, tourId: any) => {
 	return null;
 };
 
-export const getTourPaxFromUrl = (location: any, tourId: any) => {
+const getTourPaxFromUrl = (location: any, tourId: any) => {
 	const query = getQueryObject(location);
 	const queryParamPrefix = `${QUERY_PARAM.PAX_PREFIX}`;
 	if (query) {
@@ -285,7 +285,7 @@ export const getCouponCodeFromUrl = (location: any) => {
 		: null;
 };
 
-export const getConversionTrackingParameterFromUrl = (location: any) => {
+const getConversionTrackingParameterFromUrl = (location: any) => {
 	const query = getQueryObject(location);
 	return isQueryValid(query, QUERY_PARAM.TRACK_CONVERSION)
 		? query[QUERY_PARAM.TRACK_CONVERSION]
@@ -304,14 +304,14 @@ export const getSelectorModalFromUrl = (location: any) => {
 		: null;
 };
 
-export const getCreditCashbackFlagFromUrl = (location: any) => {
+const getCreditCashbackFlagFromUrl = (location: any) => {
 	const query = getQueryObject(location);
 	return isQueryValid(query, QUERY_PARAM.CREDIT_CASHBACK)
 		? query[QUERY_PARAM.CREDIT_CASHBACK]
 		: null;
 };
 
-export const getRetainParameterFromUrl = (location: any) => {
+const getRetainParameterFromUrl = (location: any) => {
 	const query = getQueryObject(location);
 	return isQueryValid(query, QUERY_PARAM.RETAIN)
 		? query[QUERY_PARAM.RETAIN]
@@ -412,7 +412,7 @@ export const keepKeysBasedOnConstant = (
  * - '/cities/paris' → '/:lang/(.*)city-:city/' (CITY_PAGE)
  * - '/category/museums' → '/:lang/(.*)ca-:id(\\d+)/' (CATEGORY_PAGE)
  */
-export const getRewriteNormalisedHrefFromCurrentHref = (href: string) => {
+const getRewriteNormalisedHrefFromCurrentHref = (href: string) => {
 	if (/tour\//.test(href)) return REWRITE_NORMALISED_HREF_MAP.EXPERIENCE_PAGE;
 
 	if (/cities\//.test(href)) return REWRITE_NORMALISED_HREF_MAP.CITY_PAGE;
@@ -611,7 +611,7 @@ export const saveAffiliateParamsToCookies = () => {
 };
 
 // Extract parameters from URL for payment verification
-export const extractUrlParams = (location?: Location) => {
+const extractUrlParams = (location?: Location) => {
 	const urlLocation =
 		location || (typeof window !== 'undefined' ? window.location : null);
 
@@ -751,10 +751,10 @@ export const isHomePageUrl = (pathname: string) =>
 export const isCollectionUrl = (pathname: string) =>
 	pathname === '/[lang]/collection/[id]';
 
-export const isSubCategoryUrl = (pathname: string) =>
+const isSubCategoryUrl = (pathname: string) =>
 	pathname === '/[lang]/subcategory/[id]';
 
-export const isCategoryUrl = (pathname: string) =>
+const isCategoryUrl = (pathname: string) =>
 	pathname === '/[lang]/category/[id]';
 
 export const isListPageUrl = (pathname: string) =>
@@ -765,8 +765,7 @@ export const isListPageUrl = (pathname: string) =>
 export const isCityPageUrl = (pathname: string) =>
 	pathname === '/[lang]/cities/[city]';
 
-export const isAppDropsUrl = (pathname: string) =>
-	pathname.includes('/apps/drops');
+const isAppDropsUrl = (pathname: string) => pathname.includes('/apps/drops');
 
 export const isExperiencePageUrl = (pathname: string) =>
 	pathname === '/[lang]/tour/[id]';
@@ -829,7 +828,7 @@ export const getNakedDomain = (hostname: string) => {
 	return nakedDomain;
 };
 
-export const isManageBookingPageUrl = (pathname: string) =>
+const isManageBookingPageUrl = (pathname: string) =>
 	Boolean(pathname?.includes('/manage-booking/'));
 
 export const isPayNowPageUrl = (pathnameOrUrl?: string): boolean => {
@@ -849,7 +848,7 @@ export const isHelpPageUrl = (pathname: string): boolean =>
 export const isCartRecommendationsPageUrl = (pathname: string): boolean =>
 	Boolean(pathname?.includes('/recommendations'));
 
-export const isProfilePageUrl = (pathname: string): boolean =>
+const isProfilePageUrl = (pathname: string): boolean =>
 	Boolean(pathname?.includes('/profile'));
 
 export const isConfirmationPageUrl = (pathname: string): boolean =>

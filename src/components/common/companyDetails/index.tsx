@@ -5,11 +5,11 @@ import { getBaseUrl } from 'Utils/urlUtils';
 
 import CompanyDetailsContent from './CompanyDetailsContent';
 
-export const title = 'Company details';
-export const canonicalUrl = `${getBaseUrl()}/company details/`;
-export const isIndexed = true;
+const title = 'Company details';
+const canonicalUrl = `${getBaseUrl()}/company details/`;
+const isIndexed = true;
 
-export const CompanyDetails = () => {
+const CompanyDetails = () => {
 	return (
 		<>
 			<HelmetUtilities

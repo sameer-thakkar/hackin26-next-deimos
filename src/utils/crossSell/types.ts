@@ -337,7 +337,7 @@ export interface ISetCartSelectionItemTourIdPayload {
 	defaultSelection?: boolean;
 }
 
-export interface ISetCartFeatureFlags {
+interface ISetCartFeatureFlags {
 	id: string | number;
 	crossSellEnabled: boolean;
 	addOnEnabled: boolean;
@@ -360,7 +360,7 @@ export interface ISetCartSelectionItemPeoplePayload {
 	pricing: any;
 }
 
-export interface IVariant {
+interface IVariant {
 	id: number;
 	name: string;
 	productId: number;
@@ -434,7 +434,7 @@ export interface IPriceProfile {
 	people: number;
 }
 
-export type TPaxValidation = {
+type TPaxValidation = {
 	[key in 'ADULT' | 'CHILD' | 'GENERAL']: {
 		displayName: string;
 		description: string | null;
@@ -445,7 +445,7 @@ export type TPaxValidation = {
 	};
 };
 
-export interface IProductCardBase {
+interface IProductCardBase {
 	selectedCardTourGroupId: number | null;
 	currentCardPosition: number;
 	isLastCard: boolean;
@@ -462,7 +462,7 @@ export interface IProductCardBase {
 	subCategory: MCrossSellRecommendations.IPrimarySubCategory;
 }
 
-export type TSwipeSheetPropsAndContent = {
+type TSwipeSheetPropsAndContent = {
 	key: string;
 	headerStyles: object;
 	heading: string;

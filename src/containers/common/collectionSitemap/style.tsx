@@ -34,11 +34,11 @@ export const MainContainer = styled.div`
 	}
 `;
 
-export const SpaceBlock = styled.div`
+const SpaceBlock = styled.div`
 	height: 1.5rem;
 `;
 
-export const MwebGridContainer = styled.div`
+const MwebGridContainer = styled.div`
 	margin: 1.25rem 1.5rem 0;
 	@media (max-width: 768px) {
 		margin: 0rem 1.5rem 0;

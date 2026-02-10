@@ -16,19 +16,19 @@ export const log = (...printStatement) => {
 };
 
 // @ts-expect-error TS(7019): Rest parameter 'printStatement' implicitly has an ... Remove this comment to see the full error message
-export const prodLog = (...printStatement) => {
+const prodLog = (...printStatement) => {
 	console.log(...printStatement); // eslint-disable-line no-console
 };
 
 // @ts-expect-error TS(7019): Rest parameter 'printStatement' implicitly has an ... Remove this comment to see the full error message
-export const warn = (...printStatement) => {
+const warn = (...printStatement) => {
 	if (isLogEnabled() && !isProductionEnvironment()) {
 		console.warn(...printStatement); // eslint-disable-line no-console
 	}
 };
 
 // @ts-expect-error TS(7019): Rest parameter 'printStatement' implicitly has an ... Remove this comment to see the full error message
-export const logWithTime = (...printStatement) => {
+const logWithTime = (...printStatement) => {
 	log(...printStatement, new Date().getTime());
 };
 
@@ -83,11 +83,11 @@ export const error = (...err) => {
 	}
 };
 
-export const formatLog = (message: any, meta: any) => {
+const formatLog = (message: any, meta: any) => {
 	return `${message}\n${JSON.stringify(meta, null, 2)}`;
 };
 
-export const isLogEnabled = () => {
+const isLogEnabled = () => {
 	return process.env.LOG === 'enable';
 };
 

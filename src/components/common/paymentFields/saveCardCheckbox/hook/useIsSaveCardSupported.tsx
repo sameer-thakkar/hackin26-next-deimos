@@ -11,7 +11,7 @@ import { PAYMENT_METHOD } from 'Constants/constants';
  * Hook that returns the card payment method from supported payment methods
  * @returns The card payment method or undefined if not found
  */
-export const useCardPaymentMethod = () => {
+const useCardPaymentMethod = () => {
 	const supportedPaymentMethods: TSupportedPaymentMethods = useSelector(
 		state => getSupportedPaymentMethods(state),
 	);

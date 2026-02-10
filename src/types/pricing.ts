@@ -204,7 +204,7 @@ export type TSavedCardsResponse = {
 	savedCards: TSavedCard[];
 };
 
-export type TSavedCardDetails = {
+type TSavedCardDetails = {
 	savedCardId: string;
 	tokenizedCvv: string;
 	isCvvRequired: boolean;

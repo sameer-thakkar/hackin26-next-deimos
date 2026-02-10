@@ -11,7 +11,7 @@ import {
 
 import { NEXT_LOCATION_PAGE_PATH } from 'Constants/constants';
 
-export const getAppMetaTags = () => {
+const getAppMetaTags = () => {
 	let tags = [];
 	tags.push({
 		name: 'twitter:card',

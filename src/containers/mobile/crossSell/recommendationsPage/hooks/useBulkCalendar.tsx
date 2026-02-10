@@ -43,7 +43,7 @@ type TFetchBulkCalendarInventoryProps = {
  * @param {any} [req] - Optional request object, typically containing headers.
  * @returns {Promise<any>} - A promise resolving to the bulk calendar inventory data.
  */
-export const fetchBulkCalendarInventory = async ({
+const fetchBulkCalendarInventory = async ({
 	state,
 	tgids,
 	fromDate,
@@ -108,7 +108,7 @@ export const checkValidRecommendations = (
  * @param {boolean | undefined} enabled - Base selected experience date in 'YYYY-MM-DD' format.
  * @returns fetch and error statues
  */
-export const useBulkCalendar = ({
+const useBulkCalendar = ({
 	tgids,
 	enabled = false,
 	fromDate,

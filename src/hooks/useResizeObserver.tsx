@@ -19,7 +19,7 @@ export const useResizeObserver = (ref: React.RefObject<HTMLElement>) => {
 	return contentHeight;
 };
 
-export const useResizeObserverForElement = (element: Element | null) => {
+const useResizeObserverForElement = (element: Element | null) => {
 	const [contentHeight, setContentHeight] = useState<number | null>(null);
 
 	useEffect(() => {

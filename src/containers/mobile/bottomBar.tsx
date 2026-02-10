@@ -70,7 +70,7 @@ const layout = css({
 	gap: '1rem',
 });
 
-export const StyledBottomBar = styled.div<{
+const StyledBottomBar = styled.div<{
 	$isNewSelectPage?: boolean;
 	$showOnlyCta?: boolean;
 }>`

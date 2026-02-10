@@ -8,7 +8,7 @@ import { getQueryObject } from 'Utils/urlUtils';
 import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { EXPERIMENTS, VARIANTS } from 'Constants/experiments';
 
-export const resolveBucket = (experiment: any, cookies: any) => {
+const resolveBucket = (experiment: any, cookies: any) => {
 	const sandboxId = cookies?.[COOKIE.SANDBOX_ID];
 	if (!sandboxId) {
 		error('null sandbox id', cookies, experiment.experimentName);
@@ -17,7 +17,7 @@ export const resolveBucket = (experiment: any, cookies: any) => {
 	return experiment.getBucket(uniqueId);
 };
 
-export const getABTestingVariant = (
+const getABTestingVariant = (
 	EXPERIMENT_TYPE: any,
 	cookies: any,
 	noTrack = false,
@@ -77,7 +77,7 @@ export const getABTestingVariantBySandboxId = (
 	return variant;
 };
 
-export const getExperimentVariables = (experimentName: any) =>
+const getExperimentVariables = (experimentName: any) =>
 	(window &&
 		(window as any).experiments &&
 		(window as any).experiments[experimentName]) ||

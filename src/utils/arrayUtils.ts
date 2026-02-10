@@ -67,7 +67,7 @@ export const getRandomObjectsBetweenIndices = (
 	return randomObjects;
 };
 
-export const getUniqueListBy = (arr: any, key: any) => {
+const getUniqueListBy = (arr: any, key: any) => {
 	// @ts-expect-error
 	return [...new Map(arr.map(item => [item[key], item])).values()];
 };

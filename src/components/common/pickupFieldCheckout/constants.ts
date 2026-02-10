@@ -90,14 +90,14 @@ export enum LOCATION_SOURCE {
 	PREDICTION = 'prediction',
 }
 
-export const CONFIRMATION_STATE = {
+const CONFIRMATION_STATE = {
 	HIDDEN: 'hidden' as const,
 	SLIDING_IN: 'sliding-in' as const,
 	VISIBLE: 'visible' as const,
 	SLIDING_OUT: 'sliding-out' as const,
 };
 
-export const BASE_TOOLTIP_Z = 100_000;
+const BASE_TOOLTIP_Z = 100_000;
 
 export const EVENT = {
 	NAME: {

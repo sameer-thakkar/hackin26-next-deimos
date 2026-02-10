@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes } from 'react';
 
-export type ButtonPropsType = {
+type ButtonPropsType = {
 	size: 'large' | 'medium' | 'small';
 	text?: string;
 	icon?: React.ReactNode;
@@ -24,6 +24,6 @@ export type ButtonPropsType = {
 ) &
 	ButtonHTMLAttributes<HTMLButtonElement>;
 
-export type FormElementPropsType = Record<string, any> & {
+type FormElementPropsType = Record<string, any> & {
 	qaMarkers?: { title?: string; subtext?: string; error?: string };
 };

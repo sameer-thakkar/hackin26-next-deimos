@@ -26,7 +26,7 @@ export const overflowWithLineClamp = css<{ $lineClamp?: number }>`
 	-webkit-box-orient: vertical;
 `;
 
-export const lineClamp2 = css`
+const lineClamp2 = css`
 	white-space: normal;
 	overflow: hidden;
 	text-overflow: ellipsis;

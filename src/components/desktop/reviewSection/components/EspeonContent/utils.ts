@@ -19,7 +19,7 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
  * Fetches review media data using the fetchWrapper utility
  * Based on the fetchTravelerMediaByTgid thunk API endpoint
  */
-export const fetchReviewMedia = async ({
+const fetchReviewMedia = async ({
 	tgId,
 	language = 'en',
 	limit = 5,

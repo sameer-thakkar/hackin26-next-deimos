@@ -25,7 +25,7 @@ export const Arrow = (
 	</svg>
 );
 
-export const ArrowLarge = (
+const ArrowLarge = (
 	props: JSX.IntrinsicAttributes &
 		SVGProps<SVGSVGElement> & { pathStroke?: string },
 ) => (

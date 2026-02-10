@@ -3,7 +3,7 @@ import type {
 	VoucherDeliveryType,
 } from '@headout/aqua';
 
-export enum BOOKING_STATUS {
+enum BOOKING_STATUS {
 	PENDING = 'PENDING',
 	COMPLETED = 'COMPLETED',
 	CANCELLED = 'CANCELLED',
@@ -34,11 +34,7 @@ export enum COUNTRY_CODES {
 }
 
 export enum TicketUIType {
-	IMAGE = 'IMAGE',
-	TICKET_NUMBER = 'TICKET_NUMBER',
-	PDF = 'PDF',
 	WALLET_PASS = 'WALLET_PASS',
-	NONE = 'NONE',
 }
 
 export enum TicketType {
@@ -50,14 +46,12 @@ export enum TicketType {
 }
 
 export enum TicketRedemptionMethods {
-	DIRECT_ENTRY = 'DIRECT_ENTRY',
 	ESCORTED_ENTRY = 'ESCORTED_ENTRY',
 	EXCHANGE_FOR_TICKET = 'EXCHANGE_FOR_TICKET',
 }
 
 export enum TicketVisibilityOverride {
 	HIDE = 'HIDE',
-	SHOW_DEFAULT = 'SHOW_DEFAULT',
 }
 
 export module MVoucher {
@@ -159,16 +153,16 @@ export enum ETourType {
 	TRANSFER = 'TRANSFER ',
 }
 
-export enum EAdditionalVoucherFields {
+enum EAdditionalVoucherFields {
 	PICKUP_LOCATION = 'PICKUP_LOCATION',
 }
 
-export enum EAdditionalVoucherFieldTypes {
+enum EAdditionalVoucherFieldTypes {
 	TEXT = 'TEXT',
 	URL = 'URL',
 }
 
-export interface IAdditionalVoucherField {
+interface IAdditionalVoucherField {
 	heading: string;
 	value: string | number;
 	url?: string;
@@ -176,7 +170,7 @@ export interface IAdditionalVoucherField {
 	additionalVoucherFieldType: EAdditionalVoucherFieldTypes;
 }
 
-export interface IRedemptionAddress {
+interface IRedemptionAddress {
 	type: 'MEETING_POINT' | 'REDEMPTION_POINT' | 'BOARDING_POINT';
 	addressHash: string;
 	startingPoint?: boolean;

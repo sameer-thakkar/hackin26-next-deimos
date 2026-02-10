@@ -1,4 +1,4 @@
-export const setVh = () => {
+const setVh = () => {
 	const svh = document.documentElement.clientHeight * 0.01;
 	document.documentElement.style.setProperty('--1svh', svh + 'px');
 	const dvh = window.innerHeight * 0.01;

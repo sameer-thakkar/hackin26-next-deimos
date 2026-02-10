@@ -12,7 +12,7 @@ export type Section = {
 	items: (string | { text: string; subItems: string[] })[];
 };
 
-export type TermsContent = {
+type TermsContent = {
 	lastUpdated: string;
 	introduction: string;
 	sections: Section[];

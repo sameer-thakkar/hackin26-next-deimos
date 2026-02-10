@@ -17,7 +17,7 @@ export type DayTripsCollectionPageOwnPropsType = {
 	isDesktop?: boolean;
 };
 
-export const mapStateToProps = (
+const mapStateToProps = (
 	state: object,
 	ownProps: DayTripsCollectionPageOwnPropsType,
 ) => ({

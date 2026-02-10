@@ -59,7 +59,7 @@ export const useZStore = <T,>(
 };
 
 // Hook to get the store instance (non-reactive)
-export const useZStoreInstance = (): TZustandStoreContext => {
+const useZStoreInstance = (): TZustandStoreContext => {
 	const zustandStoreContext = useContext(ZustandStoreContext);
 
 	if (!zustandStoreContext) {

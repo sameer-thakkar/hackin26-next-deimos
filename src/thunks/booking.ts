@@ -304,7 +304,7 @@ const getAffiliateData = () => {
  * Sets retry payment cookies
  * @param publicItineraryId - The public itinerary ID
  */
-export const setRetryPaymentCookies = (publicItineraryId: string) => {
+const setRetryPaymentCookies = (publicItineraryId: string) => {
 	Cookies.remove(COOKIE.RETRY_PAYMENT);
 	Cookies.set(COOKIE.RETRY_PAYMENT, publicItineraryId);
 	if (!window?.location.href.includes('/payment/retry')) {

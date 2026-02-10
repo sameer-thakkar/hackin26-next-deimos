@@ -111,7 +111,7 @@ import { findMatchingToursBasedOnSelection } from './sharedAirportTransfer/filte
 import type { TTourIdPropertiesMap } from './sharedAirportTransfer/types';
 import fetchWrapper from './fetchWrapper';
 
-export const getSelectionStateQuery = ({
+const getSelectionStateQuery = ({
 	date,
 	time,
 	tourId,
@@ -418,7 +418,7 @@ export const bookingFlowReplace = ({
 	return Router.replace(newRoute, newUrl, { shallow });
 };
 
-export const isBookingStageValid = (stage: any) => {
+const isBookingStageValid = (stage: any) => {
 	return (
 		stage &&
 		Object.values(BOOKING_FLOW_STAGE).includes(stage) &&
@@ -426,13 +426,13 @@ export const isBookingStageValid = (stage: any) => {
 	);
 };
 
-export const doesStageHaveASecureLink = (stage: any) =>
+const doesStageHaveASecureLink = (stage: any) =>
 	POST_CHECKOUT_STAGES.includes(stage);
 
-export const isCityExcludedFromViewingTickets = (currentCityCode: any) =>
+const isCityExcludedFromViewingTickets = (currentCityCode: any) =>
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS.includes(currentCityCode);
 
-export const isFirstVisitToSecureLink = ({ itineraryDetails, stage }: any) =>
+const isFirstVisitToSecureLink = ({ itineraryDetails, stage }: any) =>
 	doesStageHaveASecureLink(stage) && !itineraryDetails;
 
 export const getCurrentBookingStage = (location: any) => {
@@ -460,10 +460,10 @@ export const isBookingFlowPage = ({ currentPage, location }: any) => {
 	);
 };
 
-export const isNonBookingFlowPage = (location: any) =>
+const isNonBookingFlowPage = (location: any) =>
 	NON_BOOKING_FLOW_REGEX.test(location.asPath);
 
-export const hideFooterOnMobileBookingFlow = ({ location }: any) =>
+const hideFooterOnMobileBookingFlow = ({ location }: any) =>
 	getCurrentBookingStage(location) !== BOOKING_FLOW_STAGE.CONFIRMATION;
 
 export const hideMobileStickyFooter = ({ currentPage, location }: any) =>
@@ -476,26 +476,22 @@ export const hideMobileStickyFooter = ({ currentPage, location }: any) =>
 	doesCurrentRouteIncludeString('/audio-guide', location) ||
 	doesCurrentRouteIncludeString('/confirmation', location);
 
-export const getTitle = ({ store, params }: any) => {
+const getTitle = ({ store, params }: any) => {
 	getProductPageTitle(getProduct(store.getState(), params.id));
 };
 
-export const getCanonicalUrl = ({ store, params }: any) => {
+const getCanonicalUrl = ({ store, params }: any) => {
 	getURLSlugForEntity({
 		product: getProduct(store.getState(), params.id),
 		paramLang: params.lang,
 	});
 };
 
-export const getMetaDescription = ({ store, params }: any) => {
+const getMetaDescription = ({ store, params }: any) => {
 	getProductMetaDescription(getProduct(store.getState(), params.id));
 };
 
-export const getMinPriceOfTour = (
-	tourId: any,
-	pricing: any,
-	selectedDate: any,
-) => {
+const getMinPriceOfTour = (tourId: any, pricing: any, selectedDate: any) => {
 	if (!tourId || !selectedDate) return Number.MAX_SAFE_INTEGER;
 
 	const { inventoryMap } = pricing;
@@ -508,11 +504,7 @@ export const getMinPriceOfTour = (
 	return getListingPriceFromPriceProfile(inventory?.priceProfile);
 };
 
-export const getNextDatesAvailable = (
-	id: any,
-	pricing: any,
-	selectedDate: any,
-) => {
+const getNextDatesAvailable = (id: any, pricing: any, selectedDate: any) => {
 	const { sortedInventoryDates, inventoryMap } = pricing;
 	// @ts-expect-error TS(7034): Variable 'nextDatesAvailable' implicitly has type ... Remove this comment to see the full error message
 	let nextDatesAvailable = [];
@@ -569,7 +561,7 @@ export const getFirstAvailableTimeInTourDate = (
 		  )?.[0]
 		: selectedTime;
 
-export const getVariantList = (pricing: any, selectedDate: any) => {
+const getVariantList = (pricing: any, selectedDate: any) => {
 	const { inventoryMap, tourMap } = pricing || {};
 	const allKeys = tourMap ? takeOutKeys(tourMap) : [];
 	// @ts-expect-error TS(7034): Variable 'availableKeys' implicitly has type 'any'... Remove this comment to see the full error message
@@ -670,7 +662,7 @@ export const isFlexiProduct = (pricing: any) => {
 };
 
 /* Mixed type: has both Flexi and Non Flexi */
-export const isMixedInventoryType = ({ tours }: any) => {
+const isMixedInventoryType = ({ tours }: any) => {
 	const hasFlexi = isFlexiProduct({ tours });
 	const hasNonFlexi = !!tours.find(
 		({ inventoryType }: any) =>
@@ -681,7 +673,7 @@ export const isMixedInventoryType = ({ tours }: any) => {
 	return hasFlexi && hasNonFlexi;
 };
 
-export const isFlexiProductByInventoryType = (inventoryType: any) =>
+const isFlexiProductByInventoryType = (inventoryType: any) =>
 	inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION ||
 	inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION;
 
@@ -692,7 +684,7 @@ export const isFlexiStart = (tour: any) => {
 	return inventoryType.startsWith(INVENTORY_START_TYPE.FLEXIBLE_START);
 };
 
-export const isFlexiDuration = (tour: any) => {
+const isFlexiDuration = (tour: any) => {
 	const inventoryType = tour?.inventoryType;
 	return inventoryType.endsWith(INVENTORY_DURATION_TYPE.FLEXIBLE_DURATION);
 };
@@ -789,7 +781,7 @@ export const getAnalyticsFlowType = (product?: any) => {
 	}
 };
 
-export const getInitialBookingStage = (pricing: any) => {
+const getInitialBookingStage = (pricing: any) => {
 	if (isSeatmap(pricing)) {
 		return BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
 	} else if (hasSeatingChart(pricing)) {
@@ -833,7 +825,7 @@ export const getBasicStageFromFlowType = (
 	}
 };
 
-export const resetBookingFlow = ({ lang, pricing }: any) => {
+const resetBookingFlow = ({ lang, pricing }: any) => {
 	bookingFlowReplace({
 		// @ts-expect-error TS(2693): 'any' only refers to a type, but is being used as ... Remove this comment to see the full error message
 		id: any,
@@ -842,7 +834,7 @@ export const resetBookingFlow = ({ lang, pricing }: any) => {
 	});
 };
 
-export const skipDateSelection = (flowStage: any) => {
+const skipDateSelection = (flowStage: any) => {
 	if (flowStage === BOOKING_FLOW_STAGE.SVG_SELECT) {
 		return BOOKING_FLOW_STAGE.SVG_VARIANT;
 	} else if (flowStage === BOOKING_FLOW_STAGE.SEATMAP_SELECT) {
@@ -851,7 +843,7 @@ export const skipDateSelection = (flowStage: any) => {
 	return flowStage;
 };
 
-export const getDesktopFlowStage = (
+const getDesktopFlowStage = (
 	product: any,
 	validSelectionInfo: any,
 	booking: any,
@@ -911,7 +903,7 @@ export const getDesktopFlowStage = (
 	return flowStage;
 };
 
-export const getMobileFlowStage = (
+const getMobileFlowStage = (
 	product: any,
 	validSelectionInfo: any,
 	booking: any,
@@ -1030,7 +1022,7 @@ export const getRoutingInfo = ({
 	};
 };
 
-export const getQueryStringFromObject = (queryObj = {}) =>
+const getQueryStringFromObject = (queryObj = {}) =>
 	Object.keys(queryObj)
 		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 		.map(key => key + '=' + queryObj[key])
@@ -1136,7 +1128,7 @@ export const getCorrectRouteToBookingFlow = (
 	};
 };
 
-export const setCheckoutPageInfo = async (store: any, id: number) => {
+const setCheckoutPageInfo = async (store: any, id: number) => {
 	const booking = getBooking(store.getState(), id);
 	const pricing = getPricing(store.getState(), id);
 	const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
@@ -1164,11 +1156,11 @@ export const hasValidLanguageCode = (language: any, currentLanguageCode: any) =>
 	ACTIVE_LANGUAGE_CODES.includes(language) &&
 	currentLanguageCode !== language;
 
-export const hasValidSourcePiid = (piid: any) => !!piid;
+const hasValidSourcePiid = (piid: any) => !!piid;
 
-export const hasValidCouponCode = (couponCode: any) => !!couponCode;
+const hasValidCouponCode = (couponCode: any) => !!couponCode;
 
-export const hasValidVariant = (pricing: any, variantId: any) =>
+const hasValidVariant = (pricing: any, variantId: any) =>
 	pricing?.variantIds?.includes(Number(variantId));
 
 export const checkVariantIdValidity = (product: any, variantId: any) =>
@@ -1181,7 +1173,7 @@ export const hasValidDate = (tourMinInventoryData: any, date: any) => {
 	return sortedInventoryDates?.includes(date);
 };
 
-export const validateDateSelection = (inventoryData: any, date: any) =>
+const validateDateSelection = (inventoryData: any, date: any) =>
 	hasValidDate(inventoryData, date) ? date : null;
 
 export const hasValidTourDate = (tourMinInventoryData: any, date: any) => {
@@ -1341,7 +1333,7 @@ export const getValidPax = (pricing, date, time, tour, pax) => {
 };
 
 // @ts-expect-error TS(7006): Parameter 'pricing' implicitly has an 'any' type.
-export const getValidBroadwayPax = (pricing, date, time, pax) => {
+const getValidBroadwayPax = (pricing, date, time, pax) => {
 	if (!pax || !Object.entries(pax).length) {
 		return null;
 	}
@@ -1383,7 +1375,7 @@ export const getValidBroadwayPax = (pricing, date, time, pax) => {
 };
 
 // @ts-expect-error TS(7006): Parameter 'pricing' implicitly has an 'any' type.
-export const getValidTourPax = (pricing, variant, tourId, date, time, pax) => {
+const getValidTourPax = (pricing, variant, tourId, date, time, pax) => {
 	if (
 		!pax ||
 		!Object.entries(pax).length ||
@@ -1467,7 +1459,7 @@ export const getDefaultPaxType = (pricing: any) => {
 	return null;
 };
 
-export const isMultiTourVariant = (pricing: any, variantId: any) =>
+const isMultiTourVariant = (pricing: any, variantId: any) =>
 	pricing?.variants?.find((variant: any) => variant?.id === Number(variantId))
 		?.tours?.length > 1;
 
@@ -1531,7 +1523,7 @@ export const getSelectedInventoryDiscount = ({
 	return discount > 0 ? discount : null;
 };
 
-export const handleCachedDateExpiry = (id: any, date: any) => {
+const handleCachedDateExpiry = (id: any, date: any) => {
 	removeFromCache(id, LSCACHE_PARAM.DATE);
 	notify.show({
 		text: strings.EARLIER_DATE_UNAVAILABLE,
@@ -1544,7 +1536,7 @@ export const handleCachedDateExpiry = (id: any, date: any) => {
 	});
 };
 
-export const getSortedTourSlotsProps = ({
+const getSortedTourSlotsProps = ({
 	pricing,
 	date,
 	onSlotChange,
@@ -1621,7 +1613,7 @@ export const getSortedTourSlotsProps = ({
 	});
 };
 
-export const isTourAvailableAtFilteredTime = (tourDetails: any) => {
+const isTourAvailableAtFilteredTime = (tourDetails: any) => {
 	const { filteredTime, timeSlots } = tourDetails;
 	if (filteredTime) {
 		// Not showing flexi if start time not selected
@@ -1640,11 +1632,11 @@ export const isTourGroupOpenDated = (product: any) =>
 			!isComboVariantFromProduct(product, variant.id),
 	);
 
-export const getVariantId = (pricing: any, tourId: any) => {
+const getVariantId = (pricing: any, tourId: any) => {
 	return pricing.tourMap[String(tourId)][0].variantId;
 };
 
-export const getFirstTourTimeFromInventory = ({
+const getFirstTourTimeFromInventory = ({
 	pricing,
 	tourId,
 	selectedDate,
@@ -1709,10 +1701,10 @@ export const getCheckoutMetadataRequestObject = ({ booking, pricing }: any) => {
 export const checkIfGrandPrixProduct = (id?: string | number) =>
 	GRAND_PRIX.ALL_TGIDS.includes(String(id));
 
-export const checkIfBahrainGrandPrixProduct = (id?: string | number) =>
+const checkIfBahrainGrandPrixProduct = (id?: string | number) =>
 	String(id) === GRAND_PRIX.BAHRAIN_GP.TGID;
 
-export const checkIfSaudiGrandPrixProduct = (id?: string | number) =>
+const checkIfSaudiGrandPrixProduct = (id?: string | number) =>
 	String(id) === GRAND_PRIX.SAUDI_GP.TGID;
 
 export const checkIfArabianGrandPrixProduct = (id?: string | number) =>
@@ -1927,7 +1919,7 @@ export const hasReservedSessionExpired = ({ product, booking }: any) => {
 export const isExternalSeatmapProduct = (product: any) =>
 	product?.flowType === BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP;
 
-export async function fetchExternalSeatmap(
+async function fetchExternalSeatmap(
 	tourId: number,
 	selectedDate: string,
 	selectedTime: string,
@@ -1980,7 +1972,7 @@ export const mapBroadwayInboundSectionName = (section: string) => {
 	}
 };
 
-export const mapBroadwayInboundSectionColors = (section: string) => {
+const mapBroadwayInboundSectionColors = (section: string) => {
 	switch (section) {
 		case broadwaySectionNames.ORCH:
 			return '#bd005b';
@@ -2103,15 +2095,12 @@ export const getUserFieldQAMarkers = (identifier: string) => ({
 });
 
 export enum UserFieldQAMarkerType {
-	TITLE = 'title',
-	SUBTEXT = 'subtext',
 	ERROR = 'error',
 	INPUT_BOX = 'inputBox',
-	LABEL = 'label',
 	DROP_DOWN = 'dropdown',
 }
 
-export const getUserFieldQAMarkerNamePrefix = (fieldName: string) => {
+const getUserFieldQAMarkerNamePrefix = (fieldName: string) => {
 	return fieldName.toLowerCase().split(' ').join('-');
 };
 
@@ -2128,7 +2117,7 @@ export const getUserFieldQaMarker = (
 	return `${marker}${idString}`;
 };
 
-export const saveBroadwaySoldOutSectionSession = ({
+const saveBroadwaySoldOutSectionSession = ({
 	tgid,
 	date,
 	time,
@@ -2151,7 +2140,7 @@ export const saveBroadwaySoldOutSectionSession = ({
 	);
 };
 
-export const isBroadwaySectionSoldOut = ({
+const isBroadwaySectionSoldOut = ({
 	tgid,
 	date,
 	time,
@@ -2163,7 +2152,7 @@ export const isBroadwaySectionSoldOut = ({
 	tourId: string;
 }) => Cookies.get()?.[`broadway-soldout-${tgid}-${date}-${time}-${tourId}`];
 
-export const getSelectedTour = ({
+const getSelectedTour = ({
 	pricing,
 	booking,
 }: {
@@ -2178,7 +2167,7 @@ export const getSelectedTour = ({
 	);
 };
 
-export const getBroadwayVariantPrice = ({
+const getBroadwayVariantPrice = ({
 	pricing,
 	booking,
 	lang,
@@ -2202,7 +2191,7 @@ export const getBroadwayVariantPrice = ({
 	return getLocalisedPrice(Number(numPax * price), currency, lang);
 };
 
-export const getDefaultPriceProfileData = ({
+const getDefaultPriceProfileData = ({
 	pricing,
 	booking,
 }: {
@@ -2222,7 +2211,7 @@ export const getDefaultPriceProfileData = ({
 	return groups?.[0];
 };
 
-export const getBroadwaySeatVariantName = ({
+const getBroadwaySeatVariantName = ({
 	product,
 	selectedVariantId,
 }: {
@@ -2250,7 +2239,7 @@ export const getDefaultPaxTypeMap = (
 	return { [primaryPaxType]: 2 };
 };
 
-export const areAllBroadwaySectionsSoldOut = ({
+const areAllBroadwaySectionsSoldOut = ({
 	pricing,
 	tgid,
 	date,
@@ -2275,7 +2264,7 @@ export const areAllBroadwaySectionsSoldOut = ({
 	);
 };
 
-export const getClosestDatesAvailable = ({
+const getClosestDatesAvailable = ({
 	tourId,
 	inventoryData,
 	selectedDate,
@@ -2334,7 +2323,7 @@ export const getClosestDatesAvailable = ({
 	};
 };
 
-export const getClosestAvailableInventory = ({
+const getClosestAvailableInventory = ({
 	closestAvailableDate,
 	tourId,
 	pricing,
@@ -2398,7 +2387,7 @@ export const getAdditionalProperty = (tour: any, type: string) => {
 	return null;
 };
 
-export const getGuidedTourLanguageCodes = (tour: any) => {
+const getGuidedTourLanguageCodes = (tour: any) => {
 	return tour?.additionalProperties
 		?.map((item: any) => {
 			if (item.type === TOUR_PROPERTIES.LANG) {
@@ -2574,7 +2563,7 @@ export const getFilteredVariantList = ({
 	return availableVariants.concat(unavailableVariants);
 };
 
-export const getVariantOrdering = ({
+const getVariantOrdering = ({
 	variantList,
 	pricing,
 	lang,
@@ -2814,7 +2803,7 @@ export const setNewUserFieldsToStore = ({
 	}
 };
 
-export const getSortedFilterList = ({
+const getSortedFilterList = ({
 	sortedVariantList,
 	priorityFilterType,
 }: any) => {
@@ -2853,7 +2842,7 @@ export const getSortedFilterList = ({
 	return finalFilters;
 };
 
-export const checkTourAvailability = (
+const checkTourAvailability = (
 	tourIds: string[],
 	defaultSelectedDate: string,
 	id: string,
@@ -2869,7 +2858,7 @@ export const checkTourAvailability = (
 	);
 };
 
-export const determineLanguageFilter = (
+const determineLanguageFilter = (
 	languageCode: string | null,
 	filterVsTourIdMapping: any,
 	defaultSelectedDate: string,
@@ -2892,7 +2881,7 @@ export const determineLanguageFilter = (
 	return isAvailable ? targetLanguage : null;
 };
 
-export const getSeatNamesString = (
+const getSeatNamesString = (
 	seatsObject: {
 		row: string;
 		seatNumbers: string[];

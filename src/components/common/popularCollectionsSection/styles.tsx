@@ -8,7 +8,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import LSpan from '../localizedTags/localizedSpan';
 
-export const PopularCollectionsCarouselWrapper = styled.div`
+const PopularCollectionsCarouselWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
 	width: 100%;

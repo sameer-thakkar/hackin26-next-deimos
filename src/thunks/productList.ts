@@ -564,7 +564,7 @@ export const fetchProductListByPersonaId =
 			});
 	};
 
-export const fetchProductListByCollectionId =
+const fetchProductListByCollectionId =
 	({
 		collectionId = '',
 		limit,
@@ -631,7 +631,7 @@ export const fetchProductListByCollectionId =
 			});
 	};
 
-export const fetchProductCardsByCityCode =
+const fetchProductCardsByCityCode =
 	({
 		cityCode = '',
 		limit,

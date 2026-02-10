@@ -14,10 +14,10 @@ export const changePage = (newPage = PAGE_TYPE.HOME) => ({
 	type: ActionTypes.CHANGE_PAGE,
 });
 
-export const showPageLoader = () => ({
+const showPageLoader = () => ({
 	type: ActionTypes.SHOW_PAGE_LOADER,
 });
 
-export const hidePageLoader = () => ({
+const hidePageLoader = () => ({
 	type: ActionTypes.HIDE_PAGE_LOADER,
 });

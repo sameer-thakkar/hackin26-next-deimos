@@ -34,7 +34,7 @@ import { formatPrice } from './gen';
 import { log } from './logUtils';
 import { getApiCDNBaseUrl, getBaseUrl } from './urlUtils';
 
-export const getAvailableDates = (pricing: any) => {
+const getAvailableDates = (pricing: any) => {
 	const availabilities = pricing?.availabilities;
 	return availabilities?.map((inventory: any) => inventory?.startDate);
 };
@@ -160,7 +160,7 @@ export const getDateWeekRange = ({
 export const getTour = (pricing: any, tourId: any) =>
 	pricing?.tours?.find((tour: any) => tour?.id === tourId);
 
-export const isTourFixedStart = (pricing: any, tourId: any) => {
+const isTourFixedStart = (pricing: any, tourId: any) => {
 	const inventoryType = getTour(pricing, tourId)?.inventoryType;
 	return (
 		inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
@@ -168,22 +168,18 @@ export const isTourFixedStart = (pricing: any, tourId: any) => {
 	);
 };
 
-export const filterInventoriesByDate = (inventories: any, date: any) => {
+const filterInventoriesByDate = (inventories: any, date: any) => {
 	return inventories.filter((x: any) => x?.startDate === date);
 };
 
-export const filterInventoriesByTime = (
-	pricing: any,
-	inventories: any,
-	time: any,
-) => {
+const filterInventoriesByTime = (pricing: any, inventories: any, time: any) => {
 	return inventories.filter(
 		(x: any) =>
 			!isTourFixedStart(pricing, x?.tourId) || x?.startTime === time,
 	);
 };
 
-export const filterInventoriesByTourId = (inventories: any, tourId: any) => {
+const filterInventoriesByTourId = (inventories: any, tourId: any) => {
 	return inventories?.filter((x: any) => x?.tourId == tourId);
 };
 
@@ -326,7 +322,7 @@ export const validatePaxSelections = ({
 	return { isValid: true };
 };
 
-export const getMinPax = (inventory: any, pricing: any) => {
+const getMinPax = (inventory: any, pricing: any) => {
 	const { tourId } = inventory;
 	const tour = getTour(pricing, tourId);
 	return tour?.minPax || 1;
@@ -373,14 +369,14 @@ export const getListingPriceFromPriceProfile = (priceProfile: any) => {
 	return groups?.[0]?.listingPrice;
 };
 
-export const getOriginalPriceFromAvailablePrices = (priceProfile: any) => {
+const getOriginalPriceFromAvailablePrices = (priceProfile: any) => {
 	if (priceProfile?.priceProfileType === PROFILE_TYPE.PER_PERSON) {
 		return priceProfile?.persons?.[0]?.retailPrice;
 	}
 	return priceProfile?.groups?.[0]?.retailPrice;
 };
 
-export const getListingPriceFromInventory = (inventory: any) => {
+const getListingPriceFromInventory = (inventory: any) => {
 	if (!inventory) return null;
 	return getListingPriceFromPriceProfile(inventory?.priceProfile);
 };
@@ -506,7 +502,7 @@ export const doesTourHaveSingleTimeSlot = (invMap: any, tourId: any) =>
 		invList => (invList as any).length === 1,
 	);
 
-export const doesTourDateHaveSingleTimeSlot = (
+const doesTourDateHaveSingleTimeSlot = (
 	invMap: any,
 	tourId: any,
 	tourDate: any,
@@ -519,7 +515,7 @@ export const doesTourDateHaveSingleTimeSlot = (
 
 export const getClientCurrency = (pricing: any) => pricing?.currency?.code;
 
-export const getCurrencyToUSDConversionRate = async (currencyCode: any) => {
+const getCurrencyToUSDConversionRate = async (currencyCode: any) => {
 	try {
 		const response = await fetchWrapper(
 			`${getBaseUrl()}/api/v1/currency/convert?from-currency=${currencyCode}&to-currency=USD`,
@@ -621,7 +617,7 @@ export const getMinMaxPaxForPaxType = ({
 	};
 };
 
-export const getInventoryBySelectedOrDefaultDate = ({
+const getInventoryBySelectedOrDefaultDate = ({
 	id,
 	inventoryMapByTourDate,
 	selectedDate,
@@ -660,7 +656,7 @@ export function concatenateUniqueAvailabilities(
 	return finalArray;
 }
 
-export const getPriceOfSelectedTour = ({
+const getPriceOfSelectedTour = ({
 	pricing,
 	selectedDate,
 	selectedTime,
@@ -756,7 +752,7 @@ export const getRemainingForPersonTypeText = ({
 	}
 };
 
-export const fetchBulkInventories = async ({
+const fetchBulkInventories = async ({
 	tgids,
 	fromDate,
 	toDate,
@@ -858,7 +854,7 @@ export const getFinalPriceFromGroupSelection = (
 	return price;
 };
 
-export const getCumulativeOriginalPrice = (
+const getCumulativeOriginalPrice = (
 	priceProfile: IPriceProfile | null,
 	selectionMap: ISelectionMap | null,
 	groupSize: number,
@@ -881,7 +877,7 @@ export const getCumulativeOriginalPrice = (
 	return null;
 };
 
-export const formPricingRequest = ({
+const formPricingRequest = ({
 	id,
 	product,
 	defaultSelectedDate,

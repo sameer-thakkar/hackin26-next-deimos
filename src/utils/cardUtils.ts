@@ -83,7 +83,7 @@ export const normalizeCardNumber = (cardNumberText: any) => {
 	return cardNumberText?.replace(/[-\s]/g, '');
 };
 
-export const getType = (number: any) => {
+const getType = (number: any) => {
 	if (number) {
 		if (startsWith(number, PREFIXES_AMERICAN_EXPRESS)) {
 			return AMERICAN_EXPRESS;
@@ -103,7 +103,7 @@ export const getType = (number: any) => {
 	return UNKNOWN;
 };
 
-export const getNumberBlockSizes = (type: any) => {
+const getNumberBlockSizes = (type: any) => {
 	switch (type) {
 		case DINERS_CLUB:
 		case AMERICAN_EXPRESS:
@@ -180,7 +180,7 @@ export const getMonthAndYear = (expiryText: any) => {
 	return { month, year };
 };
 
-export const isValidCardNumber = (cardNumberText: any) => {
+const isValidCardNumber = (cardNumberText: any) => {
 	const normalizedCardNumber = normalizeCardNumber(cardNumberText);
 	const type = getType(normalizedCardNumber);
 	if (!normalizedCardNumber) {
@@ -197,11 +197,11 @@ export const isValidCardNumber = (cardNumberText: any) => {
 	}
 };
 
-export const isValidExpiryText = (expiryText: any) => {
+const isValidExpiryText = (expiryText: any) => {
 	return isValidExpiry(getMonthAndYear(expiryText));
 };
 
-export const isValidExpiry = ({ month, year }: any) => {
+const isValidExpiry = ({ month, year }: any) => {
 	if (!month || !year) {
 		return false;
 	}
@@ -216,7 +216,7 @@ export const isValidExpiry = ({ month, year }: any) => {
 	return currentMonth <= Number(month) && currentYear === Number(`20${year}`);
 };
 
-export const isValidCvc = (cvc: any, cardNumber: any) => {
+const isValidCvc = (cvc: any, cardNumber: any) => {
 	if (!cvc) {
 		return false;
 	}
@@ -233,15 +233,15 @@ export const isValidCvc = (cvc: any, cardNumber: any) => {
 	return /\d*/.test(strippedCvc) && validLength;
 };
 
-export const isValidName = (cardHolderName: any) => {
+const isValidName = (cardHolderName: any) => {
 	return !!(cardHolderName && cardHolderName.length > 0);
 };
 
-export const getCardNumber = ({ paymentCard }: any) => {
+const getCardNumber = ({ paymentCard }: any) => {
 	return paymentCard ? paymentCard?.cardNumber : '';
 };
 
-export const getCardBin = (cardNumber = '') => {
+const getCardBin = (cardNumber = '') => {
 	return String(cardNumber).slice(0, CARD_BIN_LENGTH);
 };
 

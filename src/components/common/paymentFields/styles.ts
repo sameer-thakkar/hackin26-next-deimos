@@ -24,7 +24,7 @@ export const FormInputsContainerStyles = css({
 	gap: '1.5rem',
 });
 
-export const FormElementWrapper = styled.div<{
+const FormElementWrapper = styled.div<{
 	$errored?: boolean;
 	$halfWidth?: boolean;
 }>`
@@ -44,7 +44,7 @@ export const FormElementWrapperWithCustomWidth = styled(FormElementWrapper)<{
 	width: ${({ $customWidth }) => $customWidth ?? '100%'};
 `;
 
-export const FieldRowWrapper = styled.div<{
+const FieldRowWrapper = styled.div<{
 	$errored?: boolean;
 }>`
 	display: flex;

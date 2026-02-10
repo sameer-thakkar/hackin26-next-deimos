@@ -22,7 +22,7 @@ import {
 export const hpPartTwoTime = (startTime: string) =>
 	startTime === '14:00:00' ? '19:00:00' : '18:00:00';
 
-export const RenderShowPartDetails = ({ selectedTime }: any) => {
+const RenderShowPartDetails = ({ selectedTime }: any) => {
 	const partOneShowTime = getHumanReadableTime('14:00:00');
 	const partTwoShowTime = partTwoTime(selectedTime);
 	return (
@@ -40,7 +40,7 @@ export const RenderShowPartDetails = ({ selectedTime }: any) => {
 	);
 };
 
-export const RenderShowPartDetailsMobile = ({ selectedTime }: any) => {
+const RenderShowPartDetailsMobile = ({ selectedTime }: any) => {
 	const partOneShowTime = getHumanReadableTime(selectedTime);
 	const partTwoShowTime = partTwoTime(selectedTime);
 
@@ -96,13 +96,13 @@ export const HpccShowTimingsSection = ({ inventory }: any) => {
 	);
 };
 
-export const partTwoTime = (startTime: string) => {
+const partTwoTime = (startTime: string) => {
 	return startTime === '14:00:00'
 		? getHumanReadableTime('19:00:00')
 		: getHumanReadableTime('18:00:00');
 };
 
-export const getPartTwoStartTime = (selectedTime: string, tgid: string) => {
+const getPartTwoStartTime = (selectedTime: string, tgid: string) => {
 	return tgid === HARRY_POTTER_CURSED_CHILD_TGID
 		? `& ${partTwoTime(selectedTime)}`
 		: '';

@@ -33,7 +33,7 @@ export const getBooking = (
 	return getBookingFromBookingStore(state, id);
 };
 
-export const getSelectedDate = (
+const getSelectedDate = (
 	state: {
 		[key: keyof typeof reducers]: any;
 	},

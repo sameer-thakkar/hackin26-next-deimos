@@ -436,7 +436,7 @@ export const removeRedirectQueryParams = () => {
 	]);
 };
 
-export const redirectToPaymentRetry = async ({
+const redirectToPaymentRetry = async ({
 	lang,
 	shouldInvokePaymentRetry,
 	secureId,
@@ -458,7 +458,7 @@ export const redirectToPaymentRetry = async ({
 	}
 };
 
-export const forceFailPayment = async ({
+const forceFailPayment = async ({
 	id,
 	secureId,
 	redirectResult,

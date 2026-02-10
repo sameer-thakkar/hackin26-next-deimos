@@ -142,11 +142,11 @@ export const getDiscoverableCityCodes = (state: any) => {
 	return state?.city?.discoverableCityCodes;
 };
 
-export const getCollectionsList = (state: any) => {
+const getCollectionsList = (state: any) => {
 	return state?.collectionsList;
 };
 
-export const getCitiesList = (state: any) => {
+const getCitiesList = (state: any) => {
 	return state?.citiesList;
 };
 
@@ -203,7 +203,7 @@ export const getPricing = (state: any, productId: any) => {
 	return state?.pricingStore?.byProductId?.[String(productId)];
 };
 
-export const getInventoryMap = (state: any, productId: any) => {
+const getInventoryMap = (state: any, productId: any) => {
 	return getPricing(state, productId)?.inventoryMap;
 };
 
@@ -295,7 +295,7 @@ export const getCurrentPage = (state: any) => {
  * @param state
  * @returns {string} PAGE_TYPE constant. will be undefined/null until the second page is mounted
  */
-export const getPrevPage = (state: any) => {
+const getPrevPage = (state: any) => {
 	return state?.page?.prevPage;
 };
 
@@ -336,7 +336,7 @@ export const getUserFetchStatus = (state: any) => {
 	return state?.user?.isFetchingUser;
 };
 
-export const getPromoObject = (state: any, id: any) => {
+const getPromoObject = (state: any, id: any) => {
 	return state?.bookings?.[String(id)]?.promoObject;
 };
 
@@ -351,7 +351,7 @@ export const getBreakupFetchingStatus = (state: any) => {
 export const getErrorInfo = (state: any) =>
 	state?.serverStatus?.pageStatus?.info;
 
-export const getServerPageStatusCode = (state: any) =>
+const getServerPageStatusCode = (state: any) =>
 	state?.serverStatus?.pageStatus?.statusCode;
 
 export const getAPIServerError = (state: any) => state?.serverStatus?.APIStatus;
@@ -398,7 +398,7 @@ export const getProductIdListFromTag = (state: any, tag: any) => {
 		?.productIdList;
 };
 
-export const getProductIdListByCityCode = (
+const getProductIdListByCityCode = (
 	state: any,
 	cityCode: string,
 	sortingParam: string,
@@ -414,7 +414,7 @@ export const getProductIdListByCollectionId = (
 	return state?.productList?.[collectionId]?.[sortingParam]?.productIdList;
 };
 
-export const getProductListFetchingStatusByCollectionId = (
+const getProductListFetchingStatusByCollectionId = (
 	state: any,
 	collectionId: string,
 	sortingParam: string,
@@ -461,7 +461,7 @@ export const getGroupSize = (state: any, id: any) => {
 	return state?.bookings?.[String(id)]?.groupSize;
 };
 
-export const getComboSelections = (state: any, id: any) =>
+const getComboSelections = (state: any, id: any) =>
 	getBooking(state, id)?.comboSelections;
 
 export const getSelectedTourDate = (state: any, id: any, tourId: any) =>
@@ -528,7 +528,7 @@ export const getPaymentSessionApiLoading = (state: any) =>
 export const getPaymentSessionApiError = (state: any) =>
 	state?.paymentSessionStore?.error;
 
-export const getPaymentSessionApiRequest = (state: any) =>
+const getPaymentSessionApiRequest = (state: any) =>
 	state?.paymentSessionStore?.request;
 
 export const getCustomPaymentFieldValues = (state: any) =>
@@ -578,7 +578,7 @@ export const getCurrentCityTimeZone = (state: any) => {
 	return state?.city?.citiesMap?.[currentCity]?.timeZone;
 };
 
-export const getConfigs = (state: any) => state?.domainConfig;
+const getConfigs = (state: any) => state?.domainConfig;
 
 export const getDomainLogoConfig = (state: any) =>
 	getConfigs(state)?.logo ?? {};
@@ -600,7 +600,7 @@ export const getAvailableProductIds = (state: any, productIds: any) => {
 	);
 };
 
-export const getCloseByCities = (state: any) => {
+const getCloseByCities = (state: any) => {
 	return state?.city?.closeByCities;
 };
 
@@ -726,7 +726,7 @@ export const getCategoriesInfoByCityCode = (
 ) => {
 	return state?.categoriesStore?.byCityCode?.[cityCode];
 };
-export const getSubCategoriesListByCityCode = (
+const getSubCategoriesListByCityCode = (
 	state: any,
 	cityCode = GLOBAL_CITY_CODE,
 ) => {
@@ -815,7 +815,7 @@ export const getProductListByParams = (
 	);
 };
 
-export const getCategoryIdsByCityCode = (state: any, cityCode: any) => {
+const getCategoryIdsByCityCode = (state: any, cityCode: any) => {
 	return state?.categoriesStore?.byCityCode?.[cityCode];
 };
 
@@ -845,9 +845,7 @@ export const getCalendarInventories = (
 		: state?.calendarInvsStore?.byProductId?.[`${productId}`];
 };
 
-export const getFirstAvailableDateForAllTours = (
-	state: any,
-): Record<string, any> => {
+const getFirstAvailableDateForAllTours = (state: any): Record<string, any> => {
 	return Object.entries(state?.calendarInvsStore?.byTourId).reduce(
 		(acc, [tourId, inventories]) => {
 			// @ts-expect-error TS(2339): Property 'sortedInventoryDates' does not exist on ... Remove this comment to see the full error message
@@ -904,27 +902,20 @@ export const getActiveModal = (state: any) => {
 	return state?.appStore?.activeModal;
 };
 
-export const getComboUpsellScreenData = (
+const getComboUpsellScreenData = (
 	state: any,
 	tourGroupId: string,
 	tourId: string,
 ) => state?.bookings?.[tourGroupId]?.comboUpsell?.data?.[tourId] ?? null;
 
-export const isComboDataFetching = (
-	state: any,
-	tourGroupId: string,
-	tourId: string,
-) =>
+const isComboDataFetching = (state: any, tourGroupId: string, tourId: string) =>
 	Boolean(
 		state?.bookings?.[tourGroupId]?.comboUpsell?.status?.isFetching?.[
 			tourId
 		],
 	) ?? false;
 
-export const getIsProductFetching = (
-	state: any,
-	id: number | string | null,
-) => {
+const getIsProductFetching = (state: any, id: number | string | null) => {
 	if (!id) {
 		return false;
 	}
@@ -1093,7 +1084,7 @@ export const getPoiInfo = (
 	}
 };
 
-export const getSeatSvg = (state: any, id: string) =>
+const getSeatSvg = (state: any, id: string) =>
 	state?.seatSVGs?.[String(id)]?.svg;
 
 export const getSubCategoryFiltersDataByCategoryId = (
@@ -1161,7 +1152,7 @@ export const getFetchPoiInfoBaseApiUrl = (
  * @param state global state
  * @returns cartRecommendation, if available from the cartStore
  */
-export const getCartRecommendations = (state: {
+const getCartRecommendations = (state: {
 	[key: keyof typeof reducers]: any;
 }) => {
 	const cartRecommendations: MCrossSellRecommendations.ICrossSellRecommendations | null =
@@ -1181,7 +1172,7 @@ export const getCartRecommendations = (state: {
  * @param {number} tourGroupId - The tour group ID to match against the stored recommendations.
  * @returns {MCrossSellRecommendations.ICrossSellRecommendations | null} - The relevant cart recommendations or null if they need to be refetched.
  */
-export const getRelevantCartRecommendations = (
+const getRelevantCartRecommendations = (
 	state: { [key: keyof typeof reducers]: any },
 	tourGroupId: string | number,
 ) => {
@@ -1204,7 +1195,7 @@ export const getRelevantCartRecommendations = (
  * @param {Array<string | number>} productIds - The array of product IDs for which to retrieve calendar inventories.
  * @returns {Array<any>} - An array of calendar inventories corresponding to the provided product IDs.
  */
-export const getBulkCalendarInventoriesByProductIds = (
+const getBulkCalendarInventoriesByProductIds = (
 	state: any,
 	productIds: Array<string | number>,
 ) => {
@@ -1225,7 +1216,7 @@ export const getBulkCalendarInventoriesByProductIds = (
  * @param {Object} state - The application state containing calendar inventories data.
  * @returns {Object} - The calendar inventories store data, or an empty object if not available.
  */
-export const getCalendarInventoriesStoreData = (state: {
+const getCalendarInventoriesStoreData = (state: {
 	[key: keyof typeof reducers]: any;
 }) => {
 	return state?.calendarInvsStore?.byProductId ?? {};
@@ -1254,7 +1245,7 @@ export const getCartItemSelectedDate = (
  * @param {string | number} id - The ID of the cart item.
  * @returns {string | null} The selected variant ID or null if not found.
  */
-export const getCartItemSelectedVariant = (
+const getCartItemSelectedVariant = (
 	state: {
 		[key: keyof typeof reducers]: any;
 	},
@@ -1273,7 +1264,7 @@ export const getCartItemSelectedVariant = (
  * @param {string | number} id - The ID of the cart item.
  * @returns {string | null} The selected time or null if not found.
  */
-export const getCartItemSelectedTime = (
+const getCartItemSelectedTime = (
 	state: {
 		[key: keyof typeof reducers]: any;
 	},
@@ -1289,7 +1280,7 @@ export const getCartItemSelectedTime = (
  * @param {string | number} id - The ID of the cart item.
  * @returns {string | null} The selected tour ID or null if not found.
  */
-export const getCartItemSelectedTourId = (
+const getCartItemSelectedTourId = (
 	state: {
 		[key: keyof typeof reducers]: any;
 	},
@@ -1325,7 +1316,7 @@ export const getCartItemBookingEquivalent = (
  * @param {string | number} id - The ID of the cart item.
  * @returns {object | null} The selection map or null if not found.
  */
-export const getCartItemSelectionMap = (
+const getCartItemSelectionMap = (
 	state: {
 		[key: keyof typeof reducers]: any;
 	},
@@ -1341,7 +1332,7 @@ export const getCartItemSelectionMap = (
  * @param {string | number} id - The ID of the cart item.
  * @returns {number} The group size or 0 if not found.
  */
-export const getCartItemGroupSize = (
+const getCartItemGroupSize = (
 	state: {
 		[key: keyof typeof reducers]: any;
 	},
@@ -1362,7 +1353,7 @@ export const getPricingStore = (state: {
 	return state?.pricingStore?.byProductId ?? null;
 };
 
-export const getProductStore = (state: Record<keyof typeof reducers, any>) => {
+const getProductStore = (state: Record<keyof typeof reducers, any>) => {
 	return state?.productStore?.byId ?? null;
 };
 
@@ -1386,15 +1377,15 @@ export const getCountryFromCurrentCity = (state: any) => {
 	return currentCity?.country;
 };
 
-export const getCloudFrontCountryCode = (state: any) => {
+const getCloudFrontCountryCode = (state: any) => {
 	return state?.device?.cloudFrontCountry;
 };
 
-export const getPageLoaderCount = (state: any) => {
+const getPageLoaderCount = (state: any) => {
 	return state?.page?.pageLoaderCount || 0;
 };
 
-export const getLoginModalFlowType = (state: any) => {
+const getLoginModalFlowType = (state: any) => {
 	return state?.user?.loginModalFlowType;
 };
 
@@ -1406,7 +1397,7 @@ export const getConfirmationPageExperimentBucket = (
 	];
 };
 
-export const getSeatMapExperimentBucket = (state: any): string | undefined => {
+const getSeatMapExperimentBucket = (state: any): string | undefined => {
 	if (
 		typeof state?.experiments?.experiments?.['view_from_seats'] === 'string'
 	) {

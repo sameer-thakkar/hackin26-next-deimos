@@ -12,7 +12,7 @@ import type { TCollectionSection } from 'ReduxTypes/collection';
 import { LAZY_COMPONENT_SECTION_WRAPPER_PREFIX } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-export const getTopShowsSection = (): TCollectionSection => {
+const getTopShowsSection = (): TCollectionSection => {
 	const getTitle = () => {
 		return strings.ENTERTAINMENT_COLLECTIONS.TOP_SHOWS;
 	};

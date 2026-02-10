@@ -34,7 +34,7 @@ export const PopupButtonsContainer = styled.div`
 	padding: 0.75rem 1.5rem 1rem;
 `;
 
-export const BaseButton = styled.button`
+const BaseButton = styled.button`
 	padding: 0.5rem 0;
 	border: none;
 	border-radius: 0.25rem;
@@ -152,7 +152,7 @@ export const ActionContainer = styled.div`
 	}
 `;
 
-export const Mask = styled.div`
+const Mask = styled.div`
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -163,7 +163,7 @@ export const Mask = styled.div`
 	backdrop-filter: blur(5px);
 `;
 
-export const LinksContainer = styled.div`
+const LinksContainer = styled.div`
 	display: grid;
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)}
 	text-decoration: underline;

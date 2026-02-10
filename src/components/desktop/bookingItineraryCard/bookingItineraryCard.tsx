@@ -85,7 +85,7 @@ type TBookingItineraryCard =
 			onCancelBooking?: never;
 	  });
 
-export const BookingItineraryCardContainer = styled.div`
+const BookingItineraryCardContainer = styled.div`
 	position: relative;
 	background: #fff;
 	border: 1px solid ${colors.GREY_DS.G6};
@@ -95,7 +95,7 @@ export const BookingItineraryCardContainer = styled.div`
 	z-index: 1;
 `;
 
-export const StickyContainer = styled.div`
+const StickyContainer = styled.div`
 	position: sticky;
 	top: 6.125rem;
 	width: 100%;

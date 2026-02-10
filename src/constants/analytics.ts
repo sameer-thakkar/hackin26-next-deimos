@@ -726,7 +726,7 @@ export const CATEGORY_SUBCATEGORY_PAGE = {
 	TOP_EXPERIENCES: 'Top Experiences',
 };
 
-export const LAYOUT_STYLE = {
+const LAYOUT_STYLE = {
 	FULL_WIDTH: 'Full Width',
 	GRID: 'Grid',
 };
@@ -756,7 +756,7 @@ export const ENTITY_TYPE = {
 	CITY: 'CITY',
 };
 
-export const SORT_TYPE_LABELS = {
+const SORT_TYPE_LABELS = {
 	RECOMMENDED: 'CP_PICKED_FOR_YOU',
 	POPULARITY: 'CP_SORT_POPULARITY',
 	PRICE_LOW_TO_HIGH: 'CP_PRICE_LOW_HIGH',

@@ -45,7 +45,7 @@ export const generatePotentialPropertyValuesMap = (
 	return typeValuesMap as Record<string, string[]>;
 };
 
-export const getAvailableTourIdPropertiesMap = (
+const getAvailableTourIdPropertiesMap = (
 	tours: ITour[],
 	availableToursIds: number[],
 ) => {
@@ -62,7 +62,7 @@ export const getAvailableTourIdPropertiesMap = (
 	return availableTourIdPropertiesMap;
 };
 
-export const getAvailablePropertyValues = (
+const getAvailablePropertyValues = (
 	tourIdPropertiesMap: TTourIdPropertiesMap,
 	propertyType: string,
 ) => {
@@ -88,7 +88,7 @@ export const getAvailablePropertyValues = (
 	}
 };
 
-export const getInitialSelectionState = ({
+const getInitialSelectionState = ({
 	allAvailableTourIdPropertiesMap,
 	selectedTourId,
 	potentialPropertyValuesMap,
@@ -283,7 +283,7 @@ export const getInitialSelectionState = ({
 	};
 };
 
-export function sequentiallyFilterProperties(
+function sequentiallyFilterProperties(
 	availableTourIdProperitesMap: TTourIdPropertiesMap,
 	selectionState: TPropertiesSelectionState,
 ) {
@@ -364,7 +364,7 @@ export function sequentiallyFilterProperties(
 	};
 }
 
-export const getNearestDateWithFromAirportTour = (
+const getNearestDateWithFromAirportTour = (
 	tours: ITour[],
 	availabilities: any,
 ) => {
@@ -399,7 +399,7 @@ export const getNearestDateWithFromAirportTour = (
 	return nearestDateInventory.startDate;
 };
 
-export const isSelectionComplete = (
+const isSelectionComplete = (
 	selectionState: TPropertiesSelectionState,
 	potentialPropertyValuesMap: Record<
 		keyof TPropertiesSelectionState,

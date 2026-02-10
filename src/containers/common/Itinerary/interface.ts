@@ -1,17 +1,17 @@
-export enum SECTION_TYPE {
+enum SECTION_TYPE {
 	START_LOCATION = 'START_LOCATION',
 	STOP = 'STOP',
 	END_LOCATION = 'END_LOCATION',
 }
 
-export enum CHILD_SECTION_TYPE {
+enum CHILD_SECTION_TYPE {
 	ATTRACTION = 'ATTRACTION',
 	ACTIVITY = 'ACTIVITY',
 	FOOD_AND_DRINKS = 'FOOD_DRINKS',
 	PASS_BY = 'PASS_BY',
 }
 
-export enum INCLUSION {
+enum INCLUSION {
 	// attraction
 	ADMISSION_TICKET_INCLUDED = 'ADMISSION_TICKET_INCLUDED',
 	FREE_ADMISSION = 'FREE_ADMISSION',
@@ -23,7 +23,7 @@ export enum INCLUSION {
 	INCLUDED_AT_ADDITIONAL_COST = 'INCLUDED_AT_ADDITIONAL_COST',
 }
 
-export enum SUB_TYPES {
+enum SUB_TYPES {
 	// stop
 	POI = 'POI',
 	LANDMARK = 'LANDMARK',
@@ -52,7 +52,7 @@ export enum SUB_TYPES {
 	STARTING_POINT_VARIES = 'STARTING_POINT_VARIES',
 }
 
-export enum ModeOfTravelOptions {
+enum ModeOfTravelOptions {
 	CAR = 'Car',
 	SUV = 'SUV',
 	MINIVAN = 'Minivan',
@@ -69,10 +69,9 @@ export enum ModeOfTravelOptions {
 export enum EItineraryType {
 	Cruise = 'CRUISE',
 	Hoho = 'HOHO',
-	Generic = 'GENERIC',
 }
 
-export interface APIResponse {
+interface APIResponse {
 	itinerary: Itinerary;
 }
 

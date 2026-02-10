@@ -17,7 +17,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import Conditional from '../conditional';
 import RenderOneOf from '../renderOneOf';
 
-export const Layout = styled.div`
+const Layout = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: 2px;

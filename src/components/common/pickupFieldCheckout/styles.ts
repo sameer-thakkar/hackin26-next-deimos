@@ -12,7 +12,7 @@ export const ellipsisTextStyles = css({
 	lineHeight: 'normal',
 });
 
-export const noFocusOutlineStyles = css({
+const noFocusOutlineStyles = css({
 	outline: 'none',
 	'&:focus': {
 		outline: 'none',
@@ -68,7 +68,7 @@ export const pickupFieldMobileInputWrapperStyles = css({
  * Fixed values are usedfor font size and line height
  * to match the subheading styles for custom fields already present on the checkout screen
  */
-export const pickupFieldSubHeadingStyles = css({
+const pickupFieldSubHeadingStyles = css({
 	textStyle: 'Semantics/Para/Regular',
 	color: 'core.grey.800',
 	fontSize: '14px',
@@ -79,7 +79,7 @@ export const pickupFieldSubHeadingStyles = css({
  * Fixed values are usedfor font size and line height
  * to match the subheading styles for custom fields already present on the checkout screen
  */
-export const pickupFieldSubHeadingMobileStyles = css({
+const pickupFieldSubHeadingMobileStyles = css({
 	textStyle: 'Semantics/Para/Regular',
 	color: 'core.grey.700',
 	fontSize: '14px',
@@ -104,7 +104,7 @@ export const pickupSlideHeaderStyles = css({
 	paddingX: 'space.16',
 });
 
-export const pickupSlideContentCommonStyles = css({
+const pickupSlideContentCommonStyles = css({
 	overflow: 'hidden',
 	width: '100%',
 	display: 'flex',
@@ -122,11 +122,11 @@ export const pickupCommonContentHeaderContainerStyles = (props: {
 		zIndex: 100000001,
 	});
 
-export const pickupSlideContentHeightStyles = css({
+const pickupSlideContentHeightStyles = css({
 	height: '100%',
 });
 
-export const pickupSlideContentHeightMobileStyles = css({
+const pickupSlideContentHeightMobileStyles = css({
 	height: '100%',
 });
 
@@ -146,11 +146,11 @@ export const pickupFieldInputStyles = css({
 });
 
 /** Pickup field footer styles: Start*/
-export const pickupFieldFooterStyles = css({
+const pickupFieldFooterStyles = css({
 	marginTop: 'space.12',
 });
 
-export const pickupFieldFooterMobileStyles = css({
+const pickupFieldFooterMobileStyles = css({
 	marginTop: 'space.12',
 });
 /** Pickup field footer styles: End*/
@@ -218,20 +218,20 @@ export const pickupModalHeaderContainerStyles = css({
 /** Modal styles: End*/
 
 /** Search bar styles: Start*/
-export const pickupSearchContainerStyles = css({
+const pickupSearchContainerStyles = css({
 	display: 'flex',
 	flexDirection: 'column',
 	height: '100%',
 	overflow: 'hidden',
 });
 
-export const pickupSearchBarStyles = css({
+const pickupSearchBarStyles = css({
 	paddingX: 'space.20',
 	paddingY: 'space.16',
 	position: 'relative',
 });
 
-export const pickupSearchBarMobileStyles = css({
+const pickupSearchBarMobileStyles = css({
 	paddingX: 'space.16',
 	paddingY: 'space.16',
 	position: 'relative',
@@ -311,7 +311,7 @@ export const pickupResultsHeaderStyles = css({
 	},
 });
 
-export const pickupResultsHeaderMobileStyles = css({
+const pickupResultsHeaderMobileStyles = css({
 	display: 'flex',
 	justifyContent: 'space-between',
 	alignItems: 'center',
@@ -616,7 +616,7 @@ export const pickupConfirmClearButtonStyles = css({
 	padding: 'space.4',
 });
 
-export const pickupConfirmLocationNotesContainerStyles = css({
+const pickupConfirmLocationNotesContainerStyles = css({
 	display: 'flex',
 	flexGrow: 1,
 });
@@ -671,16 +671,16 @@ export const pickupMapContainerStyles = css({
 /** Map container styles: End*/
 
 /** Global notes styles: Start*/
-export const pickupFieldGlobalNotesContainerStyles = css({
+const pickupFieldGlobalNotesContainerStyles = css({
 	marginTop: 'space.12',
 });
 
-export const pickupFieldGlobalNotesBannerStyles = css({
+const pickupFieldGlobalNotesBannerStyles = css({
 	padding: 'space.12!',
 	maxHeight: 'fit-content!',
 });
 
-export const pickupFieldGlobalNotesTextStyles = css({
+const pickupFieldGlobalNotesTextStyles = css({
 	display: '-webkit-box' as any,
 	WebkitBoxOrient: 'vertical' as any,
 	overflow: 'hidden',
@@ -688,25 +688,25 @@ export const pickupFieldGlobalNotesTextStyles = css({
 	marginBottom: 'space.4',
 } as any);
 
-export const webkitLineClampUnsetStyles = css({
+const webkitLineClampUnsetStyles = css({
 	WebkitLineClamp: 'unset',
 });
 
-export const webkitThreeLineClampStyles = css({
+const webkitThreeLineClampStyles = css({
 	WebkitLineClamp: 2,
 });
 
-export const pickupFieldGlobalNotesExpanedStyles = cx(
+const pickupFieldGlobalNotesExpanedStyles = cx(
 	pickupFieldGlobalNotesTextStyles,
 	webkitLineClampUnsetStyles,
 );
 
-export const pickupFieldGlobalNotesCollapsedStyles = cx(
+const pickupFieldGlobalNotesCollapsedStyles = cx(
 	pickupFieldGlobalNotesTextStyles,
 	webkitThreeLineClampStyles,
 );
 
-export const pickupFieldLinkNoHoverStyles = css({
+const pickupFieldLinkNoHoverStyles = css({
 	'&:hover': {
 		color: 'inherit !important',
 		textDecoration: 'none !important',

@@ -144,7 +144,7 @@ export const starRatingIconSlideUpAnimation = css({
 /**
  * Landmark buildings icon slide up animation
  */
-export const travelDestinationsIconSlideDownForDesktop = {
+const travelDestinationsIconSlideDownForDesktop = {
 	'0%': {
 		top: '10px',
 		left: '60px',
@@ -162,7 +162,7 @@ export const travelDestinationsIconSlideDownForDesktop = {
 /**
  * Landmark buildings icon slide up animation
  */
-export const travelDestinationsIconSlideDownForMobile = {
+const travelDestinationsIconSlideDownForMobile = {
 	'0%': {
 		top: '25px',
 		left: '90px',
@@ -185,7 +185,7 @@ export const travelDestinationsIconSlideDown = {
 /**
  * Landmark buildings icon slide up animation
  */
-export const travelDestinationsIconSlideUpForDesktop = {
+const travelDestinationsIconSlideUpForDesktop = {
 	'0%': {
 		top: '90px',
 		left: '76px',
@@ -201,7 +201,7 @@ export const travelDestinationsIconSlideUpForDesktop = {
 /**
  * Landmark buildings icon slide up animation
  */
-export const travelDestinationsIconSlideUpForMobile = {
+const travelDestinationsIconSlideUpForMobile = {
 	'0%': {
 		top: '90px',
 		left: '60px',
@@ -222,7 +222,7 @@ export const travelDestinationsIconSlideUp = {
 /**
  * Travel destinations icon flip animation for desktop
  */
-export const travelDestinationsIconFlipForDesktop = {
+const travelDestinationsIconFlipForDesktop = {
 	'0%': {
 		top: '77px',
 		opacity: 1,
@@ -240,7 +240,7 @@ export const travelDestinationsIconFlipForDesktop = {
 /**
  * Travel destinations icon flip animation for mobile
  */
-export const travelDestinationsIconFlipForMobile = {
+const travelDestinationsIconFlipForMobile = {
 	'0%': {
 		top: '60px',
 		opacity: 1,
@@ -311,7 +311,7 @@ export const walletPaymentTravelDestinationsIconMergeToCenterForMobile = {
 /**
  * Loved experiences icon flip animation for desktop
  */
-export const lovedExperiencesIconFlipForDesktop = {
+const lovedExperiencesIconFlipForDesktop = {
 	'0%': {
 		top: '77px',
 		left: '76px',
@@ -329,7 +329,7 @@ export const lovedExperiencesIconFlipForDesktop = {
 /**
  * Loved experiences icon flip animation for mobile
  */
-export const lovedExperiencesIconFlipForMobile = {
+const lovedExperiencesIconFlipForMobile = {
 	'0%': {
 		top: '58px',
 		left: '70px',
@@ -355,7 +355,7 @@ export const lovedExperiencesIconFlip = {
 /**
  * Loved experiences icon slide up animation for desktop
  */
-export const lovedExperiencesIconSlideUpForDesktop = {
+const lovedExperiencesIconSlideUpForDesktop = {
 	'0%': {
 		top: '77px',
 		left: '82px',
@@ -371,7 +371,7 @@ export const lovedExperiencesIconSlideUpForDesktop = {
 /**
  * Loved experiences icon slide up animation for mobile
  */
-export const lovedExperiencesIconSlideUpForMobile = {
+const lovedExperiencesIconSlideUpForMobile = {
 	'0%': {
 		top: '55px',
 		left: '70px',
@@ -395,7 +395,7 @@ export const lovedExperiencesIconSlideUp = {
 /**
  * Loved experiences icon merge to center animation for desktop
  */
-export const lovedExperiencesIconMergeToCenterForDesktop = {
+const lovedExperiencesIconMergeToCenterForDesktop = {
 	'0%': {
 		top: '55px',
 		left: '82px',
@@ -412,7 +412,7 @@ export const lovedExperiencesIconMergeToCenterForDesktop = {
 /**
  * Loved experiences icon merge to center animation for mobile
  */
-export const lovedExperiencesIconMergeToCenterForMobile = {
+const lovedExperiencesIconMergeToCenterForMobile = {
 	'0%': {
 		top: '50px',
 		left: '70px',
@@ -437,7 +437,7 @@ export const lovedExperiencesIconMergeToCenter = {
 /**
  * Landmark buildings icon slide up animation for desktop
  */
-export const landmarkBuildingsIconSlideUpForDesktop = {
+const landmarkBuildingsIconSlideUpForDesktop = {
 	'0%': {
 		bottom: '10px',
 		left: '60px',
@@ -455,7 +455,7 @@ export const landmarkBuildingsIconSlideUpForDesktop = {
 /**
  * Landmark buildings icon slide up animation for mobile
  */
-export const landmarkBuildingsIconSlideUpForMobile = {
+const landmarkBuildingsIconSlideUpForMobile = {
 	'0%': {
 		bottom: '10px',
 		left: '60px',
@@ -478,7 +478,7 @@ export const landmarkBuildingsIconSlideUp = {
 /**
  * Landmark buildings icon slide down animation
  */
-export const landmarkBuildingsIconSlideDownForDesktop = {
+const landmarkBuildingsIconSlideDownForDesktop = {
 	'0%': {
 		bottom: '95px',
 		opacity: 1,
@@ -492,7 +492,7 @@ export const landmarkBuildingsIconSlideDownForDesktop = {
 /**
  * Landmark buildings icon slide down animation
  */
-export const landmarkBuildingsIconSlideDownForMobile = {
+const landmarkBuildingsIconSlideDownForMobile = {
 	'0%': {
 		bottom: '75px',
 		opacity: 1,
@@ -538,7 +538,7 @@ export const walletPaymentLandmarkBuildingsIconMergeToCenter = {
 /**
  * Landmark buildings icon flip animation for desktop
  */
-export const landmarkBuildingsIconFlipForDesktop = {
+const landmarkBuildingsIconFlipForDesktop = {
 	'0%': {
 		opacity: 1,
 		transform: 'rotateY(0deg)',
@@ -556,7 +556,7 @@ export const landmarkBuildingsIconFlipForDesktop = {
 /**
  * Landmark buildings icon flip animation for mobile
  */
-export const landmarkBuildingsIconFlipForMobile = {
+const landmarkBuildingsIconFlipForMobile = {
 	'0%': {
 		opacity: 1,
 		transform: 'rotateY(0deg)',
@@ -582,7 +582,7 @@ export const landmarkBuildingsIconFlip = {
 /**
  * User icon flip animation for desktop
  */
-export const userIconFlipForDesktop = {
+const userIconFlipForDesktop = {
 	'0%': {
 		opacity: 0,
 		bottom: '75px',
@@ -600,7 +600,7 @@ export const userIconFlipForDesktop = {
 /**
  * User icon flip animation for mobile
  */
-export const userIconFlipForMobile = {
+const userIconFlipForMobile = {
 	'0%': {
 		opacity: 0,
 		transform: 'rotateY(90deg)',
@@ -626,7 +626,7 @@ export const userIconFlip = {
 /**
  * User icon slide down animation for desktop
  */
-export const userIconSlideDownForDesktop = {
+const userIconSlideDownForDesktop = {
 	'0%': {
 		bottom: '75px',
 		left: '0px',
@@ -642,7 +642,7 @@ export const userIconSlideDownForDesktop = {
 /**
  * User icon slide down animation for mobile
  */
-export const userIconSlideDownForMobile = {
+const userIconSlideDownForMobile = {
 	'0%': {
 		bottom: '65px',
 		left: '15px',
@@ -666,7 +666,7 @@ export const userIconSlideDown = {
 /**
  * User icon merge to center animation for desktop
  */
-export const userIconMergeToCenterForDesktop = {
+const userIconMergeToCenterForDesktop = {
 	'0%': {
 		bottom: '65px',
 		left: '0px',
@@ -683,7 +683,7 @@ export const userIconMergeToCenterForDesktop = {
 /**
  * User icon merge to center animation for mobile
  */
-export const userIconMergeToCenterForMobile = {
+const userIconMergeToCenterForMobile = {
 	'0%': {
 		bottom: '55px',
 		left: '15px',
@@ -708,7 +708,7 @@ export const userIconMergeToCenter = {
 /**
  * Global experiences icon slide up animation for desktop
  */
-export const globalExperiencesIconSlideUpForDesktop = {
+const globalExperiencesIconSlideUpForDesktop = {
 	'0%': {
 		bottom: '10px',
 		right: '60px',
@@ -726,7 +726,7 @@ export const globalExperiencesIconSlideUpForDesktop = {
 /**
  * Global experiences icon slide up animation for mobile
  */
-export const globalExperiencesIconSlideUpForMobile = {
+const globalExperiencesIconSlideUpForMobile = {
 	'0%': {
 		bottom: '10px',
 		right: '60px',
@@ -752,7 +752,7 @@ export const globalExperiencesIconSlideUp = {
 /**
  * Global experiences icon slide up again animation for desktop
  */
-export const globalExperiencesIconSlideUpAgainForDesktop = {
+const globalExperiencesIconSlideUpAgainForDesktop = {
 	'0%': {
 		bottom: '70px',
 		opacity: 1,
@@ -766,7 +766,7 @@ export const globalExperiencesIconSlideUpAgainForDesktop = {
 /**
  * Global experiences icon slide up again animation for mobile
  */
-export const globalExperiencesIconSlideUpAgainForMobile = {
+const globalExperiencesIconSlideUpAgainForMobile = {
 	'0%': {
 		bottom: '60px',
 		opacity: 1,
@@ -814,7 +814,7 @@ export const walletPaymentGlobalExperiencesIconMergeToCenter = {
 /**
  * Global experiences icon flip animation
  */
-export const globalExperiencesIconFlipForDesktop = {
+const globalExperiencesIconFlipForDesktop = {
 	'0%': {
 		bottom: '82px',
 		opacity: 1,
@@ -832,7 +832,7 @@ export const globalExperiencesIconFlipForDesktop = {
 /**
  * Global experiences icon flip animation
  */
-export const globalExperiencesIconFlipForMobile = {
+const globalExperiencesIconFlipForMobile = {
 	'0%': {
 		bottom: '70px',
 		opacity: 1,
@@ -858,7 +858,7 @@ export const globalExperiencesIconFlip = {
 /**
  * Star rating icon flip animation for desktop
  */
-export const starRatingIconFlipForDesktop = {
+const starRatingIconFlipForDesktop = {
 	'0%': {
 		bottom: '82px',
 		opacity: 0,
@@ -876,7 +876,7 @@ export const starRatingIconFlipForDesktop = {
 /**
  * Star rating icon flip animation for mobile
  */
-export const starRatingIconFlipForMobile = {
+const starRatingIconFlipForMobile = {
 	'0%': {
 		bottom: '65px',
 		opacity: 0,
@@ -899,7 +899,7 @@ export const starRatingIconFlip = {
 	starRatingIconFlipForMobile,
 };
 
-export const starRatingIconSlideDownForDesktop = {
+const starRatingIconSlideDownForDesktop = {
 	'0%': {
 		bottom: '82px',
 		right: '-15px',
@@ -912,7 +912,7 @@ export const starRatingIconSlideDownForDesktop = {
 	},
 };
 
-export const starRatingIconSlideDownForMobile = {
+const starRatingIconSlideDownForMobile = {
 	'0%': {
 		bottom: '65px',
 		right: 0,

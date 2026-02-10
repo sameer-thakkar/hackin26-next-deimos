@@ -26,7 +26,7 @@ export const hashCode = (str: any) => {
 	return Math.abs(hash);
 };
 
-export const intInRangeFromString = (string: any, min: any, max: any) => {
+const intInRangeFromString = (string: any, min: any, max: any) => {
 	const numberFromString = hashCode(string);
 	return (numberFromString % (max - min)) + min;
 };

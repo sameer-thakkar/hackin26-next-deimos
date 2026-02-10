@@ -43,13 +43,12 @@ export const getMetaTags = () => {
 };
 
 // @ts-expect-error TS(7031): Binding element 'lang' implicitly has an 'any' typ... Remove this comment to see the full error message
-export const getCanonicalUrl = ({ params: { lang } }) => {
+const getCanonicalUrl = ({ params: { lang } }) => {
 	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
 	return `${getBaseUrl()}${langPrefix}`;
 };
 
-export const checkIsHomePage = (currentPage: string) =>
-	currentPage === PAGE_TYPE.HOME;
+const checkIsHomePage = (currentPage: string) => currentPage === PAGE_TYPE.HOME;
 export const sendHomePageViewEvent = () => {
 	trackPageView({
 		pageType: PAGE_TYPE.HOME,
