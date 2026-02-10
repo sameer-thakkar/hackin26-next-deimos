@@ -691,8 +691,12 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { product, router } = this.props;
-		const { product: prevProduct, router: prevRouter } = prevProps;
+		const { product, router, lang } = this.props;
+		const {
+			product: prevProduct,
+			router: prevRouter,
+			lang: prevLang,
+		} = prevProps;
 		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
@@ -711,6 +715,15 @@ class ProductPageElements extends ProductPageBase {
 					showInitialReviewProps: true,
 				});
 			}
+		}
+
+		if (lang !== prevLang && this.state.isSectionNavigatorInitialized) {
+			// Regenerate navigation sections when language changes
+			// Use requestAnimationFrame to ensure DOM has updated with new translations
+			requestAnimationFrame(() => {
+				const navigatorSections = this.generateNavigationSections();
+				this.setState({ navigatorSections });
+			});
 		}
 
 		if (product) this.initialiseSectionNavigator();
