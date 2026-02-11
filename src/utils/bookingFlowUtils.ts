@@ -1626,6 +1626,7 @@ const isTourAvailableAtFilteredTime = (tourDetails: any) => {
 };
 
 export const isTourGroupOpenDated = (product: any) =>
+	product?.variants?.length > 0 &&
 	product?.variants?.every(
 		(variant: any) =>
 			variant.openDated &&
