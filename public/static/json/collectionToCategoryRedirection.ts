@@ -7,8 +7,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 11738,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 185,
 	},
 	{
@@ -139,8 +139,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 6280,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1450,
 	},
 	{
@@ -265,8 +265,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 6682,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1237,
 	},
 	{
@@ -489,8 +489,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 6,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 418,
 	},
 	{
@@ -723,8 +723,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 7426,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 276,
 	},
 	{
@@ -993,8 +993,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 21553,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1201,
 	},
 	{
@@ -1131,8 +1131,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 23208,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1345,
 	},
 	{
@@ -1167,8 +1167,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 6192,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1415,
 	},
 	{
@@ -1335,8 +1335,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 19864,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1222,
 	},
 	{
@@ -1443,8 +1443,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 18598,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1679,
 	},
 	{
@@ -1485,8 +1485,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 415,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1602,
 	},
 	{
@@ -1551,8 +1551,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 389,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1641,
 	},
 	{
@@ -1581,8 +1581,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 11856,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1180,
 	},
 	{
@@ -1599,8 +1599,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 11856,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1982,
 	},
 	{
@@ -1791,8 +1791,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 23216,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1747,
 	},
 	{
@@ -2025,8 +2025,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 12405,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1834,
 	},
 	{
@@ -2067,8 +2067,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 13157,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1646,
 	},
 	{
@@ -2157,8 +2157,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 18463,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 2399,
 	},
 	{
@@ -2235,8 +2235,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 19076,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 2374,
 	},
 	{
@@ -2253,8 +2253,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 8325,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1160,
 	},
 	{
@@ -2277,8 +2277,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 8325,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 2417,
 	},
 	{
@@ -2337,8 +2337,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 16561,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1962,
 	},
 	{
@@ -2373,8 +2373,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 14116,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 2541,
 	},
 	{
@@ -2457,8 +2457,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 8691,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1760,
 	},
 	{
@@ -2529,8 +2529,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 8691,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 2349,
 	},
 	{
@@ -2625,8 +2625,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 14095,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 2062,
 	},
 	{
@@ -2649,8 +2649,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 13555,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 2221,
 	},
 	{
@@ -2679,8 +2679,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 19175,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 2030,
 	},
 	{
@@ -2709,8 +2709,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 11497,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 569,
 	},
 	{
@@ -2793,8 +2793,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 12284,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1967,
 	},
 	{
@@ -2823,8 +2823,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 14248,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 2519,
 	},
 	{
@@ -2859,8 +2859,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 8209,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 2670,
 	},
 	{
@@ -2913,8 +2913,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 12523,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 1901,
 	},
 	{
@@ -3009,8 +3009,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 5120,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 3171,
 	},
 	{
@@ -3081,8 +3081,8 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 19864,
-		targetId: 6,
-		targetPage: 'Category',
+		targetId: 1143,
+		targetPage: 'SubCategory',
 		id: 3071,
 	},
 	{
@@ -3496,14 +3496,14 @@ export const redirectionInfo = [
 	{
 		cityId: 15201,
 		id: 2886,
-		targetPage: 'Category',
-		targetId: 6,
+		targetPage: 'SubCategory',
+		targetId: 1143,
 	},
 	{
 		cityId: 16386,
 		id: 2199,
-		targetPage: 'Category',
-		targetId: 6,
+		targetPage: 'SubCategory',
+		targetId: 1143,
 	},
 	{
 		cityId: 14459,
@@ -3514,8 +3514,8 @@ export const redirectionInfo = [
 	{
 		cityId: 5734,
 		id: 2851,
-		targetPage: 'Category',
-		targetId: 6,
+		targetPage: 'SubCategory',
+		targetId: 1143,
 	},
 	{
 		cityId: 15211,
@@ -3526,8 +3526,8 @@ export const redirectionInfo = [
 	{
 		cityId: 12284,
 		id: 4391,
-		targetPage: 'Category',
-		targetId: 6,
+		targetPage: 'SubCategory',
+		targetId: 1143,
 	},
 	{
 		cityId: 15096,
@@ -3592,8 +3592,8 @@ export const redirectionInfo = [
 	{
 		cityId: 15201,
 		id: 3984,
-		targetPage: 'Category',
-		targetId: 6,
+		targetPage: 'SubCategory',
+		targetId: 1143,
 	},
 	{
 		cityId: 8,
@@ -3670,8 +3670,8 @@ export const redirectionInfo = [
 	{
 		cityId: 23224,
 		id: 2641,
-		targetPage: 'Category',
-		targetId: 6,
+		targetPage: 'SubCategory',
+		targetId: 1143,
 	},
 	{
 		cityId: 23537,
@@ -3754,8 +3754,8 @@ export const redirectionInfo = [
 	{
 		cityId: 23547,
 		id: 3817,
-		targetPage: 'Category',
-		targetId: 6,
+		targetPage: 'SubCategory',
+		targetId: 1143,
 	},
 	{
 		cityId: 23260,
