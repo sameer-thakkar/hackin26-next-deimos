@@ -2,6 +2,7 @@ import type { TLanguages } from '@headout/espeon/constants/localisation';
 
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import fetch from 'Utils/fetchWrapper';
+import { getBaseUrl } from 'Utils/urlUtils';
 
 import { DEFAULT_LANG, LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 
@@ -20,7 +21,9 @@ export const getPayloadLongFormContent = async ({
 		if (draft) params.append('draft', 'true');
 		if (lang) params.append('lang', lang);
 
-		const endpoint = `/feapi/payload-longform?${params.toString()}`;
+		const isServer = typeof window === 'undefined';
+		const baseUrl = isServer ? getBaseUrl() : '';
+		const endpoint = `${baseUrl}/feapi/payload-longform?${params.toString()}`;
 
 		const response = await fetch(endpoint);
 
