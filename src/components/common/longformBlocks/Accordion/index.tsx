@@ -16,6 +16,14 @@ const Accordion = ({
 	const trackingContext = generateAccordionTrackingContext({
 		pageType: currentPage,
 	});
+
+	const { title, items } = blockData || {};
+	const hasItems = items?.some(
+		item => item?.title || item?.richText?.markdown,
+	);
+
+	if (!title && !hasItems) return null;
+
 	return (
 		<LongformBlockAccordion
 			{...block}

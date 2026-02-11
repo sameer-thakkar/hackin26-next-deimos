@@ -1,8 +1,14 @@
+import type { PropsWithChildren } from 'react';
+import { Provider } from 'react-redux';
 import mockRouter from 'next-router-mock';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { waitFor } from '@testing-library/react';
 import { renderHook } from '@testing-library/react-hooks';
 
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
+import { queryClient } from 'Utils/queryClient';
+
+import { configureStore } from 'Store/configureStore';
 
 import useCSRLongform from './useCSRLongform';
 
@@ -14,6 +20,21 @@ describe('hook > useCSRLongform', () => {
 		getPayloadLongFormContent as jest.MockedFunction<
 			typeof getPayloadLongFormContent
 		>;
+
+	const createWrapper = (lang = 'en') => {
+		const store = configureStore({
+			languageStore: {
+				code: lang,
+				languages: [],
+			},
+		});
+
+		return ({ children }: PropsWithChildren<{}>) => (
+			<QueryClientProvider client={queryClient}>
+				<Provider store={store}>{children}</Provider>
+			</QueryClientProvider>
+		);
+	};
 
 	beforeEach(() => {
 		jest.clearAllMocks();
@@ -31,8 +52,9 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			const { result } = renderHook(() =>
-				useCSRLongform('test-uid', serverLFC),
+			const { result } = renderHook(
+				() => useCSRLongform('test-uid', serverLFC),
+				{ wrapper: createWrapper() },
 			);
 
 			expect(result.current).toEqual(serverLFC);
@@ -41,7 +63,10 @@ describe('hook > useCSRLongform', () => {
 		it('should initialize with empty object when serverLFC is empty object', async () => {
 			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
 
-			const { result } = renderHook(() => useCSRLongform('test-uid', {}));
+			const { result } = renderHook(
+				() => useCSRLongform('test-uid', {}),
+				{ wrapper: createWrapper() },
+			);
 
 			expect(result.current).toEqual({});
 		});
@@ -49,13 +74,17 @@ describe('hook > useCSRLongform', () => {
 
 	describe('fetching behavior', () => {
 		it('should not fetch when currentLFCUID is null', () => {
-			renderHook(() => useCSRLongform(null, {}));
+			renderHook(() => useCSRLongform(null, {}), {
+				wrapper: createWrapper(),
+			});
 
 			expect(mockGetPayloadLongFormContent).not.toHaveBeenCalled();
 		});
 
 		it('should not fetch when currentLFCUID is undefined', () => {
-			renderHook(() => useCSRLongform(undefined, {}));
+			renderHook(() => useCSRLongform(undefined, {}), {
+				wrapper: createWrapper(),
+			});
 
 			expect(mockGetPayloadLongFormContent).not.toHaveBeenCalled();
 		});
@@ -64,7 +93,9 @@ describe('hook > useCSRLongform', () => {
 			// Empty string is falsy but might still trigger fetch, so we mock it
 			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
 
-			renderHook(() => useCSRLongform('', {}));
+			renderHook(() => useCSRLongform('', {}), {
+				wrapper: createWrapper(),
+			});
 
 			// Empty string is truthy enough to trigger fetch in JavaScript
 			// The hook checks !currentLFCUID which treats '' as falsy
@@ -81,7 +112,9 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			renderHook(() => useCSRLongform('matching-uid', serverLFC));
+			renderHook(() => useCSRLongform('matching-uid', serverLFC), {
+				wrapper: createWrapper(),
+			});
 
 			expect(mockGetPayloadLongFormContent).not.toHaveBeenCalled();
 		});
@@ -107,13 +140,15 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
 
-			renderHook(() => useCSRLongform('new-uid', serverLFC));
+			renderHook(() => useCSRLongform('new-uid', serverLFC), {
+				wrapper: createWrapper(),
+			});
 
 			await waitFor(() => {
 				expect(mockGetPayloadLongFormContent).toHaveBeenCalledWith({
 					uid: 'new-uid',
 					draft: false,
-					lang: undefined,
+					lang: 'en',
 				});
 			});
 		});
@@ -130,13 +165,15 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
 
-			renderHook(() => useCSRLongform('fresh-uid', {}));
+			renderHook(() => useCSRLongform('fresh-uid', {}), {
+				wrapper: createWrapper(),
+			});
 
 			await waitFor(() => {
 				expect(mockGetPayloadLongFormContent).toHaveBeenCalledWith({
 					uid: 'fresh-uid',
 					draft: false,
-					lang: undefined,
+					lang: 'en',
 				});
 			});
 		});
@@ -153,7 +190,9 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
 
-			renderHook(() => useCSRLongform('null-server-uid', null));
+			renderHook(() => useCSRLongform('null-server-uid', null), {
+				wrapper: createWrapper(),
+			});
 
 			await waitFor(() => {
 				expect(mockGetPayloadLongFormContent).toHaveBeenCalled();
@@ -176,13 +215,15 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
 
-			renderHook(() => useCSRLongform('preview-uid', {}));
+			renderHook(() => useCSRLongform('preview-uid', {}), {
+				wrapper: createWrapper(),
+			});
 
 			await waitFor(() => {
 				expect(mockGetPayloadLongFormContent).toHaveBeenCalledWith({
 					uid: 'preview-uid',
 					draft: true,
-					lang: undefined,
+					lang: 'en',
 				});
 			});
 		});
@@ -201,13 +242,15 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
 
-			renderHook(() => useCSRLongform('no-preview-uid', {}));
+			renderHook(() => useCSRLongform('no-preview-uid', {}), {
+				wrapper: createWrapper(),
+			});
 
 			await waitFor(() => {
 				expect(mockGetPayloadLongFormContent).toHaveBeenCalledWith({
 					uid: 'no-preview-uid',
 					draft: false,
-					lang: undefined,
+					lang: 'en',
 				});
 			});
 		});
@@ -226,7 +269,9 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
 
-			renderHook(() => useCSRLongform('spanish-uid', {}));
+			renderHook(() => useCSRLongform('spanish-uid', {}), {
+				wrapper: createWrapper('es'),
+			});
 
 			await waitFor(() => {
 				expect(mockGetPayloadLongFormContent).toHaveBeenCalledWith({
@@ -251,7 +296,9 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
 
-			renderHook(() => useCSRLongform('french-preview-uid', {}));
+			renderHook(() => useCSRLongform('french-preview-uid', {}), {
+				wrapper: createWrapper('fr'),
+			});
 
 			await waitFor(() => {
 				expect(mockGetPayloadLongFormContent).toHaveBeenCalledWith({
@@ -280,7 +327,9 @@ describe('hook > useCSRLongform', () => {
 
 				mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
 
-				renderHook(() => useCSRLongform(`${lang}-uid`, {}));
+				renderHook(() => useCSRLongform(`${lang}-uid`, {}), {
+					wrapper: createWrapper(lang),
+				});
 
 				await waitFor(() => {
 					expect(mockGetPayloadLongFormContent).toHaveBeenCalledWith({
@@ -306,8 +355,9 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
 
-			const { result } = renderHook(() =>
-				useCSRLongform('expected-uid', {}),
+			const { result } = renderHook(
+				() => useCSRLongform('expected-uid', {}),
+				{ wrapper: createWrapper() },
 			);
 
 			await waitFor(() => {
@@ -325,8 +375,9 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			const { result } = renderHook(() =>
-				useCSRLongform('server-match-uid', serverLFC),
+			const { result } = renderHook(
+				() => useCSRLongform('server-match-uid', serverLFC),
+				{ wrapper: createWrapper() },
 			);
 
 			expect(result.current).toEqual(serverLFC);
@@ -344,8 +395,9 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
 
-			const { result } = renderHook(() =>
-				useCSRLongform('new-different-uid', serverLFC),
+			const { result } = renderHook(
+				() => useCSRLongform('new-different-uid', serverLFC),
+				{ wrapper: createWrapper() },
 			);
 
 			// Initially returns empty because UIDs don't match
@@ -359,8 +411,9 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce(errorResponse);
 
-			const { result } = renderHook(() =>
-				useCSRLongform('error-uid', {}),
+			const { result } = renderHook(
+				() => useCSRLongform('error-uid', {}),
+				{ wrapper: createWrapper() },
 			);
 
 			await waitFor(() => {
@@ -374,8 +427,9 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
 
-			const { result } = renderHook(() =>
-				useCSRLongform('test-uid', serverLFC as any),
+			const { result } = renderHook(
+				() => useCSRLongform('test-uid', serverLFC as any),
+				{ wrapper: createWrapper() },
 			);
 
 			expect(result.current).toEqual({});
@@ -386,8 +440,9 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
 
-			const { result } = renderHook(() =>
-				useCSRLongform('test-uid', serverLFC as any),
+			const { result } = renderHook(
+				() => useCSRLongform('test-uid', serverLFC as any),
+				{ wrapper: createWrapper() },
 			);
 
 			expect(result.current).toEqual({});
@@ -398,8 +453,9 @@ describe('hook > useCSRLongform', () => {
 
 			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
 
-			const { result } = renderHook(() =>
-				useCSRLongform('test-uid', serverLFC as any),
+			const { result } = renderHook(
+				() => useCSRLongform('test-uid', serverLFC as any),
+				{ wrapper: createWrapper() },
 			);
 
 			expect(result.current).toEqual({});
@@ -412,8 +468,9 @@ describe('hook > useCSRLongform', () => {
 				invalidContent as any,
 			);
 
-			const { result } = renderHook(() =>
-				useCSRLongform('invalid-uid', {}),
+			const { result } = renderHook(
+				() => useCSRLongform('invalid-uid', {}),
+				{ wrapper: createWrapper() },
 			);
 
 			await waitFor(() => {
@@ -424,8 +481,9 @@ describe('hook > useCSRLongform', () => {
 		it('should handle empty response from getPayloadLongFormContent', async () => {
 			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
 
-			const { result } = renderHook(() =>
-				useCSRLongform('empty-uid', {}),
+			const { result } = renderHook(
+				() => useCSRLongform('empty-uid', {}),
+				{ wrapper: createWrapper() },
 			);
 
 			await waitFor(() => {
@@ -436,7 +494,10 @@ describe('hook > useCSRLongform', () => {
 		it('should handle null response from getPayloadLongFormContent', async () => {
 			mockGetPayloadLongFormContent.mockResolvedValueOnce(null as any);
 
-			const { result } = renderHook(() => useCSRLongform('null-uid', {}));
+			const { result } = renderHook(
+				() => useCSRLongform('null-uid', {}),
+				{ wrapper: createWrapper() },
+			);
 
 			await waitFor(() => {
 				expect(result.current).toEqual({});
@@ -454,6 +515,7 @@ describe('hook > useCSRLongform', () => {
 				({ uid, server }) => useCSRLongform(uid, server),
 				{
 					initialProps: { uid: null as any, server: serverLFC },
+					wrapper: createWrapper(),
 				},
 			);
 

@@ -1,3 +1,4 @@
+import type { TCard } from '@headout/espeon/components/LongformBlocks/LongformBlockCard';
 import type { TCardGrid } from '@headout/espeon/components/LongformBlocks/LongformBlockCardGrid';
 import { LongformBlockCardGrid } from '@headout/espeon/components/LongformBlocks/LongformBlockCardGrid';
 
@@ -17,6 +18,20 @@ const CardGrid = ({
 	const trackingContext = generateCardGridTrackingContext({
 		pageType: currentPage,
 	});
+
+	const { title, richText, exitRichText, blocks } = blockData || {};
+	const hasItems = blocks?.some((block: TCard) => {
+		const { title, richText, mediaItems, action } = block?.blockData || {};
+		return !!(
+			title ||
+			richText?.markdown ||
+			mediaItems?.length ||
+			action?.length
+		);
+	});
+
+	if (!title && !richText?.markdown && !exitRichText?.markdown && !hasItems)
+		return null;
 
 	return (
 		<LongformBlockCardGrid

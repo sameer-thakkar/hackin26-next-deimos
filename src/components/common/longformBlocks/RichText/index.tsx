@@ -15,6 +15,8 @@ const RichTextBlock = ({
 		pageType: currentPage,
 	});
 
+	if (!blockData?.richText?.markdown) return null;
+
 	return (
 		<LongformBlockRichtext
 			{...block}

@@ -1,3 +1,4 @@
+import type { TCard } from '@headout/espeon/components/LongformBlocks/LongformBlockCard';
 import type { TTabWrapper } from '@headout/espeon/components/LongformBlocks/LongformBlockTabWrapper';
 import { LongformBlockTabWrapper } from '@headout/espeon/components/LongformBlocks/LongformBlockTabWrapper';
 
@@ -15,6 +16,21 @@ const TabWrapper = ({
 	const trackingContext = generateTabWrapperTrackingContext({
 		pageType: currentPage,
 	});
+
+	const { title, richText, tabItems } = blockData || {};
+	const hasItems = tabItems?.some(item => {
+		const { title, richText, mediaItems, action } =
+			(item?.tabContent?.[0] as TCard)?.blockData || {};
+		return !!(
+			title ||
+			richText?.markdown ||
+			mediaItems?.length ||
+			action?.length
+		);
+	});
+
+	if (!title && !richText?.markdown && !hasItems) return null;
+
 	return (
 		<LongformBlockTabWrapper
 			{...block}
