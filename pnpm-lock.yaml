@@ -27,8 +27,8 @@ importers:
         specifier: headout/aer#97cc59800b7b755891e636b14659610f8bc5beca
         version: git+https://git@github.com:headout/aer.git#97cc59800b7b755891e636b14659610f8bc5beca(@babel/core@7.26.0(supports-color@8.1.1))(@types/react@18.3.5)(prop-types@15.8.1)(react-is@19.1.0)(react@18.3.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@17.0.45)(typescript@5.7.3))
       '@headout/aqua':
-        specifier: 1.105.0
-        version: 1.105.0(1a8357f853050af953b1546e0c615bac)
+        specifier: 1.105.1
+        version: 1.105.1(1a8357f853050af953b1546e0c615bac)
       '@headout/eevee':
         specifier: 5.5.3
         version: 5.5.3(@headout/pixie@2.2.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -1943,8 +1943,8 @@ packages:
       prop-types: ^15.7.2
       react: ^17.0.2
 
-  '@headout/aqua@1.105.0':
-    resolution: {integrity: sha512-PKFK5/b0GmoHF2u7QfQN8UqyE8Ur1/mhdODk1MNlbMZPvQa+9SpE5RxGcYhsAXx8jPH13d/hPQ9WAeR9p/M1vw==, tarball: https://npm.pkg.github.com/download/@headout/aqua/1.105.0/c23e59ab49ca923c7769f645d8d76c82155f4406}
+  '@headout/aqua@1.105.1':
+    resolution: {integrity: sha512-jEfoYEG1hSaWWWCc+gAuu2qreFrAxnsW4QbnNnQ5v6j1dlbz7SX88UjrQvCcfZjLAT2K3Uv97QbjCa0ODCAB7w==, tarball: https://npm.pkg.github.com/download/@headout/aqua/1.105.1/a3aa39f9659a432983778151c7074f616c234cb7}
     peerDependencies:
       '@headout/fresh-aer': '*'
       '@react-native-community/netinfo': ^9.3.0
@@ -14947,7 +14947,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@headout/aqua@1.105.0(1a8357f853050af953b1546e0c615bac)':
+  '@headout/aqua@1.105.1(1a8357f853050af953b1546e0c615bac)':
     dependencies:
       '@headout/fresh-aer': 2.8.4(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@react-native-async-storage/async-storage': 1.24.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
