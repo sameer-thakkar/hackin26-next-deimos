@@ -264,8 +264,6 @@ const UpcomingMonthStrip = styled.div`
 	}
 `;
 
-const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
-
 const TimeSlotWrapper = styled.div<{
 	delayAnimation: boolean;
 	isMultiTimeSlot?: boolean;
@@ -365,6 +363,9 @@ const RegularCalendar = ({
 	const [nextVisibleMonth, setNextVisibleMonth] = useState(null);
 	const [timeSlotsVisible, setTimeSlotsVisible] = useState(false);
 	const [isSingleMonthCalendar, setIsSingleMonthCalendar] = useState(false);
+	const MonthScrollDir = timeSlotsVisible
+		? { LEFT: -1, RIGHT: +1 }
+		: { LEFT: -2, RIGHT: +2 };
 	const pricingTrimRule = usePricingTrimingRule(
 		inventoryListsMap,
 		currVisibleMonth,
@@ -388,6 +389,12 @@ const RegularCalendar = ({
 				: null;
 		if (currIndex < 0 || currIndex >= (months as any).size) {
 			return;
+		}
+		if (!timeSlotsVisible && nextIndex + direction > months.length - 1) {
+			direction -= 1;
+		}
+		if (!timeSlotsVisible && currIndex + direction < 0) {
+			direction += 1;
 		}
 		setCurrVisibleMonth(months[currIndex + direction]);
 		setNextVisibleMonth(nextIndex ? months[nextIndex + direction] : null);
