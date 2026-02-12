@@ -58,6 +58,7 @@ import { initClarityProjectId } from 'Utils/clarityUtils';
 import { setCurrencyCookie } from 'Utils/cookieUtils';
 import {
 	initializeCoralogixRum,
+	initializeDatadogRum,
 	sendCoralogixLog,
 	sendException,
 	setCoralogixClientContext,
@@ -452,6 +453,7 @@ class AppElementsClass extends App<Props> {
 		const { hostname } = location;
 		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
 		initializeCoralogixRum();
+		initializeDatadogRum();
 		store.dispatch(fetchUserGeoLocation());
 
 		const cookies = Cookies.get();
