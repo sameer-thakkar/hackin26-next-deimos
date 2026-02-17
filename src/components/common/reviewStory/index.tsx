@@ -66,9 +66,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 
 		const { height } = useWindowSize();
 		const currentPage = useSelector(state => getCurrentPage(state));
-		const hideCountryFlag =
-			currentPage === PAGE_TYPE.EXPERIENCE ||
-			currentPage === PAGE_TYPE.REVIEW;
+		const hideCountryFlag = currentPage === PAGE_TYPE.EXPERIENCE;
 
 		return (
 			<StoryContainer

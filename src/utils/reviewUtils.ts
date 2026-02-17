@@ -1,13 +1,7 @@
 import { EReviewRatingFilter, EReviewSortType } from '@headout/espeon/types';
 
-import dayjs from 'Utils/dayjsUtil';
 import fetch from 'Utils/fetchWrapper';
-import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import { hashCode } from 'Utils/integerUtils';
-import {
-	getCityDisplayName,
-	getURLSlugForEntity as getCanonicalURLfromProductUtils,
-} from 'Utils/productUtils';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
 import type { TReview } from 'ReduxTypes/review';
@@ -54,66 +48,6 @@ const getReviewsCount = (reviews: any) => {
 	if (!reviews) return 0;
 
 	return reviews.filter((review: any) => !!review?.content.length).length;
-};
-
-export const getCanonicalURL = ({ product, paramLang }: any) => {
-	if (!product) return null;
-	return getCanonicalURLfromProductUtils({ product, paramLang });
-};
-
-export const getSiteMapMetaData = (product: any, reviews: any) => {
-	const { name, imageUploads, reviewsDetails } = product;
-	const { averageRating, ratingsCount } = reviewsDetails;
-	const imageUrl = imageUploads.length
-		? sanitiseURLProtocol(
-				imageUploads?.[0]?.url,
-				'auto=compress&w=768&h=480&fit=min',
-		  )
-		: '';
-
-	return reviews.map((review: any) => ({
-		'@context': 'https://schema.org/',
-		'@type': 'Review',
-		itemReviewed: {
-			'@type': 'Product',
-			image: imageUrl,
-			name,
-			aggregateRating: {
-				'@type': 'AggregateRating',
-				ratingValue: averageRating,
-				reviewCount: ratingsCount,
-			},
-		},
-		reviewRating: {
-			'@type': 'Rating',
-			ratingValue: review?.rating,
-		},
-		name: review?.title,
-		author: {
-			'@type': 'Person',
-			name: review?.nonCustomerName,
-		},
-		datePublished: dayjs
-			.unix(review?.reviewTime / 1000)
-			.format('YYYY-MM-DD'),
-		reviewBody: review?.content,
-		publisher: {
-			'@type': 'Organization',
-			name: review?.source,
-		},
-	}));
-};
-
-export const getReviewsPageTitle = (product: any) => {
-	if (!product) return null;
-	return `Reviews - ${product?.name}, ${getCityDisplayName(
-		product,
-	)} - Headout`;
-};
-
-export const getReviewsMetaDescription = (product: any) => {
-	if (!product) return null;
-	return `Find out what genuine customers are saying about booking ${product?.name} from Headout. Real reviews from real people to get insights before booking online.`;
 };
 
 export const getReviewsFromStore = (

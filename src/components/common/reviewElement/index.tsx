@@ -187,9 +187,7 @@ export default function ReviewElement({
 
 	const currentPage = useSelector(state => getCurrentPage(state));
 	const hideCountryFlag =
-		!showCountryFlag ||
-		currentPage === PAGE_TYPE.EXPERIENCE ||
-		currentPage === PAGE_TYPE.REVIEW;
+		!showCountryFlag || currentPage === PAGE_TYPE.EXPERIENCE;
 
 	const isMobile = !PlatformUtils.isDesktop();
 	return (

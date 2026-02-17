@@ -176,7 +176,6 @@ export const PAGE_TYPE = {
 	SUB_CATEGORY: 'Sub Category Page',
 	CATEGORY_TAB: 'Category Tab Page',
 	EXPERIENCE: 'Experience Page',
-	REVIEW: 'Review Page',
 	CITIES_SITEMAP: 'Cities Sitemap Page',
 	COLLECTIONS_SITEMAP: 'Collections Sitemap Page',
 	PRODUCT_CARD: 'Product Card Page',

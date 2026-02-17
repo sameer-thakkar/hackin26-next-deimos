@@ -188,16 +188,6 @@ export const getProductCardClickUrlV2 = ({
 	return `${baseUrl}${urlSlug}${cityParam}`;
 };
 
-// @ts-expect-error TS(7031): Binding element 'product' implicitly has an 'any' ... Remove this comment to see the full error message
-const getReviewsPageUrl = ({ product, paramLang, withBase = false }) => {
-	if (!product) return null;
-	const langPrefix = paramLang && paramLang !== 'en' ? `/${paramLang}` : '';
-	return `${withBase ? getBaseUrl() : ''}${langPrefix}${product?.url.replace(
-		/\/tour\//,
-		'/reviews/',
-	)}`;
-};
-
 export const getSiteMapMetaData = ({
 	product,
 	currentCity,

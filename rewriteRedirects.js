@@ -100,9 +100,6 @@ const internalRewrites = [
 		source: '/(.*)-glsc-:id(\\d+)',
 		destination: '/en/subcategory/:id?isRWFallbackLang=true',
 	},
-	// Reviews pages
-	{ source: '/reviews/:id/(.*)', destination: '/reviews/:id' },
-	{ source: '/:lang/reviews/:id/(.*)', destination: '/:lang/reviews/:id' },
 	// Cities Sitemap Pages
 	{
 		source: '/:lang/cities/filter-:filter/p-:page([0-9]+)',
