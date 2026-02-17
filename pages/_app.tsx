@@ -141,10 +141,13 @@ import {
 	ANALYTICS_PLATFORM,
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
+	BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_DWEB,
+	BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_MWEB,
 	COLLECTION_TYPE,
 	COOKIE,
 	CUSTOM_HEADER,
 	DEFAULT_LANG,
+	DEVICE_TYPE,
 	EVENTS,
 	GLOBAL_CITY_CODE,
 	HEADER,
@@ -602,10 +605,16 @@ class AppElementsClass extends App<Props> {
 		const hasBrowserLangDetectionExpTracked =
 			cookies[COOKIE.BROWSER_LANG_DETECTION_EXP_TRACKED];
 
-		if (
+		const excludedLanguagesForTracking = PlatformUtils.isDesktop()
+			? BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_DWEB
+			: BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_MWEB;
+
+		const shouldTrackBrowserLangDetectionExp =
 			browserLangDetectionExpVariant &&
-			!hasBrowserLangDetectionExpTracked
-		) {
+			!hasBrowserLangDetectionExpTracked &&
+			!excludedLanguagesForTracking.includes(lang);
+
+		if (shouldTrackBrowserLangDetectionExp) {
 			const browserLanguages = navigator?.languages?.map(lang =>
 				lang.toUpperCase(),
 			);
@@ -1420,11 +1429,17 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 					acceptLanguageHeader,
 					languages,
 				);
-				if (
+				const excludedLanguages =
+					deviceType === DEVICE_TYPE.DESKTOP
+						? BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_DWEB
+						: BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_MWEB;
+				const shouldRedirectToSupportedLang =
 					supportedLang &&
 					supportedLang !== DEFAULT_LANG &&
-					!location?.asPath?.includes?.(`/${supportedLang}/`)
-				) {
+					!location?.asPath?.includes?.(`/${supportedLang}/`) &&
+					!excludedLanguages.includes(supportedLang);
+
+				if (shouldRedirectToSupportedLang) {
 					store.dispatch(
 						changeLanguage({
 							code: supportedLang,

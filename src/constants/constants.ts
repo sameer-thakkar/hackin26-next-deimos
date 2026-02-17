@@ -1704,6 +1704,9 @@ export const DE_TIME_SUFFIX = 'Uhr';
 
 export const NL_TIME_SUFFIX = 'uur';
 
+export const BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_DWEB = ['pt', 'nl'];
+export const BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_MWEB = ['nl'];
+
 const DEFAULT_REVIEWER_DP =
 	'https://cdn-s3-open.headout.com/reviews/default.png';
 
