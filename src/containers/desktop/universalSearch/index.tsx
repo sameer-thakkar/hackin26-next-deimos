@@ -96,6 +96,7 @@ const UniversalSearch = ({
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
+		experimentationInfo,
 	} = useSearchResults(universalInputValue, lang);
 
 	const { closeByCities } = useFetchCloseByCities({
@@ -211,6 +212,7 @@ const UniversalSearch = ({
 			resultTitle,
 			searchLocation,
 			query: universalInputValue,
+			experimentationInfo,
 		});
 		onSearchFocusOut();
 	};

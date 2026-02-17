@@ -105,6 +105,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
+		experimentationInfo,
 	} = useSearchResults(universalInputValue, lang);
 
 	const { closeByCities } = useFetchCloseByCities({
@@ -148,6 +149,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 			resultTitle,
 			searchLocation: SEARCH_LOCATION.TOP,
 			query: universalInputValue,
+			experimentationInfo,
 		});
 		onClose();
 	};

@@ -628,6 +628,7 @@ export const trackSearchSuggestionsViewed = ({
 	productResultsLength,
 	collectionResultsLength,
 	loadTime,
+	experimentationInfo,
 }: {
 	searchLocation: string;
 	query: string;
@@ -635,6 +636,7 @@ export const trackSearchSuggestionsViewed = ({
 	productResultsLength: number;
 	collectionResultsLength: number;
 	loadTime: number;
+	experimentationInfo?: IExperimentationInfo;
 }) => {
 	const numOfSuggestions =
 		cityResultsLength + productResultsLength + collectionResultsLength;
@@ -649,6 +651,17 @@ export const trackSearchSuggestionsViewed = ({
 		[ANALYTICS_PROPERTIES.NUMBER_OF_COLLECTION_SUGGESTIONS]:
 			collectionResultsLength,
 		[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
+		...(experimentationInfo?.abTestId !== undefined && {
+			[ANALYTICS_PROPERTIES.AB_TEST_ID]: experimentationInfo.abTestId,
+		}),
+		...(experimentationInfo?.abTestVariantId !== undefined && {
+			[ANALYTICS_PROPERTIES.AB_TEST_VARIANT_ID]:
+				experimentationInfo.abTestVariantId,
+		}),
+		...(experimentationInfo?.variantDescription !== undefined && {
+			[ANALYTICS_PROPERTIES.AB_TEST_VARIANT]:
+				experimentationInfo.variantDescription,
+		}),
 	});
 };
 
@@ -658,12 +671,14 @@ export const handleSearchResultsClick = ({
 	resultTitle = null,
 	query,
 	searchLocation,
+	experimentationInfo,
 }: {
 	rank?: number | null;
 	searchType: string;
 	resultTitle?: string | null;
 	query: string;
 	searchLocation: string;
+	experimentationInfo?: IExperimentationInfo;
 }) => {
 	let suggestionType = searchType;
 
@@ -689,6 +704,17 @@ export const handleSearchResultsClick = ({
 		[ANALYTICS_PROPERTIES.SUGGESTION_STATE]:
 			resultTitle || ANALYTICS_PROPERTIES.USER_QUERY,
 		[ANALYTICS_PROPERTIES.PLACEMENT]: searchLocation,
+		...(experimentationInfo?.abTestId !== undefined && {
+			[ANALYTICS_PROPERTIES.AB_TEST_ID]: experimentationInfo.abTestId,
+		}),
+		...(experimentationInfo?.abTestVariantId !== undefined && {
+			[ANALYTICS_PROPERTIES.AB_TEST_VARIANT_ID]:
+				experimentationInfo.abTestVariantId,
+		}),
+		...(experimentationInfo?.variantDescription !== undefined && {
+			[ANALYTICS_PROPERTIES.AB_TEST_VARIANT]:
+				experimentationInfo.variantDescription,
+		}),
 	});
 };
 

@@ -26,12 +26,16 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		topCollectionsSearchCodeResults,
 		setTopCollectionsSearchCodeResults,
 	] = useState<Array<Object>>([]);
+	const [experimentationInfo, setExperimentationInfo] = useState<
+		IExperimentationInfo | undefined
+	>(undefined);
 	const currentCity = useSelector(state => getCurrentCity(state));
 
 	const clearSearchResults = () => {
 		setTopCitySearchCodeResults([]);
 		setTopProductSearchCodeResults([]);
 		setTopCollectionsSearchCodeResults([]);
+		setExperimentationInfo(undefined);
 	};
 
 	const fetchSearchResults = () => {
@@ -56,7 +60,9 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 			.then(res => res.json())
 			.then(res => {
 				setIsFetchingResults(false);
-				const { results } = res;
+				const { results, experimentationInfo: expInfo } = res;
+				// Always update experimentationInfo to reflect current response
+				setExperimentationInfo(expInfo);
 				if (results.length) {
 					const cityResults = results.find(
 						({ type }: { type: string }) => type === 'CITY',
@@ -116,6 +122,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 				cityResultsLength: topCitySearchCodeResults.length,
 				productResultsLength: topProductSearchCodeResults.length,
 				collectionResultsLength: topCollectionsSearchCodeResults.length,
+				experimentationInfo,
 			});
 			setShouldTrack(false);
 		}
@@ -127,6 +134,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		topCitySearchCodeResults.length,
 		topCollectionsSearchCodeResults.length,
 		topProductSearchCodeResults.length,
+		experimentationInfo,
 	]);
 
 	return {
@@ -134,6 +142,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
+		experimentationInfo,
 	};
 };
 
