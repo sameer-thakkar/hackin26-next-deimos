@@ -677,7 +677,7 @@ const GlobalCategoryPageElements = ({
 						</Box>
 					</HeadingSection>
 
-					<CategoriesGridSection>
+					<CategoriesGridSection data-qa-marker='qaid-dropdown-options-category-container'>
 						{cityCode && cityCode !== GLOBAL_CITY_CODE
 							? categoriesGridByCityCode
 							: categoriesGridWorldWide}

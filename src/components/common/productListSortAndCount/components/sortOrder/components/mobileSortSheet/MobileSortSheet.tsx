@@ -66,7 +66,10 @@ export const MobileSortSheet: FC<TMobileSortSheetProps> = ({
 					contentWrapperRef={contentRef}
 					data-qa-marker='qaid-product-list-sorting-swipesheet'
 				>
-					<div className={styles.content}>
+					<div
+						className={styles.content}
+						data-qa-marker='qaid-product-list-sorting-dropdown-options-container'
+					>
 						{/* Drag Handle */}
 						<div className={styles.headerDragHandle} />
 
