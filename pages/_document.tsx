@@ -343,6 +343,12 @@ class MyDocument extends Document {
 							rel='stylesheet'
 						/>
 					</Conditional>
+					<Conditional if={process.env.NODE_ENV === 'development'}>
+						<Script
+							src='//unpkg.com/react-grab/dist/index.global.js'
+							strategy='beforeInteractive'
+						/>
+					</Conditional>
 				</Head>
 				<body>
 					<Main />
