@@ -11,6 +11,7 @@ type Props = {
 	href?: any;
 	prefetch?: boolean;
 	openExternalLinkInNewTab?: boolean;
+	forceReload?: boolean;
 };
 
 const LinkWrapper = ({
@@ -22,10 +23,17 @@ const LinkWrapper = ({
 	linkProps,
 	prefetch = false,
 	openExternalLinkInNewTab = true,
+	forceReload = false,
 }: Props) => {
 	switch (true) {
 		case noLinkCondition:
 			return <>{children}</>;
+		case forceReload:
+			return (
+				<a className={className} href={url} {...linkProps}>
+					{children}
+				</a>
+			);
 		case isExternalLink:
 			return (
 				<a

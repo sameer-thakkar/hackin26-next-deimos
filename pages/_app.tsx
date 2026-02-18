@@ -1078,7 +1078,12 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		const { cookieBanner } = query;
 		const location = getLocationObjectFromRouter(query, pathname, asPath);
 		const cookieLang = cookies?.[COOKIE.CONTENT_LANG];
-		const paramLang = query.lang;
+		const paramLang =
+			typeof query.lang === 'string'
+				? query.lang.toLowerCase()
+				: Array.isArray(query.lang)
+				? query.lang[0]?.toLowerCase()
+				: query.lang;
 		const isRewriteFallbackLang = query.isRWFallbackLang;
 		const languageFromUrl = getLanguageFromUrl(location);
 		const cookieHSID = cookies?.[COOKIE.SANDBOX_ID];
@@ -1184,6 +1189,21 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 						context: ctx,
 					}),
 				);
+				// Redirect uppercase language codes to lowercase for URL canonicalization
+				const originalLang = query.lang;
+				if (
+					typeof originalLang === 'string' &&
+					originalLang !== paramLang &&
+					ACTIVE_LANGUAGE_CODES.includes(paramLang)
+				) {
+					return redirectTo(
+						res,
+						location.asPath.replace(
+							`/${originalLang}`,
+							`/${paramLang}`,
+						),
+					);
+				}
 				// causing problems in dummy voucher so added an exception below
 				if (
 					paramLang === 'en' &&

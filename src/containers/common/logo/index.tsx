@@ -12,6 +12,8 @@ import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
 
+import { PAGE_TYPE } from 'Constants/constants';
+
 import { LogoWrapper } from './__style';
 import type { ILogoSection, IMapStateToProps } from './interface';
 
@@ -31,6 +33,7 @@ const LogoSection: React.FC<
 > = ({
 	logo,
 	host,
+	currentPage,
 	clickUrl,
 	linkProps,
 	layout = 'fill',
@@ -60,11 +63,15 @@ const LogoSection: React.FC<
 			: LOGO_DIMENSIONS.MOBILE
 		: {};
 
+	// Force full page reload when on error page to properly clear error state
+	const isOnErrorPage = currentPage === PAGE_TYPE.ERROR;
+
 	return (
 		<LinkWrapper
 			className='logo-wrapper'
 			url={linkUrl}
 			linkProps={linkProps}
+			forceReload={isOnErrorPage}
 		>
 			<LogoWrapper className='main-logo-wrapper'>
 				<Image
