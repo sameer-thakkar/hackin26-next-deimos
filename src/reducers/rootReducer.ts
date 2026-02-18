@@ -45,7 +45,6 @@ import { travelerMediaStore } from 'Reducers/travelerMedia';
 import { ugcUploads } from 'Reducers/ugcUploads';
 import { userStore } from 'Reducers/user';
 import { userGeoLocation } from 'Reducers/userGeoLocation';
-import { voucherReducer } from 'Reducers/voucher';
 
 import { experimentsReducer } from './experiments';
 
@@ -58,7 +57,6 @@ export const reducers: TReducers = {
 	domainConfig,
 	user: userStore,
 	languageStore: languageReducer,
-	voucherData: voucherReducer,
 	deviceStore,
 	serverStatus,
 	productStore,

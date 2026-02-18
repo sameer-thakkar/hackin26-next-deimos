@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 import { Banner, Box, Icon, Text } from '@headout/eevee';
 import MenuIcon from '@headout/onix/web/ui/stroke/miscellaneous/Menu';
 
@@ -237,11 +237,11 @@ const SlideCommonContent = ({
 							>
 								{isAreaLocationPickup(pickupLocationField)
 									? strings.PICKUP_FIELD_CHECKOUT
-											.PICKUP_CONFIRM_LOCATION_POPUP
-											.BANNER_TEXT.INVALID_LOCATION_AREA
+										.PICKUP_CONFIRM_LOCATION_POPUP
+										.BANNER_TEXT.INVALID_LOCATION_AREA
 									: strings.PICKUP_FIELD_CHECKOUT
-											.PICKUP_CONFIRM_LOCATION_POPUP
-											.BANNER_TEXT.INVALID_LOCATION}
+										.PICKUP_CONFIRM_LOCATION_POPUP
+										.BANNER_TEXT.INVALID_LOCATION}
 							</Text>
 						}
 						size='small'

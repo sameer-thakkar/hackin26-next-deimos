@@ -2,7 +2,6 @@
 import styled, { keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -56,7 +55,7 @@ export const TimeSlot = styled.div<{
 			? isBroadwayTimeSlot
 				? `1px solid ${colors.PURPS}`
 				: ''
-			: `0.0625rem solid ${COLORS.GRAY.G6}`};
+			: `0.0625rem solid ${colors.GREY_DS.G6}`};
 
 	border-radius: ${({ isBroadwayTimeSlot }) =>
 		isBroadwayTimeSlot ? '8px' : '4px'};
@@ -72,7 +71,7 @@ export const TimeSlot = styled.div<{
 
 	&:hover {
 		background-color: ${({ isSelected }) =>
-			isSelected ? colors.PURPS_LEVEL[10] : COLORS.GRAY.G6};
+			isSelected ? colors.PURPS_LEVEL[10] : colors.GREY_DS.G6};
 	}
 	@media (max-width: 768px) {
 		margin-bottom: 1rem;
@@ -84,9 +83,9 @@ export const TimeSlot = styled.div<{
 			isInDateTimeDrawer ? '0.75rem' : '1rem'};
 		svg {
 			fill: ${({ isSelected }) =>
-				isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G2};
+				isSelected ? colors.PURPS_DARK : colors.GREY_DS.G2};
 			stroke: ${({ isSelected }) =>
-				isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G2};
+				isSelected ? colors.PURPS_DARK : colors.GREY_DS.G2};
 		}
 	}
 	.content-column {
@@ -97,7 +96,7 @@ export const TimeSlot = styled.div<{
 		gap: 0.25rem;
 		.time {
 			color: ${({ isSelected }) =>
-				isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G2};
+				isSelected ? colors.PURPS_DARK : colors.GREY_DS.G2};
 			${({ isInCalendar }) =>
 				getFontDetailsByLabel(
 					isInCalendar
@@ -107,7 +106,7 @@ export const TimeSlot = styled.div<{
 		}
 		.selling-fast-booster {
 			color: ${({ isSelected }) =>
-				isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G2};
+				isSelected ? colors.PURPS_DARK : colors.GREY_DS.G2};
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)}
 			${({ isInCalendar }) =>
 				isInCalendar &&
@@ -131,11 +130,11 @@ export const TimeSlot = styled.div<{
 					isInCalendar ? '0.75rem' : '0.625rem'};
 				text-decoration: line-through;
 				color: ${({ isSelected }) =>
-					isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G4A};
+					isSelected ? colors.PURPS_DARK : colors.GREY_DS.G4a};
 			}
 			.original-price {
 				color: ${({ isSelected }) =>
-					isSelected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G3};
+					isSelected ? colors.PURPS_DARK : colors.GREY_DS.G3};
 				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
 				${({ isInCalendar }) => isInCalendar && `font-size: 1rem;`};
 			}
@@ -143,7 +142,7 @@ export const TimeSlot = styled.div<{
 		.save-value-time-slot {
 			padding: 0.0625rem 0.125rem;
 			color: ${({ isSelected }) =>
-				isSelected ? COLORS.TEXT.PURPS_3 : COLORS.TEXT.OKAY_GREEN_3};
+				isSelected ? colors.PURPS_DARK : colors.GREEN_3};
 			background-color: ${({ isSelected }) =>
 				isSelected ? colors.WHITE : colors.BACKGROUND_GREEN};
 			margin-left: auto;
@@ -163,7 +162,7 @@ export const SingleTimeSlot = styled.div<{
 	display: flex;
 	flex-direction: column;
 	padding: 1rem;
-	background: ${COLORS.BACKGROUND.FADED_PALE};
+	background: ${colors.FADED_PALE};
 	border-radius: ${({ isDesktop }) => (isDesktop ? '0.5rem' : '0.75rem')};
 	gap: ${({ isInDateTimeDrawer }) =>
 		isInDateTimeDrawer ? '0.5rem' : '0.25rem'};
@@ -172,7 +171,7 @@ export const SingleTimeSlot = styled.div<{
 		isBroadwayTimeSlot ? '0.25rem' : '0.75rem'};
 	.sub-heading {
 		text-align: left;
-		color: ${COLORS.TEXT.PEACHY_ORANGE_3};
+		color: ${colors.PEACHY_ORANGE};
 		${({ isInCalendar, isInDateTimeDrawer }) => {
 			if (isInCalendar)
 				return getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM);
@@ -182,7 +181,7 @@ export const SingleTimeSlot = styled.div<{
 		}}
 	}
 	.time {
-		color: ${COLORS.TEXT.PEACHY_ORANGE_3};
+		color: ${colors.PEACHY_ORANGE};
 		${({ isInCalendar, isInDateTimeDrawer }) => {
 			if (isInCalendar)
 				return getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL);
@@ -209,18 +208,18 @@ export const TwoPartTimeSlot = styled.div<{
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 			width: 1.375rem;
 			height: 2.5rem;
-			color: ${COLORS.BRAND_COLORS.WHITE};
+			color: ${colors.WHITE};
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			background-color: ${COLORS.TEXT.PEACHY_ORANGE_3};
+			background-color: ${colors.PEACHY_ORANGE};
 			border-radius: 0.125rem;
 		}
 		.show-details {
 			display: flex;
 			flex-direction: column;
 			gap: 0.25rem;
-			color: ${COLORS.TEXT.PEACHY_ORANGE_3};
+			color: ${colors.PEACHY_ORANGE};
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
 			@media (max-width: 768px) {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
@@ -237,10 +236,10 @@ export const TwoPartTimeSlot = styled.div<{
 				}
 				svg {
 					path {
-						fill: ${COLORS.TEXT.PEACHY_ORANGE_3};
+						fill: ${colors.PEACHY_ORANGE};
 					}
 					line {
-						stroke: ${COLORS.TEXT.PEACHY_ORANGE_3};
+						stroke: ${colors.PEACHY_ORANGE};
 					}
 				}
 			}
@@ -250,12 +249,12 @@ export const TwoPartTimeSlot = styled.div<{
 		display: flex;
 		gap: 0.75rem;
 		align-items: center;
-		color: ${COLORS.TEXT.PEACHY_ORANGE_3};
+		color: ${colors.PEACHY_ORANGE};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 		.spacer {
 			width: 1.375rem;
 			height: 3rem;
-			background-color: ${COLORS.BACKGROUND.FADED_PALE};
+			background-color: ${colors.FADED_PALE};
 		}
 		@media (max-width: 768px) {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}

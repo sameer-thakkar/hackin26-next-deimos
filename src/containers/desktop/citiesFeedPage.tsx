@@ -9,7 +9,6 @@ import type { TSwiperRefActions } from '@headout/espeon/components/common/Custom
 
 import withCookies from 'HOC/withCookies';
 
-import { storeUserShownIntent } from 'Components/common/appDrops/utils';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
@@ -444,7 +443,6 @@ const CitiesPageElements = ({
 								parentIdentifier={createSanitisedIdentifer(
 									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 								)}
-								customHandleClick={storeUserShownIntent}
 							/>
 						</div>
 					) : null}

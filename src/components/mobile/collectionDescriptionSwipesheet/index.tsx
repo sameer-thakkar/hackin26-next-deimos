@@ -1,4 +1,4 @@
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 import { Button, Text } from '@headout/eevee';
 import { DraggableBottomSheet } from '@headout/espeon/components/common/DraggableBottomSheet';
 

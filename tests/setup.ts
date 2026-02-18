@@ -1,49 +1,11 @@
-import React from 'react';
 import { jestPreviewConfigure } from 'jest-preview';
 
 //@ts-ignore -- Does not have expose to this path
-import { COLORS } from '@headout/fresh-aer/lib/module/constants/colors';
-
 // eslint-disable-next-line import/no-unresolved
 import 'jest-styled-components';
 import 'isomorphic-fetch';
 
 const { TextDecoder, TextEncoder } = require('node:util');
-
-jest.mock('@headout/fresh-aer', () => ({
-	__esModule: true,
-	default: () => {},
-	COLORS,
-}));
-
-jest.mock('@headout/aqua', () => ({
-	__esModule: true,
-	default: () => {},
-	RedemptionLocation: () =>
-		React.createElement('div', {}, 'RedemptionLocation'),
-	RedemptionGeneralInstructions: () =>
-		React.createElement('div', {}, 'RedemptionGeneralInstructions'),
-	RedemptionTypeCalloutBanner: () =>
-		React.createElement('div', {}, 'RedemptionTypeCalloutBanner'),
-	RedemptionPolicies: () =>
-		React.createElement('div', {}, 'RedemptionPolicies'),
-	getHideProtectedTicket: () => ({
-		toHide: false,
-		protectedUntil: '',
-	}),
-	checkIfTicketRequiresUnlocking: jest.fn(() => false),
-	getImportantInformation: jest.fn(() => []),
-	getPickupTimeDisplay: jest.fn(() => null),
-	TicketRedemptionType: {
-		SCAN: 'SCAN',
-		SHOW: 'SHOW',
-		EXCHANGE: 'EXCHANGE',
-		GUIDED_TOUR: 'GUIDED_TOUR',
-		HOHO: 'HOHO',
-		HOSTED: 'HOSTED',
-		LIVE: 'LIVE',
-	},
-}));
 
 jest.mock('@coralogix/browser', () => Promise.resolve({}));
 jest.mock('../src/utils/coralogix/log', () => ({

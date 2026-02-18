@@ -49,17 +49,11 @@ export const AR = {
 	},
 
 	CT_HEADER: 'أفضل مدن',
-	BBC_SAVE_DISCOUNT: 'وفر {0}٪',
 	BBC_CTA_SELECT_DATE: 'حدد تاريخ',
-	BBC_CTA_PICK_DATE: 'أختر تاريخ',
-	BBC_BEST_PRICE: 'نضمن أفضل الأسعار',
 
 	BBC_CASHBACK_INFO:
 		'ستحصل على استرداد نقدي بقيمة {0} عند حجز هذه التجربة.' +
 		'ستتم إضافة استرداد النقود الخاص بك تلقائيًا إلى حساب Headout الخاص بك ويمكن استخدامه في أي حجز مستقبلي مع Headout.',
-
-	BBC_LOGIN_INFO:
-		'قم بالتسجيل للحصول على {0} استرداد نقدي كرصيد Headout. استخدمها لحفظ تجربتك القادمة. صالحة إلى الأبد.',
 
 	//productCard.jsx
 	//Newly Arrived
@@ -146,9 +140,7 @@ export const AR = {
 	PBTI_DESC_4: 'قم بتنزيل التطبيق واحصل على عروض التطبيق فقط في متناول يدك',
 
 	// missingAnyInfo.jsx
-	YES: 'نعم',
 
-	NO: 'لا',
 	PPMI_MISSING_ANY_INFO: 'هل هناك أي معلومات ناقصة؟',
 	PPMO_LET_US_KNOW: 'يرجى إخبارنا بما ينقصك',
 	PPMI_CHAT: 'دردشة',
@@ -411,7 +403,6 @@ export const AR = {
 	CP_RECEIVE_CASHBACK: 'ستحصل على {0} استرداد نقدي',
 
 	CP_BILLABLE: {
-		CURRENCY: 'سيتم الخصم من بطاقتك بعملة {0}',
 		DESCRIPTION:
 			'السعر الموضح هنا بعملة {0} وفقًا لمعدل التحويل الحالي. سيتم الخصم من بطاقتك بعملة {1}.',
 	},
@@ -708,10 +699,8 @@ export const AR = {
 	CMN_GO_HOME: 'اذهب إلى الصفحة الرئيسية',
 
 	CMN_HEADOUT: 'Headout',
-	CMN_ABOUT_US: 'معلومات عنا',
 	CMN_SIGN_IN: 'تسجيل الدخول',
 	CMN_DOWNLOAD_APP: 'حمل التطبيق',
-	CMN_BACK: 'عودة',
 	CMN_AWESOME: 'رائع!',
 	CMN_NOTIFY_YOU: 'سنقوم بإخطارك.',
 	CMN_SEE_ALL: 'اظهار الكل',
@@ -726,8 +715,6 @@ export const AR = {
 	CMN_NEW: 'جديد',
 	CMN_UNAVAILABLE: 'غير متاح',
 	FROM: 'من',
-	CMN_SAVE_UPTO_PERCENT: '%وفر حتى {0}',
-	CMN_NOTE: 'ملاحظة:',
 	CMN_NEXT: 'التالي',
 	CMN_SELECT: 'أختار',
 	CMN_SOLD_OUT: 'بيعت كلها',
@@ -748,8 +735,6 @@ export const AR = {
 		facebookMessenger: 'Facebook Messenger',
 	},
 
-	HELP: 'المساعدة',
-
 	PRODUCT_META_DESCRIPTION:
 		'احجز تذكرتك لـ {0} {1} الآن! أفضل الأسعار والعروض لـ {0}. يمكنك العثور على مزيد من المعلومات, المواعيد, التعليقات والصور هنا',
 
@@ -767,7 +752,6 @@ export const AR = {
 	},
 
 	LANGUAGE: 'اللغة',
-	CURRENCY: 'العملة',
 	SELECT_LANGUAGE: 'أختر اللغة',
 	SELECT_CURRENCY: 'أختر العملة',
 
@@ -1283,56 +1267,21 @@ export const AR = {
 	DISCOUNTED_SEATS_AVAILABLE: 'مواعيد بعروض خاصة',
 
 	VOUCHER: {
-		CHECK_IN: 'الدخول',
 		DUMMY_CALLOUT_COPY:
 			'هذه التذكرة مخصصة للاختبار الداخلي فقط. غير متوفر للاستخدام.',
-		BOOKING_ID: 'رقم الحجز',
-		DOWNLOAD_AND_SHOW: 'تنزيل وعرض التذكرة',
-		YOUR_TICKET: 'تذكرتكt',
-		CONFIRMATION_NUMBER: 'عرض رقم التأكيد',
-		SCAN_TICKETS: 'فحص التذاكر',
-		DOWNLOAD_TICKETS: 'تنزيل التذكرة',
-		ACCESS_TRACKING_LINK: 'الوصول إلى رابط التتبع',
-		DOWNLOAD_AND_SHOW_PARAGRAPH: 'قم بتنزيل وإظهار هذه التذاكر في المكان.',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'مهم',
 			PARAGRAPH:
 				'توجه إلى نقطة الالتقاء - وليس المكان - بمجرد وصولك إلى هناك. ثم دليلك سيأخذك من هناك! أكمل القراءة للمزيد من التفاصيل عن نقطة الالتقاء.',
 		},
-		BOOKING_DETAILS: 'تفاصيل الحجز',
-		IMPORTANT_INSTRUCTIONS: 'إرشادات هامة',
-		CANCELLATION_POLICY: 'سياسة الإلغاء',
-		NEED_HELP: 'تحتاج للمساعدة',
-		VISIT_HELP_PAGE: 'قم بزيارة صفحة المساعدة',
-		URGENT_CALLS: 'قضايا عاجلة؟ اتصل بنا 24x7',
-		SCAN_CODES: 'مسح الرموز',
+		EXCHANGE_TICKET_NOTE:
+			'Exchange this voucher at the venue to collect physical tickets.',
 		GRID: {
-			PURCHASED_BY: 'تم الشراء بواسطة',
-			GUEST: 'زائرين',
-			SEATS: 'مقاعد',
-			EXPERIENCE_DATE: 'موعد التجربة',
-			TIME: 'الوقت',
-			DURATION: 'مدة',
-			START_TIME: 'وقت البدء',
 			CLOSING_TIME: 'وقت الإغلاق',
-			OPENING_TIME: 'وقت الافتتاح',
-			VALID_UNTIL: 'صالح حتى',
-			LOCATION_REACH_HERE: 'الموقع (الوصول هنا)',
-			PICKUP_LOCATION: 'موقع الالتقاء',
-			DIRECTIONS: 'الاتجاهات',
-			LOCAL_PARTNER_DETAILS: 'بيانات المندوب المحلي',
-			PARTNER_REF_NUMBER: 'رقم المرجع للمندوب',
 		},
 		COMMON_HELP_NOTE:
 			'ملاحظة: إذا كان لديك أي أسئلة بخصوص هذا النشاط أو أي استفسارات بخصوص حجزك، يرجى زيارة موقعنا',
 		COMMON_HELP_CENTER: 'مركز المساعدة.',
-		PENDING: {
-			EVENT_DETAILS: 'تفاصيل الحدث',
-			STATUS_PENDING: 'الحالة: قيد الإنتظار',
-			RESERVATION_UNDER_PROGRESS:
-				'الحجز قيد التنفيذ. سيتم إرسال التذاكر إليك عبر البريد الإلكتروني قريبًا',
-			KINDLY_REFRESH: 'يرجى تحديث هذه الصفحة في وقت ما لمشاهدة تذاكرك.',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: 'احجز مكاناً لزيارتك',
 			RESERVE_MESSAGE: {
@@ -1343,13 +1292,7 @@ export const AR = {
 			CHECK_SLOT_MESSAGE: 'للتحقق من الأماكن المتاحة.',
 			CLICK_HERE: 'انقر هنا',
 		},
-		CANCEL_RESERVATION_PENDING: 'تم إلغاء حجزك',
-		TICKET_PAX_COUNT: 'تذكرة {0} من {1}',
-		PURCHASE_DATE: 'تاريخ الشراء',
-		DISCLAIMER_HEADING: 'تنصل',
 		PRICE: 'سعر',
-		DISCLAIMER_PARAGRAPH:
-			'تتيح هذه التذكرة دخول شخص واحد إلى المتنزه (المنتزهات) أو الحدث المشار إليه أعلاه، وهي صالحة فقط للتاريخ (التواريخ) المحدد، ولا تضمن التذكرة دون تاريخ الوصول إلى المنتزه (المنتزهات) في حالة وجود ازدحام في المتنزه في ذلك اليوم، ويتحمل الشخص مسؤولية الامتثال لقواعد الإجراءات الخاصة بكل منطقة معلن عنها عند المدخل، ويحظر إعادة بيع التذكرة ما لم يُصرح بذلك، علاوة على ذلك، ما لم يتم الاتفاق على خلاف ذلك، يجب عدم عرض التذاكر أو استخدامها في أي إعلان أو الأغراض الترويجية، مثل السحب: ستكون التذكرة التي لا تحتوي على الرقم التسلسلي لـ Disneyland® Paris غير صالحة. EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - التراخيص L-R-22-678، 681، 684، 686، 689، 695، 696، 700، 702، 707، 712، 725، 730، 731 و 4484، L-D-22-3405، 3420، 3421، 3422 و 3454 و L-R-25-2587 و 2588.',
 	},
 
 	PAYMENT_PROOF_LEAD_GUEST: 'الضيف الرئيسي',

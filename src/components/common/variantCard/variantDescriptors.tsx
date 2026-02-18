@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/router';
 
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 import { Box, Icon, Text } from '@headout/eevee';
 import { Conditional } from '@headout/espeon/components/common/Conditional';
 import ChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
@@ -197,7 +197,7 @@ const VariantDescriptors = ({
 						showMeetingPointDescriptor &&
 						Boolean(
 							(servicePoints && servicePoints.length > 0) ||
-								isPickupEnabled,
+							isPickupEnabled,
 						)
 					}
 				>

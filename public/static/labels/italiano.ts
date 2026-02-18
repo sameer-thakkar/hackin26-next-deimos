@@ -1,7 +1,4 @@
-import { IT as IT_AQUA } from '@headout/aqua/src/constants/labels/italiano';
-
 export const IT = {
-	...IT_AQUA,
 	OR: 'o',
 	AT: 'alle',
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Non è disponibile nella tua città?',
@@ -24,21 +21,11 @@ export const IT = {
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'Solo per questa settimana',
 
-	CITY_PAGE_TOP_EXP: 'Le esperienze migliori',
 	CITY_PAGE_TOP_ATTR: 'Le attrazioni migliori',
-	TOP_TRENDING_THINGS_TO_DO: 'Le {0} migliori cose da fare',
-	MOST_LOVED_ITINERARIES: 'Gli itinerari amati dai nostri ospiti',
-	DEAL_OR_NO_DEAL: 'Offerte da non farsi scappare',
 	TOP_OFFERS: 'Migliori offerte',
 	GUARANTEED_SAVINGS: 'Risparmi garantiti',
 	SAVE_AT_LEAST_10: 'Almeno 10% di sconto',
-	DO_MORE_SAVE_MORE: 'Più cose fai, più risparmi',
-	BEST_KEPT_SECRETS: 'I segreti meglio custoditi',
-	EAT_LIKE_NO_ONE_WATCHING: 'Le migliori esperienze gastronomiche',
 	TIPS_TRICKS_AND_MORE: 'Trucchi, suggerimenti e altro',
-	ONE_EXP_TO_EXPLORE: '{0} esperienza da scoprire',
-	TOTAL_EXPS_TO_EXPLORE: '{0} esperienze da scoprire',
-	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} modi per innamorarrsi di {1}',
 	CTP_CFP_RECENTLY_CHECKED: 'Visti di recente',
 	CONTINUE_BOOKING: 'Continua a prenotare',
 
@@ -94,7 +81,6 @@ export const IT = {
 			EXPLORE: 'Esplora',
 			COLLECTIONS: 'Collezioni',
 			SEARCH: 'Cerca',
-			HELP: 'Aiuto',
 			MORE: 'Altro',
 			ACCOUNT: 'Account',
 			CATEGORIES: 'Categorie',
@@ -126,10 +112,7 @@ export const IT = {
 	TOP_REVIEWS: 'Migliori recensioni',
 	MORE_PHOTO: 'foto',
 	MORE_PHOTOS: 'foto',
-	BBC_SAVE_DISCOUNT: '{0}% di risparmio',
-	BBC_CTA_PICK_DATE: 'Scegli una data',
 	BBC_CTA_SELECT_DATE: 'Seleziona una data',
-	BBC_BEST_PRICE: 'Miglior prezzo garantito',
 	VP_SEAT: {
 		singular: 'Posto',
 		plural: 'Posti',
@@ -161,12 +144,9 @@ export const IT = {
 		'Quando prenoti questa esperienza, riceverai un Cashback del {0}. ' +
 		'Il tuo Cashback verrà automaticamente accreditato sul tuo account Headout e potrai utilizzarlo per qualsiasi futura prenotazione con noi.',
 
-	BBC_LOGIN_INFO:
-		'Registrati e riscatta {0} di Cashback sotto forma di Crediti Headout. ' +
-		'Potrai usare i Crediti per acquistare la tua prossima esperienza. I Crediti sono validi per sempre.',
-
 	LAST_ENTRY: 'Ultimo ingresso',
 	CLOSED: 'Chiuso',
+	CLOSE: 'Chiudi',
 	OPERATING_HOURS: 'Orari',
 	SELECT_SCHEDULE: 'Seleziona periodo',
 
@@ -324,9 +304,7 @@ export const IT = {
 		"Scarica l'applicazione e scopri le nostre offerte esclusive in tempo reale!",
 
 	// missingAnyInfo.jsx
-	YES: 'Sì',
 
-	NO: 'No',
 	PPMI_MISSING_ANY_INFO: 'Ci sono informazioni mancanti?',
 
 	PPMO_LET_US_KNOW:
@@ -663,8 +641,6 @@ export const IT = {
 	CP_RECEIVE_CASHBACK: 'Riceverai un Cashback di {0}',
 
 	CP_BILLABLE: {
-		CURRENCY:
-			'Ogni addebito sulla tua carta di credito verrà effettuato in {0}',
 		DESCRIPTION:
 			'Il prezzo viene qui indicato in {0} in rispetto del tasso di conversione corrente. Ogni addebito sulla tua carta verrà effettuato in {1}.',
 		YOU_PAY: 'Pagherai {0}',
@@ -1211,13 +1187,12 @@ export const IT = {
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Vai alla Home Page',
 
-	CMN_ABOUT_US: 'Chi siamo',
 	CMN_SIGN_IN: 'Accedi',
 	CMN_DOWNLOAD_APP: "Scarica l'App",
-	CMN_BACK: 'INDIETRO',
 	CMN_AWESOME: 'Fantastico!',
 	CMN_NOTIFY_YOU: 'Ti invieremo una notifica.',
 	CMN_SEE_ALL: 'Visualizza tutto',
+	SEE_ALL: 'Visualizza tutto',
 	CMN_EDIT: 'MODIFICA',
 	CMN_MODIFY: 'Modifica',
 	CMN_FB_SIGN_IN: 'Accedi al tuo account per prenotare più velocemente',
@@ -1226,7 +1201,6 @@ export const IT = {
 	CMN_LOADING: 'Caricamento... ',
 	CMN_MORE: 'Scopri di più',
 	CMN_NOW: 'Adesso',
-	CMN_NOTE: 'NOTA:',
 	CMN_PROCESSING: 'In Elaborazione...',
 	CMN_PROMO_CODE: 'Codice promozionale',
 	CMN_HEADOUT_DISCOUNT: 'Sconto Headout',
@@ -1238,7 +1212,6 @@ export const IT = {
 	CMN_NEW: 'Nuovo',
 	CMN_UNAVAILABLE: 'Non disponibile',
 	FROM: 'da',
-	CMN_SAVE_UPTO_PERCENT: 'Risparmia fino al {0}%',
 	CMN_NEXT: 'CONTINUA',
 	CMN_SELECT: 'SELEZIONA',
 	CMN_SOLD_OUT: 'ESAURITO',
@@ -1272,7 +1245,6 @@ export const IT = {
 		whatsapp: 'WhatsApp',
 	},
 
-	HELP: 'Aiuto',
 	CMN_CLOSE: 'Chiudi',
 
 	PRODUCT_META_DESCRIPTION:
@@ -1327,7 +1299,6 @@ export const IT = {
 	},
 
 	LANGUAGE: 'Lingua',
-	CURRENCY: 'Valuta',
 	POPULAR_CURRENCIES: 'Valute popolari',
 	MORE_CURRENCIES: 'Altre valute',
 	SELECT_LANGUAGE: 'Seleziona la lingua',
@@ -2007,67 +1978,20 @@ export const IT = {
 
 	// ****************** Voucher Page ************************
 	VOUCHER: {
-		CHECK_IN: 'Entra',
 		DUMMY_CALLOUT_COPY:
 			'Questo biglietto è stato generato come test interno. Non è pertanto valido o utilizzabile.',
-		BOOKING_ID: 'Codice di Prenotazione',
-		DOWNLOAD_AND_SHOW: 'scarica e visualizza il biglietto',
-		YOUR_TICKET: 'Il tuo biglietto',
-		CONFIRMATION_NUMBER: 'Mostra il numero di conferma',
-		SCAN_TICKETS: 'Codice da scannerizzare',
-		DOWNLOAD_TICKETS: 'Scarica il biglietto',
-		UNLOCK_CODES_CTA: 'Visualizza ID biglietto',
-		UNLOCK_TICKETS:
-			'Clicca sul pulsante qui sotto per sbloccare il tuo ID di registrazione unico e iscriverti sul sito ufficiale per assicurarti il posto.',
-		START_REGISTRATION: 'Accedi al tuo ID di registrazione',
-		CLAIM_TICKETS: 'Ottieni i biglietti',
-		ACCESS_TRACKING_LINK: 'Accedi al link di tracciamento',
-		TRACKING_LINK: 'Collegamento di Tracciamento',
-		ACCESS_DRIVER_AND_RIDE_DETAILS:
-			'Accedi ai dettagli del conducente e alle informazioni sul punto di incontro qui.',
-		DOWNLOAD_AND_SHOW_PARAGRAPH: `Scarica e mostra questi biglietti al sito dell'esperienza.`,
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'Informazioni importanti',
 			PARAGRAPH: `Devi recarti prima al punto d'incontro, non direttamente alla sede dell'esperienza. Il coordinatore si prenderï¿½ cura di te! Scorri in basso per i dettagli del punto d'incontro.`,
 		},
 		EXCHANGE_TICKET_NOTE:
 			'Scambiate questo voucher presso la sede per ritirare i biglietti fisici.',
-		BOOKING_DETAILS: 'Dettagli di prenotazione',
-		IMPORTANT_INSTRUCTIONS: 'Istruzioni importanti',
-		CANCELLATION_POLICY: 'Polizza di cancellazione',
-		NEED_HELP: 'Hai bisogno di aiuto?',
-		VISIT_HELP_PAGE: 'Visita la nostra Pagina di Aiuto',
-		URGENT_CALLS: 'Problemi urgenti? Puoi contattarci a ogni ora.',
-		SCAN_CODES: 'scannerizza i codici',
 		GRID: {
-			END_TIME: 'Orario della fine',
-			PURCHASED_BY: 'Acquistato da',
-			GUEST: 'Ospiti',
-			TIME: 'Orario',
-			SEATS: 'Posti a sedere',
-			EXPERIENCE_DATE: `Data dell'esperienza`,
-			DURATION: 'Durata',
-			START_TIME: 'Orario di inizio',
 			CLOSING_TIME: 'Orario di chiusura',
-			OPENING_TIME: 'Orario di apertura',
-			VALID_UNTIL: 'Valido fino alla data',
-			LOCATION_REACH_HERE: 'Indirizzo (da raggiungere)',
-			PICKUP_LOCATION: "Punto d'incontro",
-			DIRECTIONS: 'Direzioni stradali',
-			LOCAL_PARTNER_DETAILS: 'Dettagli del partner locale',
-			PARTNER_REF_NUMBER: 'Numero di riferimento del partner',
 		},
 		COMMON_HELP_NOTE:
 			'Nota: se hai domande relative a questa attivitÃ  o dubbi sulla tua prenotazione, visita il nostro',
 		COMMON_HELP_CENTER: 'Centro assistenza.',
-		PENDING: {
-			EVENT_DETAILS: `Dettagli dell'esperienza`,
-			STATUS_PENDING: 'Stato: in elaborazione',
-			RESERVATION_UNDER_PROGRESS:
-				'La prenotazione è in corso di elaborazione. I biglietti ti saranno inviati via e-mail a breve.',
-			KINDLY_REFRESH:
-				'Ti preghiamo di aggiornare questa pagina per visualizzare i tuoi biglietti.',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: 'Prenota uno slot per la tua visita',
 			RESERVE_MESSAGE: {
@@ -2078,19 +2002,7 @@ export const IT = {
 			CHECK_SLOT_MESSAGE: 'per controllare gli slot disponibili.',
 			CLICK_HERE: 'Clicca qui',
 		},
-		CANCEL_RESERVATION_PENDING: 'La tua prenotazione Ã¨ stata cancellata',
-		TICKET_PAX_COUNT: 'Biglietto {0} di {1}',
-		PURCHASE_DATE: 'Data di acquisto',
-		DISCLAIMER_HEADING: 'Liberatoria',
 		PRICE: 'Prezzo',
-		DISCLAIMER_PARAGRAPH: `Questo biglietto consente l'ingresso di una persona al parco/ai parchi o all'evento indicato sopra. È valido solo per la data o le date indicate.
-		Un biglietto non datato non garantisce l'accesso al parco/ai parchi nel caso in cui il parco sia affollato in quel giorno.
-		La persona si impegna a rispettare il regolamento di ciascuna zona affisso all'ingresso.
-		È vietato rivendere il biglietto a meno che questo venga autorizzato.
-		Inoltre, se non diversamente concordato, i biglietti non possono essere offerti o utilizzati per scopi pubblicitari o promozionali, come ad esempio per lotteria.
-		Un biglietto privo del numero di serie di Disneyland® Paris non sarà valido.
-		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licenze L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 e 4484, L-D-22-3405, 3420, 3421, 3422 e 3454 e L-R-25-2587 e 2588.`,
-		SELECTED_OPTION: 'Opzione selezionata',
 	},
 
 	BROWSE_BY_THEMES: {
@@ -2336,9 +2248,6 @@ export const IT = {
 	MINIMUM_10_OFF:
 		'A partire dal 10% di sconto se prenoti sull’app di Headout',
 
-	SCAN_ME: 'Codice',
-	BOOK_IN_APP: "Prenota nell'app",
-
 	APP_PAGE: {
 		CITY_LINE: 'I tuoi biglietti per l’esperienza a {0} ti aspettano!',
 		DOWNLOAD_APP_TO_ACCESS_TICKETS:
@@ -2419,13 +2328,6 @@ export const IT = {
 		PARIS: 'Parigi',
 	},
 
-	TOP_100: 'Top 100',
-	ASIA: 'Asia',
-	AFRICA: 'Africa',
-	EUROPE: 'Europa',
-	NORTH_AMERICA: 'Nord America',
-	SOUTH_AMERICA: 'Sud America',
-	OCEANIA: 'Oceania',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Scopri tutte le città in tutto il mondo',
 	DISCOVER_TOP_THINGS_WORLDWIDE: 'Scopri le migliori cose da fare nel mondo',
 
@@ -2493,7 +2395,6 @@ export const IT = {
 	SECTION: 'Sezione',
 	SELECTION_LABEL: 'I migliori posti vicini in questa sezione',
 	SELECTION_LABEL_SINGULAR: 'Il miglior posto in questa sezione',
-	TICKET: 'Biglietto',
 	CLICK_ON_SEATMAP: 'Tocca per vedere i posti',
 
 	EXTERNAL_SEATMAP: {
@@ -2572,7 +2473,6 @@ export const IT = {
 	PAYABLE_PER_PERSON: 'Prezzo a persona',
 
 	// City SiteMap
-	UPCOMING_DESTINATIONS: 'Destinazioni in arrivo',
 	NEXT_ON_THE_MAP: 'Prossima destinazione sulla mappa',
 
 	// SELECT_PAGE_EXPERIMENT
@@ -2827,8 +2727,6 @@ export const IT = {
 	ACCOUNT_DELETE_TEXT_1: `Se cancelli il tuo account, perderai la cronologia delle prenotazioni, le informazioni salvate, i crediti Headout e altri vantaggi. Una volta cancellati, questi dati non possono essere recuperati, ma puoi creare un nuovo account in qualsiasi momento.`,
 	ACCOUNT_DELETE_TEXT_2: `Non sarà più possibile accedere alle prenotazioni o ai rimborsi in sospeso e Headout potrebbe posticipare la cancellazione se ci sono questioni irrisolte con le prenotazioni o le cancellazioni. Gli annunci relativi alle prenotazioni attive e ai problemi aperti saranno mantenuti fino alla loro risoluzione. Per ulteriori informazioni, scrivi a support@headout.com.`,
 	ACCOUNT_DELETE_TEXT_3: `Headout può conservare alcuni dati per motivi di sicurezza, per prevenire le frodi, garantire la conformità legale o per altri motivi legittimi come richiesto dalla legge.`,
-	RE_SEE_GO_WE: 'Vuoi davvero andare via?',
-	SAD_TO_SEE: 'Ci mancherai!',
 	OKAY: 'OK',
 	GOT_IT: 'Capito',
 	PROCESSING_DELETION: 'Stiamo elaborando la tua richiesta',
@@ -2848,13 +2746,17 @@ export const IT = {
 
 	MANAGE_BOOKING_TITLE: 'Headout: Pagina di gestione prenotazioni',
 
+	MANAGE_MY_BOOKING: {
+		RELOAD: 'Ricarica',
+		CHAT_WITH_US: 'Chatta con noi',
+	},
+
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} di risparmio',
 		SUFFIX: '{0} % di sconto applicato!',
 	},
 
 	USER_CURRENCY_PAYABLE: 'Pagherai {0}',
-	BEST_SEATS: 'I migliori posti adiacenti in questa sezione',
 
 	// POI Additional Info Banner
 	CLOSED_ON: 'Chiuso il',

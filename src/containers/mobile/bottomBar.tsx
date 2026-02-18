@@ -6,7 +6,6 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Button } from '@headout/eevee';
-import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
@@ -215,7 +214,7 @@ const ButtonWrapper = styled.div<{
 					width: 12px;
 					height: 6px;
 					path {
-						stroke: ${COLORS.BRAND_COLORS.WHITE};
+						stroke: ${colors.WHITE};
 					}
 				}
 			}

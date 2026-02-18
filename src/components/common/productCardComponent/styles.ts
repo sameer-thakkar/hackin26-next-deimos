@@ -2,7 +2,6 @@
 import styled, { css as styledCss } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 import { token } from '@headout/pixie/tokens';
 
@@ -71,8 +70,8 @@ export const ProductCard = styled.div<{
 		styledCss`
 			width: 100% !important;
 			padding: 0.75rem;
-			background-color: ${COLORS.BACKGROUND.FLOATING_PURPS};
-			border: 1px solid ${COLORS.PURPS_LEVEL[20]};
+			background-color: ${colors.GREY.FLOATING};
+			border: 1px solid ${colors.PURPS_LEVEL[20]};
 			border-radius: 0.75rem;
 		`}
 `;
@@ -197,7 +196,7 @@ export const ProductSubText = styled.p`
 	-webkit-box-orient: vertical;
 	overflow: hidden;
 	-webkit-line-clamp: 2;
-	color: ${COLORS.GRAY.G3};
+	color: ${colors.GREY_DS.G3};
 	margin: 0;
 	padding: 0;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};

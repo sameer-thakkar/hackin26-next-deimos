@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PoiOHAdditionalInfoBanner from 'Components/common/poiOHAdditionalInfoBanner';

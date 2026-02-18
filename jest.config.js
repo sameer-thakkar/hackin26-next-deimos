@@ -2,9 +2,8 @@
 const esModules = [
 	'@headout/aer',
 	'dateformat',
-	'@headout/fresh-aer',
+	'react-native',
 	'@headout/brok',
-	'@headout/aqua/src/constants/labels/english',
 	'@headout/eevee',
 	'@headout/onix',
 	'@headout/pixie',
@@ -57,7 +56,11 @@ module.exports = async () => ({
 	],
 	verbose: true,
 	moduleDirectories: ['node_modules', 'src', 'public'],
-	testPathIgnorePatterns: ['<rootDir>/.next/', '<rootDir>/node_modules/'],
+	testPathIgnorePatterns: [
+		'<rootDir>/.next/',
+		'<rootDir>/node_modules/',
+		'<rootDir>/.yalc/',
+	],
 	setupFilesAfterEnv: [
 		'@testing-library/jest-dom/extend-expect',
 		'@testing-library/jest-dom',
@@ -71,8 +74,6 @@ module.exports = async () => ({
 		...pathsToModuleNameMapper(compilerOptions.paths, {
 			prefix: '<rootDir>/',
 		}),
-		'^@headout/fresh-aer$':
-			'<rootDir>/node_modules/@headout/fresh-aer/lib/module/index.js',
 		'react-markdown': 'react-markdown/react-markdown.min.js',
 		'swiper/css': 'identity-obj-proxy',
 		'^swiper/react': '<rootDir>/node_modules/swiper/swiper-react.d.ts',
@@ -85,8 +86,6 @@ module.exports = async () => ({
 			'<rootDir>/node_modules/@headout/eevee/dist/form.jsx',
 		'^@headout/onix/web/(.*)$':
 			'<rootDir>/node_modules/@headout/onix/dist/web/$1',
-		'@headout/aqua/src/constants/labels/english':
-			'<rootDir>/node_modules/@headout/aqua/src/constants/labels/english.ts',
 		'@headout/espeon$':
 			'<rootDir>/node_modules/@headout/espeon/dist/components/index.js',
 	},

@@ -49,7 +49,6 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
-	PROFILE_PAGE_TAB,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -385,12 +384,6 @@ class ProfilePageElements extends React.Component<
 				removePageQuery(QUERY_PARAM.SELECTOR);
 			}
 		}
-
-		await import('@headout/aqua').then(module => {
-			// @ts-expect-error TS(2322): Type '(optionType?: "FAQs" | "Chat with us" | "My ... Remove this comment to see the full error message
-			this.trackAccountPageOptionClicked =
-				module.trackAccountPageOptionClicked;
-		});
 	}
 
 	trackPageEventHandler = (eventName: any) => {
@@ -875,9 +868,9 @@ class ProfilePageElements extends React.Component<
 							}
 						>
 							<a
-								href={`${lang ? `/${lang}` : ''}/profile/${
-									PROFILE_PAGE_TAB.BOOKING
-								}`}
+								href={`${
+									lang ? `/${lang}` : ''
+								}/profile/${'booking'}`}
 								className='simple-link'
 							>
 								<div className='left-side'>

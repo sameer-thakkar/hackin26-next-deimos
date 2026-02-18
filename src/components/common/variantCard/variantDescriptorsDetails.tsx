@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
 
-import { strings } from '@headout/aqua';
 import { Box, Icon, Link, Text } from '@headout/eevee';
 import { Conditional } from '@headout/espeon/components/common/Conditional';
 import SvgDirectionalArrowTopRight from '@headout/onix/web/ui/arrow/stroke/DirectionalArrowTopRight';
@@ -28,6 +27,7 @@ import { getTour } from 'Utils/pricingUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { INVENTORY_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const DetailsRow = ({
 	icon,
@@ -445,7 +445,7 @@ const Content = ({
 						}
 						description={strings?.formatString(
 							strings?.BNPL_DESCRIPTION,
-							cancellableUpToHours,
+							cancellableUpToHours ?? 0,
 						)}
 						descriptorType='rnpl'
 					/>
@@ -456,7 +456,7 @@ const Content = ({
 				>
 					<DetailsRow
 						icon={SvgClockFilled}
-						label={durationLabel}
+						label={durationLabel ?? ''}
 						iconColor='core.peachyorange.800'
 						iconBackgroundColor='semantic.surface.light.warning'
 						description={durationDescriptor ?? ''}

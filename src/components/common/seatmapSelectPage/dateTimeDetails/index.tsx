@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { COLORS } from '@headout/fresh-aer';
-
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
 import type { dateTimeDetailsProps } from 'Components/common/seatmapSelectPage/dateTimeDetails/interface';
@@ -25,6 +23,8 @@ import {
 	CHECKOUT_DATE_TIME_DELIMITER,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 } from 'Constants/constants';
+
+import colors from 'Static/typography/colors';
 
 const DateTimeDetails = ({
 	id,
@@ -79,8 +79,8 @@ const DateTimeDetails = ({
 					<CalendarIcon
 						color={
 							openDateTimeDrawerOnClick
-								? COLORS.GRAY.G3
-								: COLORS.GRAY.G4
+								? colors.GREY_DS.G3
+								: colors.GREY_DS.G4
 						}
 						width={'16'}
 						height={'16'}

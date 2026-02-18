@@ -1,6 +1,6 @@
 import dynamic from 'next/dynamic';
 
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 import { Button, Icon, Text } from '@headout/eevee';
 import Cross from '@headout/onix/web/ui/cross/Cross';
 

@@ -169,7 +169,6 @@ import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { AccessibilityGlobalStyle } from 'Static/globalStyles/accessibility';
-import { AquaGlobalStyleObject } from 'Static/globalStyles/aqua';
 import { GlobalFocusStyle } from 'Static/globalStyles/focus';
 
 import '../styles/globals.css';
@@ -243,13 +242,7 @@ const ZendeskChat = dynamic(
 const Error = dynamic(
 	() => import(/* webpackChunkName: 'Error' */ 'pages/_error'),
 );
-const NotificationToast = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'NotificationToast' */ 'Components/common/headoutToast'
-		),
-	{ ssr: false },
-);
+
 const WhyHeadoutStrip = dynamic(
 	() =>
 		import(
@@ -871,23 +864,6 @@ class AppElementsClass extends App<Props> {
 
 		const { query } = location;
 		const { lang = 'en' } = query;
-		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
-		const isConfirmationPage = doesCurrentRouteIncludeString(
-			'/confirmation',
-			location,
-		);
-		const isManageBookingPage = doesCurrentRouteIncludeString(
-			'/manage-booking',
-			location,
-		);
-		const isAppTicketsPage = doesCurrentRouteIncludeString(
-			'/apps',
-			location,
-		);
-		const isVoucherPage = doesCurrentRouteIncludeString(
-			'/voucher',
-			location,
-		);
 		const isPrivacyPolicyPage = doesCurrentRouteIncludeString(
 			'/privacy-policy',
 			location,
@@ -903,10 +879,6 @@ class AppElementsClass extends App<Props> {
 			'supply-partner',
 			location,
 		);
-		const isBiLinkGeneratorPage = doesCurrentRouteIncludeString(
-			'bilink-generator',
-			location,
-		);
 		const isFeedbackPage = doesCurrentRouteIncludeString(
 			'/feedback',
 			location,
@@ -915,59 +887,28 @@ class AppElementsClass extends App<Props> {
 			'/guarantee',
 			location,
 		);
-		const isPaymentProofPage = doesCurrentRouteIncludeString(
-			'/payment/payment-proof',
-			location,
-		);
-
-		// Prevent server-side rendering of confirmation page
-		const isConfirmationPageOnServer =
-			isConfirmationPage && typeof window === 'undefined';
-
-		// Hide header/footer/main during animation on client-side
-		// Animation is running when _pv_state !== '1' (or not present)
-		const isConfirmationPageDuringAnimation =
-			isConfirmationPage &&
-			typeof window !== 'undefined' &&
-			query?._pv_state !== '1';
-
-		const shouldHideConfirmationPageContent =
-			isConfirmationPageOnServer || isConfirmationPageDuringAnimation;
 
 		// to hide footer
-		const hideCommonFooter =
-			isVoucherPage ||
-			isPaymentProofPage ||
-			shouldHideConfirmationPageContent;
+		const hideCommonFooter = false;
 
-		const hideWhyHeadoutStrip = isAppTicketsPage || isGuaranteePage;
+		const hideWhyHeadoutStrip = isGuaranteePage;
 
 		// to hide Header
-		const hideCommonHeader =
-			isVoucherPage ||
-			isFeedbackPage ||
-			shouldHideConfirmationPageContent;
+		const hideCommonHeader = isFeedbackPage;
 
 		const isDev = isDevelopmentEnvironment();
 
-		const shouldShowCookieBanner =
-			showCookieBanner && !isPrivacyPolicyPage && !isBiLinkGeneratorPage;
+		const shouldShowCookieBanner = showCookieBanner && !isPrivacyPolicyPage;
 
 		const isZendeskChatEnabled =
-			!isSupplyPartnerPage &&
-			!isHelpPage &&
-			!isManageBookingPage &&
-			!isConfirmationPage &&
-			!isAppTicketsPage &&
-			!shouldShowCookieBanner;
+			!isSupplyPartnerPage && !shouldShowCookieBanner;
 
 		const headerClassDesktop = classNames({
-			'content-main': !isRescheduleFlow && !isPaymentProofPage,
+			'content-main': !isRescheduleFlow,
 		});
 		const headerClassMobile = classNames({
 			'content-main': !isHomePage && !isRescheduleFlow,
 			'no-padding': true,
-			'bg-white': isHelpPage,
 		});
 
 		const mainContentClass = cx(
@@ -992,7 +933,6 @@ class AppElementsClass extends App<Props> {
 									{this.getLanguageBasedGlobalStyling(lang)}
 									<AccessibilityGlobalStyle />
 									<GlobalFocusStyle />
-									<AquaGlobalStyleObject />
 									<Analytics host={host} />
 									<ProductCardProvider>
 										<Conditional if={hsidReady}>
@@ -1018,13 +958,8 @@ class AppElementsClass extends App<Props> {
 												!pageLoaded
 											}
 										/>
-										<NotificationToast />
 										<ConditionalBiLinkBanner
-											showBiLinkBanner={
-												!isBiLinkGeneratorPage &&
-												pageLoaded &&
-												!shouldHideConfirmationPageContent
-											}
+											showBiLinkBanner={pageLoaded}
 											location={location}
 											setShowTimerPopUp={
 												this.setShowTimerPopUp
@@ -1052,13 +987,12 @@ class AppElementsClass extends App<Props> {
 											// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
 											ref={this.selfRef}
 										>
-											{!isConfirmationPageOnServer &&
-												!hasError && (
-													<Component
-														{...pageProps}
-														deviceType={deviceType}
-													/>
-												)}
+											{!hasError && (
+												<Component
+													{...pageProps}
+													deviceType={deviceType}
+												/>
+											)}
 										</main>
 										<Conditional if={hasError}>
 											<Error
@@ -1069,16 +1003,12 @@ class AppElementsClass extends App<Props> {
 											/>
 										</Conditional>
 
-										<Conditional
-											if={!isBiLinkGeneratorPage}
-										>
-											<BiLinkPopup
-												showTimerPopUp={showTimerPopUp}
-												setShowTimerPopUp={
-													this.setShowTimerPopUp
-												}
-											/>
-										</Conditional>
+										<BiLinkPopup
+											showTimerPopUp={showTimerPopUp}
+											setShowTimerPopUp={
+												this.setShowTimerPopUp
+											}
+										/>
 
 										<HasOffers key='has-offers' />
 

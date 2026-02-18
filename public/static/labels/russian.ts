@@ -1,21 +1,11 @@
-import { RU as RU_AQUA } from '@headout/aqua/src/constants/labels/russian';
-
 export const RU = {
-	...RU_AQUA,
 	OR: 'or',
 	AT: 'at',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: '{0} - лучшие впечатления',
 	},
 	OFF_PERCENT: '{0}% скидка',
-	CITY_PAGE_TOP_EXP: 'Лучшие впечатления',
 	CITY_PAGE_TOP_ATTR: 'Главные достопримечательности',
-	TOP_TRENDING_THINGS_TO_DO: '{0} популярных мероприятий',
-	ONE_EXP_TO_EXPLORE: '{0} уникальное впечатление',
-	TOTAL_EXPS_TO_EXPLORE: '{0} уникальных впечатлений',
-	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{1} - {0} способов влюбиться',
-	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY:
-		'{1} - {0} способ влюбиться в этот город',
 	CTP_CFP_RECENTLY_CHECKED: 'Вы недавно просмотрели',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Лучшие рекомендации от Headout',
@@ -49,16 +39,12 @@ export const RU = {
 		},
 	},
 	CT_HEADER: 'Лучшие города',
-	BBC_SAVE_DISCOUNT: 'Вы экономите {0} %',
 	BBC_CTA_SELECT_DATE: 'Выберите дату',
-	BBC_CTA_PICK_DATE: 'Выберите дату',
-	BBC_BEST_PRICE: 'Гарантия лучшей цены',
 	BBC_CASHBACK_INFO:
 		'Получите кешбэк в размере {0} при бронировании этого мероприятия. Кешбэк автоматически зачислится на ваш аккаунт в Headout и может быть использован для будущих бронирований с Headout.',
-	BBC_LOGIN_INFO:
-		'Зарегистрируйтесь и получите {0} кешбэк в виде кредитов Headout. Используйте их, чтобы сэкономить на вашем следующем приключении. Действует бессрочно.',
 	LAST_ENTRY: 'Время последнего входа',
 	CLOSED: 'Закрыто',
+	CLOSE: 'Закрыть',
 	OPERATING_HOURS: 'Часы работы',
 	SELECT_SCHEDULE: 'Выберите расписание',
 	PRODUCT_CARD: {
@@ -162,8 +148,6 @@ export const RU = {
 		'Общайтесь с нашими местными экспертами в режиме реального времени 24/7 или просмотрите наши часто задаваемые вопросы',
 	PBTI_DESC_4:
 		'Загрузите приложение и получайте эксклюзивные предложения прямо на вашем мобильном устройстве',
-	YES: 'Да',
-	NO: 'Нет',
 	PPMI_MISSING_ANY_INFO: 'Недостаточно информации?',
 	PPMO_LET_US_KNOW:
 		'Пожалуйста, сообщите нам, какой информации вам не хватает о',
@@ -505,7 +489,6 @@ export const RU = {
 	CP_YOU_PAY: 'Вы заплатите {0}',
 	CP_RECEIVE_CASHBACK: 'Вы получите кешбэк в размере {0}',
 	CP_BILLABLE: {
-		CURRENCY: 'С вашей карты будет списана сумма в размере {0}',
 		DESCRIPTION:
 			'Оплата проходит в {0}, и ваша итоговая сумма составляет {1}. Итоговая сумма оплаты может немного различаться, в зависимости от курса обмена вашего банка.',
 		YOU_PAY: 'Вы заплатите {0}',
@@ -774,13 +757,12 @@ export const RU = {
 	CREATORS_AND_INFLUENCERS: 'Создатели контента и инфлюенсеры',
 	CMN_GO_HOME: 'Перейти на главную',
 	CMN_HEADOUT: 'Headout',
-	CMN_ABOUT_US: 'О нас',
 	CMN_SIGN_IN: 'Войти в систему',
 	CMN_DOWNLOAD_APP: 'Скачать приложение',
-	CMN_BACK: 'НАЗАД',
 	CMN_AWESOME: 'Великолепно!',
 	CMN_NOTIFY_YOU: 'Мы сообщим вам об этом.',
 	CMN_SEE_ALL: 'Смотреть все',
+	SEE_ALL: 'Смотреть все',
 	CMN_EDIT: 'РЕДАКТИРОВАТЬ',
 	CMN_PROMO_CODE: 'Промокод',
 	CMN_HEADOUT_DISCOUNT: 'Скидка Headout',
@@ -789,8 +771,6 @@ export const RU = {
 	CMN_NEW: 'Новое',
 	CMN_UNAVAILABLE: 'Недоступно',
 	FROM: 'от',
-	CMN_SAVE_UPTO_PERCENT: 'Экономия до {0} %',
-	CMN_NOTE: 'ПРИМЕЧАНИЕ:',
 	CMN_NEXT: 'ДАЛЕЕ',
 	CMN_SELECT: 'ВЫБЕРИТЕ',
 	CMN_SOLD_OUT: 'ПРОДАНО',
@@ -810,7 +790,6 @@ export const RU = {
 		facebookMessenger: 'Facebook Messenger',
 		whatsapp: 'WhatsApp',
 	},
-	HELP: 'Помощь',
 	PRODUCT_META_DESCRIPTION:
 		'Забронируйте билеты на {0} {1} прямо сейчас! Лучшие цены и предложения на {0}. Более подробную информацию, расписание, отзывы и фотографии можно найти здесь.',
 	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'Лучшие впечатления на Headout',
@@ -846,7 +825,6 @@ export const RU = {
 		INPUT_PLACEHOLDER: 'Ваш адрес электронной почты',
 	},
 	LANGUAGE: 'Языки',
-	CURRENCY: 'Валюта',
 	POPULAR_CURRENCIES: 'Популярные валюты',
 	MORE_CURRENCIES: 'Больше валют',
 	SELECT_LANGUAGE: 'Выберите язык',
@@ -1373,26 +1351,8 @@ export const RU = {
 	PLEASE_SELECT_DATE: 'Выберите дату, чтобы продолжить',
 	DISCOUNTED_SEATS_AVAILABLE: 'Даты со специальными предложениями',
 	VOUCHER: {
-		CHECK_IN: 'Вход',
 		DUMMY_CALLOUT_COPY:
 			'Этот билет предназначен исключительно для внутреннего тестирования. Недоступно для использования.',
-		BOOKING_ID: 'КОД БРОНИРОВАНИЯ',
-		DOWNLOAD_AND_SHOW: 'Скачать и показать билет',
-		YOUR_TICKET: 'Ваш билет',
-		CONFIRMATION_NUMBER: 'Показать номер подтверждения',
-		UNLOCK_CODES_CTA: 'Посмотреть ID билета',
-		UNLOCK_TICKETS:
-			'Нажмите кнопку ниже, чтобы разблокировать свой уникальный регистрационный ID и зарегистрироваться на официальном сайте, чтобы закрепить за собой место.',
-		START_REGISTRATION: 'Получить доступ к вашему регистрационному ID',
-		SCAN_TICKETS: 'Отсканировать билеты',
-		CLAIM_TICKETS: 'Получить билеты',
-		DOWNLOAD_TICKETS: 'Скачать билет',
-		ACCESS_TRACKING_LINK: 'Ссылка для отслеживания доступа',
-		TRACKING_LINK: 'Ссылка для отслеживания',
-		ACCESS_DRIVER_AND_RIDE_DETAILS:
-			'Получить информацию о водителе и месте встречи можно здесь.',
-		DOWNLOAD_AND_SHOW_PARAGRAPH:
-			'Скачайте и предъявите эти билеты в месте проведения мероприятия.',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'Важно',
 			PARAGRAPH:
@@ -1400,40 +1360,12 @@ export const RU = {
 		},
 		EXCHANGE_TICKET_NOTE:
 			'Обменяйте этот ваучер в месте проведения мероприятия, чтобы получить физические билеты.',
-		BOOKING_DETAILS: 'Детали бронирования',
-		IMPORTANT_INSTRUCTIONS: 'Важные инструкции',
-		CANCELLATION_POLICY: 'Правила отмены',
-		NEED_HELP: 'Нужна помощь?',
-		VISIT_HELP_PAGE: 'Посетите нашу страницу помощи',
-		URGENT_CALLS: 'Срочные вопросы? Звоните нам 24 x 7',
-		SCAN_CODES: 'Сканирование кодов',
 		GRID: {
-			PURCHASED_BY: 'Кем приобретено:',
-			GUEST: 'Гости',
-			SEATS: 'Места',
-			EXPERIENCE_DATE: 'Дата мероприятия',
-			DURATION: 'Продолжительность',
-			TIME: 'Время',
-			START_TIME: 'Время начала',
 			CLOSING_TIME: 'Время закрытия',
-			OPENING_TIME: 'Время открытия',
-			VALID_UNTIL: 'Действителен до',
-			LOCATION_REACH_HERE: 'Местонахождение (как сюда добраться)',
-			PICKUP_LOCATION: 'Место подбора',
-			DIRECTIONS: 'Направления',
-			LOCAL_PARTNER_DETAILS: 'Информация о местных партнерах',
-			PARTNER_REF_NUMBER: 'Код партнера',
 		},
 		COMMON_HELP_NOTE:
 			'Примечание: если у вас возникли вопросы по этому мероприятию или по поводу вашего бронирования, посетите наш',
 		COMMON_HELP_CENTER: 'справочный центр.',
-		PENDING: {
-			EVENT_DETAILS: 'Подробности события',
-			STATUS_PENDING: 'Статус: в ожидании',
-			RESERVATION_UNDER_PROGRESS:
-				'Бронирование находится в процессе. Ваши билеты будут отправлены вам по электронной почте в ближайшее время.',
-			KINDLY_REFRESH: 'Обновите эту страницу, чтобы увидеть свои билеты.',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: 'Забронируйте время для вашего визита',
 			RESERVE_MESSAGE: {
@@ -1445,14 +1377,7 @@ export const RU = {
 			CHECK_SLOT_MESSAGE: 'чтобы проверить доступное время.',
 			CLICK_HERE: 'Нажмите здесь',
 		},
-		CANCEL_RESERVATION_PENDING: 'Ваше бронирование отменено',
-		TICKET_PAX_COUNT: 'Билет {0} из {1}',
-		PURCHASE_DATE: 'Дата покупки',
-		DISCLAIMER_HEADING: 'Отказ от ответственности',
 		PRICE: 'Цена',
-		DISCLAIMER_PARAGRAPH:
-			'Этот билет дает право одному человеку на посещение парка (парков) или мероприятия, указанного выше.  Он действителен только на указанную дату (даты).\n\t\tБилет без даты не гарантирует доступ в парк (парки) в случае, если в этот день парк переполнен.\n\t\tПосетитель обязуется соблюдать Правила пользования каждой зоны, размещенные у входа.\n\t\tПерепродажа билета без разрешения запрещена.\n\t\tКроме того, если не оговорено иное, билеты не должны предлагаться или использоваться в рекламных или промо-целях, например для проведения лотерей.\n\t\tБилет, не имеющий серийного номера Диснейленд Париж, считается недействительным.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Лицензии L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 и 4484, L-D-22-3405, 3420, 3421, 3422 и 3454 и L-R-25-2587 и 2588.',
-		SELECTED_OPTION: 'Выбранный вариант',
 	},
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: 'Просмотреть все {0}',
@@ -1615,8 +1540,6 @@ export const RU = {
 	USE_COUPON_CODE: 'Использовать код купона',
 	MINIMUM_10_OFF:
 		'Минимальная скидка 10 % при бронировании через приложение Headout',
-	SCAN_ME: 'Отсканируй меня',
-	BOOK_IN_APP: 'Забронировать в приложении',
 	APP_PAGE: {
 		CITY_LINE: 'Ваши билеты на мероприятие в {0} ждут вас',
 		DOWNLOAD_APP_TO_ACCESS_TICKETS:
@@ -1656,13 +1579,6 @@ export const RU = {
 		EIFFEl_TOWER: 'Эйфелева башня',
 		PARIS: 'Париж',
 	},
-	TOP_100: 'Топ-100',
-	ASIA: 'Азия',
-	AFRICA: 'Африка',
-	EUROPE: 'Европа',
-	NORTH_AMERICA: 'Северная Америка',
-	SOUTH_AMERICA: 'Южная Америка',
-	OCEANIA: 'Океания',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Откройте для себя все города мира',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Откройте для себя лучшие развлечения во всем мире',
@@ -1670,7 +1586,6 @@ export const RU = {
 	SELECTION_LABEL: 'Лучшие места в этой секции',
 	SELECTION_LABEL_SINGULAR: 'Лучшее место, доступное в этой секции',
 	CLICK_ON_SEATMAP: 'Нажмите ниже, чтобы посмотреть свои места',
-	TICKET: 'Билет',
 	SELECT_GUESTS: 'Выбрать гостей',
 	ROW: 'Ряд',
 	EXTERNAL_SEATMAP: {
@@ -1746,7 +1661,6 @@ export const RU = {
 			'Ваши кредиты надежно хранятся в кошельке Headout. Войдите, чтобы просмотреть баланс вашего кошелька.',
 	},
 	PAYABLE_PER_PERSON: 'Оплачивается с человека',
-	UPCOMING_DESTINATIONS: 'Предстоящие направления',
 	NEW_SELECT_PAGE: {
 		SELECT_OPTIONS: 'Ваши варианты',
 		READ_MORE: 'Читать далее',
@@ -1920,8 +1834,6 @@ export const RU = {
 		SUB_HEADING_REMAINING:
 			'Добавьте имена каждого гостя для беспрепятственного доступа.',
 	},
-	RE_SEE_GO_WE: 'Вы точно хотите нас покинуть?',
-	SAD_TO_SEE: 'Нам очень жаль, что вы уходите!',
 	ACCOUNT_DELETE_TEXT_1:
 		'Удалив ваш аккаунт вы теряете свою историю бронирования, сохраненные данные, бонусы с Headout и другие преимущества. Если вы удалите аккаунт, его нельзя будет восстановить, но вы всегда можете создать новый.',
 	ACCOUNT_DELETE_TEXT_2:
@@ -1956,38 +1868,28 @@ export const RU = {
 		FROM_DESTINATION: 'Однодневные экскурсии из {0}',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: управлять страницей бронирования',
+
+	MANAGE_MY_BOOKING: {
+		RELOAD: 'Перезагрузить',
+		CHAT_WITH_US: 'Чат с нами',
+	},
+
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} сохранено',
 		SUFFIX: '{0}% скидки!',
 	},
 	USER_CURRENCY_PAYABLE: 'Ваша сумма оплаты: {0}',
-	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Рекомендации от экспертов',
-	PLAN_YOUR_TRIP: 'Планируйте путешествие',
-	YOUR_TRAVEL_GUIDE_FOR_CITY: '{0} - ваш путеводитель по городу',
-	TYPE_SOMETHING: 'Печатать...',
 	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY:
 		'Электронное письмо было отправлено успешно',
 	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' подписаться на рассылку: ',
 	ENTER_A_VALID_EMAIL_ID: 'Добавьте действительный адрес электронной почты',
-	SIGN_UP_FOR_THE_LATEST:
-		'{0} - зарегистрируйтесь для самых новых путеводителей ',
 	GET_A_FREE_CITY_GUIDE:
 		'Получите БЕСПЛАТНЫЙ путеводитель по городу, составленный на основе более 11 тыс. статей',
-	TRAVEL_TIPS_TO_YOUR_INBOX:
-		'{0} - советы путешественникам, блоги и маршруты придут вам прямо на почту.',
-	HANDPICKED_ITINERARIES: 'Тщательно подобранные маршруты',
-	MOST_LOVED_ITINERARIES: 'Самые любимые маршруты наших гостей',
 	DAY_PLAN: 'ПЛАН НА ДЕНЬ',
-	CITY_IN_FOCUS: '{0} для вас',
 	SAVE_AT_LEAST_10: 'Экономьте минимум 10%',
 	TOP_OFFERS: 'Лучшие предложения',
 	GUARANTEED_SAVINGS: 'Гарантированная экономия',
-	TOP_OFFERS_TODAY: 'Лучшие предложения сегодня',
-	DEAL_OR_NO_DEAL: 'Сделка или нет?',
-	EXPLORE_CITY_LIKE_LOCAL: '{0} - исследуйте город как местный',
 	TIPS_TRICKS_AND_MORE: 'Советы и многое другое',
-	BEST_SEATS: 'Лучшие соседние места, доступные в этой секции',
-	DETAILED_DUBAI_ITINERARY: '{0} - подробные маршруты',
 	FEEDBACK: {
 		OR: 'ИЛИ',
 		PLEASE_ENTER_NAME: 'Введите ваше полное имя',
@@ -2013,8 +1915,6 @@ export const RU = {
 		BOOKING_ID: 'Идентификатор бронирования Headout',
 		EMAIL_ID: 'Идентификатор электронной почты',
 	},
-	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} с новой стороны: путеводитель',
-
 	// POI Additional Info Banner
 	CLOSED_ON: 'Закрыто',
 	FREE_ENTRY_ON: 'Бесплатный вход',
@@ -3128,7 +3028,6 @@ export const RU = {
 		},
 	},
 
-	BETWEEN: 'Между',
 	CANCEL_FREE_TILL_START: 'Отмените бесплатно до самого начала мероприятия',
 	CANCEL_FREE_UNTIL: 'Отмените бесплатно до',
 	CANCEL_FREE: 'Отмените бесплатно',
@@ -3193,8 +3092,6 @@ export const RU = {
 	SCHEDULE_PAYMENT_FAILED: 'Запланированная оплата не прошла',
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Не беспокойтесь, вы можете избежать отмены бронирования, оплатив до <span class="emphasis">{0}, {1}</span> по местному времени.',
-	BEST_KEPT_SECRETS: 'Самые сокровенные тайны...',
-	BUCKET_LIST_EXPERIENCES: 'Впечатления из списка самого интересного',
 	COMBOS_EQUAL_PAX_ERROR:
 		'Пожалуйста, выберите одинаковое количество гостей в обоих вариантах',
 	CONTINUE_BOOKING: 'Продолжить бронирование',
@@ -3204,7 +3101,6 @@ export const RU = {
 		INVALID_PAYMENT_METHOD:
 			'Этот способ оплаты не подходит для данного предложения. Попробуйте с картой Visa или уберите купон чтобы продолжить.',
 	},
-	DO_MORE_SAVE_MORE: 'Чем больше путешествуете, тем больше экономите',
 	DROPS: {
 		CTA_BUTTON_MOBILE: 'Скачать приложение',
 		EXIT_INTENT: {
@@ -3259,7 +3155,6 @@ export const RU = {
 		SUBHEADING:
 			'{0} лучшее для вас со скидкой до {1} . Новые поступления каждый день, только в приложении Headout',
 	},
-	EAT_LIKE_NO_ONE_WATCHING: 'Ешьте как будто никто не смотрит',
 	FREE_GT_VARIANT_INFO_HEADING: 'Почему эта бесплатная экскурсия особенная:',
 	I_WILL_STAY: 'Я останусь',
 	LAST_UPDATED: 'Последнее обновление',

@@ -8,7 +8,6 @@ import React, {
 import { connect } from 'react-redux';
 import { useRouter, withRouter } from 'next/router';
 
-import type { TLanguageCode } from '@headout/aqua';
 import { Button } from '@headout/eevee';
 import { HorizontalProductCardMweb } from '@headout/espeon/components/HorizontalProductCard/HorizontalProductCardMweb';
 import { css } from '@headout/pixie/css';
@@ -51,7 +50,7 @@ interface Props {
 		displayName: string;
 		timeZone: string;
 	};
-	lang: TLanguageCode;
+	lang: string;
 	hsid: any;
 	currentCityCode: string;
 	currenciesMap: Record<string, TCurrency>;
@@ -266,7 +265,7 @@ const CollectionProductCardComponent = (props: Props) => {
 	return (
 		<HorizontalProductCardMweb
 			isDesktop={isDesktop}
-			lang={lang as TLanguageCode}
+			lang={lang}
 			tour={productCardInfo}
 			productUrl={clickUrl}
 			currenciesMap={currenciesMap}

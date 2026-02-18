@@ -4,13 +4,13 @@ import { useDispatch } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import { getDefaultPaxType } from 'Utils/bookingFlowUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const PaxSelectorWrapper = styled.div<{
@@ -74,16 +74,14 @@ const PaxWrapper = styled.div<{
 
 	border: ${props =>
 		(props as any).isActive
-			? `1px solid ${COLORS.BRAND_COLORS.PURPS}`
-			: `1px solid ${COLORS.GRAY.G6}`};
+			? `1px solid ${colors.PURPS}`
+			: `1px solid ${colors.GREY_DS.G6}`};
 	border-radius: 0.25rem;
 	cursor: pointer;
 	border-radius: 0.25rem;
 	cursor: pointer;
 	background-color: ${props =>
-		(props as any).isActive
-			? COLORS.PURPS_LEVEL[10]
-			: COLORS.BRAND_COLORS.WHITE};
+		(props as any).isActive ? colors.PURPS_LEVEL[10] : colors.WHITE};
 	position: relative;
 	${({ isInCalendar, isDesktop }) =>
 		isInCalendar &&

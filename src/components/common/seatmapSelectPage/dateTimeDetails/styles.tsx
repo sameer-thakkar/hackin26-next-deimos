@@ -2,8 +2,8 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const DateTimeWrapper = styled.div<{
@@ -24,11 +24,11 @@ export const DateTimeWrapper = styled.div<{
 				: TYPE_LABELS.UI_LABEL_REGULAR,
 		)}
 	color: ${({ openDateTimeDrawerOnClick }) =>
-		openDateTimeDrawerOnClick ? COLORS.GRAY.G3 : COLORS.GRAY.G4};
+		openDateTimeDrawerOnClick ? colors.GREY_DS.G3 : colors.GREY_DS.G4};
 	.date-time-separator {
 		margin: 0 0.375rem;
 		color: ${({ openDateTimeDrawerOnClick }) =>
-			openDateTimeDrawerOnClick ? COLORS.GRAY.G3 : COLORS.GRAY.G4};
+			openDateTimeDrawerOnClick ? colors.GREY_DS.G3 : colors.GREY_DS.G4};
 	}
 	span {
 		display: flex;

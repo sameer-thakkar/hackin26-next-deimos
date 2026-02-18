@@ -2,7 +2,6 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
@@ -49,7 +48,7 @@ export const FilterSelectorList = styled.div`
 	hr {
 		border: none;
 		height: 0.0625rem;
-		background-color: ${COLORS.GRAY.G6};
+		background-color: ${colors.GREY_DS.G6};
 		@media (max-width: 768px) {
 			display: none;
 		}
@@ -69,11 +68,11 @@ export const FilterSelectorListItem = styled.div<{
 	gap: 16px;
 	padding: 0.75rem 0.5rem;
 	background-color: ${({ selected }) => {
-		if (selected) return COLORS.PURPS_LEVEL[10];
-		return COLORS.BRAND_COLORS.WHITE;
+		if (selected) return colors.PURPS_LEVEL[10];
+		return colors.WHITE;
 	}};
 	${({ showBorder }) =>
-		showBorder && `border-top: 1px solid ${COLORS.GRAY.G6}`};
+		showBorder && `border-top: 1px solid ${colors.GREY_DS.G6}`};
 	${({ selected }) =>
 		selected &&
 		`
@@ -97,12 +96,12 @@ export const FilterSelectorListItem = styled.div<{
 		border-radius: 0.375rem;
 		border: ${({ selected }) =>
 			selected
-				? `1px solid ${COLORS.BRAND_COLORS.PURPS}`
-				: `1px solid ${COLORS.GRAY.G6}`};
+				? `1px solid ${colors.PURPS}`
+				: `1px solid ${colors.GREY_DS.G6}`};
 		background-color: ${({ selected, unavailable }) => {
-			if (selected) return COLORS.PURPS_LEVEL[10];
-			else if (unavailable) return COLORS.GRAY.G8;
-			return COLORS.BRAND_COLORS.WHITE;
+			if (selected) return colors.PURPS_LEVEL[10];
+			else if (unavailable) return colors.GREY_DS.G8;
+			return colors.WHITE;
 		}};
 		transform: scale(1);
 		&:active {
@@ -116,7 +115,7 @@ export const FilterSelectorListItem = styled.div<{
         cursor: pointer;
         &:hover {
             border-radius: 0.25rem;
-            background-color: ${COLORS.GRAY.G8};
+            background-color: ${colors.GREY_DS.G8};
 		}
 	`}
 	.left-group,
@@ -130,9 +129,9 @@ export const FilterSelectorListItem = styled.div<{
 		.filter-name {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 			color: ${({ selected, unavailable }) => {
-				if (selected) return COLORS.BRAND_COLORS.PURPS;
-				if (unavailable) return COLORS.GRAY.G4;
-				return COLORS.GRAY.G2;
+				if (selected) return colors.PURPS;
+				if (unavailable) return colors.GREY_DS.G4;
+				return colors.GREY_DS.G2;
 			}};
 		}
 		.closest-availability {
@@ -154,12 +153,12 @@ export const FilterSelectorListItem = styled.div<{
 		gap: 0.25rem;
 		.sold-out {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-			color: ${COLORS.GRAY.G4};
+			color: ${colors.GREY_DS.G4};
 		}
 		.scratch-price {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 			color: ${({ selected }) =>
-				selected ? COLORS.TEXT.PURPS_3 : COLORS.GRAY.G4};
+				selected ? colors.PURPS_DARK : colors.GREY_DS.G4};
 			.scratch {
 				text-decoration: line-through;
 			}
@@ -177,18 +176,16 @@ export const FilterSelectorListItem = styled.div<{
 				border-radius: 0.125rem;
 				padding: 0 0.25rem 0.125rem;
 				color: ${({ selected }) =>
-					selected ? COLORS.TEXT.PURPS_3 : COLORS.BRAND_COLORS.WHITE};
+					selected ? colors.PURPS_DARK : colors.WHITE};
 				background-color: ${({ selected }) =>
-					selected
-						? COLORS.BRAND_COLORS.WHITE
-						: COLORS.TEXT.OKAY_GREEN_3};
+					selected ? colors.WHITE : colors.GREEN_3};
 			}
 			.price {
 				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 				color: ${({ selected, unavailable }) => {
-					if (selected) return COLORS.BRAND_COLORS.PURPS;
-					if (unavailable) return COLORS.GRAY.G4;
-					return COLORS.GRAY.G2;
+					if (selected) return colors.PURPS;
+					if (unavailable) return colors.GREY_DS.G4;
+					return colors.GREY_DS.G2;
 				}};
 				@media (max-width: 768px) {
 					${getFontDetailsByLabel(
@@ -206,18 +203,18 @@ export const SingleFilter = styled.div`
 	gap: 0.375rem;
 	padding: 1rem 1.25rem;
 	flex-direction: column;
-	background-color: ${COLORS.BACKGROUND.FADED_PALE};
+	background-color: ${colors.FADED_PALE};
 	border-radius: 12px;
 
 	@media (max-width: 768px) {
 		padding: 1rem;
 	}
 	.label {
-		color: ${COLORS.TEXT.PEACHY_ORANGE_3};
+		color: ${colors.PEACHY_ORANGE};
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)}
 	}
 	.filter-name {
-		color: ${COLORS.TEXT.PEACHY_ORANGE_3};
+		color: ${colors.PEACHY_ORANGE};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
 	}
 `;

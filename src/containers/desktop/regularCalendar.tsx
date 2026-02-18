@@ -5,7 +5,6 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button, Text } from '@headout/eevee';
-import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
 import DateBig from 'Containers/common/dateBig';
@@ -284,7 +283,7 @@ const TimeSlotWrapper = styled.div<{
 		${({ delayAnimation }) => (delayAnimation ? '300ms' : '')} forwards;
 	width: 30.25rem;
 	flex-grow: 1;
-	border-left: 0.0625rem ${COLORS.GRAY.G6} solid;
+	border-left: 0.0625rem ${colors.GREY_DS.G6} solid;
 	padding: 1rem
 		${({ isMultiTimeSlot }) => (isMultiTimeSlot ? '3.125rem' : '4.25rem')}
 		1rem 1.5rem;
@@ -297,7 +296,7 @@ const TimeSlotWrapper = styled.div<{
 		padding: 1rem 2rem;
 	`};
 	.date {
-		color: ${COLORS.GRAY.G3};
+		color: ${colors.GREY_DS.G3};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
 	}
 	.heading {

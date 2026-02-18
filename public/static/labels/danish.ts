@@ -1,20 +1,11 @@
-import { DA as DA_AQUA } from '@headout/aqua/src/constants/labels/danish';
-
 export const DA = {
-	...DA_AQUA,
 	OR: 'or',
 	AT: 'at',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'De mest populære oplevelser i {0}',
 	},
 	OFF_PERCENT: '{0}% rabat',
-	CITY_PAGE_TOP_EXP: 'De mest populære oplevelser',
 	CITY_PAGE_TOP_ATTR: 'De vigtigste seværdigheder',
-	TOP_TRENDING_THINGS_TO_DO: 'Top {0} trending ting at lave',
-	ONE_EXP_TO_EXPLORE: '{0} oplevelse at udforske',
-	TOTAL_EXPS_TO_EXPLORE: '{0} oplevelser at udforske',
-	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} måder at forelske sig i {1} på',
-	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY: '{0} måde at blive forelsket i {1} på',
 	CTP_CFP_RECENTLY_CHECKED: 'Du tjekkede for nylig dette ud',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headouts bedste anbefalinger',
@@ -48,16 +39,12 @@ export const DA = {
 		},
 	},
 	CT_HEADER: 'De mest populære byer',
-	BBC_SAVE_DISCOUNT: 'Du sparer {0} %',
 	BBC_CTA_SELECT_DATE: 'Vælg en dato',
-	BBC_CTA_PICK_DATE: 'Vælg en dato',
-	BBC_BEST_PRICE: 'Garanti for bedste pris',
 	BBC_CASHBACK_INFO:
 		'Du får {0} cashback, når du booker denne oplevelse. Din cashback vil automatisk blive indsat på din Headout-konto og kan bruges til enhver fremtidig booking med Headout.',
-	BBC_LOGIN_INFO:
-		'Tilmeld dig for at få {0} cashback som Headout-points. Brug dem til at spare penge på din næste oplevelse. Gyldige for altid.',
 	LAST_ENTRY: 'sidste adgang',
 	CLOSED: 'Lukket',
+	CLOSE: 'Luk',
 	OPERATING_HOURS: 'Åbningstid',
 	SELECT_SCHEDULE: 'Vælg tidsplan',
 	PRODUCT_CARD: {
@@ -158,8 +145,6 @@ export const DA = {
 		'Chat direkte med vores lokale eksperter døgnet rundt, eller se vores ofte stillede spørgsmål',
 	PBTI_DESC_4:
 		'Download appen, og få tilbud, der kun findes i appen, lige ved hånden',
-	YES: 'Ja',
-	NO: 'Nej',
 	PPMI_MISSING_ANY_INFO: 'Brug for andre oplysninger?',
 	PPMO_LET_US_KNOW: 'Fortæl os, hvad der mangler, via',
 	PPMI_CHAT: 'Chat',
@@ -499,7 +484,6 @@ export const DA = {
 	CP_YOU_PAY: 'Du betaler {0}',
 	CP_RECEIVE_CASHBACK: 'Du vil modtage {0} cashback',
 	CP_BILLABLE: {
-		CURRENCY: 'Dit kort vil blive debiteret i {0}',
 		DESCRIPTION:
 			'Du betaler med {0}, og det samlede beløb er {1}. Det beløb, du betaler, kan variere lidt alt efter din banks valutakurser.',
 		YOU_PAY: 'Du betaler {0}',
@@ -756,13 +740,12 @@ export const DA = {
 	CREATORS_AND_INFLUENCERS: 'Content creators og influencere',
 	CMN_GO_HOME: 'Gå til start',
 	CMN_HEADOUT: 'Headout',
-	CMN_ABOUT_US: 'Om os',
 	CMN_SIGN_IN: 'Log ind',
 	CMN_DOWNLOAD_APP: 'Download app',
-	CMN_BACK: 'TILBAGE',
 	CMN_AWESOME: 'Fantastisk!',
 	CMN_NOTIFY_YOU: 'Vi giver dig besked.',
 	CMN_SEE_ALL: 'Se alle',
+	SEE_ALL: 'Se alle',
 	CMN_EDIT: 'REDIGER',
 	CMN_PROMO_CODE: 'Kampagnekode',
 	CMN_HEADOUT_DISCOUNT: 'Headout-rabat',
@@ -772,8 +755,6 @@ export const DA = {
 	CMN_NEW: 'Nyhed',
 	CMN_UNAVAILABLE: 'Ikke tilgængelig',
 	FROM: 'fra',
-	CMN_SAVE_UPTO_PERCENT: 'Spar op til {0} %',
-	CMN_NOTE: 'BEMÆRK:',
 	CMN_NEXT: 'NÆSTE',
 	CMN_SELECT: 'VÆLG',
 	CMN_SOLD_OUT: 'UDSOLGT',
@@ -793,7 +774,6 @@ export const DA = {
 		facebookMessenger: 'Facebook Messenger',
 		whatsapp: 'WhatsApp',
 	},
-	HELP: 'Hjælp',
 	PRODUCT_META_DESCRIPTION:
 		'Book dine billetter til {0} i {1} nu! De bedste priser og rabatter til {0}. Find flere oplysninger, tidspunkter, anmeldelser og billeder her.',
 	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'De bedste ting at lave på Headout',
@@ -829,7 +809,6 @@ export const DA = {
 		INPUT_PLACEHOLDER: 'Din e-mail',
 	},
 	LANGUAGE: 'Sprog',
-	CURRENCY: 'Valuta',
 	POPULAR_CURRENCIES: 'Populære valutaer',
 	MORE_CURRENCIES: 'Flere valutaer',
 	SELECT_LANGUAGE: 'Vælg sprog',
@@ -1356,26 +1335,8 @@ export const DA = {
 	PLEASE_SELECT_DATE: 'Vælg en dato for at fortsætte',
 	DISCOUNTED_SEATS_AVAILABLE: 'Datoer med særtilbud',
 	VOUCHER: {
-		CHECK_IN: 'Indgang',
 		DUMMY_CALLOUT_COPY:
 			'Denne billet er kun til interne testformål. Ikke til almindelig brug.',
-		BOOKING_ID: 'BOOKING-ID',
-		DOWNLOAD_AND_SHOW: 'Download og vis billet',
-		YOUR_TICKET: 'Din billet',
-		CONFIRMATION_NUMBER: 'Vis bekræftelsesnummer',
-		UNLOCK_CODES_CTA: 'Se billet-ID',
-		UNLOCK_TICKETS:
-			'Klik på knappen nedenfor for at låse dit unikke registrerings-ID op og tilmelde dig på den officielle hjemmeside for at sikre din plads.',
-		START_REGISTRATION: 'Få adgang til dit registrerings-ID',
-		SCAN_TICKETS: 'Scan billetter',
-		CLAIM_TICKETS: 'Indløs billetter',
-		DOWNLOAD_TICKETS: 'Download billet',
-		ACCESS_TRACKING_LINK: 'Adgang til sporingslink',
-		TRACKING_LINK: 'Sporingslink',
-		ACCESS_DRIVER_AND_RIDE_DETAILS:
-			'Få adgang til oplysninger om chauffør og mødested her.',
-		DOWNLOAD_AND_SHOW_PARAGRAPH:
-			'Download og vis disse billetter på stedet.',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'Vigtigt',
 			PARAGRAPH:
@@ -1383,41 +1344,12 @@ export const DA = {
 		},
 		EXCHANGE_TICKET_NOTE:
 			'Indløs denne voucher på stedet for at få de fysiske billetter.',
-		BOOKING_DETAILS: 'Detaljer om booking',
-		IMPORTANT_INSTRUCTIONS: 'Vigtige instruktioner',
-		CANCELLATION_POLICY: 'Afbestillingsregler',
-		NEED_HELP: 'Har du brug for hjælp?',
-		VISIT_HELP_PAGE: 'Besøg vores hjælpeside',
-		URGENT_CALLS: 'Problemer, der haster? Ring til os døgnet rundt',
-		SCAN_CODES: 'Scan koder',
 		GRID: {
-			PURCHASED_BY: 'Købt af',
-			GUEST: 'Gæster',
-			SEATS: 'Pladser',
-			EXPERIENCE_DATE: 'Oplevelsens dato',
-			DURATION: 'Varighed',
-			TIME: 'Klokkeslæt',
-			START_TIME: 'Starttidspunkt',
 			CLOSING_TIME: 'Lukketid',
-			OPENING_TIME: 'Åbningstid',
-			VALID_UNTIL: 'Gyldig indtil',
-			LOCATION_REACH_HERE: 'Placering (rutevejledning)',
-			PICKUP_LOCATION: 'Afhentningssted',
-			DIRECTIONS: 'Rutevejledning',
-			LOCAL_PARTNER_DETAILS: 'Oplysninger om lokal partner',
-			PARTNER_REF_NUMBER: 'Partnerens referencenummer',
 		},
 		COMMON_HELP_NOTE:
 			'Bemærk: Hvis du har spørgsmål til denne aktivitet eller vedrørende din reservation, kan du besøge vores',
 		COMMON_HELP_CENTER: 'hjælpecenter.',
-		PENDING: {
-			EVENT_DETAILS: 'Detaljer om eventen',
-			STATUS_PENDING: 'Status: Afventer',
-			RESERVATION_UNDER_PROGRESS:
-				'Reservationen er under behandling. Dine billetter vil snart blive sendt til dig via e-mail.',
-			KINDLY_REFRESH:
-				'Opdater venligst denne side på et tidspunkt for at se dine billetter.',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: 'Book en tid til dit besøg',
 			RESERVE_MESSAGE: {
@@ -1428,14 +1360,7 @@ export const DA = {
 			CHECK_SLOT_MESSAGE: 'for at tjekke de ledige tidspunkter.',
 			CLICK_HERE: 'Klik her',
 		},
-		CANCEL_RESERVATION_PENDING: 'Din reservation er blevet annulleret',
-		TICKET_PAX_COUNT: 'Billet {0} af {1}',
-		PURCHASE_DATE: 'Købsdato',
-		DISCLAIMER_HEADING: 'Ansvarsfraskrivelse',
 		PRICE: 'Pris',
-		DISCLAIMER_PARAGRAPH:
-			'Denne billet giver én person adgang til den/de park(er) eller den event, der er angivet ovenfor.  Den er kun gyldig på den/de angivne dato(er).\n\t\tEn udateret billet garanterer ikke adgang til parken/parkerne i tilfælde af, at parken/parkerne er overfyldt den pågældende dag.\n\t\tPersonen påtager sig ansvaret for at overholde forretningsordenen for hver zone, der er angivet ved indgangen.\n\t\tDet er forbudt at videresælge billetten uden tilladelse.\n\t\tMedmindre andet er aftalt, må billetterne desuden ikke udbydes eller anvendes til reklame- eller salgsfremmende formål, f.eks. i et lotteri.\n\t\tEn billet, der ikke har noget serienummer fra Disneyland® Paris, er ugyldig.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licenserne L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 og 4484, L-D-22-3405, 3420, 3421, 3422 og 3454 og L-R-25-2587 og 2588.',
-		SELECTED_OPTION: 'Valgt mulighed',
 	},
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: 'Se alle {0}',
@@ -1595,8 +1520,6 @@ export const DA = {
 	},
 	USE_COUPON_CODE: 'Anvend kuponkode',
 	MINIMUM_10_OFF: 'Mindst 10 % rabat, når du booker via Headout-appen',
-	SCAN_ME: 'Scan mig',
-	BOOK_IN_APP: 'Book i appen',
 	APP_PAGE: {
 		CITY_LINE: 'Dine oplevelsesbilletter til {0} venter på dig',
 		DOWNLOAD_APP_TO_ACCESS_TICKETS:
@@ -1634,13 +1557,6 @@ export const DA = {
 		EIFFEl_TOWER: 'Eiffeltårnet',
 		PARIS: 'Paris',
 	},
-	TOP_100: 'Top 100',
-	ASIA: 'Asien',
-	AFRICA: 'Afrika',
-	EUROPE: 'Europa',
-	NORTH_AMERICA: 'Nordamerika',
-	SOUTH_AMERICA: 'Sydamerika',
-	OCEANIA: 'Oceanien',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Undersøg alle byer i hele verden',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Undersøg de mest populære ting at lave over hele verden',
@@ -1648,7 +1564,6 @@ export const DA = {
 	SELECTION_LABEL: 'De bedste pladser ved siden af hinanden i denne sektion',
 	SELECTION_LABEL_SINGULAR: 'Den bedste plads i denne sektion',
 	CLICK_ON_SEATMAP: 'Tryk nedenfor for at se dine pladser',
-	TICKET: 'Billet',
 	SELECT_GUESTS: 'Vælg gæster',
 	ROW: 'Række',
 	EXTERNAL_SEATMAP: {
@@ -1726,7 +1641,6 @@ export const DA = {
 			'Dine points opbevares sikkert i din Headout-wallet. Log ind for at se din wallets saldo.',
 	},
 	PAYABLE_PER_PERSON: 'Betales pr. person',
-	UPCOMING_DESTINATIONS: 'Kommende destinationer',
 	NEW_SELECT_PAGE: {
 		SELECT_OPTIONS: 'Dine muligheder',
 		READ_MORE: 'Læs mere',
@@ -1898,8 +1812,6 @@ export const DA = {
 		SUB_HEADING_REMAINING:
 			'Tilføj hver enkelt gæsts oplysninger for at gøre adgangsprocessen nemmere.',
 	},
-	RE_SEE_GO_WE: 'Er du sikker på, at du vil forlade os?',
-	SAD_TO_SEE: 'Det er vi kede af!',
 	ACCOUNT_DELETE_TEXT_1:
 		'• Når du sletter din konto, mister du din bookinghistorik, gemte oplysninger, Headout-points og alle andre fordele. Når de er slettet, kan de ikke gendannes, men du kan altid oprette en ny konto.',
 	ACCOUNT_DELETE_TEXT_2:
@@ -1935,36 +1847,27 @@ export const DA = {
 		NEAR_BY_DESTINATIONS_TITLE: 'Udforsk flere destinationer fra {0}',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: Administrer siden med booking',
+
+	MANAGE_MY_BOOKING: {
+		RELOAD: 'Genindlæs',
+		CHAT_WITH_US: 'Chat med os',
+	},
+
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} gemt',
 		SUFFIX: '{0} % rabat anvendt!',
 	},
 	USER_CURRENCY_PAYABLE: 'Du betaler {0}.',
-	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Stjæl anbefalinger fra eksperter',
-	PLAN_YOUR_TRIP: 'Planlæg din rejse',
-	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Din rejseguide til {0}',
-	TYPE_SOMETHING: 'Skriv noget ...',
 	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY: 'E-mail er blevet sendt',
 	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' tilmelding til nyhedsbrevet: ',
 	ENTER_A_VALID_EMAIL_ID: 'Indtast et gyldigt e-mail-ID',
-	SIGN_UP_FOR_THE_LATEST: 'Tilmeld dig de seneste {0} rejseguider',
 	GET_A_FREE_CITY_GUIDE:
 		'Få en GRATIS byguide sammensat af mere end 11.000 artikler',
-	TRAVEL_TIPS_TO_YOUR_INBOX:
-		'Rejsetips, blogs og rejseplaner til {0} leveret direkte til din indbakke.',
-	HANDPICKED_ITINERARIES: 'Håndplukkede rejseplaner',
-	MOST_LOVED_ITINERARIES: 'Vores gæsters mest elskede rejseplaner',
 	DAY_PLAN: 'DAGSPLAN',
-	CITY_IN_FOCUS: '{0} i fokus',
 	SAVE_AT_LEAST_10: 'Spar mindst 10 %',
 	TOP_OFFERS: 'Toptilbud',
 	GUARANTEED_SAVINGS: 'Garanterede besparelser',
-	TOP_OFFERS_TODAY: 'De bedste tilbud i dag',
-	DEAL_OR_NO_DEAL: 'Tilbud eller ej?',
-	EXPLORE_CITY_LIKE_LOCAL: 'Udforsk {0} som en lokal',
 	TIPS_TRICKS_AND_MORE: 'Tips og tricks',
-	BEST_SEATS: 'De bedste pladser ved siden af hinanden i denne sektion',
-	DETAILED_DUBAI_ITINERARY: 'Detaljeret {0} rejseplan',
 	FEEDBACK: {
 		OR: 'ELLER',
 		PLEASE_ENTER_NAME: 'Indtast venligst dit fulde navn',
@@ -1987,8 +1890,6 @@ export const DA = {
 		PLEASE_ENTER_FEEDBACK:
 			'Indtast venligst din feedback med mindst 30 tegn.',
 	},
-	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} udpakket: Rejseguide',
-
 	// POI Additional Info Banner
 	CLOSED_ON: 'Lukket den',
 	FREE_ENTRY_ON: 'Gratis adgang på',

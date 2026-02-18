@@ -3,9 +3,10 @@ import React from 'react';
 import styled from 'styled-components';
 
 import { Link } from '@headout/eevee';
-import { COLORS } from '@headout/fresh-aer';
 
 import { getBaseUrl } from 'Utils/urlUtils';
+
+import colors from 'Static/typography/colors';
 
 export type Section = {
 	title: string;
@@ -55,7 +56,7 @@ export const StyledTermsList = styled.ol`
 	counter-reset: item;
 
 	a {
-		color: ${COLORS.TEXT.BEACH};
+		color: ${colors.TEXT_BEACH};
 	}
 
 	& > li {

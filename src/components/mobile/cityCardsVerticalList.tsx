@@ -4,7 +4,7 @@ import Link from 'next/link';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';

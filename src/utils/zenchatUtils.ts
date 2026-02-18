@@ -1,7 +1,7 @@
 import {
 	openZendeskChatWidget as openZendeskChatWidgetAqua,
 	ZendeskApi,
-} from '@headout/aqua';
+} from '@headout/aqua'; // TODO: Remove this dependency
 
 declare global {
 	interface Window {

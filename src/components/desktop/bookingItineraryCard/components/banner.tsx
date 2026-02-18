@@ -5,7 +5,6 @@ import Image from 'next/image';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
@@ -69,7 +68,7 @@ const TextualBannerHeader = styled.h2`
 	font-size: 1.125rem;
 	line-height: 1.33;
 	letter-spacing: unset;
-	color: ${COLORS.GRAY.G1};
+	color: ${colors.GREY['22']};
 	${getRemValuesForStyling({
 		'padding-left': 20,
 		'padding-right': 20,

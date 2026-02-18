@@ -2,7 +2,6 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
 import Price from 'Components/common/price';
@@ -12,6 +11,7 @@ import { DiscountTagOpener } from 'Assets/svg/discountTagOpener';
 
 import { strings } from 'Constants/strings';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const PricingSection = styled.div<{
@@ -36,7 +36,7 @@ export const PricingSection = styled.div<{
 			.from {
 				margin-right: 0.125rem;
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-				color: ${COLORS.GRAY.G4};
+				color: ${colors.GREY_DS.G4};
 				text-decoration: line-through;
 				position: relative !important;
 			}
@@ -51,7 +51,7 @@ export const PricingSection = styled.div<{
 
 		.final {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-			color: ${COLORS.GRAY.G2};
+			color: ${colors.GREY_DS.G2};
 		}
 	}
 	.discount-wrapper {
@@ -74,17 +74,17 @@ export const PricingSection = styled.div<{
 		.price {
 			.scratch-price .original, 
 			.final {
-					color: ${COLORS.GRAY.G4} !important;
+					color: ${colors.GREY_DS.G4} !important;
 				}
 		}
 		.discount-wrapper { 
 			svg {
 				path {
-					fill: ${COLORS.GRAY.G4A};
+					fill: ${colors.GREY_DS.G4a};
 				}
 			}
 			${SavedTag} {
-				background-color: ${COLORS.GRAY.G4A};
+				background-color: ${colors.GREY_DS.G4a};
 			}
 		}
 	`}

@@ -34,7 +34,6 @@ const withBundleAnalyzer = bundleAnalyser({
 const withTM = moduleTranspiler([
 	'@headout/aer',
 	'@headout/aqua',
-	'@headout/fresh-aer',
 	'@headout/eevee',
 	'@headout/espeon',
 	'react-native-shadow-2',

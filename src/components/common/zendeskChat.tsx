@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { initializeZenchat, ZendeskApi } from '@headout/aqua';
+import { initializeZenchat, ZendeskApi } from '@headout/aqua'; // TODO: Remove this dependency
 
 import PlatformUtils from 'Utils/platformUtils';
 import { getDomainConfig } from 'Utils/stateUtils';

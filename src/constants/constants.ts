@@ -191,12 +191,10 @@ export const PAGE_TYPE = {
 	COMPANY_DETAILS: 'Company Detail Page',
 	APP_SHOWCASE: 'App Showcase Page',
 	EMBED_CREATE: 'Embed Create Page',
-	HELP: 'Help Page',
 	BOOKING: 'Booking Page',
 	SELECT: 'Select Page',
 	TOURS: 'Tours Page',
 	CHECKOUT: 'Checkout Page',
-	ORDER_CONFIRMATION: 'Bookings Confirmation Page',
 	REFERRAL: 'Referral Page',
 	SCHOLARSHIP: 'Scholarship Page',
 	ERROR: 'Error Page',
@@ -204,10 +202,7 @@ export const PAGE_TYPE = {
 	PLACES_TO_VISIT: 'Places to visit Page',
 	SEATS: 'Seats Page',
 	STUDENT_GRADUATE_DISCOUNT: 'Student & Graduate Discount Page',
-	VOUCHER: 'Vouchers',
-	MANAGE_BOOKING: 'Manage Booking',
 	COMBO_UPSELL: 'Combo Upsell',
-	APP_PUSH_PAGE: 'App Download Nudge Page',
 	RECOMMENDATIONS: 'Recommendations Page',
 	PAYMENT_RETRY: 'Payment Retry Page',
 	PAYMENT: 'Payment Page',
@@ -1087,8 +1082,6 @@ export const DESCRIPTORS = {
 };
 
 export const PROFILE_PAGE_TAB = {
-	BOOKING: 'booking',
-	CREDITS: 'credits',
 	ABOUT_HEADOUT: 'about',
 	PRICE_MARKUP: 'markup',
 	SIGN_OUT: 'sign-out',
@@ -2390,37 +2383,6 @@ export const CONFIRMATION_PAGE_EXPERIMENT_CITY_CODES = [
 	'LISBON',
 ];
 
-const COMBO_UPSELL_TGID_TID_MAP: { [key: string]: string | string[] } = {
-	'3437': '5310',
-	'1866': '2638',
-	'6732': '17521',
-	'5730': '10294',
-	'9651': '17458',
-	'8541': '15250',
-	'6235': '11325',
-	'7563': '13770',
-	'12045': ['23110', '46004'],
-	'14126': '26842',
-	'17655': '33676',
-	'3394': '5251',
-};
-
-const COMBO_UPSELL_NON_FEE_TGIDS = [
-	'3437',
-	'1866',
-	'6732',
-	'5730',
-	'12045',
-	'14126',
-	'3394',
-];
-
-const BLIMP_ANIMATION_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/blimpAnimation.json`;
-
-const COMBO_UPSELL_ANIMATION_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/comboUpsell.json`;
-
-const CONFUSED_DINO_LOTTIE_URL = `https://cdn-s3.headout.com/assets/lottie/confusedDinoLottie.json`;
-
 export const F1_EXPERIENCE_DATE_MAP = {
 	'6735': '2023-11-24',
 	'17292': '2023-09-15',
@@ -2433,33 +2395,10 @@ export const F1_EXPERIENCE_DATE_MAP = {
 	'21071': '2023-09-01',
 	'23520': '2023-07-30',
 };
-const UAE_COUNTRY_CODE = 'ae';
 export const COLLECTIONS_LIMIT = {
 	PLACES_TO_VISIT: 100,
 	GLOBAL_HOMEPAGE: 50,
 	DEFAULT: 20,
-};
-
-const PRODUCT_LIST_LIMIT = {
-	DEFAULT: 30,
-};
-
-export const APP_PUSH_PAGE = {
-	FALLBACK_DEEPLINK: 'https://headout.app.link/appPushFallback',
-	COUPON_ICON_URL:
-		'https://cdn-imgix.headout.com/assets/images/app-push-page/coupon.svg',
-	FLASH_ICON_URL:
-		'https://cdn-imgix.headout.com/assets/images/app-push-page/flash.svg',
-	HEART_ICON_URL:
-		'https://cdn-imgix.headout.com/assets/images/app-push-page/heart.svg',
-	QR_SCANNER_URL:
-		'https://cdn-imgix.headout.com/assets/images/app-push-page/app-push-page-qr.png',
-	STORE_ICON_URL:
-		'https://cdn-imgix.headout.com/assets/images/app-push-page/stores.svg',
-	HEART_EYES_ICON_URL:
-		'https://cdn-imgix.headout.com/assets/images/app-push-page/heart-eyes.svg',
-	TICKET_SCREEN_ILLUSTRATION_URL:
-		'https://cdn-imgix.headout.com/assets/images/app-push-page/ticket-screen.png',
 };
 
 export const DROPS_PROMOTION_PAGE = {

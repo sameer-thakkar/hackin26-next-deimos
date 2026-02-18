@@ -7,7 +7,6 @@ import styled from 'styled-components';
 import Image from '@headout/aer/src/atoms/Image';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box } from '@headout/eevee';
-import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
@@ -57,7 +56,7 @@ export const Layout = styled.div<{
 }>`
 	background-color: ${colors.WHITE};
 	border: ${({ $isCrossSell }) =>
-		$isCrossSell ? `1px solid ${COLORS.GRAY.G6}` : 'none'};
+		$isCrossSell ? `1px solid ${colors.GREY_DS.G6}` : 'none'};
 	width: 100%;
 	padding: 0.75rem;
 	border-radius: 12px;
@@ -114,7 +113,7 @@ const MultipleTGIDItinerarySection = styled.section`
 
 			.product-name {
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
-				color: ${COLORS.GRAY.G2};
+				color: ${colors.GREY_DS.G2};
 				white-space: nowrap;
 				overflow: hidden;
 				text-overflow: ellipsis;
@@ -143,11 +142,11 @@ const HeadingContainer = styled.div`
 		height: 1.75rem;
 		border-radius: 0.25rem;
 		margin-left: 0.75rem;
-		background-color: ${COLORS.WARNING_RED.EXTRA};
+		background-color: ${colors.WARNING_RED_EXTRA};
 
 		&:active,
 		&:hover {
-			background-color: ${COLORS.WARNING_RED.LIGHT_TONE_3};
+			background-color: ${colors.GENTLE_WARN_BG};
 			transform: scale(0.98);
 		}
 	}

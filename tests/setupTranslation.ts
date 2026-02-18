@@ -1,6 +1,4 @@
-import { EN as AquaEnglish } from '@headout/aqua/src/constants/labels/english';
-
-import { EN as DeimosEnglish } from 'Static/labels/english';
+import { EN } from 'Static/labels/english';
 
 // mock translations
 const replaceDynamicNumberContent = ({
@@ -26,7 +24,6 @@ jest.mock('Constants/strings', () => ({
 				string,
 			),
 		setConteent: () => {},
-		...AquaEnglish,
-		...DeimosEnglish,
+		...EN,
 	},
 }));

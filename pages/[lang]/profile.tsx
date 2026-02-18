@@ -16,7 +16,7 @@ import {
 import { fetchUserDetails } from 'Thunks/user';
 import { changePage } from 'Actions/page';
 
-import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 
 const ProfilePageElements = (props: any) => {
 	return PlatformUtils.isDesktop() ? null : <ProfilePageMobile {...props} />;
@@ -26,10 +26,8 @@ ProfilePageElements.getInitialProps = async (ctx: any) => {
 	const { store, query, req, pathname, asPath, res } = ctx;
 	const { lang } = query;
 	if (PlatformUtils.isDesktop()) {
-		return redirectTo(
-			res,
-			`${lang ? `/${lang}` : ''}/profile/${PROFILE_PAGE_TAB.BOOKING}`,
-		);
+		// Redirect to home since booking/credits tabs are removed
+		return redirectTo(res, `${lang ? `/${lang}` : ''}/`);
 	}
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;

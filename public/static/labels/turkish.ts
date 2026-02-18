@@ -1,22 +1,11 @@
-import { TR as TR_AQUA } from '@headout/aqua/src/constants/labels/turkish';
-
 export const TR = {
-	...TR_AQUA,
 	OR: 'or',
 	AT: 'at',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: '{0} şehrindeki en popüler deneyimler',
 	},
 	OFF_PERCENT: '%{0} indirim',
-	CITY_PAGE_TOP_EXP: 'En popüler deneyimler',
 	CITY_PAGE_TOP_ATTR: 'En popüler yerler',
-	TOP_TRENDING_THINGS_TO_DO: 'En popüler {0} etkinlik',
-	ONE_EXP_TO_EXPLORE: 'Keşfedilecek {0} deneyim',
-	TOTAL_EXPS_TO_EXPLORE: 'Keşfedilecek {0} deneyim',
-	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY:
-		'{1} şehrine hayran kalmanın {0} büyüleyici yolu',
-	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY:
-		'{1} şehrine hayran kalmanın {0} büyüleyici yolu',
 	CTP_CFP_RECENTLY_CHECKED: 'Daha önce inceledikleriniz',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headout önerileri',
@@ -50,16 +39,12 @@ export const TR = {
 		},
 	},
 	CT_HEADER: 'En Gözde Şehirler',
-	BBC_SAVE_DISCOUNT: '%{0} tasarruf edin',
 	BBC_CTA_SELECT_DATE: 'Bir tarih seçin',
-	BBC_CTA_PICK_DATE: 'Bir tarih seçin',
-	BBC_BEST_PRICE: 'En iyi fiyat garantisi',
 	BBC_CASHBACK_INFO:
 		'Bu deneyim için rezervasyon yaptığınızda {0} para iadesi alacaksınız. Para iadeniz otomatik olarak Headout hesabınıza yatırılır ve Headout ile gelecekte yapacağınız rezervasyonlarda kullanılabilir.',
-	BBC_LOGIN_INFO:
-		'Headout Kredileri kapsamında {0} para iadesi almak için kaydolun. Bir sonraki deneyiminizde tasarruf etmek için bu kredileri kullanın. Sonsuza kadar geçerlidir.',
 	LAST_ENTRY: 'son giriş',
 	CLOSED: 'Kapalı',
+	CLOSE: 'Kapat',
 	OPERATING_HOURS: 'Çalışma saatleri',
 	SELECT_SCHEDULE: 'Program Seçin',
 	PRODUCT_CARD: {
@@ -161,8 +146,6 @@ export const TR = {
 		'Yerel uzmanlarımızla 7/24 canlı sohbet edin veya SSS bölümünü inceleyin',
 	PBTI_DESC_4:
 		'Uygulamayı indirin ve uygulamaya özel tekliflerden kolayca yararlanın',
-	YES: 'Evet',
-	NO: 'Hayır',
 	PPMI_MISSING_ANY_INFO: 'Bilgiler eksik mi?',
 	PPMO_LET_US_KNOW: 'Lütfen neyin eksik olduğunu bize bildirin',
 	PPMI_CHAT: 'Canlı destek',
@@ -503,7 +486,6 @@ export const TR = {
 	CP_YOU_PAY: '{0} ödeyeceksiniz',
 	CP_RECEIVE_CASHBACK: '{0} para iadesi alacaksınız',
 	CP_BILLABLE: {
-		CURRENCY: 'Kartınızdan {0} cinsinden tahsil edilecektir',
 		DESCRIPTION:
 			'{0} cinsinden ödeme yapıyorsunuz ve toplam tutar {1}. Ödeyeceğiniz toplam tutar, bankanızın döviz kurlarına bağlı olarak biraz farklılık gösterebilir.',
 		YOU_PAY: '{0} ödeyeceksiniz',
@@ -761,13 +743,12 @@ export const TR = {
 	CREATORS_AND_INFLUENCERS: 'İçerik üreticileri ve influencerlar',
 	CMN_GO_HOME: 'Ana Sayfaya Git',
 	CMN_HEADOUT: 'Headout',
-	CMN_ABOUT_US: 'Hakkımızda',
 	CMN_SIGN_IN: 'Oturum aç',
 	CMN_DOWNLOAD_APP: 'Uygulamayı indirin',
-	CMN_BACK: 'GERİ',
 	CMN_AWESOME: 'Harika!',
 	CMN_NOTIFY_YOU: 'Sizi bilgilendireceğiz.',
 	CMN_SEE_ALL: 'Tümünü gör',
+	SEE_ALL: 'Tümünü gör',
 	CMN_EDIT: 'DÜZENLE',
 	CMN_PROMO_CODE: 'Promosyon kodu',
 	CMN_HEADOUT_DISCOUNT: 'Headout indirimi',
@@ -777,8 +758,6 @@ export const TR = {
 	CMN_NEW: 'Yeni',
 	CMN_UNAVAILABLE: 'Bulunamadı',
 	FROM: 'başlangıç fiyatı',
-	CMN_SAVE_UPTO_PERCENT: '%{0} oranına varan tasarruf imkanı',
-	CMN_NOTE: 'NOT:',
 	CMN_NEXT: 'SONRAKİ',
 	CMN_SELECT: 'SEÇ',
 	CMN_SOLD_OUT: 'TÜKENDİ',
@@ -799,7 +778,6 @@ export const TR = {
 		facebookMessenger: 'Facebook Messenger',
 		whatsapp: 'WhatsApp',
 	},
-	HELP: 'Yardım',
 	PRODUCT_META_DESCRIPTION:
 		'{0} {1} biletlerinizi hemen alın! {0} için en iyi fiyatlar ve fırsatlar. Daha fazla bilgiye, etkinlik saatlerine, yorumlara ve fotoğraflara buradan ulaşabilirsiniz.',
 	COLLECTIONS_SITEMAP_META_TITLE_BASE:
@@ -836,7 +814,6 @@ export const TR = {
 		INPUT_PLACEHOLDER: 'E-posta adresiniz',
 	},
 	LANGUAGE: 'Diller',
-	CURRENCY: 'Para Birimi',
 	POPULAR_CURRENCIES: 'Popüler para birimleri',
 	MORE_CURRENCIES: 'Daha fazla para birimi görüntüle',
 	SELECT_LANGUAGE: 'Dil Seçin',
@@ -1358,22 +1335,8 @@ export const TR = {
 	PLEASE_SELECT_DATE: 'Devam etmek için lütfen bir tarih seçin',
 	DISCOUNTED_SEATS_AVAILABLE: 'Özel teklifli tarihler',
 	VOUCHER: {
-		CHECK_IN: 'Giriş',
 		DUMMY_CALLOUT_COPY:
 			'Bu bilet yalnızca dahili test amaçlıdır. Kullanım amaçlı değildir.',
-		BOOKING_ID: 'REZERVASYON NUMARASI',
-		DOWNLOAD_AND_SHOW: 'Bileti indir ve görüntüle',
-		YOUR_TICKET: 'Biletiniz',
-		CONFIRMATION_NUMBER: 'Onay numarasını görüntüle',
-		SCAN_TICKETS: 'Biletleri tarayın',
-		CLAIM_TICKETS: 'Biletleri Alın',
-		DOWNLOAD_TICKETS: 'Bileti indir',
-		ACCESS_TRACKING_LINK: 'Takip Bağlantısına Erişim',
-		TRACKING_LINK: 'Takip Bağlantısı',
-		ACCESS_DRIVER_AND_RIDE_DETAILS:
-			'Sürücü detaylarına ve buluşma noktası bilgilerine buradan erişebilirsiniz.',
-		DOWNLOAD_AND_SHOW_PARAGRAPH:
-			'Bu biletleri indirin ve tesiste gösterin.',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'Önemli',
 			PARAGRAPH:
@@ -1381,41 +1344,12 @@ export const TR = {
 		},
 		EXCHANGE_TICKET_NOTE:
 			'Fiziki bilet almak için bu rezervasyon belgesini mekanda teslim edin.',
-		BOOKING_DETAILS: 'Rezervasyon detayları',
-		IMPORTANT_INSTRUCTIONS: 'Önemli talimatlar',
-		CANCELLATION_POLICY: 'İptal politikası',
-		NEED_HELP: 'Yardıma mı ihtiyacınız var?',
-		VISIT_HELP_PAGE: 'Yardım sayfamızı ziyaret edin',
-		URGENT_CALLS: 'Acil bir sorunla mı karşılaştınız? Bizi 7/24 Arayın',
-		SCAN_CODES: 'Kodları tarayın',
 		GRID: {
-			PURCHASED_BY: 'Satın alan',
-			GUEST: 'Ziyaretçi',
-			SEATS: 'Koltuklar',
-			EXPERIENCE_DATE: 'Deneyim tarihi',
-			DURATION: 'Süre',
-			TIME: 'Saat',
-			START_TIME: 'Başlangıç saati',
 			CLOSING_TIME: 'Kapanış saati',
-			OPENING_TIME: 'Açılış saati',
-			VALID_UNTIL: 'Geçerlilik tarihi',
-			LOCATION_REACH_HERE: 'Konum (Buraya ulaşın)',
-			PICKUP_LOCATION: 'Araç Servisi Konumu',
-			DIRECTIONS: 'Yol Tarifi',
-			LOCAL_PARTNER_DETAILS: 'Yerel ortak bilgileri',
-			PARTNER_REF_NUMBER: 'Ortak referans numarası',
 		},
 		COMMON_HELP_NOTE:
 			'Not: Bu etkinlikle veya rezervasyonunuzla ilgili herhangi bir sorunuz varsa, lütfen',
 		COMMON_HELP_CENTER: 'Yardım merkezimizi ziyaret edin.',
-		PENDING: {
-			EVENT_DETAILS: 'Etkinlik detayları',
-			STATUS_PENDING: 'Durum: Beklemede',
-			RESERVATION_UNDER_PROGRESS:
-				'Rezervasyon işlemi devam ediyor. Biletleriniz kısa süre içinde e-posta yoluyla size gönderilecektir.',
-			KINDLY_REFRESH:
-				'Biletlerinizi görüntülemek için lütfen bu sayfayı yenileyin.',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: 'Tercih ettiğiniz yeri ayırtmak',
 			RESERVE_MESSAGE: {
@@ -1426,14 +1360,7 @@ export const TR = {
 			CHECK_SLOT_MESSAGE: 've uygun rezervasyonları görün.',
 			CLICK_HERE: 'Buraya tıklayın',
 		},
-		CANCEL_RESERVATION_PENDING: 'Rezervasyonunuz İptal Edildi',
-		TICKET_PAX_COUNT: '{0} {1} bileti',
-		PURCHASE_DATE: 'Satın alma tarihi',
-		DISCLAIMER_HEADING: 'Sorumluluk Reddi',
 		PRICE: 'Fiyat',
-		DISCLAIMER_PARAGRAPH:
-			'Bu biletle bir kişi yukarıda belirtilen park(lar)a veya etkinliğe giriş yapabilir.  Yalnızca belirtilen tarih(ler) için geçerlidir.\n\t\tTarihsiz bir bilet, parkın o gün kalabalık olması durumunda park(lar)a erişimi garanti etmez.\n\t\tKişi, her alanın girşinde asılı olan Prosedür Kurallarına uyma sorumluluğunu üstlenir.\n\t\tİzin verilmediği sürece biletin yeniden satılması yasaktır.\n\t\tAyrıca, aksi kararlaştırılmadıkça, biletler herhangi bir reklam veya promosyon amacıyla, örneğin piyango kullanımı için teklif edilemez veya kullanılamaz.\n\t\tDisneyland® Paris seri numarasına sahip olmayan biletler geçersiz olacaktır.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Lisanslar L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 ve 4484, L-D-22-3405, 3420, 3421, 3422 ve 3454 ve L-R-25-2587 ve 2588.',
-		SELECTED_OPTION: 'Seçilen seçenek',
 	},
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: 'Tümünü görüntüle {0}',
@@ -1595,8 +1522,6 @@ export const TR = {
 	USE_COUPON_CODE: 'Kupon Kodunu Kullan',
 	MINIMUM_10_OFF:
 		'Headout Uygulaması üzerinden yapılan rezervasyonlarda minimum %10 indirim fırsatı',
-	SCAN_ME: 'Beni Tara',
-	BOOK_IN_APP: 'Rezervasyonunuzu uygulamada yapın',
 	APP_PAGE: {
 		CITY_LINE: '{0} deneyim biletleriniz sizi bekliyor',
 		DOWNLOAD_APP_TO_ACCESS_TICKETS:
@@ -1635,13 +1560,6 @@ export const TR = {
 		EIFFEl_TOWER: 'Eyfel Kulesi',
 		PARIS: 'Paris',
 	},
-	TOP_100: 'İlk 100',
-	ASIA: 'Asya',
-	AFRICA: 'Afrika',
-	EUROPE: 'Avrupa',
-	NORTH_AMERICA: 'Kuzey Amerika',
-	SOUTH_AMERICA: 'Güney Amerika',
-	OCEANIA: 'Okyanusya',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Dünya çapındaki tüm şehirleri keşfedin',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Dünya çapında yapılacak en iyi aktiviteler keşfedin',
@@ -1649,7 +1567,6 @@ export const TR = {
 	SELECTION_LABEL: 'Bu bölümdeki en iyi koltuklar',
 	SELECTION_LABEL_SINGULAR: 'Bu bölümdeki en iyi koltuk',
 	CLICK_ON_SEATMAP: 'Koltuklarınızı görüntülemek için aşağıya dokunun',
-	TICKET: 'Bilet',
 	SELECT_GUESTS: 'Konuk Seçin',
 	ROW: 'Sıra',
 	EXTERNAL_SEATMAP: {
@@ -1725,7 +1642,6 @@ export const TR = {
 			'Kredileriniz Headout cüzdanınızda güvenli bir şekilde saklanır. Cüzdan bakiyenizi görüntülemek için giriş yapın.',
 	},
 	PAYABLE_PER_PERSON: 'Kişi başı ücret',
-	UPCOMING_DESTINATIONS: 'Gelecek rotalar',
 	NEW_SELECT_PAGE: {
 		SELECT_OPTIONS: 'Seçenekleriniz',
 		READ_MORE: 'Devamını oku',
@@ -1895,8 +1811,6 @@ export const TR = {
 		SUB_HEADING_REMAINING:
 			'Sorunsuz erişim için her ziyaretçinin adını ekleyiniz.',
 	},
-	RE_SEE_GO_WE: 'Ayrılmak istediğinize emin misiniz?',
-	SAD_TO_SEE: 'Gittiğinizi görmek bizi üzüyor!',
 	ACCOUNT_DELETE_TEXT_1:
 		'Hesabınızın silinmesiyle rezervasyon geçmişinizi, kayıtlı bilgilerinizi, Headout kredilerinizi ve diğer tüm avantajlarınızı kaybedersiniz. Hesabınız silindikten sonra bu veriler kurtarılamaz, ancak her zaman yeni bir hesap oluşturabilirsiniz.',
 	ACCOUNT_DELETE_TEXT_2:
@@ -1932,36 +1846,27 @@ export const TR = {
 			'{0} noktasında daha fazla destinasyon keşfedin',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: Rezervasyon Yönetim Sayfası',
+
+	MANAGE_MY_BOOKING: {
+		RELOAD: 'Yeniden yükle',
+		CHAT_WITH_US: 'Bizimle sohbet edin',
+	},
+
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} tasarruf',
 		SUFFIX: '%{0} indirim uygulandı!',
 	},
 	USER_CURRENCY_PAYABLE: 'Ödenecek tutar {0}',
-	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Uzmanlardan tavsiyeler alın',
-	PLAN_YOUR_TRIP: 'Seyahatinizi planlayın',
-	YOUR_TRAVEL_GUIDE_FOR_CITY: '{0} için seyahat rehberiniz',
-	TYPE_SOMETHING: 'Metin girin...',
 	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY: 'E-posta başarıyla gönderildi',
 	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' bültene abone olun: ',
 	ENTER_A_VALID_EMAIL_ID: 'Geçerli bir e-posta adresi girin',
-	SIGN_UP_FOR_THE_LATEST: 'En güncel {0} seyahat rehberleri için kaydolun',
 	GET_A_FREE_CITY_GUIDE:
 		'11 binden fazla makaleden oluşan ÜCRETSİZ şehir rehberi edinin',
-	TRAVEL_TIPS_TO_YOUR_INBOX:
-		'{0} seyahat ipuçları, bloglar ve programlar doğrudan gelen kutunuza gönderilir.',
-	HANDPICKED_ITINERARIES: 'Özenle seçilmiş seyahat programları',
-	MOST_LOVED_ITINERARIES: 'Misafirlerimizin en sevdiği seyahat rotaları',
 	DAY_PLAN: 'GÜNLÜK PLAN',
-	CITY_IN_FOCUS: '{0} şehrini keşfedin',
 	SAVE_AT_LEAST_10: "%10'dan başlayan indirimler",
 	TOP_OFFERS: 'En uygun fiyatlar',
 	GUARANTEED_SAVINGS: 'Tasarruf garantisi',
-	TOP_OFFERS_TODAY: 'Bugünkü en popüler teklifler',
-	DEAL_OR_NO_DEAL: 'Var mısınız, yok musunuz?',
-	EXPLORE_CITY_LIKE_LOCAL: '{0} şehrini yerel gibi keşfedin',
 	TIPS_TRICKS_AND_MORE: 'Pratik Bilgiler, Tavsiyeler ve Daha Fazlası',
-	BEST_SEATS: 'Bu bölümdeki en iyi bitişik koltuklar',
-	DETAILED_DUBAI_ITINERARY: 'Detaylı {0} Programı',
 	FEEDBACK: {
 		OR: 'VEYA',
 		PLEASE_ENTER_NAME: 'Lütfen tam adınızı girin',
@@ -1986,8 +1891,6 @@ export const TR = {
 		PLEASE_ENTER_FEEDBACK:
 			'Lütfen geri bildiriminizi en az 30 karakter olacak şekilde yazın.',
 	},
-	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} keşfi: Seyahat rehberi',
-
 	// POI Additional Info Banner
 	CLOSED_ON: 'Kapalı olan günler',
 	FREE_ENTRY_ON: 'Girişin ücretsiz olduğu günler',

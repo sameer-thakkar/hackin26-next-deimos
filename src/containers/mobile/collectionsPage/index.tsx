@@ -10,7 +10,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
 import { Pill } from '@headout/espeon/components/common/Pill';
 import { getLocalizedCount } from '@headout/espeon/utils/number';
-import { COLORS } from '@headout/fresh-aer';
 import { css as pixieCss } from '@headout/pixie/css';
 
 import {
@@ -90,6 +89,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { collectionsPageRecipe } from './styles';
@@ -440,7 +440,7 @@ const PinnedSection = styled.div<{
 				bottom: -0.625rem;
 				content: '';
 				display: block;
-				border-bottom: 1px solid ${COLORS.GRAY.G6};
+				border-bottom: 1px solid ${colors.GREY_DS.G6};
 				height: 0;
 			}
 		`};

@@ -1,7 +1,7 @@
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css, keyframes } from 'styled-components';
 
-import { COLORS } from '@headout/fresh-aer';
+import colors from 'Static/typography/colors';
 
 const fadeOutAnimation = keyframes`
   0% {
@@ -69,7 +69,7 @@ export const StyledVideo = styled.video<{
 
 export const PlayButton = styled.button`
 	border: 0;
-	background: ${COLORS.BRAND_COLORS.WHITE};
+	background: ${colors.WHITE};
 	cursor: pointer;
 	position: absolute;
 	top: 50%;
@@ -88,6 +88,6 @@ export const PlayButton = styled.button`
 	svg {
 		width: 2rem;
 		height: 2rem;
-		fill: ${COLORS.BRAND_COLORS.WHITE};
+		fill: ${colors.WHITE};
 	}
 `;

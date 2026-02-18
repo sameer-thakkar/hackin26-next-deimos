@@ -1,8 +1,6 @@
 import { forwardRef } from 'react';
 import { useSelector } from 'react-redux';
 
-import { COLORS } from '@headout/fresh-aer';
-
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -16,6 +14,8 @@ import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 
 import type { TProps } from './interface';
 import {
@@ -154,7 +154,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 								<RatingContainer>
 									<Rating
 										value={rating}
-										fillColor={COLORS.TEXT.HEADOUT_CANDY_1}
+										fillColor={colors.CANDY_1}
 									/>
 								</RatingContainer>
 							</>

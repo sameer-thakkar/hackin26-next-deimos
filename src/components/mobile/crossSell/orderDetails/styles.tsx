@@ -2,7 +2,6 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import { PaddedDiscountLayout } from 'Components/mobile/bookingItineraryCard/components/discount';
 
@@ -21,7 +20,7 @@ export const Header = styled.header<{ $showBackButton: boolean }>`
 	height: 3.75rem;
 
 	#order-details-back-btn {
-		background-color: ${COLORS.GRAY.G8};
+		background-color: ${colors.GREY_DS.G8};
 		width: 1.875rem;
 		height: 1.875rem;
 		border-radius: 0.25rem;
@@ -42,7 +41,7 @@ export const Header = styled.header<{ $showBackButton: boolean }>`
 			height: 1rem;
 			width: 1rem;
 			path {
-				stroke: ${COLORS.GRAY.G2};
+				stroke: ${colors.GREY_DS.G2};
 			}
 		}
 	}
@@ -105,7 +104,7 @@ export const DiscountWrapper = styled.div<{ $isCrossSell: boolean }>`
 				`
 				: `
 					background-color: #f2fdebbf;
-					border: 1px solid ${COLORS.BACKGROUND.SOOTHING_GREEN};
+					border: 1px solid ${colors.SOOTHING_GREEN};
 					${PaddedDiscountLayout} { padding: 0.75rem ; }
 				`}
 		border-radius: 0.75rem;
@@ -127,10 +126,10 @@ export const TotalPayableWrapper = styled.div<{
 				width: 100%;
 				padding: 16px 1rem;
 				z-index: 20;
-				background-color: ${COLORS.BRAND_COLORS.WHITE};
+				background-color: ${colors.WHITE};
 			`
 			: `
-				border-top: 1px solid ${COLORS.GRAY.G6};
+				border-top: 1px solid ${colors.GREY_DS.G6};
 				padding-top: 16px;
 				margin-top: 16px;
 			`}
@@ -147,6 +146,6 @@ export const TotalPayableWrapper = styled.div<{
 
 	div {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-		color: ${COLORS.GRAY.G2};
+		color: ${colors.GREY_DS.G2};
 	}
 `;

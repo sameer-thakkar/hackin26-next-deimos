@@ -7,7 +7,6 @@ import styled from 'styled-components';
 
 import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
@@ -391,11 +390,11 @@ export const CorePersonSelection = styled.div`
 				gap: 0.125rem;
 				.list-price {
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-					color: ${COLORS.GRAY.G2};
+					color: ${colors.GREY_DS.G2};
 				}
 				.retail-price {
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-					color: ${COLORS.GRAY.G3};
+					color: ${colors.GREY_DS.G3};
 					text-decoration: line-through;
 				}
 			}
@@ -752,7 +751,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 							typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
 							className='block'
 							data-qa-marker='list-price'
-							color={COLORS.GRAY.G2}
+							color={colors.GREY_DS.G2}
 						>
 							{formatPrice(
 								isCrossSell
@@ -774,7 +773,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 							<Text
 								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 								className='block'
-								color={COLORS.GRAY.G3}
+								color={colors.GREY_DS.G3}
 							>
 								{formatPrice(showRetailPrice, currency)}{' '}
 								{isOverlay ? strings.EACH : ''}

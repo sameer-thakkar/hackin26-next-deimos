@@ -1,5 +1,3 @@
-import { EN as EN_AQUA } from '@headout/aqua/src/constants/labels/english';
-
 export const LABELS = {
 	OR: 'or',
 	AT: 'at',
@@ -8,13 +6,7 @@ export const LABELS = {
 		title: 'Top experiences in {0}',
 	},
 
-	CITY_PAGE_TOP_EXP: 'Top experiences',
 	CITY_PAGE_TOP_ATTR: 'Top attractions',
-	TOP_TRENDING_THINGS_TO_DO: 'Top {0} trending things to do',
-	ONE_EXP_TO_EXPLORE: '{0} experience to explore',
-	TOTAL_EXPS_TO_EXPLORE: '{0} experiences to explore',
-	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} ways to fall in love with {1}',
-	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY: '{0} way to fall in love with {1}',
 	CTP_CFP_RECENTLY_CHECKED: 'You recently checked out',
 
 	CTP_CFP_HEADOUT_PICKS: {
@@ -61,20 +53,15 @@ export const LABELS = {
 	},
 
 	CT_HEADER: 'Top Cities',
-	BBC_SAVE_DISCOUNT: 'You save {0}%',
 	BBC_CTA_SELECT_DATE: 'Select a date',
-	BBC_CTA_PICK_DATE: 'Pick a date',
-	BBC_BEST_PRICE: 'Best price guaranteed',
 
 	BBC_CASHBACK_INFO:
 		'You will receive {0} cashback when you book this experience. ' +
 		'Your cashback will automatically be credited to your Headout account and can be used towards any future booking with Headout.',
 
-	BBC_LOGIN_INFO:
-		'Sign up to get {0} cashback as Headout Credits. Use them to save on your next experience. Valid forever.',
-
 	LAST_ENTRY: 'last entry',
 	CLOSED: 'Closed',
+	CLOSE: 'Close',
 	OPERATING_HOURS: 'Operating hours',
 	SELECT_SCHEDULE: 'Select Schedule',
 
@@ -211,9 +198,7 @@ export const LABELS = {
 	PBTI_DESC_4: 'Download the app and get app-only offers at your fingertips',
 
 	// missingAnyInfo.jsx
-	YES: 'Yes',
 
-	NO: 'No',
 	PPMI_MISSING_ANY_INFO: 'Missing any information?',
 	PPMO_LET_US_KNOW: "Please let us know what's missing on",
 	PPMI_CHAT: 'Chat',
@@ -573,7 +558,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CP_RECEIVE_CASHBACK: "You'll receive {0} cashback",
 
 	CP_BILLABLE: {
-		CURRENCY: 'Your card will be charged in {0}',
 		DESCRIPTION:
 			'You are paying in {0} and your total is {1}. The total you pay could differ slightly according to your bank’s exchange rates.',
 		DESCRIPTION_WITH_USER_CURRENCY:
@@ -914,13 +898,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CMN_GO_HOME: 'Go Home',
 
 	CMN_HEADOUT: 'Headout',
-	CMN_ABOUT_US: 'About us',
 	CMN_SIGN_IN: 'Sign in',
 	CMN_DOWNLOAD_APP: 'Download app',
-	CMN_BACK: 'BACK',
 	CMN_AWESOME: 'Awesome!',
 	CMN_NOTIFY_YOU: 'We will notify you.',
 	CMN_SEE_ALL: 'See all',
+	SEE_ALL: 'See all',
 	CMN_EDIT: 'EDIT',
 	CMN_PROMO_CODE: 'Promo code',
 	CMN_HEADOUT_DISCOUNT: 'Headout discount',
@@ -929,9 +912,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CMN_NEW: 'NEW',
 	CMN_UNAVAILABLE: 'Unavailable',
 	FROM: 'from',
-	CMN_SAVE_UPTO_PERCENT: 'Save up to {0}%',
 	OFF_PERCENT: '{0}% off',
-	CMN_NOTE: 'NOTE:',
 	CMN_NEXT: 'NEXT',
 	CMN_SELECT: 'SELECT',
 	CMN_SOLD_OUT: 'SOLD OUT',
@@ -954,8 +935,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		facebookMessenger: 'Facebook Messenger',
 		whatsapp: 'WhatsApp',
 	},
-
-	HELP: 'Help',
 
 	PRODUCT_META_DESCRIPTION:
 		'Book your {0} {1} tickets now! Best prices and deals for {0}. Find more information, timings, reviews and photos here.',
@@ -1004,7 +983,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	LANGUAGE: 'Language',
-	CURRENCY: 'Currency',
 	POPULAR_CURRENCIES: 'Popular currencies',
 	MORE_CURRENCIES: 'More currencies',
 	SELECT_LANGUAGE: 'Select language',
@@ -1665,23 +1643,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	VOUCHER: {
 		DUMMY_CALLOUT_COPY:
 			'This ticket is for internal testing purpose only. Not available for use.',
-		BOOKING_ID: 'BOOKING ID',
-		DOWNLOAD_AND_SHOW: 'Download & show ticket',
-		YOUR_TICKET: 'Your ticket',
-		CONFIRMATION_NUMBER: 'Show confirmation number',
-		SCAN_TICKETS: 'Scan tickets',
-		CLAIM_TICKETS: 'Claim Tickets',
-		DOWNLOAD_TICKETS: 'Download ticket',
-		UNLOCK_CODES_CTA: 'View Ticket ID',
-		UNLOCK_TICKETS:
-			'Click the button below to unlock your unique registration ID to sign up on the official website and secure your spot.',
-		START_REGISTRATION: 'Access your registration ID',
-		ACCESS_TRACKING_LINK: 'Access Tracking Link',
-		TRACKING_LINK: 'Tracking Link',
-		ACCESS_DRIVER_AND_RIDE_DETAILS:
-			'Access the driver details and meeting point information here.',
-		DOWNLOAD_AND_SHOW_PARAGRAPH:
-			'Download and show these tickets at the venue.',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'Important',
 			PARAGRAPH:
@@ -1689,41 +1650,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 		EXCHANGE_TICKET_NOTE:
 			'Exchange this voucher at the venue to collect physical tickets.',
-		BOOKING_DETAILS: 'Booking details',
-		IMPORTANT_INSTRUCTIONS: 'Important instructions',
-		CANCELLATION_POLICY: 'Cancellation policy',
-		NEED_HELP: 'Need help?',
-		VISIT_HELP_PAGE: 'Visit our help page',
-		URGENT_CALLS: 'Urgent issues? Call us 24x7',
-		SCAN_CODES: 'Scan codes',
 		GRID: {
-			PURCHASED_BY: 'Purchased by',
-			GUEST: 'Guests',
-			SEATS: 'Seats',
-			EXPERIENCE_DATE: 'Experience date',
-			DURATION: 'Duration',
-			TIME: 'Time',
-			START_TIME: 'Start time',
 			CLOSING_TIME: 'Closing time',
-			OPENING_TIME: 'Opening time',
-			VALID_UNTIL: 'Valid until',
-			LOCATION_REACH_HERE: 'Location (Reach here)',
-			PICKUP_LOCATION: 'Pickup Location',
-			DIRECTIONS: 'Directions',
-			LOCAL_PARTNER_DETAILS: 'Local partner details',
-			PARTNER_REF_NUMBER: 'Partner ref number',
 		},
 		COMMON_HELP_NOTE:
 			'Note: If you have any questions concerning this activity or any queries regarding your reservation, please visit our',
 		COMMON_HELP_CENTER: 'Help center.',
-		PENDING: {
-			EVENT_DETAILS: 'Event details',
-			STATUS_PENDING: 'Status: Pending',
-			RESERVATION_UNDER_PROGRESS:
-				'The reservation is under progress. Your tickets will be emailed to you shortly.',
-			KINDLY_REFRESH:
-				'Kindly refresh this page in sometime to see your tickets.',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: 'Book a slot for your visit',
 			RESERVE_MESSAGE: {
@@ -1734,57 +1666,14 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			CHECK_SLOT_MESSAGE: 'to check the available slots.',
 			CLICK_HERE: 'Click here',
 		},
-		CANCEL_RESERVATION_PENDING: 'Your reservation has been Cancelled',
-		TICKET_PAX_COUNT: 'Ticket {0} of {1}',
-		PURCHASE_DATE: 'Purchase date',
-		DISCLAIMER_HEADING: 'Disclaimer',
 		PRICE: 'Price',
-		CHECK_IN: 'Check in',
-		DISCLAIMER_PARAGRAPH: `This ticket gives one person entry to the park(s) or the event indicated above.  It is only valid for the indicated date(s).
-		A non-dated ticket does not guarantee access to the park(s) in the event that the park is crowded on that day.
-		The person undertakes responsibility to comply with the Rules of Procedure of each zone posted at the entrance.
-		It is prohibited to resell the ticket unless authorised.
-		Furthermore, unless otherwise agreed, the tickets must not be offered or used for any advertising or promotional purposes, i.e. lottery usage.
-		A ticket that does not have a Disneyland® Paris serial number will be invalid.
-		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licences L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 and 4484, L-D-22-3405, 3420, 3421, 3422 and 3454 and L-R-25-2587 and 2588.`,
-		SELECTED_OPTION: 'Selected option',
 	},
+
+	// ****************** Voucher Page ************************
 
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: 'View all {0}',
 	},
-
-	// ****************** Vox Audio Guide Help Page ************************
-	HOW_TO_ACCESS_AUDIO_GUIDE: 'How to access the audio guide?',
-
-	FOLLOW_INSTRUCTIONS: 'Follow these instructions to access the audio guides',
-	STEP: 'Step',
-	INSTALL_OUR_APP: 'Install our app',
-
-	INSTALL_OUR_APP_DESC:
-		'Download and install the Headout app on your smartphone.',
-
-	GO_TO_ACCOUNT_PAGE: 'Go to the account page',
-
-	GO_TO_ACCOUNT_PAGE_DESC:
-		'Click on the account icon located in the app’s navigation bar.',
-
-	LOGIN_TO_ACCOUNT: 'Log in to your account',
-
-	LOGIN_TO_ACCOUNT_DESC:
-		'Use the email address associated with your booking to log in.',
-
-	GO_TO_AUDIO_GUIDE: 'Go to audioguides page',
-	GO_TO_AUDIO_GUIDE_DESC: `On the account screen, navigate to and select ‘Audioguides’ from the menu.`,
-	START_THE_GUIDE: 'Start the guide',
-
-	START_THE_GUIDE_DESC:
-		'Locate your booked experience and press the ‘play audio guide’ button.',
-
-	HAPPY_HEADOUTING: 'Happy Headouting💜',
-
-	WE_HOPE_YOU_ENJOY_EXPERIENCE:
-		"We hope you enjoy your experience with us. Can't wait to see you again!",
 
 	BOOK_NOW_GO_LATER_BANNER: {
 		HEADER: 'We love flexibility',
@@ -1946,8 +1835,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	USE_COUPON_CODE: 'Use Coupon Code',
 	MINIMUM_10_OFF: 'Minimum 10% off when you book on the Headout App',
-	SCAN_ME: 'Scan Me',
-	BOOK_IN_APP: 'Book in app',
 
 	APP_PAGE: {
 		CITY_LINE: 'Your {0} experience tickets await you',
@@ -2008,20 +1895,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		PARIS: 'Paris',
 	},
 
-	TOP_100: 'Top 100',
-	ASIA: 'Asia',
-	AFRICA: 'Africa',
-	EUROPE: 'Europe',
-	NORTH_AMERICA: 'North America',
-	SOUTH_AMERICA: 'South America',
-	OCEANIA: 'Oceania',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Discover all cities worldwide',
 	DISCOVER_TOP_THINGS_WORLDWIDE: 'Discover top things to do worldwide',
 	SECTION: 'Section',
 	SELECTION_LABEL: 'The best seats together in this section',
 	SELECTION_LABEL_SINGULAR: 'The best seat available in this section',
 	CLICK_ON_SEATMAP: 'Tap below to view your seats',
-	TICKET: 'Ticket',
 
 	// HOHO full screen pax selection
 	SELECT_GUESTS: 'Select Guests',
@@ -2106,7 +1985,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	PAYABLE_PER_PERSON: 'Payable per person',
 
 	// City SiteMap
-	UPCOMING_DESTINATIONS: 'Upcoming destinations',
 	NEXT_ON_THE_MAP: 'Next on the map',
 	CONTINUE_BOOKING: 'Continue booking',
 
@@ -2301,8 +2179,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SUB_HEADING_REMAINING:
 			'Add the names of each guest for seamless access.',
 	},
-	RE_SEE_GO_WE: `Are you sure you want to leave us?`,
-	SAD_TO_SEE: "We're sad to see you go!",
 	THINK_TWICE: 'Think twice-this action is permanent',
 	ACCOUNT_DELETE_TEXT_1: `By deleting your account, you will lose your booking history, saved details, Headout credits, and any other benefits. Once deleted, these cannot be recovered, but you can always create a new account.`,
 	ACCOUNT_DELETE_TEXT_2: `Any pending bookings or refunds will no longer be accessible, and Headout may delay deletion if there are unresolved issues with bookings or cancellations. Communications for active bookings and open issues will continue until they expire. For any questions, write to us at support@headout.com.`,
@@ -2338,43 +2214,29 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	MANAGE_BOOKING_TITLE: 'Headout: Manage Booking Page',
 
+	MANAGE_MY_BOOKING: {
+		RELOAD: 'Reload',
+		CHAT_WITH_US: 'Chat with us',
+	},
+
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} saved',
 		SUFFIX: '{0}% discount applied!',
 	},
 
 	USER_CURRENCY_PAYABLE: 'You will pay {0}',
-	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Steal recommendations from experts',
-	PLAN_YOUR_TRIP: 'Plan your trip',
-	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Your travel guide for {0}',
-	TYPE_SOMETHING: 'Type something...',
 	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY:
 		'Email has been submitted successfully',
 	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' subscribing to the newsletter: ',
 	ENTER_A_VALID_EMAIL_ID: 'Enter a valid email ID',
-	SIGN_UP_FOR_THE_LATEST: 'Sign up for the latest {0} travel guides',
 	GET_A_FREE_CITY_GUIDE: 'Get a FREE city guide curated from 11K+ articles',
-	TRAVEL_TIPS_TO_YOUR_INBOX:
-		'Travel tips, blogs, and itineraries for {0} delivered straight to your inbox.',
-	HANDPICKED_ITINERARIES: 'Handpicked itineraries',
-	MOST_LOVED_ITINERARIES: 'Most-loved itineraries by our guests',
 	DAY_PLAN: 'DAY PLAN',
 	DAY: 'DAY',
 	DAYS: 'DAYS',
-	CITY_IN_FOCUS: '{0} in focus',
 	SAVE_AT_LEAST_10: 'Save at least 10%',
 	TOP_OFFERS: 'Top offers',
 	GUARANTEED_SAVINGS: 'Guaranteed savings',
-	TOP_OFFERS_TODAY: 'Top offers today',
-	DEAL_OR_NO_DEAL: 'Deal or no deal?',
-	DO_MORE_SAVE_MORE: 'Do more, save more',
-	BEST_KEPT_SECRETS: 'Best-kept secrets, shhh...',
-	BUCKET_LIST_EXPERIENCES: 'Bucket list experiences',
-	EAT_LIKE_NO_ONE_WATCHING: "Eat like no one's watching",
-	EXPLORE_CITY_LIKE_LOCAL: 'Explore {0} like a local',
 	TIPS_TRICKS_AND_MORE: 'Tips, tricks, and more',
-	BEST_SEATS: 'The best adjacent seats in this section',
-	DETAILED_DUBAI_ITINERARY: 'Detailed {0} Itinerary',
 	FEEDBACK: {
 		OR: 'OR',
 		PLEASE_ENTER_NAME: 'Please enter your full name',
@@ -2403,8 +2265,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		MAX_SIZE: 'max size 10MB',
 		ENTER_EMAIL: 'Enter email ID used for booking',
 	},
-	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} unwrapped: Travel guide',
-
 	// POI Additional Info Banner
 	CLOSED_ON: 'Closed on',
 	FREE_ENTRY_ON: 'Free entry on',
@@ -4498,6 +4358,5 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 };
 
 export const EN = {
-	...EN_AQUA,
 	...LABELS,
 };

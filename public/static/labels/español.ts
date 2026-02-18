@@ -1,7 +1,4 @@
-import { ES as ES_AQUA } from '@headout/aqua/src/constants/labels/español';
-
 export const ES = {
-	...ES_AQUA,
 	OR: 'o',
 	AT: 'a las',
 
@@ -26,11 +23,7 @@ export const ES = {
 	CTP_CFP_RECENTLY_CHECKED: 'Visto recientemente',
 	CONTINUE_BOOKING: 'Continuar con la reserva',
 
-	CITY_PAGE_TOP_EXP: 'Las mejores experiencias',
 	CITY_PAGE_TOP_ATTR: 'Las mejores atracciones',
-	ONE_EXP_TO_EXPLORE: '{0} experiencia por explorar',
-	TOTAL_EXPS_TO_EXPLORE: '{0} experiencias por explorar',
-
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Principales recomendaciones de Headout',
 		description: 'Actividades elegidas especialmente para ti',
@@ -78,7 +71,6 @@ export const ES = {
 		HEADING: {
 			PROFILE: 'Perfil',
 			COLLECTIONS: 'Colecciones',
-			HELP: 'Ayuda',
 			MORE: 'Más',
 			COMPANY: 'Empresa',
 			CITIES: 'Ciudades',
@@ -92,22 +84,15 @@ export const ES = {
 	},
 	BBC_FROM: 'desde',
 	BBC_BEST_DISCOUNT: 'Hasta {0}% de descuento',
-	BBC_CTA_PICK_DATE: 'Selecciona una fecha',
 
 	BBC_CTA_SELECT_DATE: 'Selecciona una fecha',
-	BBC_BEST_PRICE: 'El mejor precio garantizado',
 	BBC_CASHBACK_INFO:
 		'Recibirás un {0} en cashback al reservar esta experencia. Los créditos se agregarán automáticamente a tu cuenta de Headout y los podrás usar para futuras reservas con nosotros.',
 
-	BBC_LOGIN_INFO:
-		'Regístrate y obtén {0} en Cashback como créditos Headout. ' +
-		'Los puedes utilizar para reservar tu próxima experiencia. Validez ilimitada. ',
-
 	ONLINE: 'En línea',
-	BBC_SAVE_DISCOUNT: 'Has ahorrado un {0} %',
-
 	LAST_ENTRY: 'Última admisión',
 	CLOSED: 'Cerrado',
+	CLOSE: 'Cerrar',
 	OPERATING_HOURS: 'Horarios',
 	SELECT_SCHEDULE: 'Selecciona la opción deseada',
 	OPEN_TODAY: 'Abierto hoy: {0} - {1}',
@@ -299,9 +284,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		'Descarga la app y consigue ofertas exclusivas al alcance de tus manos',
 
 	// missingAnyInfo.jsx
-	YES: 'Sí',
 
-	NO: 'No',
 	PPMI_MISSING_ANY_INFO: '¿Falta alguna información?',
 	PPMO_LET_US_KNOW: 'Ponte en contacto con nosotros a través del',
 
@@ -693,7 +676,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CP_RECEIVE_CASHBACK: 'Recibirás {0} en cashback',
 
 	CP_BILLABLE: {
-		CURRENCY: 'El cargo a tu tarjeta se realizará en {0}',
 		DESCRIPTION:
 			'El precio que se muestra aquí está en {0} conforme al tipo de cambio vigente. El cargo a tu tarjeta se realizará en {1}.',
 		YOU_PAY: 'Pagarás {0}',
@@ -1195,16 +1177,15 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	//* ---------Common--------- *//
 
-	CMN_ABOUT_US: 'Empresa',
 	CMN_SIGN_IN: 'Regístrate',
 	CMN_DOWNLOAD_APP: 'Descarga la app',
-	CMN_BACK: 'ATRÁS',
 	CMN_AWESOME: '¡Genial!',
 
 	CMN_NOTIFY_YOU:
 		'Te notificaremos cuando la experiencia esté disponible de nuevo.',
 
 	CMN_SEE_ALL: 'Ver todo',
+	SEE_ALL: 'Ver todo',
 	CMN_EDIT: 'EDITAR',
 	CMN_MODIFY: 'Modificar',
 	CMN_PROMO_CODE: 'Código de descuento',
@@ -1221,10 +1202,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	CMN_UNAVAILABLE: 'No disponible',
 	FROM: 'Desde',
-	CMN_SAVE_UPTO_PERCENT: 'Ahorra hasta un {0} %',
 	CMN_MORE: 'Más',
 	CMN_NOW: 'Ahora',
-	CMN_NOTE: 'TEN EN CUENTA:',
 	CMN_PROCESSING: 'Tu reserva está en proceso...',
 
 	CMN_NEXT: 'CONTINUAR',
@@ -1258,7 +1237,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		whatsapp: 'WhatsApp',
 	},
 
-	HELP: 'Ayuda',
 	CMN_CLOSE: 'Cerrar',
 	PRODUCT_META_DESCRIPTION:
 		'Reserva tus entradas para {0} en {1} ahora. Los mejores precios y ofertas para {0}. Encuentra más información, horarios, reseñas y fotos aquí.',
@@ -1315,7 +1293,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Descárgate nuestra aplicación móvil para que tu compra sea más fácil y rápida.N¡Podemos enviarte el enlace de descarga para que empieces de inmediato!',
 	},
 	LANGUAGE: 'Idioma',
-	CURRENCY: 'Moneda',
 	POPULAR_CURRENCIES: 'Monedas más frecuentes',
 
 	MORE_CURRENCIES: 'Otras monedas',
@@ -1994,74 +1971,21 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	// ****************** Voucher Page ************************
 	VOUCHER: {
-		CHECK_IN: 'Entrar',
 		DUMMY_CALLOUT_COPY:
 			'Esta entrada se ha generado para pruebas internas. No es válida para su uso.',
-		SCAN_TICKETS: 'Escanear entradas',
-
-		BOOKING_ID: 'No. de reserva',
-		DOWNLOAD_AND_SHOW: 'descargar y presentar la entrada',
-		YOUR_TICKET: 'Tu entrada',
-		CLAIM_TICKETS: 'Obtén tus entradas',
-		CONFIRMATION_NUMBER: 'Ver número de confirmación',
-		TRACKING_LINK: 'Enlace de seguimiento',
-		UNLOCK_CODES_CTA: 'Ver ID de entrada',
-		UNLOCK_TICKETS:
-			'Haz clic en el botón de abajo para desbloquear tu ID de registro único y registrarte en el sitio web oficial para asegurar tu lugar.',
-		START_REGISTRATION: 'Accede a tu ID de registro',
-		DOWNLOAD_TICKETS: 'Descargar la entrada',
-		ACCESS_TRACKING_LINK: 'Acceder al enlace de seguimiento',
-
-		ACCESS_DRIVER_AND_RIDE_DETAILS:
-			'Accede a los detalles del conductor y la información del punto de encuentro aquí.',
-
-		DOWNLOAD_AND_SHOW_PARAGRAPH:
-			'Descarga y presenta estas entradas en el recinto.',
-
 		ESCORTED_ENTRY_CALLOUT: {
+			TITLE: 'Información importante',
 			PARAGRAPH:
 				'Dirígete al punto de encuentro y no a la atracción. A partir de ahí, el asistente se encargará del resto. Desplázate hacia abajo para ver los detalles del punto de encuentro.',
-			TITLE: 'Información importante',
 		},
 		EXCHANGE_TICKET_NOTE:
 			'Canjea este cupón en el recinto para recoger las entradas físicas.',
-		BOOKING_DETAILS: 'Detalles de la reserva',
-		IMPORTANT_INSTRUCTIONS: 'Instrucciones importantes',
-		CANCELLATION_POLICY: 'Política de cancelación',
-		NEED_HELP: '¿Necesitas ayuda?',
-		VISIT_HELP_PAGE: 'Visita nuestra Página de ayuda',
-		URGENT_CALLS: '¿Algún problema urgente? Contáctanos 24/7',
-		SCAN_CODES: 'Escanear el código',
-
 		GRID: {
-			PURCHASED_BY: 'Compra realizada por',
-			GUEST: 'Participantes',
-			SEATS: 'Asientos',
-			TIME: 'Hora',
-			END_TIME: 'Fin',
-			EXPERIENCE_DATE: 'Fecha de la experiencia',
-			DURATION: 'Indicaciones para llegar',
-			START_TIME: 'Inicio',
 			CLOSING_TIME: 'Hora de cierre',
-			OPENING_TIME: 'Hora de apertura',
-			VALID_UNTIL: 'Válido hasta',
-			LOCATION_REACH_HERE: 'Preséntate en',
-			PICKUP_LOCATION: 'Punto de encuentro',
-			DIRECTIONS: 'Directions',
-			LOCAL_PARTNER_DETAILS: 'Socio local - Nombre y contacto',
-			PARTNER_REF_NUMBER: 'Socio local - Núm. de referencia',
 		},
 		COMMON_HELP_NOTE:
 			'Nota: si tienes alguna pregunta sobre esta experiencia o alguna duda sobre tu reserva, ponte en contacto con nuestro',
-
 		COMMON_HELP_CENTER: 'centro de atención al cliente',
-		PENDING: {
-			EVENT_DETAILS: 'Detalles de tu reserva',
-			STATUS_PENDING: 'Estatus: pendiente',
-			RESERVATION_UNDER_PROGRESS:
-				'Tu reserva está siendo procesada. Te enviaremos tus entradas por correo electrónico en breve.',
-			KINDLY_REFRESH: 'Actualiza esta página para ver tus entradas.',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: 'Reserva un horario para tu visita',
 			RESERVE_MESSAGE: {
@@ -2072,21 +1996,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			CHECK_SLOT_MESSAGE: 'para verificar los horarios disponibles.',
 			CLICK_HERE: 'Haz clic aquí',
 		},
-
-		CANCEL_RESERVATION_PENDING: 'Tu reserva ha sido cancelada',
-		TICKET_PAX_COUNT: 'Entrada {0} de {1}',
-		PURCHASE_DATE: 'Fecha de compra',
-		DISCLAIMER_HEADING: 'Aviso legal',
 		PRICE: 'Precio',
-
-		DISCLAIMER_PARAGRAPH: `Esta entrada da acceso a una persona al parque o parques, o al evento indicado anteriormente.  Solo es válida para la(s) fecha(s) indicada(s).
-		Una entrada sin fecha no garantiza el acceso al/los parque(s) en caso de que el parque esté lleno ese día.
-		Los visitantes se responsabilizan de cumplir el Reglamento de cada zona, el cual se encuentra ubicado en el punto de entrada.
-		Está prohibida la reventa de la entrada, salvo autorización expresa.
-		Además, a menos que se especifique lo contrario, las entradas no deben ofrecerse ni utilizarse con fines publicitarios o promocionales; por ejemplo, en loterías.
-		Una entrada que no tenga un número de serie de Disneyland® Paris no será válida.
-		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licencias L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 y 4484, L-D-22-3405, 3420, 3421, 3422 y 3454 y L-R-25-2587 y 2588.`,
-		SELECTED_OPTION: 'Opción elegida',
 	},
 
 	BROWSE_BY_THEMES: {
@@ -2337,8 +2247,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	USE_COUPON_CODE: 'UTILIZA EL CÓDIGO DEL CUPÓN',
 	MINIMUM_10_OFF: 'Desde 10 % de descuento al reservar en la app de Headout',
-	SCAN_ME: 'Escanear',
-	BOOK_IN_APP: 'Reserva en la app',
 
 	APP_PAGE: {
 		CITY_LINE: 'Tus entradas para la experiencia en {0} te esperan',
@@ -2419,13 +2327,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		PARIS: 'París',
 	},
 
-	TOP_100: 'Top 100',
-	ASIA: 'Asia',
-	AFRICA: 'África',
-	EUROPE: 'Europa',
-	NORTH_AMERICA: 'América del Norte',
-	SOUTH_AMERICA: 'América del Sur',
-	OCEANIA: 'Oceanía',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubre todas las ciudades del mundo',
 
 	DISCOVER_TOP_THINGS_WORLDWIDE:
@@ -2492,7 +2393,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	SECTION: 'Sección',
 	SELECTION_LABEL: 'Los mejores asientos juntos en esta sección',
 	SELECTION_LABEL_SINGULAR: 'El mejor asiento disponible en esta sección',
-	TICKET: 'Entrada',
 	CLICK_ON_SEATMAP: 'Toca para ver tus asientos',
 
 	EXTERNAL_SEATMAP: {
@@ -2577,7 +2477,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	PAYABLE_PER_PERSON: 'Precio por persona',
 
 	// City SiteMap
-	UPCOMING_DESTINATIONS: 'Próximos destinos',
 	NEXT_ON_THE_MAP: 'Siguiente en el mapa',
 
 	// SELECT_PAGE_EXPERIMENT
@@ -2838,7 +2737,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	ACCOUNT_DELETE_TEXT_1: `Si eliminas tu cuenta, perderás el historial de reservas, los datos guardados, los créditos de Headout y todas las demás ventajas. Una vez eliminados, estos datos no se podrán recuperar, pero puedes crear una cuenta nueva en cualquier momento.`,
 	ACCOUNT_DELETE_TEXT_2: `No se podrá acceder a las reservas ni a los reembolsos pendientes. En caso de problemas no resueltos con reservas o cancelaciones, se podría retrasar la eliminación de tu cuenta. Se seguirán enviando notificaciones sobre las reservas activas y los problemas pendientes hasta que finalice la experiencia reservada. Si tienes alguna pregunta, ponte en contacto con nosotros en support@headout.com.`,
 	ACCOUNT_DELETE_TEXT_3: `Headout podrá conservar determinados datos por motivos de seguridad, para prevenir el fraude, garantizar el cumplimiento de la legislación o por otros motivos legítimos exigidos por la ley.`,
-	RE_SEE_GO_WE: '¿De verdad quieres eliminar tu cuenta?',
 	DELETE: 'Eliminar',
 	CANCEL: 'Cancelar',
 	SETTINGS: 'Configuración',
@@ -2856,13 +2754,17 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	MANAGE_BOOKING_TITLE: 'Headout: mis reservas',
 
+	MANAGE_MY_BOOKING: {
+		RELOAD: 'Recargar',
+		CHAT_WITH_US: 'Chatea con nosotros',
+	},
+
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: 'Has ahorrado {0}',
 		SUFFIX: 'con el {0}% de descuento',
 	},
 
 	USER_CURRENCY_PAYABLE: 'Pagarás {0}',
-	BEST_SEATS: 'Los mejores asientos próximos de esta sección',
 
 	// POI Additional Info Banner
 	CLOSED_ON: 'Cierra el',

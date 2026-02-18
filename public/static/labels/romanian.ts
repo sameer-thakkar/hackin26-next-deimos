@@ -1,21 +1,11 @@
-import { RO as RO_AQUA } from '@headout/aqua/src/constants/labels/romanian';
-
 export const RO = {
-	...RO_AQUA,
 	OR: 'or',
 	AT: 'at',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'Experiențe de top în {0}',
 	},
 	OFF_PERCENT: '{0}% reducere',
-	CITY_PAGE_TOP_EXP: 'Experiențe de top ',
 	CITY_PAGE_TOP_ATTR: 'Atracții de top',
-	TOP_TRENDING_THINGS_TO_DO: 'Top {0} activități în tendințe',
-	ONE_EXP_TO_EXPLORE: '{0} experiențe de explorat',
-	TOTAL_EXPS_TO_EXPLORE: '{0} experiențe de explorat',
-	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY:
-		'{0} moduri de a te îndrăgosti de {1}',
-	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY: '{0} moduri de a te îndrăgosti de {1}',
 	CTP_CFP_RECENTLY_CHECKED: 'Ați accesat recent',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Recomandările de top Headout',
@@ -49,16 +39,12 @@ export const RO = {
 		},
 	},
 	CT_HEADER: 'Orașe de top',
-	BBC_SAVE_DISCOUNT: 'Economisiți {0}%',
 	BBC_CTA_SELECT_DATE: 'Selectați o dată',
-	BBC_CTA_PICK_DATE: 'Alegeți o dată',
-	BBC_BEST_PRICE: 'Cel mai bun preț garantat',
 	BBC_CASHBACK_INFO:
 		'Veți primi {0} cashback atunci când rezervați această experiență. Cashback-ul va fi creditat automat în contul dumneavoastră Headout și poate fi utilizat pentru orice rezervare viitoare cu Headout.',
-	BBC_LOGIN_INFO:
-		'Înscrieți-vă pentru a obține cashback de {0} sub formă de Credite Headout. Folosiți-le pentru a economisi la următoarea dumneavoastră experiență. Valabile pentru totdeauna.',
 	LAST_ENTRY: 'ultima intrare',
 	CLOSED: 'Închis',
+	CLOSE: 'Închide',
 	OPERATING_HOURS: 'Ore de funcționare',
 	SELECT_SCHEDULE: 'Selectați programul',
 	PRODUCT_CARD: {
@@ -159,8 +145,6 @@ export const RO = {
 	PBTI_DESC_3:
 		'Conversați în direct cu experții noștri locali 24/7 sau răsfoiți întrebările frecvente',
 	PBTI_DESC_4: 'Descărcați aplicația și aveți la îndemână oferte exclusive',
-	YES: 'Da',
-	NO: 'Nu',
 	PPMI_MISSING_ANY_INFO: 'Vă lipsește vreo informație?',
 	PPMO_LET_US_KNOW: 'Vă rugăm să ne anunțați ce lipsește pe',
 	PPMI_CHAT: 'Chat',
@@ -500,7 +484,6 @@ export const RO = {
 	CP_YOU_PAY: 'Veți plăti {0}',
 	CP_RECEIVE_CASHBACK: 'Veți primi {0} cashback',
 	CP_BILLABLE: {
-		CURRENCY: 'Cardul dumneavoastră va fi debitat în {0}',
 		DESCRIPTION:
 			'Plătiți în {0}, iar totalul este {1}. Suma totală pe care o plătiți poate diferi ușor în funcție de ratele de schimb ale băncii dumneavoastră. ',
 		YOU_PAY: 'Veți plăti {0}',
@@ -767,13 +750,12 @@ export const RO = {
 	CREATORS_AND_INFLUENCERS: 'Creatori și influenceri',
 	CMN_GO_HOME: 'Mergeți la pagina principală',
 	CMN_HEADOUT: 'Headout',
-	CMN_ABOUT_US: 'Despre noi',
 	CMN_SIGN_IN: 'Conectați-vă',
 	CMN_DOWNLOAD_APP: 'Descărcați aplicația',
-	CMN_BACK: 'ÎNAPOI',
 	CMN_AWESOME: 'Minunat!',
 	CMN_NOTIFY_YOU: 'Vă vom trimite o notificare.',
 	CMN_SEE_ALL: 'Vedeți toate',
+	SEE_ALL: 'Vedeți toate',
 	CMN_EDIT: 'EDITARE',
 	CMN_PROMO_CODE: 'Cod promoțional',
 	CMN_HEADOUT_DISCOUNT: 'Reducere Headout',
@@ -782,8 +764,6 @@ export const RO = {
 	CMN_NEW: 'Nou',
 	CMN_UNAVAILABLE: 'Indisponibil',
 	FROM: 'de la',
-	CMN_SAVE_UPTO_PERCENT: 'Economisiți până la {0}%',
-	CMN_NOTE: 'NOTĂ:',
 	CMN_NEXT: 'URMĂTORUL',
 	CMN_SELECT: 'SELECTARE',
 	CMN_SOLD_OUT: 'EPUIZAT',
@@ -804,7 +784,6 @@ export const RO = {
 		facebookMessenger: 'Facebook Messenger',
 		whatsapp: 'WhatsApp',
 	},
-	HELP: 'Ajutor',
 	PRODUCT_META_DESCRIPTION:
 		'Rezervați-vă acum biletele {0} {1}! Cele mai bune prețuri și oferte pentru {0}. Găsiți mai multe informații, orare, recenzii și fotografii aici.',
 	COLLECTIONS_SITEMAP_META_TITLE_BASE:
@@ -841,7 +820,6 @@ export const RO = {
 		INPUT_PLACEHOLDER: 'E-mailul dumneavoastră',
 	},
 	LANGUAGE: 'Limbă:',
-	CURRENCY: 'Monedă',
 	POPULAR_CURRENCIES: 'Monede populare',
 	MORE_CURRENCIES: 'Mai multe monede',
 	SELECT_LANGUAGE: 'Selectați limba',
@@ -1371,26 +1349,8 @@ export const RO = {
 	PLEASE_SELECT_DATE: 'Vă rugăm să selectați o dată pentru a continua',
 	DISCOUNTED_SEATS_AVAILABLE: 'Date cu oferte speciale',
 	VOUCHER: {
-		CHECK_IN: 'Intrare',
 		DUMMY_CALLOUT_COPY:
 			'Acest bilet este doar pentru testare internă. Nu este disponibil pentru utilizare.',
-		BOOKING_ID: 'ID DE REZERVARE',
-		DOWNLOAD_AND_SHOW: 'Descărcați și arătați biletul',
-		YOUR_TICKET: 'Biletul dumneavoastră',
-		CONFIRMATION_NUMBER: 'Afișați numărul de confirmare',
-		UNLOCK_CODES_CTA: 'Vezi ID-ul biletului',
-		UNLOCK_TICKETS:
-			'Apasă butonul de mai jos pentru a debloca ID-ul tău unic de înregistrare și pentru a te înscrie pe site-ul oficial, asigurându-ți locul.',
-		START_REGISTRATION: 'Accesează ID-ul tău de înregistrare',
-		SCAN_TICKETS: 'Scanați bilete',
-		CLAIM_TICKETS: 'Revendicați biletele',
-		DOWNLOAD_TICKETS: 'Descărcare bilet',
-		ACCESS_TRACKING_LINK: 'Accesați link-ul de urmărire',
-		TRACKING_LINK: 'Link de urmărire',
-		ACCESS_DRIVER_AND_RIDE_DETAILS:
-			'Accesați detaliile șoferului și informațiile despre punctul de întâlnire aici.',
-		DOWNLOAD_AND_SHOW_PARAGRAPH:
-			'Descărcați și prezentați aceste bilete la locul de desfășurare a evenimentului.',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'Important',
 			PARAGRAPH:
@@ -1398,41 +1358,12 @@ export const RO = {
 		},
 		EXCHANGE_TICKET_NOTE:
 			'Schimbați acest voucher la locul de desfășurare a evenimentului pentru a colecta bilete fizice.',
-		BOOKING_DETAILS: 'Detaliile rezervării',
-		IMPORTANT_INSTRUCTIONS: 'Instrucțiuni importante',
-		CANCELLATION_POLICY: 'Politica de anulare',
-		NEED_HELP: 'Aveți nevoie de ajutor?',
-		VISIT_HELP_PAGE: 'Vizitați pagina noastră de ajutor',
-		URGENT_CALLS: 'Probleme urgente? Sunați-ne 24/7',
-		SCAN_CODES: 'Scanare coduri',
 		GRID: {
-			PURCHASED_BY: 'Achiziționat de către',
-			GUEST: 'Oaspeți',
-			SEATS: 'Locuri',
-			EXPERIENCE_DATE: 'Data experienței',
-			DURATION: 'Durata',
-			TIME: 'Ora',
-			START_TIME: 'Ora de începere',
 			CLOSING_TIME: 'Ora de închidere',
-			OPENING_TIME: 'Ora de deschidere',
-			VALID_UNTIL: 'Valabil până la',
-			LOCATION_REACH_HERE: 'Locație (Ajungeți aici)',
-			PICKUP_LOCATION: 'Locația de preluare',
-			DIRECTIONS: 'Indicații',
-			LOCAL_PARTNER_DETAILS: 'Detalii despre partenerul local',
-			PARTNER_REF_NUMBER: 'Numărul de referință al partenerului',
 		},
 		COMMON_HELP_NOTE:
 			'Notă: Dacă aveți întrebări legate de această activitate sau întrebări legate de rezervare, vă rugăm să vizitați site-ul nostru',
 		COMMON_HELP_CENTER: 'Centrul de ajutor',
-		PENDING: {
-			EVENT_DETAILS: 'Detalii despre eveniment',
-			STATUS_PENDING: 'Stare: În așteptare',
-			RESERVATION_UNDER_PROGRESS:
-				'Rezervarea este în curs de desfășurare. Biletele vă vor fi trimise în scurt timp prin e-mail.',
-			KINDLY_REFRESH:
-				'Vă rugăm să reîmprospătați această pagină din când în când pentru a vă vedea biletele.',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: 'Rezervați un interval pentru vizita dumneavoastră',
 			RESERVE_MESSAGE: {
@@ -1444,14 +1375,7 @@ export const RO = {
 			CHECK_SLOT_MESSAGE: 'pentru a verifica intervalele disponibile.',
 			CLICK_HERE: 'Click aici',
 		},
-		CANCEL_RESERVATION_PENDING: 'Rezervarea dumneavoastră a fost anulată',
-		TICKET_PAX_COUNT: 'Biletul {0} din {1}',
-		PURCHASE_DATE: 'Data achiziției',
-		DISCLAIMER_HEADING: 'Disclaimer',
 		PRICE: 'Preț',
-		DISCLAIMER_PARAGRAPH:
-			'Acest bilet permite accesul unei persoane în parcul (parcurile) sau la evenimentul indicat mai sus.  Acesta este valabil numai pentru data (datele) indicată (indicate).\n\t\tUn bilet nedatat nu garantează accesul în parc(uri) în cazul în care parcul este aglomerat în ziua respectivă.\n\t\tPersoana își asumă responsabilitatea de a respecta regulamentul de procedură al fiecărei zone afișat la intrare.\n\t\tEste interzisă revânzarea biletului, cu excepția cazului în care dețineți autorizație pentru a face acest lucru.\n\t\tÎn plus, fără acord prealabil, biletele nu pot fi utilizate sau oferite în scopuri publicitare sau promoționale, cum ar fi utilizarea lor în loterii.\n\t\tUn bilet care nu are un număr de serie Disneyland® Paris nu va fi valabil.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licențele L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 și 4484, L-D-22-3405, 3420, 3421, 3422 și 3454 și L-R-25-2587 și 2588.',
-		SELECTED_OPTION: 'Opțiune selectată',
 	},
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: 'Vizionare toate {0}',
@@ -1613,8 +1537,6 @@ export const RO = {
 	USE_COUPON_CODE: 'Utilizați codul de cupon',
 	MINIMUM_10_OFF:
 		'Minim 10% reducere atunci când rezervați pe aplicația Headout',
-	SCAN_ME: 'Scanează-mă',
-	BOOK_IN_APP: 'Rezervați în aplicație',
 	APP_PAGE: {
 		CITY_LINE: 'Biletele pentru experiența {0} vă așteaptă',
 		DOWNLOAD_APP_TO_ACCESS_TICKETS:
@@ -1652,13 +1574,6 @@ export const RO = {
 		EIFFEl_TOWER: 'Turnul Eiffel',
 		PARIS: 'Paris',
 	},
-	TOP_100: 'Top 100',
-	ASIA: 'Asia',
-	AFRICA: 'Africa',
-	EUROPE: 'Europa',
-	NORTH_AMERICA: 'America de Nord',
-	SOUTH_AMERICA: 'America de Sud',
-	OCEANIA: 'Oceania',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descoperiți toate orașele din lume',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Descoperiți cele mai bune lucruri de făcut în întreaga lume',
@@ -1666,7 +1581,6 @@ export const RO = {
 	SELECTION_LABEL: 'Cele mai bune locuri alăturate în această secțiune',
 	SELECTION_LABEL_SINGULAR: 'Cel mai bun loc disponibil în această secțiune',
 	CLICK_ON_SEATMAP: 'Atingeți mai jos pentru a vedea locurile dumneavoastră',
-	TICKET: 'Bilet',
 	SELECT_GUESTS: 'Selectare oaspeți',
 	ROW: 'Rândul',
 	EXTERNAL_SEATMAP: {
@@ -1743,7 +1657,6 @@ export const RO = {
 			'Creditele dumneavoastră sunt stocate în siguranță în portofelul Headout. Conectați-vă pentru a vizualiza soldul portofelului.',
 	},
 	PAYABLE_PER_PERSON: 'Se plătește per persoană',
-	UPCOMING_DESTINATIONS: 'Destinații viitoare',
 	NEW_SELECT_PAGE: {
 		SELECT_OPTIONS: 'Opțiunile dumneavoastră:',
 		READ_MORE: 'Citiți mai mult',
@@ -1916,8 +1829,6 @@ export const RO = {
 		SUB_HEADING_REMAINING:
 			'Adăugați numele fiecărui oaspete pentru a asigura accesul fără probleme.',
 	},
-	RE_SEE_GO_WE: 'Sunteți sigur că doriți să ne părăsiți?',
-	SAD_TO_SEE: 'Ne pare rău că plecați!',
 	ACCOUNT_DELETE_TEXT_1:
 		'Prin ștergerea contului, veți pierde istoricul rezervărilor, detaliile salvate, creditele Headout și orice alte beneficii. Odată șters, acestea nu pot fi recuperate, dar puteți crea întotdeauna un cont nou.',
 	ACCOUNT_DELETE_TEXT_2:
@@ -1952,37 +1863,27 @@ export const RO = {
 		NEAR_BY_DESTINATIONS_TITLE: 'Explorați mai multe destinații din {0}',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: Pagina de gestionare a rezervării',
+
+	MANAGE_MY_BOOKING: {
+		RELOAD: 'Reîncarcă',
+		CHAT_WITH_US: 'Discută cu noi',
+	},
+
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} economisit',
 		SUFFIX: 'Reducere de {0}% aplicată!',
 	},
 	USER_CURRENCY_PAYABLE: 'Veți plăti {0}',
-	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Recomandări de la experți',
-	PLAN_YOUR_TRIP: 'Planificați-vă călătoria',
-	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Ghidul dumneavoastră de călătorie pentru {0}',
-	TYPE_SOMETHING: 'Scrieți ceva...',
 	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY: 'Emailul a fost trimis cu succes',
 	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' Abonare la newsletter: ',
 	ENTER_A_VALID_EMAIL_ID: 'Introduceți un e-mail valid',
-	SIGN_UP_FOR_THE_LATEST:
-		'Înscrieți-vă pentru cele mai noi ghiduri de călătorie {0}',
 	GET_A_FREE_CITY_GUIDE:
 		'Obțineți un ghid gratuit al orașului, selectat din peste 11.000 de articole',
-	TRAVEL_TIPS_TO_YOUR_INBOX:
-		'Sfaturi de călătorie, bloguri și itinerarii pentru {0}, livrate direct în inbox-ul dumneavoastră.',
-	HANDPICKED_ITINERARIES: 'Itinerarii atent selectate',
-	MOST_LOVED_ITINERARIES: 'Itinerarii preferate de oaspeții noștri',
 	DAY_PLAN: 'PLANIFICARE PE ZILE',
-	CITY_IN_FOCUS: '{0} în prim-plan',
 	SAVE_AT_LEAST_10: 'Economisiți cel puțin 10%',
 	TOP_OFFERS: 'Oferte de top',
 	GUARANTEED_SAVINGS: 'Economii garantate',
-	TOP_OFFERS_TODAY: 'Oferte de top astăzi',
-	DEAL_OR_NO_DEAL: 'Acceptați oferta sau nu?',
-	EXPLORE_CITY_LIKE_LOCAL: 'Explorați {0} ca un localnic.',
 	TIPS_TRICKS_AND_MORE: 'Sfaturi, trucuri și multe altele',
-	BEST_SEATS: 'Cele mai bune locuri alăturate în această secțiune',
-	DETAILED_DUBAI_ITINERARY: 'Itinerarii detaliate {0}',
 	FEEDBACK: {
 		OR: 'SAU',
 		PLEASE_ENTER_NAME: 'Vă rugăm să introduceți numele complet',
@@ -2006,8 +1907,6 @@ export const RO = {
 		PLEASE_ENTER_FEEDBACK:
 			'Vă rugăm să introduceți feedback-ul cu un minim de 30 de caractere.',
 	},
-	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} dezvăluit: Ghid de călătorie',
-
 	// POI Additional Info Banner
 	CLOSED_ON: 'Închis în data de',
 	FREE_ENTRY_ON: 'Intrare gratuită în data de',

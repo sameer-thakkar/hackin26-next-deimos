@@ -1,4 +1,4 @@
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 import { Button, Text } from '@headout/eevee';
 
 import Image from 'Components/common/image';

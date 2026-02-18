@@ -2,8 +2,8 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const CardWrapper = styled.div`
@@ -39,11 +39,11 @@ const CardContent = styled.div`
 	display: grid;
 	gap: 0.125rem;
 	.card-title {
-		color: ${COLORS.GRAY.G2};
+		color: ${colors.GREY_DS.G2};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
 	}
 	.card-subtitle {
-		color: ${COLORS.GRAY.G3};
+		color: ${colors.GREY_DS.G3};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)}
 	}
 `;

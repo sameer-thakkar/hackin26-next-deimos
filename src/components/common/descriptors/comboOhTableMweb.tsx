@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
 
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 
 import type { TComboDaySchedule } from 'Components/common/descriptors/interface';
 import { ComboMwebDrawerContainer } from 'Components/common/descriptors/style';

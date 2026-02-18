@@ -125,8 +125,7 @@ const StyledMobileHeader = styled.header<{
 			return colors.WHITE;
 		}};
 		z-index: ${({ $currentPage }) =>
-			$currentPage === PAGE_TYPE.SEARCH_LIST ||
-			$currentPage === PAGE_TYPE.MANAGE_BOOKING
+			$currentPage === PAGE_TYPE.SEARCH_LIST || $currentPage === ''
 				? `100`
 				: `100001`};
 		padding: 0 ${token('spacing.space.16')};

@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/router';
 import dayjs from 'dayjs';
 
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 import { Box, Icon, Text } from '@headout/eevee';
 import CalendarTime from '@headout/onix/web/ui/stroke/CalendarTime';
 import SvgInfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
@@ -459,9 +459,8 @@ export const FlexibleCancellationToggle = ({
 				<Conditional if={shouldShowHeadoutProtect}>
 					<Box as='div' className={headoutProtectsStyles}>
 						<Image
-							src={`https://cdn-imgix.headout.com/assets/images/checkout/cancellation-insurance/headout-protect${
-								isMobile ? '-mweb' : ''
-							}.png`}
+							src={`https://cdn-imgix.headout.com/assets/images/checkout/cancellation-insurance/headout-protect${isMobile ? '-mweb' : ''
+								}.png`}
 							alt='headout protects'
 							width={isMobile ? 78 : 178}
 							height={isMobile ? 48 : 36}

@@ -1,4 +1,4 @@
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 import { Text } from '@headout/eevee';
 import { getLocalizedCount } from '@headout/espeon/utils/number';
 

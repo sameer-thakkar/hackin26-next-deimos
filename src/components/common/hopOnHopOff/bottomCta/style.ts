@@ -2,11 +2,11 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import { SavedTag } from 'Components/common/priceBlock';
 import { PricingSection } from 'Components/common/priceTagSection';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const BottomCtaWrapper = styled.div<{
@@ -26,7 +26,7 @@ export const BottomCtaWrapper = styled.div<{
 
 	padding: 0.75rem 1rem 1rem;
 	border: 1px solid #e2e2e2;
-	background-color: ${COLORS.BRAND_COLORS.WHITE};
+	background-color: ${colors.WHITE};
 
 	${({ $hasSelectedVariant, $isSingleVariant }) =>
 		(!$hasSelectedVariant || $isSingleVariant) &&
@@ -86,7 +86,7 @@ export const BottomCtaWrapper = styled.div<{
 						width: 9.5px;
 						height: 4.75px;
 						path {
-							stroke: ${COLORS.BRAND_COLORS.WHITE};
+							stroke: ${colors.WHITE};
 						}
 					}
 				}
@@ -115,12 +115,12 @@ export const BottomCtaWrapper = styled.div<{
 				.from,
 				.original {
 					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-					color: ${COLORS.GRAY.G3};
+					color: ${colors.GREY_DS.G3};
 				}
 			}
 			.final {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-				color: ${COLORS.GRAY.G2};
+				color: ${colors.GREY_DS.G2};
 			}
 		}
 
@@ -137,11 +137,11 @@ export const BottomCtaWrapper = styled.div<{
 export const VariantStrip = styled.div<{ $hasSelectedVariant?: boolean }>`
 	padding: 0.625rem 1rem;
 	width: 100%;
-	background-color: ${COLORS.BRAND_COLORS.WHITE};
+	background-color: ${colors.WHITE};
 
 	display: flex;
 	z-index: 0;
-	border-top: 1px solid ${COLORS.GRAY.G6};
+	border-top: 1px solid ${colors.GREY_DS.G6};
 	justify-content: space-between;
 
 	${({ $hasSelectedVariant }) =>

@@ -7,7 +7,7 @@ import {
 	getUrgencyBannerSettingFromStore,
 	updateUrgencyBannerActivationSetting,
 	UrgencyBannerPopup,
-} from '@headout/aqua';
+} from '@headout/aqua'; // TODO: Remove this dependency
 
 import { shouldShowBiLinkSuccessPopup } from 'Utils/biLinkHelperUtils';
 import { getTgidBilink } from 'Utils/productUtils';

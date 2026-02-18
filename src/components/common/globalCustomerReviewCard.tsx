@@ -3,7 +3,6 @@ import React from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
 import LinkCTA from 'Components/common/linkCTA';
@@ -223,10 +222,7 @@ const ReviewCard = ({
 							</StyledUserCountry>
 						</StyledUser>
 						<StyledRatingContainer>
-							<Rating
-								value={rating}
-								fillColor={COLORS.TEXT.HEADOUT_CANDY_1}
-							/>
+							<Rating value={rating} fillColor={colors.CANDY_1} />
 						</StyledRatingContainer>
 					</StyledUserReviewRow>
 					<StyledContent>{content}</StyledContent>

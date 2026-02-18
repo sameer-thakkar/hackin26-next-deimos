@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import Cookies from 'nookies';
 
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 

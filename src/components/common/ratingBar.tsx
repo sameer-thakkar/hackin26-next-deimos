@@ -3,12 +3,12 @@ import React from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import Rating from 'Components/common/rating';
 
 import { truncateNumber } from 'Utils/gen';
 
+import colors from 'Static/typography/colors';
 /* Const */
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -50,7 +50,7 @@ const BarBase = styled.div`
 const BarFill = styled.div`
 	height: 100%;
 	border-radius: 0.25rem;
-	background-color: ${COLORS.TEXT.HEADOUT_CANDY_1};
+	background-color: ${colors.CANDY_1};
 `;
 
 const RatingCount = styled.div`
@@ -75,10 +75,7 @@ const RatingBar = ({ rating, count, totalCount }: Props) => {
 	return (
 		<RatingWrapper>
 			<RatingLabel data-qa-marker='ratings-bar-label'>
-				<Rating
-					value={rating}
-					fillColor={COLORS.TEXT.HEADOUT_CANDY_1}
-				/>
+				<Rating value={rating} fillColor={colors.CANDY_1} />
 			</RatingLabel>
 			<BarWrapper>
 				<BarBase>

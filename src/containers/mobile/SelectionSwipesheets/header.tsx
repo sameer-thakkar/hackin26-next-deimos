@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { strings } from '@headout/aqua';
 import { Icon } from '@headout/eevee';
 import CloseIcon from '@headout/onix/web/ui/cross/Cross';
 import { css } from '@headout/pixie/css';
@@ -16,6 +15,8 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { isGuidedTourFlow, isSingleVariantProduct } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+
+import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 

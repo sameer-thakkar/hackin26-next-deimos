@@ -10,7 +10,6 @@ import {
 import styled from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
-import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
 
@@ -123,7 +122,7 @@ const Header = styled.div<{ headerPaddingBottom?: number }>`
 	background: ${colors.WHITE};
 	border-top-left-radius: 1.25rem;
 	border-top-right-radius: 1.25rem;
-	border-bottom: 1px solid ${COLORS.GRAY.G6};
+	border-bottom: 1px solid ${colors.GREY_DS.G6};
 	margin-bottom: 1.5rem;
 	padding-bottom: ${({ headerPaddingBottom }) =>
 		headerPaddingBottom ? `${headerPaddingBottom}rem` : '1rem'};

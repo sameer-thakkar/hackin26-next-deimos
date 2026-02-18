@@ -2,7 +2,6 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -191,7 +190,7 @@ const UpsellCardRatingContainer = styled.div<{ $isExperienceCard: boolean }>`
 
 		h4 {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-			color: ${COLORS.TEXT.HEADOUT_CANDY_1};
+			color: ${colors.CANDY_1};
 			margin-left: 0.1688rem;
 
 			${({ $isExperienceCard }) =>

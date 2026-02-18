@@ -1,10 +1,8 @@
 import React from 'react';
+import Router from 'next/router';
 import cookie from 'nookies';
 
 import ProfilePageDesktop from 'Containers/desktop/profilePage';
-import ProfileBookingPage from 'Containers/mobile/bookingsPage';
-
-import ProfileCreditsPage from 'Components/common/creditsSection';
 
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -17,7 +15,7 @@ import { fetchOrderList } from 'Thunks/order';
 import { fetchUserDetails } from 'Thunks/user';
 import { changePage } from 'Actions/page';
 
-import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 
 type Props = {
 	params?: any;
@@ -25,13 +23,16 @@ type Props = {
 
 const ProfileTypePageElements = (props: Props) => {
 	const { profileTypePage } = props.params;
-	return PlatformUtils.isDesktop() ? (
-		<ProfilePageDesktop {...props} />
-	) : profileTypePage === PROFILE_PAGE_TAB.BOOKING ? (
-		<ProfileBookingPage {...props} />
-	) : (
-		<ProfileCreditsPage {...props} />
-	);
+
+	// Redirect removed tabs (booking/credits) to home or show error
+	if (profileTypePage === 'booking' || profileTypePage === 'credits') {
+		if (typeof window !== 'undefined') {
+			Router.replace('/');
+		}
+		return null;
+	}
+
+	return <ProfilePageDesktop {...props} />;
 };
 
 ProfileTypePageElements.getInitialProps = async (ctx: any) => {
@@ -45,14 +46,30 @@ ProfileTypePageElements.getInitialProps = async (ctx: any) => {
 		'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
 	const getCanonicalUrl = () => `${getBaseUrl()}/booking`;
 	const isNoIndex = () => true;
+
+	// Redirect removed tabs (booking/credits) on server side
+	if (profileTypePage === 'booking' || profileTypePage === 'credits') {
+		if (ctx.res) {
+			ctx.res.writeHead(302, { Location: '/' });
+			ctx.res.end();
+		}
+		return {
+			location,
+			params: query,
+			helmetFunctions: {
+				title: getTitle(),
+				canonicalUrl: getCanonicalUrl(),
+				metaDescription: getMetaDescription(),
+				isNoIndex: isNoIndex(),
+				currentUrl,
+			},
+		};
+	}
+
 	await store.dispatch(changePage(PAGE_TYPE.ACCOUNT));
 	if (PlatformUtils.isDesktop()) {
 		await store.dispatch(fetchOrderList());
 		await store.dispatch(fetchUserDetails({ req, cookies: cookies }));
-	} else {
-		if (profileTypePage === PROFILE_PAGE_TAB.BOOKING) {
-			await store.dispatch(changePage(PAGE_TYPE.ORDER_STATUS));
-		}
 	}
 
 	return {

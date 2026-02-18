@@ -1,8 +1,6 @@
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
-import { COLORS } from '@headout/fresh-aer';
-
 import colors from 'Static/typography/colors';
 
 const enableControls = css`
@@ -34,7 +32,7 @@ export const StyledVideoContainer = styled.div<{ $isPlaying: boolean }>`
 	cursor: pointer;
 	height: 100%;
 	width: 100%;
-	--plyr-color-main: ${COLORS.BRAND_COLORS.WHITE};
+	--plyr-color-main: ${colors.WHITE};
 	--plyr-video-control-background-hover: rgba(0, 0, 0, 0.2);
 
 	.plyr--video.plyr--hide-controls .plyr__controls {
@@ -64,7 +62,7 @@ export const StyledVideoContainer = styled.div<{ $isPlaying: boolean }>`
 		}
 
 		.plyr__control.plyr__control--overlaid {
-			background: ${COLORS.BRAND_COLORS.WHITE};
+			background: ${colors.WHITE};
 			color: ${colors.BLACK};
 		}
 

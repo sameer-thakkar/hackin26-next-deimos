@@ -2,13 +2,13 @@
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const TextContainer = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
-	color: ${COLORS.GRAY.G3};
+	color: ${colors.GREY_DS.G3};
 	width: max-content;
 	display: flex;
 	align-items: center;
@@ -18,7 +18,7 @@ export const TextContainer = styled.div`
 	}
 	a {
 		text-decoration: underline;
-		color: ${COLORS.GRAY.G2};
+		color: ${colors.GREY_DS.G2};
 	}
 	width: auto;
 
@@ -50,13 +50,13 @@ const BaseButton = styled.button`
 `;
 
 export const ActionButton = styled(BaseButton)`
-	background-color: ${COLORS.BRAND_COLORS.SLATE_BLACK};
-	color: ${COLORS.BRAND_COLORS.WHITE};
+	background-color: ${colors.SLATE_BLACK};
+	color: ${colors.WHITE};
 `;
 
 export const AllowButton = styled(BaseButton)`
-	background: ${COLORS.BRAND_COLORS.SLATE_BLACK};
-	color: ${COLORS.BRAND_COLORS.WHITE};
+	background: ${colors.SLATE_BLACK};
+	color: ${colors.WHITE};
 `;
 
 const hidden = css`
@@ -71,10 +71,10 @@ export const CancelButton = styled(BaseButton)`
 	text-align: center;
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
 	background-color: transparent;
-	color: ${COLORS.BRAND_COLORS.WHITE};
+	color: ${colors.WHITE};
 	border: 1px solid;
 	padding: calc(0.5rem - 1px) 0;
-	color: ${COLORS.GRAY.G2};
+	color: ${colors.GREY_DS.G2};
 
 	@media (max-width: 768px) {
 		padding: calc(0.5rem - 1px) 0;
@@ -84,14 +84,14 @@ export const CancelButton = styled(BaseButton)`
 export const ConsentFixedWrapper = styled.div<{
 	$isHidden?: boolean;
 }>`
-	background: ${COLORS.GRAY.G7};
+	background: ${colors.GREY_DS.G7};
 	position: sticky;
 	left: 0;
 	bottom: -100%;
 	width: 100%;
 	z-index: 100003;
 	${({ $isHidden }) => $isHidden && hidden}
-	border-top: 5px solid ${COLORS.GRAY.G6};
+	border-top: 5px solid ${colors.GREY_DS.G6};
 	animation: flyInBottom 0.4s ease forwards;
 
 	@keyframes flyInBottom {
@@ -169,7 +169,7 @@ const LinksContainer = styled.div`
 	text-decoration: underline;
 	margin: 0.75rem 0;
 	a svg path {
-		fill: ${COLORS.GRAY.G2};
+		fill: ${colors.GREY_DS.G2};
 	}
 `;
 
@@ -206,7 +206,7 @@ export const DetailedPopupContainer = styled.div`
 	}
 	&& a {
 		text-decoration: underline;
-		color: ${COLORS.BRAND_COLORS.HEADOUT_CANDY};
+		color: ${colors.CANDY_PINK};
 	}
 	li:not(:first-child) {
 		margin-top: 1rem;
@@ -221,7 +221,7 @@ export const DetailedPopupContainer = styled.div`
 		width: 1px;
 	}
 	::-webkit-scrollbar-thumb {
-		background-color: ${COLORS.GRAY.G4};
+		background-color: ${colors.GREY_DS.G4};
 	}
 
 	@media (max-width: 768px) {

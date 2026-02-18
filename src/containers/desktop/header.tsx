@@ -1071,27 +1071,12 @@ class HeaderElements extends React.Component<
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
-		const isAppTicketsPage = doesCurrentRouteIncludeString(
-			'/apps',
-			location,
-		);
-		const isAppDropsPage = doesCurrentRouteIncludeString(
-			'/apps/drops',
-			location,
-		);
 		const isGuaranteePage = this.isGuaranteePage();
 		const isTransparentHeader =
 			transparentBar &&
 			(isHomePageUrl(location.pathname) || isGuaranteePage);
-
-		const isDarkPurpleBg = isAppTicketsPage && !isAppDropsPage;
-
 		const shouldShowSearchStrip =
-			!isTransparentHeader &&
-			showSearch &&
-			!doesCurrentRouteIncludeString('/audio-guide', location) &&
-			!isAppTicketsPage &&
-			!isGuaranteePage;
+			!isTransparentHeader && showSearch && !isGuaranteePage;
 
 		return (
 			<HeaderWrapperStyled
@@ -1099,7 +1084,6 @@ class HeaderElements extends React.Component<
 				$currentPage={currentPage}
 				$isAtTop={isAtTop}
 				$transparentBg={isTransparentHeader}
-				$darkPurpleBg={isDarkPurpleBg}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
 			>
@@ -1107,9 +1091,7 @@ class HeaderElements extends React.Component<
 					<div className='header-first-row'>
 						{/* @ts-expect-error TS(2739): Type '{ forceFullyWhitewash: any; clickUrl: string... Remove this comment to see the full error message */}
 						<Logo
-							forceFullyWhitewash={
-								isTransparentHeader || isDarkPurpleBg
-							}
+							forceFullyWhitewash={isTransparentHeader}
 							clickUrl={landingUrl || '/'}
 						/>
 
@@ -1129,9 +1111,7 @@ class HeaderElements extends React.Component<
 							<Conditional if={!isErrorPage && !isGuaranteePage}>
 								<HeaderElementSection
 									// @ts-expect-error TS(2769): No overload matches this call.
-									$whiteText={
-										isTransparentHeader || isDarkPurpleBg
-									}
+									$whiteText={isTransparentHeader}
 									className={`notranslate ${
 										showLanguageDropdown ? 'selected' : ''
 									}`}
@@ -1149,15 +1129,13 @@ class HeaderElements extends React.Component<
 										size='small'
 										state='default'
 										variant={
-											isTransparentHeader ||
-											isDarkPurpleBg
+											isTransparentHeader
 												? 'tertiary'
 												: 'primary'
 										}
 										width='fit-content'
 										className={
-											isTransparentHeader ||
-											isDarkPurpleBg
+											isTransparentHeader
 												? languageCurrencySelectorDarkStylesOverride
 												: languageCurrencySelectorLightStylesOverride
 										}
@@ -1194,10 +1172,7 @@ class HeaderElements extends React.Component<
 								<Conditional if={!this.hideSignUpBox()}>
 									<HeaderLoginBox
 										// @ts-expect-error TS(2769): No overload matches this call.
-										secondaryButton={
-											isTransparentHeader ||
-											isDarkPurpleBg
-										}
+										secondaryButton={isTransparentHeader}
 									/>
 									<Loader fetchingStatus={fetchingStatus} />
 								</Conditional>
@@ -1286,7 +1261,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { lang: paramLang } = query;
 	const user = getUser(state);
 	const localizedContentLanguageCode = getLocalizedContentLanguageCode(state);
-	const host = getHost(state);
 	return {
 		currentCityCode,
 		user,

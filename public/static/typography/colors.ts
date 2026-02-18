@@ -136,6 +136,7 @@ const colors = {
 	DARK_PURPLE_CARD_BG: '#2e1f3e',
 	PALE_BLUE: '#EFF4FF',
 	PALE_CYAN: '#EFFCFF',
+	WARNING_RED_EXTRA: '#ffe6e6',
 };
 
 export default colors;

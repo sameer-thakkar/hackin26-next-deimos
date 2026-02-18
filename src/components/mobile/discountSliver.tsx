@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 
 import LP from 'Components/common/localizedTags/localizedParagraph';
 

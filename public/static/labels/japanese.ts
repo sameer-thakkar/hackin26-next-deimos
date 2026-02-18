@@ -1,19 +1,10 @@
-import { JA as JA_AQUA } from '@headout/aqua/src/constants/labels/japanese';
-
 export const JA = {
-	...JA_AQUA,
 	OR: '又は',
 	AT: 'で',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'のトップ経験 {0}',
 	},
-	CITY_PAGE_TOP_EXP: 'トップ',
 	CITY_PAGE_TOP_ATTR: 'トップ・アトラクション',
-	TOP_TRENDING_THINGS_TO_DO: 'トップ{0} トレンドの楽しみ方',
-	ONE_EXP_TO_EXPLORE: '{0} 探検する経験',
-	TOTAL_EXPS_TO_EXPLORE: '{0} 探検する経験',
-	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} 恋に落ちる方法 {1}',
-	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY: '{0} 恋のしかた {1}',
 	CTP_CFP_RECENTLY_CHECKED: 'あなたが最近チェックしたのは',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headoutおすすめ',
@@ -47,16 +38,12 @@ export const JA = {
 		},
 	},
 	CT_HEADER: 'ヒット行先',
-	BBC_SAVE_DISCOUNT: '{0}%の節約になる。',
 	BBC_CTA_SELECT_DATE: '体験日',
-	BBC_CTA_PICK_DATE: '日付を選択',
-	BBC_BEST_PRICE: '最安値保証',
 	BBC_CASHBACK_INFO:
 		'この体験をご予約いただくと、{0} のキャッシュバックを差し上げます。キャッシュバックは自動的にお客様のHeadoutアカウントに加算され、次回以降のHeadoutでのご予約にご利用いただけます。',
-	BBC_LOGIN_INFO:
-		'ご登録いただくと、ヘッドアウトクレジットとして{0} のキャッシュバックを差し上げます。次回の体験をお得にするためにご利用ください。永久に有効。',
 	LAST_ENTRY: '最終エントリ',
 	CLOSED: 'クローズド',
+	CLOSE: '閉じる',
 	OPERATING_HOURS: '営業時間',
 	SELECT_SCHEDULE: 'スケジュールを選択',
 	PRODUCT_CARD: {
@@ -151,8 +138,6 @@ export const JA = {
 	PBTI_DESC_3:
 		'24時間対応のグローバルサポートとライブチャットするか,よくある質問を閲覧する',
 	PBTI_DESC_4: 'アプリをダウンロードする',
-	YES: 'はい',
-	NO: 'いいえ',
 	PPMI_MISSING_ANY_INFO: '情報が足りない？',
 	PPMO_LET_US_KNOW: '知りたいことをHeadoutヘルプセンターと連絡する',
 	PPMI_CHAT: 'チャット',
@@ -488,7 +473,6 @@ export const JA = {
 	CP_YOU_PAY: '支払いは {0}',
 	CP_RECEIVE_CASHBACK: '{0} キャッシュバック',
 	CP_BILLABLE: {
-		CURRENCY: 'カードへの請求は {0}',
 		DESCRIPTION:
 			'あなたは{0} 、合計{1} 。銀行の為替レートによって、支払う合計金額が多少異なる場合があります。',
 		DESCRIPTION_WITH_USER_CURRENCY:
@@ -738,13 +722,12 @@ export const JA = {
 	CREATORS_AND_INFLUENCERS: 'クリエイターインフルエンサー',
 	CMN_GO_HOME: 'ホームページに戻る',
 	CMN_HEADOUT: 'ヘッドアウト',
-	CMN_ABOUT_US: 'Headoutについて',
 	CMN_SIGN_IN: '登録',
 	CMN_DOWNLOAD_APP: 'アプリをダウンロードする',
-	CMN_BACK: '戻る',
 	CMN_AWESOME: '素敵！',
 	CMN_NOTIFY_YOU: 'お知らせします。',
 	CMN_SEE_ALL: 'すべて表示',
+	SEE_ALL: 'すべて見る',
 	CMN_EDIT: '編集',
 	CMN_PROMO_CODE: 'プロモーションコード',
 	CMN_HEADOUT_DISCOUNT: 'Headout割引',
@@ -753,9 +736,7 @@ export const JA = {
 	CMN_NEW: 'NEW',
 	CMN_UNAVAILABLE: '利用不可',
 	FROM: 'から',
-	CMN_SAVE_UPTO_PERCENT: '{0}%まで節約',
 	OFF_PERCENT: '{0}パーセントオフ',
-	CMN_NOTE: '提示：',
 	CMN_NEXT: '次へ',
 	CMN_SELECT: '選択',
 	CMN_SOLD_OUT: '売り切れ',
@@ -774,7 +755,6 @@ export const JA = {
 		facebookMessenger: 'フェイスブックメッセンジャー',
 		whatsapp: 'WhatsApp',
 	},
-	HELP: 'ヘルプ',
 	PRODUCT_META_DESCRIPTION:
 		'{0} {1} のチケットを今すぐに予約できます！{0} の最安値とお得な情報。詳細情報、タイムスケジュール、口コミ、写真はこちらから。',
 	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'ヘッドアウトの楽しみ方',
@@ -807,7 +787,6 @@ export const JA = {
 		INPUT_PLACEHOLDER: 'Eメール',
 	},
 	LANGUAGE: '言語',
-	CURRENCY: '通貨',
 	POPULAR_CURRENCIES: '一般通貨',
 	MORE_CURRENCIES: 'より多くの通貨',
 	SELECT_LANGUAGE: '言語を選択',
@@ -1326,23 +1305,6 @@ export const JA = {
 	DISCOUNTED_SEATS_AVAILABLE: 'スペシャル・オファーのある日付',
 	VOUCHER: {
 		DUMMY_CALLOUT_COPY: 'このチケットは内部テスト専用です。使用不可。',
-		BOOKING_ID: '予約ID',
-		DOWNLOAD_AND_SHOW: 'ダウンロードショーチケット',
-		YOUR_TICKET: 'チケット',
-		CONFIRMATION_NUMBER: '確認番号の表示',
-		SCAN_TICKETS: 'チケットをスキャンする',
-		CLAIM_TICKETS: 'チケット請求',
-		DOWNLOAD_TICKETS: 'ダウンロードチケット',
-		UNLOCK_CODES_CTA: 'チケットIDを見る',
-		UNLOCK_TICKETS:
-			'以下のボタンをクリックし、あなた固有の登録IDを解除して公式ウェブサイトから申し込み、出場権を確保してください。',
-		START_REGISTRATION: '登録IDにアクセスする',
-		ACCESS_TRACKING_LINK: 'アクセス追跡リンク',
-		TRACKING_LINK: 'トラッキング・リンク',
-		ACCESS_DRIVER_AND_RIDE_DETAILS:
-			'ドライバーの詳細と集合場所については、こちらからアクセスしてください。',
-		DOWNLOAD_AND_SHOW_PARAGRAPH:
-			'ダウンロードしたチケットを会場でご提示ください。',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: '重要',
 			PARAGRAPH:
@@ -1350,41 +1312,12 @@ export const JA = {
 		},
 		EXCHANGE_TICKET_NOTE:
 			'会場でこのバウチャーと交換し、現物のチケットを受け取る。',
-		BOOKING_DETAILS: '予約の詳細',
-		IMPORTANT_INSTRUCTIONS: '重要な指示',
-		CANCELLATION_POLICY: 'キャンセルポリシー',
-		NEED_HELP: 'お困りですか？',
-		VISIT_HELP_PAGE: 'ヘルプページを見る',
-		URGENT_CALLS: '緊急の問題ですか？24時間365日対応',
-		SCAN_CODES: 'スキャンコード',
 		GRID: {
-			PURCHASED_BY: '購入者',
-			GUEST: 'ゲスト',
-			SEATS: '座席',
-			EXPERIENCE_DATE: '経験日',
-			DURATION: '期間',
-			TIME: '時間',
-			START_TIME: '開始時間',
 			CLOSING_TIME: '閉店時間',
-			OPENING_TIME: '開場時間',
-			VALID_UNTIL: '有効期限',
-			LOCATION_REACH_HERE: '場所（ここまで）',
-			PICKUP_LOCATION: 'ピックアップ場所',
-			DIRECTIONS: '道順',
-			LOCAL_PARTNER_DETAILS: '現地パートナーの詳細',
-			PARTNER_REF_NUMBER: 'パートナー参照番号',
 		},
 		COMMON_HELP_NOTE:
 			'注：このアクティビティに関するご質問や、ご予約に関するお問い合わせは、以下のウェブサイトをご覧ください。',
 		COMMON_HELP_CENTER: 'ヘルプセンター',
-		PENDING: {
-			EVENT_DETAILS: 'イベント詳細',
-			STATUS_PENDING: 'ステータス申請中',
-			RESERVATION_UNDER_PROGRESS:
-				'予約は現在進行中。チケットは間もなくEメールで送信されます。',
-			KINDLY_REFRESH:
-				'チケットを確認するには、このページを更新してください。',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: '訪問枠の予約',
 			RESERVE_MESSAGE: {
@@ -1395,15 +1328,7 @@ export const JA = {
 			CHECK_SLOT_MESSAGE: 'をクリックして利用可能なスロットを確認する。',
 			CLICK_HERE: 'ここをクリック',
 		},
-		CANCEL_RESERVATION_PENDING: 'ご予約はキャンセルされました',
-		TICKET_PAX_COUNT: 'チケット{0}{1}',
-		PURCHASE_DATE: '購入日',
-		DISCLAIMER_HEADING: '免責事項',
 		PRICE: '価格',
-		CHECK_IN: 'チェックイン',
-		DISCLAIMER_PARAGRAPH:
-			'このチケットで1名様が上記のパークまたはイベントに入場できます。  指定された日付のみ有効です。\n\t\t日付のないチケットは、当日パークが混雑した場合の入園を保証するものではありません。\n\t\t入口に掲示された各ゾーンの手続規則を遵守する責任を負う。\n\t\t許可なくチケットを転売することは禁止されています。\n\t\tさらに、別段の合意がない限り、チケットはいかなる広告または宣伝目的にも提供または使用することはできません。宝くじの使用。\n\t\tディズニーランド®・パリのシリアルナンバーがないチケットは無効となります。\n\t\tユーロ・ディズニー・アソシエイツS.A.S. - SIREN 397471822 - RCS MEAUX - 3,033,978,999.61ユーロ - L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 and 4484, L-D-22-3405, 3420, 3421, 3422 and 3454 and L-R-2587 and 2588.',
-		SELECTED_OPTION: '選択されたオプション',
 	},
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: 'すべてを見る {0}',
@@ -1559,8 +1484,6 @@ export const JA = {
 	},
 	USE_COUPON_CODE: 'クーポンコード使用',
 	MINIMUM_10_OFF: 'Headoutアプリで予約すると最低10%オフ',
-	SCAN_ME: 'スキャン・ミー',
-	BOOK_IN_APP: 'アプリで予約',
 	APP_PAGE: {
 		CITY_LINE: '{0} 体験チケットがあなたを待っている',
 		DOWNLOAD_APP_TO_ACCESS_TICKETS:
@@ -1613,20 +1536,12 @@ export const JA = {
 		EIFFEl_TOWER: 'エッフェル塔',
 		PARIS: 'パリ',
 	},
-	TOP_100: 'トップ100',
-	ASIA: 'アジア',
-	AFRICA: 'アフリカ',
-	EUROPE: 'ヨーロッパ',
-	NORTH_AMERICA: '北米',
-	SOUTH_AMERICA: '南米',
-	OCEANIA: 'オセアニア',
 	DISCOVER_ALL_CITIES_WORLDWIDE: '世界の全都市を検索',
 	DISCOVER_TOP_THINGS_WORLDWIDE: '世界の人気観光スポットをご紹介',
 	SECTION: 'セクション',
 	SELECTION_LABEL: 'このセクションのベストシート',
 	SELECTION_LABEL_SINGULAR: 'このセクションのベストシート',
 	CLICK_ON_SEATMAP: '下記をタップして座席を表示',
-	TICKET: 'チケット',
 	SELECT_GUESTS: 'ゲストの選択',
 	ROW: '列',
 	EXTERNAL_SEATMAP: {
@@ -1701,7 +1616,6 @@ export const JA = {
 			'クレジットはHeadoutウォレットに安全に保管されます。ログインしてウォレットの残高を確認する。',
 	},
 	PAYABLE_PER_PERSON: 'お一人様あたり',
-	UPCOMING_DESTINATIONS: '今後の目的地',
 	NEXT_ON_THE_MAP: '次のページ',
 	CONTINUE_BOOKING: '予約を続ける',
 	NEW_SELECT_PAGE: {
@@ -1873,8 +1787,6 @@ export const JA = {
 		SUB_HEADING_REMAINING:
 			'シームレスなアクセスのために各ゲストの名前を追加します。',
 	},
-	RE_SEE_GO_WE: '本当に私たちから離れたいのか？',
-	SAD_TO_SEE: 'あなたがいなくなるのは寂しい！',
 	THINK_TWICE: 'よく考えてほしい。',
 	ACCOUNT_DELETE_TEXT_1:
 		'アカウントを削除すると、予約履歴、保存された詳細、Headoutクレジット、その他の特典を失うことになります。一度削除されたアカウントは復元できませんが、いつでも新しいアカウントを作成することができます。',
@@ -1911,42 +1823,29 @@ export const JA = {
 		FROM_DESTINATION: 'からの日帰り旅行 {0}',
 	},
 	MANAGE_BOOKING_TITLE: 'ヘッドアウト予約ページの管理',
+
+	MANAGE_MY_BOOKING: {
+		RELOAD: '再読み込み',
+		CHAT_WITH_US: 'チャット',
+	},
+
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} セーブ',
 		SUFFIX: '{0}割引が適用される！',
 	},
 	USER_CURRENCY_PAYABLE: 'あなたが支払う {0}',
-	STEAL_RECOMMENDATIONS_FROM_EXPERTS: '専門家の推薦を盗む',
-	PLAN_YOUR_TRIP: '旅行の計画',
-	YOUR_TRAVEL_GUIDE_FOR_CITY: '旅行ガイド {0}',
-	TYPE_SOMETHING: '何かを入力する...',
 	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY: 'メールは正常に送信されました',
 	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: 'ニュースレターの購読',
 	ENTER_A_VALID_EMAIL_ID: '有効なメールアドレスを入力してください',
-	SIGN_UP_FOR_THE_LATEST: '最新{0} 旅行ガイドを購読する',
 	GET_A_FREE_CITY_GUIDE:
 		'11K+の記事からキュレートされた無料の都市ガイドを入手する',
-	TRAVEL_TIPS_TO_YOUR_INBOX:
-		'{0} 、旅のヒント、ブログ、旅程をメールでお届けします。',
-	HANDPICKED_ITINERARIES: '厳選された旅程',
-	MOST_LOVED_ITINERARIES: 'お客様に最も愛された旅程',
 	DAY_PLAN: '日間プラン',
 	DAY: '日',
 	DAYS: 'デイズ',
-	CITY_IN_FOCUS: '{0} フォーカス',
 	SAVE_AT_LEAST_10: '少なくとも10％の節約',
 	TOP_OFFERS: 'トップオファー',
 	GUARANTEED_SAVINGS: '貯蓄保証',
-	TOP_OFFERS_TODAY: 'トップ・オファー',
-	DEAL_OR_NO_DEAL: 'ディールかノーディールか？',
-	DO_MORE_SAVE_MORE: 'もっとやって、もっと節約しよう',
-	BEST_KEPT_SECRETS: '最高の秘密、シー...',
-	BUCKET_LIST_EXPERIENCES: 'バケットリスト',
-	EAT_LIKE_NO_ONE_WATCHING: '誰も見ていないところで食べる',
-	EXPLORE_CITY_LIKE_LOCAL: '地元の人のように{0} を探索する',
 	TIPS_TRICKS_AND_MORE: 'ヒント、トリック、その他',
-	BEST_SEATS: 'このセクションで最高の隣席',
-	DETAILED_DUBAI_ITINERARY: '詳細{0} 旅程',
 	FEEDBACK: {
 		OR: 'または',
 		PLEASE_ENTER_NAME: 'フルネームを入力してください',
@@ -1974,7 +1873,6 @@ export const JA = {
 		MAX_SIZE: '最大サイズ10MB',
 		ENTER_EMAIL: '予約時に使用したEメールIDを入力してください。',
 	},
-	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} 包装されていない旅行ガイド',
 	CLOSED_ON: '定休日',
 	FREE_ENTRY_ON: '入場無料',
 	AND: 'そして',

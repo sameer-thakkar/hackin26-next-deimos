@@ -1,6 +1,5 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Router from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -11,7 +10,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import withCookies from 'HOC/withCookies';
 
 import { BrandLoader } from 'Components/common/brandLoader';
-import CreditsSection from 'Components/common/creditsSection';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ResetPassword from 'Components/desktop/resetPassword';
 import VerticalProductCards from 'Components/desktop/verticalProductCards';
@@ -51,10 +49,6 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-const MyBookingsScreen = dynamic(() =>
-	import('@headout/aqua').then(module => module.MyBookingsScreen),
-);
 
 const ProfileContentWrapper = styled.div`
 	max-width: 75rem;
@@ -217,50 +211,30 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 		onMountDispatch({ cityCode: currentCityCode, cookies });
 
 		const activeTab = this.getActiveTab();
-		const isCreditsPage = activeTab === PROFILE_PAGE_TAB.CREDITS;
-		const isBookingsPage = activeTab === PROFILE_PAGE_TAB.BOOKING;
 
-		if (!(isCreditsPage || isBookingsPage)) {
-			trackPageView({
-				pageType: PAGE_TYPE.ACCOUNT,
-				isUserLoggedIn: user ? 'Yes' : 'No',
-			});
+		// Redirect removed tabs
+		if (activeTab === 'booking' || activeTab === 'credits') {
+			Router.replace('/');
+			return;
 		}
 
-		if (!cookies?.[COOKIE.IS_SIGNED_IN] && !isCreditsPage) {
+		trackPageView({
+			pageType: PAGE_TYPE.ACCOUNT,
+			isUserLoggedIn: user ? 'Yes' : 'No',
+		});
+
+		if (!cookies?.[COOKIE.IS_SIGNED_IN]) {
 			Router.replace('/');
 		}
 	}
 
 	getActiveTab = () =>
-		this.props.params.profileTypePage || PROFILE_PAGE_TAB.BOOKING;
+		this.props.params.profileTypePage || PROFILE_PAGE_TAB.RESET_PASSWORD;
 
 	getMiddleContentSection = () => {
-		const {
-			// location,
-			// currentCityCode,
-			user,
-			resetPassword,
-			onResetAffiliatePassword,
-			languageCode,
-		} = this.props;
+		const { user, resetPassword, onResetAffiliatePassword } = this.props;
 		const activeTab = this.getActiveTab();
 		switch (activeTab) {
-			case PROFILE_PAGE_TAB.BOOKING: {
-				return (
-					<MyBookingsScreen // @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'.
-						language={languageCode}
-						serviceName='Deimos'
-					/>
-				);
-			}
-			case PROFILE_PAGE_TAB.CREDITS: {
-				return (
-					<ProfileContentWrapper>
-						<CreditsSection />
-					</ProfileContentWrapper>
-				);
-			}
 			case PROFILE_PAGE_TAB.RESET_PASSWORD: {
 				return (
 					<ResetPassword
@@ -271,12 +245,11 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 				);
 			}
 			default:
-				return (
-					<MyBookingsScreen // @ts-expect-error Type 'string' is not assignable to type 'TLanguageCode'.
-						language={languageCode}
-						serviceName='Deimos'
-					/>
-				);
+				// Redirect to home for removed tabs (booking/credits)
+				if (typeof window !== 'undefined') {
+					Router.replace('/');
+				}
+				return null;
 		}
 	};
 
@@ -327,11 +300,18 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 			location,
 		} = this.props;
 		const { query } = location;
+
+		// Redirect removed tabs
+		if (profileTypePage === 'booking' || profileTypePage === 'credits') {
+			Router.replace('/');
+			return;
+		}
+
 		const validTab =
 			profileTypePage &&
 			Object.values(PROFILE_PAGE_TAB).includes(profileTypePage)
 				? profileTypePage
-				: PROFILE_PAGE_TAB.BOOKING;
+				: PROFILE_PAGE_TAB.RESET_PASSWORD;
 		const validatedLocation = {
 			pathname: `${lang ? `/${lang}` : ''}/profile/${validTab}`,
 			query,
@@ -348,7 +328,15 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 		const { helmetFunctions, user } = this.props;
 		const activeTab = this.getActiveTab();
 
-		if (!user && activeTab !== PROFILE_PAGE_TAB.CREDITS) {
+		// Redirect removed tabs
+		if (activeTab === 'booking' || activeTab === 'credits') {
+			if (typeof window !== 'undefined') {
+				Router.replace('/');
+			}
+			return null;
+		}
+
+		if (!user) {
 			return <BrandLoader isLoading />;
 		}
 

@@ -18,7 +18,6 @@ import { getDomainConfig, getHost } from 'Utils/stateUtils';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
 	PAGE_TYPE,
-	PROFILE_PAGE_TAB,
 	UserProfileTypes,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -354,7 +353,7 @@ class HeaderUserBox extends React.Component<
 							<div className={'account-items'}>
 								<Conditional if={!isWhitelabel}>
 									<a
-										href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.BOOKING}`}
+										href={`${langURLPrefix}/profile/${'booking'}`}
 										className='item-link account-item'
 										rel='nofollow'
 									>
@@ -380,7 +379,7 @@ class HeaderUserBox extends React.Component<
 											<>{this.getUserCreditsSection()}</>
 										) : (
 											<a
-												href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.CREDITS}`}
+												href={`${langURLPrefix}/profile/${'credits'}`}
 												className={'item-link'}
 												rel='nofollow'
 											>

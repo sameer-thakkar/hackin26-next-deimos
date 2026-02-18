@@ -7,7 +7,6 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Icon } from '@headout/eevee';
-import { COLORS } from '@headout/fresh-aer';
 import Transportation from '@headout/onix/web/category/transportation/Transportation';
 import Clock from '@headout/onix/web/ui/stroke/Clock';
 import Edit from '@headout/onix/web/ui/stroke/Edit';
@@ -208,7 +207,7 @@ const StyledRowContainer = styled.div`
 	align-items: center;
 
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-	color: ${COLORS.GRAY.G2};
+	color: ${colors.GREY_DS.G2};
 
 	span {
 		white-space: nowrap;
@@ -229,7 +228,7 @@ const StyledRowContainer = styled.div`
 		width: 0.875rem;
 		margin-left: 0.125rem;
 		path {
-			fill: ${COLORS.GRAY.G3};
+			fill: ${colors.GREY_DS.G3};
 		}
 	}
 `;

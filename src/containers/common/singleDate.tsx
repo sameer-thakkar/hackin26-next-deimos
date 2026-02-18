@@ -4,7 +4,6 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -37,7 +36,7 @@ const SingleTourDateSectionWrapper = styled.div<{ isNarrow?: boolean }>`
 						: TYPE_LABELS.HEADING_XS,
 				)};
 			color: ${({ isNarrow }) =>
-				isNarrow ? COLORS.TEXT.PEACHY_ORANGE_3 : colors.GREY['44']};
+				isNarrow ? colors.PEACHY_ORANGE : colors.GREY['44']};
 			font-size: ${({ isNarrow }) => isNarrow && '0.875rem'};
 		}
 	}
@@ -50,7 +49,7 @@ const SingleTourDateSectionWrapper = styled.div<{ isNarrow?: boolean }>`
 					: TYPE_LABELS.HEADING_SMALL,
 			)};
 		color: ${({ isNarrow }) =>
-			isNarrow ? COLORS.TEXT.PEACHY_ORANGE_3 : colors.GREY['44']};
+			isNarrow ? colors.PEACHY_ORANGE : colors.GREY['44']};
 	}
 
 	@media (max-width: 768px) {

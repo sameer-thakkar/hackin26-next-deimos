@@ -1,7 +1,4 @@
-import { ZH_HANT as ZH_HANT_AQUA } from '@headout/aqua/src/constants/labels/traditionalChinese';
-
 export const ZH_HANT = {
-	...ZH_HANT_AQUA,
 	OR: 'or',
 	AT: 'at',
 
@@ -51,16 +48,10 @@ export const ZH_HANT = {
 
 	CT_HEADER: '熱門城市',
 	BBC_CTA_SELECT_DATE: '選擇日期',
-	BBC_CTA_PICK_DATE: '選擇日期',
-	BBC_BEST_PRICE: '最優價格保障',
 
 	BBC_CASHBACK_INFO:
 		'預定成功後，您將得到{0}現金返還。 ' +
 		'返還的現金將以積分形式自動打入您的Headout帳號,在後續預定時可直接使用。',
-
-	BBC_LOGIN_INFO:
-		'您必須登入Headout帳號以積分形式獲取{0}現金返還。' +
-		' 該積分可在未來任何預定中使用。',
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: '查看有效期',
@@ -121,9 +112,7 @@ export const ZH_HANT = {
 	PBTI_DESC_4: '下載手機App，獲取手機App專項產品。',
 
 	// missingAnyInfo.jsx
-	YES: '是',
 
-	NO: '否',
 	PPMI_MISSING_ANY_INFO: '遺留任何信息？',
 	PPMO_LET_US_KNOW: '如有任何遺漏，請與我們聯繫',
 
@@ -235,7 +224,6 @@ export const ZH_HANT = {
 	CP_RECEIVE_CASHBACK: '您將收到{0}現金返還',
 
 	CP_BILLABLE: {
-		CURRENCY: '您將支付{0}',
 		DESCRIPTION: '此處顯示的價格基於當前匯率以{0}表示。您將以{1}支付。',
 	},
 
@@ -485,10 +473,8 @@ export const ZH_HANT = {
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: '回主頁',
 
-	CMN_ABOUT_US: '有關我們',
 	CMN_SIGN_IN: '登錄',
 	CMN_DOWNLOAD_APP: '下載應用程序',
-	CMN_BACK: '返回',
 	CMN_AWESOME: '太棒了！',
 	CMN_NOTIFY_YOU: '我們將通知您。',
 	CMN_SEE_ALL: '查看全部',
@@ -499,9 +485,7 @@ export const ZH_HANT = {
 	CMN_LIVE_CHAT: '遇到問題？請與我們的24小時客服聯繫。',
 	CMN_UNAVAILABLE: '無效',
 	FROM: '從',
-	CMN_SAVE_UPTO_PERCENT: '節省高達{0}%',
 	MORE: '更多',
-	CMN_NOTE: '提示：',
 	CMN_NEXT: '下一個',
 	CMN_SELECT: '選擇',
 	CMN_SOLD_OUT: '售罄',
@@ -521,8 +505,6 @@ export const ZH_HANT = {
 		whatsapp: 'WhatsApp',
 	},
 
-	HELP: '幫助',
-
 	PRODUCT_META_DESCRIPTION:
 		'立即預訂您的{0} {1}票券！我們會{0}提供最優價格。更多信息，時間，評價及照片請在這裏查看',
 
@@ -540,7 +522,6 @@ export const ZH_HANT = {
 	},
 
 	LANGUAGE: '語言',
-	CURRENCY: '貨幣',
 
 	// Search Bar
 	SEARCH_BAR: {

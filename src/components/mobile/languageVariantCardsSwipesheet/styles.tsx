@@ -2,8 +2,8 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
+import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -20,8 +20,7 @@ export const VariantCardWrapper = styled.div<{
 }>`
 	border-radius: 0.75rem;
 	border: 0.0625rem solid
-		${({ isSelected }) =>
-			isSelected ? COLORS.BRAND_COLORS.PURPS : COLORS.GRAY.G6};
+		${({ isSelected }) => (isSelected ? colors.PURPS : colors.GREY_DS.G6)};
 	display: flex;
 	justify-content: space-between;
 	flex-direction: column;
@@ -32,12 +31,12 @@ export const VariantCardWrapper = styled.div<{
 		gap: 1.5rem;
 		span {
 			color: ${({ isUnavailable }) =>
-				isUnavailable ? COLORS.GRAY.G4 : COLORS.GRAY.G2};
+				isUnavailable ? colors.GREY_DS.G4 : colors.GREY_DS.G2};
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
 		}
 		.sold-out-label {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
-			color: ${COLORS.GRAY.G4};
+			color: ${colors.GREY_DS.G4};
 			margin-left: auto;
 			white-space: nowrap;
 		}
@@ -62,7 +61,7 @@ export const VariantBody = styled.div<{ isAvailable?: boolean }>`
 		&:hover,
 		&:active {
 			background-color: ${({ isAvailable }) =>
-				isAvailable ? COLORS.PURPS_LEVEL[10] : 'transparent'};
+				isAvailable ? colors.PURPS_LEVEL[10] : 'transparent'};
 		}
 	}
 `;
@@ -75,11 +74,11 @@ export const VariantBodyLeftGroup = styled.div<{ unavailable?: boolean }>`
 	gap: 0.25rem;
 	.sold-out {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-		color: ${COLORS.GRAY.G2};
+		color: ${colors.GREY_DS.G2};
 	}
 	.scratch-price {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-		color: ${COLORS.GRAY.G4};
+		color: ${colors.GREY_DS.G4};
 		.scratch {
 			text-decoration: line-through;
 		}
@@ -96,14 +95,14 @@ export const VariantBodyLeftGroup = styled.div<{ unavailable?: boolean }>`
 			letter-spacing: 0.0125rem;
 			border-radius: 0.125rem;
 			padding: 0 0.25rem 0.125rem;
-			color: ${COLORS.BRAND_COLORS.WHITE};
-			background-color: ${COLORS.TEXT.OKAY_GREEN_3};
+			color: ${colors.WHITE};
+			background-color: ${colors.GREEN_3};
 		}
 		.price {
 			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 			color: ${({ unavailable }) => {
-				if (unavailable) return COLORS.GRAY.G4;
-				return COLORS.GRAY.G2;
+				if (unavailable) return colors.GREY_DS.G4;
+				return colors.GREY_DS.G2;
 			}};
 			@media (max-width: 768px) {
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
@@ -113,7 +112,7 @@ export const VariantBodyLeftGroup = styled.div<{ unavailable?: boolean }>`
 `;
 
 export const ReadMoreSection = styled.div<{ isReadMoreOpen?: boolean }>`
-	background-color: ${COLORS.GRAY.G8};
+	background-color: ${colors.GREY_DS.G8};
 	padding: 0.75rem;
 	display: flex;
 	flex-direction: column;
@@ -125,7 +124,7 @@ export const ReadMoreSection = styled.div<{ isReadMoreOpen?: boolean }>`
 		display: flex;
 		justify-content: space-between;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
-		color:${COLORS.GRAY.G3};
+		color:${colors.GREY_DS.G3};
 		svg {
 			width: 0.75rem;
 			height: 0.75rem;
@@ -133,7 +132,7 @@ export const ReadMoreSection = styled.div<{ isReadMoreOpen?: boolean }>`
 		}
 	}
 	.read-more-content {
-		color: ${COLORS.GRAY.G3};
+		color: ${colors.GREY_DS.G3};
 		ul {
 			list-style: square;
 		}
@@ -142,7 +141,7 @@ export const ReadMoreSection = styled.div<{ isReadMoreOpen?: boolean }>`
 			${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)}
 			&::marker {
 				font-size: 0.625rem !important;
-				color: ${COLORS.GRAY.G3} !important;
+				color: ${colors.GREY_DS.G3} !important;
 			}
 		}
 	}

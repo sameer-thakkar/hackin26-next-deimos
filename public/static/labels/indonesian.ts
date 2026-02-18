@@ -1,7 +1,4 @@
-import { ID as ID_AQUA } from '@headout/aqua/src/constants/labels/indonesian';
-
 export const ID = {
-	...ID_AQUA,
 	OR: 'atau',
 	AT: 'at',
 
@@ -42,16 +39,10 @@ export const ID = {
 	},
 
 	CT_HEADER: 'Kota Terbaik',
-	BBC_SAVE_DISCOUNT: 'Anda menghemat {0}%',
 	BBC_CTA_SELECT_DATE: 'Pilih tanggal',
-	BBC_CTA_PICK_DATE: 'Pilih tanggal',
-	BBC_BEST_PRICE: 'Dijamin harga terbaik',
 
 	BBC_CASHBACK_INFO:
 		'Anda akan menerima cashback {0} saat memesan pengalaman ini. Cashback Anda akan secara otomatis dikreditkan ke akun Headout Anda dan dapat digunakan untuk pemesanan selanjutnya dengan Headout.',
-
-	BBC_LOGIN_INFO:
-		'Daftar untuk mendapatkan cashback {0} sebagai Kredit Headout. Gunakan cashback tersebut agar pengalaman Anda berikutnya lebih hemat. Berlaku selamanya.',
 
 	PRODUCT_CARD: {
 		CASHBACK: 'Cashback {0}',
@@ -125,8 +116,6 @@ export const ID = {
 	PBTI_DESC_4:
 		'Unduh aplikasinya dan dapatkan penawaran khusus aplikasi di ujung jari Anda',
 
-	YES: 'Ya',
-	NO: 'Tidak',
 	PPMI_MISSING_ANY_INFO: 'Ketinggalan informasi?',
 	PPMO_LET_US_KNOW: 'Silakan beri tahu kami Anda ketinggalan informasi apa',
 	PPMI_CHAT: 'Obrolan',
@@ -367,7 +356,6 @@ export const ID = {
 	CP_RECEIVE_CASHBACK: 'Anda akan menerima cashback {0}',
 
 	CP_BILLABLE: {
-		CURRENCY: 'Kartu Anda akan ditagih dalam {0}',
 		DESCRIPTION:
 			'Harga yang ditampilkan di sini adalah dalam {0} sesuai kurs saat ini. Kartu Anda akan ditagih dalam {1}.',
 	},
@@ -655,10 +643,8 @@ export const ID = {
 	FT_AFFILIATES_PORTAL: 'Afiliasi',
 	CMN_GO_HOME: 'Kembali ke Beranda',
 	CMN_HEADOUT: 'Headout',
-	CMN_ABOUT_US: 'Tentang kami',
 	CMN_SIGN_IN: 'Masuk',
 	CMN_DOWNLOAD_APP: 'Unduh aplikasi',
-	CMN_BACK: 'KEMBALI',
 	CMN_AWESOME: 'Luar biasa!',
 	CMN_NOTIFY_YOU: 'Kami akan memberi tahu Anda.',
 	CMN_SEE_ALL: 'Lihat Semua',
@@ -672,8 +658,6 @@ export const ID = {
 
 	CMN_NEW: 'Baru',
 	CMN_UNAVAILABLE: 'Tidak tersedia',
-	CMN_SAVE_UPTO_PERCENT: 'Hemat hingga {0}%',
-	CMN_NOTE: 'CATATAN:',
 	CMN_NEXT: 'BERIKUTNYA',
 	CMN_SELECT: 'PILIH',
 	CMN_SOLD_OUT: 'HABIS TERJUAL',
@@ -695,8 +679,6 @@ export const ID = {
 		whatsapp: 'WhatsApp',
 	},
 
-	HELP: 'Bantuan',
-
 	PRODUCT_META_DESCRIPTION:
 		'Pesan tiket {0} {1} Anda sekarang! Harga dan penawaran terbaik untuk {0}. Temukan informasi selengkapnya, jadwal, ulasan, dan foto di sini.',
 
@@ -715,7 +697,6 @@ export const ID = {
 	},
 
 	LANGUAGE: 'Bahasa',
-	CURRENCY: 'Mata Uang',
 	SELECT_LANGUAGE: 'Pilih Bahasa',
 	SELECT_CURRENCY: 'Pilih Mata Uang',
 

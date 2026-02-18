@@ -1353,10 +1353,6 @@ export const getPricingStore = (state: {
 	return state?.pricingStore?.byProductId ?? null;
 };
 
-const getProductStore = (state: Record<keyof typeof reducers, any>) => {
-	return state?.productStore?.byId ?? null;
-};
-
 export const getProductFeatureFlags = (
 	state: Record<keyof typeof reducers, any>,
 	id: string | number,
@@ -1375,37 +1371,6 @@ export const getCollectionCitiesRanking = (state: any, cityCode: string) => {
 export const getCountryFromCurrentCity = (state: any) => {
 	const currentCity = getCurrentCity(state);
 	return currentCity?.country;
-};
-
-const getCloudFrontCountryCode = (state: any) => {
-	return state?.device?.cloudFrontCountry;
-};
-
-const getPageLoaderCount = (state: any) => {
-	return state?.page?.pageLoaderCount || 0;
-};
-
-const getLoginModalFlowType = (state: any) => {
-	return state?.user?.loginModalFlowType;
-};
-
-export const getConfirmationPageExperimentBucket = (
-	state: any,
-): 'CONTROL' | 'TREATMENT' | undefined => {
-	return state?.experiments?.experiments?.[
-		'confirmation-page-recommendation-360'
-	];
-};
-
-const getSeatMapExperimentBucket = (state: any): string | undefined => {
-	if (
-		typeof state?.experiments?.experiments?.['view_from_seats'] === 'string'
-	) {
-		return state?.experiments?.experiments?.[
-			'view_from_seats'
-		].toUpperCase();
-	}
-	return state?.experiments?.experiments?.['view_from_seats'];
 };
 
 export const getGuideProfilesExperimentBucket = (

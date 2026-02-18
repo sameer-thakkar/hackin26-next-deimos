@@ -1,7 +1,4 @@
-import { NL as NL_AQUA } from '@headout/aqua/src/constants/labels/nederlands';
-
 export const NL = {
-	...NL_AQUA,
 	OR: 'of',
 	AT: 'om',
 
@@ -9,10 +6,7 @@ export const NL = {
 		title: 'De beste ervaringen in {0}',
 	},
 
-	CITY_PAGE_TOP_EXP: 'Topervaringen',
 	CITY_PAGE_TOP_ATTR: 'Topbezienswaardigheden',
-	ONE_EXP_TO_EXPLORE: '{0} ervaring om te ontdekken',
-	TOTAL_EXPS_TO_EXPLORE: '{0} ervaringen om te ontdekken',
 	CTP_CFP_RECENTLY_CHECKED: 'Recent bekeken',
 	CONTINUE_BOOKING: 'Boeking voortzetten',
 
@@ -61,21 +55,15 @@ export const NL = {
 	},
 
 	CT_HEADER: 'Topsteden',
-	BBC_SAVE_DISCOUNT: 'Je bespaart {0}%',
 	BBC_CTA_SELECT_DATE: 'Kies een datum',
-	BBC_CTA_PICK_DATE: 'Kies een datum',
-	BBC_BEST_PRICE: 'Beste prijsgarantie',
 
 	BBC_CASHBACK_INFO:
 		'Je krijgt {0} cashback wanneer uw deze ervaring kiest. ' +
 		'Je cashback zal automatisch worden bijgeschreven op je Headout account en kan worden gebruikt voor elke toekomstige reservering.',
 
-	BBC_LOGIN_INFO:
-		'Registreer en ontvang {0} cashback als Headout-credits. ' +
-		'Gebruik ze voor je volgende ervaring bij ons. Onbeperkt geldig.',
-
 	LAST_ENTRY: 'Laatste toegang',
 	CLOSED: 'Gesloten',
+	CLOSE: 'Sluiten',
 	OPERATING_HOURS: 'Openingstijden',
 	SELECT_SCHEDULE: 'Kies een schema',
 
@@ -245,9 +233,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PBTI_DESC_4: 'Download de app en ontvang app-only aanbiedingen',
 
 	// missingAnyInfo.jsx
-	YES: 'Ja',
 
-	NO: 'Nee',
 	PPMI_MISSING_ANY_INFO: 'Mis je informatie?',
 	PPMO_LET_US_KNOW: 'Laat ons alsjeblieft weten wat er mist in de ',
 	PPMI_CHAT: 'chat',
@@ -557,7 +543,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CP_RECEIVE_CASHBACK: 'Je ontvangt {0} cashback',
 
 	CP_BILLABLE: {
-		CURRENCY: 'Uw kaart wordt belast in {0}',
 		DESCRIPTION:
 			'De hier getoonde prijs in {0} volgt de huidige conversieratio. Uw kaart wordt in rekening gebracht in {1}.',
 	},
@@ -899,13 +884,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Ga naar Homepage',
 
-	CMN_ABOUT_US: 'Over ons',
 	CMN_SIGN_IN: 'Inloggen',
 	CMN_DOWNLOAD_APP: 'Download de app',
-	CMN_BACK: 'TERUG',
 	CMN_AWESOME: 'Geweldig!',
 	CMN_NOTIFY_YOU: 'We zullen je informeren.',
 	CMN_SEE_ALL: 'Bekijk Alles',
+	SEE_ALL: 'Bekijk alles',
 	CMN_EDIT: 'BEWERK',
 	CMN_PROMO_CODE: 'Promotiecode',
 	CMN_HEADOUT_DISCOUNT: 'Headout Korting',
@@ -913,9 +897,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CMN_LIVE_CHAT: 'Heb je een vraag? Live chat 24/7 met onze experts',
 	CMN_UNAVAILABLE: 'Niet beschikbaar',
 	FROM: 'Van',
-	CMN_SAVE_UPTO_PERCENT: 'Bespaar tot {0}%',
 	OFF_PERCENT: '{0}% korting',
-	CMN_NOTE: 'NOTITIE:',
 	CMN_NEXT: 'VOLGENDE',
 	CMN_SELECT: 'SELECTEER',
 	CMN_SOLD_OUT: 'UITVERKOCHT',
@@ -940,7 +922,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	CMN_NEW: 'Nieuw',
-	HELP: 'Help',
 
 	PRODUCT_META_DESCRIPTION:
 		"Reserveer nu je {0} {1} kaartjes! De beste prijzen en aanbiedingen voor {0}. Vind hier meer informatie, tijdstippen, recensies en foto's.",
@@ -986,7 +967,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	LANGUAGE: 'Talen',
-	CURRENCY: 'Valuta',
 	POPULAR_CURRENCIES: 'Populaire valuta',
 	MORE_CURRENCIES: 'Meer valuta',
 	SELECT_LANGUAGE: 'Taal selecteren',
@@ -1530,25 +1510,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	// ****************** Voucher Page ************************
 	VOUCHER: {
-		CHECK_IN: 'Inchecken',
 		DUMMY_CALLOUT_COPY:
 			'Dit ticket is alleen voor interne testdoeleinden. Niet beschikbaar voor gebruik.',
-		BOOKING_ID: 'Bestellings-ID',
-		DOWNLOAD_AND_SHOW: 'Download je ticket en laat het zien',
-		YOUR_TICKET: 'Jouw ticket',
-		CONFIRMATION_NUMBER: 'Laat bevestigingsnummer zien',
-		UNLOCK_CODES_CTA: 'Bekijk ticket-ID',
-		UNLOCK_TICKETS:
-			'Klik op de knop hieronder om je unieke registratie-ID te ontgrendelen en je aan te melden op de officiële website om je plek te verzekeren.',
-		START_REGISTRATION: 'Toegang tot je registratie-ID',
-		SCAN_TICKETS: 'Scan Tickets',
-		DOWNLOAD_TICKETS: 'Download ticket',
-		CLAIM_TICKETS: 'Tickets ontvangen',
-		ACCESS_TRACKING_LINK: 'Toegang tot trackinglink',
-		TRACKING_LINK: 'Volglink',
-		ACCESS_DRIVER_AND_RIDE_DETAILS:
-			'Hier krijgt u toegang tot de details van de chauffeur en informatie over de ontmoetingsplaats.',
-		DOWNLOAD_AND_SHOW_PARAGRAPH: 'Download en laat tickets op locatie zien',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: 'Belangrijk',
 			PARAGRAPH:
@@ -1556,40 +1519,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 		EXCHANGE_TICKET_NOTE:
 			'Wissel deze voucher in bij de locatie om fysieke tickets op te halen.',
-		BOOKING_DETAILS: 'Details boeking',
-		IMPORTANT_INSTRUCTIONS: 'Important Instructions',
-		CANCELLATION_POLICY: 'Annuleringsbeleid',
-		NEED_HELP: 'Hulp nodig?',
-		VISIT_HELP_PAGE: 'Bezoek onze hulp pagina',
-		URGENT_CALLS: 'Heb je een probleem? Bel ons 24x7',
-		SCAN_CODES: 'Scan Codes',
 		GRID: {
-			PURCHASED_BY: 'Gekocht door',
-			GUEST: 'Gasten',
-			SEATS: 'Zitplaatsen',
-			TIME: 'Tijd',
-			EXPERIENCE_DATE: 'Datum van ervaring',
-			DURATION: 'duurt',
-			START_TIME: 'Starttijd',
 			CLOSING_TIME: 'Sluitingstijd',
-			OPENING_TIME: 'Openingstijd',
-			VALID_UNTIL: 'Geldig tot',
-			LOCATION_REACH_HERE: 'Locatie (Hier bekijken)',
-			PICKUP_LOCATION: 'Ophaallocatie',
-			DIRECTIONS: 'Routebeschrijving',
-			LOCAL_PARTNER_DETAILS: 'Lokale partner details',
-			PARTNER_REF_NUMBER: 'Partner referentie nummer',
 		},
 		COMMON_HELP_NOTE:
 			'Let op: als je vragen hebt over deze activiteit of vragen over je reservering, bezoek dan ons',
 		COMMON_HELP_CENTER: 'Hulpcentrum.',
-		PENDING: {
-			EVENT_DETAILS: 'Eventinformatie',
-			STATUS_PENDING: 'Status: In afwachting',
-			RESERVATION_UNDER_PROGRESS:
-				'De reservering wordt verwerkt. Je kaartjes worden binnenkort naar je mail gestuurd.',
-			KINDLY_REFRESH: 'Refresh deze pagina om je kaartjes te zien.',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: 'Boek een tijdslot voor uw bezoek',
 			RESERVE_MESSAGE: {
@@ -1600,19 +1535,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			CHECK_SLOT_MESSAGE: 'om de beschikbare slots te controleren.',
 			CLICK_HERE: 'Klik hier',
 		},
-		CANCEL_RESERVATION_PENDING: 'Je reservering is geannuleerd',
-		TICKET_PAX_COUNT: 'Ticket {0} van {1}',
-		PURCHASE_DATE: 'Aankoopdatum',
-		DISCLAIMER_HEADING: 'Disclaimer',
 		PRICE: 'Prijs',
-		DISCLAIMER_PARAGRAPH: `Dit ticket geeft één persoon toegang tot het (de) hierboven aangegeven park(en) of evenement.  Het is alleen geldig voor de aangegeven datum of data.
-		Een ticket zonder datum garandeert geen toegang tot het/de park(en) in het geval dat het park op die dag overvol is.
-		De persoon is verantwoordelijk voor het naleven van het reglement van elke zone dat bij de ingang is opgehangen.
-		Het is verboden om het ticket door te verkopen, tenzij hiervoor toestemming is gegeven.
-		Bovendien mogen de tickets, tenzij anders overeengekomen, niet worden aangeboden of gebruikt voor reclame- of promotiedoeleinden, d.w.z. loterijgebruik.
-		Een ticket zonder serienummer van Disneyland® Paris is ongeldig.
-		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licenties L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 en 4484, L-D-22-3405, 3420, 3421, 3422 en 3454 en L-R-25-2587 en 2588.`,
-		SELECTED_OPTION: 'Geselecteerde optie',
 	},
 
 	BROWSE_BY_THEMES: {
@@ -1837,8 +1760,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	USE_COUPON_CODE: 'GEBRUIK KORTINGSCODE',
 	MINIMUM_10_OFF: 'Minstens 10% korting als je boekt via de Headout-app',
-	SCAN_ME: 'Scan me',
-	BOOK_IN_APP: 'Boek in de app',
 
 	APP_PAGE: {
 		CITY_LINE: 'Je tickets voor de {0} belevenis wachten op je!',
@@ -1883,13 +1804,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		PARIS: 'Parijs',
 	},
 
-	TOP_100: 'Top 100',
-	ASIA: 'Azië',
-	AFRICA: 'Afrika',
-	EUROPE: 'Europa',
-	NORTH_AMERICA: 'Noord-Amerika',
-	SOUTH_AMERICA: 'Zuid-Amerika',
-	OCEANIA: 'Oceanië',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Ontdek alle steden wereldwijd ',
 
 	DISCOVER_TOP_THINGS_WORLDWIDE:
@@ -1948,7 +1862,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	SECTION: 'Vak',
 	SELECTION_LABEL: 'De beste zitplaatsen naast elkaar',
 	SELECTION_LABEL_SINGULAR: 'De best beschikbare stoel in dit vak',
-	TICKET: 'Ticket',
 	CLICK_ON_SEATMAP: 'Tik en toon zitplaatsen',
 
 	EXTERNAL_SEATMAP: {
@@ -2031,7 +1944,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PAYABLE_PER_PERSON: 'Prijs per persoon',
 
 	// City SiteMap
-	UPCOMING_DESTINATIONS: 'Aankomende bestemmingen',
 	NEXT_ON_THE_MAP: 'De volgende op de kaart',
 
 	// SELECT_PAGE_EXPERIMENT
@@ -2232,7 +2144,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	ACCOUNT_DELETE_TEXT_1: `Als je je account verwijdert, verlies je je boekingsgeschiedenis, opgeslagen gegevens, Headout-credits en alle andere voordelen. Eenmaal verwijderd kunnen deze niet meer hersteld worden. Je kunt echter op elk moment een nieuwe account aanmaken.`,
 	ACCOUNT_DELETE_TEXT_2: `Lopende boekingen of terugbetalingen zijn niet langer toegankelijk. Als er onopgeloste problemen zijn met boekingen of annuleringen, kan het verwijderen van Headout worden vertraagd. Communicatie over actieve boekingen en openstaande kwesties blijft bestaan totdat de geboekte ervaring is afgerond. Als je vragen hebt, neem dan contact met ons op via support@headout.com.`,
 	ACCOUNT_DELETE_TEXT_3: `Headout kan bepaalde gegevens opslaan voor beveiliging, fraudepreventie of juridische redenen,`,
-	RE_SEE_GO_WE: 'Weet je zeker dat je ons wilt verlaten?',
 	DELETE: 'Verwijderen',
 	CANCEL: 'Annuleren',
 	SETTINGS: 'Instellingen',
@@ -2249,13 +2160,17 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	MANAGE_BOOKING_TITLE: 'Headout: mijn boekingen',
 
+	MANAGE_MY_BOOKING: {
+		RELOAD: 'Herladen',
+		CHAT_WITH_US: 'Chat met ons',
+	},
+
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} bespaard',
 		SUFFIX: '{0}% korting toegepast!',
 	},
 
 	USER_CURRENCY_PAYABLE: 'Je betaalt {0}',
-	BEST_SEATS: 'De beste naburige zitplaatsen in deze sectie',
 
 	// POI Additional Info Banner
 	CLOSED_ON: 'Gesloten op',

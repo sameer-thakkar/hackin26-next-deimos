@@ -45,7 +45,7 @@ Next Deimos is Headout's web frontend, built with Next.js 14+ and TypeScript. It
 - **Legacy**: Styled-components (being phased out)
 - **Typography**: Design tokens from `@headout/eevee` (preferred)
 - **Typography (Legacy)**: `@headout/aer` for font system integration (being phased out)
-- **Components**: `@headout/aqua`, `@headout/espeon` for shared UI components
+- **Components**: `@headout/espeon` for shared UI components
 - **Image Component**: Use `Image` from `@headout/espeon` (preferred over Next.js Image)
 
 **Component Organization:**
@@ -87,7 +87,6 @@ Critical import aliases defined in `tsconfig.json`:
 - **@headout/eevee**: Core design tokens (including typography) and components
 - **@headout/pixie**: Panda CSS utility wrapper
 - **@headout/aer**: Legacy typography system (prefer eevee design tokens for new code)
-- **@headout/aqua**: Additional component library
 - **@headout/espeon**: Extended component system (includes preferred Image component)
 
 ## Code Style and Standards

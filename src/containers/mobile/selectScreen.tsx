@@ -8,7 +8,6 @@ import styled, { keyframes } from 'styled-components';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Banner, Box, Icon } from '@headout/eevee';
-import { COLORS } from '@headout/fresh-aer';
 import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 import { css } from '@headout/pixie/css';
 
@@ -107,6 +106,7 @@ import type { ICurrency } from 'Constants/currency';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import SingleDateBlock from '../common/singleDate';
@@ -205,7 +205,7 @@ const DateChangeBanner = styled.div<{ addMargin?: boolean }>`
 	display: flex;
 	gap: 0.625rem;
 	align-items: start;
-	background-color: ${COLORS.BACKGROUND.FADED_PALE};
+	background-color: ${colors.FADED_PALE};
 	margin: ${({ addMargin }) => addMargin && '0 1rem'};
 	overflow: hidden;
 	animation: ${DateChangeBannerAnimation} 300ms cubic-bezier(0.7, 0, 0.3, 1);
@@ -214,7 +214,7 @@ const DateChangeBanner = styled.div<{ addMargin?: boolean }>`
 		height: 1rem;
 		margin-top: 0.1875rem;
 		path {
-			stroke: ${COLORS.TEXT.JOY_MUSTARD_3};
+			stroke: ${colors.JOY_MUSTARD_3};
 		}
 	}
 	p {

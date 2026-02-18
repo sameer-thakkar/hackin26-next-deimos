@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 
-import { strings } from '@headout/aqua';
+import { strings } from 'Constants/strings';
 import { Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
@@ -100,9 +100,9 @@ export const OnlyPriceSummary = ({
 				paddingY: 'space.16',
 				...(finalPrice
 					? {
-							borderTop: '1px dashed',
-							borderColor: 'semantic.dividers.dark',
-					  }
+						borderTop: '1px dashed',
+						borderColor: 'semantic.dividers.dark',
+					}
 					: { paddingTop: 0 }),
 			})}
 		>

@@ -1,19 +1,10 @@
-import { KO as KO_AQUA } from '@headout/aqua/src/constants/labels/korean';
-
 export const KO = {
-	...KO_AQUA,
 	OR: '아니면',
 	AT: '에서',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: '최고의 경험 {0}',
 	},
-	CITY_PAGE_TOP_EXP: '최고의 경험',
 	CITY_PAGE_TOP_ATTR: '인기 명소',
-	TOP_TRENDING_THINGS_TO_DO: '인기 있는 {0} 트렌드',
-	ONE_EXP_TO_EXPLORE: '{0} 탐색할 경험',
-	TOTAL_EXPS_TO_EXPLORE: '{0} 탐색할 경험',
-	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} 사랑에 빠지는 방법 {1}',
-	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY: '{0} 사랑에 빠지는 방법 {1}',
 	CTP_CFP_RECENTLY_CHECKED: '최근 결제한 항목',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: '추천',
@@ -47,16 +38,12 @@ export const KO = {
 		},
 	},
 	CT_HEADER: '인기 도시',
-	BBC_SAVE_DISCOUNT: '저장 {0}%',
 	BBC_CTA_SELECT_DATE: '날짜를 선택하세요',
-	BBC_CTA_PICK_DATE: '날짜를 선택하세요',
-	BBC_BEST_PRICE: '최저가 보장',
 	BBC_CASHBACK_INFO:
 		'이 체험을 예약하시면 {0} 캐시백을 받으실 수 있습니다. 캐시백은 자동으로 헤드아웃 계정에 적립되며, 향후 헤드아웃에서 예약할 때 사용할 수 있습니다요',
-	BBC_LOGIN_INFO:
-		'가입하고 {0} 캐시백을 헤드아웃 크레딧으로 받으세요. 다음 경험을 절약하는 데 사용하세요. 영원히 유효합니다요',
 	LAST_ENTRY: '마지막 항목',
 	CLOSED: '닫힘',
+	CLOSE: '닫기',
 	OPERATING_HOURS: '운영 시간',
 	SELECT_SCHEDULE: '일정 선택',
 	PRODUCT_CARD: {
@@ -152,8 +139,6 @@ export const KO = {
 		'24시간 상시 대기중인 서포트팀과 실시간 채팅이 가능하며 자주 묻는 질문을 통해 알아보세요',
 	PBTI_DESC_4:
 		'간단한 앱 다운로드를 통해 앱에서만 제공되는 특별 상품 제안을 만나보세요',
-	YES: '예',
-	NO: '아니오',
 	PPMI_MISSING_ANY_INFO: '누락된 정보가 있나요?',
 	PPMO_LET_US_KNOW: '누락된 정보에 대해 알려주세요',
 	PPMI_CHAT: '채팅하기',
@@ -489,7 +474,6 @@ export const KO = {
 	CP_YOU_PAY: '지불하는 금액 {0}',
 	CP_RECEIVE_CASHBACK: '{0} 캐시백을 받게 됩니다',
 	CP_BILLABLE: {
-		CURRENCY: '카드는 다음에서 청구됩니다 {0}',
 		DESCRIPTION:
 			'{0} 으로 결제 중이며 총액은 {1} 입니다. 은행 환율에 따라 지불하는 총 금액은 약간 다를 수 있습니다.',
 		DESCRIPTION_WITH_USER_CURRENCY:
@@ -738,13 +722,12 @@ export const KO = {
 	CREATORS_AND_INFLUENCERS: '크리에이터 및 인플루언서',
 	CMN_GO_HOME: '홈',
 	CMN_HEADOUT: '헤드아웃',
-	CMN_ABOUT_US: '헤드아웃 알아보기',
 	CMN_SIGN_IN: '로그인',
 	CMN_DOWNLOAD_APP: '앱 다운로드',
-	CMN_BACK: '뒤로가기',
 	CMN_AWESOME: '멋지군요!',
 	CMN_NOTIFY_YOU: '알려드리겠습니다.',
 	CMN_SEE_ALL: '전체보기',
+	SEE_ALL: '전체보기',
 	CMN_EDIT: '수정',
 	CMN_PROMO_CODE: '프로모션 코드',
 	CMN_HEADOUT_DISCOUNT: '헤드아웃 할인',
@@ -754,9 +737,7 @@ export const KO = {
 	CMN_NEW: '신규',
 	CMN_UNAVAILABLE: '이용할 수 없음요',
 	FROM: '에서',
-	CMN_SAVE_UPTO_PERCENT: '최대 {0}% 할인',
 	OFF_PERCENT: '{0}할인',
-	CMN_NOTE: '참고:',
 	CMN_NEXT: '다음',
 	CMN_SELECT: '선택',
 	CMN_SOLD_OUT: '매진',
@@ -775,7 +756,6 @@ export const KO = {
 		facebookMessenger: '페이스북 메신저',
 		whatsapp: 'WhatsApp',
 	},
-	HELP: '도움말',
 	PRODUCT_META_DESCRIPTION:
 		'지금 {0} {1} 티켓을 예약하세요! {0} 에 대한 최고의 가격 및 특가. 자세한 정보, 시간, 이용이용후기 및 사진은 여기에서 확인하세요요',
 	COLLECTIONS_SITEMAP_META_TITLE_BASE:
@@ -812,7 +792,6 @@ export const KO = {
 		INPUT_PLACEHOLDER: '이메일',
 	},
 	LANGUAGE: '언어',
-	CURRENCY: '통화',
 	POPULAR_CURRENCIES: '인기 통화',
 	MORE_CURRENCIES: '더 많은 통화',
 	SELECT_LANGUAGE: '언어 선택',
@@ -1336,23 +1315,6 @@ export const KO = {
 	VOUCHER: {
 		DUMMY_CALLOUT_COPY:
 			'이 티켓은 내부 테스트 용도로만 사용됩니다. 사용할 수 없습니다.',
-		BOOKING_ID: '예약 ID',
-		DOWNLOAD_AND_SHOW: '다운로드 및 쇼 티켓',
-		YOUR_TICKET: '내 티켓',
-		CONFIRMATION_NUMBER: '확인 번호 표시',
-		SCAN_TICKETS: '티켓 스캔',
-		CLAIM_TICKETS: '티켓 신청하기',
-		DOWNLOAD_TICKETS: '티켓 다운로드',
-		UNLOCK_CODES_CTA: '티켓 ID 보기',
-		UNLOCK_TICKETS:
-			'아래 버튼을 클릭하여 고유 등록 ID를 잠금 해제하고 공식 웹사이트에 가입하여 자리를 확보하세요.',
-		START_REGISTRATION: '등록 ID에 액세스',
-		ACCESS_TRACKING_LINK: '추적 링크에 액세스',
-		TRACKING_LINK: '추적 링크',
-		ACCESS_DRIVER_AND_RIDE_DETAILS:
-			'여기에서 운전자 세부 정보 및 만남 장소 정보에 액세스하세요.',
-		DOWNLOAD_AND_SHOW_PARAGRAPH:
-			'티켓을 다운로드한 뒤 공연장에서 제시하세요.',
 		ESCORTED_ENTRY_CALLOUT: {
 			TITLE: '중요 사항',
 			PARAGRAPH:
@@ -1360,42 +1322,12 @@ export const KO = {
 		},
 		EXCHANGE_TICKET_NOTE:
 			'현장에서 이 바우처를 교환하여 실물 티켓을 수령하세요.',
-		BOOKING_DETAILS: '예약 세부 정보',
-		IMPORTANT_INSTRUCTIONS: '중요 지침',
-		CANCELLATION_POLICY: '취소 정책',
-		NEED_HELP: '도움이 필요하신가요?',
-		VISIT_HELP_PAGE: '도움말 페이지를 방문하세요',
-		URGENT_CALLS:
-			'긴급히 처리해야 할 문제가 있나요? 언제 어디서든 문의해 주세요',
-		SCAN_CODES: '코드 스캔',
 		GRID: {
-			PURCHASED_BY: '구매 방식',
-			GUEST: '고객',
-			SEATS: '좌석',
-			EXPERIENCE_DATE: '이용 날짜',
-			DURATION: '기간',
-			TIME: '시간',
-			START_TIME: '시작 시간',
 			CLOSING_TIME: '마감시간',
-			OPENING_TIME: '개장 시간',
-			VALID_UNTIL: '유효기간',
-			LOCATION_REACH_HERE: '위치(집결 장소)',
-			PICKUP_LOCATION: '픽업 장소',
-			DIRECTIONS: '방향',
-			LOCAL_PARTNER_DETAILS: '현지 파트너 세부 정보',
-			PARTNER_REF_NUMBER: '파트너 연락처',
 		},
 		COMMON_HELP_NOTE:
 			'알림: 예약한 상품에 관해 궁금한 점이 있거나 문의사항이 있을 경우,',
 		COMMON_HELP_CENTER: '도움말 센터를 방문해 주세요.',
-		PENDING: {
-			EVENT_DETAILS: '이벤트 세부 정보',
-			STATUS_PENDING: '현황: 보류 중',
-			RESERVATION_UNDER_PROGRESS:
-				'예약이 진행 중입니다. 티켓이 곧 이메일로 전송됩니다.',
-			KINDLY_REFRESH:
-				'티켓을 확인하시려면 잠시 후 새로 고침을 눌러 페이지를 갱신하세요.',
-		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: '방문 시간 예약',
 			RESERVE_MESSAGE: {
@@ -1406,15 +1338,7 @@ export const KO = {
 			CHECK_SLOT_MESSAGE: '시간대를 클릭해 예약 여부를 확인하세요.',
 			CLICK_HERE: '여기를 클릭하세요',
 		},
-		CANCEL_RESERVATION_PENDING: '예약을 취소했습니다',
-		TICKET_PAX_COUNT: '티켓 {0} 의 {1}',
-		PURCHASE_DATE: '구매일',
-		DISCLAIMER_HEADING: '면책 조항',
 		PRICE: '가격',
-		CHECK_IN: '입장',
-		DISCLAIMER_PARAGRAPH:
-			'이 티켓으로 파크 또는 위에 명시된 이벤트에 한 명만 입장할 수 있습니다.  표시된 날짜에만 유효합니다.\n\t\t날짜가 표시되지 않은 티켓은 당일 공원이 혼잡할 경우 입장할 수 없습니다.\n\t\t이용자는 입구에 게시된 각 구역의 절차 규칙을 준수할 책임이 있습니다.\n\t\t승인되지 않은 경우 티켓을 재판매하는 것은 금지되어 있습니다.\n\t\t또한, 별도의 동의가 없는 한 광고 또는 판촉 목적으로 티켓을 제공하거나 사용해서는 안 됩니다. 복권 사용량.\n\t\t디즈니랜드® 파리 일련 번호가 없는 티켓은 유효하지 않습니다.\n\t\t유로 디즈니 어소시에이츠 S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - 라이선스 L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 및 4484, L-D-22-3405, 3420, 3421, 3422 및 3454, L-R-25-2587 및 2588입니다.',
-		SELECTED_OPTION: '선택된 옵션',
 	},
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: '모두 보기 {0}',
@@ -1567,8 +1491,6 @@ export const KO = {
 	},
 	USE_COUPON_CODE: '쿠폰 코드 사용',
 	MINIMUM_10_OFF: '헤드아웃 앱에서 예약 시 최소 10% 할인 적용',
-	SCAN_ME: '스캔하기',
-	BOOK_IN_APP: '앱에서 예약하기',
 	APP_PAGE: {
 		CITY_LINE: '{0} 체험 티켓이 여러분을 기다리고 있습니다',
 		DOWNLOAD_APP_TO_ACCESS_TICKETS:
@@ -1622,13 +1544,6 @@ export const KO = {
 		EIFFEl_TOWER: '에펠탑',
 		PARIS: '파리',
 	},
-	TOP_100: '상위 100위',
-	ASIA: '아시아',
-	AFRICA: '아프리카',
-	EUROPE: '유럽',
-	NORTH_AMERICA: '북미',
-	SOUTH_AMERICA: '남미',
-	OCEANIA: '오세아니아',
 	DISCOVER_ALL_CITIES_WORLDWIDE: '전 세계 모든 도시 알아보기',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'전 세계에서 가장 인기 있는 즐길 거리 알아보기요',
@@ -1636,7 +1551,6 @@ export const KO = {
 	SELECTION_LABEL: '이 섹션에서 가장 좋은 좌석요',
 	SELECTION_LABEL_SINGULAR: '이 섹션에서 가장 좋은 좌석요',
 	CLICK_ON_SEATMAP: '좌석을 보려면 아래를 탭하세요',
-	TICKET: '티켓',
 	SELECT_GUESTS: '게스트 선택',
 	ROW: '행',
 	EXTERNAL_SEATMAP: {
@@ -1711,7 +1625,6 @@ export const KO = {
 			'크레딧은 Headout 지갑에 안전하게 저장됩니다. 로그인하여 지갑 잔액을 확인합니다.',
 	},
 	PAYABLE_PER_PERSON: '1인당 지불 가능',
-	UPCOMING_DESTINATIONS: '예정된 목적지',
 	NEXT_ON_THE_MAP: '다음 지도',
 	CONTINUE_BOOKING: '예약 계속하기',
 	NEW_SELECT_PAGE: {
@@ -1884,8 +1797,6 @@ export const KO = {
 		SUB_HEADING_REMAINING:
 			'원활한 액세스를 위해 각 게스트의 이름을 추가하세요.',
 	},
-	RE_SEE_GO_WE: '정말 떠나고 싶으신가요?',
-	SAD_TO_SEE: '떠나시게 되어 아쉬워요!',
 	THINK_TWICE: '두 번 생각하세요 - 이 조치는 영구적입니다',
 	ACCOUNT_DELETE_TEXT_1:
 		'계정을 삭제하면 예약 기록, 저장된 세부 정보, 헤드아웃 크레딧 및 기타 혜택이 모두 손실됩니다. 삭제된 계정은 복구할 수 없지만 언제든지 새 계정을 만들 수 있습니다.',
@@ -1922,42 +1833,29 @@ export const KO = {
 		FROM_DESTINATION: '출발지 당일 여행 {0}',
 	},
 	MANAGE_BOOKING_TITLE: '헤드아웃 예약 페이지 관리',
+
+	MANAGE_MY_BOOKING: {
+		RELOAD: '다시 로드',
+		CHAT_WITH_US: '채팅',
+	},
+
 	CROSS_SELL_DISCOUNT: {
 		PREFIX: '{0} 저장',
 		SUFFIX: '{0}할인 적용!',
 	},
 	USER_CURRENCY_PAYABLE: '지불할 금액 {0}',
-	STEAL_RECOMMENDATIONS_FROM_EXPERTS: '전문가의 추천을 훔치세요',
-	PLAN_YOUR_TRIP: '여행 계획 세우기',
-	YOUR_TRAVEL_GUIDE_FOR_CITY: '여행 가이드 {0}',
-	TYPE_SOMETHING: '입력하세요...',
 	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY: '이메일이 성공적으로 제출되었습니다',
 	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' 뉴스레터 구독하기: ',
 	ENTER_A_VALID_EMAIL_ID: '유효한 이메일 주소를 입력하세요',
-	SIGN_UP_FOR_THE_LATEST: '최신 {0} 여행 가이드 신청하기요',
 	GET_A_FREE_CITY_GUIDE:
 		'11,000개 이상의 기사로 선별한 무료 도시 가이드 받기요',
-	TRAVEL_TIPS_TO_YOUR_INBOX:
-		'{0} 의 여행 팁, 블로그, 여행 일정이 받은 편지함으로 바로 전달됩니다.',
-	HANDPICKED_ITINERARIES: '엄선된 여행 일정',
-	MOST_LOVED_ITINERARIES: '고객들이 가장 많이 사랑한 여행 일정요',
 	DAY_PLAN: '하루 계획',
 	DAY: 'DAY',
 	DAYS: '일수',
-	CITY_IN_FOCUS: '{0} 초점',
 	SAVE_AT_LEAST_10: '최소 10% 절약',
 	TOP_OFFERS: '인기 상품',
 	GUARANTEED_SAVINGS: '비용 절감 보장',
-	TOP_OFFERS_TODAY: '오늘의 인기 혜택',
-	DEAL_OR_NO_DEAL: '거래할까요, 말까요?',
-	DO_MORE_SAVE_MORE: '더 많은 작업, 더 많은 절약',
-	BEST_KEPT_SECRETS: '가장 잘 간직된 비밀, 쉿요',
-	BUCKET_LIST_EXPERIENCES: '버킷 리스트 경험',
-	EAT_LIKE_NO_ONE_WATCHING: '아무도 보지 않는 것처럼 식사하기',
-	EXPLORE_CITY_LIKE_LOCAL: '현지인처럼 {0} 살펴보기',
 	TIPS_TRICKS_AND_MORE: '팁, 요령 등',
-	BEST_SEATS: '이 구간에서 가장 인접한 좌석요',
-	DETAILED_DUBAI_ITINERARY: '자세한 {0} 여정',
 	FEEDBACK: {
 		OR: '또는',
 		PLEASE_ENTER_NAME: '성명을 입력하세요',
@@ -1985,7 +1883,6 @@ export const KO = {
 		MAX_SIZE: '최대 크기 10MB',
 		ENTER_EMAIL: '예약 시 사용한 이메일 ID 입력',
 	},
-	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} 포장 해제: 여행 가이드요',
 	CLOSED_ON: '마감일',
 	FREE_ENTRY_ON: '무료 입장',
 	AND: '그리고',

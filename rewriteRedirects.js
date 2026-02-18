@@ -196,10 +196,6 @@ const externalRewrites = [
 		destination: 'https://affiliate-tools.netlify.app/:slug',
 	},
 	{
-		source: '/app/',
-		destination: 'https://headout.app.link/32Zz99pJMmb',
-	},
-	{
 		source: '/themeparkexplorers-recommend/',
 		destination: 'https://themeparkguys.framer.website/',
 	},

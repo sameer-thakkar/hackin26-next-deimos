@@ -428,19 +428,6 @@ const FooterElements = (props: FooterElementsProps) => {
 			'supply-partner',
 			location,
 		);
-		const isBiLinkGeneratorPage = doesCurrentRouteIncludeString(
-			'bilink-generator',
-			location,
-		);
-		// CHECK ITS USAGE
-		const isConfirmationPage = doesCurrentRouteIncludeString(
-			'confirmation',
-			location,
-		);
-
-		if (isConfirmationPage) {
-			return false;
-		}
 
 		return (
 			!showFooter ||
@@ -450,7 +437,6 @@ const FooterElements = (props: FooterElementsProps) => {
 			isTourSelectionPage ||
 			isInWebviewMode ||
 			isSupplyPartnerPage ||
-			isBiLinkGeneratorPage ||
 			isMobileSearchPage
 		);
 	};

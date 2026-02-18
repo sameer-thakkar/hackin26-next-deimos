@@ -2,7 +2,6 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -56,7 +55,7 @@ export const TotalPayableWrapper = styled.div`
 		align-items: flex-end;
 		.payable-value-scratch-price {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-			color: ${COLORS.GRAY.G3};
+			color: ${colors.GREY_DS.G3};
 			text-decoration: line-through;
 		}
 	}

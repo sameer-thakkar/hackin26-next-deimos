@@ -5,11 +5,12 @@ import styled from 'styled-components';
 import Button from '@headout/aer/src/atoms/Button';
 import Image from '@headout/aer/src/atoms/Image';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { strings } from '@headout/aqua';
-import { COLORS } from '@headout/fresh-aer';
 
 import { getImgixUrl } from 'Utils/imageUtils';
 
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const DeleteStateWrapper = styled.div<{ $isChildExperience: boolean }>`
@@ -21,7 +22,7 @@ const DeleteStateWrapper = styled.div<{ $isChildExperience: boolean }>`
 	left: 100%;
 	position: absolute;
 	border: ${({ $isChildExperience }) =>
-		$isChildExperience ? `1px solid ${COLORS.GRAY.G6}` : 'none'};
+		$isChildExperience ? `1px solid ${colors.GREY_DS.G6}` : 'none'};
 	padding: 0.75rem;
 	display: flex;
 	flex-direction: column;
@@ -39,16 +40,16 @@ const ContentWrapper = styled.div`
 	margin-bottom: auto;
 	.heading {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-		color: ${COLORS.GRAY.G2};
+		color: ${colors.GREY_DS.G2};
 	}
 	.content {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
-		color: ${COLORS.GRAY.G2};
+		color: ${colors.GREY_DS.G2};
 	}
 `;
 
 const CtaWrapper = styled.div`
-	border-top: 1px dashed ${COLORS.GRAY.G6};
+	border-top: 1px dashed ${colors.GREY_DS.G6};
 	display: flex;
 	gap: 0.75rem;
 	padding-top: 13px;

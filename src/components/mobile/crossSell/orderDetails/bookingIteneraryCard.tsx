@@ -3,9 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { strings } from '@headout/aqua';
-import { COLORS } from '@headout/fresh-aer';
-
 import { CROSS_SELL_EVENT_PROPERTIES } from 'Containers/mobile/crossSell/providers/Analytics';
 import { useCrossSellAnalytics } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useCrossSellAnalytics';
 import { useUpsertCart } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useUpsertCart';
@@ -30,6 +27,10 @@ import { formatPrice } from 'Utils/gen';
 import { getBreakup, getSelectedTourId } from 'Utils/stateUtils';
 
 import { removeBookingStore } from 'Actions/booking';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 
 const CardWrapper = styled.div<{
 	$showDeleteCard: boolean;
@@ -58,7 +59,7 @@ const CardWrapper = styled.div<{
 	flex-shrink: 0;
 	border-radius: 0.75rem;
 	border: ${({ $isChildExperience }) =>
-		!$isChildExperience ? `1px solid ${COLORS.GRAY.G6}` : 'none'};
+		!$isChildExperience ? `1px solid ${colors.GREY_DS.G6}` : 'none'};
 	height: fit-content;
 	${Layout} {
 		min-height: 180px;

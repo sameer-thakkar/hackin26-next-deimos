@@ -5,8 +5,6 @@ import Script from 'next/script';
 /* eslint-disable-next-line no-restricted-imports */
 import { ServerStyleSheet } from 'styled-components';
 
-import { getStyleElement as getBreakpointResponsiveStyleElement } from '@headout/fresh-aer';
-
 import { initializeNoScriptGTM } from 'Server/initializeTrackingScripts';
 
 import Conditional from 'Components/common/conditional';
@@ -111,7 +109,6 @@ class MyDocument extends Document {
 					{initialProps.styles}
 					{sheet.getStyleElement()}
 					{getReactNativeWebStyleElement()}
-					{getBreakpointResponsiveStyleElement()}
 				</>
 			);
 			gatherStylesSpan?.finish();
