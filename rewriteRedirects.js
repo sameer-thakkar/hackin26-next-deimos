@@ -246,7 +246,8 @@ const externalRewrites = [
 	//mastercard
 	{
 		source: '/priceless/:path*',
-		destination: 'https://mastercard.framer.website/:path*',
+		destination:
+			'https://headout.framer.website/partnership/mastercard/:path*',
 	},
 ];
 
