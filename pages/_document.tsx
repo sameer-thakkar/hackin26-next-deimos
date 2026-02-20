@@ -60,7 +60,7 @@ process.on('uncaughtException', uncaughtException => {
 class MyDocument extends Document {
 	static async getInitialProps(ctx: any) {
 		const { store, req, query, pathname } = ctx;
-		const { lang } = query;
+		const { lang, enableReactGrab } = query;
 		const isServer = !!req;
 		// Only import dd-trace on server-side to avoid client bundle bloat
 		const tracer = isServer ? require('dd-trace') : null;
@@ -121,6 +121,7 @@ class MyDocument extends Document {
 				lang: lang || 'en',
 				styles: stylesElement,
 				pathname,
+				enableReactGrab: enableReactGrab === 'true',
 			};
 		} finally {
 			sheet.seal();
@@ -138,6 +139,8 @@ class MyDocument extends Document {
 			lang,
 			// @ts-expect-error TS(2339): Property 'pathname' does not exist on type 'Readon... Remove this comment to see the full error message
 			pathname,
+			// @ts-expect-error TS(2339): Property 'enableReactGrab' does not exist on type ... Remove this comment to see the full error message
+			enableReactGrab,
 		} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
 		const textDirection = RTL_LANGUAGE_CODES.includes(lang) ? 'rtl' : 'ltr';
@@ -343,12 +346,13 @@ class MyDocument extends Document {
 							rel='stylesheet'
 						/>
 					</Conditional>
-					{process.env.NEXT_PUBLIC_NODE_ENV !== 'production' && (
-						<Script
-							src='//unpkg.com/react-grab/dist/index.global.js'
-							strategy='beforeInteractive'
-						/>
-					)}
+					{process.env.NEXT_PUBLIC_NODE_ENV !== 'production' &&
+						enableReactGrab && (
+							<Script
+								src='//unpkg.com/react-grab/dist/index.global.js'
+								strategy='beforeInteractive'
+							/>
+						)}
 				</Head>
 				<body>
 					<Main />
