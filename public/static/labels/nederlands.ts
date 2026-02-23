@@ -1804,6 +1804,14 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		PARIS: 'Parijs',
 	},
 
+	TOP_100: 'Top 100',
+	ASIA: 'Azië',
+	AFRICA: 'Afrika',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'Noord-Amerika',
+	SOUTH_AMERICA: 'Zuid-Amerika',
+	OCEANIA: 'Oceanië',
+
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Ontdek alle steden wereldwijd ',
 
 	DISCOVER_TOP_THINGS_WORLDWIDE:

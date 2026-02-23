@@ -1931,6 +1931,14 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		PARIS: 'Paris',
 	},
 
+	TOP_100: 'Top 100',
+	ASIA: 'Asie',
+	AFRICA: 'Afrique',
+	EUROPE: 'Europe',
+	NORTH_AMERICA: 'Amérique du Nord',
+	SOUTH_AMERICA: 'Amérique du Sud',
+	OCEANIA: 'Océanie',
+
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Découvrez toutes les villes du monde ',
 
 	DISCOVER_TOP_THINGS_WORLDWIDE:

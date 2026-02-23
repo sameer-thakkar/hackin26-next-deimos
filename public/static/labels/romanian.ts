@@ -1574,6 +1574,13 @@ export const RO = {
 		EIFFEl_TOWER: 'Turnul Eiffel',
 		PARIS: 'Paris',
 	},
+	TOP_100: 'Top 100',
+	ASIA: 'Asia',
+	AFRICA: 'Africa',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'America de Nord',
+	SOUTH_AMERICA: 'America de Sud',
+	OCEANIA: 'Oceania',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descoperiți toate orașele din lume',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Descoperiți cele mai bune lucruri de făcut în întreaga lume',

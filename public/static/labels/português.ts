@@ -2337,6 +2337,14 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		PARIS: 'Paris',
 	},
 
+	TOP_100: 'Top 100',
+	ASIA: 'Ásia',
+	AFRICA: 'África',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'América do Norte',
+	SOUTH_AMERICA: 'América do Sul',
+	OCEANIA: 'Oceania',
+
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubra todas as cidades do mundo',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Descubra as melhores experiências pelo mundo',

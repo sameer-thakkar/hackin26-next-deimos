@@ -2328,6 +2328,14 @@ export const IT = {
 		PARIS: 'Parigi',
 	},
 
+	TOP_100: 'Top 100',
+	ASIA: 'Asia',
+	AFRICA: 'Africa',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'Nord America',
+	SOUTH_AMERICA: 'Sud America',
+	OCEANIA: 'Oceania',
+
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Scopri tutte le città in tutto il mondo',
 	DISCOVER_TOP_THINGS_WORLDWIDE: 'Scopri le migliori cose da fare nel mondo',
 

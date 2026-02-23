@@ -1544,6 +1544,13 @@ export const KO = {
 		EIFFEl_TOWER: '에펠탑',
 		PARIS: '파리',
 	},
+	TOP_100: '상위 100위',
+	ASIA: '아시아',
+	AFRICA: '아프리카',
+	EUROPE: '유럽',
+	NORTH_AMERICA: '북미',
+	SOUTH_AMERICA: '남미',
+	OCEANIA: '오세아니아',
 	DISCOVER_ALL_CITIES_WORLDWIDE: '전 세계 모든 도시 알아보기',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'전 세계에서 가장 인기 있는 즐길 거리 알아보기요',

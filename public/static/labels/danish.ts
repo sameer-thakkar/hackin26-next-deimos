@@ -1557,6 +1557,15 @@ export const DA = {
 		EIFFEl_TOWER: 'Eiffeltårnet',
 		PARIS: 'Paris',
 	},
+
+	TOP_100: 'Top 100',
+	ASIA: 'Asien',
+	AFRICA: 'Afrika',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'Nordamerika',
+	SOUTH_AMERICA: 'Sydamerika',
+	OCEANIA: 'Oceanien',
+
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Undersøg alle byer i hele verden',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Undersøg de mest populære ting at lave over hele verden',

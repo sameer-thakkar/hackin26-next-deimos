@@ -1579,6 +1579,13 @@ export const RU = {
 		EIFFEl_TOWER: 'Эйфелева башня',
 		PARIS: 'Париж',
 	},
+	TOP_100: 'Топ-100',
+	ASIA: 'Азия',
+	AFRICA: 'Африка',
+	EUROPE: 'Европа',
+	NORTH_AMERICA: 'Северная Америка',
+	SOUTH_AMERICA: 'Южная Америка',
+	OCEANIA: 'Океания',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Откройте для себя все города мира',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Откройте для себя лучшие развлечения во всем мире',

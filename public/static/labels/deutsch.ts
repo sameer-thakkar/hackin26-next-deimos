@@ -2250,6 +2250,14 @@ export const DE = {
 		PARIS: 'Paris',
 	},
 
+	TOP_100: 'Top 100',
+	ASIA: 'Asien',
+	AFRICA: 'Afrika',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'Nordamerika',
+	SOUTH_AMERICA: 'Südamerika',
+	OCEANIA: 'Ozeanien',
+
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Alle Städte weltweit entdecken',
 	DISCOVER_TOP_THINGS_WORLDWIDE: 'Die besten Erlebnisse weltweit entdecken',
 	MEMBERSHIP_FAILURE_NUDGE: {

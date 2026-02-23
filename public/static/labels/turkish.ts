@@ -1560,6 +1560,13 @@ export const TR = {
 		EIFFEl_TOWER: 'Eyfel Kulesi',
 		PARIS: 'Paris',
 	},
+	TOP_100: 'İlk 100',
+	ASIA: 'Asya',
+	AFRICA: 'Afrika',
+	EUROPE: 'Avrupa',
+	NORTH_AMERICA: 'Kuzey Amerika',
+	SOUTH_AMERICA: 'Güney Amerika',
+	OCEANIA: 'Okyanusya',
 	DISCOVER_ALL_CITIES_WORLDWIDE: 'Dünya çapındaki tüm şehirleri keşfedin',
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Dünya çapında yapılacak en iyi aktiviteler keşfedin',
