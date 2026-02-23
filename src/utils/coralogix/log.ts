@@ -8,7 +8,6 @@ import { store } from 'Store/configureStore';
 import { CoralogixLogSeverity, LOG_LEVELS } from 'Constants/constants';
 
 let CoralogixRum: any;
-let datadogRum: unknown;
 
 interface UserContext {
 	hsid: string;
@@ -33,15 +32,6 @@ const loadCoralogixRum = async (): Promise<any> => {
 		({ CoralogixRum } = await import('@coralogix/browser'));
 	}
 	return CoralogixRum;
-};
-
-const loadDatadogRum = async (): Promise<unknown> => {
-	if (!datadogRum) {
-		//@ts-ignore
-		// eslint-disable-next-line import/no-unresolved
-		({ datadogRum } = await import('@datadog/browser-rum'));
-	}
-	return datadogRum;
 };
 
 // RUM configuration
@@ -77,36 +67,6 @@ export const initializeCoralogixRum = async (): Promise<void> => {
 	}
 	const coralogixRum = await loadCoralogixRum();
 	coralogixRum?.init(initConfig);
-};
-
-export const initializeDatadogRum = async (): Promise<void> => {
-	if (
-		['production', 'test'].indexOf(
-			process.env.NEXT_PUBLIC_NODE_ENV as string,
-		) === -1 ||
-		process.env.NEXT_PUBLIC_CORALOGIX_DISABLED
-	) {
-		return;
-	}
-	const loadedDatadogRum = await loadDatadogRum();
-	if (
-		loadedDatadogRum &&
-		typeof loadedDatadogRum === 'object' &&
-		'init' in loadedDatadogRum
-	) {
-		(loadedDatadogRum as { init: (config: any) => void }).init({
-			applicationId: '9afd98a2-9329-4ea3-8960-5ace013b540b',
-			clientToken: 'pubad536489789306c44b5b461ca4fd527d',
-			site: 'datadoghq.com',
-			service: 'next-deimos',
-			env: process.env.NEXT_PUBLIC_NODE_ENV,
-			sampleRate: 100, // reduce later if needed
-			sessionReplaySampleRate: 0, // IMPORTANT: keep off
-			trackResources: true,
-			trackLongTasks: true,
-			trackUserInteractions: false, // optional, keeps noise low
-		});
-	}
 };
 
 export const sendCoralogixLog = async ({
