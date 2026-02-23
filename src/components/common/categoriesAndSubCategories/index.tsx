@@ -3,7 +3,7 @@ import React, { forwardRef, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 
 import { Box, Icon, Text } from '@headout/eevee';
-import { getEntityIcon } from '@headout/onix/web/utils/index';
+import { getIconName } from '@headout/onix/web/utils/index';
 
 import type { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
 import {
@@ -132,10 +132,7 @@ const CategoriesAndSubCategories = forwardRef<
 			return categoryAndSubcategoryArray.map(
 				({ entityDetails }, index) => {
 					const { id, actualName, heading, name } = entityDetails;
-					const catIcon = getEntityIcon({
-						entityId: id,
-						isCategory: true,
-					});
+					const catIconName = getIconName({ categoryId: id });
 					const onClick: MouseEventHandler<
 						HTMLButtonElement
 					> = () => {
@@ -171,7 +168,7 @@ const CategoriesAndSubCategories = forwardRef<
 								}
 							>
 								<Icon
-									svg={catIcon}
+									iconName={catIconName}
 									width={isMobile ? 14 : 18}
 									height={isMobile ? 14 : 18}
 									ariaLabel=''
@@ -258,10 +255,9 @@ const CategoriesAndSubCategories = forwardRef<
 												actualName,
 												heading,
 											}) => {
-												const subCatIcon =
-													getEntityIcon({
-														entityId: id,
-														isCategory: false,
+												const subCatIconName =
+													getIconName({
+														subcategoryId: id,
 													});
 
 												const subCategoryText = city
@@ -291,8 +287,8 @@ const CategoriesAndSubCategories = forwardRef<
 															}
 															leadingIcon={
 																<Icon
-																	svg={
-																		subCatIcon
+																	iconName={
+																		subCatIconName
 																	}
 																	height={
 																		isMobile

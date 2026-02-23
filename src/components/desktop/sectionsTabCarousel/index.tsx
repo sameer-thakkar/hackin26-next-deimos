@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 
-import { getEntityIcon } from '@headout/onix/web/utils/index';
+import { getIconName } from '@headout/onix/web/utils/index';
 import { cx } from '@headout/pixie/css';
 
 import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
@@ -194,10 +194,11 @@ const SectionsTabCarousel: React.FC<
 				isActive={isSelected}
 				name={title}
 				className={'sub-category-icon'}
-				svg={getEntityIcon({
-					entityId: entityId!,
-					isCategory,
-				})}
+				iconName={getIconName(
+					isCategory
+						? { categoryId: entityId! }
+						: { subcategoryId: entityId! },
+				)}
 			/>
 		);
 

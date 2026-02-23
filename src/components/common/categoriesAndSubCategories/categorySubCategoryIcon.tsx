@@ -1,11 +1,12 @@
-import { Icon, type TIconProps } from '@headout/eevee';
+import { Icon } from '@headout/eevee';
+import type { TOnixIconName } from '@headout/onix/web/utils/types';
 
 import { CategorySubCategoryIconContainer } from './style';
 
 type Props = {
 	isActive: boolean;
 	isCategory?: boolean;
-	svg: TIconProps['svg'];
+	iconName: TOnixIconName;
 	name: string;
 	className?: string;
 	isStarred?: boolean;
@@ -14,7 +15,7 @@ type Props = {
 const CategorySubCategoryIcon = ({
 	isActive,
 	isCategory = false,
-	svg,
+	iconName,
 	name,
 	className = '',
 	isStarred = false,
@@ -27,7 +28,7 @@ const CategorySubCategoryIcon = ({
 			$isStarred={isStarred}
 			aria-hidden='true'
 		>
-			<Icon svg={svg} ariaLabel={name} width={20} height={20} />
+			<Icon iconName={iconName} ariaLabel={name} width={20} height={20} />
 		</CategorySubCategoryIconContainer>
 	);
 };

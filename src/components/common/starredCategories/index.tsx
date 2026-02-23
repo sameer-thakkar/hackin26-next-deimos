@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 
 import { Icon } from '@headout/eevee';
-import { getEntityIcon } from '@headout/onix/web/utils/index';
+import { getIconName } from '@headout/onix/web/utils/index';
 import { css } from '@headout/pixie/css';
 
 import {
@@ -43,10 +43,11 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 						},
 						rank,
 					}) => {
-						const subCat = getEntityIcon({
-							entityId: id,
-							isCategory,
-						});
+						const subCatIconName = getIconName(
+							isCategory
+								? { categoryId: id }
+								: { subcategoryId: id },
+						);
 
 						const finalName = name ?? actualName;
 
@@ -68,7 +69,7 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 									size={isMobile ? 'regular' : 'medium'}
 									leadingIcon={
 										<Icon
-											svg={subCat}
+											iconName={subCatIconName}
 											height={isMobile ? '' : 16}
 											width={isMobile ? 12 : 16}
 										/>

@@ -1,6 +1,5 @@
 import { Filters, Icon } from '@headout/eevee';
-import CrossSvg from '@headout/onix/web/ui/cross/Cross';
-import { getEntityIcon } from '@headout/onix/web/utils/index';
+import { getIconName } from '@headout/onix/web/utils/index';
 
 import type { TProps } from './types';
 
@@ -12,9 +11,8 @@ const PillSingleSelector = ({
 	onDeselect,
 	id,
 }: TProps) => {
-	const categoryIcon = getEntityIcon({
-		entityId: id,
-		isCategory: false,
+	const categoryIconName = getIconName({
+		subcategoryId: id,
 	});
 
 	return (
@@ -27,9 +25,8 @@ const PillSingleSelector = ({
 			leadingIcon={
 				icon?.url ? (
 					<Icon
-						svg={categoryIcon}
-						name={id}
-						aria-label={`${text} icon`}
+						iconName={categoryIconName}
+						ariaLabel={`${text} icon`}
 						width={16}
 						height={16}
 					/>
@@ -37,11 +34,7 @@ const PillSingleSelector = ({
 			}
 			trailingIcon={
 				!!isSelected && (
-					<Icon
-						svg={CrossSvg}
-						name='cross'
-						aria-label={`${text} cross icon`}
-					/>
+					<Icon iconName='Cross' ariaLabel={`${text} cross icon`} />
 				)
 			}
 		/>

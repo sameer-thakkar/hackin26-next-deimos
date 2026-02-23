@@ -9,7 +9,7 @@ import {
 	Swiper,
 	type TSwiperRefActions,
 } from '@headout/espeon/components/common/CustomSwiper';
-import { getEntityIcon } from '@headout/onix/web/utils/index';
+import { getIconName } from '@headout/onix/web/utils/index';
 
 import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
 import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
@@ -386,9 +386,8 @@ const SubCategoryCarouselTab = ({
 				<CategorySubCategoryIcon
 					isActive={isSelected}
 					isCategory={false}
-					svg={getEntityIcon({
-						entityId: id,
-						isCategory: false,
+					iconName={getIconName({
+						subcategoryId: id,
 					})}
 					name={name}
 					className='sub-category-icon'

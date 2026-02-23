@@ -17,7 +17,7 @@ import { PageSection } from '@headout/espeon/components/common/PageSection';
 import type { TProductInfo } from '@headout/espeon/components/MiniProductCard';
 import { PaginatedProductListMWeb } from '@headout/espeon/components/PaginatedProductListMWeb';
 import { ReviewsSection } from '@headout/espeon/components/ReviewsSection';
-import { getEntityIcon } from '@headout/onix/web/utils/index';
+import { getIconName } from '@headout/onix/web/utils/index';
 
 import TravelGuidesBlog from 'Containers/mobile/travelGuidesBlog';
 
@@ -71,6 +71,7 @@ import {
 	pageSectionOverrideStyles,
 	reviewSectionOverrideStyles,
 } from './styles';
+import { createFilterIcon } from './utils';
 
 type TProps = {
 	initialNextOffset?: number;
@@ -139,15 +140,14 @@ const CityPageProductFeed = ({
 	const [filterItems, setFilterItems] = useState<TFilterItem[]>(() => {
 		return (
 			subCatArray?.map(({ id, displayName }: any) => {
-				const subCategoryIcon = getEntityIcon({
-					entityId: id,
-					isCategory: false,
+				const subCategoryIconName = getIconName({
+					subcategoryId: id,
 				});
 				return {
 					id,
 					label: displayName,
 					isSelected: false,
-					icon: subCategoryIcon,
+					icon: createFilterIcon(subCategoryIconName),
 				};
 			}) ?? []
 		);

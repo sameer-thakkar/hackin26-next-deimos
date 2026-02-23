@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { Button, Checkbox, Dropdown, Filters, Icon } from '@headout/eevee';
-import ChevronDownSvg from '@headout/onix/web/ui/chevron/stroke/ChevronDown';
-import ChevronTopSvg from '@headout/onix/web/ui/chevron/stroke/ChevronTop';
-import { getEntityIcon } from '@headout/onix/web/utils/index';
+import { getIconName } from '@headout/onix/web/utils/index';
 
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
@@ -88,9 +86,8 @@ const MultiSelectionDropDown = ({
 			? optionsStates[index]
 			: tempMobileSelections?.[index] ?? optionsStates[index];
 
-		const subCategoryIcon = getEntityIcon({
-			entityId: identifier,
-			isCategory: false,
+		const subCategoryIconName = getIconName({
+			subcategoryId: identifier,
 		});
 
 		return (
@@ -106,9 +103,8 @@ const MultiSelectionDropDown = ({
 				defaultChecked={isSelected ? 'yes' : 'no'}
 				icon={
 					<Icon
-						svg={subCategoryIcon}
-						name={identifier.toString()}
-						aria-label={`${title} icon`}
+						iconName={subCategoryIconName}
+						ariaLabel={`${title} icon`}
 						width={16}
 						height={16}
 					/>
@@ -142,8 +138,8 @@ const MultiSelectionDropDown = ({
 					counterPosition='leading'
 					trailingIcon={
 						<Icon
-							svg={isVisible ? ChevronTopSvg : ChevronDownSvg}
-							aria-label={
+							iconName={isVisible ? 'ChevronTop' : 'ChevronDown'}
+							ariaLabel={
 								isVisible ? 'chevron up' : 'chevron down'
 							}
 						/>
