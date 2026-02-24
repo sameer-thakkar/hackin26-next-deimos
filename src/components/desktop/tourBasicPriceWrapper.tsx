@@ -1,10 +1,12 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
 
@@ -16,6 +18,13 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const DiscountTag = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'DiscountTag' */ 'Components/common/discountTag'
+		),
+);
 
 const BasicPriceWrapper = styled.div`
 	width: fit-content;
@@ -52,7 +61,7 @@ const ListingPrice = styled.div`
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	margin-right: 0.75rem;
+	margin-right: 0.5rem;
 `;
 
 const FinalPriceText = styled.div`
@@ -76,23 +85,6 @@ const OriginalPriceText = styled.div`
 
 	.banner-original-price-text {
 		font-size: 0.75rem;
-	}
-`;
-
-const ListingCTA = styled.div`
-	background-color: ${colors.GREEN_3};
-	overflow: auto;
-	color: ${colors.WHITE};
-	display: flex;
-	align-self: center;
-	text-align: left;
-	border-radius: 0.25rem;
-	padding: 0.125rem 0.375rem 0.1875rem 0.375rem;
-	width: fit-content;
-
-	.discount-percentage {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-		color: ${colors.WHITE};
 	}
 `;
 
@@ -142,16 +134,14 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 						{getLocalisedPrice(finalPrice, currency, language)}
 					</FinalPriceText>
 				</ListingPrice>
-				{bestDiscount >= 3 && (
-					<ListingCTA>
-						<LSpan className='discount-percentage'>
-							{strings.formatString(
-								strings.OFF_PERCENT,
-								bestDiscount,
-							)}
-						</LSpan>
-					</ListingCTA>
-				)}
+				<Conditional if={bestDiscount >= 3}>
+					<DiscountTag
+						discount={strings.formatString(
+							strings.OFF_PERCENT,
+							bestDiscount,
+						)}
+					/>
+				</Conditional>
 			</PriceDiscountWrapper>
 
 			<PriceVariesByGroupSize paxProfileType={paxProfileType} />

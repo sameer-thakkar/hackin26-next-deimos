@@ -1,57 +1,33 @@
 import React from 'react';
-import classNames from 'classnames';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+
+import { Text } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
+import DiscountTag from 'Components/common/discountTag';
 import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
 
 import { formatPrice } from 'Utils/gen';
 
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
+// Wrapper for "from" text and strikethrough price (horizontal layout when discounted)
+const fromPriceRowStyles = css({
+	display: 'flex',
+	alignItems: 'flex-start',
+	gap: 'space.2',
+});
 
-const OriginalPriceText = styled.div`
-	font-size: 0.75rem;
-	font-family: ${fonts.HALYARD.TEXT};
-	color: ${colors.GREY['88']};
+const originalPriceStyles = css({
+	textDecoration: 'line-through',
+});
 
-	.original-price {
-		text-decoration: line-through;
-		font-size: 0.75rem;
-	}
-`;
-
-const FinalPriceWrapper = styled.div`
-  font-family: ${fonts.HALYARD.DISPLAY};
-  font-weight: 500;
-  margin-top: 1px;
-  display: flex;
-  align-items: center;
-
-  .final-price-value {
-    font-size: 1.125rem;
-
-    &.discounted {
-        color: ${colors.OKAY_GREEN_DARK_TONE};
-    }
-  }
-
-  .discount-percentage {
-    margin-left: 0.5rem;
-    padding: 0.25rem 0.375rem;
-    border-radius: 0.25rem;
-
-    font-size: 0.6875rem;
-    font-family: ${fonts.HALYARD.TEXT};
-    letter-spacing: 0.0125rem;
-    line-height: 0.75rem;
-    font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-    color: ${colors.WHITE};
-    background-color: ${colors.GREEN_3};
-`;
+// Wrapper for final price and discount badge
+const finalPriceWrapperStyles = css({
+	display: 'flex',
+	alignItems: 'center',
+	gap: 'space.6',
+});
 
 type Props = {
 	currency?: any;
@@ -64,6 +40,7 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 	const {
 		finalPrice,
 		originalPrice,
+		bestDiscount,
 		otherPricesExist,
 		type: paxProfileType,
 	} = listingPrice;
@@ -71,29 +48,51 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 
 	return (
 		<div className='product-price-section'>
-			<OriginalPriceText>
-				<Conditional if={otherPricesExist || isDiscounted}>
-					{`${strings.FROM} `}
+			{/* Show "from" text with optional strikethrough price */}
+			<Conditional if={otherPricesExist || isDiscounted}>
+				<div className={fromPriceRowStyles}>
+					<Text
+						as='span'
+						textStyle='ui.label.small'
+						color='core.grey.600'
+					>
+						{strings.FROM}
+					</Text>
 					<Conditional if={isDiscounted}>
-						<span className='original-price'>
+						<Text
+							as='span'
+							className={originalPriceStyles}
+							textStyle='ui.label.small'
+							color='core.grey.600'
+						>
 							{formatPrice(originalPrice, currency)}
-						</span>
+						</Text>
 					</Conditional>
-				</Conditional>
-			</OriginalPriceText>
+				</div>
+			</Conditional>
 
-			<FinalPriceWrapper>
+			{/* Final price with optional discount badge */}
+			<div className={finalPriceWrapperStyles}>
 				<Conditional if={finalPrice}>
-					<span
-						className={classNames({
-							'final-price-value': true,
-							discounted: isDiscounted,
-						})}
+					<Text
+						as='span'
+						textStyle='heading.regular'
+						color='core.grey.800'
 					>
 						{formatPrice(finalPrice, currency)}
-					</span>
+					</Text>
 				</Conditional>
-			</FinalPriceWrapper>
+
+				{/* Show discount badge only if discount is >= 3% */}
+				<Conditional if={bestDiscount && bestDiscount >= 3}>
+					<DiscountTag
+						discount={strings.formatString(
+							strings.OFF_PERCENT,
+							bestDiscount,
+						)}
+					/>
+				</Conditional>
+			</div>
 
 			<PriceVariesByGroupSize paxProfileType={paxProfileType} />
 		</div>

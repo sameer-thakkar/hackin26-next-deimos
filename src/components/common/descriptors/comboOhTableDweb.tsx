@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react';
 import classNames from 'classnames';
 
-import { strings } from 'Constants/strings';
-
 import type { TComboDaySchedule } from 'Components/common/descriptors/interface';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PoiOHAdditionalInfoBanner from 'Components/common/poiOHAdditionalInfoBanner';
@@ -10,6 +8,8 @@ import { getValidDates } from 'Components/common/poiOHAdditionalInfoBanner/utils
 import OhDwebTable from 'Components/desktop/operatingHoursTable/table';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+
+import { strings } from 'Constants/strings';
 
 type TComboOhTableDwebProps = {
 	daySchedules: TComboDaySchedule[];

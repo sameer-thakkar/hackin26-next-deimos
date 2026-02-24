@@ -16,10 +16,7 @@ import { getRandomImage } from 'Utils/reviewUtils';
 import { getDomainConfig, getHost } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import {
-	PAGE_TYPE,
-	UserProfileTypes,
-} from 'Constants/constants';
+import { PAGE_TYPE, UserProfileTypes } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';

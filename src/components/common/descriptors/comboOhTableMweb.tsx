@@ -1,8 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
 
-import { strings } from 'Constants/strings';
-
 import type { TComboDaySchedule } from 'Components/common/descriptors/interface';
 import { ComboMwebDrawerContainer } from 'Components/common/descriptors/style';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -13,6 +11,8 @@ import OhMwebTable from 'Components/mobile/operatingHoursTable/table';
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { truncateWithEllipsis } from 'Utils/gen';
+
+import { strings } from 'Constants/strings';
 
 type TComboOhTableMwebProps = {
 	daySchedules: TComboDaySchedule[];

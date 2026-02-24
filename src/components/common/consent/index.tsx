@@ -4,8 +4,6 @@ import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import Cookies from 'nookies';
 
-import { strings } from 'Constants/strings';
-
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
 import { getConsentFallback } from 'Components/common/consent/utils';
@@ -18,6 +16,7 @@ import { getCurrentCountryCode, getUserCountryCode } from 'Utils/stateUtils';
 import { getNakedDomain, isCartRecommendationsPageUrl } from 'Utils/urlUtils';
 
 import { COOKIE, GDPR_COUNTRY_CODES, TIME } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import {
 	ActionButton,

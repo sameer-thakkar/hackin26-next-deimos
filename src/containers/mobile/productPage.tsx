@@ -173,13 +173,6 @@ const SeatmapDateTimeSelectionDrawer = dynamic(
 		),
 );
 
-const DiscountSliver = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'DiscountSliver' */ 'Components/mobile/discountSliver'
-		),
-);
-
 const OperatingHoursTable = dynamic(
 	() => import('Components/mobile/operatingHoursTable'),
 	{ ssr: true },
@@ -463,7 +456,7 @@ const getBookMapCTALangMap = () => {
 	const langMap = ['fr', 'de', 'it', 'nl', 'pt']
 		.map((lang, index, arr) => {
 			const isLast = index === arr.length - 1;
-			return `&.lang-${lang}:not(:has(span.discount-percentage))${
+			return `&.lang-${lang}:not(:has(.discount-tag))${
 				!isLast ? ',' : ''
 			}`;
 		})
@@ -490,9 +483,7 @@ const getBookMapCTALangMap = () => {
 	}`;
 };
 
-const BookNowCTA = styled.div<{
-	$isDiscounted: boolean;
-}>`
+const BookNowCTA = styled.div`
 	position: fixed;
 	left: 0;
 	bottom: 0;
@@ -507,19 +498,15 @@ const BookNowCTA = styled.div<{
 		justify-content: space-between;
 		align-items: center;
 		flex-wrap: wrap;
-		row-gap: 0.75rem;
+		row-gap: 1rem;
 		background-color: ${colors.WHITE};
+		box-shadow: 0 -0.125rem 0.75rem rgba(84, 84, 84, 0.1);
 
-		${({ $isDiscounted }) =>
-			!$isDiscounted &&
-			css`
-				box-shadow: 0 -0.125rem 0.75rem rgba(84, 84, 84, 0.1);
-			`}
 		.product-price-section,
 		.btn-wrapper {
 			flex-grow: 1;
 
-			&:has(span.discount-percentage) {
+			&:has(.discount-tag) {
 				flex-basis: 100%;
 			}
 		}
@@ -1404,11 +1391,6 @@ class ProductPageElements extends ProductPageBase {
 			categoriesAndSubCategoriesInfo,
 		});
 
-		const isDiscounted =
-			listingPrice &&
-			listingPrice.bestDiscount &&
-			listingPrice.originalPrice > listingPrice.finalPrice &&
-			listingPrice.bestDiscount > 0;
 		const topThingsToDoHeading = strings.formatString(
 			strings.TOP_ATTRACTION.CITY,
 			cityDisplayName,
@@ -2069,17 +2051,7 @@ class ProductPageElements extends ProductPageBase {
 				</Conditional>
 
 				<Conditional if={shouldShowBookNowCTA}>
-					<BookNowCTA
-						className={`lang-${lang}`}
-						$isDiscounted={isDiscounted}
-						id='book-now-cta'
-					>
-						<Conditional if={isDiscounted}>
-							<DiscountSliver
-								bestDiscount={listingPrice?.bestDiscount}
-							/>
-						</Conditional>
-
+					<BookNowCTA className={`lang-${lang}`} id='book-now-cta'>
 						<div className='book-cta'>
 							<ProductPriceSection
 								currency={currency}

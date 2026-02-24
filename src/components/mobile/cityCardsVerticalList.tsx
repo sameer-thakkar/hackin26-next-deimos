@@ -4,7 +4,6 @@ import Link from 'next/link';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { strings } from 'Constants/strings';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -13,6 +12,8 @@ import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
 import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 
 import type { TCity } from 'ReduxTypes/city';
+
+import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';

@@ -1,14 +1,14 @@
 import { useMemo } from 'react';
 import dynamic from 'next/dynamic';
 
-import { strings } from 'Constants/strings';
-
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PoiOHAdditionalInfoBanner from 'Components/common/poiOHAdditionalInfoBanner';
 import { getValidDates } from 'Components/common/poiOHAdditionalInfoBanner/utils';
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+
+import { strings } from 'Constants/strings';
 
 import { SingleMwebDrawerContainer } from './style';
 

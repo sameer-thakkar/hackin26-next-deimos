@@ -1,7 +1,5 @@
 import { useMemo } from 'react';
 
-import { strings } from 'Constants/strings';
-
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PoiOHAdditionalInfoBanner from 'Components/common/poiOHAdditionalInfoBanner';
 import { getValidDates } from 'Components/common/poiOHAdditionalInfoBanner/utils';
@@ -9,6 +7,8 @@ import OhDwebTable from 'Components/desktop/operatingHoursTable/table';
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+
+import { strings } from 'Constants/strings';
 
 type TSingleOhTableDweb = {
 	poiName: string;

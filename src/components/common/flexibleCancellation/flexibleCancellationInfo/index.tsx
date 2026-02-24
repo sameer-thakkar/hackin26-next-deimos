@@ -1,7 +1,8 @@
-import { strings } from 'Constants/strings';
 import { Button, Text } from '@headout/eevee';
 
 import Image from 'Components/common/image';
+
+import { strings } from 'Constants/strings';
 
 import { FLEXI_CANCELLATION_SHIELD_SVG_URL } from '../constants';
 

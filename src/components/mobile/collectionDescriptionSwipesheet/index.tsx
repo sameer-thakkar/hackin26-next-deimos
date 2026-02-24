@@ -1,8 +1,9 @@
-import { strings } from 'Constants/strings';
 import { Button, Text } from '@headout/eevee';
 import { DraggableBottomSheet } from '@headout/espeon/components/common/DraggableBottomSheet';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+
+import { strings } from 'Constants/strings';
 
 import { collectionDescriptionSwipesheetRecipe } from './styles';
 import type { TCollectionDescriptionSwipesheet } from './types';

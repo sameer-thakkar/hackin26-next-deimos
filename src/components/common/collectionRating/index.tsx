@@ -1,4 +1,3 @@
-import { strings } from 'Constants/strings';
 import { Text } from '@headout/eevee';
 import { getLocalizedCount } from '@headout/espeon/utils/number';
 
@@ -6,6 +5,8 @@ import { ratingsOhStylesRecipe } from 'Components/common/collectionRating/styles
 import type { TCollectionRatingProps } from 'Components/common/collectionRating/types';
 
 import { StarSvg } from 'Assets/svg/feedPage';
+
+import { strings } from 'Constants/strings';
 
 const CollectionRating = ({
 	showCollectionRating,

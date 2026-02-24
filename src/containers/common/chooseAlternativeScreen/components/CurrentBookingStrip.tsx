@@ -1,10 +1,11 @@
 import { memo, useMemo } from 'react';
 import dayjs from 'dayjs';
 
-import { strings } from 'Constants/strings';
 import { Box, Icon, Text } from '@headout/eevee';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
 import Clock from '@headout/onix/web/ui/stroke/Clock';
+
+import { strings } from 'Constants/strings';
 
 import { styles } from '../styles';
 

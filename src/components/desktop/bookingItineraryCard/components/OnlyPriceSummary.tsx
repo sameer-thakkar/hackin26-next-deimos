@@ -1,6 +1,5 @@
 import { useSelector } from 'react-redux';
 
-import { strings } from 'Constants/strings';
 import { Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
@@ -15,6 +14,7 @@ import { useDvtPicker } from 'Hooks/useDvtPicker';
 import { getProduct, getSelectedVariantId } from 'Utils/stateUtils';
 
 import type { TPaymentMethod } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import { useGetPriceAndDiscount } from '../hooks/useGetPriceAndDiscount';
 
@@ -100,9 +100,9 @@ export const OnlyPriceSummary = ({
 				paddingY: 'space.16',
 				...(finalPrice
 					? {
-						borderTop: '1px dashed',
-						borderColor: 'semantic.dividers.dark',
-					}
+							borderTop: '1px dashed',
+							borderColor: 'semantic.dividers.dark',
+					  }
 					: { paddingTop: 0 }),
 			})}
 		>

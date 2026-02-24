@@ -354,12 +354,6 @@ const GlobalStyle = createGlobalStyle`
 			padding-bottom: 4.5rem;
 		}
 	}
-
-	body:has(#discount-sliver) ${FooterBottom} {
-		@media (max-width: ${breakpoint}px) {
-			padding-bottom: 6.5rem;
-		}
-	}
 `;
 
 const FooterElements = (props: FooterElementsProps) => {

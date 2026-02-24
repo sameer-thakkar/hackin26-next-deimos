@@ -1,6 +1,5 @@
 import dynamic from 'next/dynamic';
 
-import { strings } from 'Constants/strings';
 import { Button, Icon, Text } from '@headout/eevee';
 import Cross from '@headout/onix/web/ui/cross/Cross';
 
@@ -9,6 +8,8 @@ import LazyComponent from 'Components/common/lazyComponent';
 import Modal from 'Components/common/modal';
 
 import { getAboutSectionPoiInfo } from 'Utils/collectionsUtils';
+
+import { strings } from 'Constants/strings';
 
 import { collectionOverviewModalRecipe } from './styles';
 import type { TCollectionOverview } from './types';
