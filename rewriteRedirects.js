@@ -249,6 +249,11 @@ const externalRewrites = [
 		destination:
 			'https://headout.framer.website/partnership/mastercard/:path*',
 	},
+	// ad-hoc TnCs
+	{
+		source: '/termsofuse/:path*',
+		destination: 'https://headout.framer.website/termsofuse/:path*',
+	},
 ];
 
 const oldURLToNewURLRedirects = [
