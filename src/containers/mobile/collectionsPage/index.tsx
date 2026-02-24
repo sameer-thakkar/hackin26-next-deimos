@@ -1460,7 +1460,7 @@ const CollectionsPage = ({
 				<DownloadSection />
 			</LazyComponent>
 			<LazyComponent>
-				<WhyHeadoutStrip className='is-collections-page' />
+				<WhyHeadoutStrip variant='collectionsPage' />
 			</LazyComponent>
 		</CollectionWrapper>
 	);

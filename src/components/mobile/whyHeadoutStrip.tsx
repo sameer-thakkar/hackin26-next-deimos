@@ -1,10 +1,9 @@
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box, Text } from '@headout/eevee';
+import { sva } from '@headout/pixie/css';
 
 import {
 	CustomerSupportMobile,
@@ -22,9 +21,6 @@ import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { FALLBACK_GUEST_COUNT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
 const TrustpilotWidget = dynamic(
 	() =>
 		import(
@@ -35,65 +31,71 @@ const TrustpilotWidget = dynamic(
 	},
 );
 
-export const WhyHeadoutContainer = styled.div<{
-	$marginTopOverride?: string;
-}>`
-	margin: 3rem 1rem;
-	margin-top: ${({ $marginTopOverride }) => $marginTopOverride || '3rem'};
-
-	&.is-collections-page {
-		margin: 0 1rem 3rem 1rem;
-	}
-
-	.payment-section-wrapper + & {
-		margin: 0 1rem 3rem;
-	}
-
-	.title {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		color: ${colors.GREY_DS.G2};
-	}
-
-	.content {
-		display: flex;
-		flex-wrap: wrap;
-		margin-top: 1.5rem;
-		justify-content: space-between;
-	}
-
-	.why-headout-block {
-		width: calc(50vw - 2rem);
-		margin-bottom: 1.75rem;
-
-		.block-title {
-			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-			margin: 0.75rem 0 0.25rem;
-			display: block;
-			color: ${colors.GREY_DS.G2};
-		}
-
-		.block-description {
-			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
-			color: ${colors.GREY_DS.G3};
-			font-size: 0.75rem;
-			line-height: 1.25rem;
-		}
-
-		.block-svg {
-			margin-bottom: 0.75rem;
-			height: 3.75rem;
-		}
-	}
-
-	.trustpilot-container {
-		width: calc(50vw - 2rem);
-		display: flex;
-	}
-`;
+const whyHeadoutStripStyles = sva({
+	slots: [
+		'root',
+		'title',
+		'content',
+		'whyBlock',
+		'blockTitle',
+		'blockDescription',
+		'blockSvg',
+		'trustpilotContainer',
+	],
+	base: {
+		root: {
+			marginBlock: 'space.48',
+			marginInline: 'space.24',
+		},
+		title: {
+			textStyle: 'heading.small',
+			color: 'semantic.text.grey.2',
+		},
+		content: {
+			display: 'flex',
+			flexWrap: 'wrap',
+			marginTop: 'space.24',
+			justifyContent: 'space-between',
+		},
+		whyBlock: {
+			width: '[calc(50vw - 2rem)]',
+			marginBottom: '[1.75rem]',
+		},
+		blockTitle: {
+			textStyle: 'subheading.regular',
+			marginTop: 'space.12',
+			marginBottom: 'space.4',
+			display: 'block',
+			color: 'semantic.text.grey.2',
+		},
+		blockDescription: {
+			textStyle: 'para.small',
+			color: 'semantic.text.grey.3',
+		},
+		blockSvg: {
+			marginBottom: 'space.12',
+			height: '[3.75rem]',
+		},
+		trustpilotContainer: {
+			width: '[calc(50vw - 2rem)]',
+			display: 'flex',
+		},
+	},
+	variants: {
+		variant: {
+			collectionsPage: {
+				root: {
+					marginTop: '0',
+					marginBottom: 'space.48',
+					marginInline: 'space.16',
+				},
+			},
+		},
+	},
+});
 
 type WhyHeadoutStripOwnProps = {
-	className?: string;
-	marginTopOverride?: string;
+	variant?: 'collectionsPage';
 };
 
 type WhyHeadoutStripProps = WhyHeadoutStripOwnProps & {
@@ -103,8 +105,7 @@ const WhyHeadoutStrip = ({
 	// @ts-expect-error TS(2339): Property 'router' does not exist on type 'WhyHeado... Remove this comment to see the full error message
 	router: location,
 	showWhyHeadoutBlock,
-	className = '',
-	marginTopOverride,
+	variant,
 }: WhyHeadoutStripProps) => {
 	const lang = useSelector(state => {
 		return getCurrentLanguageCode(state);
@@ -136,11 +137,13 @@ const WhyHeadoutStrip = ({
 			? FALLBACK_GUEST_COUNT
 			: Math.floor(guestCount / 1e6);
 
+	const styles = whyHeadoutStripStyles({ variant });
+
 	const getSvg = (svg: any) => {
 		if (svg === 'happy-customers-mobile')
 			return (
 				<HappyCustomersMobile
-					className='block-svg'
+					className={styles.blockSvg}
 					aria-label='Happy customers icon'
 					role='img'
 				/>
@@ -148,7 +151,7 @@ const WhyHeadoutStrip = ({
 		else if (svg === 'feature-media-mobile')
 			return (
 				<FeatureMediaMobile
-					className='block-svg'
+					className={styles.blockSvg}
 					aria-label='TechCrunch and Apple logo'
 					role='img'
 				/>
@@ -156,7 +159,7 @@ const WhyHeadoutStrip = ({
 		else
 			return (
 				<CustomerSupportMobile
-					className='block-svg'
+					className={styles.blockSvg}
 					aria-label='24x7 Help Center icon'
 					role='img'
 				/>
@@ -164,30 +167,31 @@ const WhyHeadoutStrip = ({
 	};
 
 	const getWhyBlock = (svg: any, title: any, description: any) => (
-		<div className='why-headout-block'>
+		<Box className={styles.whyBlock}>
 			{getSvg(svg)}
-			<p className='block-title'>{title}</p>
-			<span className='block-description'>{description}</span>
-		</div>
+			<Text as='p' className={styles.blockTitle}>
+				{title}
+			</Text>
+			<Text as='span' className={styles.blockDescription}>
+				{description}
+			</Text>
+		</Box>
 	);
 
 	return (
-		<WhyHeadoutContainer
-			$marginTopOverride={marginTopOverride}
-			className={className}
-		>
-			<h2 className='title'>
+		<Box className={styles.root}>
+			<Text as='h2' className={styles.title}>
 				{strings.formatString(strings.GWHS_TITLE_DESKTOP, totalServed)}
-			</h2>
-			<div className='content'>
-				<div className='trustpilot-container'>
+			</Text>
+			<Box className={styles.content}>
+				<Box className={styles.trustpilotContainer}>
 					<TrustpilotWidget
 						height='94px'
 						lang={lang}
 						isDesktop={false}
 						subText={strings.TRUSTPILOT_WIDGET_CAPTION_MOBILE}
 					/>
-				</div>
+				</Box>
 				{getWhyBlock(
 					'happy-customers-mobile',
 					strings.formatString(
@@ -206,8 +210,8 @@ const WhyHeadoutStrip = ({
 					strings.GWHS_ITEMS_DESKTOP[3].title,
 					strings.GWHS_ITEMS_DESKTOP[3].description,
 				)}
-			</div>
-		</WhyHeadoutContainer>
+			</Box>
+		</Box>
 	);
 };
 

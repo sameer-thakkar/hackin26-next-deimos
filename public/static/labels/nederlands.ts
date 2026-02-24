@@ -134,8 +134,8 @@ export const NL = {
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Hoogtepunten',
 
-	PP_HEADING_INCLUSIONS: 'Insluitsels',
-	PP_HEADING_EXCLUSIONS: 'Uitsluitsels',
+	PP_HEADING_INCLUSIONS: 'Inclusief',
+	PP_HEADING_EXCLUSIONS: 'Exclusief',
 	PP_HEADING_ADD_INFO: 'Extra Informatie',
 	PP_HEADING_MY_TICKETS: 'Mijn kaartjes',
 	PP_HEADING_WHERE: 'Waar?',
@@ -896,7 +896,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CMN_HEADOUT_WALLET: 'Headout Portemonnee',
 	CMN_LIVE_CHAT: 'Heb je een vraag? Live chat 24/7 met onze experts',
 	CMN_UNAVAILABLE: 'Niet beschikbaar',
-	FROM: 'Van',
+	FROM: 'Vanaf',
+	CMN_SAVE_UPTO_PERCENT: 'Bespaar tot {0}%',
 	OFF_PERCENT: '{0}% korting',
 	CMN_NEXT: 'VOLGENDE',
 	CMN_SELECT: 'SELECTEER',
@@ -1883,7 +1884,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	SHARED_AIRPORT_TRANSFER: {
 		ONE_WAY: 'Enkele reis',
 		ROUND_TRIP: 'Heen en terug',
-		FROM: 'Van',
+		FROM: 'Vanaf',
 		TO: 'Naar',
 		STANDARD_TICKET: 'Standaardticket',
 		PRIVATE_TRANSFER: 'Privétransfer',

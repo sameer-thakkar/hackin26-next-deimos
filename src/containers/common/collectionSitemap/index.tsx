@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { connect, useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
 import Conditional from 'Components/common/conditional';
@@ -36,6 +37,13 @@ import {
 	StyledPaginatorContainer,
 	StyledResponsiveGrid,
 } from './style';
+
+const MwebWhyHeadoutStrip = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "WhyHeadoutStrip" */ 'Components/mobile/whyHeadoutStrip'
+		),
+);
 
 type CollectionSitemapPageProps = {
 	location: {
@@ -250,6 +258,9 @@ const CollectionSitemap: React.FC<
 						})}
 					/>
 				</StyledPaginatorContainer>
+			</Conditional>
+			<Conditional if={isMobile}>
+				<MwebWhyHeadoutStrip />
 			</Conditional>
 		</MainContainer>
 	);

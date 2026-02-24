@@ -249,7 +249,7 @@ export const createAggregatedCountries = ({
 	return {
 		reviewCountries: {
 			countries: reviewCountries.countries,
-			count: reviewCountries.countries.length,
+			count: reviewCountries.count ?? reviewCountries.countries.length,
 		},
 	};
 };
