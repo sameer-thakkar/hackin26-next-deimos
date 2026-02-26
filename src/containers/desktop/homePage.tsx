@@ -19,13 +19,14 @@ import LazyComponent from 'Components/common/lazyComponent';
 import ProductCardList from 'Components/common/productCardList';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import RecentlyViewedProductList from 'Components/desktop/recentlyViewedListWrapper';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
-import { trackSectionViews } from 'Utils/analytics';
+import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -34,9 +35,14 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 
-import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	HOME_PAGE,
+} from 'Constants/analytics';
 import {
 	BANNER_HOMEPAGE,
+	DEFAULT_LANG,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 	SEARCH_LOCATION,
@@ -47,6 +53,14 @@ const HowHOWorksCarousel = dynamic(() =>
 	import(
 		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
 	).then(mod => mod.HowHOWorksCarousel),
+);
+
+const HomepagePromoBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'HomepagePromoBanner' */ 'Components/common/HomepagePromoBanner'
+		),
+	{ ssr: false },
 );
 
 const ReviewsSection = dynamic(
@@ -167,6 +181,32 @@ const HomePage = ({
 					onSlideChanged={citiesSwiperProps.onSlideChanged}
 				/>
 			</div>
+
+			<Conditional if={!lang || lang === DEFAULT_LANG}>
+				<TrackScrollIntoView
+					callback={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.PROMO_BANNER,
+					)}
+				>
+					<div className='core-column-container'>
+						<HomepagePromoBanner
+							onBannerClick={_event => {
+								trackEvent({
+									eventName:
+										ANALYTICS_EVENTS.HOME_PAGE.CTA_CLICKED,
+									[ANALYTICS_PROPERTIES.CTA_TYPE]:
+										ANALYTICS_PROPERTIES.BANNER,
+									[ANALYTICS_PROPERTIES.LABEL]:
+										HOME_PAGE.PROMO_BANNER,
+									[ANALYTICS_PROPERTIES.SECTION]:
+										HOME_PAGE.PROMO_BANNER,
+								});
+							}}
+						/>
+					</div>
+				</TrackScrollIntoView>
+			</Conditional>
 
 			<div className='core-column-container'>
 				<FeedSectionHeader

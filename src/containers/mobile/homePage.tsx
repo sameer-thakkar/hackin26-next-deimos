@@ -31,10 +31,15 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 
-import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	HOME_PAGE,
+} from 'Constants/analytics';
 import {
 	BANNER_HOMEPAGE_MOBILE,
 	BANNER_IMAGE_URLS_MOBILE,
+	DEFAULT_LANG,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 } from 'Constants/constants';
@@ -49,6 +54,14 @@ const HowHOWorksCarousel = dynamic(() =>
 	import(
 		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
 	).then(mod => mod.HowHOWorksCarousel),
+);
+
+const HomepagePromoBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'HomepagePromoBanner' */ 'Components/common/HomepagePromoBanner'
+		),
+	{ ssr: false },
 );
 
 const ReviewsSection = dynamic(
@@ -90,7 +103,7 @@ const HomePageWrapper = styled.div`
 	}
 
 	.image-promo-container {
-		margin: 1.5rem;
+		margin: 1rem;
 		display: flex;
 		justify-content: center;
 	}
@@ -188,6 +201,33 @@ class HomePage extends React.Component<HomePageProps> {
 						/>
 					</div>
 				</TrackScrollIntoView>
+
+				<Conditional if={!lang || lang === DEFAULT_LANG}>
+					<TrackScrollIntoView
+						callback={trackSectionViews(
+							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+							HOME_PAGE.PROMO_BANNER,
+						)}
+					>
+						<div className='image-promo-container'>
+							<HomepagePromoBanner
+								onBannerClick={_event => {
+									trackEvent({
+										eventName:
+											ANALYTICS_EVENTS.HOME_PAGE
+												.CTA_CLICKED,
+										[ANALYTICS_PROPERTIES.CTA_TYPE]:
+											ANALYTICS_PROPERTIES.BANNER,
+										[ANALYTICS_PROPERTIES.LABEL]:
+											HOME_PAGE.PROMO_BANNER,
+										[ANALYTICS_PROPERTIES.SECTION]:
+											HOME_PAGE.PROMO_BANNER,
+									});
+								}}
+							/>
+						</div>
+					</TrackScrollIntoView>
+				</Conditional>
 
 				<TrackScrollIntoView
 					callback={trackSectionViews(

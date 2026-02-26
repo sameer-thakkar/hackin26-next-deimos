@@ -2024,6 +2024,13 @@ const HEARTS_LOTTIE_URL =
 const FIREWORKS_LOTTIE_URL =
 	'https://cdn-imgix.headout.com/assets/lottie/fireworksAnimation.json';
 
+export const HOMEPAGE_PROMO_BANNER = {
+	MWEB: 'https://cdn-imgix.headout.com/assets/images/banner/mandai-mweb.png',
+	DWEB: 'https://cdn-imgix.headout.com/assets/images/banner/mandai-dweb.png',
+	HREF: '/mandai-wildlife-reserve-c-3715/',
+	ALT_TEXT: 'Explore Mandai Wildlife Reserve attractions and book tickets',
+};
+
 export const STUDENTBEANS_CONNECT_LINK = {
 	en: 'https://connect.studentbeans.com/v4/headout/us',
 	fr: 'https://connect.studentbeans.com/v4/headout/fr',

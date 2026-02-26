@@ -7375,6 +7375,28 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
     <div
       class="core-column-container"
     >
+      <a
+        class="bg_semantic.surface.light.grey.3 cursor_pointer rounded_radius.16 overflow_hidden [@media_only_screen_and_(max-width:_768px)]:w_[calc(100vw_-_2rem)] [@media_only_screen_and_(min-width:_768px)]:h_[19.625rem] [@media_only_screen_and_(min-width:_768px)]:w_[75rem]"
+        href="/mandai-wildlife-reserve-c-3715"
+        target="_blank"
+      >
+        <img
+          alt="Explore Mandai Wildlife Reserve attractions and book tickets"
+          class="w_[100%] h_[100%] obj-fit_cover"
+          css="[object Object]"
+          data-nimg="1"
+          decoding="async"
+          height="314"
+          loading="lazy"
+          src="https://cdn-imgix.headout.com/assets/images/banner/mandai-dweb.png?w=1800&h=471&crop=faces&auto=enhance&fit=min"
+          style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+          width="1200"
+        />
+      </a>
+    </div>
+    <div
+      class="core-column-container"
+    >
       <div
         class="core-section-header-container"
       >
