@@ -5,7 +5,7 @@ export const titleSectionStyles = sva({
 
 	base: {
 		root: {
-			marginBottom: 'space.20',
+			marginBottom: 'space.32',
 		},
 		heading: {
 			textStyle: 'heading.large',
@@ -22,7 +22,7 @@ export const titleSectionStyles = sva({
 		isMobile: {
 			true: {
 				root: {
-					marginBottom: 'space.12',
+					marginBottom: 'space.20',
 				},
 				heading: {
 					textStyle: 'heading.regular',

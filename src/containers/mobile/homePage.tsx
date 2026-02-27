@@ -260,7 +260,14 @@ class HomePage extends React.Component<HomePageProps> {
 						HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
 					)}
 				/>
-				<Conditional if={!lang || lang === 'en'}>
+				<Conditional if={!lang || lang === DEFAULT_LANG}>
+					<SpaceBlock space={2} />
+					<LazyComponent placeHolderHeight='417px'>
+						<HowHOWorksCarousel isMobile />
+					</LazyComponent>
+					<SpaceBlock space={3} />
+				</Conditional>
+				<Conditional if={!lang || lang === DEFAULT_LANG}>
 					<ReviewsSection
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
@@ -287,13 +294,6 @@ class HomePage extends React.Component<HomePageProps> {
 					isMobile
 					mwebPagePadding='16px'
 				/>
-
-				<Conditional if={!lang || lang === 'en'}>
-					<LazyComponent placeHolderHeight='417px'>
-						<HowHOWorksCarousel isMobile />
-					</LazyComponent>
-					<SpaceBlock space={4} />
-				</Conditional>
 
 				<DownloadAppSection />
 				<WhyHeadoutStrip />

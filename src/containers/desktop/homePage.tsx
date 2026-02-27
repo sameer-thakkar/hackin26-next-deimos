@@ -244,7 +244,14 @@ const HomePage = ({
 					HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
 				)}
 			/>
-			<Conditional if={!lang || lang === 'en'}>
+			<Conditional if={!lang || lang === DEFAULT_LANG}>
+				<SpaceBlock space={4} />
+				<LazyComponent placeHolderHeight='417px'>
+					<HowHOWorksCarousel />
+				</LazyComponent>
+				<SpaceBlock space={5} />
+			</Conditional>
+			<Conditional if={!lang || lang === DEFAULT_LANG}>
 				<ReviewsSection
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
@@ -269,12 +276,6 @@ const HomePage = ({
 				)}
 			/>
 			<SpaceBlock space={6} />
-			<Conditional if={!lang || lang === 'en'}>
-				<LazyComponent placeHolderHeight='417px'>
-					<HowHOWorksCarousel />
-				</LazyComponent>
-				<SpaceBlock space={6} />
-			</Conditional>
 			<DownloadAppSection />
 		</div>
 	);

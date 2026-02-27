@@ -71,16 +71,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   stroke: #e2e2e2;
 }
 
-.c82 {
+.c83 {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
 
-.c82 .category-tabs-container {
+.c83 .category-tabs-container {
   position: relative;
 }
 
-.c82 .category-tabs-container-horizontal-line::after {
+.c83 .category-tabs-container-horizontal-line::after {
   content: '';
   height: 0.0938rem;
   width: 100%;
@@ -91,11 +91,11 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   z-index: 0;
 }
 
-.c82 .themeTabScroller {
+.c83 .themeTabScroller {
   width: 100%;
 }
 
-.c82 .themeTabScroller::after {
+.c83 .themeTabScroller::after {
   content: '';
   height: 0.0625rem;
   width: 100%;
@@ -105,38 +105,38 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background-color: #e2e2e2;
 }
 
-.c82 .arrow-button-list {
+.c83 .arrow-button-list {
   width: 100%;
   -webkit-transform: none;
   -ms-transform: none;
   transform: none;
 }
 
-.c82 .prev-button-wrapper {
+.c83 .prev-button-wrapper {
   left: 0;
 }
 
-.c82 .prev-button-wrapper::before {
+.c83 .prev-button-wrapper::before {
   left: 0;
   background: linear-gradient( 90deg, white 25%, rgba(255,255,255,0) 100% );
 }
 
-.c82 .next-button-wrapper {
+.c83 .next-button-wrapper {
   right: 0;
 }
 
-.c82 .next-button-wrapper::before {
+.c83 .next-button-wrapper::before {
   right: 0;
   background: linear-gradient( 270deg, white 25%, rgba(255,255,255,0) 100% );
 }
 
-.c82 .prev-button-wrapper,
-.c82 .next-button-wrapper {
+.c83 .prev-button-wrapper,
+.c83 .next-button-wrapper {
   top: 0.875rem !important;
 }
 
-.c82 .prev-button-wrapper::before,
-.c82 .next-button-wrapper::before {
+.c83 .prev-button-wrapper::before,
+.c83 .next-button-wrapper::before {
   position: absolute;
   bottom: 0;
   height: 2rem;
@@ -146,7 +146,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   pointer-events: none;
 }
 
-.c87 {
+.c88 {
   margin-top: 1.5rem;
   width: 100%;
   display: grid;
@@ -160,7 +160,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   grid-auto-flow: row;
 }
 
-.c89 {
+.c90 {
   margin-top: 1.5rem;
   width: 100%;
   display: grid;
@@ -175,7 +175,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   display: none;
 }
 
-.c83 {
+.c84 {
   z-index: 1;
   display: -webkit-box;
   display: -webkit-flex;
@@ -205,18 +205,18 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   min-height: 2.0938rem;
 }
 
-.c83:focus-visible {
+.c84:focus-visible {
   outline: 0.125rem solid #8000ff !important;
   outline-offset: -0.125rem;
   border-radius: 0.25rem;
   box-shadow: none;
 }
 
-.c83:focus {
+.c84:focus {
   outline: none;
 }
 
-.c83 .categoryText {
+.c84 .categoryText {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 15px;
   font-weight: 300;
@@ -234,67 +234,6 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   width: -moz-max-content;
   width: max-content;
   color: #8000ff;
-  margin: 2px;
-}
-
-.c85 {
-  z-index: 1;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-flex-direction: row;
-  -ms-flex-direction: row;
-  flex-direction: row;
-  -webkit-flex-wrap: nowrap;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  -webkit-align-items: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -webkit-justify-content: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  cursor: pointer;
-  -webkit-transition: all 0.7s ease;
-  transition: all 0.7s ease;
-  position: relative;
-  padding-right: 1.75rem;
-  border: none;
-  background: transparent;
-  min-height: 2.0938rem;
-}
-
-.c85:focus-visible {
-  outline: 0.125rem solid #8000ff !important;
-  outline-offset: -0.125rem;
-  border-radius: 0.25rem;
-  box-shadow: none;
-}
-
-.c85:focus {
-  outline: none;
-}
-
-.c85 .categoryText {
-  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 15px;
-  font-weight: 300;
-  font-style: normal;
-  font-feature-settings: 'SS04' 1;
-  line-height: 20px;
-  -webkit-letter-spacing: 0px;
-  -moz-letter-spacing: 0px;
-  -ms-letter-spacing: 0px;
-  letter-spacing: 0px;
-  -webkit-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  width: -webkit-max-content;
-  width: -moz-max-content;
-  width: max-content;
   margin: 2px;
 }
 
@@ -322,6 +261,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   -webkit-transition: all 0.7s ease;
   transition: all 0.7s ease;
   position: relative;
+  padding-right: 1.75rem;
   border: none;
   background: transparent;
   min-height: 2.0938rem;
@@ -358,7 +298,67 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   margin: 2px;
 }
 
-.c84 {
+.c87 {
+  z-index: 1;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-transition: all 0.7s ease;
+  transition: all 0.7s ease;
+  position: relative;
+  border: none;
+  background: transparent;
+  min-height: 2.0938rem;
+}
+
+.c87:focus-visible {
+  outline: 0.125rem solid #8000ff !important;
+  outline-offset: -0.125rem;
+  border-radius: 0.25rem;
+  box-shadow: none;
+}
+
+.c87:focus {
+  outline: none;
+}
+
+.c87 .categoryText {
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  font-style: normal;
+  font-feature-settings: 'SS04' 1;
+  line-height: 20px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+  margin: 2px;
+}
+
+.c85 {
   position: absolute;
   width: 100%;
   height: 0.0938rem;
@@ -367,7 +367,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   z-index: 1;
 }
 
-.c88:hover .subCategoryIcon > img {
+.c89:hover .subCategoryIcon > img {
   -webkit-filter: invert(21%) sepia() saturate(10000%) hue-rotate(275deg) brightness(86%) contrast(100%) !important;
   filter: invert(21%) sepia() saturate(10000%) hue-rotate(275deg) brightness(86%) contrast(100%) !important;
 }
@@ -1128,7 +1128,11 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   height: 4rem;
 }
 
-.c90 {
+.c50 {
+  height: 5rem;
+}
+
+.c91 {
   height: 6rem;
 }
 
@@ -1218,7 +1222,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   outline: none;
 }
 
-.c63 {
+.c64 {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1250,16 +1254,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background-color: #231429;
 }
 
-.c69 {
+.c70 {
   display: inline-block;
   margin-right: 0.125rem;
 }
 
-.c69:last-child {
+.c70:last-child {
   margin-right: 0;
 }
 
-.c68 {
+.c69 {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1270,7 +1274,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   align-items: center;
 }
 
-.c68 .star-count {
+.c69 .star-count {
   margin-left: 0.25rem;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 15px;
@@ -1284,7 +1288,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   letter-spacing: 0px;
 }
 
-.c58 {
+.c59 {
   position: relative;
   display: -webkit-box;
   display: -webkit-flex;
@@ -1312,7 +1316,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   border-radius: 8px;
 }
 
-.c58::before {
+.c59::before {
   content: '';
   position: absolute;
   top: 0;
@@ -1329,13 +1333,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   mask-composite: exclude;
 }
 
-.c59 {
+.c60 {
   margin-bottom: 1rem;
   width: 100%;
   height: auto;
 }
 
-.c60 {
+.c61 {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1356,7 +1360,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   height: 100%;
 }
 
-.c61 {
+.c62 {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1371,7 +1375,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   margin-bottom: 0.75rem;
 }
 
-.c62 {
+.c63 {
   display: grid;
   grid-template-columns: 48px 1fr;
   grid-template-rows: 1fr auto;
@@ -1382,7 +1386,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   height: auto;
 }
 
-.c64 {
+.c65 {
   grid-area: user-name;
   font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 21px;
@@ -1403,7 +1407,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   text-overflow: ellipsis;
 }
 
-.c65 {
+.c66 {
   grid-area: user-country;
   display: -webkit-box;
   display: -webkit-flex;
@@ -1416,7 +1420,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   color: #C4C4C4;
 }
 
-.c65 span {
+.c66 span {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 14px;
   font-weight: 300;
@@ -1431,7 +1435,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   white-space: nowrap;
 }
 
-.c67 {
+.c68 {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1441,7 +1445,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   align-self: center;
 }
 
-.c70 {
+.c71 {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
   font-weight: 300;
@@ -1462,13 +1466,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   white-space: normal;
 }
 
-.c71 {
+.c72 {
   color: #c4c4c4;
   height: 2.5rem;
   overflow: hidden;
 }
 
-.c71::before {
+.c72::before {
   content: '';
   display: block;
   position: absolute;
@@ -1478,7 +1482,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   border-bottom: 1px solid #444444;
 }
 
-.c66 {
+.c67 {
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -1490,7 +1494,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background-repeat: no-repeat;
 }
 
-.c72 {
+.c73 {
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -1502,7 +1506,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background-repeat: no-repeat;
 }
 
-.c73 {
+.c74 {
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -1514,7 +1518,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background-repeat: no-repeat;
 }
 
-.c74 {
+.c75 {
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -1526,7 +1530,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background-repeat: no-repeat;
 }
 
-.c75 {
+.c76 {
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -1538,7 +1542,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background-repeat: no-repeat;
 }
 
-.c76 {
+.c77 {
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -1550,14 +1554,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background-repeat: no-repeat;
 }
 
-.c50 {
+.c51 {
   position: relative;
   width: 100%;
   background-color: #130d1a;
   overflow: hidden;
 }
 
-.c51 {
+.c52 {
   position: relative;
   display: -webkit-box;
   display: -webkit-flex;
@@ -1569,7 +1573,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   overflow-x: visible;
 }
 
-.c57 {
+.c58 {
   position: relative;
   -webkit-flex: 1;
   -ms-flex: 1;
@@ -1579,7 +1583,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   padding: 3.75rem 0;
 }
 
-.c52 {
+.c53 {
   display: grid;
   grid-template-rows: 16.25rem 1fr;
   grid-template-columns: 25.625rem;
@@ -1588,7 +1592,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   height: 100%;
 }
 
-.c78 {
+.c79 {
   position: absolute;
   left: 0;
   top: 0;
@@ -1601,7 +1605,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background: radial-gradient( 22.5rem 22.5rem at 50% 15%, #FF007A 0%, #FF007A 50%, rgba(255,255,255,0) 50% ), radial-gradient( 22.5rem 22.5rem at 85% 70%, #FF007A 0%, #FF007A 50%, rgba(255,255,255,0) 50% );
 }
 
-.c77 {
+.c78 {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -1612,7 +1616,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background: linear-gradient(270deg,rgba(19,13,26,0) 0%,#130D1A 100%);
 }
 
-.c53 {
+.c54 {
   max-width: 24.375rem;
   grid-area: heading;
   -webkit-align-self: flex-end;
@@ -1620,7 +1624,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   align-self: flex-end;
 }
 
-.c53 h2 {
+.c54 h2 {
   color: #ffffff;
   font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 48px;
@@ -1634,13 +1638,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   letter-spacing: 0.6px;
 }
 
-.c53 svg {
+.c54 svg {
   display: inline-block;
   max-width: 2.625rem;
   margin-left: 0.625rem;
 }
 
-.c55 {
+.c56 {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1650,11 +1654,11 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   grid-area: controls;
 }
 
-.c55:first-child {
+.c56:first-child {
   margin-right: 0.625rem;
 }
 
-.c56 {
+.c57 {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
@@ -1674,7 +1678,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   box-shadow: 0 2px 5px 0 rgba(0,0,0,0.15);
 }
 
-.c56 svg {
+.c57 svg {
   width: 1.5rem;
   height: 1.5rem;
   stroke: rgba(248,248,248,0.2);
@@ -1682,11 +1686,11 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   transition: all 0.2s ease-in-out 0s;
 }
 
-.c56.prev-button {
+.c57.prev-button {
   right: initial;
 }
 
-.c56.prev-button svg {
+.c57.prev-button svg {
   -webkit-transform: translateX(-50%);
   -ms-transform: translateX(-50%);
   transform: translateX(-50%);
@@ -1695,63 +1699,63 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   transform: rotate(180deg);
 }
 
-.c56:hover:not(.flat-arrows) {
+.c57:hover:not(.flat-arrows) {
   box-shadow: 0 3px 10px 0 rgba(0,0,0,0.2);
 }
 
-.c54 {
+.c55 {
   display: inline-block;
   max-width: 2.625rem;
   margin-left: 0.625rem;
 }
 
-.c81 {
+.c82 {
   height: 2.4rem;
 }
 
-.c79 {
+.c80 {
   width: 100%;
   margin: 4.5rem auto 0 auto;
 }
 
-.c79 .partner-image-container {
+.c80 .partner-image-container {
   width: 10.5rem;
   height: 6.25rem;
   margin-right: 2rem;
 }
 
-.c79 .partner-image-container img {
+.c80 .partner-image-container img {
   width: 80%;
   margin: auto;
 }
 
-.c79 .partner-image-container:first-child {
+.c80 .partner-image-container:first-child {
   margin-left: 0;
 }
 
-.c79 .partner-image-container:focus {
+.c80 .partner-image-container:focus {
   outline: none;
 }
 
-.c80 {
+.c81 {
   max-width: 75rem;
   margin: 0 auto 2rem;
 }
 
 @media (max-width:768px) {
-  .c82 .category-tabs-container-horizontal-line::after {
+  .c83 .category-tabs-container-horizontal-line::after {
     height: 0.0625rem;
   }
 }
 
 @media (max-width:768px) {
-  .c82 {
+  .c83 {
     margin-top: 1.5rem;
   }
 }
 
 @media (max-width:768px) {
-  .c82 .custom-swiper-slides-wrapper {
+  .c83 .custom-swiper-slides-wrapper {
     padding-left: 1rem;
     -webkit-scroll-padding-left: 1rem;
     -moz-scroll-padding-left: 1rem;
@@ -1761,7 +1765,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c87 {
+  .c88 {
     margin-top: 1rem;
     width: 100%;
     padding: 0 1rem;
@@ -1771,7 +1775,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c89 {
+  .c90 {
     margin-top: 1rem;
     width: 100%;
     padding: 0 1rem;
@@ -1781,33 +1785,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c83 {
+  .c84 {
     padding: 0 0.875rem;
     padding-left: 0;
     border-bottom: 0.0625rem solid #e2e2e2;
   }
 
-  .c83 .categoryText {
-    font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size: 14px;
-    font-weight: 300;
-    font-style: normal;
-    font-feature-settings: normal;
-    line-height: 16px;
-    -webkit-letter-spacing: 0px;
-    -moz-letter-spacing: 0px;
-    -ms-letter-spacing: 0px;
-    letter-spacing: 0px;
-  }
-}
-
-@media (max-width:768px) {
-  .c85 {
-    padding: 0 0.875rem;
-    border-bottom: 0.0625rem solid #e2e2e2;
-  }
-
-  .c85 .categoryText {
+  .c84 .categoryText {
     font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size: 14px;
     font-weight: 300;
@@ -1824,8 +1808,6 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 @media (max-width:768px) {
   .c86 {
     padding: 0 0.875rem;
-    padding-right: 0;
-    margin-right: 1.5rem;
     border-bottom: 0.0625rem solid #e2e2e2;
   }
 
@@ -1844,7 +1826,29 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c84 {
+  .c87 {
+    padding: 0 0.875rem;
+    padding-right: 0;
+    margin-right: 1.5rem;
+    border-bottom: 0.0625rem solid #e2e2e2;
+  }
+
+  .c87 .categoryText {
+    font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    font-style: normal;
+    font-feature-settings: normal;
+    line-height: 16px;
+    -webkit-letter-spacing: 0px;
+    -moz-letter-spacing: 0px;
+    -ms-letter-spacing: 0px;
+    letter-spacing: 0px;
+  }
+}
+
+@media (max-width:768px) {
+  .c85 {
     height: 0.0625rem;
     bottom: -0.0625rem;
   }
@@ -2003,14 +2007,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c58 {
+  .c59 {
     width: 316px;
     height: 588px;
   }
 }
 
 @media (max-width:768px) {
-  .c64 {
+  .c65 {
     font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size: 18px;
     font-weight: 500;
@@ -2025,14 +2029,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (min-width:768px) {
-  .c67 svg {
+  .c68 svg {
     width: 20px;
     height: 20px;
   }
 }
 
 @media (max-width:768px) {
-  .c70 {
+  .c71 {
     font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size: 15px;
     font-weight: 300;
@@ -2049,28 +2053,28 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (min-width:768px) {
-  .c71::before {
+  .c72::before {
     bottom: 4.25rem;
   }
 }
 
 @media (max-width:768px) {
-  .c56 {
+  .c57 {
     display: none;
   }
 }
 
 @media (max-width:768px) {
-  .c79 {
+  .c80 {
     min-width: auto;
     margin: 3rem 0 0;
   }
 
-  .c79 .core-section-header-container {
+  .c80 .core-section-header-container {
     padding: 0 1rem 0 1rem;
   }
 
-  .c79 .partner-image-container {
+  .c80 .partner-image-container {
     -webkit-flex-shrink: 0;
     -ms-flex-negative: 0;
     flex-shrink: 0;
@@ -9219,16 +9223,22 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
-      class="c50 core-section-header-container"
+      class="c9"
+    />
+    <div
+      class="c50"
+    />
+    <div
+      class="c51 core-section-header-container"
     >
       <section
-        class="c51"
+        class="c52"
       >
         <div
-          class="c52"
+          class="c53"
         >
           <div
-            class="c53"
+            class="c54"
           >
             <h2
               class="notranslate "
@@ -9238,17 +9248,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <br />
               love heading out with us
               <div
-                class="c54"
+                class="c55"
                 role="none"
               />
             </h2>
           </div>
           <div
-            class="c55"
+            class="c56"
           >
             <button
               aria-label="Previous review"
-              class="c56 prev-button"
+              class="c57 prev-button"
               disabled=""
             >
               <svg
@@ -9265,7 +9275,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </button>
             <button
               aria-label="Next review"
-              class="c56"
+              class="c57"
               disabled=""
             >
               <svg
@@ -9283,7 +9293,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
           </div>
         </div>
         <div
-          class="c57"
+          class="c58"
         >
           <div
             class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -9306,10 +9316,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <div>
                   <div
-                    class="c58"
+                    class="c59"
                   >
                     <div
-                      class="c59"
+                      class="c60"
                     >
                       <img
                         alt="Reserved Entrance - Accademia Gallery and Michelangelo's David"
@@ -9325,17 +9335,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c60"
+                      class="c61"
                     >
                       <div>
                         <div
-                          class="c61"
+                          class="c62"
                         >
                           <div
-                            class="c62"
+                            class="c63"
                           >
                             <div
-                              class="c63"
+                              class="c64"
                               height="48"
                               style="grid-area: user-img;"
                               width="48"
@@ -9349,15 +9359,15 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                               </div>
                             </div>
                             <p
-                              class="notranslate c64 block"
+                              class="notranslate c65 block"
                             >
                               Elen
                             </p>
                             <p
-                              class="notranslate c65"
+                              class="notranslate c66"
                             >
                               <span
-                                class="c66"
+                                class="c67"
                               />
                               <span>
                                 Armenia
@@ -9365,13 +9375,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                             </p>
                           </div>
                           <div
-                            class="c67"
+                            class="c68"
                           >
                             <div
-                              class="c68"
+                              class="c69"
                             >
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9392,7 +9402,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9413,7 +9423,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9434,7 +9444,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9455,7 +9465,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9484,13 +9494,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           </div>
                         </div>
                         <p
-                          class="c70"
+                          class="c71"
                         >
                           Thanks for the great experience👍 Loved the possibility to skip the line and enjoy the gallery with no fuss at all! 
                         </p>
                       </div>
                       <div
-                        class="c71"
+                        class="c72"
                       >
                         <a
                           aria-label="Reserved Entrance - Accademia Gallery and Michelangelo's David"
@@ -9521,10 +9531,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <div>
                   <div
-                    class="c58"
+                    class="c59"
                   >
                     <div
-                      class="c59"
+                      class="c60"
                     >
                       <img
                         alt="Park Güell Guided Tour with Skip-the-Line Access"
@@ -9540,17 +9550,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c60"
+                      class="c61"
                     >
                       <div>
                         <div
-                          class="c61"
+                          class="c62"
                         >
                           <div
-                            class="c62"
+                            class="c63"
                           >
                             <div
-                              class="c63"
+                              class="c64"
                               height="48"
                               style="grid-area: user-img;"
                               width="48"
@@ -9564,15 +9574,15 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                               </div>
                             </div>
                             <p
-                              class="notranslate c64 block"
+                              class="notranslate c65 block"
                             >
                               Steve
                             </p>
                             <p
-                              class="notranslate c65"
+                              class="notranslate c66"
                             >
                               <span
-                                class="c72"
+                                class="c73"
                               />
                               <span>
                                 United States
@@ -9580,13 +9590,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                             </p>
                           </div>
                           <div
-                            class="c67"
+                            class="c68"
                           >
                             <div
-                              class="c68"
+                              class="c69"
                             >
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9607,7 +9617,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9628,7 +9638,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9649,7 +9659,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9670,7 +9680,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9699,13 +9709,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           </div>
                         </div>
                         <p
-                          class="c70"
+                          class="c71"
                         >
                           Our guide was amazing. He helped open our minds and explained that we need to look beyond the obvious to fully appreciate the park and Gaudi's vision. This was one of the best tours we took in Barcelona. 
                         </p>
                       </div>
                       <div
-                        class="c71"
+                        class="c72"
                       >
                         <a
                           aria-label="Park Güell Guided Tour with Skip-the-Line Access"
@@ -9736,10 +9746,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <div>
                   <div
-                    class="c58"
+                    class="c59"
                   >
                     <div
-                      class="c59"
+                      class="c60"
                     >
                       <img
                         alt="Skip the Line Tickets to Royal Palace of Madrid"
@@ -9755,17 +9765,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c60"
+                      class="c61"
                     >
                       <div>
                         <div
-                          class="c61"
+                          class="c62"
                         >
                           <div
-                            class="c62"
+                            class="c63"
                           >
                             <div
-                              class="c63"
+                              class="c64"
                               height="48"
                               style="grid-area: user-img;"
                               width="48"
@@ -9779,15 +9789,15 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                               </div>
                             </div>
                             <p
-                              class="notranslate c64 block"
+                              class="notranslate c65 block"
                             >
                               Deborah
                             </p>
                             <p
-                              class="notranslate c65"
+                              class="notranslate c66"
                             >
                               <span
-                                class="c73"
+                                class="c74"
                               />
                               <span>
                                 Ireland
@@ -9795,13 +9805,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                             </p>
                           </div>
                           <div
-                            class="c67"
+                            class="c68"
                           >
                             <div
-                              class="c68"
+                              class="c69"
                             >
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9822,7 +9832,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9843,7 +9853,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9864,7 +9874,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9885,7 +9895,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -9914,13 +9924,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           </div>
                         </div>
                         <p
-                          class="c70"
+                          class="c71"
                         >
                           The Royal Palace is a feast for the eyes. It is beautiful with lots of rooms on show.  The cost was very fair and we loved not having to queue to get out tickets.
                         </p>
                       </div>
                       <div
-                        class="c71"
+                        class="c72"
                       >
                         <a
                           aria-label="Skip the Line Tickets to Royal Palace of Madrid"
@@ -9951,10 +9961,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <div>
                   <div
-                    class="c58"
+                    class="c59"
                   >
                     <div
-                      class="c59"
+                      class="c60"
                     >
                       <img
                         alt="Stonehenge Tickets with Audio Guide"
@@ -9970,17 +9980,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c60"
+                      class="c61"
                     >
                       <div>
                         <div
-                          class="c61"
+                          class="c62"
                         >
                           <div
-                            class="c62"
+                            class="c63"
                           >
                             <div
-                              class="c63"
+                              class="c64"
                               height="48"
                               style="grid-area: user-img;"
                               width="48"
@@ -9994,15 +10004,15 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                               </div>
                             </div>
                             <p
-                              class="notranslate c64 block"
+                              class="notranslate c65 block"
                             >
                               Deborah
                             </p>
                             <p
-                              class="notranslate c65"
+                              class="notranslate c66"
                             >
                               <span
-                                class="c74"
+                                class="c75"
                               />
                               <span>
                                 Australia
@@ -10010,13 +10020,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                             </p>
                           </div>
                           <div
-                            class="c67"
+                            class="c68"
                           >
                             <div
-                              class="c68"
+                              class="c69"
                             >
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10037,7 +10047,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10058,7 +10068,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10079,7 +10089,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10100,7 +10110,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10129,13 +10139,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           </div>
                         </div>
                         <p
-                          class="c70"
+                          class="c71"
                         >
                           Being at Stonehenge on Winter Solstice. I loved the whole experience.. the new visitors & exhibition centre is amazing.. Seeing the huts and how people would have lived back then was so fantastic to learn and see.
                         </p>
                       </div>
                       <div
-                        class="c71"
+                        class="c72"
                       >
                         <a
                           aria-label="Stonehenge Tickets with Audio Guide"
@@ -10166,10 +10176,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <div>
                   <div
-                    class="c58"
+                    class="c59"
                   >
                     <div
-                      class="c59"
+                      class="c60"
                     >
                       <img
                         alt="Warner Bros. Studio Harry Potter Tour with Premium Transfers from London"
@@ -10185,17 +10195,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c60"
+                      class="c61"
                     >
                       <div>
                         <div
-                          class="c61"
+                          class="c62"
                         >
                           <div
-                            class="c62"
+                            class="c63"
                           >
                             <div
-                              class="c63"
+                              class="c64"
                               height="48"
                               style="grid-area: user-img;"
                               width="48"
@@ -10213,15 +10223,15 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                               />
                             </div>
                             <p
-                              class="notranslate c64 block"
+                              class="notranslate c65 block"
                             >
                               Ben
                             </p>
                             <p
-                              class="notranslate c65"
+                              class="notranslate c66"
                             >
                               <span
-                                class="c75"
+                                class="c76"
                               />
                               <span>
                                 Belgium
@@ -10229,13 +10239,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                             </p>
                           </div>
                           <div
-                            class="c67"
+                            class="c68"
                           >
                             <div
-                              class="c68"
+                              class="c69"
                             >
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10256,7 +10266,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10277,7 +10287,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10298,7 +10308,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10319,7 +10329,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10348,13 +10358,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           </div>
                         </div>
                         <p
-                          class="c70"
+                          class="c71"
                         >
                           The atmosphere created with the authentic set pieces on the real film location made you believe that you really have been in Hogwarts. Headout was very helpful in helping me book despite my disability. My carer and I had a fantastic day.
                         </p>
                       </div>
                       <div
-                        class="c71"
+                        class="c72"
                       >
                         <a
                           aria-label="Warner Bros. Studio Harry Potter Tour with Premium Transfers from London"
@@ -10385,10 +10395,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <div>
                   <div
-                    class="c58"
+                    class="c59"
                   >
                     <div
-                      class="c59"
+                      class="c60"
                     >
                       <img
                         alt="Matilda The Musical"
@@ -10404,17 +10414,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c60"
+                      class="c61"
                     >
                       <div>
                         <div
-                          class="c61"
+                          class="c62"
                         >
                           <div
-                            class="c62"
+                            class="c63"
                           >
                             <div
-                              class="c63"
+                              class="c64"
                               height="48"
                               style="grid-area: user-img;"
                               width="48"
@@ -10428,24 +10438,24 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                               </div>
                             </div>
                             <p
-                              class="notranslate c64 block"
+                              class="notranslate c65 block"
                             >
                               Fotjona
                             </p>
                             <p
-                              class="notranslate c65"
+                              class="notranslate c66"
                             >
                               <span />
                             </p>
                           </div>
                           <div
-                            class="c67"
+                            class="c68"
                           >
                             <div
-                              class="c68"
+                              class="c69"
                             >
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10466,7 +10476,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10487,7 +10497,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10508,7 +10518,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10529,7 +10539,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10558,13 +10568,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           </div>
                         </div>
                         <p
-                          class="c70"
+                          class="c71"
                         >
                           Definitely was one the most incredible shows I ever seen 👏. I highly recommended to everyone to come and see it! Amazing performance.
                         </p>
                       </div>
                       <div
-                        class="c71"
+                        class="c72"
                       >
                         <a
                           aria-label="Matilda The Musical"
@@ -10595,10 +10605,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <div>
                   <div
-                    class="c58"
+                    class="c59"
                   >
                     <div
-                      class="c59"
+                      class="c60"
                     >
                       <img
                         alt="Kennedy Space Center Admission Ticket"
@@ -10614,17 +10624,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c60"
+                      class="c61"
                     >
                       <div>
                         <div
-                          class="c61"
+                          class="c62"
                         >
                           <div
-                            class="c62"
+                            class="c63"
                           >
                             <div
-                              class="c63"
+                              class="c64"
                               height="48"
                               style="grid-area: user-img;"
                               width="48"
@@ -10638,15 +10648,15 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                               </div>
                             </div>
                             <p
-                              class="notranslate c64 block"
+                              class="notranslate c65 block"
                             >
                               Kelly
                             </p>
                             <p
-                              class="notranslate c65"
+                              class="notranslate c66"
                             >
                               <span
-                                class="c72"
+                                class="c73"
                               />
                               <span>
                                 United States
@@ -10654,13 +10664,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                             </p>
                           </div>
                           <div
-                            class="c67"
+                            class="c68"
                           >
                             <div
-                              class="c68"
+                              class="c69"
                             >
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10681,7 +10691,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10702,7 +10712,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10723,7 +10733,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10744,7 +10754,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10771,13 +10781,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           </div>
                         </div>
                         <p
-                          class="c70"
+                          class="c71"
                         >
                           It was enjoyable, educational as well. I learned more than I would have thought. I'm 64 and remember watching on tv the moon landing.
                         </p>
                       </div>
                       <div
-                        class="c71"
+                        class="c72"
                       >
                         <a
                           aria-label="Kennedy Space Center Admission Ticket"
@@ -10808,10 +10818,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <div>
                   <div
-                    class="c58"
+                    class="c59"
                   >
                     <div
-                      class="c59"
+                      class="c60"
                     >
                       <img
                         alt="Back to the Future"
@@ -10827,17 +10837,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c60"
+                      class="c61"
                     >
                       <div>
                         <div
-                          class="c61"
+                          class="c62"
                         >
                           <div
-                            class="c62"
+                            class="c63"
                           >
                             <div
-                              class="c63"
+                              class="c64"
                               height="48"
                               style="grid-area: user-img;"
                               width="48"
@@ -10851,15 +10861,15 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                               </div>
                             </div>
                             <p
-                              class="notranslate c64 block"
+                              class="notranslate c65 block"
                             >
                               David
                             </p>
                             <p
-                              class="notranslate c65"
+                              class="notranslate c66"
                             >
                               <span
-                                class="c76"
+                                class="c77"
                               />
                               <span>
                                 United Kingdom
@@ -10867,13 +10877,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                             </p>
                           </div>
                           <div
-                            class="c67"
+                            class="c68"
                           >
                             <div
-                              class="c68"
+                              class="c69"
                             >
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10894,7 +10904,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10915,7 +10925,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10936,7 +10946,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10957,7 +10967,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -10986,13 +10996,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           </div>
                         </div>
                         <p
-                          class="c70"
+                          class="c71"
                         >
                           Back to the Future was excellent. Effects were amazing, quirky and great acting. Highly recommended!!!
                         </p>
                       </div>
                       <div
-                        class="c71"
+                        class="c72"
                       >
                         <a
                           aria-label="Back to the Future"
@@ -11023,10 +11033,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <div>
                   <div
-                    class="c58"
+                    class="c59"
                   >
                     <div
-                      class="c59"
+                      class="c60"
                     >
                       <img
                         alt="15 Minute Helicopter Tour - Including Heliport Fees"
@@ -11042,17 +11052,17 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c60"
+                      class="c61"
                     >
                       <div>
                         <div
-                          class="c61"
+                          class="c62"
                         >
                           <div
-                            class="c62"
+                            class="c63"
                           >
                             <div
-                              class="c63"
+                              class="c64"
                               height="48"
                               style="grid-area: user-img;"
                               width="48"
@@ -11066,15 +11076,15 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                               </div>
                             </div>
                             <p
-                              class="notranslate c64 block"
+                              class="notranslate c65 block"
                             >
                               Darren
                             </p>
                             <p
-                              class="notranslate c65"
+                              class="notranslate c66"
                             >
                               <span
-                                class="c76"
+                                class="c77"
                               />
                               <span>
                                 United Kingdom
@@ -11082,13 +11092,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                             </p>
                           </div>
                           <div
-                            class="c67"
+                            class="c68"
                           >
                             <div
-                              class="c68"
+                              class="c69"
                             >
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -11109,7 +11119,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -11130,7 +11140,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -11151,7 +11161,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -11172,7 +11182,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                                 </svg>
                               </div>
                               <div
-                                class="c69"
+                                class="c70"
                               >
                                 <svg
                                   aria-hidden="true"
@@ -11201,13 +11211,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           </div>
                         </div>
                         <p
-                          class="c70"
+                          class="c71"
                         >
                           All the staff were really friendly and helpful. The helicopter was new and had Bose headsets so we could all talk to the pilot. The pilot gave us good comentry throughout the tour. We went round the Statue of Liberty to do both sides and got a good view.
                         </p>
                       </div>
                       <div
-                        class="c71"
+                        class="c72"
                       >
                         <a
                           aria-label="15 Minute Helicopter Tour - Including Heliport Fees"
@@ -11234,19 +11244,19 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </div>
           </div>
           <div
-            class="c77"
+            class="c78"
           />
         </div>
       </section>
       <div
-        class="c78"
+        class="c79"
       />
     </div>
     <div
-      class="c79"
+      class="c80"
     >
       <div
-        class="c80"
+        class="c81"
       >
         <div
           class="core-section-header-container"
@@ -11811,7 +11821,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </li>
       </ul>
       <div
-        class="c81"
+        class="c82"
       />
       <ul
         class="marquee_partners2_wrapper"
@@ -12368,7 +12378,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         Browse by themes
       </h2>
       <div
-        class="c82 mt_[2rem] [@media_(max-width:_768px)]:mt_[1.5rem] thingsToDoSection__horizontalTabSection"
+        class="c83 mt_[2rem] [@media_(max-width:_768px)]:mt_[1.5rem] thingsToDoSection__horizontalTabSection"
       >
         <div
           class="category-tabs-container"
@@ -12395,7 +12405,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-1"
                   aria-label="Tickets category"
                   aria-selected="true"
-                  class="c83"
+                  class="c84"
                   data-tab-id="1"
                   id="tab-1"
                   role="tab"
@@ -12422,7 +12432,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     Tickets
                   </span>
                   <div
-                    class="c84"
+                    class="c85"
                   />
                 </button>
               </div>
@@ -12434,7 +12444,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-2"
                   aria-label="Tours category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="2"
                   id="tab-2"
                   role="tab"
@@ -12470,7 +12480,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-3"
                   aria-label="Transportation category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="3"
                   id="tab-3"
                   role="tab"
@@ -12506,7 +12516,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-4"
                   aria-label="Travel Services category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="4"
                   id="tab-4"
                   role="tab"
@@ -12542,7 +12552,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-18"
                   aria-label="Cruises category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="18"
                   id="tab-18"
                   role="tab"
@@ -12578,7 +12588,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-5"
                   aria-label="Food & Drink category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="5"
                   id="tab-5"
                   role="tab"
@@ -12614,7 +12624,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-7"
                   aria-label="Entertainment category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="7"
                   id="tab-7"
                   role="tab"
@@ -12650,7 +12660,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-8"
                   aria-label="Adventure category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="8"
                   id="tab-8"
                   role="tab"
@@ -12686,7 +12696,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-9"
                   aria-label="Aerial Sightseeing category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="9"
                   id="tab-9"
                   role="tab"
@@ -12722,7 +12732,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-10"
                   aria-label="Water Sports category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="10"
                   id="tab-10"
                   role="tab"
@@ -12758,7 +12768,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-11"
                   aria-label="Nature & Wildlife category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="11"
                   id="tab-11"
                   role="tab"
@@ -12794,7 +12804,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-12"
                   aria-label="Wellness category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="12"
                   id="tab-12"
                   role="tab"
@@ -12830,7 +12840,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-13"
                   aria-label="Classes category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="13"
                   id="tab-13"
                   role="tab"
@@ -12866,7 +12876,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-14"
                   aria-label="Specials category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="14"
                   id="tab-14"
                   role="tab"
@@ -12902,7 +12912,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-16"
                   aria-label="Staycations category"
                   aria-selected="false"
-                  class="c85"
+                  class="c86"
                   data-tab-id="16"
                   id="tab-16"
                   role="tab"
@@ -12938,7 +12948,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-19"
                   aria-label="Sports category"
                   aria-selected="false"
-                  class="c86"
+                  class="c87"
                   data-tab-id="19"
                   id="tab-19"
                   role="tab"
@@ -12974,12 +12984,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-1"
-          class="c87 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c88 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-1"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Theme Parks"
@@ -13013,7 +13023,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Museums"
@@ -13047,7 +13057,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Zoos"
@@ -13081,7 +13091,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Parks"
@@ -13115,7 +13125,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Water Parks"
@@ -13149,7 +13159,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Religious Sites"
@@ -13183,7 +13193,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Landmarks"
@@ -13217,7 +13227,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="City Cards"
@@ -13251,7 +13261,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Observation Decks"
@@ -13285,7 +13295,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Aquariums"
@@ -13337,12 +13347,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-2"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-2"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Walking Tours"
@@ -13376,7 +13386,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Guided Tours"
@@ -13410,7 +13420,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Hop-On Hop-Off Tours"
@@ -13444,7 +13454,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="City Tours"
@@ -13478,7 +13488,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Private Tours"
@@ -13512,7 +13522,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Bikes & Segway"
@@ -13546,7 +13556,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Shopping"
@@ -13580,7 +13590,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Multi-Day Tours"
@@ -13614,7 +13624,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Photography Tours"
@@ -13648,7 +13658,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Port of Call Tours (Cruise Visitors)"
@@ -13682,7 +13692,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Day Trips"
@@ -13716,7 +13726,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Heritage Experiences"
@@ -13768,12 +13778,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-3"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-3"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Airport Transfers"
@@ -13807,7 +13817,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Car Rentals"
@@ -13841,7 +13851,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Attraction Transfers"
@@ -13875,7 +13885,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Public Transport"
@@ -13909,7 +13919,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Ferry Tickets"
@@ -13943,7 +13953,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Train Tickets"
@@ -13977,7 +13987,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Train Passes"
@@ -14011,7 +14021,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Private Airport Transfers"
@@ -14045,7 +14055,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Shared Airport Transfers"
@@ -14097,12 +14107,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-4"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-4"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Wifi & SIM Cards"
@@ -14136,7 +14146,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Travel Insurance"
@@ -14170,7 +14180,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Airport Services"
@@ -14222,12 +14232,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-18"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-18"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Sightseeing Cruises"
@@ -14261,7 +14271,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Dinner Cruises"
@@ -14295,7 +14305,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Lunch Cruises"
@@ -14347,12 +14357,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-5"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-5"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Dining"
@@ -14386,7 +14396,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Food Tours"
@@ -14420,7 +14430,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Cooking Classes"
@@ -14454,7 +14464,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Wineries"
@@ -14488,7 +14498,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Coffee & Tea"
@@ -14522,7 +14532,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Pub Crawls"
@@ -14556,7 +14566,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Food Passes"
@@ -14608,12 +14618,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-7"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-7"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Musicals"
@@ -14647,7 +14657,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Classical Concerts"
@@ -14681,7 +14691,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Rock Concerts"
@@ -14715,7 +14725,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Comedy"
@@ -14749,7 +14759,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Plays"
@@ -14783,7 +14793,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Opera"
@@ -14817,7 +14827,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Cinema"
@@ -14851,7 +14861,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Sports"
@@ -14885,7 +14895,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Cabarets"
@@ -14919,7 +14929,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Ballet"
@@ -14953,7 +14963,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Shows Opening Soon"
@@ -14987,7 +14997,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="New Arrivals"
@@ -15021,7 +15031,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Family Shows"
@@ -15055,7 +15065,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Shows Reopening"
@@ -15089,7 +15099,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Pantomimes"
@@ -15123,7 +15133,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="See it in Style"
@@ -15157,7 +15167,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Dance Shows"
@@ -15191,7 +15201,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Magic Shows"
@@ -15225,7 +15235,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Immersive Theatre"
@@ -15259,7 +15269,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Circus"
@@ -15293,7 +15303,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Fantasy"
@@ -15327,7 +15337,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Drama"
@@ -15361,7 +15371,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Recital Concerts"
@@ -15395,7 +15405,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Theatrical Concerts"
@@ -15429,7 +15439,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Church Concerts"
@@ -15463,7 +15473,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Nightlife"
@@ -15515,12 +15525,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-8"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-8"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Skydiving"
@@ -15554,7 +15564,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Skiing"
@@ -15588,7 +15598,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Bungee Jumping"
@@ -15622,7 +15632,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Ziplining"
@@ -15656,7 +15666,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Climbing"
@@ -15690,7 +15700,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Racing"
@@ -15724,7 +15734,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Indoor Adventure"
@@ -15758,7 +15768,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Desert Safari"
@@ -15792,7 +15802,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Outdoor Activities"
@@ -15826,7 +15836,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Snowboarding"
@@ -15860,7 +15870,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Sledding"
@@ -15894,7 +15904,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Snowshoeing"
@@ -15928,7 +15938,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Mountain Excursions"
@@ -15962,7 +15972,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Go Karting"
@@ -15996,7 +16006,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Quad Biking"
@@ -16030,7 +16040,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Canyoning"
@@ -16082,12 +16092,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-9"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-9"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Helicopter Tours"
@@ -16121,7 +16131,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Hot Air Balloon"
@@ -16155,7 +16165,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Airplane Tours"
@@ -16189,7 +16199,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Cable Car Tours"
@@ -16241,12 +16251,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-10"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-10"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Scuba Diving"
@@ -16280,7 +16290,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Surfing"
@@ -16314,7 +16324,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Jet Skiing"
@@ -16348,7 +16358,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Kayaking"
@@ -16382,7 +16392,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Rafting"
@@ -16416,7 +16426,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Boat Rentals"
@@ -16450,7 +16460,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Speed Boat Tours"
@@ -16484,7 +16494,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Snorkeling"
@@ -16518,7 +16528,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Marine Walks"
@@ -16552,7 +16562,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Paddle Sport"
@@ -16604,12 +16614,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-11"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-11"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Safari"
@@ -16643,7 +16653,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Hiking & Trails"
@@ -16677,7 +16687,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Camping"
@@ -16729,12 +16739,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-12"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-12"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Spa"
@@ -16768,7 +16778,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Fitness Passes"
@@ -16802,7 +16812,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Baths"
@@ -16854,12 +16864,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-13"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-13"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Photography Classes"
@@ -16893,7 +16903,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Fitness Classes"
@@ -16927,7 +16937,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Dance Classes"
@@ -16961,7 +16971,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Workshops"
@@ -17013,12 +17023,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-14"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-14"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Combos"
@@ -17052,7 +17062,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Valentine's Day"
@@ -17086,7 +17096,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Coming Soon"
@@ -17120,7 +17130,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Digital Experiences"
@@ -17172,12 +17182,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-16"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-16"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="City"
@@ -17211,7 +17221,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Beach Staycations"
@@ -17245,7 +17255,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Mountains Staycations"
@@ -17279,7 +17289,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Wildlife Staycations"
@@ -17313,7 +17323,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="National Park Staycations"
@@ -17347,7 +17357,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Remote Working Staycations"
@@ -17399,12 +17409,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-19"
-          class="c89 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c90 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-19"
           role="tabpanel"
         >
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Formula 1"
@@ -17438,7 +17448,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Football"
@@ -17472,7 +17482,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Muay Thai"
@@ -17506,7 +17516,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c88"
+            class="c89"
           >
             <a
               aria-label="Baseball"
@@ -17559,10 +17569,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
-      class="c90"
-    />
-    <div
-      class="c90"
+      class="c91"
     />
     <div
       class="d_grid rounded_18px overflow_hidden m_0_auto min-w_70rem max-w_75rem"

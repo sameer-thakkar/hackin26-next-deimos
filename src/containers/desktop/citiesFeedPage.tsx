@@ -71,6 +71,7 @@ import {
 import {
 	BANNERS_PLATFORM,
 	CURRENT_PAGE_URL,
+	DEFAULT_LANG,
 	LANDING_PAGE_BANNER_TYPES,
 	PAGE_TYPE,
 	SORT_TYPE,
@@ -367,20 +368,7 @@ const CitiesPageElements = ({
 					isCityPage
 				/>
 				<div>
-					<Conditional if={sectionTabInfos?.length < 4}>
-						<SpaceBlock space={4} />
-					</Conditional>
-
-					<Conditional if={sectionTabInfos?.length >= 4}>
-						<SectionsTabCarousel
-							sectionTabInfos={sectionTabInfos}
-							onOverrideLazyload={onOverrideLazyload}
-							onSectionTabClick={trackCategoryTabClick}
-							topOffset={206}
-							resetAtTop
-						/>
-						<SpaceBlock space={1.5} />
-					</Conditional>
+					<SpaceBlock space={4} />
 					<RecentlyViewedProductList
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
@@ -469,7 +457,22 @@ const CitiesPageElements = ({
 							/>
 						</LazyComponent>
 					</Conditional>
-					<SpaceBlock space={2} />
+					<Conditional if={!lang || lang === DEFAULT_LANG}>
+						<SpaceBlock space={3} />
+						<LazyComponent placeHolderHeight='417px'>
+							<HowHOWorksCarousel />
+						</LazyComponent>
+						<SpaceBlock space={2} />
+					</Conditional>
+					<Conditional if={sectionTabInfos?.length >= 4}>
+						<SectionsTabCarousel
+							sectionTabInfos={sectionTabInfos}
+							onOverrideLazyload={onOverrideLazyload}
+							onSectionTabClick={trackCategoryTabClick}
+							topOffset={206}
+							resetAtTop
+						/>
+					</Conditional>
 					{sections.map((section: any, index: number) => (
 						<LazyComponent
 							key={section?.title}
@@ -558,13 +561,6 @@ const CitiesPageElements = ({
 
 				<Conditional if={payloadBlocks?.length}>
 					<Blocks blocks={payloadBlocks} />
-				</Conditional>
-
-				<Conditional if={lang === 'en'}>
-					<SpaceBlock space={4} />
-					<LazyComponent placeHolderHeight='417px'>
-						<HowHOWorksCarousel />
-					</LazyComponent>
 				</Conditional>
 
 				<BreadCrumbContainer>
