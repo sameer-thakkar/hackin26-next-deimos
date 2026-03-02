@@ -74,6 +74,7 @@ import { changeCity } from 'Actions/city';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ALL_COLLECTIONS,
+	CREATORS_CAMPAIGN_ROUTE,
 	DESKTOP_HEADER_CLASSNAME,
 	DESKTOP_HEADER_Z_INDEX,
 	GLOBAL_CITY_CODE,
@@ -974,6 +975,11 @@ class HeaderElements extends React.Component<
 		return doesCurrentRouteIncludeString('/guarantee', location);
 	};
 
+	isCreatorsCampaignPage = () => {
+		const { location } = this.props;
+		return doesCurrentRouteIncludeString(CREATORS_CAMPAIGN_ROUTE, location);
+	};
+
 	hideHeaderSecondRow = () => {
 		const { location } = this.props;
 
@@ -988,7 +994,8 @@ class HeaderElements extends React.Component<
 			doesCurrentRouteIncludeString('/alts-cancel', location) ||
 			doesCurrentRouteIncludeString('/audio-guide', location) ||
 			doesCurrentRouteIncludeString('/apps', location) ||
-			this.isGuaranteePage()
+			this.isGuaranteePage() ||
+			this.isCreatorsCampaignPage()
 		);
 	};
 
@@ -1072,11 +1079,16 @@ class HeaderElements extends React.Component<
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isGuaranteePage = this.isGuaranteePage();
+		const isCreatorsCampaignPage = this.isCreatorsCampaignPage();
 		const isTransparentHeader =
+			!isCreatorsCampaignPage &&
 			transparentBar &&
 			(isHomePageUrl(location.pathname) || isGuaranteePage);
 		const shouldShowSearchStrip =
-			!isTransparentHeader && showSearch && !isGuaranteePage;
+			!isTransparentHeader &&
+			showSearch &&
+			!isGuaranteePage &&
+			!isCreatorsCampaignPage;
 
 		return (
 			<HeaderWrapperStyled
@@ -1108,7 +1120,13 @@ class HeaderElements extends React.Component<
 								<GhostViewSection />
 							</Conditional>
 
-							<Conditional if={!isErrorPage && !isGuaranteePage}>
+							<Conditional
+								if={
+									!isErrorPage &&
+									!isGuaranteePage &&
+									!isCreatorsCampaignPage
+								}
+							>
 								<HeaderElementSection
 									// @ts-expect-error TS(2769): No overload matches this call.
 									$whiteText={isTransparentHeader}
@@ -1166,7 +1184,12 @@ class HeaderElements extends React.Component<
 								</HeaderElementSection>
 							</Conditional>
 
-							<Conditional if={!this.showHeaderLanguageOnly()}>
+							<Conditional
+								if={
+									!this.showHeaderLanguageOnly() &&
+									!isCreatorsCampaignPage
+								}
+							>
 								<HelpButton transparentBar={transparentBar} />
 
 								<Conditional if={!this.hideSignUpBox()}>

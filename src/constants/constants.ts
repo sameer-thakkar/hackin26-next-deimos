@@ -207,6 +207,7 @@ export const PAGE_TYPE = {
 	PAYMENT_RETRY: 'Payment Retry Page',
 	PAYMENT: 'Payment Page',
 	GUARANTEE: 'Guarantee Page',
+	CREATORS_CAMPAIGN: 'Creators Campaign Page',
 	PAYMENT_VERIFICATION: 'Payment Verification Page',
 };
 
@@ -2360,6 +2361,13 @@ export const HOME_PAGE_CONTENT_START_ID = 'home-page-content-start';
 export const EXPERIENCE_PAGE_CONTENT_START_ID = 'experience-page-content-start';
 export const CITY_PAGE_CONTENT_START_ID = 'city-page-content-start';
 export const GUARANTEE_PAGE_CONTENT_START_ID = 'guarantee-page-content-start';
+export const CREATORS_CAMPAIGN_ROUTE = '/creators-campaign';
+export const CREATORS_CAMPAIGN_API_PATH = '/api/v1/creators-monetary-campaign';
+export const CREATORS_CAMPAIGN_PAGE_CONTENT_START_ID =
+	'creators-campaign-page-content-start';
+export const HOW_IT_WORKS_SECTION_ID = 'how-it-works-section';
+export const HEADOUT_APP_STORE_LINK = 'https://headout.app.link/32Zz99pJMmb';
+export const CREATORS_CAMPAIGN_DEVICE_ID = 'creators_campaign_device_id';
 
 export const LIVE_PRICING = {
 	SUPPORTED: 'YES',

@@ -15,6 +15,7 @@ import {
 import type { TTrustpilotWidgetProps } from 'Containers/common/TrustpilotWidget/types';
 import { getTrustPilotWidgetLanguageLocale } from 'Containers/common/TrustpilotWidget/utils';
 
+import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { DEFAULT_LANG } from 'Constants/constants';
@@ -25,6 +26,7 @@ const TrustpilotWidget = ({
 	lang = DEFAULT_LANG,
 	isDesktop = true,
 	subText = strings.TRUSTPILOT_WIDGET_CAPTION_DESKTOP,
+	theme = 'light',
 }: TTrustpilotWidgetProps) => {
 	useLayoutEffect(() => {
 		if ((window as any).Trustpilot) {
@@ -38,6 +40,9 @@ const TrustpilotWidget = ({
 	const trustpilotWidgetDynamicStyles = {
 		'--trustpilot-widget-height': height,
 	} as CSSProperties;
+
+	const subTextColor =
+		theme === 'dark' ? 'semantic.text.white' : 'semantic.text.grey.3';
 
 	return (
 		<>
@@ -57,16 +62,19 @@ const TrustpilotWidget = ({
 						data-businessunit-id={TRUSTPILOT_BUSINESS_UNIT_ID}
 						data-style-height={height}
 						data-style-width='100%'
+						data-theme={theme}
 					></div>
 				</div>
-				<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
-					<Text textStyle='para.medium' color='semantic.text.grey.3'>
-						{subText}
-					</Text>
-					<Text textStyle='para.small' color='semantic.text.grey.3'>
-						{subText}
-					</Text>
-				</RenderOneOf>
+				<Conditional if={!!subText}>
+					<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
+						<Text textStyle='para.medium' color={subTextColor}>
+							{subText}
+						</Text>
+						<Text textStyle='para.small' color={subTextColor}>
+							{subText}
+						</Text>
+					</RenderOneOf>
+				</Conditional>
 			</div>
 		</>
 	);

@@ -3,4 +3,5 @@ export type TTrustpilotWidgetProps = {
 	lang?: string;
 	isDesktop?: boolean;
 	subText?: string;
+	theme?: 'light' | 'dark';
 };

@@ -4361,6 +4361,85 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			},
 		],
 	},
+
+	/* ************* Creators Campaign Page *************** */
+	CREATORS_CAMPAIGN: {
+		HERO: {
+			NO_SLOTS_AVAILABLE_TITLE:
+				'Well, everyone wanted in — all 100 spots are filled',
+			NO_SLOTS_AVAILABLE_DESCRIPTION:
+				'Follow Headout for exclusive offers, best deals, and amazing travel tips.',
+			MARQUEE_LABEL: 'Exclusive reward for first 100 signups',
+			FREE_CREDITS_TITLE: 'Free ₹1000 in your Headout account',
+			CREDITS_AMOUNT: '₹1000',
+			SIGNUPS_LIMIT: '100',
+			ONE_YEAR_VALIDITY: '1 year validity',
+			EMAIL_PLACEHOLDER: 'Enter your email address',
+			CLAIM_NOW: 'Claim now',
+			HOW_IT_WORKS: 'How it works?',
+			SIGNUP_TO_CLAIM_REWARD: 'Signup to claim reward',
+			FOLLOW_HEADOUT: 'Follow Headout',
+		},
+		ABOUT_HEADOUT: {
+			TITLE: 'About Headout',
+			EXPERIENCES_TITLE: 'Your gateway to experiences',
+			EXPERIENCES_DESCRIPTION:
+				'Book tours, attractions, shows, and activities across the world — all in one place.',
+			COUNTRIES_TITLE: '196+ countries globally',
+			COUNTRIES_DESCRIPTION:
+				'Discover experiences across the globe, with 24/7 support whenever you need it.',
+			GUESTS_TITLE: 'Trusted by 47M+ guests',
+			GUESTS_DESCRIPTION:
+				"Read 43K+ verified reviews from guests who've booked with us.",
+			TRUSTPILOT_DESCRIPTION:
+				'See authentic reviews from real travelers on Trustpilot.',
+		},
+		HOW_IT_WORKS: {
+			TITLE: 'How it works',
+			STEP_1: 'STEP 1',
+			STEP_1_TITLE: 'Enter your email',
+			STEP_1_DESCRIPTION:
+				'Unlock Headout exclusive reward from the creator. Limited to first 100 signups.',
+			STEP_2: 'STEP 2',
+			STEP_2_TITLE: 'Sign in to Headout',
+			STEP_2_DESCRIPTION:
+				"Sign in with your email to access your account on Headout app/website. New here? We'll create one for you automatically.",
+			STEP_3: 'STEP 3',
+			STEP_3_TITLE: 'Start exploring',
+			STEP_3_DESCRIPTION:
+				'Use your ₹1,000 reward to book epic experiences. Valid for 1 year.',
+		},
+		POPULAR_DESTINATIONS: {
+			TITLE: "Explore world's top destinations",
+		},
+		ANALYTICS: {
+			EXPERIMENT_NAME: 'Monetary Incentive',
+			CTA_TYPE_CLAIM: 'Claim now',
+			CTA_TYPE_DOWNLOAD_APP: 'Download the app',
+			CTA_TYPE_TRY_ANOTHER_EMAIL: 'Try another email',
+			CTA_TYPE_TRY_AGAIN: 'Try again',
+			FAILURE_DUPLICATE_EMAIL: 'Duplicate Email',
+			FAILURE_UNKNOWN: 'Unknown error',
+		},
+		DESKTOP_FALLBACK: {
+			TITLE: 'This page is available on mobile only',
+			SUBTITLE: 'Please switch to your mobile device to view it.',
+		},
+		CLAIM_SWIPESHEET: {
+			SUCCESS_TITLE: '₹1000 added to your account',
+			SUCCESS_SUBTITLE:
+				'Sign in with your email on Headout to use the reward. Valid for 1 year.',
+			SUCCESS_CTA: 'Download the app',
+			DUPLICATE_TITLE: 'Headout credits already claimed',
+			DUPLICATE_SUBTITLE:
+				'This email is already linked to a Headout account with ₹1000 reward. Try another email and we’ll get you started.',
+			DUPLICATE_CTA: 'Try another email',
+			ERROR_TITLE: 'We couldn’t sign you up',
+			ERROR_SUBTITLE:
+				'Something went wrong with your email. Please try again and we’ll get you signed up.',
+			ERROR_CTA: 'Try again',
+		},
+	},
 };
 
 export const EN = {

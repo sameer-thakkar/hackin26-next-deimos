@@ -144,6 +144,7 @@ import {
 	BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_MWEB,
 	COLLECTION_TYPE,
 	COOKIE,
+	CREATORS_CAMPAIGN_ROUTE,
 	CUSTOM_HEADER,
 	DEFAULT_LANG,
 	DEVICE_TYPE,
@@ -886,10 +887,15 @@ class AppElementsClass extends App<Props> {
 			location,
 		);
 
+		const isCreatorsCampaignPage = doesCurrentRouteIncludeString(
+			CREATORS_CAMPAIGN_ROUTE,
+			location,
+		);
+
 		// to hide footer
 		const hideCommonFooter = false;
 
-		const hideWhyHeadoutStrip = isGuaranteePage;
+		const hideWhyHeadoutStrip = isGuaranteePage || isCreatorsCampaignPage;
 
 		// to hide Header
 		const hideCommonHeader = isFeedbackPage;

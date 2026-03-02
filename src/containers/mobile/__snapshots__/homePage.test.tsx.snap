@@ -19916,6 +19916,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 data-style-height="94px"
                 data-style-width="100%"
                 data-template-id="53aa8807dec7e10d38f59f32"
+                data-theme="light"
               />
             </div>
             <p

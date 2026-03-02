@@ -224,6 +224,14 @@ export const ANALYTICS_PROPERTIES = {
 	HAS_BOOSTER: 'Has Booster',
 	BOOSTER_TIMEFRAME: 'Booster Timeframe',
 	BOOSTER_VOLUME: 'Booster Volume',
+	CREATORS_CAMPAIGN: {
+		REFERRER_CREATOR: 'Referrer Creator',
+		USER_EMAIL: 'User Email',
+		CAMPAIGN_STATUS: 'Campaign Status',
+		FAILURE_REASON: 'Failure Reason',
+		SESSION_ID: 'Session Id',
+		CITY: 'City',
+	},
 };
 
 export const ANALYTICS_EVENTS = {
@@ -458,6 +466,14 @@ export const ANALYTICS_EVENTS = {
 	EXPERIENCE_MORE_DETAILS_VIEWED: 'More Details Viewed',
 	CHECK_AVAILABILITY_CLICKED: 'Check Availability Clicked',
 	EXPERIMENT_VIEWED: 'Experiment Viewed',
+	CREATORS_CAMPAIGN: {
+		EXPERIMENT_VIEWED: 'Creator Experiment Page Viewed',
+		EMAIL_ENTERED: 'Creator Experiment Email Entered',
+		CTA_CLICKED: 'Creator Experiment CTA Clicked',
+		SIGNUP_SUCCESSFUL: 'Creator Experiment Signup Successful',
+		SIGNUP_FAILED: 'Creator Experiment Signup Failed',
+		CITY_CARD_CLICKED: 'Creator Experiment City Card Clicked',
+	},
 };
 
 export const SELECT_PAGE = {

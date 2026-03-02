@@ -88,6 +88,7 @@ import {
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
 	COOKIE,
 	COOKIE_DELIMITER,
+	CREATORS_CAMPAIGN_ROUTE,
 	DEVICE_TYPE,
 	FLEXIBLE_START_TIME,
 	GRAND_PRIX,
@@ -474,7 +475,8 @@ export const hideMobileStickyFooter = ({ currentPage, location }: any) =>
 		hideFooterOnMobileBookingFlow({ location })) ||
 	doesCurrentRouteIncludeString('/profile/booking', location) ||
 	doesCurrentRouteIncludeString('/audio-guide', location) ||
-	doesCurrentRouteIncludeString('/confirmation', location);
+	doesCurrentRouteIncludeString('/confirmation', location) ||
+	doesCurrentRouteIncludeString(CREATORS_CAMPAIGN_ROUTE, location);
 
 const getTitle = ({ store, params }: any) => {
 	getProductPageTitle(getProduct(store.getState(), params.id));

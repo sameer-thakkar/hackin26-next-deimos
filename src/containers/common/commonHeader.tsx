@@ -17,6 +17,8 @@ import {
 
 import {
 	CITY_PAGE_CONTENT_START_ID,
+	CREATORS_CAMPAIGN_PAGE_CONTENT_START_ID,
+	CREATORS_CAMPAIGN_ROUTE,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	GUARANTEE_PAGE_CONTENT_START_ID,
 	HOME_PAGE_CONTENT_START_ID,
@@ -65,11 +67,19 @@ const CommonHeader = (props: any) => {
 		'/guarantee',
 		location,
 	);
+	const isCreatorsCampaignPage = doesCurrentRouteIncludeString(
+		CREATORS_CAMPAIGN_ROUTE,
+		location,
+	);
 
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);
 	const [transparentBar, setTransparentBar] = useState(
-		isHomePage || isExperiencePage || isCityPage || isGuaranteePage,
+		isHomePage ||
+			isExperiencePage ||
+			isCityPage ||
+			isGuaranteePage ||
+			isCreatorsCampaignPage,
 	);
 	const [isAtTop, setIsAtTop] = useState(true);
 
@@ -80,7 +90,8 @@ const CommonHeader = (props: any) => {
 			!isHomePage &&
 			!isExperiencePage &&
 			!isCityPage &&
-			!isGuaranteePage
+			!isGuaranteePage &&
+			!isCreatorsCampaignPage
 		) {
 			setTransparentBar(false);
 			return;
@@ -105,6 +116,8 @@ const CommonHeader = (props: any) => {
 			? EXPERIENCE_PAGE_CONTENT_START_ID
 			: isGuaranteePage
 			? GUARANTEE_PAGE_CONTENT_START_ID
+			: isCreatorsCampaignPage
+			? CREATORS_CAMPAIGN_PAGE_CONTENT_START_ID
 			: CITY_PAGE_CONTENT_START_ID;
 
 		deseparatelyGetDomEl('#' + contentID, 6, 300)
@@ -117,7 +130,13 @@ const CommonHeader = (props: any) => {
 		return () => {
 			observer.disconnect();
 		};
-	}, [isHomePage, isExperiencePage, isCityPage, isGuaranteePage]);
+	}, [
+		isHomePage,
+		isExperiencePage,
+		isCityPage,
+		isGuaranteePage,
+		isCreatorsCampaignPage,
+	]);
 
 	useEffect(() => {
 		let rafId: number | null = null;
@@ -155,6 +174,12 @@ const CommonHeader = (props: any) => {
 		};
 	}, []);
 
+	// For creators campaign page, transparent bar should only show when at top (scroll = 0)
+	// Other pages use IntersectionObserver to determine when to show transparent bar
+	const effectiveTransparentBar = isCreatorsCampaignPage
+		? isAtTop
+		: transparentBar;
+
 	const desktopHeader = !shouldHideDesktopHeader({
 		currentPage,
 		location,
@@ -163,7 +188,7 @@ const CommonHeader = (props: any) => {
 			key='desktop-header'
 			location={location}
 			paramLang={lang}
-			transparentBar={transparentBar}
+			transparentBar={effectiveTransparentBar}
 			isAtTop={isAtTop}
 		/>
 	);
@@ -174,9 +199,9 @@ const CommonHeader = (props: any) => {
 			show={shouldShowStickyHeaderFooter(location)}
 			// @ts-expect-error TS(2322): Type '{ key: string; show: boolean; location: { qu... Remove this comment to see the full error message
 			location={location}
-			transparentBar={transparentBar}
+			transparentBar={effectiveTransparentBar}
 			headerClassName={classNames({
-				'header--transparent': transparentBar,
+				'header--transparent': effectiveTransparentBar,
 				'revamped-header-container': isCityPage,
 			})}
 			isAtTop={isAtTop}

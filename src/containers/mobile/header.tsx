@@ -52,6 +52,8 @@ import { setActiveModal as setActiveModalInRedux } from 'Actions/app';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
+	CREATORS_CAMPAIGN_ROUTE,
+	HOW_IT_WORKS_SECTION_ID,
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
 	SEARCH_LOCATION,
@@ -140,6 +142,15 @@ const StyledMobileHeader = styled.header<{
 		will-change: background, outline-width;
 		box-shadow: ${({ $transparentBg }) =>
 			$transparentBg ? 'none' : token('shadows.shadow.level.1')};
+		${({ $transparentBg }) =>
+			$transparentBg
+				? `
+			pointer-events: none;
+			& a, & button {
+				pointer-events: auto;
+			}
+		`
+				: ''}
 
 		.confirmation-header {
 			.separator-logo {
@@ -331,6 +342,11 @@ const HeaderElementSection = styled.button<{ $whiteText?: boolean }>`
 			height: 1rem;
 		}
 	}
+`;
+
+const HowItWorksSection = styled.span`
+	color: ${colors.BLACK};
+	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 `;
 
 type HeaderElementsProps = {
@@ -616,6 +632,15 @@ class HeaderElements extends React.Component<
 			'/guarantee',
 			location,
 		);
+		const isCreatorsCampaignPage = doesCurrentRouteIncludeString(
+			CREATORS_CAMPAIGN_ROUTE,
+			location,
+		);
+
+		const showHowItWorksButton =
+			isCreatorsCampaignPage &&
+			!transparentBar &&
+			!!document.getElementById(HOW_IT_WORKS_SECTION_ID);
 
 		return (
 			<StyledMobileHeader
@@ -648,7 +673,8 @@ class HeaderElements extends React.Component<
 							if={
 								!isGuaranteePage &&
 								!isStudentDiscountPage &&
-								!this.showHeaderLanguageOnly()
+								!this.showHeaderLanguageOnly() &&
+								!isCreatorsCampaignPage
 							}
 						>
 							<HeaderElementSection
@@ -667,6 +693,22 @@ class HeaderElements extends React.Component<
 								/>
 							</HeaderElementSection>
 						</Conditional>
+						<Conditional if={showHowItWorksButton}>
+							<HeaderElementSection
+								onClick={() =>
+									document
+										.getElementById(HOW_IT_WORKS_SECTION_ID)
+										?.scrollIntoView({ behavior: 'smooth' })
+								}
+							>
+								<HowItWorksSection>
+									{
+										strings.CREATORS_CAMPAIGN.HERO
+											.HOW_IT_WORKS
+									}
+								</HowItWorksSection>
+							</HeaderElementSection>
+						</Conditional>
 						<HeaderElementSection
 							$whiteText={transparentBar && !travelGuidePage}
 							onClick={this.changeLanguageOnClick}
@@ -678,7 +720,8 @@ class HeaderElements extends React.Component<
 									!isErrorPage &&
 									!isGuaranteePage &&
 									(!isStudentDiscountPage ||
-										this.showHeaderLanguageOnly())
+										this.showHeaderLanguageOnly()) &&
+									!isCreatorsCampaignPage
 								}
 							>
 								<GlobeIcon
@@ -701,7 +744,8 @@ class HeaderElements extends React.Component<
 							if={
 								!isGuaranteePage &&
 								!isStudentDiscountPage &&
-								!this.showHeaderLanguageOnly()
+								!this.showHeaderLanguageOnly() &&
+								!isCreatorsCampaignPage
 							}
 						>
 							<HeaderElementSection
