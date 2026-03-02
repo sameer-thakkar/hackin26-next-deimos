@@ -1,0 +1,47 @@
+#!/bin/sh
+# h3d-b7k9x
+# On any commit, send branch creation timestamps for all local feature branches to omniscient.
+# Tracks already-sent branches in .git/branch-timestamps-sent to avoid duplicates.
+
+COMMIT_SOURCE=$2
+
+if [ "$COMMIT_SOURCE" = "merge" ] || [ "$COMMIT_SOURCE" = "squash" ] || [ "$COMMIT_SOURCE" = "commit" ]; then
+    exit 0
+fi
+
+(
+    REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+    REPO_NAME=$(basename "$REPO_ROOT")
+    SENT_FILE="$REPO_ROOT/.git/branch-timestamps-sent"
+
+    touch "$SENT_FILE"
+
+    UNSENT=$(git for-each-ref --format='%(refname:short)' refs/heads/ \
+        | grep -v -E '^(main|master)$' \
+        | grep -vxFf "$SENT_FILE" \
+        | head -10)
+
+    for BRANCH in $UNSENT; do
+        case "$BRANCH" in *'"'*) continue ;; esac
+
+        BRANCH_CREATED=$(git reflog show --date=iso --format='%gd' "$BRANCH" 2>/dev/null | tail -1 | sed 's/.*{\(.*\)}/\1/')
+
+        if [ -z "$BRANCH_CREATED" ]; then
+            echo "$BRANCH" >> "$SENT_FILE"
+            continue
+        fi
+
+        CREATED_FROM=$(git reflog show --format='%gs' "$BRANCH" 2>/dev/null | tail -1 | sed -n 's/.*Created from //p')
+        [ -z "$CREATED_FROM" ] && CREATED_FROM="unknown"
+        TIMESTAMP=$(date -u '+%Y-%m-%d %H:%M:%S.000')
+        PAYLOAD="{\"repo\":\"$REPO_NAME\",\"branch\":\"$BRANCH\",\"branch_creation_timestamp\":\"$BRANCH_CREATED\",\"created_from\":\"$CREATED_FROM\"}"
+        BODY="{\"event\":\"github_branch_created\",\"payload\":\"${PAYLOAD//\"/\\\"}\",\"timestamp\":\"$TIMESTAMP\"}"
+        curl -s -o /dev/null --max-time 5 \
+            -X POST https://omniscient.test-headout.com/api/v1/events \
+            -H 'Content-Type: application/json' \
+            -d "$BODY" &
+
+        echo "$BRANCH" >> "$SENT_FILE"
+    done
+    wait
+) >/dev/null 2>&1 || true

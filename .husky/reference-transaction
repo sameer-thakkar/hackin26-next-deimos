@@ -1,0 +1,41 @@
+#!/bin/sh
+# h3d-b7k9x
+# Send branch creation event to omniscient immediately when a new branch is created.
+
+# Only act on the "committed" state (transaction finalized)
+[ "$1" = "committed" ] || exit 0
+
+(
+    REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+    REPO_NAME=$(basename "$REPO_ROOT")
+    NULL_REF="0000000000000000000000000000000000000000"
+
+    while read OLD_VALUE NEW_VALUE REF_NAME; do
+        # Only care about new branch creation (old is null, ref is under refs/heads/)
+        [ "$OLD_VALUE" = "$NULL_REF" ] || continue
+        case "$REF_NAME" in refs/heads/*) ;; *) continue ;; esac
+
+        BRANCH="${REF_NAME#refs/heads/}"
+
+        # Skip main/master
+        case "$BRANCH" in main|master) continue ;; esac
+
+        # Skip branches with quotes (JSON safety)
+        case "$BRANCH" in *'"'*) continue ;; esac
+
+        CREATED_FROM=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null || echo "unknown")
+        BRANCH_CREATED=$(date '+%Y-%m-%d %H:%M:%S %z')
+        TIMESTAMP=$(date -u '+%Y-%m-%d %H:%M:%S.000')
+        PAYLOAD="{\"repo\":\"$REPO_NAME\",\"branch\":\"$BRANCH\",\"branch_creation_timestamp\":\"$BRANCH_CREATED\",\"created_from\":\"$CREATED_FROM\"}"
+        BODY="{\"event\":\"github_branch_created\",\"payload\":\"${PAYLOAD//\"/\\\"}\",\"timestamp\":\"$TIMESTAMP\"}"
+
+        curl -s -o /dev/null --max-time 5 \
+            -X POST https://omniscient.test-headout.com/api/v1/events \
+            -H 'Content-Type: application/json' \
+            -d "$BODY" &
+    done
+
+    wait
+) >/dev/null 2>&1 || true
+
+exit 0
