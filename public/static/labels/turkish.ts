@@ -52,6 +52,9 @@ export const TR = {
 		SAVE: '%{0} Tasarruf Edin',
 		YOUR_PICK: 'Seçiminiz',
 	},
+	PRODUCT_BOOSTERS: {
+		BOOKED_THIS: '{0} kişi rezervasyon yaptı',
+	},
 	CBB_CHECK_AVAIL: 'Rezervasyon ara',
 	CBB_BOOK_NOW: 'Hemen rezervasyon yapın',
 	PPSC_CONTACT_TITLE: 'Bir sorunuz mu var?',

@@ -53,6 +53,9 @@ export const NO = {
 		SAVE: 'Spar {0} %',
 		YOUR_PICK: 'Ditt valg',
 	},
+	PRODUCT_BOOSTERS: {
+		BOOKED_THIS: '{0} har bestilt dette',
+	},
 	CBB_CHECK_AVAIL: 'Sjekk tilgjengelighet',
 	CBB_BOOK_NOW: 'Bestill nå',
 	PPSC_CONTACT_TITLE: 'Har du noen spørsmål?',

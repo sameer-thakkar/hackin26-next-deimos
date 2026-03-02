@@ -220,9 +220,7 @@ export const ANALYTICS_PROPERTIES = {
 	NEW_COUNT: 'New Count',
 	PAYMENT_SDK_TYPE: 'Payment SDK Type',
 	ERROR_MESSAGE: 'Error Message',
-	BOOSTERS_AVAILABLE: 'Boosters Available',
 	HAS_BOOSTER: 'Has Booster',
-	BOOSTER_TIMEFRAME: 'Booster Timeframe',
 	BOOSTER_VOLUME: 'Booster Volume',
 	CREATORS_CAMPAIGN: {
 		REFERRER_CREATOR: 'Referrer Creator',
@@ -600,6 +598,9 @@ export const ENTITY_TYPE = {
 	CITY: 'CITY',
 };
 
-export const EXPERIMENT_NAMES = {
-	PRODUCT_BOOSTERS_EXPERIMENT: 'Product Boosters Experiment',
+const SORT_TYPE_LABELS = {
+	RECOMMENDED: 'CP_PICKED_FOR_YOU',
+	POPULARITY: 'CP_SORT_POPULARITY',
+	PRICE_LOW_TO_HIGH: 'CP_PRICE_LOW_HIGH',
+	PRICE_HIGH_TO_LOW: 'CP_PRICE_HIGH_LOW',
 };

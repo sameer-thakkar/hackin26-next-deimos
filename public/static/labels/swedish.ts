@@ -47,6 +47,9 @@ export const SV = {
 	CLOSE: 'Stäng',
 	OPERATING_HOURS: 'Öppettider',
 	SELECT_SCHEDULE: 'Välj schema',
+	PRODUCT_BOOSTERS: {
+		BOOKED_THIS: '{0} har bokat detta',
+	},
 	PRODUCT_CARD: {
 		CASHBACK: 'Få {0} tillbaka',
 		SAVE: 'Spara {0} %',

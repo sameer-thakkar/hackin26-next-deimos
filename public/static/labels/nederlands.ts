@@ -3373,8 +3373,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Geen zorgen, je kunt annulering van je boeking voorkomen als je voor <span class="emphasis">{0}, {1}</span> lokale tijd betaalt.',
 	PRODUCT_BOOSTERS: {
-		MONTHLY_BOOSTER: '{0} booked last month',
-		LIFETIME_BOOSTER: '{0} booked this',
+		BOOKED_THIS: '{0} keer geboekt',
 	},
 	GUARANTEE_PAGE: {
 		HERO: {

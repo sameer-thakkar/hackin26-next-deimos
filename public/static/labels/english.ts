@@ -4186,8 +4186,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		REVIEWS_SECTION_TITLE: 'Hear from our guests',
 	},
 	PRODUCT_BOOSTERS: {
-		MONTHLY_BOOSTER: '{0} booked last month',
-		LIFETIME_BOOSTER: '{0} booked this',
+		BOOKED_THIS: '{0} booked this',
 	},
 	CURRENCY_TOOLTIP: "You're viewing prices in USD ($). Change currency here.",
 	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT: 'Use two fingers to move the map',

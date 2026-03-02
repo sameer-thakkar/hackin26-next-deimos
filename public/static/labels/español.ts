@@ -3967,8 +3967,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Si pagas antes del <span class="emphasis">{0}, {1}</span> a las <span class="emphasis">{1}</span> (hora local), no se cancelará tu reserva.',
 	PRODUCT_BOOSTERS: {
-		MONTHLY_BOOSTER: '{0} booked last month',
-		LIFETIME_BOOSTER: '{0} booked this',
+		BOOKED_THIS: 'Reservado {0} veces',
 	},
 	GUARANTEE_PAGE: {
 		HERO: {

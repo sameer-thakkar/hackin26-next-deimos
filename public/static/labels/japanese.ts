@@ -51,6 +51,9 @@ export const JA = {
 		SAVE: '{0}%を保存',
 		YOUR_PICK: 'あなたの選択',
 	},
+	PRODUCT_BOOSTERS: {
+		BOOKED_THIS: '{0}名が予約しました',
+	},
 	CBB_CHECK_AVAIL: '空き状況を確認する',
 	CBB_BOOK_NOW: '予約する',
 	PPSC_CONTACT_TITLE: 'お問合せ',

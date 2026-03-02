@@ -46,6 +46,9 @@ export const KO = {
 	CLOSE: '닫기',
 	OPERATING_HOURS: '운영 시간',
 	SELECT_SCHEDULE: '일정 선택',
+	PRODUCT_BOOSTERS: {
+		BOOKED_THIS: '{0}명이 예약했어요',
+	},
 	PRODUCT_CARD: {
 		CASHBACK: '{0} 캐시백',
 		SAVE: '저장 {0}%',

@@ -9,7 +9,6 @@ import styled, { css } from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
 import { Pill } from '@headout/espeon/components/common/Pill';
-import { getLocalizedCount } from '@headout/espeon/utils/number';
 import { css as pixieCss } from '@headout/pixie/css';
 
 import {
@@ -23,7 +22,6 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import {
 	StyledContainer,
 	StyledMwebCarousel,
@@ -36,7 +34,6 @@ import CollectionOverview from 'Components/mobile/collectionOverview';
 import { TopAttractionSectionWrapper } from 'Components/mobile/topAttractionSection';
 
 import { Chevron } from 'Assets/commonSvgs';
-import { StarSvg } from 'Assets/svg/feedPage';
 import HOGuestBusStop from 'Assets/svg/HOGuestBusStop';
 
 import useAvailabilityFilter from 'Hooks/useAvailabilityFilter';
@@ -56,7 +53,6 @@ import {
 	isValidUTM,
 	mapDispatchToProps,
 	mapStateToProps,
-	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -64,7 +60,6 @@ import {
 	getCollectionCitiesRanking,
 	getCollectionReviews,
 	getCurrentCity,
-	getProductBoostersExperimentBucket,
 	getProductCard,
 	isBot,
 } from 'Utils/stateUtils';
@@ -75,13 +70,11 @@ import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
-	EXPERIMENT_NAMES,
 	PLATFORM_NAME,
 } from 'Constants/analytics';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
-	DEFAULT_LANG,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 	PAGE_TYPE,
@@ -700,30 +693,6 @@ const CollectionsPage = ({
 		fallbackImage: { url: heroImageUrl, altText: collectionDisplayName },
 	};
 
-	const getCollectionRating = () => {
-		if (!shouldShowCollectionRating(ratingsInfo)) return null;
-		const { averageRating, ratingsCount } = ratingsInfo;
-		return (
-			<p className={'collection-ratings'}>
-				<StarSvg
-					className={'rating-star'}
-					role='img'
-					aria-hidden='true'
-				/>
-				<LSpan className={'average-rating'} aria-hidden='true'>
-					{averageRating.toPrecision(2)}
-				</LSpan>
-				<LSpan className={'ratings-count'} aria-hidden='true'>
-					({getLocalizedCount(ratingsCount, lang)})
-				</LSpan>
-				<span className={'sr-only'}>
-					Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
-					{ratingsCount} {strings.RATINGS.plural}.
-				</span>
-			</p>
-		);
-	};
-
 	useEffect(() => {
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_PINNED_CARD_PRESENT,
@@ -897,22 +866,6 @@ const CollectionsPage = ({
 	const hasOverview =
 		attractionAndMustSeeFeatures?.length &&
 		attractionAndMustSeeFeatures?.length > 0;
-
-	const productBoostersExperimentVariant = useSelector(state =>
-		getProductBoostersExperimentBucket(state),
-	);
-
-	useEffect(() => {
-		if (productBoostersExperimentVariant && lang === DEFAULT_LANG) {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.EXPERIMENT_VIEWED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.PRODUCT_BOOSTERS_EXPERIMENT,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-					productBoostersExperimentVariant,
-			});
-		}
-	}, [productBoostersExperimentVariant, lang]);
 
 	const styles = collectionsPageRecipe({
 		showFloatingActionButton,

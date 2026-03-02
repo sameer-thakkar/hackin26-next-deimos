@@ -3980,8 +3980,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Não se preocupe, você pode evitar o cancelamento da reserva pagando antes de <span class="emphasis">{0}, {1}</span> no horário local.',
 	PRODUCT_BOOSTERS: {
-		MONTHLY_BOOSTER: '{0} booked last month',
-		LIFETIME_BOOSTER: '{0} booked this',
+		BOOKED_THIS: '{0} pessoas já reservaram',
 	},
 	GUARANTEE_PAGE: {
 		HERO: {

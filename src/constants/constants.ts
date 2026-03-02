@@ -3828,8 +3828,6 @@ export const SUB_CATEGORY = {
 	SIM_WIFI: 'Wifi & SIM Cards',
 };
 
-export const MIN_BOOKINGS_FOR_PRODUCT_BOOSTERS = 100;
-
 export const EMPTY_STATE_IMAGS = {
 	LIVE_INVENTORY:
 		'https://cdn-imgix-open.headout.com/app/portal-illustrations/emptystates/slot-not-found.png',

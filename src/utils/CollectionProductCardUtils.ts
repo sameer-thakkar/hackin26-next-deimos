@@ -20,7 +20,6 @@ export const trackProductCardEvent = (
 	productCardPosition: number,
 	lang: string,
 	hasBooster?: boolean,
-	boosterTimeframe?: string,
 	boosterVolume?: string,
 ) => {
 	const baseProperties = {
@@ -36,9 +35,6 @@ export const trackProductCardEvent = (
 			[ANALYTICS_PROPERTIES.HAS_BOOSTER]: hasBooster
 				? BOOLEAN_VALUES.TRUE
 				: BOOLEAN_VALUES.FALSE,
-		}),
-		...(boosterTimeframe && {
-			[ANALYTICS_PROPERTIES.BOOSTER_TIMEFRAME]: boosterTimeframe,
 		}),
 		...(boosterVolume && {
 			[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,

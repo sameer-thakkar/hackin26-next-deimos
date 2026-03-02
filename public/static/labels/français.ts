@@ -4266,8 +4266,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		REVIEWS_SECTION_TITLE: 'Hear from our guests',
 	},
 	PRODUCT_BOOSTERS: {
-		MONTHLY_BOOSTER: '{0} booked last month',
-		LIFETIME_BOOSTER: '{0} booked this',
+		BOOKED_THIS: 'Déjà {0} réservations',
 	},
 	PAY_NOW: {
 		HEADING: 'Payer maintenant avec',

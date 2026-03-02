@@ -51,6 +51,9 @@ export const ZH_HANS = {
 		SAVE: '保存{0}%',
 		YOUR_PICK: '您的选择',
 	},
+	PRODUCT_BOOSTERS: {
+		BOOKED_THIS: '已有 {0} 人预订',
+	},
 	CBB_CHECK_AVAIL: '查看有效期',
 	CBB_BOOK_NOW: '立即预订',
 	PPSC_CONTACT_TITLE: '有任何疑问？',

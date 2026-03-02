@@ -17,14 +17,12 @@ import {
 	trackProductCardEvent,
 } from 'Utils/CollectionProductCardUtils';
 import { checkIsDexTGID } from 'Utils/dex/dexUtils';
-import { getProductBoosters } from 'Utils/productBoostersUtils';
+import { getProductBoosterPresentation } from 'Utils/productBoostersUtils';
 import { getProductCardClickUrl } from 'Utils/productUtils';
-import type { TProductBoostersExperimentBucket } from 'Utils/stateUtils';
 import {
 	getCity,
 	getCurrenciesMap,
 	getCurrentCityCode,
-	getProductBoostersExperimentBucket,
 	getProductCard,
 } from 'Utils/stateUtils';
 
@@ -65,7 +63,6 @@ interface Props {
 	disableRatingsLabel?: boolean;
 	isMultiVariantComboProduct?: boolean;
 	collectionId?: number;
-	socialProofBoostersVariant?: TProductBoostersExperimentBucket;
 }
 
 const FullWidthProductCardComponent = (props: Props) => {
@@ -85,16 +82,21 @@ const FullWidthProductCardComponent = (props: Props) => {
 		lineClampDefault,
 		disableRatingsLabel = false,
 		isMultiVariantComboProduct = false,
-		collectionId,
-		socialProofBoostersVariant,
 	} = props;
 
-	const { id: productId, productURL } = productCardInfo;
+	const { id: productId, productURL, guestCount } = productCardInfo;
+
+	const { boosterLabel, hasBooster, boosterVolume } = useMemo(
+		() => getProductBoosterPresentation(guestCount),
+		[guestCount, lang],
+	);
+
 	const {
 		cityCode: productCityCode,
 		displayName: cityDisplayName,
 		country,
 	} = cityInfo ?? {};
+
 	const clickUrl =
 		productURL ||
 		getProductCardClickUrl({
@@ -118,7 +120,6 @@ const FullWidthProductCardComponent = (props: Props) => {
 				productCardPosition,
 				lang,
 				hasBooster,
-				boosterTimeframe,
 				boosterVolume,
 			);
 		}
@@ -186,27 +187,6 @@ const FullWidthProductCardComponent = (props: Props) => {
 
 	const labels = useMemo(() => getProductCardLabels(), [lang]);
 
-	const {
-		l1BoosterLabel,
-		l2BoosterLabel,
-		hasBooster,
-		boosterTimeframe,
-		boosterVolume,
-	} =
-		useMemo(
-			() =>
-				getProductBoosters(
-					collectionId,
-					productId,
-					socialProofBoostersVariant,
-					lang,
-				),
-			[collectionId, productId, socialProofBoostersVariant, lang],
-		) ?? {};
-
-	// TODO: check with @X1Zeth2X if this is required
-	// if (!cityInfo) return null;
-
 	return (
 		<HorizontalProductCardDweb
 			lang={lang as TLanguageCode}
@@ -234,8 +214,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 					? strings.DEX_AUDIOGUIDE.AI_GUIDE_BOOSTER_TEXT
 					: null
 			}
-			l1BoosterText={l1BoosterLabel}
-			l2BoosterText={l2BoosterLabel}
+			productBoosterText={boosterLabel}
 		/>
 	);
 };
@@ -255,8 +234,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const currenciesMap = getCurrenciesMap(state);
 	const isMultiVariantComboProduct =
 		productCardInfo?.multiVariant && productCardInfo?.combo;
-	const socialProofBoostersVariant =
-		getProductBoostersExperimentBucket(state);
 
 	return {
 		productCardInfo,
@@ -265,7 +242,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		currentCityCode,
 		currenciesMap,
 		isMultiVariantComboProduct,
-		socialProofBoostersVariant,
 	};
 };
 

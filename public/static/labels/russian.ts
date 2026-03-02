@@ -3184,8 +3184,7 @@ export const RU = {
 		availability: 'Это мероприятие доступно только в это время',
 	},
 	PRODUCT_BOOSTERS: {
-		MONTHLY_BOOSTER: '{0} booked last month',
-		LIFETIME_BOOSTER: '{0} booked this',
+		BOOKED_THIS: 'Это забронировали {0} гостей',
 	},
 	GUARANTEE_PAGE: {
 		HERO: {

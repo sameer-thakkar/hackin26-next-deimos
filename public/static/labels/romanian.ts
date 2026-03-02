@@ -52,6 +52,9 @@ export const RO = {
 		SAVE: 'Economisiți {0}%',
 		YOUR_PICK: 'Alegerea dumneavoastră',
 	},
+	PRODUCT_BOOSTERS: {
+		BOOKED_THIS: '{0} au rezervat',
+	},
 	CBB_CHECK_AVAIL: 'Verificați disponibilitatea',
 	CBB_BOOK_NOW: 'Rezervați acum',
 	PPSC_CONTACT_TITLE: 'Aveți întrebări?',

@@ -25,7 +25,6 @@ import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
 	sendVariableToDataLayer,
 	storeLastVisitedCollection,
-	trackEvent,
 	trackSectionViews,
 } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
@@ -44,7 +43,6 @@ import {
 	getCollectionCitiesRanking,
 	getCollectionReviews,
 	getCurrentCity,
-	getProductBoostersExperimentBucket,
 	getProductCard,
 } from 'Utils/stateUtils';
 
@@ -54,13 +52,11 @@ import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
-	EXPERIMENT_NAMES,
 	PLATFORM_NAME,
 } from 'Constants/analytics';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
-	DEFAULT_LANG,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 	PAGE_TYPE,
@@ -511,7 +507,6 @@ const CollectionsPage = ({
 
 	const {
 		showOverview,
-		showDescription,
 		showReviews: showReviewsModal,
 		setShowOverview,
 		setShowReviews: setShowReviewsModal,
@@ -521,22 +516,6 @@ const CollectionsPage = ({
 		collectionName: displayName,
 		isMobile: false,
 	});
-
-	const productBoostersExperimentVariant = useSelector(state =>
-		getProductBoostersExperimentBucket(state),
-	);
-
-	useEffect(() => {
-		if (productBoostersExperimentVariant && lang === DEFAULT_LANG) {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.EXPERIMENT_VIEWED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.PRODUCT_BOOSTERS_EXPERIMENT,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-					productBoostersExperimentVariant,
-			});
-		}
-	}, [productBoostersExperimentVariant, lang]);
 
 	const styles = collectionsPageRecipe({
 		isDesktop: true,

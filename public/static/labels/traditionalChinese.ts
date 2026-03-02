@@ -409,6 +409,9 @@ export const ZH_HANT = {
 		withoutFilter: '無相關產品。',
 	},
 
+	PRODUCT_BOOSTERS: {
+		BOOKED_THIS: '已有 {0} 人预订',
+	},
 	DPCP_SIDE_BAR_ALL_EXP: '所有體驗',
 	DPCP_SIDE_BAR_BEST_SELLING: '熱銷體驗',
 	DPCP_SIDE_BAR_TRENDING_NOW: '熱門產品',

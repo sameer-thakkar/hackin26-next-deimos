@@ -23,14 +23,12 @@ import {
 	trackProductCardEvent,
 } from 'Utils/CollectionProductCardUtils';
 import { checkIsDexTGID } from 'Utils/dex/dexUtils';
-import { getProductBoosters } from 'Utils/productBoostersUtils';
+import { getProductBoosterPresentation } from 'Utils/productBoostersUtils';
 import { getProductCardClickUrl } from 'Utils/productUtils';
-import type { TProductBoostersExperimentBucket } from 'Utils/stateUtils';
 import {
 	getCity,
 	getCurrenciesMap,
 	getCurrentCityCode,
-	getProductBoostersExperimentBucket,
 	getProductCard,
 } from 'Utils/stateUtils';
 
@@ -65,7 +63,6 @@ interface Props {
 	disableRatingsLabel?: boolean;
 	isMultiVariantComboProduct?: boolean;
 	collectionId: number;
-	socialProofBoostersVariant?: TProductBoostersExperimentBucket;
 }
 
 const mainContentOverrideStyles = css.raw({
@@ -97,13 +94,15 @@ const CollectionProductCardComponent = (props: Props) => {
 		overrideDescriptors = false,
 		disableRatingsLabel = false,
 		isMultiVariantComboProduct = false,
-		collectionId,
-		socialProofBoostersVariant,
 	} = props;
-
 	let productCardInfo = productCardInfoProps;
+	const { id: productId, productURL, guestCount } = productCardInfo;
 
-	const { id: productId, productURL } = productCardInfo;
+	const { boosterLabel, hasBooster, boosterVolume } = useMemo(
+		() => getProductBoosterPresentation(guestCount),
+		[guestCount, lang],
+	);
+
 	const {
 		displayName: cityDisplayName,
 		country,
@@ -148,9 +147,6 @@ const CollectionProductCardComponent = (props: Props) => {
 					? BOOLEAN_VALUES.TRUE
 					: BOOLEAN_VALUES.FALSE,
 			}),
-			...(boosterTimeframe && {
-				[ANALYTICS_PROPERTIES.BOOSTER_TIMEFRAME]: boosterTimeframe,
-			}),
 			...(boosterVolume && {
 				[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,
 			}),
@@ -180,7 +176,6 @@ const CollectionProductCardComponent = (props: Props) => {
 				productCardPosition,
 				lang,
 				hasBooster,
-				boosterTimeframe,
 				boosterVolume,
 			);
 
@@ -213,7 +208,6 @@ const CollectionProductCardComponent = (props: Props) => {
 				productCardPosition,
 				lang,
 				hasBooster,
-				boosterTimeframe,
 				boosterVolume,
 			);
 
@@ -242,26 +236,6 @@ const CollectionProductCardComponent = (props: Props) => {
 
 	const labels = useMemo(() => getProductCardLabels(), [lang]);
 
-	const {
-		l1BoosterLabel,
-		l2BoosterLabel,
-		hasBooster,
-		boosterTimeframe,
-		boosterVolume,
-	} =
-		useMemo(
-			() =>
-				getProductBoosters(
-					collectionId,
-					productId,
-					socialProofBoostersVariant,
-					lang,
-				),
-			[collectionId, productId, socialProofBoostersVariant, lang],
-		) ?? {};
-
-	// if (!cityInfo) return null;
-
 	return (
 		<HorizontalProductCardMweb
 			isDesktop={isDesktop}
@@ -287,8 +261,7 @@ const CollectionProductCardComponent = (props: Props) => {
 					? strings.DEX_AUDIOGUIDE.AI_GUIDE_BOOSTER_TEXT
 					: null
 			}
-			l1BoosterText={l1BoosterLabel}
-			l2BoosterText={l2BoosterLabel}
+			productBoosterText={boosterLabel}
 		/>
 	);
 };
@@ -308,8 +281,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const currenciesMap = getCurrenciesMap(state);
 	const isMultiVariantComboProduct =
 		productCardInfo.combo && productCardInfo.multiVariant;
-	const socialProofBoostersVariant =
-		getProductBoostersExperimentBucket(state);
 
 	return {
 		productCardInfo,
@@ -318,7 +289,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		currentCityCode,
 		currenciesMap,
 		isMultiVariantComboProduct,
-		socialProofBoostersVariant,
 	};
 };
 

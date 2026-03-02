@@ -3905,8 +3905,7 @@ export const DE = {
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Zahlen Sie vor dem <span class="emphasis">{0}, {1}</span> um <span class="emphasis">{1}</span> Ortszeit, um die Stornierung der Buchung zu verhindern.',
 	PRODUCT_BOOSTERS: {
-		MONTHLY_BOOSTER: '{0} booked last month',
-		LIFETIME_BOOSTER: '{0} booked this',
+		BOOKED_THIS: '{0}-mal gebucht',
 	},
 	GUARANTEE_PAGE: {
 		HERO: {

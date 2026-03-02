@@ -47,6 +47,9 @@ export const DA = {
 	CLOSE: 'Luk',
 	OPERATING_HOURS: 'Åbningstid',
 	SELECT_SCHEDULE: 'Vælg tidsplan',
+	PRODUCT_BOOSTERS: {
+		BOOKED_THIS: '{0} har booket dette',
+	},
 	PRODUCT_CARD: {
 		CASHBACK: '{0} cashback',
 		SAVE: 'Spar {0} %',
