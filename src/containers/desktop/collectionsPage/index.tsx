@@ -627,6 +627,7 @@ const CollectionsPage = ({
 								productCardPosition={index + 1}
 								disableRatingsLabel={!ratingsInfo.showLabel}
 								collectionId={id}
+								descriptorCodeFromV2Api={isDayTripCollection}
 							/>
 						))}
 					</SectionContainer>

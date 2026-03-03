@@ -63,6 +63,7 @@ interface Props {
 	disableRatingsLabel?: boolean;
 	isMultiVariantComboProduct?: boolean;
 	collectionId?: number;
+	descriptorCodeFromV2Api?: boolean;
 }
 
 const FullWidthProductCardComponent = (props: Props) => {
@@ -82,6 +83,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 		lineClampDefault,
 		disableRatingsLabel = false,
 		isMultiVariantComboProduct = false,
+		descriptorCodeFromV2Api = false,
 	} = props;
 
 	const { id: productId, productURL, guestCount } = productCardInfo;
@@ -215,6 +217,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 					: null
 			}
 			productBoosterText={boosterLabel}
+			descriptorCodeFromV2Api={descriptorCodeFromV2Api}
 		/>
 	);
 };

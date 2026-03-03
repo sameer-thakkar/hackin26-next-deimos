@@ -1052,6 +1052,7 @@ const CollectionsPage = ({
 								productCardPosition={index + 1}
 								onInfoClick={handleProductCardInfoClick}
 								collectionId={id}
+								descriptorCodeFromV2Api={isDayTripCollection}
 							/>
 						))}
 					</Conditional>
@@ -1098,6 +1099,9 @@ const CollectionsPage = ({
 										}
 										productCardPosition={index + 1}
 										onInfoClick={handleProductCardInfoClick}
+										descriptorCodeFromV2Api={
+											isDayTripCollection
+										}
 									/>
 								))}
 							</>

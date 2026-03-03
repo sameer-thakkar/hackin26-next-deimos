@@ -63,6 +63,7 @@ interface Props {
 	disableRatingsLabel?: boolean;
 	isMultiVariantComboProduct?: boolean;
 	collectionId: number;
+	descriptorCodeFromV2Api?: boolean;
 }
 
 const mainContentOverrideStyles = css.raw({
@@ -94,6 +95,7 @@ const CollectionProductCardComponent = (props: Props) => {
 		overrideDescriptors = false,
 		disableRatingsLabel = false,
 		isMultiVariantComboProduct = false,
+		descriptorCodeFromV2Api = false,
 	} = props;
 	let productCardInfo = productCardInfoProps;
 	const { id: productId, productURL, guestCount } = productCardInfo;
@@ -262,6 +264,7 @@ const CollectionProductCardComponent = (props: Props) => {
 					: null
 			}
 			productBoosterText={boosterLabel}
+			descriptorCodeFromV2Api={descriptorCodeFromV2Api}
 		/>
 	);
 };
