@@ -631,7 +631,7 @@ const fetchProductListByCollectionId =
 			});
 	};
 
-const fetchProductCardsByCityCode =
+export const fetchProductCardsByCityCode =
 	({
 		cityCode = '',
 		limit,

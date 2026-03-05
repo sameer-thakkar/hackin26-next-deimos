@@ -11,12 +11,15 @@ import {
 } from '@headout/espeon/components/common/CustomSwiper';
 
 import LazyComponent from 'Components/common/lazyComponent';
+import { ProductCardComponentV2 } from 'Components/common/productCardComponent';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+
+import RenderOneOf from './renderOneOf';
 
 const DummyProductCard = dynamic(
 	() => import('Components/common/dummyProductCard'),
@@ -46,6 +49,7 @@ type OwnProps = {
 	sectionDataPayload?: Record<string, any>;
 	customHandleClick?: () => void;
 	ariaListLabel?: string;
+	useProductCardV2?: boolean;
 };
 
 const ProductCardList = ({
@@ -60,6 +64,7 @@ const ProductCardList = ({
 	sectionDataPayload = {},
 	customHandleClick,
 	ariaListLabel,
+	useProductCardV2 = false,
 }: OwnProps) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const cardClassName = productIds.length
@@ -79,14 +84,26 @@ const ProductCardList = ({
 				target={shouldLazyLoad ? 'USER' : 'NONE'}
 				key={productId}
 			>
-				<ProductCardComponent
-					{...props}
-					isProductPage={true}
-					cardIndex={index}
-					parentIdentifier={parentIdentifier}
-					sectionDataPayload={sectionDataPayload}
-					customHandleClick={customHandleClick}
-				/>
+				<RenderOneOf
+					positionalConditions={[!useProductCardV2, useProductCardV2]}
+				>
+					<ProductCardComponent
+						{...props}
+						isProductPage={true}
+						cardIndex={index}
+						parentIdentifier={parentIdentifier}
+						sectionDataPayload={sectionDataPayload}
+						customHandleClick={customHandleClick}
+					/>
+					<ProductCardComponentV2
+						{...props}
+						isProductPage={true}
+						cardIndex={index}
+						parentIdentifier={parentIdentifier}
+						sectionDataPayload={sectionDataPayload}
+						customHandleClick={customHandleClick}
+					/>
+				</RenderOneOf>
 			</LazyComponent>
 		);
 	});

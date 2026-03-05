@@ -1875,6 +1875,8 @@ export const TR = {
 	DAY_PLAN: 'GÜNLÜK PLAN',
 	SAVE_AT_LEAST_10: "%10'dan başlayan indirimler",
 	TOP_OFFERS: 'En uygun fiyatlar',
+	DEAL_OR_NO_DEAL: 'Bu Fırsatlar Kaçmaz!',
+	DO_MORE_SAVE_MORE: 'Bol macera, bol tasarruf',
 	GUARANTEED_SAVINGS: 'Tasarruf garantisi',
 	TIPS_TRICKS_AND_MORE: 'Pratik Bilgiler, Tavsiyeler ve Daha Fazlası',
 	FEEDBACK: {

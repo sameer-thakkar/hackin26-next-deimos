@@ -512,6 +512,8 @@ export const CITY_PAGE = {
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 	GET_INSPIRED: 'Get Inspired',
 	REVIEWS: 'Reviews',
+	TOP_OFFERS: 'Top Offers',
+	COMBOS: 'Combos',
 };
 
 export const PRODUCT_PAGE = {

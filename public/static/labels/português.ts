@@ -3863,6 +3863,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	TIPS_TRICKS_AND_MORE: 'Dicas, truques e mais',
 	SAVE_AT_LEAST_10: 'Mínimo de 10% de desconto',
 	TOP_OFFERS: 'Melhores ofertas',
+	DEAL_OR_NO_DEAL: 'Ofertas imperdíveis',
+	DO_MORE_SAVE_MORE: 'Explore mais e gaste menos',
 	GUARANTEED_SAVINGS: 'Economia garantida',
 	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',

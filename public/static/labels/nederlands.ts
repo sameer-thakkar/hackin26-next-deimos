@@ -3257,6 +3257,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	TIPS_TRICKS_AND_MORE: 'Tips, tricks en meer',
 	SAVE_AT_LEAST_10: 'Minstens 10% korting',
 	TOP_OFFERS: 'Beste deals',
+	DEAL_OR_NO_DEAL: 'Deals die je niet mag missen',
+	DO_MORE_SAVE_MORE: 'Ontdek meer en bespaar geld',
 	GUARANTEED_SAVINGS: 'Gegarandeerde besparingen',
 	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',

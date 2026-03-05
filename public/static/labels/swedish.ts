@@ -1869,6 +1869,8 @@ export const SV = {
 	DAY_PLAN: 'DAGSPLAN',
 	SAVE_AT_LEAST_10: 'Spara minst 10%.',
 	TOP_OFFERS: 'Utvalda erbjudanden',
+	DEAL_OR_NO_DEAL: 'Deal eller no deal?',
+	DO_MORE_SAVE_MORE: 'Gör mer och spara mer',
 	GUARANTEED_SAVINGS: 'Garanterade rabatter',
 	TIPS_TRICKS_AND_MORE: 'Tips och trix',
 	FEEDBACK: {

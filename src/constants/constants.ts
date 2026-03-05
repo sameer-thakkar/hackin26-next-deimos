@@ -655,7 +655,7 @@ export const SORT_TYPE = {
 	DISCOUNT: 'DISCOUNT',
 };
 
-const CITY_FILTER_TYPE = {
+export const CITY_FILTER_TYPE = {
 	CITY_TOP_OFFERS: 'CITY_TOP_OFFERS',
 	COMBOS: 'COMBOS',
 };

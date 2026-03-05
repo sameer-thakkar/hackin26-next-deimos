@@ -1285,4 +1285,6 @@ export const ID = {
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Meet at:',
 	EXPIRES_ON: 'Expires on ',
+	DEAL_OR_NO_DEAL: 'Deal or no deal?',
+	DO_MORE_SAVE_MORE: 'Do more, save more',
 };

@@ -1788,6 +1788,8 @@ export const ZH_HANS = {
 	DAYS: '天数',
 	SAVE_AT_LEAST_10: '至少节省 10',
 	TOP_OFFERS: '最高优惠',
+	DEAL_OR_NO_DEAL: '成交还是不成交？',
+	DO_MORE_SAVE_MORE: '做得更多，节省更多',
 	GUARANTEED_SAVINGS: '保证节约',
 	TIPS_TRICKS_AND_MORE: '技巧、窍门及更多',
 	FEEDBACK: {

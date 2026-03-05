@@ -1854,6 +1854,8 @@ export const JA = {
 	DAYS: 'デイズ',
 	SAVE_AT_LEAST_10: '少なくとも10％の節約',
 	TOP_OFFERS: 'トップオファー',
+	DEAL_OR_NO_DEAL: 'ディールかノーディールか？',
+	DO_MORE_SAVE_MORE: 'もっとやって、もっと節約しよう',
 	GUARANTEED_SAVINGS: '貯蓄保証',
 	TIPS_TRICKS_AND_MORE: 'ヒント、トリック、その他',
 	FEEDBACK: {

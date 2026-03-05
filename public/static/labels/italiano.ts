@@ -23,6 +23,8 @@ export const IT = {
 
 	CITY_PAGE_TOP_ATTR: 'Le attrazioni migliori',
 	TOP_OFFERS: 'Migliori offerte',
+	DEAL_OR_NO_DEAL: 'Offerte da non farsi scappare',
+	DO_MORE_SAVE_MORE: 'Più cose fai, più risparmi',
 	GUARANTEED_SAVINGS: 'Risparmi garantiti',
 	SAVE_AT_LEAST_10: 'Almeno 10% di sconto',
 	TIPS_TRICKS_AND_MORE: 'Trucchi, suggerimenti e altro',

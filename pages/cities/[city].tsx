@@ -44,7 +44,10 @@ import {
 } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
-import { fetchProductList } from 'Thunks/productList';
+import {
+	fetchProductCardsByCityCode,
+	fetchProductList,
+} from 'Thunks/productList';
 import { fetchReviewsByCity } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -53,10 +56,12 @@ import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	BANNERS_PLATFORM,
+	CITY_FILTER_TYPE,
 	DEVICE_TYPE,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
+	SORT_MODE_KEY,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -253,6 +258,22 @@ CityPage.getInitialProps = async (ctx: any) => {
 				draft: false,
 				lang,
 			}),
+			store.dispatch(
+				fetchProductCardsByCityCode({
+					cityCode: currentCityCode,
+					sortType: SORT_MODE_KEY.POPULARITY,
+					filterType: CITY_FILTER_TYPE.COMBOS,
+					limit: 10,
+				}),
+			),
+			store.dispatch(
+				fetchProductCardsByCityCode({
+					cityCode: currentCityCode,
+					sortType: SORT_MODE_KEY.POPULARITY,
+					filterType: CITY_FILTER_TYPE.CITY_TOP_OFFERS,
+					limit: 6,
+				}),
+			),
 		);
 	}
 

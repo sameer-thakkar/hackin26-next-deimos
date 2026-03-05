@@ -1864,6 +1864,8 @@ export const KO = {
 	DAYS: '일수',
 	SAVE_AT_LEAST_10: '최소 10% 절약',
 	TOP_OFFERS: '인기 상품',
+	DEAL_OR_NO_DEAL: '거래할까요, 말까요?',
+	DO_MORE_SAVE_MORE: '더 많은 작업, 더 많은 절약',
 	GUARANTEED_SAVINGS: '비용 절감 보장',
 	TIPS_TRICKS_AND_MORE: '팁, 요령 등',
 	FEEDBACK: {

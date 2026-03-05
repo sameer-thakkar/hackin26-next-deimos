@@ -120,6 +120,8 @@ export const FR = {
 	},
 	CITY_PAGE_TOP_ATTR: 'Meilleures attractions',
 	TOP_OFFERS: 'Meilleures offres',
+	DEAL_OR_NO_DEAL: 'Offres à ne pas manquer',
+	DO_MORE_SAVE_MORE: 'Découvrez plus en dépensant moins',
 	GUARANTEED_SAVINGS: 'Prix réduits',
 	SAVE_AT_LEAST_10: 'Min. 10 % de réduction',
 	TIPS_TRICKS_AND_MORE: 'Conseils, astuces et autres',

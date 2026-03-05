@@ -1864,6 +1864,8 @@ export const NO = {
 	DAY_PLAN: 'DAGSPLAN',
 	SAVE_AT_LEAST_10: 'Spar minst 10 %',
 	TOP_OFFERS: 'Topptilbud',
+	DEAL_OR_NO_DEAL: 'Deal eller no deal?',
+	DO_MORE_SAVE_MORE: 'Gjør mer for å spare mer',
 	GUARANTEED_SAVINGS: 'Garanterte besparelser',
 	TIPS_TRICKS_AND_MORE: 'Tips og triks',
 	FEEDBACK: {

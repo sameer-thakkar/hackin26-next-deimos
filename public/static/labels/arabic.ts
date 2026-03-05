@@ -1378,4 +1378,6 @@ export const AR = {
 	ENTERTAINMENT_COLLECTIONS: {
 		OPENING_ON: 'الافتتاح في',
 	},
+	DEAL_OR_NO_DEAL: 'Deal or no deal?',
+	DO_MORE_SAVE_MORE: 'Do more, save more',
 };

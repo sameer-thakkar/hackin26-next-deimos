@@ -3792,6 +3792,8 @@ export const DE = {
 	TIPS_TRICKS_AND_MORE: 'Tipps und Tricks',
 	SAVE_AT_LEAST_10: 'Mind. 10 % Rabatt',
 	TOP_OFFERS: 'Top-Angebote',
+	DEAL_OR_NO_DEAL: 'Deal or No Deal?',
+	DO_MORE_SAVE_MORE: 'Mehr erleben, mehr sparen',
 	GUARANTEED_SAVINGS: 'Garantierter Preisnachlass',
 	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',

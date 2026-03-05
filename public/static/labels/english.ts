@@ -2241,6 +2241,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	DAYS: 'DAYS',
 	SAVE_AT_LEAST_10: 'Save at least 10%',
 	TOP_OFFERS: 'Top offers',
+	DEAL_OR_NO_DEAL: 'Deal or no deal?',
+	DO_MORE_SAVE_MORE: 'Do more, save more',
 	GUARANTEED_SAVINGS: 'Guaranteed savings',
 	TIPS_TRICKS_AND_MORE: 'Tips, tricks, and more',
 	FEEDBACK: {

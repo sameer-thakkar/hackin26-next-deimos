@@ -1895,6 +1895,8 @@ export const RU = {
 	DAY_PLAN: 'ПЛАН НА ДЕНЬ',
 	SAVE_AT_LEAST_10: 'Экономьте минимум 10%',
 	TOP_OFFERS: 'Лучшие предложения',
+	DEAL_OR_NO_DEAL: 'Предложения для вас',
+	DO_MORE_SAVE_MORE: 'Больше впечатлений, больше экономии',
 	GUARANTEED_SAVINGS: 'Гарантированная экономия',
 	TIPS_TRICKS_AND_MORE: 'Советы и многое другое',
 	FEEDBACK: {

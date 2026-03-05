@@ -161,6 +161,20 @@ const PersonaAffinityEntryBox = dynamic(
 		),
 );
 
+const TopOffersSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'TopOffersSection' */ 'Components/desktop/topOffersSection'
+		),
+);
+
+const CombosSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CombosSection' */ 'Components/desktop/combosSection'
+		),
+);
+
 const CityPageContainer = styled.div`
 	.top-attracions-section-wrapper {
 		margin-top: 0;
@@ -447,6 +461,12 @@ const CitiesPageElements = ({
 						/>
 					</LazyComponent>
 					<SpaceBlock space={2} />
+					<LazyComponent>
+						<TopOffersSection cityCode={cityCode} lang={lang} />
+					</LazyComponent>
+					<LazyComponent>
+						<CombosSection cityCode={cityCode} lang={lang} />
+					</LazyComponent>
 					<Conditional if={shouldShowPersonaSection}>
 						<LazyComponent>
 							<PersonaAffinityEntryBox

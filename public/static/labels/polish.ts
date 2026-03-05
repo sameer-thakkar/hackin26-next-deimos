@@ -1895,6 +1895,8 @@ export const PL = {
 	DAY_PLAN: '-DNIOWY PLAN DNIA',
 	SAVE_AT_LEAST_10: 'Zaoszczędź co najmniej 10%',
 	TOP_OFFERS: 'Popularne oferty',
+	DEAL_OR_NO_DEAL: 'Oferty dla Ciebie',
+	DO_MORE_SAVE_MORE: 'Zobacz więcej, zaoszczędź więcej',
 	GUARANTEED_SAVINGS: 'Gwarantowane oszczędności',
 	TIPS_TRICKS_AND_MORE: 'Wskazówki, triki i więcej',
 	FEEDBACK: {

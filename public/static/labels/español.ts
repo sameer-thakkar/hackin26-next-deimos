@@ -3859,6 +3859,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TIPS_TRICKS_AND_MORE: 'Consejos, trucos y mucho más',
 	SAVE_AT_LEAST_10: 'Al menos un 10 % de descuento',
 	TOP_OFFERS: 'Mejores ofertas',
+	DEAL_OR_NO_DEAL: 'Ofertas que no te puedes perder',
+	DO_MORE_SAVE_MORE: 'Descubre más gastando menos',
 	GUARANTEED_SAVINGS: 'Ahorro garantizado',
 	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',

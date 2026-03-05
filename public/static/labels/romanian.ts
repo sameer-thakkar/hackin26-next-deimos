@@ -1892,6 +1892,8 @@ export const RO = {
 	DAY_PLAN: 'PLANIFICARE PE ZILE',
 	SAVE_AT_LEAST_10: 'Economisiți cel puțin 10%',
 	TOP_OFFERS: 'Oferte de top',
+	DEAL_OR_NO_DEAL: 'Oferte de neratat',
+	DO_MORE_SAVE_MORE: 'Faceți mai multe, economisiți mai mult',
 	GUARANTEED_SAVINGS: 'Economii garantate',
 	TIPS_TRICKS_AND_MORE: 'Sfaturi, trucuri și multe altele',
 	FEEDBACK: {
