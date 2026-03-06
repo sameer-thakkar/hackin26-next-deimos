@@ -24,6 +24,7 @@ const corePopupSlide = cva({
 
 		'&.core-popup-show': {
 			visibility: 'visible',
+			pointerEvents: 'auto',
 
 			'& .core-popup-background, .core-popup-slide-header': {
 				opacity: 1,
