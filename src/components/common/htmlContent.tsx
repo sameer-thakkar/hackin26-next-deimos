@@ -147,7 +147,9 @@ export const HtmlContent = ({
 }) => {
 	const contentWrapperRef = useRef(null);
 	const className = disableTranslate ? 'notranslate' : 'translate';
-	const whiteSpaceStrippedContent = htmlContent?.replace(/[\s]+/g, ' ') ?? '';
+	// Replace all whitespace characters that are not nbsp with a space
+	const whiteSpaceStrippedContent =
+		htmlContent?.replace(/[^\S\u00A0]+/g, ' ') ?? '';
 	const finalHtml = removeFirstHeading
 		? whiteSpaceStrippedContent.replace(/<h[1-6]>([^<]*)<\/h[1-6]>/, '')
 		: whiteSpaceStrippedContent;

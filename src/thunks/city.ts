@@ -1,3 +1,5 @@
+import { fetchCityByCode as fetchCityByCodeService } from 'Services/city/fetchCityByCode';
+
 import { notify } from 'Components/common/notify';
 
 import { sendCoralogixLog } from 'Utils/coralogix/log';
@@ -7,6 +9,7 @@ import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
+	getCity,
 	getCityCodes,
 	getCurrentLanguageCode,
 	getLastFetchedCitiesUrl,
@@ -17,8 +20,10 @@ import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 import { decrementAPICount } from 'Actions/apiCount';
 import {
 	receiveCities,
+	receiveCity,
 	receiveNearByCities,
 	requestCities,
+	requestCityByCode,
 	requestNearbyCities,
 } from 'Actions/city';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -87,6 +92,29 @@ export const fetchCities =
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				dispatch(decrementAPICount());
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchCityByCode =
+	({ cityCode }: { cityCode: string }) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		if (getCity(state, cityCode)) return;
+		const currentLanguageCode = getCurrentLanguageCode(state);
+		dispatch(requestCityByCode(cityCode));
+		const options = getBaseRequestOptions(state);
+		return fetchCityByCodeService({
+			cityCode,
+			lang: currentLanguageCode,
+			options,
+		})
+			.then(json => {
+				dispatch(receiveCity(json));
+			})
+			.catch(err => {
 				error(err);
 				dispatch(decrementAPICount());
 				notify.showNetworkError(err);

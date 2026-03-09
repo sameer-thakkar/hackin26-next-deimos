@@ -548,6 +548,10 @@ export const getFetchingStatusFromSearchResults = (
 	]?.isFetching;
 };
 
+export const getFetchingStatusOfCityByCode = (state: any) => {
+	return state?.city?.isFetchingCityByCode;
+};
+
 export const getUserGeoLocation = (state: any) => {
 	return state?.userGeoLocation;
 };

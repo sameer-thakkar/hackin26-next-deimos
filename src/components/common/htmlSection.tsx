@@ -89,7 +89,8 @@ const HtmlSectionFragment = (props: Props) => {
 		isCustomPage,
 	} = props;
 	const className = disableTranslate ? 'notranslate' : 'translate';
-	const whiteSpaceStrippedContent = htmlContent.replace(/[\s]+/g, ' ');
+	// Replace all whitespace characters excluding nbsp with a space
+	const whiteSpaceStrippedContent = htmlContent.replace(/[^\S\u00A0]+/g, ' ');
 	return (
 		<HtmlSectionWrapper className='html-section' id={id}>
 			<Conditional if={heading}>

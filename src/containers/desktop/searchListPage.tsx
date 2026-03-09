@@ -145,8 +145,10 @@ class SearchListPageElements extends React.Component<Props, State> {
 		} = this.props;
 		const { resultFound } = this.state;
 
+		const isFetchingCity = cityCode && !citiesMap[cityCode];
+
 		const isFetching =
-			!resultFound &&
+			(!resultFound || isFetchingCity) &&
 			(isFetchingCityBasedResults || isFetchingWorldWideResults);
 
 		if (isFetching) return <BrandLoader isLoading />;

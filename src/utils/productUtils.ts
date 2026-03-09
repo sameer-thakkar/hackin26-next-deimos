@@ -1000,7 +1000,11 @@ export const getProductDiscountString = (savings: any) => {
 	let savingsString = '';
 
 	if (isNaN(savings) || savings < 3) return savingsString;
-	else return strings.formatString(strings.HOHO.OFF_PERCENT, savings);
+	else
+		return strings.formatString(
+			strings.HOHO.OFF_PERCENT,
+			Math.round(savings),
+		);
 };
 export const getAvailableVariants = (product: any) =>
 	product?.variants?.filter((variant: any) => !!variant?.listingPrice);

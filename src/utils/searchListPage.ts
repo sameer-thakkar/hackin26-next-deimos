@@ -1,5 +1,6 @@
 import Router from 'next/router';
 
+import { fetchCityByCode } from 'Thunks/city';
 import { fetchSearchResults } from 'Thunks/search';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
@@ -9,6 +10,7 @@ import PlatformUtils from './platformUtils';
 import {
 	getCitiesMap,
 	getFetchingStatusFromSearchResults,
+	getFetchingStatusOfCityByCode,
 	getSearchResults,
 } from './stateUtils';
 import { getApiString } from './urlUtils';
@@ -185,6 +187,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 				false,
 				cityCode,
 			)) ||
+		getFetchingStatusOfCityByCode(state) ||
 		false;
 	const isFetchingWorldWideResults =
 		// @ts-expect-error TS(2554): Expected 4 arguments, but got 3.
@@ -208,6 +211,9 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	// @ts-expect-error TS(7031): Binding element 'query' implicitly has an 'any' ty... Remove this comment to see the full error message
 	onMountDispatch({ query, cityCode }) {
 		if (query) {
+			if (cityCode) {
+				dispatch(fetchCityByCode({ cityCode }));
+			}
 			dispatch(
 				// @ts-expect-error TS(2345): Argument of type '{ query: any; cityCode: any; lan... Remove this comment to see the full error message
 				fetchSearchResults({

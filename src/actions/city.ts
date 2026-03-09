@@ -12,7 +12,9 @@ export const cityActions = {
 	// using v2 actions to prevent collisions with previous reducer
 	CHANGE_CITY: 'CHANGE_CITY',
 	REQUEST_CITIES: 'REQUEST_CITIES',
+	REQUEST_CITY_BY_CODE: 'REQUEST_CITY_BY_CODE',
 	RECEIVE_CITIES: 'RECEIVE_CITIES',
+	RECEIVE_CITY: 'RECEIVE_CITY',
 	REQUEST_CITIES_V2: 'REQUEST_CITIES_V2',
 	TRIM_CITIES: 'TRIM_CITIES',
 };
@@ -44,6 +46,11 @@ export const requestCities = () => ({
 	type: cityActions.REQUEST_CITIES,
 });
 
+export const requestCityByCode = (cityCode: string) => ({
+	type: cityActions.REQUEST_CITY_BY_CODE,
+	cityCode,
+});
+
 export const requestNearbyCities = () => ({
 	type: ActionTypes.REQUEST_NEARBY_CITIES_FROM_CITY_CODE,
 });
@@ -53,6 +60,11 @@ export const receiveCities = (json: any, url: any) => ({
 	json,
 	type: cityActions.RECEIVE_CITIES,
 	receivedAt: Date.now(),
+});
+
+export const receiveCity = (json: any) => ({
+	type: cityActions.RECEIVE_CITY,
+	json,
 });
 
 const receiveCloseByCities = (cities: any) => ({

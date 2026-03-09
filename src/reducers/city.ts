@@ -11,6 +11,7 @@ type InitialState = {
 	nearByCityCodes: string[];
 	isFetching: boolean;
 	isFetchingNearBy: boolean;
+	isFetchingCityByCode: boolean;
 	discoverableCityCodes: string[];
 	totalCitiesCount: number;
 	discoverableCitiesCount: number;
@@ -26,6 +27,7 @@ const initialState: InitialState = {
 	nearByCityCodes: [],
 	isFetching: false,
 	isFetchingNearBy: false,
+	isFetchingCityByCode: false,
 	discoverableCityCodes: [],
 	totalCitiesCount: 0,
 	discoverableCitiesCount: 0,
@@ -46,6 +48,12 @@ export const city = (state = initialState, action) => {
 			return {
 				...state,
 				isFetching: true,
+			};
+		}
+		case cityActions.REQUEST_CITY_BY_CODE: {
+			return {
+				...state,
+				isFetchingCityByCode: true,
 			};
 		}
 		case ActionTypes.REQUEST_NEARBY_CITIES_FROM_CITY_CODE: {
@@ -74,6 +82,22 @@ export const city = (state = initialState, action) => {
 				totalCitiesCount: json.length,
 				discoverableCitiesCount: discoverableCityCodes.length,
 				lastFetchedUrl: url,
+			};
+		}
+		case cityActions.RECEIVE_CITY: {
+			const { json } = action;
+			const { result } = json ?? {};
+			const { city } = result ?? {};
+			if (!city?.cityCode) {
+				return {
+					...state,
+					isFetchingCityByCode: false,
+				};
+			}
+			return {
+				...state,
+				citiesMap: { ...state.citiesMap, [city.cityCode]: city },
+				isFetchingCityByCode: false,
 			};
 		}
 		case ActionTypes.RECEIVE_CLOSEBY_CITY_CODES: {
