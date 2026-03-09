@@ -21,7 +21,8 @@ export const topShowsStylesRecipe = sva({
 			marginBottom: 'space.24',
 
 			'@media (min-width: 768px)': {
-				gridTemplateColumns: 'repeat(6, 1fr)',
+				gridTemplateColumns: 'repeat(auto-fill, 180px)',
+				justifyContent: 'space-between',
 				columnGap: 'space.24',
 				rowGap: 'space.48',
 				marginBottom: 'space.8',
@@ -37,6 +38,9 @@ export const topShowsStylesRecipe = sva({
 
 export const verticalProductCardRootOverrideStyles = css.raw({
 	minWidth: 0,
+	_desktop: {
+		width: '[180px !important]',
+	},
 });
 
 export const verticalProductCardPosterOverrideStyles = css.raw({

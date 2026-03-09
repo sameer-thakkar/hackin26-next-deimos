@@ -161,14 +161,12 @@ const TopShows = ({
 										.OPENING_ON,
 							}}
 							currenciesMap={currenciesMap}
-							overrideStyles={
-								isMobile
-									? {
-											root: verticalProductCardRootOverrideStyles,
-											poster: verticalProductCardPosterOverrideStyles,
-									  }
-									: {}
-							}
+							overrideStyles={{
+								root: verticalProductCardRootOverrideStyles,
+								...(isMobile && {
+									poster: verticalProductCardPosterOverrideStyles,
+								}),
+							}}
 							onClick={handleProductCardClick}
 						/>
 					))}
