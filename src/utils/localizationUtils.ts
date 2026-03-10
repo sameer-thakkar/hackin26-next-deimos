@@ -216,3 +216,9 @@ export const hasValidLanguageCode = (language: any, currentLanguageCode: any) =>
 	language &&
 	ACTIVE_LANGUAGE_CODES.includes(language) &&
 	currentLanguageCode !== language;
+
+/**
+ * Transforms a lang code (e.g. 'zh-hans') into lang codes
+ * accepted by Payload CMS (e.g. 'zh').
+ */
+export const getPayloadLangCode = (lang: string) => lang.split('-')[0];

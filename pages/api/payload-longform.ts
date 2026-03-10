@@ -15,6 +15,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import fetch from 'Utils/fetchWrapper';
+import { getPayloadLangCode } from 'Utils/localizationUtils';
 
 import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 
@@ -45,7 +46,8 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 
 		const params = new URLSearchParams();
 		if (draft === 'true') params.append('draft', 'true');
-		if (lang && typeof lang === 'string') params.append('locale', lang);
+		if (lang && typeof lang === 'string')
+			params.append('locale', getPayloadLangCode(lang));
 
 		const endpoint = `${baseUrl}/ho/collections/headout-pages/uid/${uid}${
 			params.toString() ? `?${params.toString()}` : ''
