@@ -46,7 +46,7 @@ export const TR = {
 	CLOSED: 'Kapalı',
 	CLOSE: 'Kapat',
 	OPERATING_HOURS: 'Çalışma saatleri',
-	SELECT_SCHEDULE: 'Program Seçin',
+	SELECT_SCHEDULE: 'Program seçin',
 	PRODUCT_CARD: {
 		CASHBACK: '{0} Para iadesi',
 		SAVE: '%{0} Tasarruf Edin',

@@ -21,7 +21,7 @@ const StyledDateRangeSliderContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: 1.5rem;
-	max-height: 100%;
+	max-height: 85dvh;
 
 	.selector-header {
 		padding: 1.25rem 1.5rem 0;
@@ -94,6 +94,7 @@ export const DateSelectorDrawer = ({
 				onClose={() => setShowSelector(false)}
 				zIndex={100001}
 				isSelectorModal
+				fullHeight={false}
 			>
 				<StyledDateRangeSliderContainer>
 					<div className='selector-header'>

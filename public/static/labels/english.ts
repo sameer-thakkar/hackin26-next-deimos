@@ -63,7 +63,7 @@ export const LABELS = {
 	CLOSED: 'Closed',
 	CLOSE: 'Close',
 	OPERATING_HOURS: 'Operating hours',
-	SELECT_SCHEDULE: 'Select Schedule',
+	SELECT_SCHEDULE: 'Select schedule',
 
 	//productCard.jsx
 	//Newly Arrived
