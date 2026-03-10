@@ -1,0 +1,62 @@
+{
+	"prePrReviewPrompt": "Before reviewing, read AGENTS.md and review.md in the repository root. These contain the project's architecture, coding standards, migration strategies (styled-components → Panda CSS, Redux → Zustand), import conventions, and detailed review expectations. Understand the multi-platform component structure (common/desktop/mobile) and the design system hierarchy (@headout/eevee for tokens, @headout/pixie for Panda CSS, @headout/espeon for shared components). This context is critical for accurate review feedback.",
+	"postPrReviewPrompt": "",
+	"customSuggestions": [
+		{
+			"category": "Import Conventions",
+			"description": "If any file imports from outside its own directory using a relative path (e.g., '../../components/...'), flag it. The project uses absolute path aliases (Components/*, Utils/*, Hooks/*, Constants/*, etc.) and they must be used for cross-directory imports."
+		},
+		{
+			"category": "Styled Components Migration",
+			"description": "If any new file introduces 'import styled from styled-components' or creates new styled-components, flag it. The project is migrating to Panda CSS. New styles must use css() or sva() from @headout/pixie."
+		},
+		{
+			"category": "State Management Migration",
+			"description": "If new Redux actions, reducers, or thunks are created (new files in src/actions/, src/reducers/, src/thunks/), flag it. New state management must use Zustand (src/zustand/slices/). Existing Redux code can be maintained but not expanded."
+		},
+		{
+			"category": "Type Conventions",
+			"description": "If new TypeScript interfaces are introduced instead of type aliases, or if type names are not prefixed with 'T', flag it. Project convention is to use 'type' over 'interface' and prefix with 'T' (e.g., TBookingState, TProductCard)."
+		},
+		{
+			"category": "Panda CSS Token Usage",
+			"description": "If Panda CSS styles use raw pixel/rem/hex values without wrapping in square brackets, flag it. Design tokens from @headout/eevee should be used (e.g., 'space.16', 'radius.8'). If arbitrary values are necessary, they must be wrapped in brackets (e.g., '[13px]') for strict mode compliance."
+		},
+		{
+			"category": "Accessibility",
+			"description": "If new interactive elements (buttons, links, form controls, modals, dropdowns) are added, verify they have: semantic HTML elements, keyboard navigation support, appropriate ARIA attributes, and sufficient color contrast. Check that images have alt text and form inputs have labels."
+		},
+		{
+			"category": "i18n / Hardcoded Strings",
+			"description": "If any user-visible string is hardcoded in JSX/TSX (not a translation key, constant, or variable), flag it. All UI text must use the project's translation/i18n system."
+		},
+		{
+			"category": "Image Component",
+			"description": "If next/image or the native <img> tag is used in new code, flag it. The project uses the Image component from @headout/espeon as the standard image component."
+		},
+		{
+			"category": "Analytics / Tracking",
+			"description": "If new user interactions are added (button clicks, form submissions, navigation actions, modal opens), verify corresponding tracking/analytics events are fired. Check for existing analytics patterns in nearby code."
+		},
+		{
+			"category": "DRY Violations",
+			"description": "If the diff introduces logic that closely duplicates existing code in the repository (similar data transformations, repeated conditional patterns, copy-pasted component structures), flag it and suggest extracting to a shared utility, hook, or component in src/components/common/ or src/utils/."
+		},
+		{
+			"category": "Error Handling",
+			"description": "If new async operations (API calls, data fetching, thunks) are introduced without try/catch or .catch() error handling, flag it. Silent failures and unhandled promise rejections are not acceptable. Additionally, if error handling blocks (catch clauses or .catch() handlers) do not include logging to Coralogix (via the project's logging utility), flag it. Errors should be logged with sufficient context (e.g., operation name, relevant IDs) to aid observability and debugging in production."
+		},
+		{
+			"category": "Console Statements",
+			"description": "If console.log, console.warn, console.error, or console.debug statements are present in the diff, flag them. console.log is treated as an ESLint error in this project."
+		},
+		{
+			"category": "Environment Variables",
+			"description": "If a new environment variable is referenced (process.env.NEXT_PUBLIC_* or process.env.*) that doesn't already exist in the codebase, verify it's documented and added to the appropriate .env.* configuration files."
+		},
+		{
+			"category": "Import Sorting",
+			"description": "If imports in modified files don't follow the enforced ordering (React/Next → @headout → Internal modules → Redux → Constants → Relative), flag it. ESLint enforces this but changes sometimes bypass pre-commit hooks."
+		}
+	]
+}
