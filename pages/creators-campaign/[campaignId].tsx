@@ -1,5 +1,6 @@
+import dynamic from 'next/dynamic';
+
 import { CreatorsCampaign } from 'Containers/common/creatorsCampaign';
-import { DesktopFallback } from 'Containers/common/creatorsCampaign/components/desktopFallback';
 
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -13,6 +14,12 @@ import {
 	DEVICE_TYPE,
 	PAGE_TYPE,
 } from 'Constants/constants';
+
+const DesktopFallback = dynamic(() =>
+	import(
+		/* webpackChunkName: 'DesktopFallback' */ 'Containers/common/creatorsCampaign/components/desktopFallback'
+	).then(mod => mod.DesktopFallback),
+);
 
 type TCreatorsCampaignPageProps = {
 	campaignId?: string;

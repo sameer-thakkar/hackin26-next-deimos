@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 
 import { Box, Text } from '@headout/eevee';
 import { cx } from '@headout/pixie/css';
@@ -19,7 +20,6 @@ import {
 import { strings } from 'Constants/strings';
 
 import { useCreatorCampaignTrackEvent } from '../../hooks/useCreatorCampaignTrackEvent';
-import { ClaimSwipesheet } from '../claimSwipesheet';
 import type { TClaimStatus } from '../claimSwipesheet/types';
 import { ClaimStatus } from '../claimSwipesheet/types';
 
@@ -31,6 +31,12 @@ import { SignUpForm } from './SignUpForm';
 import { SlotsAvailableHero } from './SlotsAvailableHero';
 import { styles } from './styles';
 import type { THeroSectionProps } from './types';
+
+const ClaimSwipesheet = dynamic(() =>
+	import(/* webpackChunkName: "ClaimSwipesheet" */ '../claimSwipesheet').then(
+		mod => mod.ClaimSwipesheet,
+	),
+);
 
 export const HeroSection = ({
 	campaignId,

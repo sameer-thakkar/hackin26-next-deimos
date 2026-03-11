@@ -83,11 +83,7 @@ export const ClaimSwipesheet = ({
 		}
 
 		if (claimStatus === ClaimStatus.SUCCESS) {
-			window.open(
-				HEADOUT_APP_STORE_LINK,
-				'_blank',
-				'noopener,noreferrer',
-			);
+			window.open(HEADOUT_APP_STORE_LINK, '_blank');
 			return;
 		}
 		onClose();

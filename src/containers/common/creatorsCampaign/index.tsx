@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 
 import { Box } from '@headout/eevee';
 
@@ -10,11 +11,24 @@ import {
 	CREATORS_CAMPAIGN_PAGE_CONTENT_START_ID,
 } from 'Constants/constants';
 
-import { AboutHeadout } from './components/aboutHeadout';
 import { HeroSection } from './components/heroSection';
-import { HowItWorks } from './components/howItWorks';
-import { PopularDestinations } from './components/popularDestinations';
 import type { TCreatorsCampaignProps } from './types';
+
+const AboutHeadout = dynamic(() =>
+	import(
+		/* webpackChunkName: "AboutHeadout" */ './components/aboutHeadout'
+	).then(mod => mod.AboutHeadout),
+);
+const HowItWorks = dynamic(() =>
+	import(/* webpackChunkName: "HowItWorks" */ './components/howItWorks').then(
+		mod => mod.HowItWorks,
+	),
+);
+const PopularDestinations = dynamic(() =>
+	import(
+		/* webpackChunkName: "PopularDestinations" */ './components/popularDestinations'
+	).then(mod => mod.PopularDestinations),
+);
 
 export const CreatorsCampaign = ({
 	campaignId,

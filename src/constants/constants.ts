@@ -2366,7 +2366,7 @@ export const CREATORS_CAMPAIGN_API_PATH = '/api/v1/creators-monetary-campaign';
 export const CREATORS_CAMPAIGN_PAGE_CONTENT_START_ID =
 	'creators-campaign-page-content-start';
 export const HOW_IT_WORKS_SECTION_ID = 'how-it-works-section';
-export const HEADOUT_APP_STORE_LINK = 'https://headout.app.link/32Zz99pJMmb';
+export const HEADOUT_APP_STORE_LINK = 'https://headout.app.link/zvFvayPKp1b';
 export const CREATORS_CAMPAIGN_DEVICE_ID = 'creators_campaign_device_id';
 
 export const LIVE_PRICING = {
