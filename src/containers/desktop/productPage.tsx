@@ -90,6 +90,7 @@ import {
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
+	HIDE_CANCELLABLE_DESCRIPTOR_TGIDS,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -968,6 +969,9 @@ class ProductPageElements extends ProductPageBase {
 			reschedulePolicy,
 			ticketValidity,
 		});
+		const hideCancellationPolicy =
+			HIDE_CANCELLABLE_DESCRIPTOR_TGIDS.includes(String(id));
+
 		const ticketValidityContent = getTicketValidityContent({
 			ticketValidity,
 		});
@@ -1398,7 +1402,12 @@ class ProductPageElements extends ProductPageBase {
 									</AccordionContentSection>
 								</Conditional>
 
-								<Conditional if={cancellationPolicyContent}>
+								<Conditional
+									if={
+										cancellationPolicyContent &&
+										!hideCancellationPolicy
+									}
+								>
 									<AccordionContentSection
 										containerDataQAMarker='qaid-product-page-cancellation-policy-section'
 										sectionLabel={

@@ -3841,3 +3841,9 @@ export const EMPTY_STATE_IMAGS = {
 };
 
 export const CURRENT_PAGE_URL = '#';
+
+export const HIDE_CANCELLABLE_DESCRIPTOR_TGIDS: string[] = [
+	'36999',
+	'39102',
+	'39006',
+];

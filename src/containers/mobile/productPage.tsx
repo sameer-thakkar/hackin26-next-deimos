@@ -105,6 +105,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	BROADWAY_SECTION_STATES,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
+	HIDE_CANCELLABLE_DESCRIPTOR_TGIDS,
 	LANDMARK_MAP_MARKER_URL,
 	LOCATION_MAP_SECTION_HASH,
 	QUERY_PARAM,
@@ -1356,6 +1357,8 @@ class ProductPageElements extends ProductPageBase {
 			reschedulePolicy,
 			ticketValidity,
 		});
+		const hideCancellationPolicy =
+			HIDE_CANCELLABLE_DESCRIPTOR_TGIDS.includes(String(id));
 		const ticketValidityContent = getTicketValidityContent({
 			ticketValidity,
 		});
@@ -1760,7 +1763,12 @@ class ProductPageElements extends ProductPageBase {
 							</AccordionContentSection>
 						</Conditional>
 
-						<Conditional if={cancellationPolicyContent}>
+						<Conditional
+							if={
+								cancellationPolicyContent &&
+								!hideCancellationPolicy
+							}
+						>
 							<AccordionContentSection
 								containerDataQAMarker='qaid-product-page-cancellation-policy-section'
 								sectionLabel={
