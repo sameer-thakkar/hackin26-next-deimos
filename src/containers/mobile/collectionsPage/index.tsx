@@ -19,6 +19,7 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -184,11 +185,6 @@ const DownloadSection = dynamic(
 		import(
 			/* webpackChunkName: "download-section" */ 'Components/common/downloadAppSection'
 		),
-);
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
 );
 const TopAttractionSection = dynamic(
 	() =>
@@ -1396,9 +1392,12 @@ const CollectionsPage = ({
 			</Conditional>
 
 			<Conditional if={lang === 'en'}>
-				<LazyComponent placeHolderHeight='417px'>
-					<HowHOWorksCarousel isMobile />
-				</LazyComponent>
+				<HowHOWorksCarouselSlice
+					isMobile
+					sectionViewedEvent={
+						ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED
+					}
+				/>
 				<SpaceBlock space={3} />
 			</Conditional>
 

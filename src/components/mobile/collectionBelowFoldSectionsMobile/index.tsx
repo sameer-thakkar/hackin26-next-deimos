@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import {
@@ -39,11 +40,6 @@ const BlogsSection = dynamic(
 		import(
 			/* webpackChunkName: "blogsSection" */ 'Components/common/blogsSection'
 		),
-);
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
 );
 const HorizontalCityCardList = dynamic(
 	() =>
@@ -372,9 +368,12 @@ const CollectionBelowFoldSectionsMobile = (
 				</LazyComponent>
 			</Conditional>
 			<Conditional if={lang === 'en'}>
-				<LazyComponent placeHolderHeight='417px'>
-					<HowHOWorksCarousel isMobile />
-				</LazyComponent>
+				<HowHOWorksCarouselSlice
+					isMobile
+					sectionViewedEvent={
+						ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED
+					}
+				/>
 				<SpaceBlock space={3} />
 			</Conditional>
 			<Conditional if={consumer === 'entertainmentCollection'}>

@@ -11,6 +11,7 @@ import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import ProductCardList from 'Components/common/productCardList';
 import NavigationButtons from 'Components/desktop/navigationButtons';
@@ -77,12 +78,6 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
-);
 
 const BlogsSection = dynamic(
 	() =>
@@ -479,9 +474,11 @@ const CitiesPageElements = ({
 					</Conditional>
 					<Conditional if={!lang || lang === DEFAULT_LANG}>
 						<SpaceBlock space={3} />
-						<LazyComponent placeHolderHeight='417px'>
-							<HowHOWorksCarousel />
-						</LazyComponent>
+						<HowHOWorksCarouselSlice
+							sectionViewedEvent={
+								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED
+							}
+						/>
 						<SpaceBlock space={2} />
 					</Conditional>
 					<Conditional if={sectionTabInfos?.length >= 4}>

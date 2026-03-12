@@ -1,7 +1,6 @@
 // @ts-nocheck
 import React, { useMemo } from 'react';
 import { connect } from 'react-redux';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -10,7 +9,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import DownloadAppSection from 'Components/common/downloadAppSection';
-import LazyComponent from 'Components/common/lazyComponent';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
@@ -26,12 +25,6 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
-);
 
 /* Styled Components */
 const CityCollectionWrapper = styled.div`
@@ -212,9 +205,12 @@ const CategoriesPage = (props: Props) => {
 			</CategoriesGridSection>
 			<SpaceBlock />
 			<Conditional if={lang === 'en'}>
-				<LazyComponent placeHolderHeight='417px'>
-					<HowHOWorksCarousel isMobile />
-				</LazyComponent>
+				<HowHOWorksCarouselSlice
+					isMobile
+					sectionViewedEvent={
+						ANALYTICS_EVENTS.CATEGORIES_PAGE.SECTION_VIEWED
+					}
+				/>
 			</Conditional>
 			<DownloadAppSection />
 		</CityCollectionWrapper>

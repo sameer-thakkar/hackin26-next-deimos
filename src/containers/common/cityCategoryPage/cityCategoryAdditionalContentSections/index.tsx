@@ -9,6 +9,7 @@ import {
 import type { TCityCategoryAdditionalSectionProps } from 'Containers/common/cityCategoryPage/interface';
 
 import Conditional from 'Components/common/conditional';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -24,6 +25,7 @@ import {
 	getNearByCityCodes,
 } from 'Utils/stateUtils';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 const BlogsSection = dynamic(
@@ -55,11 +57,6 @@ const AppDownloadSection = dynamic(
 		import(
 			/* webpackChunkName: "AppDownloadSection" */ 'Components/common/downloadAppSection'
 		),
-);
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
 );
 const MobWhyHeadoutStrip = dynamic(
 	() =>
@@ -163,9 +160,12 @@ const CityCategoryAdditionalContentSections = ({
 				<Conditional if={!isDesktop}>
 					<SpaceBlock space={3} />
 				</Conditional>
-				<LazyComponent placeHolderHeight='417px'>
-					<HowHOWorksCarousel isMobile={!isDesktop} />
-				</LazyComponent>
+				<HowHOWorksCarouselSlice
+					isMobile={!isDesktop}
+					sectionViewedEvent={
+						ANALYTICS_EVENTS.CATEGORIES_PAGE.SECTION_VIEWED
+					}
+				/>
 			</Conditional>
 			<LazyComponent>
 				<div className='download-app-section-wrapper'>

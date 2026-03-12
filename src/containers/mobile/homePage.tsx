@@ -12,7 +12,7 @@ import Conditional from 'Components/common/conditional';
 import DownloadAppSection from 'Components/common/downloadAppSection';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import Heading from 'Components/common/heading';
-import LazyComponent from 'Components/common/lazyComponent';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
@@ -49,12 +49,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
-
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
-);
 
 const HomepagePromoBanner = dynamic(
 	() =>
@@ -262,9 +256,12 @@ class HomePage extends React.Component<HomePageProps> {
 				/>
 				<Conditional if={!lang || lang === DEFAULT_LANG}>
 					<SpaceBlock space={2} />
-					<LazyComponent placeHolderHeight='417px'>
-						<HowHOWorksCarousel isMobile />
-					</LazyComponent>
+					<HowHOWorksCarouselSlice
+						isMobile
+						sectionViewedEvent={
+							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED
+						}
+					/>
 					<SpaceBlock space={3} />
 				</Conditional>
 				<Conditional if={!lang || lang === DEFAULT_LANG}>

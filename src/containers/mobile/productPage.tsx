@@ -28,9 +28,9 @@ import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import DownloadAppSection from 'Components/common/downloadAppSection';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 // used static import to prevent layout shift during autoscroll
 import HtmlSection from 'Components/common/htmlSection';
-import LazyComponent from 'Components/common/lazyComponent';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SpaceBlock } from 'Components/common/spaceBlock';
@@ -116,12 +116,6 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
-
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
-);
 
 const Alert = dynamic(
 	() => import(/* webpackChunkName: 'Alert' */ 'Components/common/alert'),
@@ -2033,9 +2027,12 @@ class ProductPageElements extends ProductPageBase {
 				<Conditional if={!this.isInWebviewMode()}>
 					<Conditional if={this.props.lang === 'en'}>
 						<SpaceBlock space={1} />
-						<LazyComponent placeHolderHeight='417px'>
-							<HowHOWorksCarousel isMobile />
-						</LazyComponent>
+						<HowHOWorksCarouselSlice
+							isMobile
+							sectionViewedEvent={
+								ANALYTICS_EVENTS.PRODUCT_PAGE.SECTION_VIEWED
+							}
+						/>
 						<SpaceBlock space={3} />
 					</Conditional>
 

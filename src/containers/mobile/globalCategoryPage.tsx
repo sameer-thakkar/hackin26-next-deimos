@@ -20,6 +20,7 @@ import {
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { SpaceBlock } from 'Components/common/spaceBlock';
@@ -63,7 +64,7 @@ import {
 	fetchProductListBySubCategoryId,
 } from 'Thunks/productList';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	CATEGORY_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
@@ -130,11 +131,6 @@ const DownloadSection = dynamic(
 		import(
 			/* webpackChunkName: "download-section" */ 'Components/common/downloadAppSection'
 		),
-);
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
 );
 const SubCategoryCarousel = dynamic(
 	() =>
@@ -723,9 +719,12 @@ const GlobalCategoryPageElements = ({
 				</Conditional>
 
 				<Conditional if={lang === 'en'}>
-					<LazyComponent placeHolderHeight='417px'>
-						<HowHOWorksCarousel isMobile />
-					</LazyComponent>
+					<HowHOWorksCarouselSlice
+						isMobile
+						sectionViewedEvent={
+							ANALYTICS_EVENTS.GLOBAL_CATEGORY_PAGE.SECTION_VIEWED
+						}
+					/>
 					<SpaceBlock space={3} />
 				</Conditional>
 

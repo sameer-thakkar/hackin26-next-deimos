@@ -496,6 +496,7 @@ export const HOME_PAGE = {
 	BEST_PARTNERS: 'Best Partners',
 	BROWSE_BY_THEMES: 'Browse By Themes',
 	PROMO_BANNER: 'Homepage Promo Banner',
+	HOW_HO_WORKS: 'How HO Works',
 };
 
 export const CITY_PAGE = {

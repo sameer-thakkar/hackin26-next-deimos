@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import {
@@ -28,6 +29,7 @@ import {
 
 import type { TPOIObj } from 'ReduxTypes/generics';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 const BreadCrumb = dynamic(
@@ -35,11 +37,6 @@ const BreadCrumb = dynamic(
 		import(
 			/* webpackChunkName: "BreadCrumb" */ 'Components/common/breadCrumb'
 		),
-);
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
 );
 const BlogsSection = dynamic(
 	() =>
@@ -358,9 +355,11 @@ const CollectionBelowFoldSectionsDesktop = (
 			</Conditional>
 			<Conditional if={lang === 'en'}>
 				<SpaceBlock space={3} />
-				<LazyComponent placeHolderHeight='417px'>
-					<HowHOWorksCarousel />
-				</LazyComponent>
+				<HowHOWorksCarouselSlice
+					sectionViewedEvent={
+						ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED
+					}
+				/>
 				<SpaceBlock space={4} />
 			</Conditional>
 			<Conditional if={consumer === 'entertainmentCollection'}>

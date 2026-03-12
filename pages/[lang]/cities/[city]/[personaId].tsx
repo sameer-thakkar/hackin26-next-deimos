@@ -15,7 +15,7 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Heading from 'Components/common/heading';
-import LazyComponent from 'Components/common/lazyComponent';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
@@ -52,11 +52,6 @@ const HorizontalCityCardList = dynamic(
 		import(
 			/* webpackChunkName: "HorizontalCityCardList" */ 'Components/mobile/horizontalCityCardList'
 		),
-);
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
 );
 
 const PersonaPageComponentsWrapper = styled.div`
@@ -247,9 +242,10 @@ const PersonaPage = ({
 				<Conditional if={!isDesktop}>
 					<SpaceBlock space={3} />
 				</Conditional>
-				<LazyComponent placeHolderHeight='417px'>
-					<HowHOWorksCarousel isMobile={!isDesktop} />
-				</LazyComponent>
+				<HowHOWorksCarouselSlice
+					isMobile={!isDesktop}
+					sectionViewedEvent={ANALYTICS_EVENTS.PERSONA.SECTION_VIEWED}
+				/>
 				<Conditional if={!isDesktop}>
 					<SpaceBlock space={3} />
 				</Conditional>

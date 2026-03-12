@@ -15,7 +15,7 @@ import Conditional from 'Components/common/conditional';
 import DownloadAppSection from 'Components/common/downloadAppSection';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
-import LazyComponent from 'Components/common/lazyComponent';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import ProductCardList from 'Components/common/productCardList';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
@@ -48,12 +48,6 @@ import {
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
-);
 
 const HomepagePromoBanner = dynamic(
 	() =>
@@ -246,9 +240,11 @@ const HomePage = ({
 			/>
 			<Conditional if={!lang || lang === DEFAULT_LANG}>
 				<SpaceBlock space={4} />
-				<LazyComponent placeHolderHeight='417px'>
-					<HowHOWorksCarousel />
-				</LazyComponent>
+				<HowHOWorksCarouselSlice
+					sectionViewedEvent={
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED
+					}
+				/>
 				<SpaceBlock space={5} />
 			</Conditional>
 			<Conditional if={!lang || lang === DEFAULT_LANG}>

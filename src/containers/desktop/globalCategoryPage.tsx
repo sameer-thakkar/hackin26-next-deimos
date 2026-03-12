@@ -13,6 +13,7 @@ import withCookies from 'HOC/withCookies';
 import type { TBlogPostType } from 'Components/common/blogsSection/interface';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 
@@ -61,12 +62,6 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
-);
 
 const PopularAttractionSection = dynamic(
 	() =>
@@ -483,9 +478,11 @@ const GlobalCategoryPageElements = ({
 				</Conditional>
 				<SpaceBlock space={4} />
 				<Conditional if={lang === 'en'}>
-					<LazyComponent placeHolderHeight='417px'>
-						<HowHOWorksCarousel />
-					</LazyComponent>
+					<HowHOWorksCarouselSlice
+						sectionViewedEvent={
+							ANALYTICS_EVENTS.GLOBAL_CATEGORY_PAGE.SECTION_VIEWED
+						}
+					/>
 					<SpaceBlock space={4} />
 				</Conditional>
 				<LazyComponent>

@@ -13,6 +13,7 @@ import { CityPageSection } from 'Containers/mobile/cityPage/components/cityPageS
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import { RecentlyViewedSection } from 'Components/mobile/recentlyViewedSection';
@@ -41,12 +42,6 @@ import { strings } from 'Constants/strings';
 
 import { CITY_PAGE_PRE_LOAD_SECTION_COUNT } from './constants';
 import { breadCrumbContainerStyles, cityPageWrapper } from './styles';
-
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
-);
 
 const DownloadAppSection = dynamic(
 	/* webpackChunkName: "downloadAppSection" */
@@ -201,9 +196,12 @@ const CitiesPageElements = ({
 					{sectionsWithExperiments}
 
 					<Conditional if={paramLang === 'en'}>
-						<LazyComponent placeHolderHeight='417px'>
-							<HowHOWorksCarousel isMobile />
-						</LazyComponent>
+						<HowHOWorksCarouselSlice
+							isMobile
+							sectionViewedEvent={
+								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED
+							}
+						/>
 						<SpaceBlock space={3} />
 					</Conditional>
 

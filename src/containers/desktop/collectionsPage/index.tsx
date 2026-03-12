@@ -13,6 +13,7 @@ import withCookies from 'HOC/withCookies';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import RenderOneOf from 'Components/common/renderOneOf';
 import CollectionOverview from 'Components/desktop/collectionOverview';
@@ -74,12 +75,6 @@ import {
 	SectionContainer,
 	SpaceBlock,
 } from './styles';
-
-const HowHOWorksCarousel = dynamic(() =>
-	import(
-		/* webpackChunkName: "HowHOWorksCarousel" */ 'Components/common/HowHOWorksCarousel'
-	).then(mod => mod.HowHOWorksCarousel),
-);
 
 const CuratedCollectionHeader = dynamic(
 	() =>
@@ -909,9 +904,11 @@ const CollectionsPage = ({
 
 				<Conditional if={lang === 'en'}>
 					<SpaceBlock size={3} />
-					<LazyComponent placeHolderHeight='417px'>
-						<HowHOWorksCarousel />
-					</LazyComponent>
+					<HowHOWorksCarouselSlice
+						sectionViewedEvent={
+							ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED
+						}
+					/>
 					<SpaceBlock size={4} />
 				</Conditional>
 
