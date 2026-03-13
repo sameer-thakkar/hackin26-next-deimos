@@ -54,13 +54,6 @@ const ChildCollectionSection = dynamic(
 		loading: () => <ChildCollectionSectionSkeleton />,
 	},
 );
-const CollectionDescriptionSwipesheet = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "collection-description-swipesheet" */ 'Components/mobile/collectionDescriptionSwipesheet'
-		),
-);
-
 const BelowFoldContent = dynamic(() =>
 	import(
 		/* webpackChunkName: "below-fold-content" */ 'Containers/common/entertainmentCollectionPage/components/belowFoldContent'
@@ -71,6 +64,15 @@ const CollectionReviewsSection = dynamic(() =>
 	import(
 		/* webpackChunkName: "collection-reviews-section" */ 'Containers/common/collectionsPage/components/reviewsSection/CollectionReviewsSection'
 	).then(mod => mod.CollectionReviewsSection),
+);
+const CollectionDescriptionSwipesheet = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "collection-description-swipesheet" */ 'Components/mobile/collectionDescriptionSwipesheet'
+		),
+	{
+		ssr: false,
+	},
 );
 
 const EntertainmentCollectionPage = (
@@ -267,13 +269,6 @@ const EntertainmentCollectionPage = (
 										<ChildCollectionSectionSkeleton
 											isMobile={!isDesktop}
 										/>
-									}
-									// Render the first section eagerly on mweb to improve LCP,
-									// since the first VerticalProductCard image is the LCP element.
-									target={
-										index === 0 && !isDesktop
-											? 'NONE'
-											: 'USER'
 									}
 								>
 									<ChildCollectionSection

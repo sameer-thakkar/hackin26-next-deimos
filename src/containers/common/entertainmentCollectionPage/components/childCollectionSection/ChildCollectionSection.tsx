@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
@@ -10,6 +10,7 @@ import {
 	type TSwiperRefActions,
 	type TSwiperSlideChangedCbProps,
 } from '@headout/espeon/components/common/CustomSwiper';
+import { EImageFetchPriority } from '@headout/espeon/components/common/Image';
 import { NavigationButtons } from '@headout/espeon/components/common/NavigationButtons';
 import { VerticalProductCard } from '@headout/espeon/components/VerticalProductCard';
 import { useSwiperArrows } from '@headout/espeon/hooks/useSwiperArrows';
@@ -125,6 +126,21 @@ export const ChildCollectionSection = ({
 		});
 	}, [isFirstView, title, rank]);
 
+	const pricingLabels = useMemo(() => {
+		return {
+			from: strings.FROM,
+			offPercentage: strings.HOHO.OFF_PERCENT,
+			cashbackText: strings.GET_CASHBACK,
+		};
+	}, [lang]);
+
+	const labels = useMemo(() => {
+		return {
+			NEW: strings.CMN_NEW,
+			OPENING_ON: strings.ENTERTAINMENT_COLLECTIONS.OPENING_ON,
+		};
+	}, [lang]);
+
 	if (hasError || isEmpty) return null;
 
 	const shouldShowNavigationButtons =
@@ -147,8 +163,8 @@ export const ChildCollectionSection = ({
 						disableLeftArrow={!showLeftArrow}
 						disableRightArrow={!showRightArrow}
 						size='large'
-						prevSlide={swiperRef.current?.prevSlide}
-						nextSlide={swiperRef.current?.nextSlide}
+						prevSlide={() => swiperRef.current?.prevSlide()}
+						nextSlide={() => swiperRef.current?.nextSlide()}
 					/>
 				</Conditional>
 			</Box>
@@ -165,23 +181,15 @@ export const ChildCollectionSection = ({
 							key={`verticalProductCard-${productCard.id}`}
 							product={productCard}
 							lang={lang}
-							pricingLabels={{
-								from: strings.FROM,
-								offPercentage: strings.HOHO.OFF_PERCENT,
-								cashbackText: strings.GET_CASHBACK,
-							}}
-							labels={{
-								NEW: strings.CMN_NEW,
-								OPENING_ON:
-									strings.ENTERTAINMENT_COLLECTIONS
-										.OPENING_ON,
-							}}
+							pricingLabels={pricingLabels}
+							labels={labels}
 							overrideStyles={{
 								root: verticalProductCardRootOverrideStyles,
 							}}
 							isMobile={isMobile}
 							currenciesMap={currenciesMap}
 							onClick={handleProductCardClick}
+							imagePriority={EImageFetchPriority.Low}
 						/>
 					))}
 				</Swiper>

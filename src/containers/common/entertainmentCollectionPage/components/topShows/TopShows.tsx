@@ -133,6 +133,21 @@ export const TopShows = ({
 
 	const styles = topShowsStylesRecipe();
 
+	const pricingLabels = useMemo(() => {
+		return {
+			from: strings.FROM,
+			offPercentage: strings.HOHO.OFF_PERCENT,
+			cashbackText: strings.GET_CASHBACK,
+			priceVariesByGroupSize: strings.PRICE_VARIES_BY_GROUP_SIZE,
+		};
+	}, [lang]);
+	const labels = useMemo(() => {
+		return {
+			NEW: strings.CMN_NEW,
+			OPENING_ON: strings.ENTERTAINMENT_COLLECTIONS.OPENING_ON,
+		};
+	}, [lang]);
+
 	return (
 		<Box className={styles.root} id={sectionId}>
 			<Text
@@ -152,23 +167,12 @@ export const TopShows = ({
 							imagePriority={
 								index === 0 && isMobile
 									? EImageFetchPriority.High
-									: EImageFetchPriority.Auto
+									: EImageFetchPriority.Low
 							}
-							pricingLabels={{
-								from: strings.FROM,
-								offPercentage: strings.HOHO.OFF_PERCENT,
-								cashbackText: strings.GET_CASHBACK,
-								priceVariesByGroupSize:
-									strings.PRICE_VARIES_BY_GROUP_SIZE,
-							}}
+							pricingLabels={pricingLabels}
 							isMobile={isMobile}
 							domId={`vertical-top-shows-productCard-${productCard.id}`}
-							labels={{
-								NEW: strings.CMN_NEW,
-								OPENING_ON:
-									strings.ENTERTAINMENT_COLLECTIONS
-										.OPENING_ON,
-							}}
+							labels={labels}
 							currenciesMap={currenciesMap}
 							overrideStyles={{
 								root: verticalProductCardRootOverrideStyles,
