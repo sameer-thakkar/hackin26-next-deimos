@@ -4,8 +4,10 @@ import ProductCard from 'Components/common/productCardComponent';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { getSearchSessionId } from 'Utils/searchSession';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_ENTITY_TYPE } from 'Constants/constants';
 
 type SearchProductProps = {
 	id: number;
@@ -33,6 +35,10 @@ const SearchProductCard = ({
 			eventName: ANALYTICS_EVENTS.SEARCH.RESULT_CLICKED,
 			Query: query,
 			[ANALYTICS_PROPERTIES.RESULT_TYPE]: resultType,
+			[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: getSearchSessionId(),
+			[ANALYTICS_PROPERTIES.ENTITY_TYPE]: ANALYTICS_ENTITY_TYPE.PRODUCT,
+			[ANALYTICS_PROPERTIES.ENTITY_ID]: id,
+			[ANALYTICS_PROPERTIES.RESULT_RANK]: cardIndex + 1,
 		});
 	};
 

@@ -4,11 +4,80 @@ import { useSelector } from 'react-redux';
 import { trackSearchSuggestionsViewed } from 'Utils/analytics';
 import fetchWrapper from 'Utils/fetchWrapper';
 import { debounce } from 'Utils/gen';
-import { getSuggestionsLoadTime } from 'Utils/searchUtils';
+import { generateSuggestionsRequestId } from 'Utils/searchSession';
+import {
+	getOrderedSearchGroups,
+	getSuggestionsLoadTime,
+} from 'Utils/searchUtils';
 import { getCurrentCity } from 'Utils/stateUtils';
 import { addQueryParamsToUrl } from 'Utils/urlUtils';
 
-import { SEARCH_DEBOUNCE_DELAY, SEARCH_LOCATION } from 'Constants/constants';
+import {
+	SEARCH_DEBOUNCE_DELAY,
+	SEARCH_ENTITY_TYPE,
+	SEARCH_LOCATION,
+} from 'Constants/constants';
+
+type SearchResultsByType = {
+	cityResults: Array<Object>;
+	productResults: Array<Object>;
+	collectionResults: Array<Object>;
+	categoryResults?: Array<Object>;
+	subcategoryResults?: Array<Object>;
+};
+
+/**
+ * Returns the list of entity types that have at least one result,
+ * used for the ENTITY_TYPES_SHOWN analytics property.
+ */
+const computeEntityTypesShown = ({
+	cityResults,
+	productResults,
+	collectionResults,
+	categoryResults = [],
+	subcategoryResults = [],
+}: SearchResultsByType): string[] => {
+	const types: string[] = [];
+	if (cityResults.length) types.push(SEARCH_ENTITY_TYPE.CITY);
+	if (productResults.length) types.push(SEARCH_ENTITY_TYPE.PRODUCT);
+	if (collectionResults.length) types.push(SEARCH_ENTITY_TYPE.COLLECTION);
+	if (categoryResults.length) types.push(SEARCH_ENTITY_TYPE.CATEGORY);
+	if (subcategoryResults.length) types.push(SEARCH_ENTITY_TYPE.SUBCATEGORY);
+	return types;
+};
+
+/**
+ * Computes the rank range (1-indexed positions) for each entity type
+ * in the combined search results ordering. Uses the same ordering logic
+ * as getCombinedSearchResults via getOrderedSearchGroups.
+ */
+const computeEntityRankRanges = ({
+	cityResults,
+	productResults,
+	collectionResults,
+	categoryResults = [],
+	subcategoryResults = [],
+	query,
+}: SearchResultsByType & { query: string }): Record<string, number[]> => {
+	const orderedGroups = getOrderedSearchGroups({
+		cityResults,
+		productResults,
+		collectionResults,
+		categoryResults,
+		subcategoryResults,
+		query,
+	});
+
+	const ranges: Record<string, number[]> = {};
+	let rank = 1;
+	for (const group of orderedGroups) {
+		if (group.items.length > 0) {
+			ranges[group.type] = group.items.map((_, i) => rank + i);
+			rank += group.items.length;
+		}
+	}
+	return ranges;
+};
 
 const useNativeSearch = (searchQuery: string, language = 'en') => {
 	const prevSearchQuery = useRef(searchQuery);
@@ -26,15 +95,26 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		topCollectionsSearchCodeResults,
 		setTopCollectionsSearchCodeResults,
 	] = useState<Array<Object>>([]);
+	const [topCategorySearchCodeResults, setTopCategorySearchCodeResults] =
+		useState<Array<Object>>([]);
+	const [
+		topSubCategorySearchCodeResults,
+		setTopSubCategorySearchCodeResults,
+	] = useState<Array<Object>>([]);
 	const [experimentationInfo, setExperimentationInfo] = useState<
 		IExperimentationInfo | undefined
 	>(undefined);
+	const [suggestionsRequestId, setSuggestionsRequestId] = useState<
+		string | null
+	>(null);
 	const currentCity = useSelector(state => getCurrentCity(state));
 
 	const clearSearchResults = () => {
 		setTopCitySearchCodeResults([]);
 		setTopProductSearchCodeResults([]);
 		setTopCollectionsSearchCodeResults([]);
+		setTopCategorySearchCodeResults([]);
+		setTopSubCategorySearchCodeResults([]);
 		setExperimentationInfo(undefined);
 	};
 
@@ -55,6 +135,9 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 			language: language.toLowerCase(),
 			...(currentCity?.cityCode && { city: currentCity?.cityCode }),
 		});
+
+		const requestId = generateSuggestionsRequestId();
+		setSuggestionsRequestId(requestId);
 
 		fetchWrapper(url)
 			.then(res => res.json())
@@ -83,6 +166,20 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 					);
 					if (productResults)
 						setTopProductSearchCodeResults(productResults.values);
+
+					const categoryResults = results.find(
+						({ type }: { type: string }) => type === 'CATEGORY',
+					);
+					if (categoryResults)
+						setTopCategorySearchCodeResults(categoryResults.values);
+
+					const subcategoryResults = results.find(
+						({ type }: { type: string }) => type === 'SUBCATEGORY',
+					);
+					if (subcategoryResults)
+						setTopSubCategorySearchCodeResults(
+							subcategoryResults.values,
+						);
 				}
 			})
 			.catch(() => {
@@ -115,6 +212,18 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 
 	useEffect(() => {
 		if (!isFetchingResults && searchQuery && shouldTrack) {
+			const resultsByType = {
+				cityResults: topCitySearchCodeResults,
+				productResults: topProductSearchCodeResults,
+				collectionResults: topCollectionsSearchCodeResults,
+				categoryResults: topCategorySearchCodeResults,
+				subcategoryResults: topSubCategorySearchCodeResults,
+			};
+			const entityTypesShown = computeEntityTypesShown(resultsByType);
+			const entityRankRanges = computeEntityRankRanges({
+				...resultsByType,
+				query: searchQuery,
+			});
 			trackSearchSuggestionsViewed({
 				searchLocation: SEARCH_LOCATION.TOP,
 				query: searchQuery,
@@ -122,7 +231,13 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 				cityResultsLength: topCitySearchCodeResults.length,
 				productResultsLength: topProductSearchCodeResults.length,
 				collectionResultsLength: topCollectionsSearchCodeResults.length,
+				categoryResultsLength: topCategorySearchCodeResults.length,
+				subcategoryResultsLength:
+					topSubCategorySearchCodeResults.length,
 				experimentationInfo,
+				suggestionsRequestId: suggestionsRequestId || '',
+				entityTypesShown,
+				entityRankRanges,
 			});
 			setShouldTrack(false);
 		}
@@ -134,7 +249,10 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		topCitySearchCodeResults.length,
 		topCollectionsSearchCodeResults.length,
 		topProductSearchCodeResults.length,
+		topCategorySearchCodeResults.length,
+		topSubCategorySearchCodeResults.length,
 		experimentationInfo,
+		suggestionsRequestId,
 	]);
 
 	return {
@@ -143,6 +261,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
 		experimentationInfo,
+		suggestionsRequestId,
 	};
 };
 

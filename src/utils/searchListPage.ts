@@ -3,10 +3,11 @@ import Router from 'next/router';
 import { fetchCityByCode } from 'Thunks/city';
 import { fetchSearchResults } from 'Thunks/search';
 
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import { trackEvent } from './analytics';
 import PlatformUtils from './platformUtils';
+import { getSearchSessionId } from './searchSession';
 import {
 	getCitiesMap,
 	getFetchingStatusFromSearchResults,
@@ -97,6 +98,14 @@ const sendAnalyticsSearchEvents = (
 		NUMBER_OF_CITY_COLLECTIONS: cityBasedCollections.length,
 		NUMBER_OF_WORLDWIDE_EXPERIENCES: worldWideExperiences.length,
 		NUMBER_OF_WORLDWIDE_COLLECTIONS: worldWideCollections.length,
+		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: getSearchSessionId(),
+		[ANALYTICS_PROPERTIES.PAGE_CITY_CODE]: cityCode || null,
+		[ANALYTICS_PROPERTIES.SUGGESTIONS]: JSON.stringify([
+			...cityBasedExperiences,
+			...cityBasedCollections,
+			...worldWideExperiences,
+			...worldWideCollections,
+		]),
 	});
 };
 

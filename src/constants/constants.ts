@@ -217,7 +217,10 @@ export const COLLECTION_TYPE = {
 	ENTERTAINMENT: 'Entertainment',
 };
 
-export const CATEGORY_TYPE = {
+export const ANALYTICS_ENTITY_TYPE = {
+	CITY: 'city',
+	PRODUCT: 'product',
+	COLLECTION: 'collection',
 	CATEGORY: 'Category',
 	SUB_CATEGORY: 'Sub-Category',
 };
@@ -2329,6 +2332,8 @@ export const SEARCH_ENTITY_TYPE = {
 	CITY: 'city',
 	PRODUCT: 'product',
 	COLLECTION: 'collections',
+	CATEGORY: 'category',
+	SUBCATEGORY: 'subcategory',
 };
 
 const SEARCH_INDEX_SETTINGS = {

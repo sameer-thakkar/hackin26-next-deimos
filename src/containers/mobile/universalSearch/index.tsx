@@ -29,6 +29,7 @@ import {
 import { getDetailedCollectionData } from 'Utils/categoryUtils';
 import { getCollectionLimit } from 'Utils/collectionsUtils';
 import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
+import { endSearchSession } from 'Utils/searchSession';
 import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
 import {
 	getActiveModal,
@@ -106,6 +107,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
 		experimentationInfo,
+		suggestionsRequestId,
 	} = useSearchResults(universalInputValue, lang);
 
 	const { closeByCities } = useFetchCloseByCities({
@@ -138,10 +140,12 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		searchType,
 		rank,
 		resultTitle,
+		entityId,
 	}: {
 		rank?: number | null;
 		searchType: string;
 		resultTitle?: string | null;
+		entityId?: string | number | null;
 	}) => {
 		handleSearchResultsClick({
 			searchType,
@@ -150,6 +154,8 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 			searchLocation: SEARCH_LOCATION.TOP,
 			query: universalInputValue,
 			experimentationInfo,
+			suggestionEntityId: entityId,
+			suggestionsRequestId,
 		});
 		onClose();
 	};
@@ -197,6 +203,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 
 	const onBackIconClick = () => {
 		onClose();
+		endSearchSession();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SEARCH.SEARCH_BACK_TAPPED,
 		});

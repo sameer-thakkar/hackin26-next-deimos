@@ -66,7 +66,7 @@ import {
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
-	CATEGORY_TYPE,
+	ANALYTICS_ENTITY_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
@@ -396,8 +396,8 @@ const GlobalCategoryPageElements = ({
 			pageType: PAGE_TYPE.CATEGORY,
 			'Entity Type':
 				FILTER_VIEW_PAGE_TYPE.CATEGORY === pageType
-					? CATEGORY_TYPE.CATEGORY
-					: CATEGORY_TYPE.SUB_CATEGORY,
+					? ANALYTICS_ENTITY_TYPE.CATEGORY
+					: ANALYTICS_ENTITY_TYPE.SUB_CATEGORY,
 			'Category Id': categoryId,
 			...(countryCode && {
 				[ANALYTICS_PROPERTIES.COUNTRY_CODE]: countryCode,

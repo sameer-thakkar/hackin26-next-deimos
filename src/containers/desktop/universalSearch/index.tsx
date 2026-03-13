@@ -24,6 +24,7 @@ import {
 } from 'Utils/analytics';
 import { scrollElementToBelowHeader } from 'Utils/gen';
 import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
+import { endSearchSession } from 'Utils/searchSession';
 import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
 import {
 	getCurrentCity,
@@ -97,6 +98,7 @@ const UniversalSearch = ({
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
 		experimentationInfo,
+		suggestionsRequestId,
 	} = useSearchResults(universalInputValue, lang);
 
 	const { closeByCities } = useFetchCloseByCities({
@@ -174,11 +176,13 @@ const UniversalSearch = ({
 			initialState = RECENTLY_SEARCHED;
 		}
 
-		handleSearchBarDropdownEvent({
-			searchLocation,
-			initialState,
-			placement: searchLocation,
-		});
+		if (!isUniversalSearchInputFocused) {
+			handleSearchBarDropdownEvent({
+				searchLocation,
+				initialState,
+				placement: searchLocation,
+			});
+		}
 		setIsUniversalSearchInputFocused(true);
 		if (!recentCitySearches?.length) setShouldFetchClosebyCities(true);
 		onSearchFocus();
@@ -201,10 +205,12 @@ const UniversalSearch = ({
 		searchType,
 		rank,
 		resultTitle,
+		entityId,
 	}: {
 		rank?: number | null;
 		searchType: string;
 		resultTitle?: string | null;
+		entityId?: string | number | null;
 	}) => {
 		handleSearchResultsClick({
 			searchType,
@@ -213,6 +219,8 @@ const UniversalSearch = ({
 			searchLocation,
 			query: universalInputValue,
 			experimentationInfo,
+			suggestionEntityId: entityId,
+			suggestionsRequestId,
 		});
 		onSearchFocusOut();
 	};
@@ -271,6 +279,7 @@ const UniversalSearch = ({
 			}
 		} else if (key === 'Escape' || key === 'Tab') {
 			onSearchFocusOut();
+			endSearchSession();
 		} else {
 			handleSearchFocus();
 		}
@@ -344,7 +353,12 @@ const UniversalSearch = ({
 			ref={containerRef}
 		>
 			<Conditional if={isUniversalSearchInputFocused}>
-				<ModalOverlay onClick={onSearchFocusOut} />
+				<ModalOverlay
+					onClick={() => {
+						onSearchFocusOut();
+						endSearchSession();
+					}}
+				/>
 			</Conditional>
 			<StyledUniversalSearchWrapper
 				$isSearchFocused={isUniversalSearchInputFocused}

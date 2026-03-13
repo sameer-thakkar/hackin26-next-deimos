@@ -52,7 +52,7 @@ import {
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
-	CATEGORY_TYPE,
+	ANALYTICS_ENTITY_TYPE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
@@ -154,7 +154,8 @@ const CitySubCategoryPage = ({
 	const sendPageViewEvent = () => {
 		trackPageView({
 			pageType: PAGE_TYPE.CATEGORY,
-			[ANALYTICS_PROPERTIES.ENTITY_TYPE]: CATEGORY_TYPE.SUB_CATEGORY,
+			[ANALYTICS_PROPERTIES.ENTITY_TYPE]:
+				ANALYTICS_ENTITY_TYPE.SUB_CATEGORY,
 		});
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.PAGE_TYPE,

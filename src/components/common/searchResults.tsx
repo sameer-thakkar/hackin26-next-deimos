@@ -56,11 +56,12 @@ const SearchResultsElements = ({
 	handleResultsClick: any;
 	lang?: string;
 }) => {
-	const onSearchItemClick = ({ rank, searchType }: any) => {
+	const onSearchItemClick = ({ rank, searchType, entityId }: any) => {
 		handleResultsClick({
 			rank,
 			searchType,
 			resultTitle: title,
+			entityId,
 		});
 	};
 
@@ -183,6 +184,7 @@ const SearchResultsElements = ({
 								displayName={displayName}
 								name={name}
 								rank={index + 1}
+								entityId={id || cityCode}
 								onSearchItemClick={onSearchItemClick}
 								countExperiences={experiencesCount}
 							/>

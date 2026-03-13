@@ -35,6 +35,7 @@ import {
 } from 'Constants/constants';
 
 import { sendException } from './coralogix/log';
+import { getSearchSessionId, startSearchSession } from './searchSession';
 
 export type TDlValue = string | number | boolean | null | undefined;
 type TDlProperty = Record<string, TDlValue>;
@@ -622,34 +623,57 @@ export const checkIsMicroband = (mbName?: string) =>
 
 export const trackSearchSuggestionsViewed = ({
 	searchLocation,
+	categoryResultsLength,
+	subcategoryResultsLength,
 	query,
 	cityResultsLength,
 	productResultsLength,
 	collectionResultsLength,
 	loadTime,
 	experimentationInfo,
+	suggestionsRequestId,
+	entityTypesShown,
+	entityRankRanges,
 }: {
 	searchLocation: string;
+	categoryResultsLength: number;
+	subcategoryResultsLength: number;
 	query: string;
 	cityResultsLength: number;
 	productResultsLength: number;
 	collectionResultsLength: number;
 	loadTime: number;
 	experimentationInfo?: IExperimentationInfo;
+	suggestionsRequestId: string;
+	entityTypesShown: string[];
+	entityRankRanges: Record<string, number[]>;
 }) => {
 	const numOfSuggestions =
-		cityResultsLength + productResultsLength + collectionResultsLength;
+		cityResultsLength +
+		productResultsLength +
+		collectionResultsLength +
+		categoryResultsLength +
+		subcategoryResultsLength;
 	trackEvent({
 		eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTIONS_VIEWED,
 		Placement: searchLocation,
 		[ANALYTICS_PROPERTIES.NUMBER_OF_SUGGESTIONS]: numOfSuggestions,
 		Query: query,
 		[ANALYTICS_PROPERTIES.NUMBER_OF_CITY_SUGGESTIONS]: cityResultsLength,
+		[ANALYTICS_PROPERTIES.NUMBER_OF_CATEGORY_SUGGESTIONS]:
+			categoryResultsLength,
+		[ANALYTICS_PROPERTIES.NUMBER_OF_SUBCATEGORY_SUGGESTIONS]:
+			subcategoryResultsLength,
 		[ANALYTICS_PROPERTIES.NUMBER_OF_EXPERIENCE_SUGGESTIONS]:
 			productResultsLength,
 		[ANALYTICS_PROPERTIES.NUMBER_OF_COLLECTION_SUGGESTIONS]:
 			collectionResultsLength,
 		[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
+		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: getSearchSessionId(),
+		[ANALYTICS_PROPERTIES.SUGGESTIONS_REQUEST_ID]: suggestionsRequestId,
+		[ANALYTICS_PROPERTIES.ENTITY_TYPES_SHOWN]: entityTypesShown,
+		[ANALYTICS_PROPERTIES.ENTITY_RANK_RANGES]:
+			JSON.stringify(entityRankRanges),
 		...(experimentationInfo?.abTestId !== undefined && {
 			[ANALYTICS_PROPERTIES.AB_TEST_ID]: experimentationInfo.abTestId,
 		}),
@@ -671,6 +695,8 @@ export const handleSearchResultsClick = ({
 	query,
 	searchLocation,
 	experimentationInfo,
+	suggestionEntityId = null,
+	suggestionsRequestId = null,
 }: {
 	rank?: number | null;
 	searchType: string;
@@ -678,6 +704,8 @@ export const handleSearchResultsClick = ({
 	query: string;
 	searchLocation: string;
 	experimentationInfo?: IExperimentationInfo;
+	suggestionEntityId?: string | number | null;
+	suggestionsRequestId?: string | null;
 }) => {
 	let suggestionType = searchType;
 
@@ -687,6 +715,12 @@ export const handleSearchResultsClick = ({
 			break;
 		case SEARCH_ENTITY_TYPE.COLLECTION:
 			suggestionType = ANALYTICS_PROPERTIES.COLLECTION;
+			break;
+		case SEARCH_ENTITY_TYPE.CATEGORY:
+			suggestionType = ANALYTICS_PROPERTIES.CATEGORY;
+			break;
+		case SEARCH_ENTITY_TYPE.SUBCATEGORY:
+			suggestionType = ANALYTICS_PROPERTIES.SUBCATEGORY;
 			break;
 		case SEARCH_ENTITY_TYPE.PRODUCT:
 			suggestionType = ANALYTICS_PROPERTIES.EXPERIENCE;
@@ -703,6 +737,9 @@ export const handleSearchResultsClick = ({
 		[ANALYTICS_PROPERTIES.SUGGESTION_STATE]:
 			resultTitle || ANALYTICS_PROPERTIES.USER_QUERY,
 		[ANALYTICS_PROPERTIES.PLACEMENT]: searchLocation,
+		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: getSearchSessionId(),
+		[ANALYTICS_PROPERTIES.SUGGESTIONS_REQUEST_ID]: suggestionsRequestId,
+		[ANALYTICS_PROPERTIES.SUGGESTION_ENTITY_ID]: suggestionEntityId,
 		...(experimentationInfo?.abTestId !== undefined && {
 			[ANALYTICS_PROPERTIES.AB_TEST_ID]: experimentationInfo.abTestId,
 		}),
@@ -725,6 +762,7 @@ export const handleSearchBarDropdownEvent = ({
 		eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
 		[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
 		...(placement && { [ANALYTICS_PROPERTIES.PLACEMENT]: placement }),
+		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: startSearchSession(),
 	});
 };
 

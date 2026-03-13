@@ -90,6 +90,7 @@ const SearchItem = ({
 	searchType,
 	imageUrl,
 	rank,
+	entityId,
 	onSearchItemClick,
 	countExperiences,
 }: any) => {
@@ -113,7 +114,9 @@ const SearchItem = ({
 		<Link href={pageLinkHref} passHref legacyBehavior>
 			<SearchResultLinks
 				className={resultLinkClassNames}
-				onClick={() => onSearchItemClick({ rank, searchType })}
+				onClick={() =>
+					onSearchItemClick({ rank, searchType, entityId })
+				}
 				title={resultName}
 			>
 				<SearchItemImage
