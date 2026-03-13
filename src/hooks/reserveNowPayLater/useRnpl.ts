@@ -11,13 +11,13 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
+import { formatPrice } from 'Utils/currencyUtils';
 import {
 	countNoOfDaysFromToday,
 	formatTimeSuffix,
 	getHumanReadableDate,
 	getHumanReadableTime,
 } from 'Utils/dateUtils';
-import { formatPrice } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCancellationPolicyString,

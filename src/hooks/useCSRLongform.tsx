@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 
 import type { TLanguages } from '@headout/espeon/constants/localisation';
 
+import { scheduleIdleTask } from 'Utils/deferUtils';
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
@@ -11,7 +12,11 @@ type PayloadResponse = Awaited<
 	Promise<ReturnType<typeof getPayloadLongFormContent>>
 >;
 
-const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
+const useCSRLongform = (
+	currentLFCUID: any,
+	serverLFC: any,
+	deferToIdle: boolean = false,
+) => {
 	const { query } = useRouter();
 	const [lfcContent, setLfcContent] = useState<PayloadResponse>(
 		serverLFC ?? {},
@@ -26,12 +31,21 @@ const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 		)
 			return;
 
-		getPayloadLongFormContent({
-			uid: currentLFCUID,
-			draft: !!payloadPreview,
-			lang: lang as TLanguages,
-		}).then(setLfcContent);
-	}, [lang, currentLFCUID, payloadPreview]);
+		const fetchPayload = () => {
+			getPayloadLongFormContent({
+				uid: currentLFCUID,
+				draft: !!payloadPreview,
+				lang: lang as TLanguages,
+			}).then(setLfcContent);
+		};
+
+		if (deferToIdle) {
+			const cancel = scheduleIdleTask(fetchPayload);
+			return cancel;
+		}
+
+		fetchPayload();
+	}, [lang, currentLFCUID, payloadPreview, deferToIdle, serverLFC]);
 
 	const { payloadData } = lfcContent;
 

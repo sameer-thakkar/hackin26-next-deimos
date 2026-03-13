@@ -16,4 +16,9 @@ export const reviewsStoreActions: TStateCreator<
 		set(state => {
 			state.reviews[review.id] = review;
 		}),
+
+	setReviewsDataLoaded: (key: string, loaded: boolean) =>
+		set(state => {
+			state.reviewsDataLoaded[key] = loaded;
+		}),
 });

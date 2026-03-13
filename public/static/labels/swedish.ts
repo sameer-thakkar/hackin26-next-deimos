@@ -1011,6 +1011,8 @@ export const SV = {
 				'Vi har gjort jobbet! Välj helt enkelt de bästa {0}-upplevelserna bland hundratals alternativ.',
 			RATINGS_LABEL: 'Över {0} resenärer älskar detta',
 			RATINGS_DESCRIPTION: 'Läs våra senaste recensioner',
+			AUTHORISED_LABEL:
+				'Headout är en auktoriserad och betrodd partner till resmålet.',
 			OVERVIEW_LABEL: 'Besökarens guide',
 			OVERVIEW_DESCRIPTION: 'Absoluta höjdpunkter och viktig information',
 		},
@@ -1429,6 +1431,8 @@ export const SV = {
 			DE: 'Tyska',
 			PT: 'Portugisiska',
 			NL: 'Holländska',
+			RU: 'Ryska',
+			PL: 'Polska',
 		},
 	},
 	COMBO_UPSELL: {
@@ -1697,7 +1701,7 @@ export const SV = {
 	TIMINGS: 'Tider',
 	AMENITIES: 'Bekvämligheter',
 	ACCESSIBILITY: 'Tillgänglighet',
-	RESCTRICTED_ITEMS: 'Föremål som omfattas av restriktioner',
+	RESTRICTED_ITEMS: 'Föremål som omfattas av restriktioner',
 	DRESS_CODE: 'Klädkod',
 	NEAREST_BUS_STOP: 'Närmsta busshållplats',
 	NEAREST_METRO_STATION: 'Närmsta tunnelbanestation',

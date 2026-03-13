@@ -10,7 +10,7 @@ import {
 	getBookingPriceBreakup,
 	getPricesBreakupBySeatId,
 } from 'Utils/breakupUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getTour } from 'Utils/pricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 

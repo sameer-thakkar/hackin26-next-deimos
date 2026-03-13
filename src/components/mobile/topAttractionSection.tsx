@@ -16,7 +16,7 @@ import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 import { ChevronRight } from 'Assets/svg/productCard';
 
 import { trackEvent } from 'Utils/analytics';
-import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
+import { getAllPlacesToVisitURL } from 'Utils/categoryUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCollectionCardIdsByCategoryId,

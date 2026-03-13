@@ -3,6 +3,7 @@ import type { TSubCategory } from 'Zustand/entityTypes/subcategory';
 
 export type TCategoryListState = {
 	categoryList: TCategoryList;
+	categoryListDataLoaded: Record<string, boolean>;
 };
 
 export type TCategoryListActions = {
@@ -13,9 +14,16 @@ export type TCategoryListActions = {
 			subCategories: TSubCategory[];
 		})[],
 	) => void;
+	setCategoryListDataLoaded: (key: string, loaded: boolean) => void;
 };
 
-export type TCategoryListSlice = TCategoryListState & TCategoryListActions;
+export type TCategoryListSliceLoaders = {
+	loadCategoriesByCity: (cityCode: string, language: string) => Promise<void>;
+};
+
+export type TCategoryListSlice = TCategoryListState &
+	TCategoryListActions &
+	TCategoryListSliceLoaders;
 
 export type TCategoryList = {
 	[key: string]: string[];

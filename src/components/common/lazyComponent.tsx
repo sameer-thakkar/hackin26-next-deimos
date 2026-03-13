@@ -1,4 +1,4 @@
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 import React, { useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
@@ -22,6 +22,7 @@ const LazyComponent = ({
 	children,
 	target = 'USER',
 	placeHolderHeight = DEFAULT_PLACEHOLDER_HEIGHT,
+	loader,
 	id,
 	className,
 }: PropsWithChildren<{
@@ -38,6 +39,7 @@ const LazyComponent = ({
 	 **/
 	target?: 'BOT' | 'USER' | 'BOTH' | 'NONE';
 	placeHolderHeight?: string;
+	loader?: ReactElement;
 	id?: string;
 	className?: string;
 }>) => {
@@ -46,12 +48,8 @@ const LazyComponent = ({
 		ref: lazyElementRef,
 		disconnectAfterOneIntersection: true,
 	});
-	const { isBot, overrideLazyLoad } = useSelector(state => {
-		return {
-			isBot: checkIfBot(state),
-			overrideLazyLoad: getLazyloadOverrideStatus(state),
-		};
-	});
+	const isBot = useSelector(checkIfBot);
+	const overrideLazyLoad = useSelector(getLazyloadOverrideStatus);
 
 	const shouldRender = useMemo(() => {
 		switch (true as boolean) {
@@ -75,20 +73,20 @@ const LazyComponent = ({
 		<Box id={id} className={className}>
 			<Conditional if={shouldRender}>{children}</Conditional>
 			<Conditional if={!shouldRender}>
-				<PlaceHolder
-					style={{
-						minHeight:
-							placeHolderHeight || DEFAULT_PLACEHOLDER_HEIGHT,
-					}}
-					ref={lazyElementRef}
-				/>
+				{loader ? (
+					<div ref={lazyElementRef}>{loader}</div>
+				) : (
+					<PlaceHolder
+						style={{
+							minHeight:
+								placeHolderHeight || DEFAULT_PLACEHOLDER_HEIGHT,
+						}}
+						ref={lazyElementRef}
+					/>
+				)}
 			</Conditional>
 		</Box>
 	);
 };
 
 export default LazyComponent;
-
-const WrapInLazyComponent = (children: any) => {
-	return <LazyComponent>{children}</LazyComponent>;
-};

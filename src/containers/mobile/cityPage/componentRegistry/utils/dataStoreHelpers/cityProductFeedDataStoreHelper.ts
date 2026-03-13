@@ -1,3 +1,4 @@
+import { generateCityBlogKey } from 'Zustand/slices/blogs';
 import type { TStoreState } from 'Zustand/type';
 
 import { getProductFeedSortKey } from 'Utils/productUtils';
@@ -25,7 +26,8 @@ export const CityProductFeedDataStoreHelper = {
 		addProductList(paramKey, items);
 		const { result: blogsResult } = blogs;
 		const { blogs: blogsItems } = blogsResult;
-		addBlogs(currentCityCode, blogsItems);
+		const blogListKey = generateCityBlogKey(currentCityCode);
+		addBlogs(blogListKey, blogsItems);
 		const { result: reviewsResult } = reviews;
 		const { reviews: reviewList } = reviewsResult;
 		const { items: reviewItems } = reviewList;

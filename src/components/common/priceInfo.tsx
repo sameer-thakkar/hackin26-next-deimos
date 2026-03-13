@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
 import { strings } from 'Constants/strings';

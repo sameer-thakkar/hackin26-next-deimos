@@ -1,0 +1,1 @@
+export { NearbyCitiesSectionSkeleton } from './NearbyCitiesSectionSkeleton';

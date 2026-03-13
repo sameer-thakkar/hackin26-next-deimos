@@ -63,8 +63,8 @@ import { trackEvent } from 'Utils/analytics';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import { getSelectedInventory, getTrailingText } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
-import { formatPrice } from 'Utils/gen';
 import { isWhitelabel } from 'Utils/hostUtils';
 import {
 	getBooking,

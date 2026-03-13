@@ -1,4 +1,4 @@
-import { COLLECTION_STORE_KEYS } from 'Zustand/slices/collectionListByCity';
+import { COLLECTION_STORE_KEYS } from 'Zustand/slices/collectionList';
 import type { TStoreState } from 'Zustand/type';
 
 import { getProductListParamKey } from 'Containers/mobile/cityPage/utils';
@@ -16,9 +16,9 @@ export const TopAttractionsDataStoreHelper = {
 		const { result } = collectionData;
 		const { collectionCards } = result;
 		const { items } = collectionCards;
-		const { addProductList, addCollectionListByCity, cityCode, lang } =
+		const { addProductList, addCollectionList, cityCode, lang } =
 			props ?? {};
-		addCollectionListByCity(
+		addCollectionList(
 			COLLECTION_STORE_KEYS.CITY_TOP_COLLECTIONS,
 			cityCode,
 			items,
@@ -58,9 +58,9 @@ export const TopAttractionsDataStoreHelper = {
 		};
 	},
 	zStoreLoadedDataPropsSelector: (state: TStoreState) => {
-		const { addCollectionListByCity, addProductList } = state;
+		const { addCollectionList, addProductList } = state;
 		return {
-			addCollectionListByCity,
+			addCollectionList,
 			addProductList,
 		};
 	},

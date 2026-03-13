@@ -11,4 +11,10 @@ export const productStoreActions: TStateCreator<
 		set(state => {
 			state.products[product.id] = product;
 		}),
+	addProducts: (products: TProduct[]) =>
+		set(state => {
+			products.forEach(product => {
+				state.products[product.id] = product;
+			});
+		}),
 });

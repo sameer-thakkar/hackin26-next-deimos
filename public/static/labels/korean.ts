@@ -993,6 +993,8 @@ export const KO = {
 				'수백 개의 체험 중에서 최고의 {0} 체험만을 엄선하여 쉽게 선택할 수 있도록 노력했습니다.',
 			RATINGS_LABEL: '{0}+ 여행자들이 좋아하는 기능',
 			RATINGS_DESCRIPTION: '고객 의견 보기',
+			AUTHORISED_LABEL:
+				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_LABEL: '방문자 가이드',
 			OVERVIEW_DESCRIPTION: '꼭 봐야 할 하이라이트 & 주요 정보',
 		},
@@ -1406,6 +1408,8 @@ export const KO = {
 			DE: '독일어',
 			PT: '포르투갈어',
 			NL: '네덜란드어',
+			RU: '러시아어',
+			PL: '폴란드어',
 		},
 	},
 	COMBO_UPSELL: {
@@ -1690,7 +1694,7 @@ export const KO = {
 	TIMINGS: '타이밍',
 	AMENITIES: '편의 시설',
 	ACCESSIBILITY: '접근성',
-	RESCTRICTED_ITEMS: '제한 품목',
+	RESTRICTED_ITEMS: '제한 품목',
 	DRESS_CODE: '복장 규정',
 	NEAREST_BUS_STOP: '가장 가까운 버스 정류장요',
 	NEAREST_METRO_STATION: '가장 가까운 지하철역',

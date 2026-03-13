@@ -1007,6 +1007,8 @@ export const NO = {
 				'Vi har tatt grovarbeidet. Finn bare de beste {0} opplevelsene av flere hundre, slik at det blir lett for deg å velge.',
 			RATINGS_LABEL: '{0}+ reisende elsker dette',
 			RATINGS_DESCRIPTION: 'Les de nyligste anmeldelsene',
+			AUTHORISED_LABEL:
+				'Headout er en autorisert og betrodd partner av dette stedet.',
 			OVERVIEW_LABEL: 'Besøksguide',
 			OVERVIEW_DESCRIPTION: 'Høydepunkter og viktig informasjon',
 		},
@@ -1423,6 +1425,8 @@ export const NO = {
 			DE: 'Tysk',
 			PT: 'Portugisisk',
 			NL: 'Nederlandsk',
+			RU: 'Russisk',
+			PL: 'Polsk',
 		},
 	},
 	COMBO_UPSELL: {
@@ -1694,7 +1698,7 @@ export const NO = {
 	TIMINGS: 'Tidspunkter',
 	AMENITIES: 'Fasiliteter',
 	ACCESSIBILITY: 'Tilgjengelighet',
-	RESCTRICTED_ITEMS: 'Forbudte og begrensede gjenstander',
+	RESTRICTED_ITEMS: 'Forbudte og begrensede gjenstander',
 	DRESS_CODE: 'Kleskode',
 	NEAREST_BUS_STOP: 'Nærmeste busstopp',
 	NEAREST_METRO_STATION: 'Nærmeste undergrunnsstasjon',

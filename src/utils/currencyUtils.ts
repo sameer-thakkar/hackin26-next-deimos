@@ -299,3 +299,34 @@ function getCurrencySymbol(
 const getCurrencyLocalSymbolByCode = (state: any, currencyCode: string) => {
 	return state?.currencies?.currenciesMap?.[currencyCode]?.localSymbol;
 };
+
+export const formatPrice = (
+	price: number | null | undefined,
+	currency: ICurrency,
+) => {
+	const lang = Router?.router?.query?.lang || 'en';
+
+	if (isValidPrice(price)) {
+		return getLocalisedPrice(price as number, currency, lang as string);
+	}
+	return '';
+};
+
+export const convertibleFormatPrice = (user: any) => {
+	const {
+		walletCredits,
+		walletCurrency,
+		baseCurrency,
+		walletToBaseCurrencyConversionRate,
+	} = user;
+	const { code } = walletCurrency;
+	const { code: baseCurrencyCode } = baseCurrency;
+
+	if (walletCredits > 0 && code !== baseCurrencyCode) {
+		return formatPrice(
+			walletCredits * walletToBaseCurrencyConversionRate,
+			baseCurrency,
+		);
+	}
+	return formatPrice(walletCredits, walletCurrency);
+};

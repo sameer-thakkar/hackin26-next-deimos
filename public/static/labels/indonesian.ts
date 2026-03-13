@@ -894,6 +894,10 @@ export const ID = {
 			LESS_INCLUSIONS: 'Inklusi Lebih Buruk',
 			NEXT_AVAILABLE: 'Tersedia Berikutnya',
 		},
+		HEADER: {
+			AUTHORISED_LABEL:
+				'Headout is an authorized and trusted partner of this venue.',
+		},
 	},
 
 	TOP_ATTRACTION: {

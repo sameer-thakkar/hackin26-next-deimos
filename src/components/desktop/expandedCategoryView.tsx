@@ -13,10 +13,10 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
-import { getCategoryUrlAsPath } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import { getCityIdByCityCode } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { getUrlSlugByLang } from 'Utils/urlUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { SECTION_CONSTRUCTOR_PREFIX } from 'Constants/constants';
@@ -81,7 +81,7 @@ const ExpandedCategoryViewElements = ({
 	if (!section || productIds.length === 0) {
 		return null;
 	}
-	const categoryUrlAsPath = getCategoryUrlAsPath({
+	const categoryUrlAsPath = getUrlSlugByLang({
 		urlSlugs,
 		lang,
 	});

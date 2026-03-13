@@ -1015,6 +1015,8 @@ export const TR = {
 				'Zor kısmı biz hallettik - Yüzlercesi arasından en iyi {0} deneyimleri burada; daha kolay seçim yapıp daha çok gezme fırsatı.',
 			RATINGS_LABEL: '{0}+ gezginin favorisi',
 			RATINGS_DESCRIPTION: 'Güncel değerlendirmeleri inceleyin',
+			AUTHORISED_LABEL:
+				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_LABEL: 'Ziyaretçi rehberi',
 			OVERVIEW_DESCRIPTION:
 				'Mutlaka görmeniz gerekenler ve önemli bilgiler',
@@ -1433,6 +1435,8 @@ export const TR = {
 			DE: 'Almanca',
 			PT: 'Portekizce',
 			NL: 'Flemenkçe',
+			RU: 'Rusça',
+			PL: 'Lehçe',
 		},
 	},
 	COMBO_UPSELL: {
@@ -1705,7 +1709,7 @@ export const TR = {
 	TIMINGS: 'Saatler',
 	AMENITIES: 'Hizmetler',
 	ACCESSIBILITY: 'Erişilebilirlik',
-	RESCTRICTED_ITEMS: 'Yasaklı Eşyalar',
+	RESTRICTED_ITEMS: 'Yasaklı Eşyalar',
 	DRESS_CODE: 'Kıyafet kuralları',
 	NEAREST_BUS_STOP: 'En yakın Otobüs durağı',
 	NEAREST_METRO_STATION: 'En yakın Metro istasyonu',

@@ -1,0 +1,185 @@
+import { useMemo, useRef } from 'react';
+import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+import { shallow } from 'zustand/shallow';
+import { useZStore } from 'Zustand/ZustandProvider';
+
+import { Box, Button, Icon, Link } from '@headout/eevee';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
+import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
+import { NavigationButtons } from '@headout/espeon/components/common/NavigationButtons';
+import { PageSection } from '@headout/espeon/components/common/PageSection';
+import {
+	EGridSpacing,
+	SliceNearbyThingsToDoSection,
+} from '@headout/espeon/components/SliceNearbyThingsToDoSection';
+import { useSwiperArrows } from '@headout/espeon/hooks/useSwiperArrows';
+import ChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
+
+import {
+	nearbyCitiesSectionPlaceholderStyle,
+	pageSectionHeadingRightElementStyles,
+	pageSectionOverrideStyles,
+} from 'Containers/common/collectionsPage/components/nearbyCitiesSection/styles';
+
+import { useFetchQuery } from 'Hooks/useFetchQuery';
+import { trackSectionViews } from 'Utils/analytics';
+import { getCurrentLanguageCode, isBot } from 'Utils/stateUtils';
+
+import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
+import { CITIES_SITEMAP_PATH } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import type { TNearbyCitiesSectionProps } from './types';
+
+export const NearbyCitiesSection = ({
+	cityCode,
+	heading,
+	isMobile = false,
+}: TNearbyCitiesSectionProps) => {
+	const router = useRouter();
+	const swiperRef = useRef<TSwiperRefActions>(null);
+	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
+	const lang = useSelector(getCurrentLanguageCode);
+	const isBotRequest = useSelector(isBot);
+	const nearbyCityCodes = useZStore(
+		state => state.nearByCities?.[cityCode],
+		shallow,
+	);
+
+	const nearbyCities = useZStore(
+		state =>
+			nearbyCityCodes?.map(code => state.cities[code]).filter(Boolean) ??
+			[],
+		shallow,
+	);
+
+	// Get dataLoaded flag from store
+	const dataLoaded = useZStore(
+		state => state.nearByCitiesDataLoaded[cityCode] ?? false,
+	);
+
+	const loadNearByCitiesByCity = useZStore(
+		state => state.loadNearByCitiesByCity,
+	);
+
+	const { loading, error } = useFetchQuery(
+		[cityCode, lang],
+		() =>
+			loadNearByCitiesByCity({
+				cityCode,
+				language: lang,
+				limit: 10,
+			}),
+		{ enabled: !isBotRequest && !dataLoaded },
+	);
+
+	const rightSectionStyles = pageSectionHeadingRightElementStyles();
+
+	const trackNearbyCitiesView = useMemo(() => {
+		return trackSectionViews(
+			ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+			COLLECTION_PAGE.NEARBY_CITIES,
+		);
+	}, []);
+
+	const items = useMemo(
+		() =>
+			nearbyCities.map(city => ({
+				id: city.cityCode,
+				title: strings.formatString(
+					strings.THINGS_TO_DO_IN_CITY,
+					city.name,
+				),
+				subtitle: city.country.displayName,
+				imageUrl: city.imageURL,
+				href: city.urlSlugs[lang],
+			})),
+		[nearbyCities, lang],
+	);
+
+	const PageSectionHeadingRightElement = useMemo(() => {
+		const handlePrevSlide = () => {
+			swiperRef.current?.prevSlide();
+		};
+		const handleNextSlide = () => {
+			swiperRef.current?.nextSlide();
+		};
+
+		const handleSeeAllClick = () => {
+			router.push(
+				lang ? `/${lang}${CITIES_SITEMAP_PATH}` : CITIES_SITEMAP_PATH,
+			);
+		};
+
+		return (
+			<Box className={rightSectionStyles.root}>
+				<Conditional if={!isMobile}>
+					<>
+						<Link
+							as={'anchor'}
+							target='_blank'
+							href={
+								lang
+									? `/${lang}${CITIES_SITEMAP_PATH}`
+									: CITIES_SITEMAP_PATH
+							}
+							text={strings.CMN_SEE_ALL}
+						/>
+						<NavigationButtons
+							disableLeftArrow={!showLeftArrow}
+							disableRightArrow={!showRightArrow}
+							prevSlide={handlePrevSlide}
+							nextSlide={handleNextSlide}
+							size='large'
+						/>
+					</>
+				</Conditional>
+				<Conditional if={isMobile}>
+					<Button
+						as='anchor'
+						variant='primary'
+						btnType='transparent'
+						size='small'
+						primaryText={strings.CMN_SEE_ALL}
+						icon={<Icon svg={ChevronRight} />}
+						iconPosition='trailing'
+						onClick={handleSeeAllClick}
+					/>
+				</Conditional>
+			</Box>
+		);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isMobile, lang, router, showLeftArrow, showRightArrow]);
+
+	if (loading || !dataLoaded) {
+		return <Box className={nearbyCitiesSectionPlaceholderStyle} />;
+	}
+
+	if (error || !nearbyCities?.length) {
+		return null;
+	}
+
+	return (
+		<PageSection
+			title={heading}
+			trackingContext={{
+				onSectionViewed: trackNearbyCitiesView,
+			}}
+			data-qa-marker='qaid-nearby-cities-section'
+			data-qa-marker-title='qaid-heading-2'
+			overrideStyles={pageSectionOverrideStyles}
+			headingRightElement={PageSectionHeadingRightElement}
+		>
+			<SliceNearbyThingsToDoSection
+				items={items}
+				isDesktop={!isMobile}
+				gridSpacing={
+					isMobile ? EGridSpacing.Small : EGridSpacing.Medium
+				}
+				swiperRef={swiperRef}
+				onSlideChanged={onSlideChanged}
+			/>
+		</PageSection>
+	);
+};

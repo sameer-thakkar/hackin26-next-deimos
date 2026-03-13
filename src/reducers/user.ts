@@ -3,7 +3,7 @@ import {
 	sendVariableToDataLayer,
 	trackUserLogout,
 } from 'Utils/analytics';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 
 import { ActionTypes } from 'Actions/actions';
 

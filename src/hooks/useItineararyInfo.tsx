@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import { getPeopleDisplayDescription } from 'Utils/bookingUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getCurrenciesMap } from 'Utils/stateUtils';
 
 import { getAllPaxTypes } from 'Reducers/paxStore';

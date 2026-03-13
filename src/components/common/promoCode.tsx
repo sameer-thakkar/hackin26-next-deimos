@@ -26,7 +26,7 @@ import {
 	getDiscount,
 } from 'Utils/breakupUtils';
 import { isAffiliate } from 'Utils/conciergeUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { read } from 'Utils/localStorageUtils';
 import {
 	getAppliedPromoCode,

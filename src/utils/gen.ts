@@ -1,26 +1,13 @@
-// eslint-disable-next-line import/no-named-as-default
-import Router from 'next/router';
-
-import { format, getDateMonth, localDateToJsDate } from 'Utils/dateUtils';
-
 import {
 	BANNER_IMAGE_SIZE,
 	BANNER_PLATFORM,
 	BLOGS_SUPPORTED_LANG,
 	COUNTRY_CODES,
-	LANGS_WITH_COMMA_IN_PRICE,
 	PAGE_TYPE,
 	PRODUCT_BANNER_SIZE,
-	STORE_ENTITY_TYPE,
-	STORE_JS_VERSION,
 	UNIT_ABBREVIATIONS,
 } from 'Constants/constants';
-import type { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
-
-import { getLocalisedPrice, isValidPrice } from './currencyUtils';
-import { clear, read, write } from './localStorageUtils';
-import { replaceDotByComma, stripUnnecessaryDecimals } from './stringUtils';
 
 export const truncateWithEllipsis = ({ text = '', limit = 54 }) => {
 	if (text?.length < limit) {
@@ -47,75 +34,8 @@ export const getProfileText = (ageFrom: any, ageTo: any) => {
 	return strings.CP_ANY_AGE;
 };
 
-export const formatPrice = (
-	price: number | null | undefined,
-	currency: ICurrency,
-) => {
-	const lang = Router?.router?.query?.lang || 'en';
-
-	if (isValidPrice(price)) {
-		return getLocalisedPrice(price as number, currency, lang as string);
-	}
-	return '';
-};
-
-export const convertibleFormatPrice = (user: any) => {
-	const {
-		walletCredits,
-		walletCurrency,
-		baseCurrency,
-		walletToBaseCurrencyConversionRate,
-	} = user;
-	const { code } = walletCurrency;
-	const { code: baseCurrencyCode } = baseCurrency;
-
-	if (walletCredits > 0 && code !== baseCurrencyCode) {
-		return formatPrice(
-			walletCredits * walletToBaseCurrencyConversionRate,
-			baseCurrency,
-		);
-	}
-	return formatPrice(walletCredits, walletCurrency);
-};
-
 export const floorPrice = (price: any) => {
 	return Math.floor(parseFloat(price));
-};
-
-const formatPriceValue = (
-	price: any,
-	currency: any,
-	truncate = false,
-	truncateAfter = 3,
-	lang: any,
-) => {
-	const { precision } = currency;
-	const priceAsString = toFixedWithPrecision(
-		parseFloat(price),
-		precision || 2,
-	);
-
-	const replaceDotByCommaInPrice = LANGS_WITH_COMMA_IN_PRICE.includes(lang);
-
-	if (truncate) {
-		const truncatedPrice = truncateNumber(
-			// @ts-expect-error TS(2345): Argument of type 'number' is not assignable to par... Remove this comment to see the full error message
-			parseFloat(priceAsString),
-			truncateAfter,
-		);
-		return replaceDotByCommaInPrice
-			? replaceDotByComma(truncatedPrice)
-			: truncatedPrice;
-	}
-
-	const priceWithUnNecessaryDecimalsStripped = stripUnnecessaryDecimals(
-		// @ts-expect-error TS(2345): Argument of type 'number' is not assignable to par... Remove this comment to see the full error message
-		parseFloat(priceAsString).toFixed(precision).toLocaleString(),
-	);
-
-	return replaceDotByCommaInPrice
-		? replaceDotByComma(priceWithUnNecessaryDecimalsStripped)
-		: priceWithUnNecessaryDecimalsStripped;
 };
 
 export const truncateNumber = (num = 0, truncateAfter = 3) => {
@@ -148,21 +68,6 @@ export const convertToMillions = (count: number | string): number => {
 	return numCount / 1_000_000;
 };
 
-/* @deprecated */
-const clone = (obj: any) => {
-	return obj;
-};
-
-const sanitizeStore = () => {
-	const storejsVersionInBrowser = read(`${STORE_ENTITY_TYPE.STORE_VERSION}`);
-	if (storejsVersionInBrowser) {
-		if (storejsVersionInBrowser !== STORE_JS_VERSION) {
-			clear();
-		}
-	}
-	write(`${STORE_ENTITY_TYPE.STORE_VERSION}`, STORE_JS_VERSION);
-};
-
 const isObject = (item: any) => {
 	return item && typeof item === 'object' && !Array.isArray(item);
 };
@@ -187,30 +92,12 @@ export const getSanitizedCityName = (cityName: any) => {
 	return cityName.toUpperCase().replace(/-/g, '_');
 };
 
-const selectTextInNode = (node: any) => {
-	if ((document as any).selection) {
-		const range = (document.body as any).createTextRange();
-		range.moveToElementText(node);
-		range.select();
-	} else if (window.getSelection) {
-		const range = document.createRange();
-		range.selectNodeContents(node);
-		// @ts-expect-error TS(2531): Object is possibly 'null'.
-		window.getSelection().removeAllRanges();
-		// @ts-expect-error TS(2531): Object is possibly 'null'.
-		window.getSelection().addRange(range);
-	}
-};
-
-const htmlToString = (html: any) => {
-	if (!html) return html;
-	const str = html.replace(/<\/?[^>]+(>|$)/g, ' ');
-	return str.replace(/"/g, '“');
-};
-
 export const jsonEquals = (a: any, b: any) => {
 	return JSON.stringify(a) === JSON.stringify(b);
 };
+
+export const checkTimerBannerStrip = () =>
+	!!document?.querySelector('.timer-banner');
 
 export const hashCode = (input: any) => {
 	let hash = 0;
@@ -230,65 +117,6 @@ export const hashCode = (input: any) => {
 export const combineUnique = (oldItems: string[] = [], newItems: string[]) =>
 	Array.from(new Set([...oldItems, ...newItems]));
 
-/**
- * @param start integer
- * @param end integer
- * @returns array of numbers from minOf(start, end) to maxOf(start, end)(exclusive)
- */
-const range = (start: any, end: any) => {
-	let s = start;
-	let e = end;
-	if (e < s) {
-		s = end;
-		e = start;
-	}
-
-	return new Array(e - s).fill(0).map((_, i) => i + s);
-};
-
-export const checkTimerBannerStrip = () =>
-	!!document?.querySelector('.timer-banner');
-
-const isEven = (n: any) => {
-	return n === 0 || !!(n && !(n % 2));
-};
-
-const getFirstOccurringDate = (datesArray: any) => {
-	if (datesArray?.length === 0) return null;
-	let closestDateIndex = 0;
-	let closestDate = Infinity;
-	datesArray.forEach((date: any, i: any) => {
-		// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
-		const dateObj = Date.now(date);
-		if (dateObj < closestDate) {
-			closestDate = dateObj;
-			closestDateIndex = i;
-		}
-	});
-	return format(
-		localDateToJsDate(datesArray[closestDateIndex]),
-		'mmmm d, yyyy',
-	);
-};
-
-const ifIntersectionBetweenArraysExists = (a: any, b: any) => {
-	// @ts-expect-error TS(2802): Type 'Set<unknown>' can only be iterated through w... Remove this comment to see the full error message
-	return [...new Set(a)].filter(x => new Set(b)?.[x]).length > 0;
-};
-
-const removeSubArrayFromArray = (a: any, b: any) => {
-	// @ts-expect-error TS(2802): Type 'Set<unknown>' can only be iterated through w... Remove this comment to see the full error message
-	return Array.from(new Set([...new Set(a)].filter(x => !new Set(b)?.[x])));
-};
-
-const makeTwoDigit = (number: any) => `0${number}`.slice(-2);
-
-const assignPositiveValuedPropertyToObject = (
-	object: any,
-	value: any,
-	key: any,
-) => (value ? { ...object, [key]: value } : object);
-
 export const getNodeFromClassName = (className: any) => {
 	if (document) {
 		return document.querySelector(`.${className}`);
@@ -299,16 +127,6 @@ export const getNodeFromClassName = (className: any) => {
 export const getHeightForContainerInPixels = (node: any) =>
 	node && node.getBoundingClientRect()
 		? node.getBoundingClientRect().height
-		: 0;
-
-const getWidthForContainerInPixels = (node: any) =>
-	node && node.getBoundingClientRect()
-		? node.getBoundingClientRect().width
-		: 0;
-
-const getLeftForContainerInPixels = (node: any) =>
-	node && node.getBoundingClientRect()
-		? node.getBoundingClientRect().left
 		: 0;
 
 export const takeOutKeys = (obj: any) => Object.keys(obj)?.sort();
@@ -360,23 +178,6 @@ export const filterPredicateFactory = () => {
 		searchResultsByQuery[query] = filteredList;
 		return filteredList;
 	};
-};
-
-const getAppMetaTags = () => {
-	const tags = [
-		'<meta name="twitter:card" content="app" />',
-		'<meta name="twitter:site" content="@headout" />',
-		'<meta name="twitter:description" content="Headout Inc. is an on-demand mobile concierge service that helps travelers and natives to discover and book tours, local experiences and various other activities on the go." />',
-		'<meta name="twitter:app:id:iphone" content="899327000" />',
-		'<meta name="twitter:app:id:ipad" content="899327000" />',
-		'<meta name="twitter:app:id:googleplay" content="com.tourlandish.chronos" />',
-	];
-	return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
-};
-
-const getMobileHeaderHeight = () => {
-	const headerNode = document.querySelector('.mobile-header');
-	return (headerNode as any).offsetHeight;
 };
 
 // @ts-expect-error TS(7006): Parameter 'className' implicitly has an 'any' type... Remove this comment to see the full error message
@@ -452,50 +253,8 @@ export const throttle = (func: any, delay: any) => {
 	};
 };
 
-const throttleAdv = (
-	func: any,
-	wait: any,
-	option = { leading: true, trailing: true },
-) => {
-	if (!option.leading && !option.trailing) return () => null;
-	let waiting = false;
-	// @ts-expect-error TS(7034): Variable 'lastArgs' implicitly has type 'any' in s... Remove this comment to see the full error message
-	let lastArgs;
-	// @ts-expect-error TS(7034): Variable 'timeoutId' implicitly has type 'any' in ... Remove this comment to see the full error message
-	let timeoutId = null;
-	const timeoutFn = (context: any) => {
-		timeoutId = setTimeout(() => {
-			// @ts-expect-error TS(7005): Variable 'lastArgs' implicitly has an 'any' type.
-			if (option.trailing && lastArgs) {
-				func.apply(context, lastArgs);
-				lastArgs = null;
-				// @ts-expect-error TS(7005): Variable 'timeoutId' implicitly has an 'any' type.
-				if (timeoutId) timeoutId = null;
-				timeoutFn(context);
-			} else {
-				waiting = false;
-			}
-		}, wait);
-	};
-
-	return function () {
-		if (!waiting) {
-			waiting = true;
-			// @ts-expect-error TS(2683): 'this' implicitly has type 'any' because it does n... Remove this comment to see the full error message
-			if (option.leading) func.apply(this, arguments);
-			// @ts-expect-error TS(2683): 'this' implicitly has type 'any' because it does n... Remove this comment to see the full error message
-			timeoutFn(this);
-		} else {
-			// @ts-expect-error TS(2802): Type 'IArguments' can only be iterated through whe... Remove this comment to see the full error message
-			lastArgs = [...arguments];
-		}
-	};
-};
-
 export const isWhatsAppUser = (userCountryCode: any) =>
 	userCountryCode !== COUNTRY_CODES.US.ISO2;
-
-const isErrorStatusCode = (statusCode: any) => /[45][\d]{2}/.test(statusCode);
 
 export const checkIfErrorPage = (pageType: any) =>
 	[PAGE_TYPE.ERROR, PAGE_TYPE.NOT_FOUND].includes(pageType);
@@ -530,6 +289,7 @@ export const scrollElementToBelowHeader = (
 
 export const isBlogSupportedLang = (currentLanguage: any) =>
 	BLOGS_SUPPORTED_LANG.some(lang => lang === currentLanguage);
+
 export const requestInterval = (fn: any, delay: any) => {
 	let stop = false;
 	let requestAnimFrame = (() => {
@@ -640,16 +400,6 @@ export const getAccordionIndex = ({
 	);
 };
 
-const stopEventPropagation = (
-	event: React.MouseEvent<HTMLDivElement>,
-	action: (...args: any) => void,
-) => {
-	event.preventDefault();
-	event.stopPropagation();
-	event.nativeEvent.stopImmediatePropagation();
-	action();
-};
-
 export const onEnterKeyPress = (
 	e: React.KeyboardEvent,
 	callbackFunction: Function,
@@ -658,36 +408,11 @@ export const onEnterKeyPress = (
 	if (e.key === 'Enter') callbackFunction(...args);
 };
 
-const onEnterAndSpaceKeyPress = (
-	e: React.KeyboardEvent,
-	callbackFunction: Function,
-	...args: any[]
-) => {
-	if (e.key === 'Enter') callbackFunction(...args);
-	else if (e.key === ' ' || e.code === 'Space') {
-		callbackFunction(...args);
-	}
-};
-
 export const createSanitisedIdentifer = (str: string) =>
 	str?.toUpperCase()?.replace(/ /g, '_')?.replace(/-/g, '_');
 
 export const generateFilterKey = (...ids: Array<string | number>) =>
 	ids.join('-');
-
-function getRandomNumberBetween(from: number, to: number): number {
-	if (from > to) {
-		[from, to] = [to, from];
-	}
-	const result = Math.random() * (to - from) + from;
-
-	// Check if either of the input values is decimal
-	// and round the result to 1 decimal place if true
-	if (!Number.isInteger(from) || !Number.isInteger(to)) {
-		return Math.round(result * 10) / 10;
-	}
-	return result;
-}
 
 export const checkIsCorrectNumType = (
 	value: any,
@@ -733,11 +458,6 @@ export const partialObjectEquals = <
 	});
 };
 
-const buildDateListEntry = (date: string, label: string | null = null) => ({
-	label: label || getDateMonth(date),
-	value: date,
-});
-
 export function isElementInViewport(
 	el: HTMLElement,
 	offsetTop = 0,
@@ -751,24 +471,6 @@ export function isElementInViewport(
 			(window.innerHeight - offsetBottom ||
 				document.documentElement.clientHeight - offsetBottom)
 	);
-}
-
-function isFirstElementNested(markdown: string): boolean {
-	const lines: string[] = markdown.split('\n');
-	const nonEmptyLines: string[] = lines.filter(
-		(line: string) => line.trim() !== '',
-	);
-	if (nonEmptyLines.length === 0) return false;
-
-	const firstLineIndentation: number = nonEmptyLines[0].search(/\S|$/);
-
-	return nonEmptyLines.slice(1).some((line: string) => {
-		if (line.trim().startsWith('-') || line.trim().startsWith('*')) {
-			const currentLineIndentation: number = line.search(/\S|$/);
-			return currentLineIndentation > firstLineIndentation;
-		}
-		return false;
-	});
 }
 
 export function parseMarkdownToList(markdown: string): string[] {
@@ -813,6 +515,7 @@ export function parseMarkdownToList(markdown: string): string[] {
 
 	return flattenList(result);
 }
+
 export const checkIframeEmbedValid = (headers: any, origin: any) => {
 	const xFrameOptions = headers.get('x-frame-options');
 	const contentSecurityPolicy = headers.get('content-security-policy');
@@ -859,36 +562,4 @@ export const checkIframeEmbedValid = (headers: any, origin: any) => {
 	}
 
 	return true;
-};
-
-/**
- * Converts a pixel value to rem units based on a base font size of 16.
- *
- * @param {number} pixelValue - The value in pixels to be converted.
- * @returns {number} - The value in rem units.
- */
-const convertPixelToRem = (pixelValue: number) => {
-	const baseFontSize = 16;
-	return pixelValue / baseFontSize;
-};
-
-export const generateUniqueClassName = (str: string) => {
-	const className = str
-		.replace(/[^a-zA-Z0-9-_ ]/g, '') // Remove special characters except for _ and -
-		.replace(/\s+/g, '-') // Replace spaces with hyphens
-		.trim();
-	return `class-${className}`;
-};
-
-const getNestedValue = (obj: Record<string, unknown>, path: string) => {
-	return path
-		.split('.')
-		.reduce((current: Record<string, unknown> | unknown, key) => {
-			return current &&
-				typeof current === 'object' &&
-				current !== null &&
-				key in current
-				? (current as Record<string, unknown>)[key]
-				: undefined;
-		}, obj);
 };

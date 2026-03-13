@@ -1,36 +1,38 @@
 import { sva } from '@headout/pixie/css';
 
 export const collectionsPageRecipe = sva({
-	slots: ['floatingActionButtonContainer', 'floatingActionButton'],
+	slots: [
+		'root',
+		'revampedCardSection',
+		'breadCrumbWrapper',
+		'belowFoldWrapper',
+	],
 	base: {
-		floatingActionButtonContainer: {
-			width: '100vw',
+		root: {
 			display: 'flex',
-			justifyContent: 'center',
-			position: 'fixed',
-			left: 0,
-			zIndex: 3,
-			bottom: 0,
-			transition:
-				'transform 0.2s cubic-bezier(0, 0, 0.3, 1), bottom 0.2s cubic-bezier(0.7, 0, 0, 1)',
+			flex: 1,
+			flexDirection: 'column',
+			justifyContent: 'flex-start',
+			overflowX: 'hidden',
 		},
-		floatingActionButton: {
-			width: 'auto',
-			boxShadow:
-				'0px -2px 2px 0px rgba(255, 255, 255, 0.20) inset, 0px 2px 12px -2px rgba(0, 0, 0, 0.20)',
+		revampedCardSection: {
+			paddingTop: 'space.32',
+			paddingBottom: '[0]',
+			paddingX: 'space.16',
+			display: 'flex',
+			flexDirection: 'column',
+			gap: 'space.24',
 		},
-	},
-	variants: {
-		showFloatingActionButton: {
-			true: {
-				floatingActionButtonContainer: {
-					transform: 'translateY(-5rem)',
-				},
-			},
-			false: {
-				floatingActionButtonContainer: {
-					transform: 'translateY(10rem)',
-				},
+		breadCrumbWrapper: {
+			marginY: 'space.32',
+			paddingInline: 'space.24',
+		},
+		belowFoldWrapper: {
+			display: 'flex',
+			flexDirection: 'column',
+			gap: '[2.25rem]',
+			'& > *:empty': {
+				display: 'none',
 			},
 		},
 	},

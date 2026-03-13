@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { shallow } from 'zustand/shallow';
-import { COLLECTION_STORE_KEYS } from 'Zustand/slices/collectionListByCity';
+import { COLLECTION_STORE_KEYS } from 'Zustand/slices/collectionList';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
@@ -47,7 +47,7 @@ const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 	const cityCode = useSelector(getCurrentCityCode);
 	const lang = useSelector(getCurrentLanguageCode);
 	const collectionIds = useZStore(state => {
-		return state.collectionListByCity[
+		return state.collectionList[
 			COLLECTION_STORE_KEYS.CITY_TOP_COLLECTIONS
 		]?.[cityCode];
 	});

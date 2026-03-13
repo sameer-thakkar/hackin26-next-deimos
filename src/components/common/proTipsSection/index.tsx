@@ -51,7 +51,7 @@ const NavigationButtons = dynamic(
 const PopUpSlide = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "PopUpSlide" */ 'Components/mobile/popUpSlide'
+			/* webpackChunkName: "popUpSlide" */ 'Components/mobile/popUpSlide'
 		),
 );
 

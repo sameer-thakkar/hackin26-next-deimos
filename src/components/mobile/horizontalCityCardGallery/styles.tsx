@@ -1,8 +1,8 @@
 import { css } from '@headout/pixie/css';
 
 export const pageSectionContentStyles = css.raw({
-	'@media (max-width: 768px)': {
-		margin: 0,
+	_mobile: {
+		margin: '0 0 0 token(spacing.space.16)',
 	},
 });
 

@@ -1236,9 +1236,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			OUT_OF: '#{0} out of {1} in {2}',
 			DESCRIPTION:
 				'We’ve done the hard work - Find only the best {0} experiences from hundreds of them so you can choose easily.',
-			RATINGS_LABEL: '{0}+ travellers love this',
-			RATINGS_DESCRIPTION: 'Read our recent reviews',
+			RATINGS_LABEL: '{0}+ travellers from around the world love this',
+			RATINGS_DESCRIPTION: 'See what they have to say',
 			OVERVIEW_LABEL: "Visitor's guide",
+			AUTHORISED_LABEL:
+				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_DESCRIPTION: 'Must-see highlights & key info',
 		},
 	},
@@ -1728,6 +1730,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			DE: 'German',
 			PT: 'Portuguese',
 			NL: 'Dutch',
+			RU: 'Russian',
+			PL: 'Polish',
 		},
 	},
 
@@ -2052,7 +2056,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TIMINGS: 'Timings',
 	AMENITIES: 'Amenities',
 	ACCESSIBILITY: 'Accessibility',
-	RESCTRICTED_ITEMS: 'Restricted items',
+	RESTRICTED_ITEMS: 'Restricted items',
 	DRESS_CODE: 'Dress code',
 	NEAREST_BUS_STOP: 'Nearest Bus stop',
 	NEAREST_METRO_STATION: 'Nearest Metro station',

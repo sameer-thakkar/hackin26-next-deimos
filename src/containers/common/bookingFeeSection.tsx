@@ -13,7 +13,8 @@ import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 import { ChevronDownSvg } from 'Assets/svg/productPage';
 
 import { getBookingPriceBreakupList } from 'Utils/breakupUtils';
-import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
+import { truncateWithEllipsis } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getBreakup, getPricing, getProduct } from 'Utils/stateUtils';
 

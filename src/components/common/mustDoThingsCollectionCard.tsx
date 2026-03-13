@@ -21,7 +21,7 @@ import { ChevronRight, ChevronRightCitiesPage } from 'Assets/svg/feedPage';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrenciesMap } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';

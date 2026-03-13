@@ -1,8 +1,14 @@
-import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
+import type { TSectionMetadata } from 'Services/collections/fetchCollectionSectionsMetadata';
 
 export type TChildCollectionSectionProps = {
-	sectionData: SectionTabInfo;
+	collectionId: string;
+	sectionMetadata: TSectionMetadata;
 	isMobile?: boolean;
 	lang: string;
 	rank: number;
+};
+
+export type TChildCollectionSectionSkeletonProps = {
+	isMobile?: boolean;
+	showTitle?: boolean;
 };

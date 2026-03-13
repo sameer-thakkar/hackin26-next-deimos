@@ -17,4 +17,21 @@ export const collectionStoreActions: TStateCreator<
 				state.collections[collection.id] = collection;
 			});
 		}),
+	setCollectionProductCardsRatingsLabelVisibility: ({
+		collectionId,
+		showLabel,
+	}: {
+		collectionId: string;
+		showLabel: boolean;
+	}) =>
+		set(state => {
+			if (state.collections[collectionId]) {
+				state.collections[collectionId].showProductCardsRatingsLabel =
+					showLabel;
+			}
+		}),
+	setCollectionDataLoaded: (collectionId: string, loaded: boolean) =>
+		set(state => {
+			state.collectionDataLoaded[collectionId] = loaded;
+		}),
 });

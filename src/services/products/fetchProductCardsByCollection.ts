@@ -1,8 +1,11 @@
+import type { TMediaResourceType } from 'Zustand/entityTypes/product';
+
 import fetch from 'Utils/fetchWrapper';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import {
 	AUTOMATED_PRODUCT_RANKING_VERSION,
+	QUERY_PARAM,
 	SORT_MODE_KEY,
 } from 'Constants/constants';
 
@@ -13,6 +16,8 @@ type TParams = {
 	limit?: string | number;
 	offset?: string | number;
 	collectionId?: string;
+	secondaryCityCode?: string;
+	mediaResourceType?: TMediaResourceType;
 };
 
 export const fetchProductCardsByCollection = async ({
@@ -22,6 +27,8 @@ export const fetchProductCardsByCollection = async ({
 	limit,
 	offset = 0,
 	sortType = SORT_MODE_KEY.POPULARITY,
+	secondaryCityCode,
+	mediaResourceType,
 }: TParams) => {
 	const urlBase = `${getApiCDNBaseUrlV2(
 		{},
@@ -30,8 +37,12 @@ export const fetchProductCardsByCollection = async ({
 		language: lang,
 		offset,
 		limit,
-		'sort-type': sortType,
-		'src-version': AUTOMATED_PRODUCT_RANKING_VERSION,
+		[QUERY_PARAM.SORT_TYPE]: sortType,
+		[QUERY_PARAM.SRC_VERSION]: AUTOMATED_PRODUCT_RANKING_VERSION,
+		...(secondaryCityCode && { 'secondary-city': secondaryCityCode }),
+		...(mediaResourceType && {
+			[QUERY_PARAM.MEDIA_RESOURCE_TYPE]: mediaResourceType,
+		}),
 	})!}${currencyParam}`;
 
 	return fetch(url).then(response => response.json());

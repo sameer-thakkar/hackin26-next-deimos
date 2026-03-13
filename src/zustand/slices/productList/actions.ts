@@ -22,4 +22,8 @@ export const productListStoreActions: TStateCreator<
 			state.productList[key] = existingProductIds;
 		});
 	},
+	setProductListDataLoaded: (key: string, loaded: boolean) =>
+		set(state => {
+			state.productListDataLoaded[key] = loaded;
+		}),
 });

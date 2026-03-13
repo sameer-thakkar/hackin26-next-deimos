@@ -4,45 +4,31 @@ import styled from 'styled-components';
 import { sva } from '@headout/pixie/css';
 
 export const collectionsPageRecipe = sva({
-	slots: ['floatingActionButtonContainer', 'floatingActionButton'],
+	slots: ['root', 'breadCrumbWrapper', 'belowFoldWrapper'],
 	base: {
-		floatingActionButtonContainer: {
-			width: '100vw',
+		root: {
 			display: 'flex',
-			justifyContent: 'center',
-			position: 'fixed',
-			left: 0,
-			zIndex: 3,
-			bottom: 0,
-			transition:
-				'transform 0.2s cubic-bezier(0, 0, 0.3, 1), bottom 0.2s cubic-bezier(0.7, 0, 0, 1)',
+			flex: 1,
+			flexDirection: 'column',
+			justifyContent: 'flex-start',
+			marginBottom: 'space.48',
+			position: 'relative',
 		},
-		floatingActionButton: {
-			width: 'auto',
-			boxShadow:
-				'0px -2px 2px 0px rgba(255, 255, 255, 0.20) inset, 0px 2px 12px -2px rgba(0, 0, 0, 0.20)',
+		breadCrumbWrapper: {
+			maxWidth: '[75rem]',
+			marginX: 'auto',
+			marginTop: 'space.48',
+			marginBottom: '0',
+		},
+		belowFoldWrapper: {
+			display: 'flex',
+			flexDirection: 'column',
+			gap: 'space.48',
+			'& > *:empty': {
+				display: 'none',
+			},
 		},
 	},
-	compoundVariants: [
-		{
-			isDesktop: true,
-			showFloatingActionButton: true,
-			css: {
-				floatingActionButtonContainer: {
-					transform: 'translateY(-2rem)',
-				},
-			},
-		},
-		{
-			isDesktop: true,
-			showFloatingActionButton: false,
-			css: {
-				floatingActionButtonContainer: {
-					bottom: '-space.48',
-				},
-			},
-		},
-	],
 });
 
 /* Styled Components */

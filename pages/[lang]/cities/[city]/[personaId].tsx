@@ -44,7 +44,7 @@ import { strings } from 'Constants/strings';
 const ReviewSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "ReviewSection" */ 'Components/common/reviewSection'
+			/* webpackChunkName: "reviewSection" */ 'Components/common/reviewSection'
 		),
 );
 const HorizontalCityCardList = dynamic(

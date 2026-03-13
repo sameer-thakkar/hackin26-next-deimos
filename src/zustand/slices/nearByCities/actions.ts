@@ -13,11 +13,15 @@ export const nearByCitiesStoreActions: TStateCreator<
 			}
 			const existingCities = state.nearByCities[cityCode] || [];
 			cities.forEach(city => {
+				state.cities[city.cityCode] = city;
 				if (!existingCities.includes(city.cityCode)) {
-					state.cities[city.cityCode] = city;
 					existingCities.push(city.cityCode);
 				}
 			});
 			state.nearByCities[cityCode] = existingCities;
+		}),
+	setNearByCitiesDataLoaded: (cityCode: string, loaded: boolean) =>
+		set(state => {
+			state.nearByCitiesDataLoaded[cityCode] = loaded;
 		}),
 });

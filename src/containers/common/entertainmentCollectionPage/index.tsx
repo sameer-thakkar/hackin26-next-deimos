@@ -1,75 +1,57 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { connect, useSelector } from 'react-redux';
+import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import { getSectionMetadataByName } from 'Zustand/slices/collectionSectionsMetadata/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
-import ChildCollectionSection from 'Containers/common/entertainmentCollectionPage/components/childCollectionSection';
-import TopShows from 'Containers/common/entertainmentCollectionPage/components/topShows';
+import { Box } from '@headout/eevee';
+
+import { MastheadSection } from 'Containers/common/collectionsPage/components/mastheadSection';
+import { getBreadcrumbsForCollection } from 'Containers/common/collectionsPage/utils';
+import { ChildCollectionSectionSkeleton } from 'Containers/common/entertainmentCollectionPage/components/childCollectionSection/ChildCollectionSectionSkeleton';
+import { SectionsTabCarousel } from 'Containers/common/entertainmentCollectionPage/components/sectionsTabCarousel';
 
 import Conditional from 'Components/common/conditional';
-import CuratedCollectionHeader from 'Components/common/curatedCollectionHeader';
-import type { TCuratedCollectionHeaderProps } from 'Components/common/curatedCollectionHeader/types';
 import LazyComponent from 'Components/common/lazyComponent';
-import ReviewSection from 'Components/common/reviewSection';
-// Static imports to prevent flickering in first fold
-import DesktopSectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
-import MobileSectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';
 
-import useOnScreen from 'Hooks/useOnScreen';
 import { usePopupTracking } from 'Hooks/usePopupTracking';
-import { trackPageView, trackSectionViews } from 'Utils/analytics';
+import { trackPageView } from 'Utils/analytics';
 import { getSectionContainerId } from 'Utils/cityUtils';
-import { mapStateToProps } from 'Utils/entertainmentCollectionUtils';
+import { scheduleIdleTask } from 'Utils/deferUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import {
-	getCollectionCitiesRanking,
-	getCollectionReviews,
-	getCurrentCity,
-} from 'Utils/stateUtils';
+import { getCurrentCity } from 'Utils/stateUtils';
 
-import type { TCollectionSection } from 'ReduxTypes/collection';
+import { setLazyOverride } from 'Thunks/app';
 
-import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	COLLECTION_TYPE,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
-import { SCROLL_OFFSET } from './constants';
+import {
+	ENTERTAINMENT_BELOW_FOLD_CONTENT_WRAPPER_ID,
+	ENTERTAINMENT_COLLECTION_PAGE_FIRST_FOLD_SECTIONS_COUNT,
+	ENTERTAINMENT_COLLECTION_TOP_SHOWS_SECTION_NAME,
+	SCROLL_OFFSET,
+} from './constants';
 import { entertainmentCollectionPageRecipe } from './styles';
 import type { TEntertainmentCollectionPageProps } from './types';
-import { parseCarouselSection } from './utils';
 
-const CollectionBelowFoldSectionsDesktop = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "collection-below-fold-sections-desktop" */ 'Components/desktop/collectionBelowFoldSectionsDesktop'
-		),
+const TopShows = dynamic(() =>
+	import(
+		/* webpackChunkName: "collection-top-shows" */ 'Containers/common/entertainmentCollectionPage/components/topShows'
+	).then(mod => mod.TopShows),
 );
-const CollectionReviewsModal = dynamic(
+const ChildCollectionSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "collection-reviews-modal" */ 'Components/desktop/collectionReviewsModal'
-		),
+			/* webpackChunkName: "collection-child-collection-section" */ 'Containers/common/entertainmentCollectionPage/components/childCollectionSection'
+		).then(mod => mod.ChildCollectionSection),
 	{
-		ssr: false,
-	},
-);
-const CollectionBelowFoldSectionsMobile = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "collection-below-fold-sections-mobile" */ 'Components/mobile/collectionBelowFoldSectionsMobile'
-		),
-);
-const CollectionReviewsSwipesheet = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "collection-reviews-swipesheet" */ 'Components/mobile/collectionReviewsSwipesheet'
-		),
-	{
-		ssr: false,
+		loading: () => <ChildCollectionSectionSkeleton />,
 	},
 );
 const CollectionDescriptionSwipesheet = dynamic(
@@ -79,95 +61,124 @@ const CollectionDescriptionSwipesheet = dynamic(
 		),
 );
 
+const BelowFoldContent = dynamic(() =>
+	import(
+		/* webpackChunkName: "below-fold-content" */ 'Containers/common/entertainmentCollectionPage/components/belowFoldContent'
+	).then(mod => mod.BelowFoldContent),
+);
+
+const CollectionReviewsSection = dynamic(() =>
+	import(
+		/* webpackChunkName: "collection-reviews-section" */ 'Containers/common/collectionsPage/components/reviewsSection/CollectionReviewsSection'
+	).then(mod => mod.CollectionReviewsSection),
+);
+
 const EntertainmentCollectionPage = (
 	props: TEntertainmentCollectionPageProps,
 ) => {
-	const topShowsSectionId = getSectionContainerId({
-		type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
-		title: strings.ENTERTAINMENT_COLLECTIONS.TOP_SHOWS,
-	});
+	const dispatch = useDispatch<any>();
 	const isDesktop = PlatformUtils.isDesktop();
-	const showSectionTabsRef = useRef<HTMLDivElement>(null);
 	const collectionWrapperRef = useRef<HTMLDivElement>(null);
-	const shouldShowSectionTabs = useOnScreen({
-		ref: showSectionTabsRef,
-		options: {
-			threshold: 0,
-		},
-	});
+	const collectionsInfo = useZStore(
+		state => state.collections[String(props.id)],
+	);
+
 	const {
 		helmetFunctions,
-		collectionsInfo,
 		lang,
-		onOverrideLazyload,
 		id: collectionId,
 		payloadLongFormContent,
 	} = props;
 
-	const city = useSelector(getCurrentCity);
-	const { cityCode } = city ?? {};
-	const { hasReviews, collectionRanking } = useSelector(state => {
-		const reviewData = getCollectionReviews(state, collectionId);
-		const citiesRanking = getCollectionCitiesRanking(state, cityCode);
-		const collectionRank = citiesRanking?.findIndex(
-			(rank: number) => rank === Number(collectionId),
-		);
-
-		return {
-			hasReviews: !!(
-				reviewData?.reviews && reviewData?.reviews.length > 0
-			),
-			collectionRanking: {
-				rank: collectionRank + 1,
-				totalCount: citiesRanking?.length,
-			},
-		};
-	});
+	const onOverrideLazyload = useMemo(
+		() => () => dispatch(setLazyOverride()),
+		[dispatch],
+	);
 
 	const {
 		displayName: collectionDisplayName,
-		subtext,
-		heroImageUrl,
-		ratingsInfo,
-		videos,
-		collectionSectionProductMap,
-	} = collectionsInfo;
+		content: { subtext } = {},
+		primaryCity,
+	} = collectionsInfo ?? {};
 
-	const {
-		showReviews: showReviewsPopup,
-		setShowReviews: setShowReviewsPopup,
-		showDescription,
-		setShowDescription,
-	} = usePopupTracking({
+	// Get only required city fields for breadcrumbs
+	const city = useSelector((state: any) => {
+		const c = getCurrentCity(state);
+		return { displayName: c?.displayName, urlSlugs: c?.urlSlugs };
+	}, shallowEqual);
+
+	// Generate breadcrumbs
+	const { linkTexts, linkUrls } = useMemo(
+		() =>
+			getBreadcrumbsForCollection({
+				collection: collectionsInfo as any,
+				cityDisplayName: city.displayName,
+				cityUrlSlugs: city.urlSlugs || [],
+				lang,
+			}),
+		[collectionsInfo, city.displayName, city.urlSlugs, lang],
+	);
+
+	const { showDescription, setShowDescription } = usePopupTracking({
 		collectionId,
 		collectionName: collectionDisplayName,
 		isMobile: false,
 	});
 
-	const carouselSections = useMemo(
-		() =>
-			parseCarouselSection(
-				collectionSectionProductMap.CAROUSEL as TCollectionSection[],
-			),
-		[collectionSectionProductMap.CAROUSEL],
+	// Get sectionsMetadata from Zustand
+	const sectionsMetadata = useZStore(
+		state => state.collectionSectionsMetadata[collectionId],
 	);
-	const firstFoldChildCollectionSection = carouselSections.slice(1, 4); // First 3 elements appear above review section
-	const secondFoldChildCollectionSection = carouselSections.slice(4); // Remaining elements appear below review section
 
-	const commonHeaderProps: TCuratedCollectionHeaderProps = {
-		id: Number(collectionId),
-		poiCount: 0,
-		displayName: collectionDisplayName,
-		subtext,
-		image: heroImageUrl,
-		video: videos[0]?.url,
-		ratingsInfo,
-		hasReviews,
-		collectionRanking,
-		cityCode,
-		onReviewsClick: () => setShowReviewsPopup(true),
-		onReadMoreClick: () => setShowDescription(true),
-	};
+	// Get TOP_SHOWS section metadata from store (for endpoint-based loading)
+	// Only render TopShows if metadata exists from API
+	const topShowsSectionMetadata = useZStore(state =>
+		getSectionMetadataByName(
+			state,
+			collectionId,
+			ENTERTAINMENT_COLLECTION_TOP_SHOWS_SECTION_NAME,
+		),
+	);
+
+	// Generate sectionId for TOP_SHOWS using displayName from API to match tab carousel
+	const topShowsSectionId = useMemo(
+		() =>
+			topShowsSectionMetadata?.displayName
+				? getSectionContainerId({
+						type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
+						title: topShowsSectionMetadata.displayName,
+				  })
+				: undefined,
+		[topShowsSectionMetadata?.displayName],
+	);
+
+	// Filter out TOP_SHOWS from sections and split into first fold and second fold
+	const filteredSections = useMemo(
+		() =>
+			sectionsMetadata?.filter(
+				section =>
+					section.name !==
+					ENTERTAINMENT_COLLECTION_TOP_SHOWS_SECTION_NAME,
+			) || [],
+		[sectionsMetadata],
+	);
+
+	const firstFoldChildCollectionSection = useMemo(
+		() =>
+			filteredSections.slice(
+				0,
+				ENTERTAINMENT_COLLECTION_PAGE_FIRST_FOLD_SECTIONS_COUNT,
+			),
+		[filteredSections],
+	);
+
+	const secondFoldChildCollectionSection = useMemo(
+		() =>
+			filteredSections.slice(
+				ENTERTAINMENT_COLLECTION_PAGE_FIRST_FOLD_SECTIONS_COUNT,
+			),
+		[filteredSections],
+	);
 
 	const scrollToTopShows = () => {
 		const topShowsSection = document.querySelector(`#${topShowsSectionId}`);
@@ -186,126 +197,128 @@ const EntertainmentCollectionPage = (
 	};
 
 	useEffect(() => {
-		trackPageView({
-			pageType: PAGE_TYPE.COLLECTION,
-			'Layout Type': COLLECTION_TYPE.ENTERTAINMENT,
-		});
+		const track = () => {
+			trackPageView({
+				pageType: PAGE_TYPE.COLLECTION,
+				[ANALYTICS_PROPERTIES.LAYOUT_TYPE]:
+					COLLECTION_TYPE.ENTERTAINMENT,
+			});
+		};
+
+		return scheduleIdleTask(track);
 	}, []);
 
 	const styles = entertainmentCollectionPageRecipe();
 
 	return (
-		<div className={styles.root} ref={collectionWrapperRef}>
+		<Box className={styles.root} ref={collectionWrapperRef as any}>
 			<HelmetUtilities {...helmetFunctions} />
-			<div className={styles.contentWrapper} ref={showSectionTabsRef}>
-				<div className={styles.collectionHeaderContainer}>
-					<CuratedCollectionHeader {...commonHeaderProps} />
-				</div>
-				<Conditional if={hasReviews && showReviewsPopup && isDesktop}>
-					<CollectionReviewsModal
+			<Box className={styles.contentWrapper}>
+				<Box className={styles.collectionHeaderContainer}>
+					<MastheadSection
 						collectionId={collectionId}
-						showModal={showReviewsPopup}
-						onClose={() => setShowReviewsPopup(false)}
+						onReadMoreClick={() => setShowDescription(true)}
 					/>
-				</Conditional>
+				</Box>
 				<Conditional if={!isDesktop && showDescription}>
 					<CollectionDescriptionSwipesheet
 						label={collectionDisplayName}
-						description={subtext}
+						description={subtext ?? ''}
 						onClose={() => setShowDescription(false)}
 						onCtaClick={scrollToTopShows}
 					/>
 				</Conditional>
-				<Conditional if={!isDesktop}>
-					<CollectionReviewsSwipesheet
-						collectionId={collectionId}
-						open={showReviewsPopup}
-						setOpen={setShowReviewsPopup}
-						onCtaClick={scrollToTopShows}
-						containerRef={collectionWrapperRef}
-					/>
-				</Conditional>
 
-				<Conditional if={carouselSections.length > 0}>
-					<Conditional if={isDesktop}>
-						<DesktopSectionsTabCarousel
-							sectionTabInfos={carouselSections}
-							resetAtTop
-							topOffset={SCROLL_OFFSET.dweb}
-							showIcons
-							onOverrideLazyload={onOverrideLazyload}
-							wrapperClassName={styles.sectionsTabCarouselWrapper}
-							hide={!shouldShowSectionTabs}
+				<SectionsTabCarousel
+					collectionId={collectionId}
+					onOverrideLazyload={onOverrideLazyload}
+					resetAtTop
+					showIcons
+					wrapperClassName={styles.sectionsTabCarouselWrapper}
+					hide={false}
+					topOffset={SCROLL_OFFSET}
+					intersectionObserverOptions={{ threshold: 0 }}
+				/>
+				<Conditional
+					if={!!topShowsSectionMetadata && !!topShowsSectionId}
+				>
+					<Box className={styles.contentContainer}>
+						<TopShows
+							collectionId={collectionId}
+							sectionMetadata={topShowsSectionMetadata!}
+							lang={lang}
+							isMobile={!isDesktop}
+							rank={1}
+							sectionId={topShowsSectionId!}
 						/>
-					</Conditional>
-					<Conditional if={!isDesktop}>
-						<MobileSectionsTabCarousel
-							sectionTabsInfo={carouselSections}
-							resetAtTop
-							topOffset={SCROLL_OFFSET.mweb}
-							onOverrideLazyload={onOverrideLazyload}
-							showIcons
-							intersectionObserverOptions={{
-								threshold: 0,
-							}}
-							wrapperClassName={styles.sectionsTabCarouselWrapper}
-							hide={!shouldShowSectionTabs}
-						/>
-					</Conditional>
+					</Box>
 				</Conditional>
-				<div className={styles.contentContainer}>
-					<TopShows
-						collectionId={collectionId}
-						lang={lang}
-						isMobile={!isDesktop}
-						rank={1}
-						sectionId={topShowsSectionId}
-					/>
-					<div className={styles.childCollectionsContainer}>
+				<Box className={styles.contentContainer}>
+					<Box className={styles.childCollectionsContainer}>
 						{firstFoldChildCollectionSection.map(
 							(section, index) => (
 								<LazyComponent
-									key={`child-collection-section-${section.lazyContainerId}`}
-									id={section.lazyContainerId}
-									placeHolderHeight={
-										isDesktop ? '474px' : '428px'
+									key={`child-collection-section-${section.displayName}-${index}`}
+									id={getSectionContainerId({
+										type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
+										title: section.displayName,
+									})}
+									loader={
+										<ChildCollectionSectionSkeleton
+											isMobile={!isDesktop}
+										/>
+									}
+									// Render the first section eagerly on mweb to improve LCP,
+									// since the first VerticalProductCard image is the LCP element.
+									target={
+										index === 0 && !isDesktop
+											? 'NONE'
+											: 'USER'
 									}
 								>
 									<ChildCollectionSection
-										sectionData={section}
+										collectionId={collectionId}
+										sectionMetadata={section}
 										isMobile={!isDesktop}
 										lang={lang}
-										rank={index + 2} // 1 is for top shows
+										rank={index + 2}
 									/>
 								</LazyComponent>
 							),
 						)}
-					</div>
-				</div>
-				<div className={styles.reviewSectionContainer}>
-					<ReviewSection
-						collectionId={collectionId}
-						lang={lang}
-						isMobile={!isDesktop}
-						onScrollIntoView={trackSectionViews(
-							ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
-							COLLECTION_PAGE.REVIEWS,
-						)}
-					/>
-				</div>
-				<div className={styles.contentContainer}>
-					<div className={styles.childCollectionsContainer}>
+					</Box>
+				</Box>
+				<Box className={styles.reviewSectionContainer}>
+					<LazyComponent
+						id='collection-reviews-section-wrapper'
+						placeHolderHeight={isDesktop ? '28.75rem' : '28.125rem'}
+					>
+						<CollectionReviewsSection
+							collectionId={collectionId}
+							lang={lang}
+							isMobile={!isDesktop}
+						/>
+					</LazyComponent>
+				</Box>
+				<Box className={styles.contentContainer}>
+					<Box className={styles.childCollectionsContainer}>
 						{secondFoldChildCollectionSection.map(
 							(section, index) => (
 								<LazyComponent
-									key={`child-collection-section-${section.lazyContainerId}`}
-									id={section.lazyContainerId}
-									placeHolderHeight={
-										isDesktop ? '474px' : '428px'
+									key={`child-collection-section-${section.displayName}-${index}`}
+									id={getSectionContainerId({
+										type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
+										title: section.displayName,
+									})}
+									loader={
+										<ChildCollectionSectionSkeleton
+											isMobile={!isDesktop}
+										/>
 									}
 								>
 									<ChildCollectionSection
-										sectionData={section}
+										collectionId={collectionId}
+										sectionMetadata={section}
 										isMobile={!isDesktop}
 										lang={lang}
 										rank={
@@ -317,27 +330,26 @@ const EntertainmentCollectionPage = (
 								</LazyComponent>
 							),
 						)}
-					</div>
-				</div>
-			</div>
-			<Conditional if={isDesktop}>
-				<CollectionBelowFoldSectionsDesktop
+					</Box>
+				</Box>
+			</Box>
+			<LazyComponent
+				id={ENTERTAINMENT_BELOW_FOLD_CONTENT_WRAPPER_ID}
+				placeHolderHeight={isDesktop ? '32rem' : '24rem'}
+			>
+				<BelowFoldContent
 					collectionId={collectionId}
-					lang={lang}
+					isMobile={!isDesktop}
 					payloadLongFormContent={payloadLongFormContent}
-					consumer='entertainmentCollection'
+					collectionDisplayName={collectionDisplayName}
+					primaryCityCode={primaryCity?.code}
+					primaryCityDisplayName={primaryCity?.displayName}
+					breadcrumbLinkTexts={linkTexts}
+					breadcrumbLinkUrls={linkUrls}
 				/>
-			</Conditional>
-			<Conditional if={!isDesktop}>
-				<CollectionBelowFoldSectionsMobile
-					collectionId={collectionId}
-					lang={lang}
-					payloadLongFormContent={payloadLongFormContent}
-					consumer='entertainmentCollection'
-				/>
-			</Conditional>
-		</div>
+			</LazyComponent>
+		</Box>
 	);
 };
 
-export default connect(mapStateToProps)(EntertainmentCollectionPage);
+export default EntertainmentCollectionPage;

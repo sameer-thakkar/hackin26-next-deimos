@@ -6,13 +6,13 @@ import withPageError from 'HOC/withPageError';
 import { BrandLoader } from 'Components/common/brandLoader';
 
 import { getCityDisplayName } from 'Utils/cityUtils';
-import { isNoIndex } from 'Utils/collectionsUtils';
 import {
 	getLocalizedMetaTags,
 	getLocalizedSelfCanonicalUrl,
 } from 'Utils/localizationUtils';
 import { getHrefLangTags, getListPageScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { isNoIndex } from 'Utils/seoUtils';
 import { getCitiesMap } from 'Utils/stateUtils';
 import {
 	addFilterAndSortingKeys,

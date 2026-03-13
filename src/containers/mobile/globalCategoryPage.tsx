@@ -30,11 +30,11 @@ import { CrossSvg } from 'Assets/svg/crossIcon';
 import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 
 import { trackPageView } from 'Utils/analytics';
-import { getProductListCatSubcatId } from 'Utils/categoryUtils';
 import {
 	getBreadCrumbsForFilterViewPage,
 	getCategoriesAndSubCategoriesInfo,
-} from 'Utils/collectionsUtils';
+	getProductListCatSubcatId,
+} from 'Utils/categoryUtils';
 import {
 	createSanitisedIdentifer,
 	isBlogSupportedLang,
@@ -93,7 +93,7 @@ const TopAttractionCarousel = dynamic(
 );
 const ProductListSortAndCount = dynamic(() =>
 	import(
-		/* webpackChunkName: "ProductListSortAndCount" */ 'Components/common/productListSortAndCount'
+		/* webpackChunkName: "productListSortAndCount" */ 'Components/common/productListSortAndCount'
 	).then(mod => mod.ProductListSortAndCount),
 );
 const BlogsSection = dynamic(

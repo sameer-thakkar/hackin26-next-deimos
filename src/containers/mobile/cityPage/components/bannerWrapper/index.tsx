@@ -11,12 +11,10 @@ import { getCitiesMap, getCurrentCityCode } from 'Utils/stateUtils';
 
 import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 
-const CityBannerMweb = dynamic(
-	/* webpackChunkName: 'CityBannerMweb' */
-	() =>
-		import('@headout/espeon/components/CityBannerMweb').then(
-			mod => mod.CityBannerMweb,
-		),
+const CityBannerMweb = dynamic(() =>
+	import(
+		/* webpackChunkName: 'CityBannerMweb' */ '@headout/espeon/components/CityBannerMweb'
+	).then(mod => mod.CityBannerMweb),
 );
 
 export const BannerWrapper: React.FC = () => {

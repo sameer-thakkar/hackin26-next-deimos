@@ -19,7 +19,7 @@ import {
 	getPriceSaved,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { isCouponTypeBOGO } from 'Utils/promoUtils';
 

@@ -10,7 +10,7 @@ import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 import { ViewSavedCard } from 'Components/common/profileSection/savedCardSection/viewSavedCard';
 
 import { trackEvent } from 'Utils/analytics';
-import { convertibleFormatPrice } from 'Utils/gen';
+import { convertibleFormatPrice } from 'Utils/currencyUtils';
 import { isWhitelabel as isWhitelabelledHost } from 'Utils/hostUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
 import { getDomainConfig, getHost } from 'Utils/stateUtils';

@@ -963,6 +963,8 @@ export const ZH_HANS = {
 				'我们已经完成了艰巨的工作--从数百个{0} 体验中找出最佳体验，让您轻松选择。',
 			RATINGS_LABEL: '{0}+ 旅客喜欢这个',
 			RATINGS_DESCRIPTION: '看看他们怎么说',
+			AUTHORISED_LABEL:
+				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_LABEL: '游客指南',
 			OVERVIEW_DESCRIPTION: '必看亮点& 关键信息',
 		},
@@ -1347,6 +1349,8 @@ export const ZH_HANS = {
 			DE: '德国',
 			PT: '葡萄牙语',
 			NL: '荷兰语',
+			RU: '俄语',
+			PL: '波兰语',
 		},
 	},
 	COMBO_UPSELL: {
@@ -1623,7 +1627,7 @@ export const ZH_HANS = {
 	TIMINGS: '时间安排',
 	AMENITIES: '便利设施',
 	ACCESSIBILITY: '无障碍环境',
-	RESCTRICTED_ITEMS: '受限制项目',
+	RESTRICTED_ITEMS: '受限制项目',
 	DRESS_CODE: '着装要求',
 	NEAREST_BUS_STOP: '最近的巴士站',
 	NEAREST_METRO_STATION: '最近的地铁站',

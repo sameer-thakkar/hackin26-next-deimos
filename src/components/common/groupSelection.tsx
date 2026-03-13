@@ -13,7 +13,7 @@ import {
 } from 'Assets/svg/bookingPage';
 import { InfoIconSvg } from 'Assets/svg/checkout';
 
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getMinMaxPaxForPaxType } from 'Utils/pricingUtils';
 
 import { PAX_TYPES } from 'Constants/constants';

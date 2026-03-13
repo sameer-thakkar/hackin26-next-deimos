@@ -1,6 +1,7 @@
 import Router from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
+import type { TStaticStringLabels } from 'types/common.type';
 
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
@@ -50,8 +51,9 @@ import {
 } from './bookingFlowUtils';
 import { getPriceProfile, getTrailingText } from './bookingUtils';
 import { getExtraChargesList } from './breakupUtils';
+import { getAllPlacesToVisitURL } from './categoryUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
-import { getAllPlacesToVisitURL } from './collectionsUtils';
+import { formatPrice } from './currencyUtils';
 import {
 	addDay,
 	checkIfDateInBetweenDateRange,
@@ -67,7 +69,7 @@ import {
 	getHumanReadableTime,
 	isDateValid,
 } from './dateUtils';
-import { formatPrice, generateFilterKey } from './gen';
+import { generateFilterKey } from './gen';
 import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import {
 	getApiCDNBaseUrlV2,

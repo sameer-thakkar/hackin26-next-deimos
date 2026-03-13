@@ -11,7 +11,7 @@ import { ToolTipWrapper } from 'Components/common/toolTip';
 import { overflowDisableWithEllipses } from 'Components/mobile/compactBookingItineraryCard/components/style';
 
 import { getFeeLabel } from 'Utils/breakupUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getTour } from 'Utils/pricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';

@@ -21,7 +21,8 @@ import { GiftSvg, RightNoTailArrow } from 'Assets/svg/profilePage';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import { getDefaultCurrency } from 'Utils/cityUtils';
-import { convertibleFormatPrice, debounce } from 'Utils/gen';
+import { convertibleFormatPrice } from 'Utils/currencyUtils';
+import { debounce } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
@@ -47,6 +48,7 @@ import { changePage } from 'Actions/page';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	CITIES_SITEMAP_PATH,
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
 	QUERY_PARAM,
@@ -544,8 +546,8 @@ class ProfilePageElements extends React.Component<
 				</div>
 				<div className='right-side'>
 					<Link
-						href={`${lang ? '/[lang]' : ''}/cities`}
-						as={`${lang ? `/${lang}` : ''}/cities`}
+						href={`${lang ? '/[lang]' : ''}${CITIES_SITEMAP_PATH}`}
+						as={`${lang ? `/${lang}` : ''}${CITIES_SITEMAP_PATH}`}
 					>
 						<span className={rightSideContentStyles}>
 							{cityName}

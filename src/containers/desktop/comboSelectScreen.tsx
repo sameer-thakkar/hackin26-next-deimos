@@ -45,7 +45,7 @@ import {
 	validateComboPaxRatio,
 } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {

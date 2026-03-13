@@ -21,8 +21,8 @@ import {
 	getInventoryDiscount,
 } from 'Utils/breakupUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getCurrentDateInTimezone } from 'Utils/dateUtils';
-import { formatPrice } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getFormattedValidUntilDate } from 'Utils/productUtils';
 import { read } from 'Utils/sessionStoreUtil';

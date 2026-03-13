@@ -1021,6 +1021,8 @@ export const RO = {
 				'Am făcut noi munca grea – găsiți doar cele mai bune experiențe {0} dintre sute de opțiuni, pentru ca dvs. să alegeți cu ușurință.',
 			RATINGS_LABEL: 'Peste {0} de călători adoră acest lucru',
 			RATINGS_DESCRIPTION: 'Citiți recenziile noastre recente',
+			AUTHORISED_LABEL:
+				'Headout este un partener autorizat și de încredere al acestui loc.',
 			OVERVIEW_LABEL: 'Ghid pentru vizitatori',
 			OVERVIEW_DESCRIPTION: 'Atracții de neratat & informații esențiale',
 		},
@@ -1447,6 +1449,8 @@ export const RO = {
 			DE: 'Germană',
 			PT: 'Portugheză',
 			NL: 'Olandeză',
+			RU: 'Rusă',
+			PL: 'Poloneză',
 		},
 	},
 	COMBO_UPSELL: {
@@ -1721,7 +1725,7 @@ export const RO = {
 	TIMINGS: 'Ore',
 	AMENITIES: 'Facilități',
 	ACCESSIBILITY: 'Accesibilitate',
-	RESCTRICTED_ITEMS: 'Articole restricționate',
+	RESTRICTED_ITEMS: 'Articole restricționate',
 	DRESS_CODE: 'Cod vestimentar',
 	NEAREST_BUS_STOP: 'Cea mai apropiată stație de autobuz',
 	NEAREST_METRO_STATION: 'Cea mai apropiată stație de metrou',

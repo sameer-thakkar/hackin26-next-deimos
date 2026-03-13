@@ -6,4 +6,5 @@ export const collectionStoreState: TStateCreator<
 	TCollectionSliceState
 > = () => ({
 	collections: {} as TCollections,
+	collectionDataLoaded: {},
 });

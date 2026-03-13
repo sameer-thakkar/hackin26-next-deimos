@@ -8,9 +8,14 @@ import type { TCityBannersSlice } from './slices/cityBanners';
 import type { TCityItinerariesSlice } from './slices/cityItineraries';
 import type { TCitySectionsSlice } from './slices/citySections';
 import type { TCollectionSlice } from './slices/collection';
-import type { TCollectionListByCitySlice } from './slices/collectionListByCity';
+import type { TCollectionBasicInfoSlice } from './slices/collectionBasicInfo';
+import type { TCollectionListSlice } from './slices/collectionList';
+import type { TCollectionRankingSlice } from './slices/collectionRanking';
+import type { TCollectionSectionsMetadataSlice } from './slices/collectionSectionsMetadata';
 import type { TNearByCitiesSlice } from './slices/nearByCities';
+import type { TPaginationListMetadataSlice } from './slices/paginationListMetadata';
 import type { TPersonasSlice } from './slices/personas';
+import type { TPoiSlice } from './slices/poi';
 import type { TProductSlice } from './slices/product';
 import type { TProductListSlice } from './slices/productList';
 import type { TProductMeetingPointDetailsSlice } from './slices/productMeetingPointDetails';
@@ -22,9 +27,13 @@ import type { TSubCategoryListSlice } from './slices/subCategoryList';
 
 export type TStoreState = TProductSlice &
 	TCollectionSlice &
-	TCollectionListByCitySlice &
+	TCollectionBasicInfoSlice &
+	TCollectionSectionsMetadataSlice &
+	TCollectionListSlice &
+	TCollectionRankingSlice &
 	TCitySectionsSlice &
 	TProductListSlice &
+	TPaginationListMetadataSlice &
 	TCityBannersSlice &
 	TCityItinerariesSlice &
 	TPersonasSlice &
@@ -38,6 +47,7 @@ export type TStoreState = TProductSlice &
 	TBlogsSlice &
 	TCitiesSlice &
 	TNearByCitiesSlice &
+	TPoiSlice &
 	TProductMeetingPointDetailsSlice;
 
 export type TStateCreator<T> = StateCreator<
@@ -46,3 +56,18 @@ export type TStateCreator<T> = StateCreator<
 	[],
 	T
 >;
+
+export type TZustandStore = {
+	getState: () => TStoreState;
+	setState: (
+		partial:
+			| TStoreState
+			| Partial<TStoreState>
+			| ((state: TStoreState) => TStoreState | Partial<TStoreState>),
+		replace?: boolean,
+	) => void;
+	subscribe: (
+		listener: (state: TStoreState, prevState: TStoreState) => void,
+	) => () => void;
+	destroy: () => void;
+};

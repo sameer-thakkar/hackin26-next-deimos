@@ -10,7 +10,8 @@ import { notify } from 'Components/common/notify';
 
 import { getSelectedNumberFromMap } from 'Utils/bookingUtils';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
-import { formatPrice, getProfileText } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
+import { getProfileText } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getMinMaxPaxForPaxType,

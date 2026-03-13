@@ -22,8 +22,8 @@ import { RightArrowIconSvg } from 'Assets/svg/product';
 
 import { trackEvent } from 'Utils/analytics';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
+import { formatPrice } from 'Utils/currencyUtils';
 import { format, getHumanReadableTime } from 'Utils/dateUtils';
-import { formatPrice } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import {

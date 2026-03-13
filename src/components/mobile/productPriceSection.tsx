@@ -7,7 +7,7 @@ import Conditional from 'Components/common/conditional';
 import DiscountTag from 'Components/common/discountTag';
 import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
 
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 
 import { strings } from 'Constants/strings';
 

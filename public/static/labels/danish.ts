@@ -1010,6 +1010,8 @@ export const DA = {
 				'Vi har gjort det hårde arbejde. Find de bedste {0} oplevelser blandt flere hundrede, så du nemt kan vælge.',
 			RATINGS_LABEL: '{0}+ rejsende er vilde med dette',
 			RATINGS_DESCRIPTION: 'Læs vores seneste anmeldelser',
+			AUTHORISED_LABEL:
+				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_LABEL: 'Guide til besøgende',
 			OVERVIEW_DESCRIPTION: 'Must-see highlights & vigtig info',
 		},
@@ -1431,6 +1433,8 @@ export const DA = {
 			DE: 'Tysk',
 			PT: 'Portugisisk',
 			NL: 'Hollandsk',
+			RU: 'Russisk',
+			PL: 'Polsk',
 		},
 	},
 	COMBO_UPSELL: {
@@ -1706,7 +1710,7 @@ export const DA = {
 	TIMINGS: 'Tidspunkter',
 	AMENITIES: 'Faciliteter',
 	ACCESSIBILITY: 'Tilgængelighed',
-	RESCTRICTED_ITEMS: 'Begrænsede elementer',
+	RESTRICTED_ITEMS: 'Begrænsede elementer',
 	DRESS_CODE: 'Dresscode',
 	NEAREST_BUS_STOP: 'Nærmeste busstoppested',
 	NEAREST_METRO_STATION: 'Nærmeste metrostation',

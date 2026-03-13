@@ -88,8 +88,8 @@ import {
 	getPaxSelectionDataByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { formatPrice } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getPaymentGatewayCredentials,

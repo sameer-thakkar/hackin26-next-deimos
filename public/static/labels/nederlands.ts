@@ -1213,6 +1213,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 				'Wij hebben ons best gedaan. Hier zijn {0} topervaringen geselecteerd uit honderden.',
 			RATINGS_LABEL: 'Ruim {0} reizigers houden van deze ervaring',
 			RATINGS_DESCRIPTION: 'Lees onze recente beoordelingen',
+			AUTHORISED_LABEL:
+				'Headout is een erkende en betrouwbare partner van deze locatie.',
 			OVERVIEW_LABEL: 'Overzicht',
 			OVERVIEW_DESCRIPTION: 'Alles wat je moet weten over {0}',
 		},
@@ -1630,6 +1632,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			DE: 'duits',
 			PT: 'portugees',
 			NL: 'nederlands',
+			RU: 'Russisch',
+			PL: 'Pools',
 		},
 	},
 
@@ -2012,7 +2016,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	TIMINGS: 'Openingstijden',
 	AMENITIES: 'Voorzieningen',
 	ACCESSIBILITY: 'Toegankelijkheid',
-	RESCTRICTED_ITEMS: 'Beperkingen',
+	RESTRICTED_ITEMS: 'Beperkingen',
 	DRESS_CODE: 'Kledingvoorschriften',
 	NEAREST_BUS_STOP: 'Dichtstbijzijnde bushalte',
 	NEAREST_METRO_STATION: 'Dichtstbijzijnde metrostation',

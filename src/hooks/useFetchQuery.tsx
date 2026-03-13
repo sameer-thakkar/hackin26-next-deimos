@@ -78,6 +78,24 @@ export function useFetchQuery<T>(
 				setLoading(false);
 			})
 			.catch(err => {
+				import(
+					/* webpackChunkName: "coralogix-log" */ 'Utils/coralogix/log'
+				).then(({ sendCoralogixLog }) => {
+					sendCoralogixLog({
+						title: `useFetchQuery error: ${
+							err?.message || 'Unknown error'
+						}`,
+						severity: 'ERROR',
+						methodName: 'useFetchQuery',
+						metaData: {
+							key,
+							error: {
+								message: err?.message,
+								stack: err?.stack,
+							},
+						},
+					});
+				});
 				setError(err);
 				setLoading(false);
 			});

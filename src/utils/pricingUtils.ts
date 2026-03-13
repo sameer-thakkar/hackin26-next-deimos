@@ -25,12 +25,12 @@ import {
 	checkVariantIdValidity,
 	isComboVariantFromProduct,
 } from './bookingFlowUtils';
+import { formatPrice } from './currencyUtils';
 import {
 	checkIfDateInBetweenDateRange,
 	localDateTimetoJSDate,
 } from './dateUtils';
 import fetchWrapper from './fetchWrapper';
-import { formatPrice } from './gen';
 import { log } from './logUtils';
 import { getApiCDNBaseUrl, getBaseUrl } from './urlUtils';
 

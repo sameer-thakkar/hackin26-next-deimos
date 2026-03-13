@@ -1,6 +1,7 @@
 import type { TStateCreator } from 'Zustand/type';
 
 import { productStoreActions } from './actions';
+import { productStoreLoaders } from './loaders';
 import { productStoreState } from './state';
 import type { TProductSlice } from './type';
 
@@ -15,4 +16,5 @@ export const productSlice: TStateCreator<TProductSlice> = (
 ) => ({
 	...productStoreState(set, get, store),
 	...productStoreActions(set, get, store),
+	...productStoreLoaders(set, get, store),
 });

@@ -39,6 +39,11 @@ import {
 } from 'Utils/breakupUtils';
 import { isAffiliate, shouldAllowBooking } from 'Utils/conciergeUtils';
 import {
+	formatPrice,
+	getPriceFormatWithTrimRule,
+	getPricingTrimRule,
+} from 'Utils/currencyUtils';
+import {
 	datetimeStrToTimezone,
 	formatDurationToHoursMinutes,
 	formatTime,
@@ -51,7 +56,6 @@ import {
 	localDateTimetoJSDate,
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { formatPrice, isNonEmptyObject, isWhatsAppUser } from 'Utils/gen';
 import { isPaymentVerificationFlowEnabled } from 'Utils/paymentUtils';
 import {
 	getAvailableInventory,
@@ -81,6 +85,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	BOOKING_TYPE,
 	COOKIE,
+	COUNTRY_CODES,
 	DAY_MONTH_DATE_YEAR_FORMAT,
 	DE_TIME_SUFFIX,
 	FIELD_ERROR,
@@ -109,10 +114,6 @@ import {
 	getPriceTagFromCalendarInv,
 } from './calendarUtils';
 import { getClarityUrl } from './clarityUtils';
-import {
-	getPriceFormatWithTrimRule,
-	getPricingTrimRule,
-} from './currencyUtils';
 import { getSmartLookUrl } from './smartLookUtils';
 import {
 	getCouponCodeFromUrl,
@@ -197,7 +198,7 @@ export const getUserFieldSubText = ({
 		case FIELD_NAME.EMAIL:
 			return strings.CPUD_EMAIL_HELPER_TEXT;
 		case FIELD_NAME.PHONE:
-			return isWhatsAppUser(userCountryCode)
+			return userCountryCode !== COUNTRY_CODES.US.ISO2
 				? strings.PHONE_HELPER_TEXT.WHATSAPP
 				: strings.PHONE_HELPER_TEXT.DEFAULT;
 		default:
@@ -1994,9 +1995,12 @@ const getFreshUserFieldsArray = ({
 	const vendorLevelFields =
 		vendorLevelUserFields[vendorId] ?? defaultUserFields;
 
-	const unFormattedUserFields = isNonEmptyObject(vendorLevelUserFields)
-		? vendorLevelFields
-		: defaultUserFields;
+	const unFormattedUserFields =
+		vendorLevelUserFields &&
+		typeof vendorLevelUserFields === 'object' &&
+		Object.keys(vendorLevelUserFields).length > 0
+			? vendorLevelFields
+			: defaultUserFields;
 
 	if (!unFormattedUserFields) {
 		return null;

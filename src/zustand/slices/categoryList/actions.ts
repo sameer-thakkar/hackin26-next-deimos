@@ -42,4 +42,8 @@ export const categoryListStoreActions: TStateCreator<
 			state.subCategoryList[key] = existingSubCategoryIds;
 		});
 	},
+	setCategoryListDataLoaded: (key: string, loaded: boolean) =>
+		set(state => {
+			state.categoryListDataLoaded[key] = loaded;
+		}),
 });

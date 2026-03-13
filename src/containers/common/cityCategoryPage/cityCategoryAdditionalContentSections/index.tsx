@@ -55,7 +55,7 @@ const Blocks = dynamic(
 const AppDownloadSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "AppDownloadSection" */ 'Components/common/downloadAppSection'
+			/* webpackChunkName: "downloadAppSection" */ 'Components/common/downloadAppSection'
 		),
 );
 const MobWhyHeadoutStrip = dynamic(
@@ -67,7 +67,7 @@ const MobWhyHeadoutStrip = dynamic(
 const ReviewSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "ReviewSection" */ 'Components/common/reviewSection'
+			/* webpackChunkName: "reviewSection" */ 'Components/common/reviewSection'
 		),
 );
 

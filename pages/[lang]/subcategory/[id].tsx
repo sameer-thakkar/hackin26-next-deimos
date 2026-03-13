@@ -10,16 +10,12 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
 import { findBlock } from 'Utils/blockUtils';
-import { getCatSubCatOGImageParams } from 'Utils/categoryUtils';
-import { isCityCodeNotGlobal } from 'Utils/cityUtils';
 import {
-	getLangAlternateTags,
-	getQueryParamsFromPath,
+	getCatSubCatOGImageParams,
 	getSubCategoryCanonicalUrl,
-	isNoIndex,
-	isOldQueryParameter,
 	removeCategoryDefaultParamsKeys,
-} from 'Utils/collectionsUtils';
+} from 'Utils/categoryUtils';
+import { isCityCodeNotGlobal } from 'Utils/cityUtils';
 import {
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
@@ -27,6 +23,7 @@ import {
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+import { getLangAlternateTags, isNoIndex } from 'Utils/seoUtils';
 import {
 	getCitiesMap,
 	getCityCodeFromCityId,
@@ -41,8 +38,10 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getPayloadPreviewRedirectQueryParams,
+	getQueryParamsFromPath,
 	getSanitizedQueryParams,
 	getStringifiedQueryFromObject,
+	isOldQueryParameter,
 	normalizeUrl,
 } from 'Utils/urlUtils';
 

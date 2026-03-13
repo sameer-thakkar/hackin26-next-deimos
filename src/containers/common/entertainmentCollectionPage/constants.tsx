@@ -1,60 +1,39 @@
-import { Icon } from '@headout/eevee';
-import Kids from '@headout/onix/web/category/entertainment/Kids';
-import Musicals from '@headout/onix/web/category/entertainment/Musicals';
-import Plays from '@headout/onix/web/category/entertainment/Plays';
-import Specials from '@headout/onix/web/category/specials/Specials';
-import Immersive from '@headout/onix/web/category/tickets/ImmersiveExperiences';
-import Grid from '@headout/onix/web/ui/stroke/Grid';
-import Fire from '@headout/onix/web/ui/stroke/miscellaneous/Fire';
+import { ENTERTAINMENT_COLLECTION_CHILD_COLLECTION_SECTION_DEFAULT_LIMIT } from 'Containers/common/collectionsPage/constants';
 
-import { strings } from 'Constants/strings';
+// ============================================================================
+// Icon Constants
+// ============================================================================
 
-export const DEFAULT_CATEGORY_ICON = <Icon height={20} width={20} svg={Grid} />;
+export const DEFAULT_ICON_NAME = 'Grid';
 
-// This is a function to avoid SSR issues with strings
-export const EntertainmentCategoryIconMap: () => Record<
-	string,
-	React.ReactNode
-> = () => {
-	return {
-		[strings.ENTERTAINMENT_COLLECTIONS.TOP_SHOWS]: (
-			<Icon height={20} width={20} svg={Fire} />
-		),
-		[strings.ENTERTAINMENT_COLLECTIONS.NEW]: (
-			<Icon height={20} width={20} svg={Specials} />
-		),
-		[strings.ENTERTAINMENT_COLLECTIONS.MUSICALS]: (
-			<Icon height={20} width={20} svg={Musicals} />
-		),
-		[strings.ENTERTAINMENT_COLLECTIONS.PLAYS]: (
-			<Icon height={20} width={20} svg={Plays} />
-		),
-		[strings.ENTERTAINMENT_COLLECTIONS.KIDS]: (
-			<Icon height={20} width={20} svg={Kids} />
-		),
-		[strings.ENTERTAINMENT_COLLECTIONS.IMMERSIVE_THEATRE]: (
-			<Icon height={20} width={20} svg={Immersive} />
-		),
-		[strings.ENTERTAINMENT_COLLECTIONS.MORE_SHOWS]: (
-			<Icon height={20} width={20} svg={Grid} />
-		),
-	};
-};
+// ============================================================================
+// Top Shows Constants
+// ============================================================================
+
+export const ENTERTAINMENT_COLLECTION_TOP_SHOWS_SECTION_NAME = 'TOP_SHOWS';
 
 export const ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_LIMIT = {
 	dweb: 24,
 	mweb: 12,
 };
-export const ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_OFFSET = {
-	dweb: 0,
-	mweb: 0,
-};
+
+export const ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_OFFSET = 0;
+
 export const ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_CARDS_TO_FETCH = {
 	dweb: 12,
 	mweb: 4,
 };
+
 export const ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_PRODUCT_LIST_IDENTIFIER =
 	'entertainment-collection-page-top-shows-product-list';
+
+/**
+ * Generates the TOP_SHOWS product cards endpoint for a given collection.
+ * Used to prefetch TOP_SHOWS data in parallel with sections metadata in getInitialProps,
+ * eliminating the serial dependency on sections metadata resolving first.
+ */
+export const getTopShowsEndpoint = (collectionId: string) =>
+	`/api/v2/collections/${collectionId}/sections/c-${collectionId}/product-cards/?sort-type=POPULARITY&src-version=v3&media-resource-type=MB_EXPERIENCE`;
 
 export const ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_PRODUCT_CARD_SCROLL_OFFSET =
 	{
@@ -62,7 +41,62 @@ export const ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_PRODUCT_CARD_SCROLL_OFFSET 
 		mweb: 150,
 	};
 
+// ============================================================================
+// Scroll Offset Constants
+// ============================================================================
+
 export const SCROLL_OFFSET = {
 	dweb: 206,
 	mweb: 136,
 };
+
+// ============================================================================
+// Child Collection Section Constants
+// ============================================================================
+
+/**
+ * Number of slides to show in the swiper for child collection sections
+ */
+export const CHILD_COLLECTION_SECTION_SLIDES_TO_SHOW = {
+	mobile: 2.3,
+	desktop: 6,
+} as const;
+
+/**
+ * Number of slides to scroll by in the swiper for child collection sections
+ */
+export const CHILD_COLLECTION_SECTION_SLIDES_TO_SCROLL_BY = 6;
+
+/**
+ * Prefetch threshold for child collection sections
+ * Prefetch the next page when this many items remain
+ */
+export const CHILD_COLLECTION_SECTION_PREFETCH_THRESHOLD =
+	ENTERTAINMENT_COLLECTION_CHILD_COLLECTION_SECTION_DEFAULT_LIMIT / 2;
+
+/**
+ * Default limit for fetching products in child collection sections
+ */
+export const CHILD_COLLECTION_SECTION_DEFAULT_LIMIT =
+	ENTERTAINMENT_COLLECTION_CHILD_COLLECTION_SECTION_DEFAULT_LIMIT;
+
+/**
+ * Default offset for initial fetch in child collection sections
+ */
+export const CHILD_COLLECTION_SECTION_DEFAULT_OFFSET = 0;
+
+// ============================================================================
+// Page Layout Constants
+// ============================================================================
+
+/**
+ * Number of child collection sections to show in the first fold
+ * (before the reviews section)
+ */
+export const ENTERTAINMENT_COLLECTION_PAGE_FIRST_FOLD_SECTIONS_COUNT = 3;
+
+/**
+ * Wrapper id used to lazy-load the entire below-fold content block.
+ */
+export const ENTERTAINMENT_BELOW_FOLD_CONTENT_WRAPPER_ID =
+	'entertainment-below-fold-content-wrapper';

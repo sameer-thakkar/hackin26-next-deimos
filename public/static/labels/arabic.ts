@@ -973,6 +973,10 @@ export const AR = {
 			LESS_INCLUSIONS: 'أقل ادراج',
 			NEXT_AVAILABLE: 'التالي متاح',
 		},
+		HEADER: {
+			AUTHORISED_LABEL:
+				'Headout is an authorized and trusted partner of this venue.',
+		},
 	},
 
 	TOP_ATTRACTION: {

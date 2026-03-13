@@ -12,9 +12,14 @@ import { cityBannerSlice } from './slices/cityBanners';
 import { cityItinerariesSlice } from './slices/cityItineraries';
 import { citySectionsSlice } from './slices/citySections';
 import { collectionSlice } from './slices/collection';
-import { collectionListByCitySlice } from './slices/collectionListByCity';
+import { collectionBasicInfoSlice } from './slices/collectionBasicInfo';
+import { collectionListSlice } from './slices/collectionList';
+import { collectionRankingSlice } from './slices/collectionRanking';
+import { collectionSectionsMetadataSlice } from './slices/collectionSectionsMetadata';
 import { nearByCitiesSlice } from './slices/nearByCities';
+import { paginationListMetadataSlice } from './slices/paginationListMetadata';
 import { personasSlice } from './slices/personas';
+import { poiSlice } from './slices/poi';
 import { productSlice } from './slices/product';
 import { productListSlice } from './slices/productList';
 import { productMeetingPointDetailsSlice } from './slices/productMeetingPointDetails';
@@ -28,9 +33,13 @@ import type { TStoreState } from './type';
 const slices = [
 	productSlice,
 	collectionSlice,
-	collectionListByCitySlice,
+	collectionBasicInfoSlice,
+	collectionSectionsMetadataSlice,
+	collectionListSlice,
+	collectionRankingSlice,
 	citySectionsSlice,
 	productListSlice,
+	paginationListMetadataSlice,
 	cityBannerSlice,
 	cityItinerariesSlice,
 	personasSlice,
@@ -44,6 +53,7 @@ const slices = [
 	blogsSlice,
 	citiesSlice,
 	nearByCitiesSlice,
+	poiSlice,
 	productMeetingPointDetailsSlice,
 ];
 

@@ -280,7 +280,6 @@ class HomePage extends React.Component<HomePageProps> {
 					isMobile={true}
 				/>
 				<ThingsToDoSection
-					// @ts-expect-error TS(2322): Type '{ isGlobalHomePage: true; cityCode: string; ... Remove this comment to see the full error message
 					isGlobalHomePage
 					cityCode={GLOBAL_CITY_CODE}
 					lang={paramLang}

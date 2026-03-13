@@ -135,6 +135,7 @@ const HeaderWrapperStyled = styled.header<{
 	$darkPurpleBg?: boolean;
 	$currentPage?: string;
 	$isAtTop?: boolean;
+	$showOutline?: boolean;
 }>`
 	position: sticky;
 	padding-bottom: 0.1px;
@@ -147,10 +148,9 @@ const HeaderWrapperStyled = styled.header<{
 	${({ $transparentBg }) => $transparentBg && transparentBgGradient};
 	z-index: ${DESKTOP_HEADER_Z_INDEX};
 	transform: translateZ(0);
-	outline-color: ${({ $isAtTop, $transparentBg }) =>
-		$isAtTop || $transparentBg ? 'transparent' : colors.GREY_DS.G6};
-	outline-width: ${({ $isAtTop, $transparentBg }) =>
-		$isAtTop || $transparentBg ? 0 : '1px'};
+	outline-color: ${({ $showOutline }) =>
+		$showOutline ? colors.GREY_DS.G6 : 'transparent'};
+	outline-width: ${({ $showOutline }) => ($showOutline ? '1px' : 0)};
 	outline-style: solid;
 	transition: outline-width 0.1s cubic-bezier(0.7, 0, 0.3, 1);
 
@@ -1090,12 +1090,17 @@ class HeaderElements extends React.Component<
 			!isGuaranteePage &&
 			!isCreatorsCampaignPage;
 
+		const isCollectionPage = currentPage === PAGE_TYPE.COLLECTION;
+		const showOutline =
+			isCollectionPage || (!isAtTop && !isTransparentHeader);
+
 		return (
 			<HeaderWrapperStyled
 				className={DESKTOP_HEADER_CLASSNAME}
 				$currentPage={currentPage}
 				$isAtTop={isAtTop}
 				$transparentBg={isTransparentHeader}
+				$showOutline={showOutline}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
 			>

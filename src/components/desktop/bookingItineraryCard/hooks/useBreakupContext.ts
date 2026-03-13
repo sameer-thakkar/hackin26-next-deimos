@@ -20,7 +20,7 @@ import {
 	getUserBillablePriceV2,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getCurrenciesMap } from 'Utils/stateUtils';
 
 import { getAllPaxTypes } from 'Reducers/paxStore';

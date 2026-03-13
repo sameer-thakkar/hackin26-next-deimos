@@ -81,6 +81,12 @@ const TopOffers = ({
 			)
 			?.map(productCardData => ({
 				...productCardData,
+				listingPrice: {
+					...productCardData.listingPrice,
+					tourId:
+						productCardData.listingPrice?.tourId ??
+						Number(productCardData.id),
+				},
 				medias: productCardData.medias.filter(
 					media => media.type === MediaType.IMAGE,
 				) as TMedia<MediaType.IMAGE>[],

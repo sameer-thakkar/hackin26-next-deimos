@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef as useReactRef } from 'react';
 
 interface OptionsTypes {
 	root?: Element;
@@ -16,19 +16,27 @@ export default function useOnScreen({
 	disconnectAfterOneIntersection?: boolean;
 }) {
 	const [isIntersecting, setIntersecting] = React.useState(false);
+
+	const optionsRef = useReactRef(options);
+	optionsRef.current = options;
+
 	useEffect(() => {
+		const currentElement = ref?.current;
+		if (!currentElement) return;
+
 		const observer = new IntersectionObserver(([entry]) => {
 			setIntersecting(entry.isIntersecting);
 			if (entry.isIntersecting && disconnectAfterOneIntersection) {
-				observer?.disconnect();
+				observer.disconnect();
 			}
-		}, options);
-		if (ref?.current && observer) observer.observe(ref.current);
+		}, optionsRef.current);
+
+		observer.observe(currentElement);
 
 		return () => {
-			observer?.disconnect();
+			observer.disconnect();
 		};
-	}, [disconnectAfterOneIntersection, options, ref]);
+	}, [disconnectAfterOneIntersection, ref]);
 
 	return isIntersecting;
 }

@@ -976,6 +976,30 @@ export const mergeQueryParams = (
 	return merged;
 };
 
+export const getUrlSlugByLang = ({
+	urlSlugs,
+	lang = 'en',
+}: {
+	urlSlugs?: Record<string, string>;
+	lang?: string;
+}) => urlSlugs?.[getApiString(lang) || 'EN'];
+
+export const getQueryParamsFromPath = (queryString: any) => {
+	let query: Record<string, any> = {};
+	queryString
+		.split('?')[1]
+		?.split('&')
+		.map(
+			(param: any) => (query[param.split('=')[0]] = param.split('=')[1]),
+		);
+	return query;
+};
+
+export const isOldQueryParameter = (query: any) => {
+	const newQueryParamsList = ['limit', 'offset'];
+	return Object.keys(query).some(key => !newQueryParamsList.includes(key));
+};
+
 /**
  * Extracts specific query parameters for URL redirects.
  * Currently handles bypassCache and payloadPreview parameters used for preview/cache bypass scenarios.

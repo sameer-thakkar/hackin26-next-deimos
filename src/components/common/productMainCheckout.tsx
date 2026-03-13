@@ -44,11 +44,12 @@ import {
 	getUserBillablePriceV2,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
+import { formatPrice } from 'Utils/currencyUtils';
 import {
 	computeDaysTillExperience,
 	experienceDateTimeToUTC,
 } from 'Utils/dateUtils';
-import { debounce, formatPrice } from 'Utils/gen';
+import { debounce } from 'Utils/gen';
 import type { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import {
 	checkWhichPaymentMethod,

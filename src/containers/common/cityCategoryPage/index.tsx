@@ -24,8 +24,10 @@ import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import { SubCategoryCarouselTabVariant } from 'Components/common/subCategoryCarousel/interface';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
-import { checkIfTicketCategory } from 'Utils/categoryUtils';
-import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
+import {
+	checkIfTicketCategory,
+	getBreadCrumbsForFilterViewPage,
+} from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {

@@ -31,8 +31,11 @@ import {
 	trackEvent,
 	trackPageView,
 } from 'Utils/analytics';
-import { checkIfTicketCategory, getCategoryUrl } from 'Utils/categoryUtils';
-import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
+import {
+	checkIfTicketCategory,
+	getBreadCrumbsForFilterViewPage,
+	getCategoryUrl,
+} from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {

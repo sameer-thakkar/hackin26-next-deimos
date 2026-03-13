@@ -1,0 +1,130 @@
+import { useMemo } from 'react';
+
+import { Box, Text } from '@headout/eevee';
+import { ReviewsSection as EspeonReviewsSection } from '@headout/espeon/components/ReviewsSection';
+import { cx } from '@headout/pixie/css';
+
+import { ReviewsSectionSkeletonWrapper } from 'Containers/common/collectionsPage/components/reviewsSection/components/ReviewsSectionSkeletonWrapper';
+import { useCollectionReviews } from 'Containers/common/collectionsPage/hooks/useCollectionReviews';
+
+import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+
+import HeartBlimp from 'Assets/svg/HeartBlimp';
+
+import { createTrackingHandler, trackSectionViews } from 'Utils/analytics';
+
+import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
+
+import { collectionReviewsSectionRecipe } from './styles';
+import type { TCollectionReviewsSectionProps } from './types';
+
+export const CollectionReviewsSection = ({
+	collectionId,
+	lang,
+	isMobile = false,
+}: TCollectionReviewsSectionProps) => {
+	const { reviews, loading, error } = useCollectionReviews(collectionId);
+
+	const styles = collectionReviewsSectionRecipe();
+
+	const trackReviewsView = useMemo(
+		() =>
+			trackSectionViews(
+				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
+				COLLECTION_PAGE.REVIEWS,
+			),
+		[],
+	);
+
+	const trackingContext = useMemo(
+		() => ({
+			onSlideChange: createTrackingHandler(
+				ANALYTICS_EVENTS.REVIEWS_CAROUSEL_SCROLLED,
+			),
+			onToggleReviewContent: createTrackingHandler(
+				ANALYTICS_EVENTS.REVIEW_LOC,
+			),
+			onImageGallerySlide: createTrackingHandler(
+				ANALYTICS_EVENTS.REVIEWS_MEDIA_SCROLLED,
+			),
+			onImageViewed: createTrackingHandler(
+				ANALYTICS_EVENTS.IMAGE_GALLERY.IMAGE_VIEWED,
+			),
+		}),
+		[],
+	);
+
+	const memoizedStrings = useMemo(
+		() => ({
+			REVIEWS_SECTION: strings.REVIEWS_SECTION,
+			REVIEW_LOC: strings.REVIEW_LOC,
+			formatString: strings.formatString,
+			X_MORE: strings.ITINERARY.MORE,
+			REVIEW_CARD: {
+				MODAL_TITLE: strings.REVIEWS_SECTION.REVIEW_CARD_MODAL_TITLE,
+				VERIFIED_PARTNER_REVIEW:
+					strings.REVIEWS_SECTION.VERIFIED_REVIEW,
+				VERIFIED_BOOKING: strings.REVIEWS_SECTION.TRUST_VB_TAG,
+				X_MORE: strings.PARTNER_INFO.X_MORE,
+				READ_MORE: strings.READ_MORE,
+				READ_LESS: strings.SEE_LESS,
+				REVIEW_LOC: {
+					VIEW_ORIGINAL: strings.REVIEW_LOC.VIEW_ORIGINAL,
+					VIEW_ORIGINAL_NO_LANG:
+						strings.REVIEW_LOC.VIEW_ORIGINAL_NO_LANG,
+					TRANSLATE: strings.REVIEW_LOC.TRANSLATE,
+					LANGUAGES: {
+						EN: strings.REVIEW_LOC.LANGUAGES.EN,
+						ES: strings.REVIEW_LOC.LANGUAGES.ES,
+						FR: strings.REVIEW_LOC.LANGUAGES.FR,
+						IT: strings.REVIEW_LOC.LANGUAGES.IT,
+						DE: strings.REVIEW_LOC.LANGUAGES.DE,
+						PT: strings.REVIEW_LOC.LANGUAGES.PT,
+						NL: strings.REVIEW_LOC.LANGUAGES.NL,
+						RU: strings.REVIEW_LOC.LANGUAGES.RU,
+						PL: strings.REVIEW_LOC.LANGUAGES.PL,
+					},
+				},
+			},
+		}),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[lang],
+	);
+
+	if (loading) return <ReviewsSectionSkeletonWrapper isMobile={isMobile} />;
+
+	if (error) return null;
+
+	return (
+		<TrackScrollIntoView callback={trackReviewsView}>
+			<Box as='section' className={styles.root}>
+				<EspeonReviewsSection
+					reviews={reviews}
+					shouldFocusProductCardOnCTAClick
+					isMobile={isMobile}
+					showTrustPilotBadge={false}
+					sectionTitle={
+						<Box
+							className={cx(
+								styles.headingContainer,
+								'core-section-header-container',
+							)}
+						>
+							<Text as='h3' className={styles.heading}>
+								{strings.REVIEWS_SECTION.SECTION_HEADING}
+							</Text>
+							<HeartBlimp />
+						</Box>
+					}
+					lang={lang}
+					strings={memoizedStrings}
+					zIndexForImageGallery={100002} // to keep above header
+					fullWidthHeading={isMobile}
+					consumer='entertainmentPageHO'
+					trackingContext={trackingContext}
+				/>
+			</Box>
+		</TrackScrollIntoView>
+	);
+};

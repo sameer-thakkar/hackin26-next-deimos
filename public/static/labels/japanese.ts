@@ -986,6 +986,8 @@ export const JA = {
 				'数百の体験談の中から、最高の{0} 体験談だけを見つけ、簡単に選ぶことができます。',
 			RATINGS_LABEL: '{0}+ 旅行者はこれが大好き',
 			RATINGS_DESCRIPTION: '彼らのコメントを見る',
+			AUTHORISED_LABEL:
+				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_LABEL: 'ビジターガイド',
 			OVERVIEW_DESCRIPTION: '必見のハイライト主要情報',
 		},
@@ -1399,6 +1401,8 @@ export const JA = {
 			DE: 'ドイツ語',
 			PT: 'ポルトガル語',
 			NL: 'オランダ語',
+			RU: 'ロシア語',
+			PL: 'ポーランド語',
 		},
 	},
 	COMBO_UPSELL: {
@@ -1681,7 +1685,7 @@ export const JA = {
 	TIMINGS: 'タイミング',
 	AMENITIES: 'アメニティ',
 	ACCESSIBILITY: 'アクセシビリティ',
-	RESCTRICTED_ITEMS: '制限事項',
+	RESTRICTED_ITEMS: '制限事項',
 	DRESS_CODE: 'ドレスコード',
 	NEAREST_BUS_STOP: '最寄りのバス停',
 	NEAREST_METRO_STATION: '最寄りの地下鉄駅',

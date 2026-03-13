@@ -17,7 +17,7 @@ import { ViewMoreOverlay } from 'Components/mobile/compactBookingItineraryCard/c
 import useOnScreen from 'Hooks/useOnScreen';
 import { getBookingPriceBreakup } from 'Utils/breakupUtils';
 import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getBookingTgids, getSelectedTourId } from 'Utils/stateUtils';
 
 const StyledContainer = styled.div<{ $hasFeeDiscountSection: boolean }>`

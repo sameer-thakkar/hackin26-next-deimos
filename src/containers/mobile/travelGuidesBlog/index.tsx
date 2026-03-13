@@ -48,6 +48,8 @@ const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
 			items={items}
 			title={strings.TIPS_TRICKS_AND_MORE}
 			trackingContext={trackingContext}
+			variant='simple'
+			background='dark'
 			data-testid='travel-guides-blog-mobile'
 		/>
 	);

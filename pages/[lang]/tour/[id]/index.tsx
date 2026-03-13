@@ -3,6 +3,8 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import cookie from 'nookies';
+import Error from 'pages/_error';
+import type { TStaticStringLabels } from 'types/common.type';
 import type { TStoreState } from 'Zustand/type';
 
 import { renderError } from 'Server/errors';
@@ -22,7 +24,7 @@ import {
 	trackPageView,
 } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
+import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
 import { isServer } from 'Utils/envUtils';
 import fetch from 'Utils/fetchWrapper';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';

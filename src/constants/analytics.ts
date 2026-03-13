@@ -12,6 +12,7 @@ export const ANALYTICS_PROPERTIES = {
 	EXPERIENCE_DATE: 'Experience Date',
 	EXPERIMENT_ID: 'headout-exp-id',
 	RANKING: 'Ranking',
+	RANKED_IN_CITY: 'Ranked In City',
 	CARD_VARIANT: {
 		PRO_TIP: 'Pro Tip',
 	},
@@ -152,6 +153,8 @@ export const ANALYTICS_PROPERTIES = {
 	NO_OF_CITIES: 'No Of Cities',
 	NO_OF_COLLECTIONS: 'No Of Collections',
 	FILTER_VALUE: 'Filter Value',
+	DATE_SELECTED: 'Date Selected',
+	FILTER_TYPE: 'Filter Type',
 	TAB_STATE: 'Tab State',
 	TOOLTIP_TYPE: 'Tooltip Type',
 	CONTENT_TYPE: 'Content Type',
@@ -251,6 +254,7 @@ export const ANALYTICS_EVENTS = {
 	},
 	COLLECTION_PAGE: {
 		BANNER_CARD_CLICKED: 'Banner Card Clicked',
+		RANKED_IN_CITY_CLICKED: 'Ranked In City Clicked',
 	},
 	OFFER_OPT_OUT_POSITION: {
 		CHECKOUT_FORM: 'Checkout Form',
@@ -464,6 +468,9 @@ export const ANALYTICS_EVENTS = {
 	EXPERIENCE_MORE_DETAILS_VIEWED: 'More Details Viewed',
 	CHECK_AVAILABILITY_CLICKED: 'Check Availability Clicked',
 	EXPERIMENT_VIEWED: 'Experiment Viewed',
+	DATE_FILTER_PILL_SHOWN: 'Date Filter Pill Shown',
+	DATE_FILTER_APPLIED: 'Date Filter Applied',
+	PRODUCT_CARD_IMAGE_CAROUSEL_CLICKED: 'Product Card Image Carousel Clicked',
 	CREATORS_CAMPAIGN: {
 		EXPERIMENT_VIEWED: 'Creator Experiment Page Viewed',
 		EMAIL_ENTERED: 'Creator Experiment Email Entered',
@@ -538,13 +545,14 @@ export const COLLECTION_PAGE = {
 	WHY_VISIT: 'Why Visit',
 	HIGHLIGHTS: 'Highlights',
 	DID_YOU_KNOW: 'Did you know?',
+	PRO_TIPS: 'Pro Tips',
 	PLAN_YOUR_VISIT: 'Plan Your Visit',
 	GETTING_THERE_TAB: 'Getting there',
 	ENTRANCES_TAB: 'Entrances',
 	TIMINGS_TAB: 'Timings',
 	AMENITIES_TAB: 'Amenities',
 	ACCESSIBILITY_TAB: 'Accessibility',
-	RESCTRICTED_ITEMS_TAB: 'Restricted Items',
+	RESTRICTED_ITEMS_TAB: 'Restricted Items',
 	DRESS_CODE_TAB: 'Dress code',
 	GUEST_GUIDELINES_TAB: 'Guest guidelines',
 	BUS_STOP: 'Bus stop',
@@ -558,8 +566,8 @@ export const COLLECTION_PAGE = {
 	TOP_SHOWS: 'Top Shows',
 	BROWSE_BY_THEMES: 'Browse By Themes',
 	NEARBY_CITIES: 'Nearby Cities',
-	PRO_TIPS: 'Pro Tips',
 	SIMILAR_THINGS_TO_DO: 'Similar Things To Do',
+	BLOG_CARD_TYPE_GENERAL: 'General',
 };
 
 export const GLOBAL_CATEGORY_PAGE = {

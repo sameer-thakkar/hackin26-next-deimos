@@ -3,6 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import Cookies from 'nookies';
+import type { TStaticStringLabels } from 'types/common.type';
 
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 

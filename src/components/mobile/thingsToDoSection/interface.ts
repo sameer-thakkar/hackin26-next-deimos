@@ -2,17 +2,8 @@ import type { SystemStyleObject } from '@headout/pixie/types';
 
 import type { thingsToDoSectionStylesRecipe } from 'Components/common/thingsToDoSection/style';
 
-type TEntity = {
-	id: number | string;
-	isCategory: boolean;
-	categoryId?: number;
-	actualName: string;
-	name?: string;
-	heading?: string;
-	as?: string;
-	href?: string;
-	subCategories?: Array<number>;
-};
+import type { EntityItem } from './types';
+
 export type TThingsToDoSectionProps = {
 	sectionTitle: string;
 	isMobile?: boolean;
@@ -27,8 +18,8 @@ export type TThingsToDoSectionProps = {
 };
 
 export type TCategoriesAndSubCategories = {
-	entityDetails: TEntity;
-	subCategories?: Array<TEntity>;
+	entityDetails: EntityItem;
+	subCategories?: Array<EntityItem>;
 };
 
 export type TCategoriesAndSubCategoriesMap = Map<
@@ -37,7 +28,7 @@ export type TCategoriesAndSubCategoriesMap = Map<
 >;
 
 export type TStarredCategoriesAndSubCategoriesList = Array<{
-	entityDetails: TEntity;
+	entityDetails: EntityItem;
 	rank: number;
 }>;
 

@@ -1,3 +1,5 @@
+import type { TSectionMetadata } from 'Services/collections/fetchCollectionSectionsMetadata';
+
 import type {
 	MediaType,
 	TMedia,
@@ -60,10 +62,8 @@ export type TCollectionSectionKeys =
 	| 'HEADOUT_PICKS'
 	| 'CAROUSEL';
 
-export type TCollectionSection = {
-	type: TCollectionSectionKeys;
+export type TCollectionSection = TSectionMetadata & {
 	tourGroupIds: number[];
-	title: string;
 };
 
 export type TCollectionWithSections = TCollection & {

@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 
-import type { CollectionVideo } from 'Containers/mobile/collectionsPage';
+import type { TCollectionVideo } from 'Containers/mobile/collectionsPage/types';
 
 export type Props = {
 	id: string | number;
@@ -14,7 +14,7 @@ export type Props = {
 	isRecentlyViewed?: boolean;
 	fullWidthCards?: boolean;
 	isTopPicks?: boolean;
-	video?: CollectionVideo;
+	video?: TCollectionVideo;
 	cardIndex?: number;
 	carousel?: boolean;
 	productCardRef?: RefObject<HTMLDivElement>;

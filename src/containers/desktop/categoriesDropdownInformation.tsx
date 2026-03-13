@@ -15,13 +15,13 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { ChevronRight } from 'Assets/svg/productCard';
 
-import { getCityDisplayName } from 'Utils/cityUtils';
 import {
 	categoryDropdownProps,
-	getCollectionUrlAsPath,
 	getSubCategoriesInfoByCategoryId,
-} from 'Utils/collectionsUtils';
-import { formatPrice } from 'Utils/gen';
+} from 'Utils/categoryUtils';
+import { getCityDisplayName } from 'Utils/cityUtils';
+import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
+import { formatPrice } from 'Utils/currencyUtils';
 
 import {
 	ALL_COLLECTIONS,

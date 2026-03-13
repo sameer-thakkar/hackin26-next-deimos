@@ -10,7 +10,8 @@ import StarredCategories from 'Components/common/starredCategories';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { thingsToDoProps } from 'Utils/collectionsUtils';
+import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
+import { getStarredCategoriesInfoByCityCode } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -220,4 +221,15 @@ const ThingsToDoSection = ({
 	);
 };
 
-export default connect(thingsToDoProps)(ThingsToDoSection);
+const mapStateToProps = (state: object, ownProps: any) => ({
+	categoriesAndSubCategoriesInfo: getCategoriesAndSubCategoriesInfo(
+		state,
+		ownProps,
+	),
+	starredCategoriesInfo: getStarredCategoriesInfoByCityCode({
+		state,
+		cityCode: ownProps.cityCode,
+	}),
+});
+
+export default connect(mapStateToProps)(ThingsToDoSection);

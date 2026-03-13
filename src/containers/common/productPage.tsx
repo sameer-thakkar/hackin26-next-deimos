@@ -10,8 +10,8 @@ import type { Itinerary } from 'Containers/common/Itinerary/interface';
 import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
 
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
-import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
-import { formatPrice } from 'Utils/gen';
+import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
+import { formatPrice } from 'Utils/currencyUtils';
 import {
 	isHOHOItinerary as checkIfHOHOItinerary,
 	isItineraryValid,

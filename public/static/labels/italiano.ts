@@ -1639,6 +1639,8 @@ export const IT = {
 				'Ci abbiamo pensato noi. Ecco {0} esperienze top selezionate su centinaia.',
 			RATINGS_LABEL: 'Oltre {0} viaggiatori amano questa esperienza',
 			RATINGS_DESCRIPTION: 'Leggi le ultime recensioni',
+			AUTHORISED_LABEL:
+				'Headout è un partner autorizzato e affidabile di questa attrazione.',
 			OVERVIEW_LABEL: 'Panoramica',
 			OVERVIEW_DESCRIPTION: '{0}: tutto quello che devi sapere',
 		},
@@ -2107,6 +2109,8 @@ export const IT = {
 			DE: 'tedesco',
 			PT: 'portoghese',
 			NL: 'olandese',
+			RU: 'russo',
+			PL: 'polacco',
 		},
 	},
 
@@ -2551,7 +2555,7 @@ export const IT = {
 	NEAREST_MODE: '{0} nelle vicinanze',
 	NEAREST_AIRPORT: 'Aeroporto più vicino',
 
-	RESCTRICTED_ITEMS: 'Limitazioni',
+	RESTRICTED_ITEMS: 'Limitazioni',
 	DRESS_CODE: 'Codice di abbigliamento',
 	NEAREST_BUS_STOP: "Fermata dell'autobus più vicina",
 	NEAREST_METRO_STATION: 'Stazione della metro più vicina',

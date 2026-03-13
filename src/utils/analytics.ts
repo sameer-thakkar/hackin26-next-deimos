@@ -14,7 +14,6 @@ import { getCookie } from 'Utils/cookieUtils';
 import { countNoOfDaysFromDate } from 'Utils/dateUtils';
 import defer from 'Utils/deferUtils';
 import { isProductionEnvironment, isServer } from 'Utils/envUtils';
-import { jsonEquals } from 'Utils/gen';
 import { read, remove, write } from 'Utils/localStorageUtils';
 import {
 	getPrimaryCollectionId,
@@ -77,7 +76,7 @@ export const sendVariableToDataLayer = ({ name, value }: any) => {
 		const isEqual =
 			typeof prevValue === 'string'
 				? prevValue === value
-				: jsonEquals(prevValue, value);
+				: JSON.stringify(prevValue) === JSON.stringify(value);
 		if (isEqual) return;
 	}
 

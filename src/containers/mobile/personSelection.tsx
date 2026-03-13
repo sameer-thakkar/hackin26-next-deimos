@@ -34,8 +34,9 @@ import {
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
 import { getBooking, setBookingPeople } from 'Utils/crossSell/stateSelectors';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { formatPrice, getProfileText } from 'Utils/gen';
+import { getProfileText } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getMinMaxPaxForPaxType,

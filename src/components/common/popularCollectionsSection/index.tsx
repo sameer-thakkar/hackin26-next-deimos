@@ -4,7 +4,6 @@ import ExpandableSliderCard from 'Components/common/expandableCard';
 import type { TPopularCollectionsCarouselProps } from 'Components/common/popularCollectionsSection/interface';
 
 import { trackEvent } from 'Utils/analytics';
-import { getTopCollectionIds } from 'Utils/collectionsUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCollectionCardById } from 'Utils/stateUtils';
 
@@ -23,6 +22,7 @@ import {
 	PopularCollectionCardContent,
 	PopularCollectionCardPrice,
 } from './popularCollectionCard';
+import { getTopCollectionIds } from './utils';
 
 const CAROUSEL_GAP_DESK = 24;
 

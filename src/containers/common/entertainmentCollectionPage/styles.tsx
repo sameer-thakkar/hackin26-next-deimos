@@ -29,7 +29,7 @@ export const entertainmentCollectionPageRecipe = sva({
 			height: '100%',
 			minHeight: '[156px]', // To prevent layout shift
 
-			'@media (min-width: 768px)': {
+			_desktop: {
 				minHeight: '[300px]', // To prevent layout shift
 			},
 		},
@@ -40,7 +40,7 @@ export const entertainmentCollectionPageRecipe = sva({
 			padding: '[0 token(spacing.space.16)]',
 			overflow: 'hidden',
 
-			'@media (min-width: 768px)': {
+			_desktop: {
 				width: '[75rem]',
 				margin: '0 auto',
 				padding: 0,
@@ -52,7 +52,7 @@ export const entertainmentCollectionPageRecipe = sva({
 			width: '100%',
 			gap: 'space.40',
 
-			'@media (max-width: 768px)': {
+			_mobile: {
 				width: '[calc(100% + 2 * token(spacing.space.16))]',
 				marginLeft: '-space.16',
 			},
@@ -61,17 +61,16 @@ export const entertainmentCollectionPageRecipe = sva({
 			background:
 				'linear-gradient(180deg, rgba(248, 246, 255, 0) 0%, #F8F6FF 100%)',
 			width: '100vw',
-			marginBottom: 'space.40',
+			marginY: 'space.40',
 
-			'@media (max-width: 768px)': {
-				padding: '[0 token(spacing.space.16)]',
-				marginBottom: 'space.32',
+			_mobile: {
+				marginY: 'space.32',
 			},
 		},
 		sectionsTabCarouselWrapper: {
 			margin: '[token(spacing.space.16) 0 !important]',
 
-			'@media (max-width: 768px)': {
+			_mobile: {
 				margin: '[token(spacing.space.12) 0 !important]',
 			},
 		},

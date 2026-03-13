@@ -17,8 +17,8 @@ import { LightningSvg } from 'Assets/svg/desktop/lightning';
 
 import { getPaxLevelTicketsRemainingBooster } from 'Hooks/useScarcityBoosters';
 import { isBroadwayShow } from 'Utils/bookingUtils';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { formatPrice } from 'Utils/gen';
 import { getRemainingForPersonTypeText } from 'Utils/pricingUtils';
 
 import { COOKIE } from 'Constants/constants';

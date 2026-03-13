@@ -1,6 +1,7 @@
 import type { TStateCreator } from 'Zustand/type';
 
 import { nearByCitiesStoreActions } from './actions';
+import { nearByCitiesStoreLoaders } from './loaders';
 import { nearByCitiesStoreState } from './state';
 import type { TNearByCitiesSlice } from './types';
 
@@ -15,4 +16,5 @@ export const nearByCitiesSlice: TStateCreator<TNearByCitiesSlice> = (
 ) => ({
 	...nearByCitiesStoreState(set, get, store),
 	...nearByCitiesStoreActions(set, get, store),
+	...nearByCitiesStoreLoaders(set, get, store),
 });

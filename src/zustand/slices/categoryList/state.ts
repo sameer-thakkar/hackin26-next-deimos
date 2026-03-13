@@ -6,4 +6,5 @@ export const categoryListStoreState: TStateCreator<
 	TCategoryListState
 > = () => ({
 	categoryList: {} as TCategoryList,
+	categoryListDataLoaded: {},
 });

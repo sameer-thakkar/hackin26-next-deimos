@@ -18,9 +18,11 @@ import LazyComponent from 'Components/common/lazyComponent';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 
 import { trackPageView, trackSectionViews } from 'Utils/analytics';
-import { getProductListCatSubcatId } from 'Utils/categoryUtils';
-import type { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
-import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
+import {
+	getBreadCrumbsForFilterViewPage,
+	type getCategoriesAndSubCategoriesInfo,
+	getProductListCatSubcatId,
+} from 'Utils/categoryUtils';
 import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {

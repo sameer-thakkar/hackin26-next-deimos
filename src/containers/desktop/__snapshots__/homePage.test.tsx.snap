@@ -327,65 +327,6 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   transform: translateX(-0.75rem);
 }
 
-.c19 {
-  margin-left: 1rem;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-}
-
-.c20 {
-  --button-size: 2rem;
-  --icon-size: 1rem;
-  cursor: pointer;
-  width: var(--button-size);
-  height: var(--button-size);
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: center;
-  -webkit-justify-content: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  -webkit-align-items: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  border: 1px solid #e2e2e2;
-  border-radius: 50%;
-}
-
-.c20 svg {
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
-.c20 svg path {
-  stroke: #666666;
-}
-
-.c20:first-child {
-  margin-right: 0.5rem;
-}
-
-.c20:first-child svg {
-  margin-right: 0.0625rem;
-}
-
-.c20:last-child svg {
-  margin-left: 0.0625rem;
-}
-
-.c20:hover {
-  border-color: #C4C4C4;
-}
-
-.c20:disabled svg > path {
-  stroke: #e2e2e2;
-}
-
 .c83 {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
@@ -685,6 +626,65 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 .c89:hover .subCategoryIcon > img {
   -webkit-filter: invert(21%) sepia() saturate(10000%) hue-rotate(275deg) brightness(86%) contrast(100%) !important;
   filter: invert(21%) sepia() saturate(10000%) hue-rotate(275deg) brightness(86%) contrast(100%) !important;
+}
+
+.c19 {
+  margin-left: 1rem;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.c20 {
+  --button-size: 2rem;
+  --icon-size: 1rem;
+  cursor: pointer;
+  width: var(--button-size);
+  height: var(--button-size);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  border: 1px solid #e2e2e2;
+  border-radius: 50%;
+}
+
+.c20 svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.c20 svg path {
+  stroke: #666666;
+}
+
+.c20:first-child {
+  margin-right: 0.5rem;
+}
+
+.c20:first-child svg {
+  margin-right: 0.0625rem;
+}
+
+.c20:last-child svg {
+  margin-left: 0.0625rem;
+}
+
+.c20:hover {
+  border-color: #C4C4C4;
+}
+
+.c20:disabled svg > path {
+  stroke: #e2e2e2;
 }
 
 .c45 {

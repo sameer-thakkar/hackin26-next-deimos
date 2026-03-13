@@ -26,7 +26,7 @@ import { strings } from 'Constants/strings';
 const NonDiscoverableCityItem = ({ city }: TNonDiscoverableCityItemProps) => {
 	const { displayName, country } = city;
 	const lang = useSelector(state => getCurrentLanguageCode(state));
-	const url = getCityUrl({ city, lang });
+	const url = getCityUrl({ city, paramLang: lang });
 
 	return (
 		<Link href={url} passHref legacyBehavior>

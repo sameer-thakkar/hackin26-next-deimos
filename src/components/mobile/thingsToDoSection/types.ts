@@ -1,6 +1,6 @@
-import type { IEntity } from '@headout/espeon/components/SliceThingsToDoSection';
+import type { TEntity } from '@headout/espeon/components/SliceThingsToDoSection';
 
-export type EntityItem = Omit<IEntity, 'id' | 'isCategory' | 'categoryId'> & {
+export type EntityItem = Omit<TEntity, 'id' | 'isCategory' | 'categoryId'> & {
 	id: string | number;
 	isCategory: boolean;
 	categoryId?: number;

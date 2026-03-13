@@ -26,6 +26,7 @@ import {
 	HOME_PAGE,
 } from 'Constants/analytics';
 import {
+	DEFAULT_LANG,
 	NEAR_BY_CITIES_COUNT,
 	TOP_DESTINATIONS_COUNT,
 } from 'Constants/constants';
@@ -135,7 +136,7 @@ const HorizontalCityCardList = ({
 								key={index}
 								href={getCityUrl({
 									city: getCity(citiesMap, cityCode),
-									paramLang,
+									paramLang: paramLang || DEFAULT_LANG,
 								})}
 								renderImageInServer={
 									index < (imagesInView || 0)

@@ -1,14 +1,11 @@
 import { renderError } from 'Server/errors';
 
-import {
-	getLangAlternateTags,
-	isNoIndex,
-	removeCategoryDefaultParamsKeys,
-} from 'Utils/collectionsUtils';
+import { removeCategoryDefaultParamsKeys } from 'Utils/categoryUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { getBannerImage, getListPageScriptMeta } from 'Utils/metaTagUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+import { getLangAlternateTags, isNoIndex } from 'Utils/seoUtils';
 import {
 	getCitiesMap,
 	getCurrentCityCode,

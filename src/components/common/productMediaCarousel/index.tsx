@@ -9,7 +9,7 @@ import {
 	type TSwiperSlideChangedCbProps,
 } from '@headout/espeon/components/common/CustomSwiper';
 
-import type { CollectionVideo } from 'Containers/mobile/collectionsPage';
+import type { TCollectionVideo } from 'Containers/mobile/collectionsPage/types';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -40,7 +40,7 @@ type ImageObj = {
 type Props = {
 	id: string | number;
 	images: Array<ImageObj>;
-	video: CollectionVideo | undefined;
+	video: TCollectionVideo | undefined;
 	width?: number;
 	height?: number;
 	isCardActive: boolean;
@@ -50,12 +50,6 @@ type Props = {
 	ariaLabel?: string;
 	isVisibleInCarousel?: boolean;
 };
-
-const dotsLimit = 5;
-const mobileDotSize = 6;
-const mobileDotMargin = 3;
-const mobileTabSize = 24;
-const mobileTabMargin = 3;
 
 const ProductCardMediaCarousel = ({
 	images,

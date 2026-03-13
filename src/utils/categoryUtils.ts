@@ -1,16 +1,46 @@
+import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
+
+import {
+	getCityUrlAsPath,
+	getCityUrlHref,
+	getGlobalPageUrlAsPath,
+	getGlobalPageUrlHref,
+} from 'Utils/cityUtils';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
+import { getPlacesToVisitSlug } from 'Utils/placesToVisit';
 import PlatformUtils from 'Utils/platformUtils';
+import {
+	getCategoriesInfoByCityCode,
+	getCategoriesInfoById,
+	getCitiesMap,
+	getCityIdByCityCode,
+	getCollectionCardById,
+	getCollectionCardIdsByCityCode,
+	getCurrenciesMap,
+	getSubCategoriesInfoById,
+} from 'Utils/stateUtils';
+import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
 import {
 	addQueryParamToString,
 	getApiString,
 	getBaseUrl,
 	getSEOLanguageLabel,
+	getUrlSlugByLang,
 } from 'Utils/urlUtils';
 
 import type { TCategory } from 'ReduxTypes/categories';
 
-import { TICKET_CATEGORY_ID } from 'Constants/constants';
+import {
+	ALL_COLLECTIONS,
+	ALL_SUB_CATEGORIES,
+	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
+	FILTER_VIEW_PAGE_TYPE,
+	GLOBAL_CITY_CODE,
+	TICKET_CATEGORY_ID,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
+import { isServer } from './envUtils';
 import { getWhitelistedCategoryIds } from './hostUtils';
 
 const getParams = (category: any) => {
@@ -207,3 +237,361 @@ export const getCatSubCatOGImageParams = ({
 		}),
 	};
 };
+
+type OwnPropsType = {
+	id?: string;
+	cityCode?: string;
+	isHeaderDropdown?: boolean;
+	isFilters?: boolean;
+	subCategoryCarousel?: boolean;
+	lang?: string;
+	isExperiencePage?: boolean;
+	isOnCollectionPage?: boolean;
+	isOnTicketedSubCategoryPage?: boolean;
+	primaryCategory?: string | number;
+	parentSpan?: any;
+};
+
+// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+const getCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
+	`/[lang]/category/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
+
+// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
+	`/[lang]/subcategory/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
+
+const getTourListPageAsPath = ({ lang, cityCode }: any) =>
+	cityCode &&
+	`${
+		lang && lang !== 'en' ? `/${lang}` : ''
+	}/tours/${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}/`;
+
+const getTourListPageHref = ({ lang }: any) =>
+	`${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]/`;
+
+export const getAllPlacesToVisitURL = ({ lang, cityCode }: any) =>
+	cityCode &&
+	`${lang && lang !== 'en' ? `/${lang}` : ''}/${getPlacesToVisitSlug(
+		lang,
+	)}-pv-${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}/`;
+
+export const categoryDropdownProps = (
+	state: object,
+	ownProps: OwnPropsType,
+) => {
+	const collectionCardIds = getCollectionCardIdsByCityCode(
+		state,
+		ownProps.cityCode,
+	);
+	// @ts-expect-error TS(7034): Variable 'collectionInfoByCardIds' implicitly has ... Remove this comment to see the full error message
+	let collectionInfoByCardIds = [];
+	collectionCardIds &&
+		collectionCardIds.forEach((id: any) =>
+			collectionInfoByCardIds.push(getCollectionCardById(state, id)),
+		);
+	return {
+		categoriesAndSubCategoriesInfo: getCategoriesAndSubCategoriesInfo(
+			state,
+			ownProps,
+		),
+		// @ts-expect-error TS(7005): Variable 'collectionInfoByCardIds' implicitly has ... Remove this comment to see the full error message
+		collectionInfoByCardIds,
+		citiesMap: getCitiesMap(state),
+		currenciesMap: getCurrenciesMap(state),
+	};
+};
+
+export const getCategoriesAndSubCategoriesInfo = (
+	state: any,
+	ownProps: OwnPropsType,
+): Array<TCategoriesAndSubCategoriesInfoItem> => {
+	const {
+		cityCode = GLOBAL_CITY_CODE,
+		isHeaderDropdown,
+		isFilters,
+		subCategoryCarousel,
+		lang,
+		isOnTicketedSubCategoryPage,
+		parentSpan,
+	} = ownProps;
+	const tracer = isServer() ? require('dd-trace') : null;
+	const activeSpan = tracer?.scope()?.active();
+	const getCategoriesAndSubCategoriesInfoSpan = tracer?.startSpan(
+		'get_categories_and_subcategories_info',
+		{
+			childOf: parentSpan ?? activeSpan,
+		},
+	);
+	try {
+		let categoriesByCityCode = getCategoriesInfoByCityCode(state, cityCode);
+		const cityId = getCityIdByCityCode(state, cityCode);
+		let categoriesAndSubCategoriesInfo = [];
+
+		if (isHeaderDropdown) {
+			categoriesAndSubCategoriesInfo.push({
+				name:
+					cityCode === GLOBAL_CITY_CODE
+						? strings?.TOP_ATTRACTION.GLOBAL
+						: strings?.formatString(
+								strings?.TOP_ATTRACTION.CITY,
+								state?.city?.citiesMap?.[cityCode]?.displayName,
+						  ),
+				id: ALL_COLLECTIONS,
+				isCategory: true,
+				as: getAllPlacesToVisitURL({ lang, cityCode }),
+				actualName: '',
+			});
+		}
+
+		if (isFilters && cityCode && cityCode !== GLOBAL_CITY_CODE) {
+			categoriesAndSubCategoriesInfo.push({
+				name: strings.CATEGORY_PAGE.ALL,
+				id: ALL_COLLECTIONS,
+				isCategory: true,
+				href: getTourListPageHref({ lang }),
+				as: getTourListPageAsPath({ lang, cityCode }),
+				actualName: '',
+			});
+		}
+
+		categoriesByCityCode &&
+			categoriesByCityCode.map((id: any) => {
+				const categoryInfoById = getCategoriesInfoById(
+					state,
+					id,
+					cityCode,
+				);
+				const { name, subCategories, urlSlugs, displayName, heading } =
+					categoryInfoById || {};
+				const categoryUrlAsPath = getUrlSlugByLang({
+					urlSlugs,
+					lang,
+				});
+				const categoryUrlHref = getCategoryUrlHref({
+					id,
+					lang,
+					cityId,
+				});
+				categoriesAndSubCategoriesInfo.push({
+					actualName: name,
+					name: displayName || name,
+					id,
+					isCategory: true,
+					href: categoryUrlHref,
+					as: categoryUrlAsPath,
+					subCategories,
+					heading,
+				});
+				if (subCategoryCarousel) {
+					categoriesAndSubCategoriesInfo.push({
+						name: strings.CATEGORY_PAGE.ALL,
+						id: ALL_SUB_CATEGORIES,
+						isCategory: false,
+						href: categoryUrlHref,
+						as: categoryUrlAsPath,
+						categoryId: id,
+						actualName: '',
+					});
+				}
+				subCategories?.forEach((subCategory: any) => {
+					const subCategoryInfoById = getSubCategoriesInfoById(
+						state,
+						subCategory,
+						cityCode,
+					);
+					const { name, urlSlugs, displayName, heading } =
+						subCategoryInfoById || {};
+					const subCategoryUrlAsPath = getUrlSlugByLang({
+						urlSlugs,
+						lang,
+					});
+					const subCategoryUrlHref = getSubCategoryUrlHref({
+						id: subCategory,
+						lang,
+						cityId,
+					});
+					categoriesAndSubCategoriesInfo.push({
+						actualName: name,
+						name: displayName || name,
+						id: subCategory,
+						isCategory: false,
+						href: subCategoryUrlHref,
+						as: subCategoryUrlAsPath,
+						categoryId: id,
+						heading,
+					});
+				});
+			});
+
+		if (isOnTicketedSubCategoryPage) {
+			categoriesAndSubCategoriesInfo =
+				categoriesAndSubCategoriesInfo.filter(
+					({ id }) => id !== ALL_SUB_CATEGORIES,
+				);
+		}
+
+		return categoriesAndSubCategoriesInfo;
+	} finally {
+		getCategoriesAndSubCategoriesInfoSpan?.finish();
+	}
+};
+
+export const getSubCategoriesInfoByCategoryId = (
+	categoriesAndSubCategoriesInfo: Array<TCategoriesAndSubCategoriesInfoItem>,
+	selectedCategoryId: number,
+) => {
+	let subCategoryInfo: Array<TCategoriesAndSubCategoriesInfoItem> = [];
+	categoriesAndSubCategoriesInfo.forEach((category: any) => {
+		const { categoryId } = category;
+		if (categoryId === selectedCategoryId) subCategoryInfo.push(category);
+	});
+	return subCategoryInfo;
+};
+
+export const getBreadCrumbsForFilterViewPage = ({
+	pageType,
+	lang,
+	cityDisplayName,
+	cityUrlSlugs,
+	categoryId,
+	cityId,
+	categoryUrlSlugs,
+	categoryDisplayName,
+	cityCode,
+	name,
+	localizedStrings: serverStrings,
+	subCategoryDisplayName,
+}: any) => {
+	// @ts-expect-error TS(7034): Variable 'linkTexts' implicitly has type 'any[]' i... Remove this comment to see the full error message
+	let linkTexts;
+	// @ts-expect-error TS(7034): Variable 'linkHrefs' implicitly has type 'any[]' i... Remove this comment to see the full error message
+	let linkHrefs;
+	// @ts-expect-error TS(7034): Variable 'linkUrls' implicitly has type 'any[]' in... Remove this comment to see the full error message
+	let linkUrls;
+	if (serverStrings) {
+		strings.setContent({
+			default: serverStrings,
+		});
+	}
+
+	const globalPageHref = getGlobalPageUrlHref({ lang });
+	const globalPageAsPath = getGlobalPageUrlAsPath({ lang });
+	const cityUrlHref = cityDisplayName
+		? getCityUrlHref({ lang, cityCode })
+		: '';
+	const cityUrlAsPath = cityDisplayName
+		? getCityUrlAsPath({
+				lang,
+				urlSlugs: cityUrlSlugs,
+		  })
+		: '';
+	const categoryUrlHref = categoryId
+		? getCategoryUrlHref({
+				lang,
+				id: categoryId,
+				cityId,
+		  })
+		: null;
+	const categoryUrlAsPath = categoryUrlSlugs
+		? getUrlSlugByLang({
+				lang,
+				urlSlugs: categoryUrlSlugs,
+		  })
+		: null;
+	switch (pageType) {
+		case FILTER_VIEW_PAGE_TYPE.PERSONA:
+		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
+			linkTexts = cityDisplayName
+				? [
+						strings.BREADCRUMB_HOME,
+						strings.formatString(
+							strings.THINGS_TO_DO_IN_CITY,
+							cityDisplayName,
+						),
+						categoryDisplayName,
+				  ]
+				: [strings.BREADCRUMB_HOME, name];
+			linkHrefs = cityDisplayName
+				? [globalPageHref, cityUrlHref, '']
+				: [globalPageHref, ''];
+			linkUrls = cityDisplayName
+				? [globalPageAsPath, cityUrlAsPath, '']
+				: [globalPageAsPath, ''];
+			break;
+		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
+			linkTexts = cityDisplayName
+				? [
+						strings.BREADCRUMB_HOME,
+						strings.formatString(
+							strings.THINGS_TO_DO_IN_CITY,
+							cityDisplayName,
+						),
+						categoryDisplayName,
+						subCategoryDisplayName,
+				  ]
+				: [strings.BREADCRUMB_HOME, categoryDisplayName, name];
+			linkHrefs = cityDisplayName
+				? [globalPageHref, cityUrlHref, categoryUrlHref, '']
+				: [globalPageHref, categoryUrlHref, ''];
+			linkUrls = cityDisplayName
+				? [globalPageAsPath, cityUrlAsPath, categoryUrlAsPath, '']
+				: [globalPageAsPath, categoryUrlAsPath, ''];
+			break;
+		case FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE:
+			linkTexts = cityDisplayName
+				? [
+						strings.BREADCRUMB_HOME,
+						strings.formatString(
+							strings.THINGS_TO_DO_IN_CITY,
+							cityDisplayName,
+						),
+						strings.formatString(
+							strings.TOP_EXPERIENCES_IN_CITY,
+							cityDisplayName,
+						),
+				  ]
+				: [strings.BREADCRUMB_HOME, ''];
+			linkHrefs = cityDisplayName
+				? [globalPageHref, cityUrlHref, '']
+				: [globalPageHref, ''];
+			linkUrls = cityDisplayName
+				? [globalPageAsPath, cityUrlAsPath, '']
+				: [globalPageAsPath, ''];
+			break;
+		default:
+			linkTexts = [];
+			linkHrefs = [];
+			linkUrls = [];
+			break;
+	}
+	return {
+		// @ts-expect-error TS(7005): Variable 'linkTexts' implicitly has an 'any[]' typ... Remove this comment to see the full error message
+		linkTexts,
+		// @ts-expect-error TS(7005): Variable 'linkUrls' implicitly has an 'any[]' type... Remove this comment to see the full error message
+		linkUrls,
+		// @ts-expect-error TS(7005): Variable 'linkHrefs' implicitly has an 'any[]' typ... Remove this comment to see the full error message
+		linkHrefs,
+	};
+};
+
+export const removeCategoryDefaultParamsKeys = (query: any) => {
+	const newQuery = Object.assign({}, query);
+	Object.keys(newQuery).forEach(key => {
+		if (!CATEGORY_PAGE_DEFAULT_SORTING_PARAMS.includes(key)) {
+			delete newQuery[key];
+		}
+	});
+	return newQuery;
+};
+
+export const getSubCategoryCanonicalUrl = ({ urlSlugs, lang }: any) =>
+	`${getBaseUrl()}${getUrlSlugByLang({
+		urlSlugs,
+		lang,
+	})}`;
+
+export const getCategoryCanonicalUrl = ({ urlSlugs, lang }: any) =>
+	`${getBaseUrl()}${getUrlSlugByLang({
+		urlSlugs,
+		lang,
+	})}`;

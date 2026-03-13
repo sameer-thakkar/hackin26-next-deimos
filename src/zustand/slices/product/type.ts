@@ -7,9 +7,20 @@ export type TProductSliceState = {
 export type TProductSliceActions = {
 	setProducts: (products: TProducts) => void;
 	addProduct: (product: TProduct) => void;
+	addProducts: (products: TProduct[]) => void;
 };
 
-export type TProductSlice = TProductSliceState & TProductSliceActions;
+export type TProductSliceLoaders = {
+	loadProductById: (params: {
+		tourGroupId: string;
+		language?: string;
+		currency?: string;
+	}) => Promise<void>;
+};
+
+export type TProductSlice = TProductSliceState &
+	TProductSliceActions &
+	TProductSliceLoaders;
 
 export type TProducts = {
 	[id: string]: TProduct;

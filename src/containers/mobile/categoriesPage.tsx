@@ -15,7 +15,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 
 import { trackSectionViews } from 'Utils/analytics';
-import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
+import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 

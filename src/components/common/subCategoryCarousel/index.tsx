@@ -31,15 +31,15 @@ import {
 
 import {
 	getCategoriesAndSubCategoriesInfo,
-	getCategoryUrlAsPath,
 	getSubCategoriesInfoByCategoryId,
-} from 'Utils/collectionsUtils';
+} from 'Utils/categoryUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentLanguageCode,
 	getSubCategoryFiltersDataByCategoryId,
 } from 'Utils/stateUtils';
+import { getUrlSlugByLang } from 'Utils/urlUtils';
 
 import { ALL_SUB_CATEGORIES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -90,7 +90,7 @@ const SubCategoryCarousel: FC<
 		);
 
 	const categoryUrlAsPath = useMemo(() => {
-		return getCategoryUrlAsPath({
+		return getUrlSlugByLang({
 			urlSlugs: categoryUrlSlugs,
 			lang,
 		});

@@ -115,6 +115,7 @@ const StyledMobileHeader = styled.header<{
 	$isAtTop?: boolean;
 	$isTravelGuidePage?: boolean;
 	$isCollectionPage?: boolean;
+	$showOutline?: boolean;
 }>`
 	&.mobile-header {
 		position: sticky;
@@ -130,7 +131,9 @@ const StyledMobileHeader = styled.header<{
 			$currentPage === PAGE_TYPE.SEARCH_LIST || $currentPage === ''
 				? `100`
 				: `100001`};
-		padding: 0 ${token('spacing.space.16')};
+		padding: 0
+			${({ $currentPage }) =>
+				$currentPage === PAGE_TYPE.COLLECTION ? 1 : 1.5}rem;
 		outline-color: ${({ $isAtTop, $transparentBg }) =>
 			$isAtTop || $transparentBg ? 'transparent' : colors.GREY.EB};
 		outline-width: ${({ $isAtTop, $transparentBg }) =>
@@ -642,6 +645,9 @@ class HeaderElements extends React.Component<
 			!transparentBar &&
 			!!document.getElementById(HOW_IT_WORKS_SECTION_ID);
 
+		const isCollectionPage = currentPage === PAGE_TYPE.COLLECTION;
+		const showOutline = isCollectionPage || (!isAtTop && !transparentBar);
+
 		return (
 			<StyledMobileHeader
 				className={classNames('mobile-header', className)}
@@ -649,6 +655,7 @@ class HeaderElements extends React.Component<
 				$transparentBg={transparentBar}
 				$isTravelGuidePage={travelGuidePage}
 				$isAtTop={isAtTop}
+				$showOutline={showOutline}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
 			>

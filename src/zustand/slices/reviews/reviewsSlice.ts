@@ -1,6 +1,7 @@
 import type { TStateCreator } from 'Zustand/type';
 
 import { reviewsStoreActions } from './actions';
+import { reviewsStoreLoaders } from './loaders';
 import { reviewsStoreState } from './state';
 import type { TReviewsSlice } from './types';
 
@@ -15,4 +16,5 @@ export const reviewsSlice: TStateCreator<TReviewsSlice> = (
 ) => ({
 	...reviewsStoreState(set, get, store),
 	...reviewsStoreActions(set, get, store),
+	...reviewsStoreLoaders(set, get, store),
 });

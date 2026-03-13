@@ -9,7 +9,7 @@ import { css } from '@headout/pixie/css';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 
 import { BUTTON_LOADING_THRESHOLD_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';

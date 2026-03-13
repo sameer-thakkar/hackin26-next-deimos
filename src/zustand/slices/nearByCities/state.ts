@@ -6,4 +6,5 @@ export const nearByCitiesStoreState: TStateCreator<
 	TNearByCitiesSliceState
 > = () => ({
 	nearByCities: {},
+	nearByCitiesDataLoaded: {},
 });

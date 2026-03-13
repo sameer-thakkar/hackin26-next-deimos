@@ -11,7 +11,7 @@ import {
 	getCouponError,
 	getDiscount,
 } from 'Utils/breakupUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { read } from 'Utils/localStorageUtils';
 import {
 	getAppliedPromoCode,

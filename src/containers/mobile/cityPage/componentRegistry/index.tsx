@@ -24,86 +24,88 @@ import { TopAttractionsDataStoreHelper } from './utils/dataStoreHelpers/topAttra
 import type { TComponentRegistry } from './types';
 
 const TopAttractionSectionV2 = dynamic(
-	/* webpackChunkName: 'TopAttractionSectionV2' */
-	() => import('Components/mobile/topAttractionSectionV2'),
+	() =>
+		import(
+			/* webpackChunkName: 'TopAttractionSectionV2' */ 'Components/mobile/topAttractionSectionV2'
+		),
 );
 
-const SliceTopAttractionsSectionLoader = dynamic(
-	/* webpackChunkName: 'SliceTopAttractionsSectionLoader' */
-	() =>
-		import('@headout/espeon/components/SliceTopAttractionsSection').then(
-			mod => mod.SliceTopAttractionsSectionLoader,
-		),
+const SliceTopAttractionsSectionLoader = dynamic(() =>
+	import(
+		/* webpackChunkName: 'SliceTopAttractionsSectionLoader' */ '@headout/espeon/components/SliceTopAttractionsSection'
+	).then(mod => mod.SliceTopAttractionsSectionLoader),
 );
 
 const ItinerariesBlogSection = dynamic(
-	/* webpackChunkName: 'ItinerariesBlogSection' */
-	() => import('Components/mobile/itinerariesBlogSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'ItinerariesBlogSection' */ 'Components/mobile/itinerariesBlogSection'
+		),
 );
 
 const TopOffers = dynamic(
-	/* webpackChunkName: 'TopOffers' */
-	() => import('Components/mobile/topOffersSection'),
-);
-
-const TopOffersSectionLoader = dynamic(
-	/* webpackChunkName: 'TopOffersSectionLoader' */
 	() =>
 		import(
-			'Components/mobile/topOffersSection/topOffersSectionLoader'
-		).then(mod => mod.TopOffersSectionLoader),
+			/* webpackChunkName: 'TopOffers' */ 'Components/mobile/topOffersSection'
+		),
+);
+
+const TopOffersSectionLoader = dynamic(() =>
+	import(
+		/* webpackChunkName: 'TopOffersSectionLoader' */ 'Components/mobile/topOffersSection/topOffersSectionLoader'
+	).then(mod => mod.TopOffersSectionLoader),
 );
 
 const PersonaSection = dynamic(
-	/* webpackChunkName: 'PersonaAffinityEntryBox' */
-	() => import('Containers/mobile/PersonaAffinityEntryBox/'),
+	() =>
+		import(
+			/* webpackChunkName: 'PersonaAffinityEntryBox' */ 'Containers/mobile/PersonaAffinityEntryBox/'
+		),
 );
 
 const CityPageProductFeed = dynamic(
-	/* webpackChunkName: 'CityPageProductFeed' */
-	() => import('Containers/mobile/cityPageProductFeed'),
-);
-
-const ProductFeedLoader = dynamic(
-	/* webpackChunkName: 'ProductFeedLoader' */
 	() =>
 		import(
-			'Containers/mobile/cityPageProductFeed/components/ProductFeedLoader'
-		).then(mod => mod.ProductFeedLoader),
+			/* webpackChunkName: 'CityPageProductFeed' */ 'Containers/mobile/cityPageProductFeed'
+		),
 );
 
-const HorizontalCityCardGallery = dynamic(
-	/* webpackChunkName: 'HorizontalCityCardGallery' */
-	() =>
-		import('Components/mobile/horizontalCityCardGallery/').then(
-			mod => mod.HorizontalCityCardGallery,
-		),
+const ProductFeedLoader = dynamic(() =>
+	import(
+		/* webpackChunkName: 'ProductFeedLoader' */ 'Containers/mobile/cityPageProductFeed/components/ProductFeedLoader'
+	).then(mod => mod.ProductFeedLoader),
+);
+
+const HorizontalCityCardGallery = dynamic(() =>
+	import(
+		/* webpackChunkName: 'HorizontalCityCardGallery' */ 'Components/mobile/horizontalCityCardGallery/'
+	).then(mod => mod.HorizontalCityCardGallery),
 );
 
 const ThingsToDoSection = dynamic(
-	/* webpackChunkName: 'thingsToDoSection' */
-	() => import('Components/mobile/thingsToDoSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'thingsToDoSection' */ 'Components/mobile/thingsToDoSection'
+		),
 );
 
 const ExperiencesSection = dynamic(
-	/* webpackChunkName: 'ExperiencesSection' */
-	() => import('Components/mobile/experiencesSection'),
-);
-
-const ExperiencesSectionLoader = dynamic(
-	/* webpackChunkName: 'ExperiencesSectionLoader' */
 	() =>
 		import(
-			'Components/mobile/experiencesSection/components/ExperiencesSectionLoader'
-		).then(mod => mod.ExperiencesSectionLoader),
+			/* webpackChunkName: 'ExperiencesSection' */ 'Components/mobile/experiencesSection'
+		),
 );
 
-const LfcWrapper = dynamic(
-	/* webpackChunkName: 'LfcWrapper' */
-	() =>
-		import('Containers/mobile/cityPage/components/lfcWrapper').then(
-			mod => mod.LfcWrapper,
-		),
+const ExperiencesSectionLoader = dynamic(() =>
+	import(
+		/* webpackChunkName: 'ExperiencesSectionLoader' */ 'Components/mobile/experiencesSection/components/ExperiencesSectionLoader'
+	).then(mod => mod.ExperiencesSectionLoader),
+);
+
+const LfcWrapper = dynamic(() =>
+	import(
+		/* webpackChunkName: 'LfcWrapper' */ 'Containers/mobile/cityPage/components/lfcWrapper'
+	).then(mod => mod.LfcWrapper),
 );
 
 /**

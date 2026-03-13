@@ -16,7 +16,7 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
-import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
+import { getAllPlacesToVisitURL } from 'Utils/categoryUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCollectionCardIdsByCityCode,

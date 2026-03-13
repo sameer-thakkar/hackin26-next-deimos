@@ -7,12 +7,12 @@ import { serverFunctions } from 'Containers/common/cityCollectionsPage';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 
-import { isNoIndex } from 'Utils/collectionsUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { getPlacesToVisitSlug } from 'Utils/placesToVisit';
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+import { isNoIndex } from 'Utils/seoUtils';
 import { getCitiesMap, getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 

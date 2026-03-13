@@ -1,0 +1,35 @@
+export type TAvailabilityFilter = 'all' | 'today' | 'tomorrow';
+
+export type TProductCardsSectionProps = {
+	/** Collection ID to fetch products for */
+	collectionId: string;
+
+	/** Whether mobile variant should be rendered */
+	isMobile?: boolean;
+
+	/**
+	 * Highlighted/pinned product ID (will show as "Your Pick").
+	 * If provided and exists in the product list, this product will be moved to the front.
+	 */
+	highlightedProductId?: number;
+
+	/** Whether to disable ratings label on all cards */
+	disableRatingsLabel?: boolean;
+
+	/**
+	 * Availability filter to apply (all/today/tomorrow).
+	 * When set to 'today' or 'tomorrow', only products with availability on that day will be shown.
+	 * Default: 'all'
+	 */
+	availabilityFilter?: TAvailabilityFilter;
+
+	/** Callback when product info/details is clicked (mobile only) */
+	onInfoClick?: (productId: number) => void;
+
+	/**
+	 * Callback when available filters change.
+	 * Returns array of filters that have products available.
+	 * Example: ['all', 'today'] if products are available today but not tomorrow
+	 */
+	onAvailableFiltersChange?: (filters: TAvailabilityFilter[]) => void;
+};

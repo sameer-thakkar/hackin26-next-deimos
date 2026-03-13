@@ -1542,6 +1542,8 @@ export const DE = {
 				'Um Ihnen die Entscheidung zu erleichtern, haben wir aus Hunderten von Erlebnissen die besten {0} für Sie ausgewählt.',
 			RATINGS_LABEL: 'Von über {0} Reisenden empfohlen',
 			RATINGS_DESCRIPTION: 'Lesen Sie aktuelle Bewertungen',
+			AUTHORISED_LABEL:
+				'Headout ist ein autorisierter und zuverlässiger Partner dieses Veranstaltungsortes.',
 			OVERVIEW_LABEL: 'Alles auf einen Blick',
 			OVERVIEW_DESCRIPTION: '{0}: alle Details anzeigen',
 		},
@@ -2028,6 +2030,8 @@ export const DE = {
 			DE: 'Deutsch',
 			PT: 'Portugiesisch',
 			NL: 'Niederländisch',
+			RU: 'Russisch',
+			PL: 'Polnisch',
 		},
 	},
 
@@ -2466,7 +2470,7 @@ export const DE = {
 	TIMINGS: 'Zeiten',
 	AMENITIES: 'Ausstattung',
 	ACCESSIBILITY: 'Barrierefreiheit',
-	RESCTRICTED_ITEMS: 'Einschränkungen',
+	RESTRICTED_ITEMS: 'Einschränkungen',
 	DRESS_CODE: 'Kleiderordnung',
 	GUEST_RESTRICTIONS: 'Gästebeschränkungen',
 	NEAREST_MODE: '{0} in der Nähe',

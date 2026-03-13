@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { trackEvent } from 'Utils/analytics';
 
@@ -9,50 +9,51 @@ export const useFloatingActionButton = (
 ) => {
 	const [showFloatingActionButton, setShowFloatingActionButton] =
 		useState(false);
+	const hasTrackedShow = useRef(false);
+	const eventPayloadRef = useRef(eventPayload);
+	eventPayloadRef.current = eventPayload;
 
-	const trackShowFloatingActionButton = () => {
-		trackEvent({
-			eventName: 'View All Experiences CTA Shown',
-			...eventPayload,
-		});
-	};
-
-	const trackViewAllExperiencesCTA = () => {
+	const trackViewAllExperiencesCTA = useCallback(() => {
 		trackEvent({
 			eventName: 'View All Experiences CTA Clicked',
-			...eventPayload,
+			...eventPayloadRef.current,
 		});
-	};
-
-	const handleIntersection = useCallback(
-		(entries: IntersectionObserverEntry[]) => {
-			entries.forEach(entry => {
-				if (
-					!entry.isIntersecting &&
-					window.scrollY > entry.target.getBoundingClientRect().top
-				) {
-					setShowFloatingActionButton(true);
-					trackShowFloatingActionButton();
-				} else {
-					setShowFloatingActionButton(false);
-				}
-			});
-		},
-		[setShowFloatingActionButton],
-	);
+	}, []);
 
 	useEffect(() => {
-		const observer = new IntersectionObserver(handleIntersection, {
-			threshold: 0,
-			rootMargin: '-20% 0px',
-		});
+		const element = experiencesSectionRef.current;
+		if (!element) return;
 
-		if (experiencesSectionRef.current) {
-			observer.observe(experiencesSectionRef.current);
-		}
+		const observer = new IntersectionObserver(
+			entries => {
+				entries.forEach(entry => {
+					if (
+						!entry.isIntersecting &&
+						entry.boundingClientRect.top < 0
+					) {
+						setShowFloatingActionButton(true);
+						if (!hasTrackedShow.current) {
+							hasTrackedShow.current = true;
+							trackEvent({
+								eventName: 'View All Experiences CTA Shown',
+								...eventPayloadRef.current,
+							});
+						}
+					} else {
+						setShowFloatingActionButton(false);
+					}
+				});
+			},
+			{
+				threshold: 0,
+				rootMargin: '-20% 0px',
+			},
+		);
+
+		observer.observe(element);
 
 		return () => observer.disconnect();
-	}, [handleIntersection, experiencesSectionRef]);
+	}, [experiencesSectionRef]);
 
 	return {
 		showFloatingActionButton,

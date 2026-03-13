@@ -1,11 +1,11 @@
+import { RichText } from 'prismic-reactjs';
 import type { TAccordion } from '@headout/espeon/components/LongformBlocks/LongformBlockAccordion';
+import type { TCollection } from 'Zustand/entityTypes/collection';
 
 import embedStructuredData from 'Components/common/embedStructuredData';
 
-import {
-	getBreadcrumbsForCollectionPage,
-	getBreadCrumbsForFilterViewPage,
-} from 'Utils/collectionsUtils';
+import { getBreadCrumbsForFilterViewPage } from 'Utils/categoryUtils';
+import { getBreadcrumbsForCollectionPage } from 'Utils/collectionsUtils';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -28,6 +28,7 @@ import {
 	OPENGRAPH_VIDEO_URL,
 	SEO_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
+import { USD_CURRENCY_CODE } from 'Constants/currency';
 import { ORGANIZATION, WEBSITE } from 'Constants/schema';
 
 export const getHrefLangTags = (path: string) => {
@@ -245,26 +246,31 @@ export const getListPageScriptMeta = ({
 	});
 };
 
-export const getCollectionRatingsScriptMeta = ({ collection }: any) => {
-	const {
-		id,
-		displayName,
-		heroImageUrl,
-		cardImageUrl,
-		metaDescription,
-		ratingsInfo,
-		startingPrice,
-	} = collection;
-	const { ratingsCount, averageRating } = ratingsInfo ?? {};
-	const { listingPrice, currency } = startingPrice ?? {};
+export const getCollectionRatingsScriptMeta = ({
+	collection,
+}: {
+	collection: TCollection;
+}) => {
+	const { id, displayName, medias, seoInfo, ratings, listingPrice } =
+		collection;
+
+	// Get image URL from medias array
+	const imageUrl = medias?.[0]?.url;
+	const metaDescription = seoInfo?.metaDescription;
+
+	// Map Zustand collection ratings structure
+	const ratingsCount = ratings?.count ?? 0;
+	const averageRating = ratings?.value ?? 0;
+
+	// Map Zustand collection listing price structure
+	const price = listingPrice?.listingPrice;
+	const currency = listingPrice?.currency;
+
 	const itemList = {
 		'@context': 'https://schema.org/',
 		'@type': 'Product',
 		name: displayName,
-		image: [
-			sanitiseURLProtocol(heroImageUrl) ||
-				sanitiseURLProtocol(cardImageUrl),
-		],
+		image: imageUrl ? [sanitiseURLProtocol(imageUrl)] : [],
 		description: metaDescription,
 		sku: String(id),
 		productID: String(id),
@@ -277,8 +283,8 @@ export const getCollectionRatingsScriptMeta = ({ collection }: any) => {
 		offers: {
 			'@type': 'AggregateOffer',
 			availability: 'https://schema.org/InStock',
-			lowPrice: String(listingPrice),
-			priceCurrency: currency,
+			lowPrice: price ? String(price) : '0',
+			priceCurrency: currency ?? USD_CURRENCY_CODE,
 		},
 	};
 	return embedStructuredData({

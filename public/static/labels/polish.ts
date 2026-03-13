@@ -1023,6 +1023,8 @@ export const PL = {
 				'Wykonaliśmy trudną robotę za Ciebie – wybraliśmy tylko najlepsze wycieczki w: {0}, żeby ułatwić Ci wybór.',
 			RATINGS_LABEL: 'Ponad {0} podróżników to uwielbia',
 			RATINGS_DESCRIPTION: 'Przeczytaj nasze ostatnie recenzje',
+			AUTHORISED_LABEL:
+				'Headout jest autoryzowanym i zaufanym partnerem tego obiektu.',
 			OVERVIEW_LABEL: 'Przewodnik dla odwiedzających',
 			OVERVIEW_DESCRIPTION: 'Obowiązkowe atrakcje i ważne informacje',
 		},
@@ -1448,6 +1450,8 @@ export const PL = {
 			DE: 'niemiecki',
 			PT: 'portugalski',
 			NL: 'holenderski',
+			RU: 'rosyjski',
+			PL: 'polski',
 		},
 	},
 	COMBO_UPSELL: {
@@ -1722,7 +1726,7 @@ export const PL = {
 	TIMINGS: 'Godziny',
 	AMENITIES: 'Udogodnienia',
 	ACCESSIBILITY: 'Ułatwienia dostępu',
-	RESCTRICTED_ITEMS: 'Przedmioty zabronione',
+	RESTRICTED_ITEMS: 'Przedmioty zabronione',
 	DRESS_CODE: 'Odpowiedni strój',
 	NEAREST_BUS_STOP: 'Najbliższy przystanek autobusowy',
 	NEAREST_METRO_STATION: 'Najbliższa stacja metra',

@@ -12,7 +12,7 @@ import {
 	getExtraChargesList,
 	getFeeLabel,
 } from 'Utils/breakupUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 
 import { strings } from 'Constants/strings';
 

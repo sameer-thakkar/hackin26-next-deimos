@@ -59,8 +59,8 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getTotalGuestCount } from 'Utils/bookingUtils';
+import { getAllPlacesToVisitURL } from 'Utils/categoryUtils';
 import { getCityCountryCode, getCityCountryName } from 'Utils/cityUtils';
-import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {

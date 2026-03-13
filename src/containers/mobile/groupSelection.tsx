@@ -14,7 +14,7 @@ import { trackEvent } from 'Utils/analytics';
 import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { getBooking, setBookingPeople } from 'Utils/crossSell/stateSelectors';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { getPricing, getProduct } from 'Utils/stateUtils';

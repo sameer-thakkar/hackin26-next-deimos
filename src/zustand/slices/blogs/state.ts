@@ -1,9 +1,8 @@
 import type { TStateCreator } from 'Zustand/type';
 
-import type { TBlogsState } from './type';
+import type { TBlogsSliceState } from './types';
 
-export const blogsState: TStateCreator<TBlogsState> = () => {
-	return {
-		blogs: {},
-	};
-};
+export const blogsStoreState: TStateCreator<TBlogsSliceState> = () => ({
+	blogs: {},
+	blogsDataLoaded: {},
+});

@@ -6,6 +6,7 @@ import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
+import { Masthead } from '@headout/espeon/components/Masthead';
 
 import withCookies from 'HOC/withCookies';
 
@@ -14,9 +15,9 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import ProductCardList from 'Components/common/productCardList';
+import { SectionsTabCarousel } from 'Components/common/sectionsTabCarousel';
+import type { TSectionTabInfo } from 'Components/common/sectionsTabCarousel/types';
 import NavigationButtons from 'Components/desktop/navigationButtons';
-import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
-import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 import { TopAttractionSectionContainer } from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
@@ -86,13 +87,6 @@ const BlogsSection = dynamic(
 		),
 );
 
-const CuratedCollectionHeader = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'CuratedCollectionHeader' */ 'Components/common/curatedCollectionHeader'
-		),
-);
-
 const Blocks = dynamic(
 	() =>
 		import(
@@ -109,7 +103,7 @@ const BreadCrumb = dynamic(
 const ReviewSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'ReviewSection' */ 'Components/common/reviewSection'
+			/* webpackChunkName: "reviewSection" */ 'Components/common/reviewSection'
 		),
 );
 const ThingsToDoSection = dynamic(
@@ -145,7 +139,7 @@ const ExpandedCategoryView = dynamic(
 const TopAttractionSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'TopAttractionSection' */ 'Components/desktop/topAttractionSection'
+			/* webpackChunkName: "topAttractionSection" */ 'Components/desktop/topAttractionSection'
 		),
 );
 
@@ -243,7 +237,6 @@ const CitiesPageElements = ({
 	headerImageUrl,
 	headerVideoUrl,
 	cityDescription,
-	cityId,
 	onCityChange,
 	cityCode,
 	location,
@@ -328,7 +321,7 @@ const CitiesPageElements = ({
 		sectionTabInfo,
 		index,
 	}: {
-		sectionTabInfo: SectionTabInfo;
+		sectionTabInfo: TSectionTabInfo;
 		index: number;
 	}) => {
 		const { title } = sectionTabInfo;
@@ -356,25 +349,22 @@ const CitiesPageElements = ({
 		<CityPageContainer className='feed-wrapper'>
 			<HelmetUtilities {...helmetFunctions} />
 			<div className='feed-page-wrapper'>
-				<CuratedCollectionHeader
-					id={cityId ?? 0}
-					poiCount={availableRecommendedProductIds?.length ?? 0}
-					displayName={headerDisplayName}
-					subtext={
+				<Masthead
+					headingText={headerDisplayName as string}
+					descriptionText={
 						cityDescription ||
 						(strings.formatString(
 							strings.THINGS_TO_DO_IN_CITY,
 							cityDisplayName,
 						) as string)
 					}
-					cityCode={cityCode}
-					image={headerImageUrl}
-					video={headerVideoUrl}
-					hasReviews={false}
-					hasOverview={false}
-					hideCityRanking
-					hideButtonCards
-					isCityPage
+					dataQAPrefix='qaid-city-header'
+					badges={[]}
+					bannerImageAlt={headerDisplayName as string}
+					bannerImageURL={headerImageUrl}
+					bannerVideoUrl={headerVideoUrl}
+					isMobile={false}
+					variant='cityPage'
 				/>
 				<div>
 					<SpaceBlock space={4} />

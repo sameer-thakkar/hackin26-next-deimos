@@ -4,7 +4,9 @@ import { HEADOUT_SUPPORT_LINE } from 'Constants/constants';
 
 export const ORGANIZATION = {
 	NAME: 'Headout',
-	URL: getBaseUrl(),
+	get URL() {
+		return getBaseUrl();
+	},
 	LOGO: 'https://cdn-imgix-open.headout.com/logo/png/Headout_purps512.png',
 	IMAGE: 'https://cdn-imgix-open.headout.com/logo/png/Headout_purps512.png',
 	DESCRIPTION:
@@ -34,10 +36,14 @@ export const ORGANIZATION = {
 };
 export const WEBSITE = {
 	NAME: 'Headout',
-	URL: getBaseUrl(),
-	POTENTIAL_ACTION: {
-		TARGET: `${getBaseUrl()}/search?q={search_term_string}`,
-		QUERY_INPUT: 'required name=search_term_string',
+	get URL() {
+		return getBaseUrl();
+	},
+	get POTENTIAL_ACTION() {
+		return {
+			TARGET: `${getBaseUrl()}/search?q={search_term_string}`,
+			QUERY_INPUT: 'required name=search_term_string',
+		};
 	},
 };
 const SCHEMA_ORG_META_DATA = {

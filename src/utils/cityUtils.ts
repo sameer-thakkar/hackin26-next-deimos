@@ -1,4 +1,4 @@
-import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
+import type { TSectionTabInfo } from 'Components/common/sectionsTabCarousel/types';
 
 import { isServer } from 'Utils/envUtils';
 import fetch from 'Utils/fetchWrapper';
@@ -8,6 +8,7 @@ import { getApiCDNBaseUrlV2, getApiString } from 'Utils/urlUtils';
 
 import type { BannerData } from 'ReduxTypes/banner';
 import { CategoryType } from 'ReduxTypes/categories';
+import type { TCity } from 'ReduxTypes/city';
 
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
@@ -24,7 +25,13 @@ import {
 
 export const getCity = (citiesMap: any, cityCode: any) => citiesMap?.[cityCode];
 
-export const getCityUrl = ({ city, paramLang }: any) => {
+export const getCityUrl = ({
+	city,
+	paramLang,
+}: {
+	city: TCity;
+	paramLang: string;
+}) => {
 	const urlSlugs = city?.urlSlugs;
 	const currentLang: string = paramLang
 		? paramLang?.toUpperCase()?.replace(/-/g, '_')
@@ -207,7 +214,7 @@ export const getSectionContainerId = ({
 	return `${type}_${title?.replace(/ /g, '_')}${suffix}`;
 };
 
-export const getSectionTabInfos = (sections: any[]): SectionTabInfo[] => {
+export const getSectionTabInfos = (sections: any[]): TSectionTabInfo[] => {
 	return sections.map((section: any) => {
 		const {
 			title,

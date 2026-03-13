@@ -1,55 +1,46 @@
-import type { MediaType, TMedia } from 'Zustand/entityTypes/generics';
+export type {
+	TListingPrice,
+	TProductCard as TProduct,
+	TProductCancellationPolicy,
+	TProductCardCity as TProductCity,
+	TProductCardContent as TProductContent,
+	TProductCardDescriptor as TProductDescriptor,
+	TProductCardPersona as TProductPersona,
+	TProductCardRatings as TProductRatings,
+	TProductCardSchedule as TProductSchedule,
+} from '@headout/espeon/types';
 
-export type TProduct = {
-	id: number;
-	displayName: string;
-	language: string;
-	urlSlug: string;
-	ratings: {
-		count: number;
-		value: number;
-	};
-	descriptors?: {
-		code?: string;
-		name?: string;
-		displayName?: string;
-		iconUrl?: string;
-		description?: string | null;
-		type?: string;
-	}[];
-	medias: TMedia<MediaType.IMAGE | MediaType.VIDEO>[];
-	listingPrice: TListingPrice;
-	primaryCollection?: TCatObj;
-	primaryCategory?: TCatObj;
-	primarySubCategory?: TCatObj;
-	primaryCity?: {
-		code: string;
-		displayName: string;
-	};
-	personas?: {
-		id: number;
-		displayName: string;
-		type: string;
-	}[];
-	itineraries?: any[];
-	content?: {
-		highlights?: string;
-	};
-	flowType?: string;
-	schedule?: any;
-};
-
-export type TListingPrice = {
-	bestDiscount: number;
-	cashbackType: string;
-	cashbackValue: number;
-	currencyCode: string;
-	finalPrice: number;
-	minimumPayablePrice: number;
-	originalPrice: number;
-	otherPricesExist: boolean;
-	tourId: number;
-	type: string;
-};
-
-type TCatObj = { displayName: string; id: number };
+export type TMediaResourceType =
+	| 'CITY_BANNER_IMAGE'
+	| 'BLOG_BANNER_IMAGE'
+	| 'BLOG_CONTENT_IMAGE'
+	| 'CITY_CARD_IMAGE'
+	| 'COLLECTION_CARD_IMAGE'
+	| 'COLLECTION_HERO_IMAGE'
+	| 'RETARGETING_ADS_IMAGE'
+	| 'EXPERIENCE_PAGE_IMAGE'
+	| 'EXPERIENCE_VIDEO'
+	| 'MICROBRANDS_BANNER_IMAGE'
+	| 'MICROBRANDS_CONTENT_IMAGE'
+	| 'MICROBRANDS_FAVICON_IMAGE'
+	| 'MICROBRANDS_LOGO_IMAGE'
+	| 'GLOBAL_MICROBRANDS_BANNER_IMAGE'
+	| 'MEETING_POINT_IMAGE'
+	| 'MISCELLANEOUS_IMAGE'
+	| 'MISCELLANEOUS_VIDEO'
+	| 'SEATING_CHART_IMAGE'
+	| 'COLLECTION_VIDEO'
+	| 'CITY_BANNER_VIDEO'
+	| 'MB_CITY_BANNER'
+	| 'HO_CITY_BANNER'
+	| 'CATEGORY_GLOBAL'
+	| 'CATEGORY_CITY'
+	| 'SUB_CATEGORY_GLOBAL'
+	| 'SUB_CATEGORY_CITY'
+	| 'PERSONA_AFFINITY'
+	| 'MB_EXPERIENCE'
+	| 'POI_CONTENT'
+	| 'EXPERIENCE_ITINERARY'
+	| 'APP_CITY_BANNER_IMAGE'
+	| 'COLLECTION_BANNER'
+	| 'SUBCATEGORY_BANNER';

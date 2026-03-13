@@ -9,7 +9,8 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import NumberPicker from 'Components/common/numberPicker';
 
 import { isBroadwayShow as isBroadwayShowfromBookingUtils } from 'Utils/bookingUtils';
-import { formatPrice, getProfileText } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
+import { getProfileText } from 'Utils/gen';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 
 import type { PaxTypes } from 'ReduxTypes/paxStore';

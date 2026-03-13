@@ -1190,6 +1190,8 @@ export const QUERY_PARAM = {
 	PAYMENT_PLAN: 'paymentPlan',
 	SRC_VERSION: 'src-version',
 	VERIFICATION_STATUS: 'verificationStatus',
+	SORT_TYPE: 'sort-type',
+	MEDIA_RESOURCE_TYPE: 'media-resource-type',
 };
 
 export const LSCACHE_PARAM = {
@@ -1579,8 +1581,11 @@ export const REWRITE_NORMALISED_HREF_MAP = {
 	CITY_PAGE: '/:lang/(.*)city-:city/',
 };
 
+export const CITIES_SITEMAP_PATH = '/cities';
+
 export const NEXT_LOCATION_PAGE_PATH = {
 	HOME_PAGE: '/',
+	CITIES_LIST: '/[lang]/cities',
 	CITY_PAGE: '/[lang]/cities/[city]',
 	CATEGORY_PAGE: '/[lang]/category/[id]',
 	EXPERIENCE_PAGE: '/[lang]/tour/[id]',

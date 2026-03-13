@@ -23,7 +23,7 @@ import { DeleteConfirmationState } from 'Components/mobile/crossSell/orderDetail
 
 import { getBookingPriceBreakup, getCurrency } from 'Utils/breakupUtils';
 import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getBreakup, getSelectedTourId } from 'Utils/stateUtils';
 
 import { removeBookingStore } from 'Actions/booking';

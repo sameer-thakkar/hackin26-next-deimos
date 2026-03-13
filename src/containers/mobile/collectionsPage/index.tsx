@@ -1,848 +1,296 @@
-// @ts-nocheck
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { connect, useSelector } from 'react-redux';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { shallowEqual, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import dayjs from 'dayjs';
-// eslint-disable-next-line no-restricted-imports
-import styled, { css } from 'styled-components';
+import { shallow } from 'zustand/shallow';
+import { getCollectionBasicInfoById } from 'Zustand/slices/collectionBasicInfo';
+import { getProductById } from 'Zustand/slices/product';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button } from '@headout/eevee';
-import { Pill } from '@headout/espeon/components/common/Pill';
-import { css as pixieCss } from '@headout/pixie/css';
+import type { TLanguageCode } from '@headout/aqua';
+import { Box } from '@headout/eevee';
 
 import {
-	MobileBlogsContainer,
-	SectionHeading as BlogsSectionHeading,
-} from 'Components/common/blogsSection/styles';
+	BelowFoldSections,
+	getMobileSections,
+} from 'Containers/common/collectionsPage/components/belowFoldSections';
+import {
+	DateFilters,
+	type TAvailabilityFilter,
+} from 'Containers/common/collectionsPage/components/dateFilters';
+import { MastheadSection } from 'Containers/common/collectionsPage/components/mastheadSection';
+
 import BreadCrumb from 'Components/common/breadCrumb';
-import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
-import LH3 from 'Components/common/localizedTags/localizedHeading3';
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import {
-	StyledContainer,
-	StyledMwebCarousel,
-} from 'Components/common/proTipsSection/styles';
-import RenderOneOf from 'Components/common/renderOneOf';
-import SkeletonLoader from 'Components/common/skeletonLoader';
-import { SpaceBlock } from 'Components/common/spaceBlock';
-import CollectionDescriptionSwipesheet from 'Components/mobile/collectionDescriptionSwipesheet';
-import CollectionOverview from 'Components/mobile/collectionOverview';
-import { TopAttractionSectionWrapper } from 'Components/mobile/topAttractionSection';
 
-import { Chevron } from 'Assets/commonSvgs';
-import HOGuestBusStop from 'Assets/svg/HOGuestBusStop';
-
-import useAvailabilityFilter from 'Hooks/useAvailabilityFilter';
 import { useFloatingActionButton } from 'Hooks/useFloatingActionButton';
 import { usePopupTracking } from 'Hooks/usePopupTracking';
+import { storeLastVisitedCollection, trackEvent } from 'Utils/analytics';
 import {
-	sendVariableToDataLayer,
-	storeLastVisitedCollection,
-	trackEvent,
-	trackSectionViews,
-} from 'Utils/analytics';
-import { getProductListDetails } from 'Utils/categoryUtils';
-import { getSectionContainerId } from 'Utils/cityUtils';
-import {
-	getAboutSectionPoiInfo,
 	getBreadcrumbsForCollectionPage,
 	isValidUTM,
-	mapDispatchToProps,
-	mapStateToProps,
 } from 'Utils/collectionsUtils';
-import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
+import { scheduleIdleTask } from 'Utils/deferUtils';
+import { isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	getCollectionCitiesRanking,
-	getCollectionReviews,
-	getCurrentCity,
-	getProductCard,
-	isBot,
-} from 'Utils/stateUtils';
+import { getCity, getCurrentCity } from 'Utils/stateUtils';
 
-import { ECollectionType, type Videos } from 'ReduxTypes/collection';
+import { ECollectionType } from 'ReduxTypes/collection';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
-	COLLECTION_PAGE,
 	PLATFORM_NAME,
 } from 'Constants/analytics';
-import {
-	BROADWAY_COLLECTION_ID,
-	COLLECTION_PAGE_SECTIONS,
-	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
-	LTD_COLLECTION_ID,
-	PAGE_TYPE,
-	SUB_CATEGORY_ID_DAY_TRIPS,
-} from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
 import { collectionsPageRecipe } from './styles';
+import type { TCollectionsPageProps, TIdleWindow } from './types';
+import { ECollectionCardFilter } from './types';
 
-const CuratedCollectionHeader = dynamic(
+const ProductDetailsSwipeSheet = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'CuratedCollectionHeader' */ 'Components/common/curatedCollectionHeader'
-		),
-);
-const OldCollectionHeader = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'OldCollectionHeader' */ 'Components/mobile/oldCollectionHeader'
-		),
+			/* webpackChunkName: "productDetailsSwipeSheet" */ 'Containers/mobile/collectionsPage/components/ProductDetailsSwipeSheet'
+		).then(mod => mod.ProductDetailsSwipeSheet),
+	{
+		ssr: false,
+	},
 );
 
-const CollectionReviewsSwipesheet = dynamic(
+const FloatingActionButton = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "collection-reviews-swipesheet" */ 'Components/mobile/collectionReviewsSwipesheet'
-		),
-	{ ssr: false },
+			/* webpackChunkName: "floatingActionButton" */ 'Containers/common/collectionsPage/components/floatingActionButton'
+		).then(mod => mod.FloatingActionButton),
+	{
+		ssr: false,
+	},
 );
-const ProductCard = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "product-card" */ 'Components/common/productCardComponent'
-		),
+
+const ProductCardsSection = dynamic(() =>
+	import(
+		/* webpackChunkName: "productCardsSection" */ 'Containers/common/collectionsPage/components/productCardsSection'
+	).then(mod => mod.ProductCardsSection),
 );
-const CollectionProductCard = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'CollectionProductCard' */ 'Containers/mobile/collectionProductCard'
-		),
-);
-const CollectionSwipeSheet = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'CollectionSwipeSheet' */ 'Components/mobile/collectionSwipeSheet'
-		),
-);
-const SectionsTabCarousel = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "sections-tab-carousel" */ 'Components/mobile/sectionsTabCarousel'
-		),
-);
-const RevampedProductCardGrid = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "revamped-product-card-grid" */ 'Components/mobile/revampedProductCardGrid'
-		),
-);
-const ProductCardGrid = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "product-card-grid" */ 'Components/common/productCardGrid'
-		),
-);
-const BlogsSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "blogsSection" */ 'Components/common/blogsSection'
-		),
-);
-const HorizontalCityCardList = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "horizontal-city-card-list" */ 'Components/mobile/horizontalCityCardList'
-		),
-);
-const Blocks = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "longformBlocks" */ 'Components/common/longformBlocks'
-		),
-);
-const OperatingHourTag = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "operating-hour-tag" */ 'Components/common/operatingHourTag'
-		),
-);
-const ReviewSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "review-section" */ 'Components/common/reviewSection'
-		),
-);
-const ThingsToDoSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "things-to-do-section" */ 'Components/common/thingsToDoSection'
-		),
-);
+
 const DownloadSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "download-section" */ 'Components/common/downloadAppSection'
+			/* webpackChunkName: "downloadAppSection" */ 'Components/common/downloadAppSection'
 		),
 );
-const TopAttractionSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "top-attraction-section" */ 'Components/mobile/topAttractionSection'
-		),
-);
+
 const WhyHeadoutStrip = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "why-headout-strip" */ 'Components/mobile/whyHeadoutStrip'
+			/* webpackChunkName: "collectionsPageWhyHeadoutStrip" */ 'Components/mobile/whyHeadoutStrip'
 		),
 );
-const AboutPoiSection = dynamic(
+
+const CollectionDescriptionSwipesheet = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "about-poi-section" */ 'Containers/common/aboutPoiSection'
+			/* webpackChunkName: "collectionDescriptionSwipesheet" */ 'Components/mobile/collectionDescriptionSwipesheet'
 		),
-);
-const CollectionHighlightSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "collection-highlight-section" */ 'Containers/common/lfcHighlightsSection'
-		),
-);
-const WhyVisitSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "why-visit-section" */ 'Containers/common/whyVisitSection'
-		),
-);
-const FunFactsSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "fun-facts-section" */ 'Containers/common/funFactsSection'
-		),
-);
-const ProTipsSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "pro-tips-section" */ 'Components/common/proTipsSection'
-		),
-);
-const PlanYourVisitSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "plan-your-visit-section" */ 'Containers/common/planYourVisitSection'
-		),
+	{ ssr: false },
 );
 
-const NearByDestinationsSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "NearByDestinationsSection" */ 'Components/common/nearByDestinationsSection'
-		),
+const Blocks = dynamic(() =>
+	import(
+		/* webpackChunkName: "longformBlocks" */ 'Components/common/longformBlocks'
+	).then(mod => mod.default),
 );
 
-/* Styled Components */
-const CollectionWrapper = styled.div`
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	justify-content: flex-start;
-	/* Use clip (not hidden) so horizontal overflow is contained without creating a
-	   scroll container, which would prevent vertical page scroll on mobile. */
-	overflow-x: clip;
-
-	.mobile-grid-wrapper {
-		flex-direction: column;
-		padding: 0 1rem 1rem 0;
-		overflow-x: hidden;
-	}
-
-	.mobile-list-wrapper {
-		margin: 0;
-	}
-
-	.feed-section-header-title {
-		max-width: calc(100dvw - 130px);
-	}
-
-	.blogs-carousel-container {
-		margin-bottom: -3rem;
-	}
-
-	${TopAttractionSectionWrapper} {
-		margin-top: 0;
-
-		.core-section-header-container {
-			padding: 0 1rem 0.75rem 1rem;
-		}
-	}
-
-	.download-section-container {
-		margin: 0 1rem 3rem;
-	}
-
-	.long-form-wrapper {
-		padding: 0 1rem 3rem;
-	}
-
-	${BlogsSectionHeading} {
-		margin-left: 1rem;
-	}
-
-	${MobileBlogsContainer} {
-		padding: 0 1rem;
-	}
-
-	.first-cat-tab {
-		margin-left: 1rem !important;
-	}
-
-	${SubCategoriesContainer} {
-		padding: 0 1rem;
-	}
-
-	.product-list-wrapper .product-grid-wrapper {
-		padding: 0 0 1.5rem 1rem;
-	}
-
-	${StyledContainer} {
-		.section-container .section-header-container {
-			margin-inline: 16px;
-		}
-	}
-
-	${StyledMwebCarousel} {
-		.tips-card:first-child,
-		.tips-card:last-child {
-			margin-inline-start: 16px;
-		}
-	}
-`;
-
-const ExploreSectionContainer = styled.div`
-	margin: 0 1rem;
-	display: flex;
-	flex-direction: column;
-
-	&.explore-collections {
-		margin: 2rem 1rem 0 1rem;
-	}
-
-	&.about-poi,
-	&.plan-your-visit {
-		margin-block-start: 3rem;
-		margin-block-end: 1rem;
-	}
-	&.plan-your-visit {
-		margin-left: 0;
-		margin-right: 0;
-		.feed-section-header-title {
-			@media (max-width: 768px) {
-				margin-inline: 1rem;
-			}
-		}
-		.plan-your-visit-tab-panel {
-			@media (max-width: 768px) {
-				padding-inline: 1rem;
-			}
-		}
-	}
-	&.why-visit,
-	&.highlights {
-		margin-block-start: 1rem;
-		margin-block-end: 0.875rem;
-		margin-inline: 0;
-	}
-
-	.product-list-wrapper .product-grid-wrapper {
-		padding: 0;
-	}
-
-	.core-section-header-container {
-		padding: 0;
-	}
-
-	.mweb-container {
-		.heading-text {
-			margin-inline: 1rem !important;
-		}
-
-		.carousel-card {
-			&:first-child {
-				margin-inline-start: 1rem;
-			}
-
-			scroll-margin-left: 1rem;
-		}
-	}
-`;
-
-const RevampedFilterSection = styled.div`
-	display: flex;
-	flex-direction: row;
-	column-gap: 8px;
-`;
-
-const RevampedCardSection = styled.div`
-	padding: 2rem 1rem 1rem;
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
-`;
-
-const RevampedEmptySection = styled.div`
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-	align-items: center;
-	text-align: center;
-
-	div {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-	}
-
-	p {
-		margin-top: 4px;
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-	}
-`;
-
-const PinnedSection = styled.div<{
-	highlightedCard?: boolean;
-}>`
-	padding: 2rem 1rem 1rem;
-	${({ highlightedCard }) =>
-		highlightedCard &&
-		css`
-			padding: 1.25rem 0.6875rem 0.625rem;
-		`};
-
-	position: relative;
-	${({ highlightedCard }) =>
-		!highlightedCard &&
-		css`
-			&::after {
-				position: absolute;
-				left: 1rem;
-				right: 1rem;
-				bottom: -0.625rem;
-				content: '';
-				display: block;
-				border-bottom: 1px solid ${colors.GREY_DS.G6};
-				height: 0;
-			}
-		`};
-`;
-
-const CarouselSectionContainer = styled.div`
-	display: flex;
-	flex-direction: column;
-	width: 100%;
-	margin-top: 2rem;
-
-	.carousel-sections {
-		display: flex;
-		flex-direction: column;
-
-		.core-section-text-container {
-			margin: 0 0 1rem 1rem;
-		}
-	}
-
-	.product-list-wrapper {
-		width: 100%;
-	}
-`;
-
-const BreadCrumbContainer = styled.div`
-	margin: 0.5rem 0 0;
-
-	ol {
-		padding: 0 1rem;
-	}
-`;
-
-const FeedSectionContainer = styled.div`
-	margin: 0 0 3rem;
-	position: relative;
-
-	.core-section-header {
-		margin: 0 1rem 1.5rem;
-	}
-
-	> .view-all .nearby-cities-see-all {
-		top: 0.25rem;
-		right: 1rem;
-	}
-
-	.circular-categories-wrapper {
-		padding: 0 1rem 0.625rem;
-	}
-`;
-
-const breadCrumbWrapperStyles = pixieCss({
-	paddingInline: 'space.16',
-});
-
-export type CollectionVideo = {
-	url: string;
-	fallbackImage: { url: string; altText: string };
-};
-
-enum ECollectionCardFilter {
-	ALL = 'all',
-	TODAY = 'today',
-	TOMORROW = 'tomorrow',
-}
+const HowHOWorksCarouselSlice = dynamic(() =>
+	import(
+		/* webpackChunkName: "howHOWorksCarouselSlice" */ 'Components/common/howHOWorksCarouselSlice'
+	).then(mod => mod.default),
+);
 
 const CollectionsPage = ({
-	collectionsInfo,
+	id,
 	collectionType,
 	lang,
 	payloadLongFormContent,
-	citiesMap,
 	helmetFunctions,
-	location,
-	paginationParams,
-	productListInfo,
-	pageType,
-	blogPosts,
-	nearByCityCodes,
-	onOverrideLazyload,
-	poiInfo,
 	query,
-}: any) => {
-	const collectionWrapperRef = useRef<HTMLDivElement>(null);
-	const isUser = useSelector(state => !isBot(state));
-	const [pageSortingParams, setPageSortingParams] =
-		useState(paginationParams);
-	useEffect(() => {
-		setPageSortingParams(paginationParams);
-	}, [paginationParams]);
-	const { isLoading, nextPageUrl, productIds, totalItems } =
-		getProductListDetails(productListInfo, pageSortingParams);
+}: TCollectionsPageProps) => {
 	const [productFilter, setProductFilter] = useState<ECollectionCardFilter>(
 		ECollectionCardFilter.ALL,
 	);
-	const [isLoadingCards, setIsLoadingCards] = useState(false);
-	const [highlightTourId, setHighlightTourId] = useState(null);
+	const [highlightTourId, setHighlightTourId] = useState<number | null>(null);
+	const [isProductDetailsSwipeSheetOpen, setIsProductDetailsSwipeSheetOpen] =
+		useState(false);
 	const experiencesSectionRef = useRef<HTMLDivElement>(null);
+	const collectionPoisFetchRef = useRef(false);
+	const trackedCollectionIdRef = useRef<TCollectionsPageProps['id'] | null>(
+		null,
+	);
+
+	// Compute highlightTGID from query params first (needed for selector)
 	const {
-		showOverview,
-		showReviews: showReviewsSwipesheet,
-		showDescription,
-		setShowOverview,
-		setShowReviews: setShowReviewsSwipesheet,
-		setShowDescription,
-	} = usePopupTracking({
-		collectionId: collectionsInfo.id,
-		collectionName: collectionsInfo.displayName,
+		product_id,
+		utm_source,
+		utm_medium,
+		city: secondaryCityCode,
+	} = query ?? {};
+	const highlightTGID = useMemo(() => {
+		if (isValidUTM(product_id ?? '', utm_source ?? '', utm_medium ?? '')) {
+			return Number(product_id);
+		}
+		return undefined;
+	}, [product_id, utm_source, utm_medium]);
+
+	// Combined Zustand selector for better performance (single subscription)
+	const zustandSelector = useCallback(
+		(state: TStoreState) => {
+			const collectionsInfo = state.collections[String(id)] || {};
+
+			let hasValidHighlightedTGID = false;
+			if (highlightTGID) {
+				const product = getProductById(state, highlightTGID);
+				hasValidHighlightedTGID =
+					Number(id) === product?.primaryCollection?.id;
+			}
+
+			const collectionBasicInfo = getCollectionBasicInfoById(state, id);
+			const validSecondaryCityCode =
+				secondaryCityCode &&
+				collectionBasicInfo?.secondaryCities?.includes(
+					secondaryCityCode,
+				)
+					? secondaryCityCode
+					: undefined;
+
+			return {
+				collectionsInfo,
+				hasValidHighlightedTGID,
+				validSecondaryCityCode,
+			};
+		},
+		[id, highlightTGID, secondaryCityCode],
+	);
+
+	const { collectionsInfo, hasValidHighlightedTGID, validSecondaryCityCode } =
+		useZStore(zustandSelector, shallow);
+
+	const {
+		displayName: collectionDisplayName,
+		primaryCity,
+		ratings,
+		content,
+		showProductCardsRatingsLabel,
+	} = collectionsInfo;
+
+	const cityCode = validSecondaryCityCode || primaryCity?.code;
+	const subtext = content?.subtext;
+	const ratingsInfo = {
+		count: ratings?.count || 0,
+		value: ratings?.value || 0,
+		showLabel: showProductCardsRatingsLabel ?? true,
+	};
+
+	const { showDescription, setShowDescription } = usePopupTracking({
+		collectionId: id,
+		collectionName: collectionDisplayName,
 		isMobile: true,
 	});
 
-	const {
-		id,
-		displayName: collectionDisplayName,
-		collectionSectionProductMap,
-		cityCode,
-		subtext,
-		ratingsInfo,
-		heroImageUrl,
-		videos,
-		personaAffinityTags,
-		useOldDesign,
-	}: { videos: Videos } = collectionsInfo;
-
-	const {
-		operatingSchedules,
-		name: poiName,
-		content,
-		recommendedDuration,
-	} = poiInfo ?? {};
-
-	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
-		content?.data ?? {};
-
-	const isPoiCollection = collectionType === ECollectionType.POI;
 	const isDayTripCollection = collectionType === ECollectionType.DAY_TRIP;
 
-	const {
-		quickInfo,
-		aboutPoiDescription,
-		funFacts,
-		transportationOptions,
-		amenities,
-		accessibility,
-		itemRestrictions,
-		clothingRestrictions,
-		guestRestrictions,
-		entrances,
-		timingNotes,
-		poiOpSchedules,
-		location: poiLocation,
-	} = getAboutSectionPoiInfo(poiInfo);
-
-	const city = useSelector(state => getCurrentCity(state));
-	const { hasReviews, collectionRanking } = useSelector(state => {
-		const reviewData = getCollectionReviews(state, id);
-		const citiesRanking = getCollectionCitiesRanking(state, cityCode);
-		const collectionRank = citiesRanking?.findIndex(
-			(rank: number) => rank === id,
-		);
-
+	const { cityDisplayName, cityUrlSlugs } = useSelector(state => {
+		const city = validSecondaryCityCode
+			? getCity(state, validSecondaryCityCode)
+			: getCurrentCity(state);
 		return {
-			hasReviews: !!(
-				reviewData?.reviews && reviewData?.reviews.length > 0
-			),
-			collectionRanking: {
-				rank: collectionRank + 1,
-				totalCount: citiesRanking?.length,
-			},
+			cityDisplayName: city?.displayName ?? '',
+			cityUrlSlugs: city?.urlSlugs,
 		};
-	});
-
-	const { displayName, cityCode: currentCityCode } = city;
+	}, shallowEqual);
 	const { payloadData } = payloadLongFormContent || {};
 	const payloadBlocks = payloadData?.data?.content?.blocks;
 
-	// Tracking callbacks - memoized to prevent double-firing
-	const trackSimilarThingsView = useMemo(
+	useEffect(() => {
+		if (trackedCollectionIdRef.current === id) return;
+		trackedCollectionIdRef.current = id;
+
+		const idleWindow: TIdleWindow = window;
+		const idleCallback = idleWindow.requestIdleCallback;
+		const cancelIdleCallback = idleWindow.cancelIdleCallback;
+		const runAnalytics = () => {
+			storeLastVisitedCollection(collectionsInfo);
+		};
+
+		if (idleCallback) {
+			const handle = idleCallback(runAnalytics, { timeout: 1000 });
+			return () => cancelIdleCallback?.(handle);
+		}
+
+		const timeoutHandle = window.setTimeout(runAnalytics, 0);
+		return () => window.clearTimeout(timeoutHandle);
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- collectionsInfo is stable when id matches
+	}, [id]);
+
+	const { linkTexts, linkUrls } = useMemo(
 		() =>
-			trackSectionViews(
-				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
-				COLLECTION_PAGE.SIMILAR_THINGS_TO_DO,
-			),
-		[],
-	);
-
-	const trackBrowseByThemesView = useMemo(
-		() =>
-			trackSectionViews(
-				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
-				COLLECTION_PAGE.BROWSE_BY_THEMES,
-			),
-		[],
-	);
-
-	const trackReviewsView = useMemo(
-		() =>
-			trackSectionViews(
-				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
-				COLLECTION_PAGE.REVIEWS,
-			),
-		[],
-	);
-
-	const trackNearbyCitiesView = useMemo(
-		() =>
-			trackSectionViews(
-				ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED,
-				COLLECTION_PAGE.NEARBY_CITIES,
-			),
-		[],
-	);
-
-	const pinnedCardsInfo =
-		collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.PINNED_CARDS] ||
-		{};
-	const { tourGroupIds: pinnedCardsId, title: pinnedCardSectionTitle } =
-		pinnedCardsInfo;
-
-	let pinnedCardId = pinnedCardsId?.[0];
-	let pinnedCardTitle = pinnedCardSectionTitle || '';
-	let genericSection =
-		collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.COLLECTION] ||
-		{};
-	let carouselSections = [];
-
-	if (collectionSectionProductMap?.[COLLECTION_PAGE_SECTIONS.CAROUSEL]) {
-		const productMapCarouselSections = collectionSectionProductMap[
-			COLLECTION_PAGE_SECTIONS.CAROUSEL
-		].map(section => ({
-			...section,
-			lazyContainerId: getSectionContainerId({
-				type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
-				title: section.title,
+			getBreadcrumbsForCollectionPage({
+				collection: collectionsInfo,
+				city: {
+					displayName: cityDisplayName,
+					urlSlugs: cityUrlSlugs,
+				},
+				lang,
 			}),
-		}));
+		[collectionsInfo, cityDisplayName, cityUrlSlugs, lang],
+	);
+	const shouldShowBlogSection = isBlogSupportedLang(lang);
 
-		carouselSections = productMapCarouselSections;
-	}
+	// State to track available filters from ProductCardsSection
+	const [availableFilters, setAvailableFilters] = useState<
+		TAvailabilityFilter[]
+	>(['all']);
+	const [fetchingData, setFetchingData] = useState(true);
 
-	useEffect(() => {
-		storeLastVisitedCollection(collectionsInfo);
-	}, [collectionsInfo]);
-
-	const { linkTexts, linkUrls } = getBreadcrumbsForCollectionPage({
-		collection: collectionsInfo,
-		city,
-		lang,
-	});
-	const shouldShowBlogsSection =
-		id === BROADWAY_COLLECTION_ID || id === LTD_COLLECTION_ID
-			? blogPosts.length >= 3
-			: blogPosts.length >= 1;
-
-	const collectionVideoInfo: CollectionVideo = {
-		url: videos?.[0]?.url,
-		fallbackImage: { url: heroImageUrl, altText: collectionDisplayName },
-	};
-
-	useEffect(() => {
-		sendVariableToDataLayer({
-			name: ANALYTICS_PROPERTIES.IS_PINNED_CARD_PRESENT,
-			value: !!pinnedCardId,
-		});
-		sendVariableToDataLayer({
-			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
-			value: !!videos?.length,
-		});
+	const handleProductCardInfoClick = useCallback((productId: number) => {
+		setHighlightTourId(productId);
+		setIsProductDetailsSwipeSheetOpen(true);
 	}, []);
 
-	const hasCarouselSections = !!carouselSections.length;
-	const { product_id, utm_source, utm_medium } = query;
+	const handleAvailableFiltersChange = useCallback(
+		(filters: TAvailabilityFilter[]) => {
+			setAvailableFilters(filters);
+			setFetchingData(false);
 
-	let highlightTGID;
-
-	if (isValidUTM(product_id, utm_source, utm_medium)) {
-		highlightTGID = Number(product_id);
-	}
-
-	const hasValidHighlightedTGID = useSelector(state => {
-		const { primaryCollection } =
-			getProductCard(state, highlightTGID) ?? {};
-		return id === primaryCollection?.id;
-	});
-
-	let filteredProductIdList = [...productIds];
-
-	if (hasValidHighlightedTGID && useOldDesign) {
-		if (!hasCarouselSections) {
-			let updatedProductIdList = productIds.filter(
-				id => id !== highlightTGID,
+			const nonAllFilters = filters.filter(
+				dateFilter => dateFilter !== 'all',
 			);
 
-			if (pinnedCardId && highlightTGID !== pinnedCardId) {
-				updatedProductIdList.unshift(pinnedCardId);
+			if (nonAllFilters.length) {
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.DATE_FILTER_PILL_SHOWN,
+					[ANALYTICS_PROPERTIES.FILTER_TYPE]: nonAllFilters
+						.map(dateFilter => dateFilter.toLocaleUpperCase())
+						.join(', '),
+				});
 			}
-
-			filteredProductIdList = updatedProductIdList;
-		} else {
-			const updatedCarouselSections = carouselSections
-				.map(({ tourGroupIds, ...section }) => ({
-					...section,
-					tourGroupIds: tourGroupIds?.filter(
-						id => id !== highlightTGID,
-					),
-				}))
-				.filter(section => section.tourGroupIds?.length); // Filters out empty arrays
-
-			carouselSections = updatedCarouselSections;
-		}
-
-		pinnedCardId = highlightTGID;
-		pinnedCardTitle = '';
-	}
-
-	const dateFilters = [
-		{
-			text: strings.ALL_DATES,
-			value: ECollectionCardFilter.ALL,
-			showIcon: true,
-			icon: 'CALENDAR',
 		},
-		{
-			text: strings.TODAY,
-			value: ECollectionCardFilter.TODAY,
-		},
-		{
-			text: strings.TOMORROW,
-			value: ECollectionCardFilter.TOMORROW,
-		},
-	];
+		[],
+	);
 
-	const finalProductIdList = useMemo(() => {
-		if (!hasValidHighlightedTGID || useOldDesign)
-			return filteredProductIdList;
-
-		let list = [...productIds];
-
-		const idIndex = list.indexOf(highlightTGID);
-
-		if (idIndex > -1) {
-			const highlightedTGID = list.splice(idIndex, 1)[0];
-			list.unshift(highlightedTGID);
-		}
-
-		return list;
-	}, [productIds, highlightTGID, hasValidHighlightedTGID, useOldDesign]);
-
-	const dateFilterValues = {
-		today: dayjs().format('YYYY-MM-DD'),
-		tomorrow: dayjs().add(1, 'day').format('YYYY-MM-DD'),
-	};
-
-	const { availableProductIds, availableFilters, fetchingData } =
-		useAvailabilityFilter(
-			finalProductIdList,
-			dateFilterValues.today,
-			dateFilterValues.tomorrow,
-			productFilter,
-			!isUser || useOldDesign,
-		);
-
-	const trackDateFilterApplied = (filter: ECollectionCardFilter) => {
-		const selectedDate = dateFilterValues[filter];
-
-		trackEvent({
-			eventName: 'Date Filter Applied',
-			'Date Selected': selectedDate,
-		});
-	};
-
-	useEffect(() => {
-		if (fetchingData && productFilter === ECollectionCardFilter.ALL) return;
-
-		trackDateFilterApplied(productFilter);
-		setIsLoadingCards(true);
-
-		const timer = setTimeout(() => {
-			setIsLoadingCards(false);
-		}, 500);
-
-		return () => clearTimeout(timer);
-	}, [fetchingData, productFilter]);
-
-	useEffect(() => {
-		const filters = availableFilters.filter(
-			dateFilter => dateFilter !== ECollectionCardFilter.ALL,
-		);
-
-		if (filters.length) {
+	const handleFilterChange = useCallback((filter: TAvailabilityFilter) => {
+		setProductFilter(filter as ECollectionCardFilter);
+		scheduleIdleTask(() =>
 			trackEvent({
-				eventName: 'Date Filter Pill Shown',
-				'Filter Type': filters
-					.map(dateFilter => dateFilter.toLocaleUpperCase())
-					.join(', '),
-			});
-		}
-	}, [availableFilters]);
+				eventName: ANALYTICS_EVENTS.DATE_FILTER_APPLIED,
+				[ANALYTICS_PROPERTIES.DATE_SELECTED]: filter,
+			}),
+		);
+	}, []);
 
-	const handleProductCardInfoClick = (productId: number) => {
-		setHighlightTourId(productId);
-	};
-
-	const { showFloatingActionButton, trackViewAllExperiencesCTA } =
-		useFloatingActionButton(experiencesSectionRef, {
-			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
-			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: displayName,
-			[ANALYTICS_PROPERTIES.CITY]: cityCode,
-			[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
-			[ANALYTICS_PROPERTIES.PLATFORM_NAME]: PLATFORM_NAME.MOBILE,
-		});
-
-	const scrollToExperiencesSection = () => {
+	const handleScrollToExperiencesSection = useCallback(() => {
 		if (experiencesSectionRef.current) {
 			const offset = 24;
 			const elementPosition =
@@ -857,560 +305,140 @@ const CollectionsPage = ({
 				});
 			}, 150);
 		}
-	};
+	}, []);
 
-	const hasOverview =
-		attractionAndMustSeeFeatures?.length &&
-		attractionAndMustSeeFeatures?.length > 0;
+	const { showFloatingActionButton, trackViewAllExperiencesCTA } =
+		useFloatingActionButton(experiencesSectionRef, {
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: cityDisplayName,
+			[ANALYTICS_PROPERTIES.CITY]: cityCode,
+			[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
+			[ANALYTICS_PROPERTIES.PLATFORM_NAME]: PLATFORM_NAME.MOBILE,
+		});
 
-	const styles = collectionsPageRecipe({
-		showFloatingActionButton,
-	});
+	const similarCollectionsHeading = useMemo(
+		() =>
+			String(
+				strings.formatString(
+					strings.TOP_ATTRACTION.SIMILAR_COLLECTION,
+					cityDisplayName,
+				),
+			),
+		[cityDisplayName],
+	);
+
+	const belowFoldSections = useMemo(
+		() =>
+			getMobileSections({
+				similarCollectionsHeading,
+				cityCode,
+				isDayTripCollection,
+				shouldShowBlogSection,
+				secondaryCityCode: validSecondaryCityCode,
+			}),
+		[
+			similarCollectionsHeading,
+			cityCode,
+			isDayTripCollection,
+			shouldShowBlogSection,
+			validSecondaryCityCode,
+		],
+	);
+
+	const styles = collectionsPageRecipe();
 
 	return (
-		<CollectionWrapper ref={collectionWrapperRef}>
+		<Box className={styles.root}>
 			<HelmetUtilities {...helmetFunctions} />
 
-			<Conditional if={isPoiCollection || isDayTripCollection}>
-				<div className={styles.floatingActionButtonContainer}>
-					<Button
-						as='button'
-						variant='primary'
-						size='small'
-						btnType='black'
-						state='default'
-						icon={
-							<Chevron
-								orientation='up'
-								strokeColor='white'
-								height={16}
-								width={16}
-							/>
-						}
-						iconPosition='trailing'
-						onClick={event => {
-							event.stopPropagation();
-							trackViewAllExperiencesCTA();
-							scrollToExperiencesSection();
-						}}
-						primaryText={strings.CPEX_VIEW_ALL}
-						className={styles.floatingActionButton}
-					/>
-				</div>
+			<FloatingActionButton
+				isVisible={showFloatingActionButton}
+				buttonText={strings.CPEX_VIEW_ALL}
+				targetSectionRef={experiencesSectionRef}
+				onTrackCTA={trackViewAllExperiencesCTA}
+				size='small'
+				scrollTopOffset={24}
+				scrollDelay={150}
+			/>
 
-				<CuratedCollectionHeader
-					id={id}
-					poiCount={productIds.length}
-					displayName={collectionDisplayName}
-					subtext={subtext}
-					cityCode={cityCode}
-					image={heroImageUrl}
-					video={videos[0]?.url}
-					ratingsInfo={ratingsInfo}
-					hasOverview={hasOverview}
-					hasReviews={hasReviews}
-					collectionRanking={collectionRanking}
-					onOverviewClick={() => setShowOverview(true)}
-					onReviewsClick={() => setShowReviewsSwipesheet(true)}
-					onReadMoreClick={() => setShowDescription(true)}
-				/>
-
-				<CollectionReviewsSwipesheet
-					collectionId={id}
-					open={showReviewsSwipesheet}
-					setOpen={setShowReviewsSwipesheet}
-					onCtaClick={scrollToExperiencesSection}
-					containerRef={collectionWrapperRef}
-				/>
-			</Conditional>
-
-			<Conditional if={!isPoiCollection && !isDayTripCollection}>
-				<BreadCrumbContainer>
-					<BreadCrumb
-						linkTexts={linkTexts}
-						linkUrls={linkUrls}
-						isMobile
-					/>
-				</BreadCrumbContainer>
-
-				<OldCollectionHeader
-					collectionDisplayName={collectionDisplayName}
-					subtext={subtext}
-					ratingsInfo={ratingsInfo}
-					operatingSchedules={operatingSchedules}
-					recommendedDuration={recommendedDuration}
-					poiName={poiName}
-					lang={lang}
-				/>
-			</Conditional>
-
-			<Conditional if={pinnedCardId && useOldDesign}>
-				<PinnedSection highlightedCard={hasValidHighlightedTGID}>
-					<Conditional if={pinnedCardTitle}>
-						<FeedSectionHeader
-							title={pinnedCardTitle}
-							headingType={'h2'}
-							newDesignSystem
-						/>
-					</Conditional>
-					<SpaceBlock size={1} />
-					<ProductCard
-						id={pinnedCardId}
-						key={pinnedCardId}
-						video={
-							!hasValidHighlightedTGID
-								? collectionVideoInfo
-								: undefined
-						}
-						parentIdentifier={createSanitisedIdentifer(
-							pinnedCardTitle,
-						)}
-						carousel
-						fullWidthCards
-						isMobile
-						isPinnedCard
-						priority
-						highlightedCard={hasValidHighlightedTGID}
-					/>
-				</PinnedSection>
-			</Conditional>
-
-			<Conditional if={showOverview}>
-				<CollectionOverview
-					poiInfo={poiInfo}
-					personaAffinityTags={personaAffinityTags}
-					highlights={attractionAndMustSeeFeatures}
-					transportationOptions={transportationOptions}
-					amenities={amenities}
-					accessibility={accessibility}
-					itemRestrictions={itemRestrictions}
-					clothingRestrictions={clothingRestrictions}
-					guestRestrictions={guestRestrictions}
-					entrances={entrances}
-					timingNotes={timingNotes}
-					poiOpSchedules={poiOpSchedules}
-					onClose={() => setShowOverview(false)}
-					onCtaClick={scrollToExperiencesSection}
-				/>
-			</Conditional>
+			<MastheadSection
+				collectionId={String(id)}
+				onReadMoreClick={() => setShowDescription(true)}
+				secondaryCityCode={validSecondaryCityCode}
+			/>
 
 			<Conditional if={showDescription}>
 				<CollectionDescriptionSwipesheet
 					label={collectionDisplayName}
-					description={subtext}
+					description={subtext ?? ''}
 					onClose={() => setShowDescription(false)}
-					onCtaClick={scrollToExperiencesSection}
+					onCtaClick={handleScrollToExperiencesSection}
 				/>
 			</Conditional>
 
-			<Conditional if={!useOldDesign}>
-				<RevampedCardSection ref={experiencesSectionRef}>
-					<Conditional if={availableFilters.length}>
-						<RevampedFilterSection>
-							{dateFilters.map(filter => {
-								const { text, value, showIcon, icon } = filter;
-								return (
-									<Pill
-										key={value}
-										text={text}
-										isActive={productFilter === value}
-										icon={icon ?? ''}
-										showIcon={showIcon ?? false}
-										handleClick={() =>
-											productFilter !== value &&
-											setProductFilter(value)
-										}
-									/>
-								);
-							})}
-						</RevampedFilterSection>
-					</Conditional>
+			<Box
+				className={styles.revampedCardSection}
+				ref={experiencesSectionRef as any}
+			>
+				<DateFilters
+					selectedFilter={productFilter}
+					availableFilters={availableFilters}
+					isLoading={fetchingData}
+					onFilterChange={handleFilterChange}
+				/>
 
-					<Conditional if={fetchingData && !availableFilters.length}>
-						<SkeletonLoader
-							height='34px'
-							width='240px'
-							borderRadius='1000px'
-						/>
-					</Conditional>
-
-					<Conditional
-						if={productFilter === ECollectionCardFilter.ALL}
-					>
-						{finalProductIdList.map((productId, index) => (
-							<CollectionProductCard
-								key={productId}
-								id={productId}
-								userPickPinnedCard={
-									hasValidHighlightedTGID &&
-									productId === highlightTGID
-								}
-								productCardPosition={index + 1}
-								onInfoClick={handleProductCardInfoClick}
-								collectionId={id}
-								descriptorCodeFromV2Api={isDayTripCollection}
-							/>
-						))}
-					</Conditional>
-
-					<Conditional
-						if={
-							isLoadingCards &&
-							productFilter !== ECollectionCardFilter.ALL
-						}
-					>
-						{Array.from(
-							{ length: finalProductIdList.length },
-							(_, i) => (
-								<SkeletonLoader
-									key={i}
-									height='400px'
-									width='100%'
-									borderRadius='16px'
-								/>
-							),
-						)}
-					</Conditional>
-
-					<Conditional
-						if={
-							!isLoadingCards &&
-							productFilter !== ECollectionCardFilter.ALL
-						}
-					>
-						<RenderOneOf
-							positionalConditions={[
-								availableProductIds.length,
-								!availableProductIds.length,
-							]}
-						>
-							<>
-								{availableProductIds.map((productId, index) => (
-									<CollectionProductCard
-										key={productId}
-										id={productId}
-										userPickPinnedCard={
-											hasValidHighlightedTGID &&
-											productId === highlightTGID
-										}
-										productCardPosition={index + 1}
-										onInfoClick={handleProductCardInfoClick}
-										descriptorCodeFromV2Api={
-											isDayTripCollection
-										}
-									/>
-								))}
-							</>
-
-							<RevampedEmptySection>
-								<HOGuestBusStop />
-								<div>
-									<LH3>
-										{strings.INVENTORY_UNAVAILABLE.HEADING}
-									</LH3>
-									<LP>
-										{strings.INVENTORY_UNAVAILABLE.MESSAGE}
-									</LP>
-								</div>
-
-								<Conditional if={availableFilters.length}>
-									<Button
-										as='button'
-										btnType='primary'
-										variant='primary'
-										primaryText={
-											strings.INVENTORY_UNAVAILABLE.CTA
-										}
-										onClick={() =>
-											setProductFilter(
-												ECollectionCardFilter.ALL,
-											)
-										}
-										data-qa-marker='inventory-unavailable-cta'
-										data-qa-id='inventory-unavailable-cta'
-									/>
-								</Conditional>
-							</RevampedEmptySection>
-						</RenderOneOf>
-					</Conditional>
-				</RevampedCardSection>
-			</Conditional>
-
-			<Conditional if={hasCarouselSections && useOldDesign}>
-				<CarouselSectionContainer>
-					<Conditional if={carouselSections?.length >= 4}>
-						<SectionsTabCarousel
-							showIcons={false}
-							sectionTabsInfo={carouselSections}
-							topOffset={136}
-							onOverrideLazyload={onOverrideLazyload}
-							resetAtTop
-						/>
-					</Conditional>
-
-					{carouselSections.map((section, index) => {
-						const { title, tourGroupIds, type, lazyContainerId } =
-							section;
-						if (tourGroupIds && tourGroupIds.length > 0) {
-							const elementId = `${type}_${title.replace(
-								/ /g,
-								'_',
-							)}`;
-							const shouldRenderWithPriority =
-								!pinnedCardId && index === 0;
-							return (
-								<LazyComponent
-									key={elementId}
-									target={
-										shouldRenderWithPriority
-											? 'NONE'
-											: 'USER'
-									}
-									id={lazyContainerId}
-								>
-									<div
-										id={elementId}
-										className={'carousel-sections'}
-									>
-										<FeedSectionHeader
-											title={title}
-											headingType={'h2'}
-											newDesignSystem
-										/>
-										<RevampedProductCardGrid
-											productIds={tourGroupIds}
-											showCityName={false}
-											parentIdentifier={createSanitisedIdentifer(
-												`${title}-${elementId}`,
-											)}
-											hasPriorityImage={
-												shouldRenderWithPriority
-											}
-										/>
-									</div>
-								</LazyComponent>
-							);
-						}
-						return null;
+				<ProductCardsSection
+					collectionId={String(id)}
+					isMobile
+					{...(hasValidHighlightedTGID && {
+						highlightedProductId: highlightTGID,
 					})}
-				</CarouselSectionContainer>
-			</Conditional>
-
-			<Conditional
-				if={genericSection.tourGroupIds?.length && useOldDesign}
-			>
-				<LazyComponent target={'NONE'}>
-					<ExploreSectionContainer className='explore-collections'>
-						<Conditional if={totalItems || isLoading}>
-							<>
-								<FeedSectionHeader
-									title={
-										genericSection.title ??
-										strings.COLLECTIONS_PAGE.TOP_EXPERIENCES
-									}
-									headingType={'h2'}
-									newDesignSystem
-								/>
-								<SpaceBlock size={1.5} />
-							</>
-						</Conditional>
-						<ProductCardGrid
-							isCollectionGrid
-							collectionId={id}
-							listNameInAnalytics={displayName}
-							location={location}
-							productIds={filteredProductIdList}
-							pageSortingParams={pageSortingParams}
-							isLoading={isLoading}
-							nextPageUrl={nextPageUrl}
-							showCityName={false}
-							cityCode={cityCode}
-							setPageSortingParams={setPageSortingParams}
-							totalItems={totalItems}
-							isMobile
-							eagerLoadFirstImage={!pinnedCardId}
-							parentIdentifier={createSanitisedIdentifer(
-								`${genericSection.title}-${id}`,
-							)}
-						/>
-					</ExploreSectionContainer>
-				</LazyComponent>
-			</Conditional>
-
-			<Conditional if={highlightTourId}>
-				<CollectionSwipeSheet
-					id={highlightTourId}
-					onCloseSwipeSheet={() => setHighlightTourId(null)}
+					disableRatingsLabel={!ratingsInfo.showLabel}
+					availabilityFilter={productFilter}
+					onInfoClick={handleProductCardInfoClick}
+					onAvailableFiltersChange={handleAvailableFiltersChange}
 				/>
-			</Conditional>
+				<ProductDetailsSwipeSheet
+					productId={highlightTourId}
+					lang={lang as TLanguageCode}
+					open={isProductDetailsSwipeSheetOpen}
+					setOpen={setIsProductDetailsSwipeSheetOpen}
+				/>
+			</Box>
 
-			<Conditional if={!useOldDesign && isDayTripCollection}>
-				<LazyComponent>
-					<NearByDestinationsSection
-						id={String(id)}
-						cityCode={cityCode}
-						isDesktop={false}
-						subCategoryId={SUB_CATEGORY_ID_DAY_TRIPS}
-					/>
-				</LazyComponent>
-			</Conditional>
+			<BelowFoldSections
+				sections={belowFoldSections}
+				collectionId={String(id)}
+				isMobile={true}
+				fetchRef={collectionPoisFetchRef}
+				lang={lang}
+				className={styles.belowFoldWrapper}
+			/>
 
-			<Conditional if={visitingTips?.length >= 1}>
-				<LazyComponent>
-					<ProTipsSection tipsList={visitingTips} />
-				</LazyComponent>
-			</Conditional>
-			<LazyComponent>
-				<TopAttractionSection
-					onScrollIntoView={trackSimilarThingsView}
-					cityName={displayName}
-					lang={lang}
-					cityCode={currentCityCode}
-					currentCollectionId={id}
-					attractionsCountLimit={15}
-					useSimilarCollections
-				/>
-			</LazyComponent>
-			<Conditional if={aboutPoiDescription}>
-				<LazyComponent>
-					<ExploreSectionContainer className='about-poi'>
-						<AboutPoiSection
-							description={aboutPoiDescription}
-							personaTags={personaAffinityTags}
-							quickInfoPoints={quickInfo}
-							poiName={poiName}
-						/>
-					</ExploreSectionContainer>
-				</LazyComponent>
-			</Conditional>
-			<Conditional if={funFacts?.length}>
-				<LazyComponent>
-					<FunFactsSection funFacts={funFacts} />
-				</LazyComponent>
-			</Conditional>
-			<Conditional if={topReasonsToVisits?.length >= 2}>
-				<LazyComponent>
-					<ExploreSectionContainer className='why-visit'>
-						<WhyVisitSection
-							poiName={poiName}
-							reasonsList={topReasonsToVisits}
-						/>
-					</ExploreSectionContainer>
-				</LazyComponent>
-			</Conditional>
-			<Conditional
-				if={
-					attractionAndMustSeeFeatures &&
-					attractionAndMustSeeFeatures?.filter(
-						highlightObj => !!highlightObj.imageUrl,
-					)?.length >= 2
-				}
-			>
-				<LazyComponent>
-					<ExploreSectionContainer className='highlights'>
-						<CollectionHighlightSection
-							highlights={attractionAndMustSeeFeatures}
-						/>
-					</ExploreSectionContainer>
-				</LazyComponent>
-			</Conditional>
-			<Conditional if={transportationOptions?.length}>
-				<LazyComponent>
-					<ExploreSectionContainer className='plan-your-visit'>
-						<FeedSectionHeader
-							title={strings.PLAN_YOUR_VISIT}
-							headingType={'h2'}
-						/>
-						<PlanYourVisitSection
-							poiName={poiName}
-							location={poiLocation}
-							transportationOptions={transportationOptions}
-							amenities={amenities}
-							accessibility={accessibility}
-							itemRestrictions={itemRestrictions}
-							clothingRestrictions={clothingRestrictions}
-							guestRestrictions={guestRestrictions}
-							entrances={entrances}
-							timingNotes={timingNotes}
-							poiOpSchedules={poiOpSchedules}
-						/>
-					</ExploreSectionContainer>
-				</LazyComponent>
-			</Conditional>
-			<Conditional
-				if={shouldShowBlogsSection && isBlogSupportedLang(lang)}
-			>
-				<LazyComponent>
-					<BlogsSection
-						posts={blogPosts}
-						pageType={pageType}
-						collectionId={id}
-					/>
-				</LazyComponent>
-			</Conditional>
-			<LazyComponent>
-				<ThingsToDoSection
-					onScrollIntoView={trackBrowseByThemesView}
-					cityDisplayName={displayName}
-					cityCode={currentCityCode}
-					lang={lang}
-					isOnCollectionPage
-					isMobile
-					showStarredCategories
-				/>
-			</LazyComponent>
-			<LazyComponent>
-				<ReviewSection
-					collectionId={id}
-					isMobile
-					lang={lang}
-					city={cityCode !== currentCityCode ? currentCityCode : null}
-					onScrollIntoView={trackReviewsView}
-				/>
-			</LazyComponent>
 			<Conditional if={payloadBlocks?.length}>
-				<Blocks blocks={payloadBlocks} />
-			</Conditional>
-			<Conditional if={nearByCityCodes?.length}>
-				<LazyComponent>
-					<FeedSectionContainer>
-						<FeedSectionHeader
-							headingType='h2'
-							title={strings.NEARBY_CITIES_TO_EXPLORE}
-						/>
-						<HorizontalCityCardList
-							paramLang={lang}
-							cityCodes={nearByCityCodes}
-							citiesMap={citiesMap}
-							isNearbyCities
-							showViewAll
-							showChevron
-							onScrollIntoView={trackNearbyCitiesView}
-						/>
-					</FeedSectionContainer>
+				<LazyComponent placeHolderHeight='24rem'>
+					<Blocks blocks={payloadBlocks} />
 				</LazyComponent>
 			</Conditional>
 
 			<Conditional if={lang === 'en'}>
-				<HowHOWorksCarouselSlice
-					isMobile
-					sectionViewedEvent={
-						ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED
-					}
-				/>
-				<SpaceBlock space={3} />
-			</Conditional>
-
-			<Conditional if={isPoiCollection || isDayTripCollection}>
-				<LazyComponent className={breadCrumbWrapperStyles}>
-					<BreadCrumb
-						linkTexts={linkTexts}
-						linkUrls={linkUrls}
+				<LazyComponent placeHolderHeight='417px'>
+					<HowHOWorksCarouselSlice
 						isMobile
+						sectionViewedEvent={
+							ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED
+						}
 					/>
-					<SpaceBlock space={1.5} />
 				</LazyComponent>
 			</Conditional>
+
+			<LazyComponent className={styles.breadCrumbWrapper}>
+				<BreadCrumb
+					linkTexts={linkTexts}
+					linkUrls={linkUrls}
+					isMobile
+				/>
+			</LazyComponent>
 
 			<LazyComponent>
 				<DownloadSection />
@@ -1418,8 +446,8 @@ const CollectionsPage = ({
 			<LazyComponent>
 				<WhyHeadoutStrip variant='collectionsPage' />
 			</LazyComponent>
-		</CollectionWrapper>
+		</Box>
 	);
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(CollectionsPage);
+export default CollectionsPage;

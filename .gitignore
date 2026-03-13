@@ -69,3 +69,12 @@ scripts/
 .claude/
 specs/
 .kiro/
+
+.mcp.json
+# HeadoutAgentsConfig - managed by headout/HeadoutAgentsConfig
+.claude/
+.claude.backup.*
+.cursor/
+.cursor.backup.*
+.agents-manifest.json
+.agents-version

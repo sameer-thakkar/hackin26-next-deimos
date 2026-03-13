@@ -1629,6 +1629,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 				'Te hemos seleccionado las {0} mejores experiencias de entre cientos para ayudarte a tomar una decisión.',
 			RATINGS_LABEL: 'A más de {0} personas les encanta',
 			RATINGS_DESCRIPTION: 'Lee las reseñas más recientes',
+			AUTHORISED_LABEL:
+				'Headout es un socio autorizado y de confianza de esta atracción.',
 			OVERVIEW_LABEL: 'Información general',
 			OVERVIEW_DESCRIPTION: '{0}: todo lo que tienes que saber',
 		},
@@ -2108,6 +2110,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			DE: 'alemán',
 			PT: 'portugués',
 			NL: 'neerlandés',
+			RU: 'ruso',
+			PL: 'polaco',
 		},
 	},
 
@@ -2554,7 +2558,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TIMINGS: 'Horarios',
 	AMENITIES: 'Instalaciones',
 	ACCESSIBILITY: 'Accesibilidad',
-	RESCTRICTED_ITEMS: 'Restricciones',
+	RESTRICTED_ITEMS: 'Restricciones',
 	DRESS_CODE: 'Código de vestimenta',
 	NEAREST_BUS_STOP: 'Parada de autobús más cercana',
 	NEAREST_METRO_STATION: 'Estación de metro más cercana',

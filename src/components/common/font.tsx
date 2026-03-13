@@ -74,7 +74,7 @@ export const fontFaceList = `
 		format("woff"),
 		url("https://use.typekit.net/af/2ed20c/00000000000000007735add1/30/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n6&v=3")
 		format("opentype");
-		font-display:auto;
+		font-display:swap;
 		font-style:normal;
 		font-weight:600;
 		font-stretch:normal;

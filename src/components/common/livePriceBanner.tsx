@@ -11,7 +11,7 @@ import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
 
 import { trackEvent } from 'Utils/analytics';
 import { getCurrency, getPriceDelta } from 'Utils/breakupUtils';
-import { formatPrice as formatPriceUtil } from 'Utils/gen';
+import { formatPrice as formatPriceUtil } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getBreakup } from 'Utils/stateUtils';
 import { removePageQuery } from 'Utils/urlUtils';

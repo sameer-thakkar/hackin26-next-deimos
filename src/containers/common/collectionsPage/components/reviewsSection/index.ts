@@ -1,0 +1,1 @@
+export { CollectionReviewsSection } from './CollectionReviewsSection';

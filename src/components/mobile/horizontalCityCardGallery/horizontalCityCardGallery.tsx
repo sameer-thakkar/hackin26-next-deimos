@@ -6,7 +6,7 @@ import { useZStore } from 'Zustand/ZustandProvider';
 
 import { Icon, Text } from '@headout/eevee';
 import { PageSection } from '@headout/espeon/components/common/PageSection';
-import { HorizontalCardList } from '@headout/espeon/components/HorizontalCardList';
+import { SliceNearbyThingsToDoSection } from '@headout/espeon/components/SliceNearbyThingsToDoSection';
 import SvgChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
 
 import Conditional from 'Components/common/conditional';
@@ -127,7 +127,7 @@ export const HorizontalCityCardGallery = ({
 			data-qa-marker='qaid-nearby-cities-section'
 			data-qa-marker-title='qaid-heading-2'
 		>
-			<HorizontalCardList items={cityItems} onClick={onClick} />
+			<SliceNearbyThingsToDoSection items={cityItems} onClick={onClick} />
 		</PageSection>
 	);
 };

@@ -8,19 +8,16 @@ import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 import { decrementAPICount } from 'Actions/apiCount';
 import {
 	appendReviewsByCity,
-	appendReviewsByCollection,
 	receivePinnedReviewsByTgid,
 	receiveReviewsByCity,
 	receiveReviewsByCityAndCategory,
 	receiveReviewsByCityAndSubCategory,
-	receiveReviewsByCollection,
 	receiveReviewsByPersona,
 	receiveReviewsByTgid,
 	requestPinnedReviewsByTgid,
 	requestReviewsByCity,
 	requestReviewsByCityAndCategory,
 	requestReviewsByCityAndSubCategory,
-	requestReviewsByCollection,
 	requestReviewsByPersona,
 	requestReviewsByTgid,
 } from 'Actions/review';
@@ -29,7 +26,6 @@ import type {
 	TReviewCityCategoryParam,
 	TReviewCitySubCategoryParam,
 	TReviewThunkCityParam,
-	TReviewThunkCollectionParam,
 	TReviewThunkPersonaParam,
 	TReviewThunkTGIDParam,
 } from 'ReduxTypes/review';
@@ -58,57 +54,6 @@ export const fetchReviewsByTgid =
 			)
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
-				error(err);
-				notify.showNetworkError(err);
-				dispatch(decrementAPICount());
-			});
-	};
-
-export const fetchReviewsByCollection =
-	({
-		collectionId,
-		secondaryCity,
-		limit = 8,
-		offset = 0,
-	}: Omit<TReviewThunkCollectionParam, 'lang'>) =>
-	(dispatch: any, getState: any) => {
-		const state = getState();
-		const lang = getCurrentLanguageCode(state);
-		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
-			state,
-		});
-		const urlBase = `${apiCDNBaseUrl}/api/v2/collections/${collectionId}/reviews`;
-		const url = addQueryParamsToUrl(urlBase, {
-			limit,
-			offset,
-			language: lang.toUpperCase(),
-			...(secondaryCity && {
-				'secondary-city': secondaryCity,
-			}),
-		})!;
-
-		dispatch(requestReviewsByCollection({ collectionId }));
-
-		return fetch(url)
-			.then(response => response.json())
-			.then(json => {
-				if (offset === 0) {
-					dispatch(
-						receiveReviewsByCollection({
-							collectionId,
-							reviewsData: json,
-						}),
-					);
-				} else {
-					dispatch(
-						appendReviewsByCollection({
-							collectionId,
-							reviewsData: json,
-						}),
-					);
-				}
-			})
-			.catch(err => {
 				error(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());

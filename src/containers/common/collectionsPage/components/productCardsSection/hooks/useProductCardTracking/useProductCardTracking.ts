@@ -1,0 +1,91 @@
+import { useCallback, useRef } from 'react';
+import type { TProduct } from 'Zustand/entityTypes/product';
+
+import { trackEvent } from 'Utils/analytics';
+import { scheduleIdleTask } from 'Utils/deferUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
+
+import type { UseProductCardTrackingProps } from './types';
+
+/**
+ * Custom hook to handle all product card tracking and navigation
+ */
+export const useProductCardTracking = ({
+	lang,
+}: UseProductCardTrackingProps) => {
+	const carouselTrackingRefs = useRef<Map<number, boolean[]>>(new Map());
+
+	const handleCardView = useCallback((product: TProduct) => {
+		scheduleIdleTask(() =>
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_VIEWED,
+				[ANALYTICS_PROPERTIES.TGID]: Number(product.id),
+				[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
+			}),
+		);
+	}, []);
+
+	const handleCardClick = useCallback(
+		(product: TProduct & { position: number }) => {
+			scheduleIdleTask(() =>
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
+					[ANALYTICS_PROPERTIES.TGID]: Number(product.id),
+					[ANALYTICS_PROPERTIES.POSITION]: product.position,
+				}),
+			);
+		},
+		[],
+	);
+
+	const handleMediaChange = useCallback(
+		(product: TProduct, index: number) => {
+			const productId = Number(product.id);
+
+			if (!carouselTrackingRefs.current.has(productId)) {
+				const imageCount = product.medias?.length || 0;
+				carouselTrackingRefs.current.set(
+					productId,
+					Array(imageCount).fill(false),
+				);
+			}
+
+			const trackingArray = carouselTrackingRefs.current.get(productId);
+
+			if (trackingArray && !trackingArray[index]) {
+				scheduleIdleTask(() =>
+					trackEvent({
+						eventName:
+							ANALYTICS_EVENTS.PRODUCT_CARD_IMAGE_CAROUSEL_CLICKED,
+						[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
+						[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+						[ANALYTICS_PROPERTIES.TGID]: productId,
+						[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
+					}),
+				);
+				trackingArray[index] = true;
+			}
+		},
+		[lang],
+	);
+
+	const handleDescriptorsHover = useCallback((descriptorsLength: number) => {
+		scheduleIdleTask(() =>
+			trackEvent({
+				eventName:
+					ANALYTICS_EVENTS.CATEGORY_SUBCATEGORY_PAGE
+						.COLLECTION_CARD_DESCRIPTORS_HOVERED,
+				'Number of descriptors shown': descriptorsLength,
+			}),
+		);
+	}, []);
+
+	return {
+		handleCardView,
+		handleCardClick,
+		handleMediaChange,
+		handleDescriptorsHover,
+	};
+};

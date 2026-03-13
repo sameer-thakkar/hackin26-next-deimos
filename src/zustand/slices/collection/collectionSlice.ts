@@ -1,3 +1,4 @@
+import { collectionStoreLoaders } from 'Zustand/slices/collection/loaders';
 import type { TStateCreator } from 'Zustand/type';
 
 import { collectionStoreActions } from './actions';
@@ -15,4 +16,5 @@ export const collectionSlice: TStateCreator<TCollectionSlice> = (
 ) => ({
 	...collectionStoreState(set, get, store),
 	...collectionStoreActions(set, get, store),
+	...collectionStoreLoaders(set, get, store),
 });

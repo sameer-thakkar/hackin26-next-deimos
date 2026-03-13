@@ -1,7 +1,4 @@
-import {
-	getCategoryUrlAsPath,
-	getSubCategoryUrlAsPath,
-} from 'Utils/collectionsUtils';
+import { getUrlSlugByLang } from 'Utils/urlUtils';
 
 import type { CategoryInfo, EntityItem, SubCategoryInfo } from './types';
 
@@ -14,7 +11,7 @@ const transformCategoryToEntity = (
 	lang: string,
 ): EntityItem => {
 	const { name, urlSlugs, displayName, heading } = categoryInfo;
-	const categoryUrlAsPath = getCategoryUrlAsPath({
+	const categoryUrlAsPath = getUrlSlugByLang({
 		urlSlugs,
 		lang,
 	});
@@ -39,7 +36,7 @@ const transformSubCategoryToEntity = (
 	lang: string,
 ): EntityItem => {
 	const { name, urlSlugs, displayName, heading } = subCategoryInfo;
-	const subCategoryUrlAsPath = getSubCategoryUrlAsPath({
+	const subCategoryUrlAsPath = getUrlSlugByLang({
 		urlSlugs,
 		lang,
 	});

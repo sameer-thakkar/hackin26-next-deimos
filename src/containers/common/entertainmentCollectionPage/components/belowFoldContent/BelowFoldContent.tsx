@@ -1,0 +1,142 @@
+import { useMemo } from 'react';
+import { useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
+
+import { Box } from '@headout/eevee';
+
+import {
+	BelowFoldSections,
+	getEntertainmentSections,
+} from 'Containers/common/collectionsPage/components/belowFoldSections';
+
+import Conditional from 'Components/common/conditional';
+import LazyComponent from 'Components/common/lazyComponent';
+
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
+
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import { DEFAULT_LANG } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import { belowFoldContentStyles } from './styles';
+import type { TBelowFoldContentProps } from './types';
+
+const Blocks = dynamic(() =>
+	import(
+		/* webpackChunkName: "longformBlocks" */ 'Components/common/longformBlocks'
+	).then(mod => mod.default),
+);
+
+const DownloadAppSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "download-section" */ 'Components/common/downloadAppSection'
+		),
+);
+
+const WhyHeadoutStrip = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "why-headout-strip" */ 'Components/mobile/whyHeadoutStrip'
+		),
+);
+
+const HowHOWorksCarouselSlice = dynamic(() =>
+	import(
+		/* webpackChunkName: "howHOWorksCarouselSlice" */ 'Components/common/howHOWorksCarouselSlice'
+	).then(mod => mod.default),
+);
+
+const BreadCrumb = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "BreadCrumb" */ 'Components/common/breadCrumb'
+		),
+);
+
+export const BelowFoldContent = ({
+	collectionId,
+	isMobile,
+	payloadLongFormContent,
+	primaryCityCode,
+	primaryCityDisplayName,
+	breadcrumbLinkTexts = [],
+	breadcrumbLinkUrls = [],
+}: TBelowFoldContentProps) => {
+	const lang = useSelector(getCurrentLanguageCode);
+	const { payloadData } = payloadLongFormContent || {};
+	const payloadBlocks = payloadData?.data?.content?.blocks;
+
+	const styles = belowFoldContentStyles();
+
+	const similarCollectionsHeading = useMemo(
+		() =>
+			String(
+				strings.formatString(
+					strings.TOP_ATTRACTION.SIMILAR_COLLECTION,
+					primaryCityDisplayName || '',
+				),
+			),
+		[primaryCityDisplayName],
+	);
+
+	const sections = useMemo(
+		() =>
+			getEntertainmentSections({
+				similarCollectionsHeading,
+				cityCode: primaryCityCode,
+				isMobile,
+			}),
+		[similarCollectionsHeading, primaryCityCode, isMobile],
+	);
+
+	return (
+		<Box className={styles.root}>
+			<BelowFoldSections
+				sections={sections}
+				collectionId={collectionId}
+				isMobile={isMobile}
+				className={styles.belowFoldSections}
+			/>
+
+			<Box className={styles.contentContainer}>
+				<Conditional if={payloadBlocks?.length}>
+					<LazyComponent placeHolderHeight='24rem'>
+						<Blocks blocks={payloadBlocks} />
+					</LazyComponent>
+				</Conditional>
+
+				<Conditional if={lang === DEFAULT_LANG}>
+					<LazyComponent placeHolderHeight='417px'>
+						<HowHOWorksCarouselSlice
+							isMobile={isMobile}
+							sectionViewedEvent={
+								ANALYTICS_EVENTS.COLLECTION_PAGE_SECTION_VIEWED
+							}
+						/>
+					</LazyComponent>
+				</Conditional>
+
+				<LazyComponent>
+					<Box className={styles.breadCrumbContainer}>
+						<BreadCrumb
+							linkTexts={breadcrumbLinkTexts}
+							linkUrls={breadcrumbLinkUrls}
+							isMobile={isMobile}
+						/>
+					</Box>
+				</LazyComponent>
+			</Box>
+
+			<LazyComponent>
+				<DownloadAppSection />
+			</LazyComponent>
+
+			<Conditional if={isMobile}>
+				<LazyComponent>
+					<WhyHeadoutStrip />
+				</LazyComponent>
+			</Conditional>
+		</Box>
+	);
+};

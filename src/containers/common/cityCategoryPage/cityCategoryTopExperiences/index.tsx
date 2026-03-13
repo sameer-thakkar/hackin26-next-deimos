@@ -48,7 +48,7 @@ const MultiSelectionFilter = dynamic(
 );
 const ProductListSortAndCount = dynamic(() =>
 	import(
-		/* webpackChunkName: 'ProductListSortAndCount' */ 'Components/common/productListSortAndCount'
+		/* webpackChunkName: 'productListSortAndCount' */ 'Components/common/productListSortAndCount'
 	).then(mod => mod.ProductListSortAndCount),
 );
 

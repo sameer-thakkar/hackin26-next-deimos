@@ -12,17 +12,11 @@ import useCSRLongform from 'Hooks/useCSRLongform';
 import { findBlock } from 'Utils/blockUtils';
 import {
 	checkIfTicketCategory,
+	getCategoryCanonicalUrl,
 	getCatSubCatOGImageParams,
+	removeCategoryDefaultParamsKeys,
 } from 'Utils/categoryUtils';
 import { isCityCodeNotGlobal } from 'Utils/cityUtils';
-import {
-	getCategoryCanonicalUrl,
-	getLangAlternateTags,
-	getQueryParamsFromPath,
-	isNoIndex,
-	isOldQueryParameter,
-	removeCategoryDefaultParamsKeys,
-} from 'Utils/collectionsUtils';
 import {
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
@@ -30,6 +24,7 @@ import {
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+import { getLangAlternateTags, isNoIndex } from 'Utils/seoUtils';
 import {
 	getCategoriesInfoById,
 	getCitiesMap,
@@ -47,8 +42,10 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getPayloadPreviewRedirectQueryParams,
+	getQueryParamsFromPath,
 	getSanitizedQueryParams,
 	getStringifiedQueryFromObject,
+	isOldQueryParameter,
 	normalizeUrl,
 } from 'Utils/urlUtils';
 

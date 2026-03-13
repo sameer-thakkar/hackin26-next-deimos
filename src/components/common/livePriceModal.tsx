@@ -37,7 +37,7 @@ import {
 	getPricePayable,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
-import { formatPrice as formatPriceUtil } from 'Utils/gen';
+import { formatPrice as formatPriceUtil } from 'Utils/currencyUtils';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import {
 	getBooking,

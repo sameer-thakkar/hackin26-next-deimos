@@ -1,0 +1,2 @@
+export const TOP_THRESHOLD_DESKTOP = 130;
+export const TOP_THRESHOLD_MOBILE = 56;

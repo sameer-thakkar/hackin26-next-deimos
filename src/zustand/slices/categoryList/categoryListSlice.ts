@@ -1,6 +1,7 @@
 import type { TStateCreator } from 'Zustand/type';
 
 import { categoryListStoreActions } from './actions';
+import { categoryListStoreLoaders } from './loaders';
 import { categoryListStoreState } from './state';
 import type { TCategoryListSlice } from './types';
 
@@ -15,4 +16,5 @@ export const categoryListSlice: TStateCreator<TCategoryListSlice> = (
 ) => ({
 	...categoryListStoreState(set, get, store),
 	...categoryListStoreActions(set, get, store),
+	...categoryListStoreLoaders(set, get, store),
 });

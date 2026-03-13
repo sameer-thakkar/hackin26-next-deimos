@@ -160,7 +160,7 @@ const SingleMediaBanner = dynamic(
 const ReviewSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'ReviewSection' */ 'Components/desktop/reviewSection'
+			/* webpackChunkName: "reviewSection" */ 'Components/desktop/reviewSection'
 		),
 );
 const SelectedVariantBar = dynamic(

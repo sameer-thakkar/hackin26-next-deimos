@@ -26,6 +26,7 @@ import { fetchCities } from 'Thunks/city';
 
 import { HOME_PAGE } from 'Constants/analytics';
 import {
+	DEFAULT_LANG,
 	NEAR_BY_CITIES_COUNT,
 	TOP_DESTINATIONS_COUNT,
 } from 'Constants/constants';
@@ -111,7 +112,7 @@ class CityCardListElements extends Component<CityCardListElementsProps> {
 					})}
 					pageHref={getCityUrl({
 						city,
-						paramLang,
+						paramLang: paramLang || DEFAULT_LANG,
 					})}
 					renderImageInServer={true}
 					className={showAllCards ? 'margin-to-right' : ''}

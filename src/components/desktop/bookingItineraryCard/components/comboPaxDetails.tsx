@@ -4,7 +4,7 @@ import Conditional from 'Components/common/conditional';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import { getAvailableInventory } from 'Utils/pricingUtils';
 import { getBreakup } from 'Utils/stateUtils';
 

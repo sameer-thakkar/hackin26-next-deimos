@@ -7,7 +7,7 @@ import { css } from '@headout/pixie/css';
 
 import { SlideInContainer } from 'Components/mobile/compactBookingItineraryCard/components/SlideInContainer';
 
-import { formatPrice } from 'Utils/gen';
+import { formatPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
 import { strings } from 'Constants/strings';

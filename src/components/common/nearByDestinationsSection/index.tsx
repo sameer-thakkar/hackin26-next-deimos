@@ -21,8 +21,6 @@ import { strings } from 'Constants/strings';
 import { nearByDestinationsSectionStyles } from './styles';
 import type { TNearByDestinationsSectionProps } from './types';
 
-const CAROUSEL_GAP_DESK = 24;
-
 const NearByDestinationsSection: React.FC<TNearByDestinationsSectionProps> = ({
 	id: currentCollectionId,
 	cityCode,
@@ -84,7 +82,6 @@ const NearByDestinationsSection: React.FC<TNearByDestinationsSectionProps> = ({
 					strings.DAY_TRIPS.NEAR_BY_DESTINATIONS_TITLE,
 					citiesMap[cityCode!]?.displayName,
 				)}
-				carouselGap={CAROUSEL_GAP_DESK}
 				isDesktop={isDesktop}
 			>
 				{collectionCardsInfo.map(
