@@ -23,7 +23,11 @@ export const collectionListStoreActions: TStateCreator<
 
 			const existingCollectionIds = state.collectionList[key][cityCode];
 			collections.forEach(collection => {
-				state.collections[collection.id] = collection;
+				const existingCollection = state.collections[collection.id];
+				state.collections[collection.id] = {
+					...collection,
+					...existingCollection,
+				};
 				if (!existingCollectionIds.includes(String(collection.id))) {
 					existingCollectionIds.push(String(collection.id));
 				}

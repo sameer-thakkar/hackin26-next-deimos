@@ -13,6 +13,7 @@ import {
 	getCurrentCity,
 	getCurrentCityCode,
 	getCurrentLanguageCode,
+	isBot as isBotSelector,
 } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
@@ -33,7 +34,7 @@ export const ThingsToDoSection = ({
 	);
 	const currentCityCode = useSelector(getCurrentCityCode);
 	const lang = useSelector(getCurrentLanguageCode);
-
+	const isBot = useSelector(isBotSelector);
 	const { loadCategoriesByCity, categoryListExists, dataLoaded } = useZStore(
 		state => ({
 			loadCategoriesByCity: state.loadCategoriesByCity,
@@ -108,6 +109,7 @@ export const ThingsToDoSection = ({
 					viewAll: strings.BROWSE_BY_THEMES.VIEW_ALL_CATEGORY,
 				}}
 				mwebPagePadding='16px'
+				isBot={isBot}
 			/>
 		</PageSection>
 	);

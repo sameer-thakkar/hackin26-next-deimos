@@ -6,7 +6,7 @@ import { PageSection } from '@headout/espeon/components/common/PageSection';
 import { SliceThingsToDoSection } from '@headout/espeon/components/SliceThingsToDoSection';
 
 import { trackEvent } from 'Utils/analytics';
-import { getCurrentCity } from 'Utils/stateUtils';
+import { getCurrentCity, isBot as isBotSelector } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -32,7 +32,7 @@ const ThingsToDoSection = ({
 		state => getCurrentCity(state).displayName,
 	);
 	const wrapperRef = useRef<HTMLHeadingElement>(null);
-
+	const isBot = useSelector(isBotSelector);
 	const categoriesAndSubCategoriesInfo = useCategoriesAndSubCategoryData();
 
 	const starredCategoriesInfo = useZStore(
@@ -179,6 +179,7 @@ const ThingsToDoSection = ({
 				labels={{
 					viewAll: strings.BROWSE_BY_THEMES.VIEW_ALL_CATEGORY,
 				}}
+				isBot={isBot}
 			/>
 		</PageSection>
 	);
