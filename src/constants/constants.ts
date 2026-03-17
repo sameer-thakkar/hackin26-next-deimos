@@ -3856,4 +3856,5 @@ export const HIDE_CANCELLABLE_DESCRIPTOR_TGIDS: string[] = [
 	'36999',
 	'39102',
 	'39006',
+	'40989',
 ];
