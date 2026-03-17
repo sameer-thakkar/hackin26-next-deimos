@@ -13,52 +13,32 @@ import { getCurrentCity } from 'Utils/stateUtils';
 import { addQueryParamsToUrl } from 'Utils/urlUtils';
 
 import {
+	MAX_RESULTS_SEARCH_DROPDOWN,
 	SEARCH_DEBOUNCE_DELAY,
-	SEARCH_ENTITY_TYPE,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 
-type SearchResultsByType = {
-	cityResults: Array<Object>;
-	productResults: Array<Object>;
-	collectionResults: Array<Object>;
-	categoryResults?: Array<Object>;
-	subcategoryResults?: Array<Object>;
-};
+import type {
+	ComputeVisibleAnalyticsParams,
+	ComputeVisibleAnalyticsResult,
+	SearchApiResultItem,
+	TExperimentationInfoByType,
+} from './useSearchResults.types';
 
 /**
- * Returns the list of entity types that have at least one result,
- * used for the ENTITY_TYPES_SHOWN analytics property.
+ * Computes per-entity rank ranges and visible counts, limited to what
+ * is actually displayed on screen (maxResults). Uses the same ordering
+ * logic as getCombinedSearchResults via getOrderedSearchGroups.
  */
-const computeEntityTypesShown = ({
-	cityResults,
-	productResults,
-	collectionResults,
-	categoryResults = [],
-	subcategoryResults = [],
-}: SearchResultsByType): string[] => {
-	const types: string[] = [];
-	if (cityResults.length) types.push(SEARCH_ENTITY_TYPE.CITY);
-	if (productResults.length) types.push(SEARCH_ENTITY_TYPE.PRODUCT);
-	if (collectionResults.length) types.push(SEARCH_ENTITY_TYPE.COLLECTION);
-	if (categoryResults.length) types.push(SEARCH_ENTITY_TYPE.CATEGORY);
-	if (subcategoryResults.length) types.push(SEARCH_ENTITY_TYPE.SUBCATEGORY);
-	return types;
-};
-
-/**
- * Computes the rank range (1-indexed positions) for each entity type
- * in the combined search results ordering. Uses the same ordering logic
- * as getCombinedSearchResults via getOrderedSearchGroups.
- */
-const computeEntityRankRanges = ({
+const computeVisibleAnalytics = ({
 	cityResults,
 	productResults,
 	collectionResults,
 	categoryResults = [],
 	subcategoryResults = [],
 	query,
-}: SearchResultsByType & { query: string }): Record<string, number[]> => {
+	maxResults,
+}: ComputeVisibleAnalyticsParams): ComputeVisibleAnalyticsResult => {
 	const orderedGroups = getOrderedSearchGroups({
 		cityResults,
 		productResults,
@@ -68,15 +48,25 @@ const computeEntityRankRanges = ({
 		query,
 	});
 
-	const ranges: Record<string, number[]> = {};
+	const entityRankRanges: Record<string, number[]> = {};
+	const visibleCounts: Record<string, number> = {};
 	let rank = 1;
+	let remaining = maxResults;
+
 	for (const group of orderedGroups) {
-		if (group.items.length > 0) {
-			ranges[group.type] = group.items.map((_, i) => rank + i);
-			rank += group.items.length;
+		const visibleCount = Math.min(group.items.length, remaining);
+		if (visibleCount > 0) {
+			entityRankRanges[group.type] = Array.from(
+				{ length: visibleCount },
+				(_, i) => rank + i,
+			);
+			visibleCounts[group.type] = visibleCount;
+			rank += visibleCount;
+			remaining -= visibleCount;
 		}
 	}
-	return ranges;
+
+	return { entityRankRanges, visibleCounts };
 };
 
 const useNativeSearch = (searchQuery: string, language = 'en') => {
@@ -101,8 +91,8 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		topSubCategorySearchCodeResults,
 		setTopSubCategorySearchCodeResults,
 	] = useState<Array<Object>>([]);
-	const [experimentationInfo, setExperimentationInfo] = useState<
-		IExperimentationInfo | undefined
+	const [experimentationInfoByType, setExperimentationInfoByType] = useState<
+		TExperimentationInfoByType | undefined
 	>(undefined);
 	const [suggestionsRequestId, setSuggestionsRequestId] = useState<
 		string | null
@@ -115,11 +105,10 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		setTopCollectionsSearchCodeResults([]);
 		setTopCategorySearchCodeResults([]);
 		setTopSubCategorySearchCodeResults([]);
-		setExperimentationInfo(undefined);
+		setExperimentationInfoByType(undefined);
 	};
 
 	const fetchSearchResults = () => {
-		// Check if query is longer than 30 characters and skip API call
 		if (searchQuery?.length > 30) {
 			setIsFetchingResults(false);
 			clearSearchResults();
@@ -143,10 +132,21 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 			.then(res => res.json())
 			.then(res => {
 				setIsFetchingResults(false);
-				const { results, experimentationInfo: expInfo } = res;
-				// Always update experimentationInfo to reflect current response
-				setExperimentationInfo(expInfo);
+				const { results } = res;
+
+				const expInfoByType: TExperimentationInfoByType = {};
 				if (results.length) {
+					results.forEach(
+						({
+							type,
+							experimentationInfo: resultExpInfo,
+						}: SearchApiResultItem) => {
+							if (resultExpInfo) {
+								expInfoByType[type] = resultExpInfo;
+							}
+						},
+					);
+
 					const cityResults = results.find(
 						({ type }: { type: string }) => type === 'CITY',
 					);
@@ -181,6 +181,11 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 							subcategoryResults.values,
 						);
 				}
+				setExperimentationInfoByType(
+					Object.keys(expInfoByType).length
+						? expInfoByType
+						: undefined,
+				);
 			})
 			.catch(() => {
 				setIsFetchingResults(false);
@@ -196,7 +201,6 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		if (searchQuery.length > 0) {
 			setIsFetchingResults(true);
 
-			// If query was empty before, fetch immediately
 			!prevSearchQuery.current
 				? fetchSearchResults()
 				: debouncedFetchSearchResults();
@@ -212,31 +216,24 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 
 	useEffect(() => {
 		if (!isFetchingResults && searchQuery && shouldTrack) {
-			const resultsByType = {
-				cityResults: topCitySearchCodeResults,
-				productResults: topProductSearchCodeResults,
-				collectionResults: topCollectionsSearchCodeResults,
-				categoryResults: topCategorySearchCodeResults,
-				subcategoryResults: topSubCategorySearchCodeResults,
-			};
-			const entityTypesShown = computeEntityTypesShown(resultsByType);
-			const entityRankRanges = computeEntityRankRanges({
-				...resultsByType,
-				query: searchQuery,
-			});
+			const { entityRankRanges, visibleCounts } = computeVisibleAnalytics(
+				{
+					cityResults: topCitySearchCodeResults,
+					productResults: topProductSearchCodeResults,
+					collectionResults: topCollectionsSearchCodeResults,
+					categoryResults: topCategorySearchCodeResults,
+					subcategoryResults: topSubCategorySearchCodeResults,
+					query: searchQuery,
+					maxResults: MAX_RESULTS_SEARCH_DROPDOWN,
+				},
+			);
 			trackSearchSuggestionsViewed({
 				searchLocation: SEARCH_LOCATION.TOP,
 				query: searchQuery,
 				loadTime: getSuggestionsLoadTime(startTime),
-				cityResultsLength: topCitySearchCodeResults.length,
-				productResultsLength: topProductSearchCodeResults.length,
-				collectionResultsLength: topCollectionsSearchCodeResults.length,
-				categoryResultsLength: topCategorySearchCodeResults.length,
-				subcategoryResultsLength:
-					topSubCategorySearchCodeResults.length,
-				experimentationInfo,
+				visibleCounts,
+				experimentationInfoByType,
 				suggestionsRequestId: suggestionsRequestId || '',
-				entityTypesShown,
 				entityRankRanges,
 			});
 			setShouldTrack(false);
@@ -251,7 +248,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		topProductSearchCodeResults.length,
 		topCategorySearchCodeResults.length,
 		topSubCategorySearchCodeResults.length,
-		experimentationInfo,
+		experimentationInfoByType,
 		suggestionsRequestId,
 	]);
 
@@ -260,7 +257,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
-		experimentationInfo,
+		experimentationInfoByType,
 		suggestionsRequestId,
 	};
 };

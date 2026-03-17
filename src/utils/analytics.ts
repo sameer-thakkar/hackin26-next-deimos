@@ -3,6 +3,7 @@ import FingerprintJS from '@fingerprintjs/fingerprintjs-pro';
 
 import SmartLook from 'Components/common/smartLook';
 
+import type { TExperimentationInfoByType } from 'Hooks/useSearchResults.types';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import {
 	getNameFromUserFields,
@@ -621,70 +622,120 @@ export const trackSectionViews = (
 export const checkIsMicroband = (mbName?: string) =>
 	mbName === 'Headout' ? null : mbName;
 
+const RANK_RANGE_PROPERTY_MAP: Record<string, string> = {
+	[SEARCH_ENTITY_TYPE.PRODUCT]:
+		ANALYTICS_PROPERTIES.ENTITY_RANK_RANGES_PRODUCT,
+	[SEARCH_ENTITY_TYPE.COLLECTION]:
+		ANALYTICS_PROPERTIES.ENTITY_RANK_RANGES_COLLECTION,
+	[SEARCH_ENTITY_TYPE.CITY]: ANALYTICS_PROPERTIES.ENTITY_RANK_RANGES_CITY,
+	[SEARCH_ENTITY_TYPE.CATEGORY]:
+		ANALYTICS_PROPERTIES.ENTITY_RANK_RANGES_CATEGORY,
+	[SEARCH_ENTITY_TYPE.SUBCATEGORY]:
+		ANALYTICS_PROPERTIES.ENTITY_RANK_RANGES_SUBCATEGORY,
+};
+
+const AB_TEST_ID_PROPERTY_MAP: Record<string, string> = {
+	PRODUCT: ANALYTICS_PROPERTIES.AB_TEST_ID_PRODUCT,
+	COLLECTION: ANALYTICS_PROPERTIES.AB_TEST_ID_COLLECTION,
+	CITY: ANALYTICS_PROPERTIES.AB_TEST_ID_CITY,
+	CATEGORY: ANALYTICS_PROPERTIES.AB_TEST_ID_CATEGORY,
+	SUBCATEGORY: ANALYTICS_PROPERTIES.AB_TEST_ID_SUBCATEGORY,
+};
+
+const AB_TEST_VARIANT_ID_PROPERTY_MAP: Record<string, string> = {
+	PRODUCT: ANALYTICS_PROPERTIES.AB_TEST_VARIANT_ID_PRODUCT,
+	COLLECTION: ANALYTICS_PROPERTIES.AB_TEST_VARIANT_ID_COLLECTION,
+	CITY: ANALYTICS_PROPERTIES.AB_TEST_VARIANT_ID_CITY,
+	CATEGORY: ANALYTICS_PROPERTIES.AB_TEST_VARIANT_ID_CATEGORY,
+	SUBCATEGORY: ANALYTICS_PROPERTIES.AB_TEST_VARIANT_ID_SUBCATEGORY,
+};
+
+const flattenRankRanges = (
+	entityRankRanges: Record<string, number[]>,
+): Record<string, number[]> => {
+	const result: Record<string, number[]> = {};
+	for (const [entityType, ranks] of Object.entries(entityRankRanges)) {
+		const prop = RANK_RANGE_PROPERTY_MAP[entityType];
+		if (prop) result[prop] = ranks;
+	}
+	return result;
+};
+
+const flattenExperimentationInfo = (
+	experimentationInfoByType?: TExperimentationInfoByType,
+): Record<string, number> => {
+	if (!experimentationInfoByType) return {};
+	const result: Record<string, number> = {};
+	for (const [entityType, expInfo] of Object.entries(
+		experimentationInfoByType,
+	)) {
+		if (!expInfo) continue;
+		const abTestIdProp = AB_TEST_ID_PROPERTY_MAP[entityType];
+		const variantIdProp = AB_TEST_VARIANT_ID_PROPERTY_MAP[entityType];
+		if (abTestIdProp && expInfo.abTestId !== undefined)
+			result[abTestIdProp] = expInfo.abTestId;
+		if (variantIdProp && expInfo.abTestVariantId !== undefined)
+			result[variantIdProp] = expInfo.abTestVariantId;
+	}
+	return result;
+};
+
+const VISIBLE_COUNT_PROPERTY_MAP: Record<string, string> = {
+	[SEARCH_ENTITY_TYPE.CITY]: ANALYTICS_PROPERTIES.NUMBER_OF_CITY_SUGGESTIONS,
+	[SEARCH_ENTITY_TYPE.PRODUCT]:
+		ANALYTICS_PROPERTIES.NUMBER_OF_EXPERIENCE_SUGGESTIONS,
+	[SEARCH_ENTITY_TYPE.COLLECTION]:
+		ANALYTICS_PROPERTIES.NUMBER_OF_COLLECTION_SUGGESTIONS,
+	[SEARCH_ENTITY_TYPE.CATEGORY]:
+		ANALYTICS_PROPERTIES.NUMBER_OF_CATEGORY_SUGGESTIONS,
+	[SEARCH_ENTITY_TYPE.SUBCATEGORY]:
+		ANALYTICS_PROPERTIES.NUMBER_OF_SUBCATEGORY_SUGGESTIONS,
+};
+
+const flattenVisibleCounts = (
+	visibleCounts: Record<string, number>,
+): Record<string, number> => {
+	const result: Record<string, number> = {};
+	for (const [entityType, count] of Object.entries(visibleCounts)) {
+		const prop = VISIBLE_COUNT_PROPERTY_MAP[entityType];
+		if (prop) result[prop] = count;
+	}
+	return result;
+};
+
 export const trackSearchSuggestionsViewed = ({
 	searchLocation,
-	categoryResultsLength,
-	subcategoryResultsLength,
 	query,
-	cityResultsLength,
-	productResultsLength,
-	collectionResultsLength,
 	loadTime,
-	experimentationInfo,
+	visibleCounts,
+	experimentationInfoByType,
 	suggestionsRequestId,
-	entityTypesShown,
 	entityRankRanges,
 }: {
 	searchLocation: string;
-	categoryResultsLength: number;
-	subcategoryResultsLength: number;
 	query: string;
-	cityResultsLength: number;
-	productResultsLength: number;
-	collectionResultsLength: number;
 	loadTime: number;
-	experimentationInfo?: IExperimentationInfo;
+	visibleCounts: Record<string, number>;
+	experimentationInfoByType?: TExperimentationInfoByType;
 	suggestionsRequestId: string;
-	entityTypesShown: string[];
 	entityRankRanges: Record<string, number[]>;
 }) => {
-	const numOfSuggestions =
-		cityResultsLength +
-		productResultsLength +
-		collectionResultsLength +
-		categoryResultsLength +
-		subcategoryResultsLength;
+	const numOfSuggestions = Object.values(visibleCounts).reduce(
+		(sum, n) => sum + n,
+		0,
+	);
+
 	trackEvent({
 		eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTIONS_VIEWED,
 		Placement: searchLocation,
 		[ANALYTICS_PROPERTIES.NUMBER_OF_SUGGESTIONS]: numOfSuggestions,
 		Query: query,
-		[ANALYTICS_PROPERTIES.NUMBER_OF_CITY_SUGGESTIONS]: cityResultsLength,
-		[ANALYTICS_PROPERTIES.NUMBER_OF_CATEGORY_SUGGESTIONS]:
-			categoryResultsLength,
-		[ANALYTICS_PROPERTIES.NUMBER_OF_SUBCATEGORY_SUGGESTIONS]:
-			subcategoryResultsLength,
-		[ANALYTICS_PROPERTIES.NUMBER_OF_EXPERIENCE_SUGGESTIONS]:
-			productResultsLength,
-		[ANALYTICS_PROPERTIES.NUMBER_OF_COLLECTION_SUGGESTIONS]:
-			collectionResultsLength,
+		...flattenVisibleCounts(visibleCounts),
 		[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
+		...flattenRankRanges(entityRankRanges),
 		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: getSearchSessionId(),
 		[ANALYTICS_PROPERTIES.SUGGESTIONS_REQUEST_ID]: suggestionsRequestId,
-		[ANALYTICS_PROPERTIES.ENTITY_TYPES_SHOWN]: entityTypesShown,
-		[ANALYTICS_PROPERTIES.ENTITY_RANK_RANGES]:
-			JSON.stringify(entityRankRanges),
-		...(experimentationInfo?.abTestId !== undefined && {
-			[ANALYTICS_PROPERTIES.AB_TEST_ID]: experimentationInfo.abTestId,
-		}),
-		...(experimentationInfo?.abTestVariantId !== undefined && {
-			[ANALYTICS_PROPERTIES.AB_TEST_VARIANT_ID]:
-				experimentationInfo.abTestVariantId,
-		}),
-		...(experimentationInfo?.variantDescription !== undefined && {
-			[ANALYTICS_PROPERTIES.AB_TEST_VARIANT]:
-				experimentationInfo.variantDescription,
-		}),
+		...flattenExperimentationInfo(experimentationInfoByType),
 	});
 };
 
@@ -694,7 +745,7 @@ export const handleSearchResultsClick = ({
 	resultTitle = null,
 	query,
 	searchLocation,
-	experimentationInfo,
+	experimentationInfoByType,
 	suggestionEntityId = null,
 	suggestionsRequestId = null,
 }: {
@@ -703,7 +754,7 @@ export const handleSearchResultsClick = ({
 	resultTitle?: string | null;
 	query: string;
 	searchLocation: string;
-	experimentationInfo?: IExperimentationInfo;
+	experimentationInfoByType?: TExperimentationInfoByType;
 	suggestionEntityId?: string | number | null;
 	suggestionsRequestId?: string | null;
 }) => {
@@ -737,20 +788,10 @@ export const handleSearchResultsClick = ({
 		[ANALYTICS_PROPERTIES.SUGGESTION_STATE]:
 			resultTitle || ANALYTICS_PROPERTIES.USER_QUERY,
 		[ANALYTICS_PROPERTIES.PLACEMENT]: searchLocation,
+		[ANALYTICS_PROPERTIES.SUGGESTION_ENTITY_ID]: suggestionEntityId,
 		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: getSearchSessionId(),
 		[ANALYTICS_PROPERTIES.SUGGESTIONS_REQUEST_ID]: suggestionsRequestId,
-		[ANALYTICS_PROPERTIES.SUGGESTION_ENTITY_ID]: suggestionEntityId,
-		...(experimentationInfo?.abTestId !== undefined && {
-			[ANALYTICS_PROPERTIES.AB_TEST_ID]: experimentationInfo.abTestId,
-		}),
-		...(experimentationInfo?.abTestVariantId !== undefined && {
-			[ANALYTICS_PROPERTIES.AB_TEST_VARIANT_ID]:
-				experimentationInfo.abTestVariantId,
-		}),
-		...(experimentationInfo?.variantDescription !== undefined && {
-			[ANALYTICS_PROPERTIES.AB_TEST_VARIANT]:
-				experimentationInfo.variantDescription,
-		}),
+		...flattenExperimentationInfo(experimentationInfoByType),
 	});
 };
 

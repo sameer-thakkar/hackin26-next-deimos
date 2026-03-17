@@ -106,7 +106,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
-		experimentationInfo,
+		experimentationInfoByType,
 		suggestionsRequestId,
 	} = useSearchResults(universalInputValue, lang);
 
@@ -153,7 +153,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 			resultTitle,
 			searchLocation: SEARCH_LOCATION.TOP,
 			query: universalInputValue,
-			experimentationInfo,
+			experimentationInfoByType,
 			suggestionEntityId: entityId,
 			suggestionsRequestId,
 		});

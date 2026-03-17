@@ -97,7 +97,7 @@ const UniversalSearch = ({
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
-		experimentationInfo,
+		experimentationInfoByType,
 		suggestionsRequestId,
 	} = useSearchResults(universalInputValue, lang);
 
@@ -218,7 +218,7 @@ const UniversalSearch = ({
 			resultTitle,
 			searchLocation,
 			query: universalInputValue,
-			experimentationInfo,
+			experimentationInfoByType,
 			suggestionEntityId: entityId,
 			suggestionsRequestId,
 		});
