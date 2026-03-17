@@ -3,8 +3,13 @@ import type { TProduct } from 'Zustand/entityTypes/product';
 
 import { trackEvent } from 'Utils/analytics';
 import { scheduleIdleTask } from 'Utils/deferUtils';
+import { getProductBoosterPresentation } from 'Utils/productBoostersUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	BOOLEAN_VALUES,
+} from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 
 import type { UseProductCardTrackingProps } from './types';
@@ -17,15 +22,30 @@ export const useProductCardTracking = ({
 }: UseProductCardTrackingProps) => {
 	const carouselTrackingRefs = useRef<Map<number, boolean[]>>(new Map());
 
-	const handleCardView = useCallback((product: TProduct) => {
-		scheduleIdleTask(() =>
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_VIEWED,
-				[ANALYTICS_PROPERTIES.TGID]: Number(product.id),
-				[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
-			}),
-		);
-	}, []);
+	const handleCardView = useCallback(
+		(product: TProduct & { position: number }) => {
+			scheduleIdleTask(() => {
+				const { hasBooster, boosterVolume } =
+					getProductBoosterPresentation(product.guestCount);
+
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_VIEWED,
+					[ANALYTICS_PROPERTIES.TGID]: Number(product.id),
+					[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
+					[ANALYTICS_PROPERTIES.POSITION]: product.position,
+					...(hasBooster !== undefined && {
+						[ANALYTICS_PROPERTIES.HAS_BOOSTER]: hasBooster
+							? BOOLEAN_VALUES.TRUE
+							: BOOLEAN_VALUES.FALSE,
+					}),
+					...(boosterVolume && {
+						[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,
+					}),
+				});
+			});
+		},
+		[],
+	);
 
 	const handleCardClick = useCallback(
 		(product: TProduct & { position: number }) => {

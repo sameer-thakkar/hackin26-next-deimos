@@ -37,6 +37,8 @@ export type TProductCardLabels = {
 	};
 };
 
+type TProductCardWithPosition = TProduct & { position: number };
+
 /**
  * Props for the ProductCard component
  */
@@ -60,9 +62,9 @@ export type TProductCardProps = {
 	/** Whether to disable the ratings label */
 	disableRatingsLabel: boolean;
 	/** Callback when card comes into view */
-	onCardView: (product: TProduct) => void;
+	onCardView: (product: TProductCardWithPosition) => void;
 	/** Callback when card is clicked */
-	onCardClick: (product: TProduct & { position: number }) => void;
+	onCardClick: (product: TProductCardWithPosition) => void;
 	/** Callback when media carousel changes */
 	onMediaChange: (product: TProduct, index: number) => void;
 	/** Callback when descriptors are hovered */

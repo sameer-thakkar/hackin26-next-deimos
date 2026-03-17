@@ -74,7 +74,7 @@ export const ProductCard = memo(
 
 		const { boosterLabel, hasBooster, boosterVolume } = useMemo(
 			() => getProductBoosterPresentation(product.guestCount),
-			[product.guestCount],
+			[product.guestCount, lang],
 		);
 
 		const handleMoreInfo: React.MouseEventHandler<HTMLButtonElement> =
@@ -232,14 +232,14 @@ export const ProductCard = memo(
 			trackCardContentClicked(DATA_SECTION_MAP.details);
 		}, [clickUrl, trackCardContentClicked]);
 
-		const handleCardView = useCallback(
-			() => onCardView(product),
-			[onCardView, product],
-		);
-
 		const productWithPosition = useMemo(
 			() => ({ ...product, position }),
 			[product, position],
+		);
+
+		const handleCardView = useCallback(
+			() => onCardView(productWithPosition),
+			[onCardView, productWithPosition],
 		);
 
 		const handleCardClick = useCallback(
