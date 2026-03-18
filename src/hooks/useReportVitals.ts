@@ -1,8 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
 import { onCLS, onFCP, onFID, onINP, onLCP, onTTFB } from 'web-vitals';
 
 import { trackEvent } from 'Utils/analytics';
+import { sendWebVitalsToOmniscient } from 'Utils/omniscientUtils';
 import PlatformUtils from 'Utils/platformUtils';
+
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 type TVitalsPayload = {
 	worstInp: number;
@@ -19,7 +23,29 @@ type TVitalsPayload = {
 	nextBeforeHydrationTime?: number;
 };
 
+/**
+ * Detects the browser name from the user agent string.
+ * Returns a normalized browser name for Prometheus labels.
+ */
+const detectBrowser = (): string => {
+	if (typeof navigator === 'undefined') return 'other';
+	const ua = navigator.userAgent.toLowerCase();
+
+	if (ua.includes('edg/') || ua.includes('edge/')) return 'Edge';
+	if (ua.includes('opr/') || ua.includes('opera')) return 'Opera';
+	if (ua.includes('samsungbrowser')) return 'Samsung';
+	if (ua.includes('chrome') || ua.includes('crios')) return 'Chrome';
+	if (ua.includes('firefox') || ua.includes('fxios')) return 'Firefox';
+	if (ua.includes('safari')) return 'Safari';
+	return 'other';
+};
+
 const useReportVitals = () => {
+	// Redux selectors for page metadata
+	const currentPage = useSelector((state: any) => state?.page?.currentPage);
+	const currentPageRef = useRef(currentPage);
+	currentPageRef.current = currentPage;
+
 	const initialValues: TVitalsPayload = {
 		fid: 0,
 		lcp: 0,
@@ -153,9 +179,43 @@ const useReportVitals = () => {
 				'Before Hydration Time': nextBeforeHydrationTime || null,
 			};
 
+			// Send to GTM via dataLayer
 			trackEvent({
-				eventName: 'Web Vitals Captured',
+				eventName: ANALYTICS_EVENTS.WEB_VITALS_CAPTURED,
 				...metrics,
+			});
+
+			// Send to Omniscient
+			// Only access browser APIs if in browser context
+			if (
+				typeof window === 'undefined' ||
+				typeof navigator === 'undefined'
+			) {
+				return;
+			}
+
+			const isDesktop = PlatformUtils.isDesktop();
+			const platform = isDesktop ? 'desktop' : 'mobile';
+			const browser = detectBrowser();
+			const mbType = window.location.hostname.replace(/^www\./, '');
+
+			sendWebVitalsToOmniscient({
+				event: ANALYTICS_EVENTS.WEB_VITALS_CAPTURED,
+				browser,
+				platform,
+				pageType: (currentPageRef.current || 'unknown').toLowerCase(),
+				mbType,
+				appVersion: process.env.NEXT_PUBLIC_APP_VERSION || undefined,
+				fcp: fcp || null,
+				lcp: lcp || null,
+				cls: cls || null,
+				fid: fid || null,
+				inp: worstInp || null,
+				inpElement: worstInpMeta?.element || null,
+				inpEvent: worstInpMeta?.event || null,
+				ttfb: ttfb || null,
+				hydrationTime: nextHydrationTime || null,
+				beforeHydrationTime: nextBeforeHydrationTime || null,
 			});
 		}, 12000);
 

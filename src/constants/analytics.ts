@@ -504,6 +504,7 @@ export const ANALYTICS_EVENTS = {
 		SIGNUP_FAILED: 'Creator Experiment Signup Failed',
 		CITY_CARD_CLICKED: 'Creator Experiment City Card Clicked',
 	},
+	WEB_VITALS_CAPTURED: 'Web Vitals Captured',
 };
 
 export const SELECT_PAGE = {

@@ -1,276 +1,277 @@
-name: "Build & Upload"
+name: 'Build & Upload'
 on:
-  push:
+    push:
 jobs:
-  build:
-    runs-on: ubuntu-latest-4-cores
-    strategy:
-      matrix:
-        env: ["test", "production"]
-        hasTag:
-          - ${{ startsWith(github.ref, 'refs/tags/') }}
-        exclude:
-          - hasTag: false
-            env: "production"
-          - hasTag: true
-            env: "test"
-    env:
-      APP_ENV: ${{ matrix.env }}
-      AWS_EB_S3_BUCKET: ${{ secrets.AWS_EB_S3_BUCKET }}
-    outputs:
-      dockerImageTag: ${{ steps.docker_meta.outputs.version }}
-    steps:
-      - name: Checkout branch
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-
-      - name: Extract branch name
-        shell: bash
-        run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
-        id: extract_branch
-
-      - name: Set AWS Credentials
-        id: set-aws-credentials
-        run: |
-          if [[ $APP_ENV == "production" ]]; then
-              echo "AWS_REGION=us-east-1" >> "$GITHUB_ENV"
-              echo "AWS_ACCESS_KEY=${{ secrets.AWS_ACCESS_KEY_ID }}" >> "$GITHUB_ENV"
-              echo "AWS_SECRET_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}" >> "$GITHUB_ENV"
-              echo "STATIC_FILES_BUCKET=web-static-assets-production" >> "$GITHUB_ENV"
-          elif [[ $APP_ENV == "test" ]]; then
-              echo "AWS_REGION=ap-south-1" >> "$GITHUB_ENV"
-              echo "AWS_ACCESS_KEY=${{ secrets.AWS_HEADOUT_TEST_ACCESS_KEY }}" >> "$GITHUB_ENV"
-              echo "AWS_SECRET_KEY=${{ secrets.AWS_HEADOUT_TEST_SECRET_KEY }}" >> "$GITHUB_ENV"
-              echo "STATIC_FILES_BUCKET=web-static-assets-test-1" >> "$GITHUB_ENV"
-          fi
-
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ env.AWS_ACCESS_KEY }}
-          aws-secret-access-key: ${{ env.AWS_SECRET_KEY }}
-          aws-region: ${{ env.AWS_REGION }}
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20.17.0"
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10.2.0
-
-      - name: Setup npm config
-        run: |
-          echo "registry=https://registry.yarnpkg.com/" > .npmrc
-          echo "@headout:registry=https://npm.pkg.github.com" >> .npmrc
-          echo "//npm.pkg.github.com/:_authToken=${{ secrets.GH_TOKEN }}" >> .npmrc
-          echo "always-auth=true" >> .npmrc
-          echo "node-linker=hoisted" >> .npmrc
-
-      - name: Restore Node Modules
-        uses: actions/cache@v4
-        with:
-          path: ./node_modules_all
-          key: ${{ runner.os }}-nodejs-${{ hashFiles('pnpm-lock.yaml') }}
-
-      - name: Install Packages
-        run: |
-          git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
-          git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf git@github.com:
-          if [ -d "./node_modules_all" ]; then
-            mv ./node_modules_all ./node_modules
-          fi
-          echo 'Installing All Dependencies'
-          pnpm install --frozen-lockfile
-
-      - name: Restore NEXT Build Cache for Production Environment
-        id: next-cache-prod
-        uses: actions/cache/restore@v4
-        if: matrix.env == 'production'
-        with:
-          path: |
-            ./.next/cache
-          key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-nextjs-${{ matrix.env }}-
-
-      - name: Restore NEXT Build Cache for Other Environments
-        id: next-cache-test
-        uses: actions/cache/restore@v4
-        if: matrix.env != 'production'
-        with:
-          path: |
-            ./.next/cache
-          key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
-          restore-keys: |
-            ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-
-            ${{ runner.os }}-nextjs-${{ matrix.env }}-
-
-      - name: Build NEXT with source maps
-        run: pnpm build:with-sourcemaps
+    build:
+        runs-on: ubuntu-latest-4-cores
+        strategy:
+            matrix:
+                env: ['test', 'production']
+                hasTag:
+                    - ${{ startsWith(github.ref, 'refs/tags/') }}
+                exclude:
+                    - hasTag: false
+                      env: 'production'
+                    - hasTag: true
+                      env: 'test'
         env:
-          RELEASE_VERSION: ${{ env.GIT_VERSION }}
-          CI_SOURCEMAPS: "true"
+            APP_ENV: ${{ matrix.env }}
+            AWS_EB_S3_BUCKET: ${{ secrets.AWS_EB_S3_BUCKET }}
+        outputs:
+            dockerImageTag: ${{ steps.docker_meta.outputs.version }}
+        steps:
+            - name: Checkout branch
+              uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
 
-      - name: Check Bundle-sizes
-        run: pnpm size
+            - name: Extract branch name
+              shell: bash
+              run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
+              id: extract_branch
 
-      - name: Upload Assets to S3 🪣
-        run: |
-          aws configure set default.s3.max_concurrent_requests 100
-          aws s3 cp .next/static s3://$STATIC_FILES_BUCKET/deimos/_next/static --recursive --exclude "*.map"
+            - name: Set AWS Credentials
+              id: set-aws-credentials
+              run: |
+                  if [[ $APP_ENV == "production" ]]; then
+                      echo "AWS_REGION=us-east-1" >> "$GITHUB_ENV"
+                      echo "AWS_ACCESS_KEY=${{ secrets.AWS_ACCESS_KEY_ID }}" >> "$GITHUB_ENV"
+                      echo "AWS_SECRET_KEY=${{ secrets.AWS_SECRET_ACCESS_KEY }}" >> "$GITHUB_ENV"
+                      echo "STATIC_FILES_BUCKET=web-static-assets-production" >> "$GITHUB_ENV"
+                  elif [[ $APP_ENV == "test" ]]; then
+                      echo "AWS_REGION=ap-south-1" >> "$GITHUB_ENV"
+                      echo "AWS_ACCESS_KEY=${{ secrets.AWS_HEADOUT_TEST_ACCESS_KEY }}" >> "$GITHUB_ENV"
+                      echo "AWS_SECRET_KEY=${{ secrets.AWS_HEADOUT_TEST_SECRET_KEY }}" >> "$GITHUB_ENV"
+                      echo "STATIC_FILES_BUCKET=web-static-assets-test-1" >> "$GITHUB_ENV"
+                  fi
 
-      - name: Warmup Assets from S3 🪣
-        run: |
-          node ./ci/scripts/warmup-cache.js
-        if: matrix.env == 'production'
+            - name: Configure AWS credentials
+              uses: aws-actions/configure-aws-credentials@v4
+              with:
+                  aws-access-key-id: ${{ env.AWS_ACCESS_KEY }}
+                  aws-secret-access-key: ${{ env.AWS_SECRET_KEY }}
+                  aws-region: ${{ env.AWS_REGION }}
 
-      - name: Prepare Version Label
-        run: echo "GIT_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '20.17.0'
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
+              with:
+                  version: 10.2.0
 
-      - name: Login to Amazon ECR
-        id: login_ecr
-        uses: aws-actions/amazon-ecr-login@v2
+            - name: Setup npm config
+              run: |
+                  echo "registry=https://registry.yarnpkg.com/" > .npmrc
+                  echo "@headout:registry=https://npm.pkg.github.com" >> .npmrc
+                  echo "//npm.pkg.github.com/:_authToken=${{ secrets.GH_TOKEN }}" >> .npmrc
+                  echo "always-auth=true" >> .npmrc
+                  echo "node-linker=hoisted" >> .npmrc
 
-      - name: Docker meta
-        id: docker_meta
-        uses: docker/metadata-action@v3
-        with:
-          images: ${{ steps.login_ecr.outputs.registry }}/container-images/headout-next-deimos
-          tags: |
-            type=semver,pattern={{version}}
-            type=ref,event=branch,prefix=${{ matrix.env }}-,suffix=-{{sha}}-{{date 'YYYYMMDD'}}
-            type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', 'main') }}
-            type=raw,value=${{ github.ref_name }}-${{ github.event.repository.name }},enable=${{ matrix.env == 'test' }}
+            - name: Restore Node Modules
+              uses: actions/cache@v4
+              with:
+                  path: ./node_modules_all
+                  key: ${{ runner.os }}-nodejs-${{ hashFiles('pnpm-lock.yaml') }}
 
-      - name: Upload Source Maps To Coralogix
-        run: |
-          pnpm run coralogix-rum upload-source-maps -k ${{ secrets.CORALOGIX_API_KEY }} \
-             -a "headout-next-deimos" \
-             -e "EU1" \
-             -v ${{ steps.docker_meta.outputs.version || 'v-default-1.0' }} \
-             -f "./.next/static/chunks"
-        if: matrix.env == 'production'
+            - name: Install Packages
+              run: |
+                  git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
+                  git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf git@github.com:
+                  if [ -d "./node_modules_all" ]; then
+                    mv ./node_modules_all ./node_modules
+                  fi
+                  echo 'Installing All Dependencies'
+                  pnpm install --frozen-lockfile
 
-      - name: Upload source maps to Datadog
-        id: datadog_upload
-        if: startsWith(github.ref, 'refs/tags/')
-        continue-on-error: true
-        run: pnpm upload-sourcemaps:datadog
-        env:
-          DATADOG_API_KEY: ${{ secrets.DD_API_KEY }}
-          DD_SERVICE: next-deimos
-          DD_ENV: ${{ matrix.env }}
-          DD_VERSION: ${{ steps.docker_meta.outputs.version }}
-          APP_ENV: ${{ matrix.env }}
+            - name: Restore NEXT Build Cache for Production Environment
+              id: next-cache-prod
+              uses: actions/cache/restore@v4
+              if: matrix.env == 'production'
+              with:
+                  path: |
+                      ./.next/cache
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}
+                  restore-keys: |
+                      ${{ runner.os }}-nextjs-${{ matrix.env }}-
 
-      - name: Notify Datadog upload status
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          if [ "${{ steps.datadog_upload.outcome }}" == "success" ]; then
-            echo "✅ Source maps uploaded successfully for ${{ matrix.env }} environment"
-          else
-            echo "❌ Source maps upload failed for ${{ matrix.env }} environment"
-          fi
-          echo "📊 Service: next-deimos"
-          echo "🏷️  Version: ${{ steps.docker_meta.outputs.version }}"
-          echo "🌍 Environment: ${{ matrix.env }}"
+            - name: Restore NEXT Build Cache for Other Environments
+              id: next-cache-test
+              uses: actions/cache/restore@v4
+              if: matrix.env != 'production'
+              with:
+                  path: |
+                      ./.next/cache
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
+                  restore-keys: |
+                      ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-
+                      ${{ runner.os }}-nextjs-${{ matrix.env }}-
 
-      - name: Clean up source maps
-        run: |
-          find .next -name "*.map" -type f -delete
-          echo "✅ Source maps cleaned up"
+            - name: Prepare Version Label
+              run: echo "GIT_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
 
-      - name: Prepare Node Modules required during Runtime
-        run: |
-          mv ./node_modules ./node_modules_all
-          pnpm install --production --frozen-lockfile --ignore-scripts
+            - name: Build NEXT with source maps
+              run: pnpm build:with-sourcemaps
+              env:
+                  NEXT_PUBLIC_APP_VERSION: ${{ env.GIT_VERSION }}
+                  RELEASE_VERSION: ${{ env.GIT_VERSION }}
+                  CI_SOURCEMAPS: 'true'
 
-      - name: Build and Push Docker Image
-        id: docker_build
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: ci/Dockerfile
-          push: true
-          tags: ${{ steps.docker_meta.outputs.tags }}
-          build-args: |
-            APP_ENV=${{ env.APP_ENV }}
-            NEXT_PUBLIC_APP_VERSION=${{ steps.docker_meta.outputs.version }}
-            ALT_CANCEL_SLACK_BOT_TOKEN=${{ secrets.ALT_CANCEL_SLACK_BOT_TOKEN }}
-            ZENDESK_API_TOKEN=${{ secrets.ZENDESK_API_TOKEN }}
-            RECAPTCHA_SECRET_KEY=${{ secrets.RECAPTCHA_SECRET_KEY }}
-          cache-from: type=gha,scope=${{ github.workflow }}
-          cache-to: type=gha,mode=max,scope=${{ github.workflow }}
-          labels: ${{ steps.docker_meta.outputs.labels }}
+            - name: Check Bundle-sizes
+              run: pnpm size
 
-      - name: Delete existing cache for Production
-        if: matrix.env == 'production' && steps.next-cache-prod.outputs.cache-hit == 'true'
-        run: |
-          curl -X DELETE -H "Accept: application/vnd.github.v3+json" \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            "https://api.github.com/repos/${{ github.repository }}/actions/caches?key=${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}"
+            - name: Upload Assets to S3 🪣
+              run: |
+                  aws configure set default.s3.max_concurrent_requests 100
+                  aws s3 cp .next/static s3://$STATIC_FILES_BUCKET/deimos/_next/static --recursive --exclude "*.map"
 
-      - name: Delete existing cache for Other Environments
-        if: matrix.env != 'production' && steps.next-cache-test.outputs.cache-hit == 'true'
-        run: |
-          curl -X DELETE -H "Accept: application/vnd.github.v3+json" \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            "https://api.github.com/repos/${{ github.repository }}/actions/caches?key=${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}"
+            - name: Warmup Assets from S3 🪣
+              run: |
+                  node ./ci/scripts/warmup-cache.js
+              if: matrix.env == 'production'
 
-      - name: Save NEXT Build Cache for Production Environment
-        uses: actions/cache/save@v4
-        if: matrix.env == 'production'
-        with:
-          path: |
-            ./.next/cache
-          key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v3
 
-      - name: Save NEXT Build Cache for Other Environments
-        uses: actions/cache/save@v4
-        if: matrix.env != 'production'
-        with:
-          path: |
-            ./.next/cache
-          key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
+            - name: Login to Amazon ECR
+              id: login_ecr
+              uses: aws-actions/amazon-ecr-login@v2
 
-  qa-automation:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print Docker Image Tag
-        run: |
-          echo "Docker Image Tag: ${{ needs.build.outputs.dockerImageTag }}"
-      - name: Run Sanity
-        run: |
-          curl --location "${{ secrets.MEDUSA_TEST_URL }}/twirp/medusa.pb.qa.automation.QaAutomationService/RunTestSuite" \
-          --header 'Content-Type: application/json' \
-          --header 'Accept: application/json' \
-          --data '{
-            "commit_id": "${{ github.sha }}",
-            "tag": "${{ needs.build.outputs.dockerImageTag }}",
-            "test_suite": "SANITY"
-          }'
+            - name: Docker meta
+              id: docker_meta
+              uses: docker/metadata-action@v3
+              with:
+                  images: ${{ steps.login_ecr.outputs.registry }}/container-images/headout-next-deimos
+                  tags: |
+                      type=semver,pattern={{version}}
+                      type=ref,event=branch,prefix=${{ matrix.env }}-,suffix=-{{sha}}-{{date 'YYYYMMDD'}}
+                      type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', 'main') }}
+                      type=raw,value=${{ github.ref_name }}-${{ github.event.repository.name }},enable=${{ matrix.env == 'test' }}
 
-  update-ondemand:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print tag to refresh
-        run: |
-          echo "Docker Image Tag: ${{ github.ref_name }}-${{ github.event.repository.name }}"
-      - name: Update ODEs
-        run: |
-          curl --location "${{ secrets.MEDUSA_TEST_URL }}/twirp/medusa.pb.qa.automation.ODEWebhook/DeletePodsWithImageTag" \
-          --header 'Content-Type: application/json' \
-          --header 'Accept: application/json' \
-          --header 'x-api-key: ${{ secrets.MEDUSA_API_KEY }}' \
-          --data '{
-            "image_tag": "${{ github.ref_name }}-${{ github.event.repository.name }}"
-          }'
+            - name: Upload Source Maps To Coralogix
+              run: |
+                  pnpm run coralogix-rum upload-source-maps -k ${{ secrets.CORALOGIX_API_KEY }} \
+                     -a "headout-next-deimos" \
+                     -e "EU1" \
+                     -v ${{ steps.docker_meta.outputs.version || 'v-default-1.0' }} \
+                     -f "./.next/static/chunks"
+              if: matrix.env == 'production'
+
+            - name: Upload source maps to Datadog
+              id: datadog_upload
+              if: startsWith(github.ref, 'refs/tags/')
+              continue-on-error: true
+              run: pnpm upload-sourcemaps:datadog
+              env:
+                  DATADOG_API_KEY: ${{ secrets.DD_API_KEY }}
+                  DD_SERVICE: next-deimos
+                  DD_ENV: ${{ matrix.env }}
+                  DD_VERSION: ${{ steps.docker_meta.outputs.version }}
+                  APP_ENV: ${{ matrix.env }}
+
+            - name: Notify Datadog upload status
+              if: startsWith(github.ref, 'refs/tags/')
+              run: |
+                  if [ "${{ steps.datadog_upload.outcome }}" == "success" ]; then
+                    echo "✅ Source maps uploaded successfully for ${{ matrix.env }} environment"
+                  else
+                    echo "❌ Source maps upload failed for ${{ matrix.env }} environment"
+                  fi
+                  echo "📊 Service: next-deimos"
+                  echo "🏷️  Version: ${{ steps.docker_meta.outputs.version }}"
+                  echo "🌍 Environment: ${{ matrix.env }}"
+
+            - name: Clean up source maps
+              run: |
+                  find .next -name "*.map" -type f -delete
+                  echo "✅ Source maps cleaned up"
+
+            - name: Prepare Node Modules required during Runtime
+              run: |
+                  mv ./node_modules ./node_modules_all
+                  pnpm install --production --frozen-lockfile --ignore-scripts
+
+            - name: Build and Push Docker Image
+              id: docker_build
+              uses: docker/build-push-action@v6
+              with:
+                  context: .
+                  file: ci/Dockerfile
+                  push: true
+                  tags: ${{ steps.docker_meta.outputs.tags }}
+                  build-args: |
+                      APP_ENV=${{ env.APP_ENV }}
+                      NEXT_PUBLIC_APP_VERSION=${{ steps.docker_meta.outputs.version }}
+                      ALT_CANCEL_SLACK_BOT_TOKEN=${{ secrets.ALT_CANCEL_SLACK_BOT_TOKEN }}
+                      ZENDESK_API_TOKEN=${{ secrets.ZENDESK_API_TOKEN }}
+                      RECAPTCHA_SECRET_KEY=${{ secrets.RECAPTCHA_SECRET_KEY }}
+                  cache-from: type=gha,scope=${{ github.workflow }}
+                  cache-to: type=gha,mode=max,scope=${{ github.workflow }}
+                  labels: ${{ steps.docker_meta.outputs.labels }}
+
+            - name: Delete existing cache for Production
+              if: matrix.env == 'production' && steps.next-cache-prod.outputs.cache-hit == 'true'
+              run: |
+                  curl -X DELETE -H "Accept: application/vnd.github.v3+json" \
+                    -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+                    "https://api.github.com/repos/${{ github.repository }}/actions/caches?key=${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}"
+
+            - name: Delete existing cache for Other Environments
+              if: matrix.env != 'production' && steps.next-cache-test.outputs.cache-hit == 'true'
+              run: |
+                  curl -X DELETE -H "Accept: application/vnd.github.v3+json" \
+                    -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+                    "https://api.github.com/repos/${{ github.repository }}/actions/caches?key=${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}"
+
+            - name: Save NEXT Build Cache for Production Environment
+              uses: actions/cache/save@v4
+              if: matrix.env == 'production'
+              with:
+                  path: |
+                      ./.next/cache
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+            - name: Save NEXT Build Cache for Other Environments
+              uses: actions/cache/save@v4
+              if: matrix.env != 'production'
+              with:
+                  path: |
+                      ./.next/cache
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
+
+    qa-automation:
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print Docker Image Tag
+              run: |
+                  echo "Docker Image Tag: ${{ needs.build.outputs.dockerImageTag }}"
+            - name: Run Sanity
+              run: |
+                  curl --location "${{ secrets.MEDUSA_TEST_URL }}/twirp/medusa.pb.qa.automation.QaAutomationService/RunTestSuite" \
+                  --header 'Content-Type: application/json' \
+                  --header 'Accept: application/json' \
+                  --data '{
+                    "commit_id": "${{ github.sha }}",
+                    "tag": "${{ needs.build.outputs.dockerImageTag }}",
+                    "test_suite": "SANITY"
+                  }'
+
+    update-ondemand:
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print tag to refresh
+              run: |
+                  echo "Docker Image Tag: ${{ github.ref_name }}-${{ github.event.repository.name }}"
+            - name: Update ODEs
+              run: |
+                  curl --location "${{ secrets.MEDUSA_TEST_URL }}/twirp/medusa.pb.qa.automation.ODEWebhook/DeletePodsWithImageTag" \
+                  --header 'Content-Type: application/json' \
+                  --header 'Accept: application/json' \
+                  --header 'x-api-key: ${{ secrets.MEDUSA_API_KEY }}' \
+                  --data '{
+                    "image_tag": "${{ github.ref_name }}-${{ github.event.repository.name }}"
+                  }'
