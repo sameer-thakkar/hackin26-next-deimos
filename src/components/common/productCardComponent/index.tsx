@@ -322,6 +322,12 @@ const ProductCardComponent = ({
 		setCardShrinked(false);
 	};
 
+	const handleMouseDown = (e: React.MouseEvent) => {
+		const target = e.target as HTMLElement;
+		if (target.closest('.product-card-image button')) return;
+		setCardShrinked(true);
+	};
+
 	const handleTouchMove = (e: React.TouchEvent) => {
 		const touchY = e.touches[0].clientY;
 		const deltaY = Math.abs(touchY - touchStart.current.y);
@@ -453,7 +459,7 @@ const ProductCardComponent = ({
 						onMouseLeave: () => handleIsActiveProductCard(false),
 						onFocus: () => handleIsActiveProductCard(true),
 						onBlur: () => handleIsActiveProductCard(false),
-						onMouseDown: () => setCardShrinked(true),
+						onMouseDown: handleMouseDown,
 						onMouseUp: () => setCardShrinked(false),
 					})}
 					isCardShrinked={cardShrinked}

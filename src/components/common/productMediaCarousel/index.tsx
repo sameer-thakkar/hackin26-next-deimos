@@ -203,10 +203,22 @@ const ProductCardMediaCarousel = ({
 					onClick={event =>
 						onArrowShadowClick({ event, direction: 'left' })
 					}
+					onMouseDown={(e: React.MouseEvent<HTMLDivElement>) =>
+						e.stopPropagation()
+					}
+					onMouseUp={(e: React.MouseEvent<HTMLDivElement>) =>
+						e.stopPropagation()
+					}
 				/>
 				<RightArrowShadow
 					onClick={event =>
 						onArrowShadowClick({ event, direction: 'right' })
+					}
+					onMouseDown={(e: React.MouseEvent<HTMLDivElement>) =>
+						e.stopPropagation()
+					}
+					onMouseUp={(e: React.MouseEvent<HTMLDivElement>) =>
+						e.stopPropagation()
 					}
 				/>
 			</Conditional>
