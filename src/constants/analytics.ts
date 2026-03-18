@@ -258,6 +258,7 @@ export const ANALYTICS_PROPERTIES = {
 		SESSION_ID: 'Session Id',
 		CITY: 'City',
 	},
+	SCREEN_NAME: 'Screen Name',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -633,6 +634,12 @@ export const STORE_TYPE = {
 export const ENTITY_TYPE = {
 	COLLECTION: 'COLLECTION',
 	CITY: 'CITY',
+};
+
+export const SUPPORT_EVENT_SOURCE = {
+	HEADER: 'Header',
+	FOOTER: 'Footer',
+	HELP_SECTION: 'Help Section',
 };
 
 const SORT_TYPE_LABELS = {

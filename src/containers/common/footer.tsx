@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { connect } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -26,6 +26,12 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SocialMedia from 'Components/common/socialMedia';
 
+import {
+	trackCallInitiated,
+	trackChatInitiated,
+	trackEmailInitiated,
+	trackHelpInitiated,
+} from 'Utils/analytics';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -42,10 +48,12 @@ import {
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
+	getScreenName,
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
 import { openZendeskChatWidget } from 'Utils/zenchatUtils';
 
+import { SUPPORT_EVENT_SOURCE } from 'Constants/analytics';
 import {
 	AFFILIATES_PORTAL_LINK,
 	BLOG_LINK,
@@ -385,6 +393,10 @@ const FooterElements = (props: FooterElementsProps) => {
 	}, []);
 
 	const openCallUsOverlay = (event: React.MouseEvent<HTMLAnchorElement>) => {
+		trackCallInitiated(
+			SUPPORT_EVENT_SOURCE.FOOTER,
+			getScreenName(pathname),
+		);
 		setShowCallUsOverlay(true);
 		event.currentTarget.blur();
 	};
@@ -435,6 +447,28 @@ const FooterElements = (props: FooterElementsProps) => {
 		);
 	};
 
+	const onInitiateHelp = useCallback(() => {
+		trackHelpInitiated(
+			SUPPORT_EVENT_SOURCE.FOOTER,
+			getScreenName(pathname),
+		);
+	}, [pathname]);
+
+	const onInitiateChat = useCallback(() => {
+		trackChatInitiated(
+			SUPPORT_EVENT_SOURCE.FOOTER,
+			getScreenName(pathname),
+		);
+		openZendeskChatWidget();
+	}, [pathname]);
+
+	const onInitiateEmail = useCallback(() => {
+		trackEmailInitiated(
+			SUPPORT_EVENT_SOURCE.FOOTER,
+			getScreenName(pathname),
+		);
+	}, [pathname]);
+
 	if (shouldHideFooter()) return null;
 
 	const contactLinks: FooterLink[] = [
@@ -445,13 +479,14 @@ const FooterElements = (props: FooterElementsProps) => {
 			}/help/`,
 			rel: 'noreferrer noopener',
 			icon: <Icon svg={Help} height={12} width={12} />,
+			onClick: onInitiateHelp,
 		},
 		{
 			label: strings.FT_CHAT,
 			href: '',
 			rel: 'noreferrer noopener',
 			icon: <Icon svg={Chatbox} height={12} width={12} />,
-			onClick: openZendeskChatWidget,
+			onClick: onInitiateChat,
 		},
 		{
 			label: strings.FT_CALL,
@@ -472,6 +507,7 @@ const FooterElements = (props: FooterElementsProps) => {
 					className={footerMailIconStylesOverride}
 				/>
 			),
+			onClick: onInitiateEmail,
 		},
 	];
 
@@ -558,7 +594,7 @@ const FooterElements = (props: FooterElementsProps) => {
 							{contactLinks.map((link, index) => {
 								return (
 									<FooterListItem key={index}>
-										{link?.onClick ? (
+										{!link?.href ? (
 											<LinkCTA
 												as='button'
 												text={link.label}
@@ -577,6 +613,7 @@ const FooterElements = (props: FooterElementsProps) => {
 												underline={false}
 												prefetch={false}
 												leadingIcon={link.icon}
+												onClick={link.onClick}
 												data-qa-marker={`contact-link-${index}`}
 											/>
 										)}

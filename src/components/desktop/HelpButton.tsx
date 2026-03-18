@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
@@ -6,11 +6,16 @@ import { Button, Icon } from '@headout/eevee';
 import Help from '@headout/onix/web/ui/stroke/Help';
 import { css } from '@headout/pixie/css';
 
-import { trackEvent } from 'Utils/analytics';
+import { trackEvent, trackHelpInitiated } from 'Utils/analytics';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getCurrentLanguageCode, getHost } from 'Utils/stateUtils';
-import { doesCurrentRouteIncludeString, isHomePageUrl } from 'Utils/urlUtils';
+import {
+	doesCurrentRouteIncludeString,
+	getScreenName,
+	isHomePageUrl,
+} from 'Utils/urlUtils';
 
+import { SUPPORT_EVENT_SOURCE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 const helpIconStylesOverride = css({
@@ -47,6 +52,16 @@ const HelpButton = ({
 	const isWhiteLabelConfirmationPage =
 		isWhitelabel({ host }) && isConfirmationPage;
 
+	const onHelpClick = useCallback(() => {
+		trackHelpInitiated(
+			SUPPORT_EVENT_SOURCE.HEADER,
+			getScreenName(router.pathname),
+		);
+		trackEvent({
+			eventName: 'Help Navbar Button Clicked',
+		});
+	}, [router.pathname]);
+
 	return (
 		<Button
 			as='anchor'
@@ -62,11 +77,7 @@ const HelpButton = ({
 			target='_blank'
 			rel='noreferrer'
 			data-qa-marker='help-button'
-			onClick={() =>
-				trackEvent({
-					eventName: 'Help Navbar Button Clicked',
-				})
-			}
+			onClick={onHelpClick}
 			primaryText={strings.CMN_CONTACT.help}
 			icon={
 				<Icon

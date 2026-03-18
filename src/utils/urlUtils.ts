@@ -1021,3 +1021,32 @@ export const getPayloadPreviewRedirectQueryParams = (query: ParsedUrlQuery) => {
 
 	return redirectQueryParams;
 };
+
+/**
+ * Returns a human-readable screen name for analytics based on the pathname.
+ * Uses the pathname template (e.g. '/[lang]/tour/[id]') rather than the resolved URL,
+ * so matching is consistent across all locales and dynamic segments.
+ *
+ * NOTE: Some page types may be missing from this mapping. Add new cases above the
+ * `default` as new routes are introduced.
+ */
+export const getScreenName = (pathname: string): string => {
+	switch (true) {
+		case isHomePageUrl(pathname):
+			return 'Home';
+		case isExperiencePageUrl(pathname):
+			return 'Experience';
+		case isCategoryUrl(pathname):
+			return 'Category';
+		case isSubCategoryUrl(pathname):
+			return 'Subcategory';
+		case isCollectionUrl(pathname):
+			return 'Collection';
+		case isCityPageUrl(pathname):
+			return 'City';
+		case pathname.includes('/search'):
+			return 'Search';
+		default:
+			return pathname;
+	}
+};

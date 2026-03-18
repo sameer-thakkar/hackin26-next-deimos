@@ -1072,3 +1072,35 @@ export const getProductCommonProperties = ({
 		}),
 	};
 };
+
+export const trackHelpInitiated = (source: string, screenName: string) => {
+	trackEvent({
+		eventName: 'Initiate Help',
+		[ANALYTICS_PROPERTIES.SOURCE]: source,
+		[ANALYTICS_PROPERTIES.SCREEN_NAME]: screenName,
+	});
+};
+
+export const trackChatInitiated = (source: string, screenName: string) => {
+	trackEvent({
+		eventName: 'Initiate Chat',
+		[ANALYTICS_PROPERTIES.SOURCE]: source,
+		[ANALYTICS_PROPERTIES.SCREEN_NAME]: screenName,
+	});
+};
+
+export const trackEmailInitiated = (source: string, screenName: string) => {
+	trackEvent({
+		eventName: 'Initiate Email',
+		[ANALYTICS_PROPERTIES.SOURCE]: source,
+		[ANALYTICS_PROPERTIES.SCREEN_NAME]: screenName,
+	});
+};
+
+export const trackCallInitiated = (source: string, screenName: string) => {
+	trackEvent({
+		eventName: 'Initiate Call',
+		[ANALYTICS_PROPERTIES.SOURCE]: source,
+		[ANALYTICS_PROPERTIES.SCREEN_NAME]: screenName,
+	});
+};
