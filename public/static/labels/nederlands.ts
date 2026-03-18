@@ -75,7 +75,7 @@ export const NL = {
 	},
 
 	// contentBookButton.jsx
-	CBB_CHECK_AVAIL: 'Controleer beschikbaarheid',
+	CBB_CHECK_AVAIL: 'Bekijk beschikbaarheid',
 
 	CBB_BOOK_NOW: 'Reserveer nu',
 
