@@ -1,12 +1,14 @@
-// eslint-disable-next-line import/named
-
 /*Utils */
 import { isProductionEnvironment } from 'Utils/envUtils';
+
+import { store } from 'Store/configureStore';
+import { getExperiments } from 'Reducers/experiments';
 
 import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 
 import { sendCoralogixLog } from './coralogix/log';
 import { trackEvent } from './analytics';
+import { addUkExtraChargeExperimentHeaders } from './fetchUtils';
 import resolveResponse from './resolveResponse';
 
 const FETCH_PARAMS = {
@@ -15,6 +17,20 @@ const FETCH_PARAMS = {
 };
 
 const HSID_HEADER = 'X-H-SID';
+
+// Convert Headers instance, HeadersInit, or plain object to a plain object
+const headersToObject = (
+	headers: HeadersInit | Record<string, string> | undefined,
+): Record<string, string> => {
+	if (!headers) return {};
+	if (headers instanceof Headers) {
+		return Object.fromEntries(headers.entries());
+	}
+	if (Array.isArray(headers)) {
+		return Object.fromEntries(headers);
+	}
+	return headers as Record<string, string>;
+};
 
 const TRAILING_SLASH_SOURCES = [
 	'api.headout.com',
@@ -43,12 +59,21 @@ const fetchWrapper = (
 ) => {
 	const sourceWithTrailingSlash = addTrailingSlash(source);
 
-	const reqHeaders = {
-		...(typeof options?.headers === 'object' ? options.headers : {}),
+	const reqHeaders: Record<string, string> = {
+		...headersToObject(options?.headers),
 		...(hsid && {
 			[HSID_HEADER]: hsid,
 		}),
 	};
+
+	// Add UK Extra Charge experiment headers (price transparency + country code)
+	try {
+		const state = store?.getState?.();
+		const experiments = state ? getExperiments(state) : undefined;
+		addUkExtraChargeExperimentHeaders(reqHeaders, experiments, state);
+	} catch {
+		// Silently fail — don't break API requests if experiment parsing fails
+	}
 
 	if (Object.keys(reqHeaders).length) {
 		options.headers = reqHeaders;

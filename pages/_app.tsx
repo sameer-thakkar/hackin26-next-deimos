@@ -124,13 +124,18 @@ import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { changeCity, trimCities } from 'Actions/city';
 import { changeCurrency } from 'Actions/currency';
 import { setCloudFrontCountry, setUserAgent } from 'Actions/device';
+import { setExperimentTracked } from 'Actions/experiments';
 import { changeLanguage } from 'Actions/language';
 import { changePage } from 'Actions/page';
 import { setPromoDetails } from 'Actions/promo';
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { changeUserProfileType, setSandboxID } from 'Actions/user';
 import type { EXPERIMENT_VARIANTS } from 'Reducers/experiments';
-import { getExperiments } from 'Reducers/experiments';
+import {
+	getExperiment,
+	getExperiments,
+	getExperimentTracked,
+} from 'Reducers/experiments';
 import { ECollectionType } from 'ReduxTypes/collection';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -442,6 +447,36 @@ class AppElementsClass extends App<Props> {
 		}
 	};
 
+	trackUKExtraChargeExperiment = () => {
+		const { store } = this.props;
+		const state = store.getState();
+		const variant = getExperiment(
+			state,
+			EXPERIMENT_NAMES.UK_EXTRA_CHARGE_EXPERIMENT,
+		);
+		const alreadyTracked = getExperimentTracked(
+			state,
+			EXPERIMENT_NAMES.UK_EXTRA_CHARGE_EXPERIMENT,
+		);
+		if (variant && !alreadyTracked) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXPERIMENT_VIEWED,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.UK_EXTRA_CHARGE_EXPERIMENT,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: variant,
+				[ANALYTICS_PROPERTIES.SERVICE_NAME]: 'next-deimos',
+				[ANALYTICS_PROPERTIES.PLATFORM_NAME]: PlatformUtils.isDesktop()
+					? ANALYTICS_PLATFORM.DESKTOP
+					: ANALYTICS_PLATFORM.MOBILE,
+			});
+			store.dispatch(
+				setExperimentTracked(
+					EXPERIMENT_NAMES.UK_EXTRA_CHARGE_EXPERIMENT,
+				),
+			);
+		}
+	};
+
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store, lang, isCookieBannerShown } = this.props;
@@ -625,6 +660,8 @@ class AppElementsClass extends App<Props> {
 			});
 			Cookies.set(COOKIE.BROWSER_LANG_DETECTION_EXP_TRACKED, 'true');
 		}
+
+		this.trackUKExtraChargeExperiment();
 	}
 
 	componentDidUpdate() {
@@ -1064,6 +1101,20 @@ const AppElements = (props: any) => {
 AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	const { query, store, req, res, pathname, asPath } = ctx;
 	const isServer = !!req;
+
+	// Set experiments in Redux state early, BEFORE any API calls.
+	// Server: from headers. Client nav: from cookies (ExperimentProvider runs later).
+	if (isServer && req?.headers) {
+		try {
+			getAndSetExperimentsFromHeaders({
+				headers: req.headers,
+				dispatch: store.dispatch,
+			});
+		} catch {
+			// Silently fail - don't break page load if SSR context fails
+		}
+	}
+
 	const tracer = isServer ? require('dd-trace') : null;
 	const activeSpan = tracer?.scope()?.active();
 	const parentSpan = tracer

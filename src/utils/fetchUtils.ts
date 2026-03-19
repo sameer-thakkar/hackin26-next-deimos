@@ -1,10 +1,18 @@
+import Cookies from 'js-cookie';
+
 import {
 	getChannel,
 	getEncodedTTDPromoDetails,
 	getUserCountryCode,
 } from 'Utils/stateUtils';
 
-import { ACTIVE_LANGUAGE_CODES, CUSTOM_HEADER } from 'Constants/constants';
+import {
+	ACTIVE_LANGUAGE_CODES,
+	COOKIE,
+	CUSTOM_HEADER,
+	HEADER,
+} from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 import { hasValidCurrencyCode, hasValidLanguageCode } from './bookingFlowUtils';
 import { isServer } from './envUtils';
@@ -121,4 +129,51 @@ export const getBaseRequestOptions = (
 	}
 
 	return Object.assign({}, baseOptions, { headers });
+};
+
+/** Country code from request context: server = CloudFront header, client = cookie */
+export const getCountryCodeFromRequestContext = (
+	reqHeaders: Record<string, string>,
+	state: any,
+): string | undefined => {
+	const countryCode = getUserCountryCode(state);
+	if (countryCode) return countryCode;
+	const raw =
+		typeof window === 'undefined'
+			? reqHeaders[HEADER.CLOUDFRONT_COUNTRY_CODE]
+			: Cookies.get(COOKIE.COUNTRY_CODE);
+	return typeof raw === 'string' ? raw : undefined;
+};
+
+/** Whether the forwarded country header is already set (case-insensitive) */
+export const hasForwardedCountryHeader = (
+	reqHeaders: Record<string, string>,
+): boolean =>
+	Object.keys(reqHeaders).some(
+		key =>
+			key.toLowerCase() ===
+			CUSTOM_HEADER.FORWARDED_COUNTRY_CODE.toLowerCase(),
+	);
+
+/** Applies UK Extra Charge experiment headers when in treatment (mutates reqHeaders). */
+export const addUkExtraChargeExperimentHeaders = (
+	reqHeaders: Record<string, string>,
+	experiments: Record<string, string> | null | undefined,
+	state: any,
+): void => {
+	if (!experiments) return;
+	try {
+		const bucket = experiments[EXPERIMENT_NAMES.UK_EXTRA_CHARGE_EXPERIMENT];
+		if (bucket !== VARIANTS.TREATMENT) return;
+
+		reqHeaders[CUSTOM_HEADER.UK_EXTRA_CHARGE_PRICE_TRANSPARENCY_HEADER] =
+			'true';
+
+		const countryCode = getCountryCodeFromRequestContext(reqHeaders, state);
+		if (countryCode && !hasForwardedCountryHeader(reqHeaders)) {
+			reqHeaders[CUSTOM_HEADER.FORWARDED_COUNTRY_CODE] = countryCode;
+		}
+	} catch {
+		// Silently fail
+	}
 };

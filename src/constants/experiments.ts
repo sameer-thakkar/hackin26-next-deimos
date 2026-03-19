@@ -14,6 +14,7 @@ export const VARIANTS = {
 };
 const GUIDE_PROFILES_EXPERIMENT = 'guide_profiles_experiment';
 const SCARCITY_BOOSTERS = 'Scarcity Boosters Experiment';
+const UK_EXTRA_CHARGE_EXPERIMENT = 'uk-extra-charge-experiment';
 const USER_RECORDING_SCRIPT_RANDOMIZATION =
 	'user-recording-script-randomization';
 const USER_FIELDS_REVAMP = 'User Fields Revamp';
@@ -27,6 +28,7 @@ export const EXPERIMENT_NAMES = {
 	CARD_CURRENCY_CHARGE_EXPERIMENT,
 	GUIDE_PROFILES_EXPERIMENT,
 	SCARCITY_BOOSTERS,
+	UK_EXTRA_CHARGE_EXPERIMENT,
 	USER_FIELDS_REVAMP,
 	USER_RECORDING_SCRIPT_RANDOMIZATION,
 };

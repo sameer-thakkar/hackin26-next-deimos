@@ -456,6 +456,8 @@ export const CUSTOM_HEADER = {
 	FINGERPRINT: 'x-headout-fingerprint',
 	TGID: 'X-headout-tgid',
 	CHANNEL: 'x-channel',
+	UK_EXTRA_CHARGE_PRICE_TRANSPARENCY_HEADER:
+		'x-headout-price-transparency-enabled',
 };
 
 const CHANNEL_NAME_ID_MAP = {
@@ -465,6 +467,7 @@ const CHANNEL_NAME_ID_MAP = {
 export const HEADER = {
 	SANDBOX_ID: 'X-H-SID',
 	BACKEND_EXPERIMENT: 'SERVER-EXP',
+	EXPERIMENT_GROUP: 'X-Exp-Group',
 	CLOUDFRONT_COUNTRY_CODE: 'cloudfront-viewer-country',
 	ACCEPT_LANGUAGE: 'accept-language',
 };
