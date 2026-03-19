@@ -5,6 +5,7 @@ import { useRouter, withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import LP from 'Components/common/localizedTags/localizedParagraph';
 
@@ -52,15 +53,6 @@ const StripContainerStyled = styled.div<{
 	min-width: 70rem;
 	max-width: 75rem;
 	margin: 3.5rem auto;
-
-	.title {
-		${({ isNewSelectPage }) =>
-			getFontDetailsByLabel(
-				isNewSelectPage
-					? TYPE_LABELS.HEADING_LARGE
-					: TYPE_LABELS.DISPLAY_SMALL,
-			)};
-	}
 
 	.content {
 		display: flex;
@@ -203,7 +195,12 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 
 	return (
 		<StripContainerStyled isNewSelectPage={isNewSelectPage}>
-			<LH2 className='title'>
+			<LH2
+				className={css({
+					textStyle: 'heading.large',
+					color: 'semantic.text.grey.2',
+				})}
+			>
 				{strings.formatString(strings.GWHS_TITLE_DESKTOP, totalServed)}
 			</LH2>
 			<div className='content'>

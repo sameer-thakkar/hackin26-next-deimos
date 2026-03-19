@@ -19892,7 +19892,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       class="my_space.48 mx_space.24"
     >
       <h2
-        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.small text_semantic.text.grey.2"
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.regular text_semantic.text.grey.2"
       >
         We've served 45 million+ guests and we are here for you
       </h2>

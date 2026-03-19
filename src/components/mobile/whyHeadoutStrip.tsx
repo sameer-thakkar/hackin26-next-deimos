@@ -48,7 +48,7 @@ const whyHeadoutStripStyles = sva({
 			marginInline: 'space.24',
 		},
 		title: {
-			textStyle: 'heading.small',
+			textStyle: 'heading.regular',
 			color: 'semantic.text.grey.2',
 		},
 		content: {
