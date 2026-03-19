@@ -3,6 +3,10 @@ import { useSelector } from 'react-redux';
 import { onCLS, onFCP, onFID, onINP, onLCP, onTTFB } from 'web-vitals';
 
 import { trackEvent } from 'Utils/analytics';
+import {
+	isProductionEnvironment,
+	isTestingEnvironment,
+} from 'Utils/envUtils';
 import { sendWebVitalsToOmniscient } from 'Utils/omniscientUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
@@ -185,7 +189,11 @@ const useReportVitals = () => {
 				...metrics,
 			});
 
-			// Send to Omniscient
+			// Send to Omniscient only in test/prod environments
+			if (!isTestingEnvironment() && !isProductionEnvironment()) {
+				return;
+			}
+
 			// Only access browser APIs if in browser context
 			if (
 				typeof window === 'undefined' ||
