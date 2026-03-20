@@ -77,7 +77,10 @@ const EspeonMobileReviewSection: React.FC<IEspeonMobileReviewSectionProps> = ({
 		reduxState,
 	});
 
-	const labels: TReviewsSectionLabels = useMemo(() => getLabels(strings), []);
+	const labels: TReviewsSectionLabels = useMemo(
+		() => getLabels(strings),
+		[currentLanguage],
+	);
 
 	if (!product || !id) {
 		return null;

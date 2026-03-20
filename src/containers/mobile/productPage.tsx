@@ -673,12 +673,27 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { product, router, lang } = this.props;
+		const { product, router, lang, reviews } = this.props;
 		const {
 			product: prevProduct,
 			router: prevRouter,
 			lang: prevLang,
+			reviews: prevReviews,
 		} = prevProps;
+
+		// Sync userReviews from props when parent passes new reviews (e.g. on language change)
+		if (reviews !== prevReviews && reviews) {
+			const userReviews = getReviewsWithImageUrls(reviews);
+			this.setState({ userReviews }, () => {
+				if (
+					this.state.overlayVisible &&
+					router.asPath.includes(REVIEW_SECTION_HASH)
+				) {
+					this.renderOverlay('reviews');
+				}
+			});
+		}
+
 		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
