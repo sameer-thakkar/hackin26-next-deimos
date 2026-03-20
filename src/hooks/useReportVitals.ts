@@ -213,7 +213,6 @@ const useReportVitals = () => {
 				platform,
 				pageType: (currentPageRef.current || 'unknown').toLowerCase(),
 				mbType,
-				appVersion: process.env.NEXT_PUBLIC_APP_VERSION || undefined,
 				fcp: fcp || null,
 				lcp: lcp || null,
 				cls: cls || null,

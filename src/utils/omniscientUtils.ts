@@ -20,9 +20,6 @@ export interface OmniscientWebVitalsPayload {
 	pageType: string; // Page type from redux store (e.g., "home", "product", "checkout")
 	mbType: string; // Root domain / microbrand (e.g., "headout.com", "musement.com")
 
-	// Optional labels
-	appVersion?: string; // Application release version (e.g., "1.2.3")
-
 	// Optional nullable metrics (all in milliseconds except CLS)
 	fcp?: number | null; // First Contentful Paint
 	lcp?: number | null; // Largest Contentful Paint
