@@ -5,10 +5,12 @@ import { HorizontalProductCardSkeleton } from '@headout/espeon/components/Horizo
 
 import { productCardSectionStyles } from 'Containers/common/collectionsPage/components/productCardsSection/styles';
 
+import LazyComponent from 'Components/common/lazyComponent';
+
 import { ProductCard } from './components/ProductCard';
 import { useProductCardData } from './hooks/useProductCardData';
 import { useProductCardTracking } from './hooks/useProductCardTracking';
-import { getProductCardLabels } from './constants';
+import { EAGER_CARD_COUNT, getProductCardLabels } from './constants';
 import type { TProductCardsSectionProps } from './types';
 
 export const ProductCardsSection = ({
@@ -74,7 +76,7 @@ export const ProductCardsSection = ({
 						product.multiVariant && product.combo,
 					);
 
-					return (
+					const card = (
 						<ProductCard
 							key={product.id}
 							product={product}
@@ -95,6 +97,14 @@ export const ProductCardsSection = ({
 								isMultiVariantComboProduct
 							}
 						/>
+					);
+
+					if (index < EAGER_CARD_COUNT) {
+						return card;
+					}
+
+					return (
+						<LazyComponent key={product.id}>{card}</LazyComponent>
 					);
 				})}
 			</Box>

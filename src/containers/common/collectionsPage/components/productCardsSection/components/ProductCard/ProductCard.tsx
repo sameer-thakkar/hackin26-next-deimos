@@ -4,6 +4,8 @@ import { useRouter } from 'next/router';
 import type { TProduct } from 'Zustand/entityTypes/product';
 
 import { Button } from '@headout/eevee';
+// Static: nested dynamic imports aren't preloaded by Next.js, causing a chunk waterfall
+import { HorizontalProductCardMweb } from '@headout/espeon/components/HorizontalProductCard/HorizontalProductCardMweb';
 import { HorizontalProductCardSkeleton } from '@headout/espeon/components/HorizontalProductCard/HorizontalProductCardSkeleton';
 import type { TProductCard } from '@headout/espeon/types';
 
@@ -36,16 +38,6 @@ const HorizontalProductCardDweb = dynamic(
 		).then(mod => mod.HorizontalProductCardDweb),
 	{
 		loading: () => <HorizontalProductCardSkeleton />,
-	},
-);
-
-const HorizontalProductCardMweb = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'HorizontalProductCardMweb' */ '@headout/espeon/components/HorizontalProductCard/HorizontalProductCardMweb'
-		).then(mod => mod.HorizontalProductCardMweb),
-	{
-		loading: () => <HorizontalProductCardSkeleton isMobile={true} />,
 	},
 );
 

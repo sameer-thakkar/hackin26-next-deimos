@@ -82,19 +82,21 @@ const CashbackModal = ({
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
 
-		import('lottie-web').then(lottie => {
-			const animation = lottie.default.loadAnimation({
-				renderer: 'svg',
-				loop: true,
-				autoplay: true,
-				path: CASHBACK_LOTTIE_URL,
-				container: lottieContainerRef.current!,
-			});
+		import(/* webpackChunkName: "lottie-web" */ 'lottie-web').then(
+			lottie => {
+				const animation = lottie.default.loadAnimation({
+					renderer: 'svg',
+					loop: true,
+					autoplay: true,
+					path: CASHBACK_LOTTIE_URL,
+					container: lottieContainerRef.current!,
+				});
 
-			return () => {
-				animation.destroy();
-			};
-		});
+				return () => {
+					animation.destroy();
+				};
+			},
+		);
 	}, [showModal]);
 
 	return createPortal(

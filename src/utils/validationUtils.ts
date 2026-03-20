@@ -4,7 +4,6 @@ import dayjs from 'Utils/dayjsUtil';
 import { isNonEmptyObject } from 'Utils/gen';
 
 import {
-	ADYEN,
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	LOG_CATEGORIES,
@@ -303,7 +302,6 @@ export const validateCardDetailsInBookingData = ({
 		month,
 		year,
 		cvv,
-		encryptedCardDetails,
 		isValid: isCardValid,
 		paymentFieldValidities,
 	} = cardDetails;
@@ -326,24 +324,7 @@ export const validateCardDetailsInBookingData = ({
 
 	let numberError, monthError, yearError, cvvError;
 
-	if (isNonEmptyObject(encryptedCardDetails)) {
-		numberError = encryptedCardDetails[ADYEN.FIELD_TYPE.CARD_NUMBER]
-			? ''
-			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_NUMBER);
-		monthError = encryptedCardDetails[ADYEN.FIELD_TYPE.EXPIRY_MONTH]
-			? ''
-			: `${getPaymentFieldErrorMessage(
-					PAYMENT_FIELD_NAME.MONTH,
-			  )}/${getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR)}`;
-		yearError = encryptedCardDetails[ADYEN.FIELD_TYPE.EXPIRY_YEAR]
-			? ''
-			: `${getPaymentFieldErrorMessage(
-					PAYMENT_FIELD_NAME.MONTH,
-			  )}/${getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR)}`;
-		cvvError = encryptedCardDetails[ADYEN.FIELD_TYPE.CVV]
-			? ''
-			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV);
-	} else if (isNonEmptyObject(paymentFieldValidities)) {
+	if (isNonEmptyObject(paymentFieldValidities)) {
 		numberError = paymentFieldValidities[CheckoutFieldType.CARD_NUMBER]
 			? ''
 			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_NUMBER);

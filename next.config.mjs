@@ -143,6 +143,7 @@ const nextConfig = {
 		}
 
 		config.optimization.splitChunks = {
+			...(config.optimization.splitChunks || {}),
 			chunks: 'all',
 		};
 

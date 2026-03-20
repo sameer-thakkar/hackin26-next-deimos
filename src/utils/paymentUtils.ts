@@ -1,5 +1,4 @@
 import type { Dispatch } from 'react';
-import AdyenCheckout from '@adyen/adyen-web';
 import cardValidator from 'card-validator';
 import Cookies from 'js-cookie';
 import { setCookie } from 'nookies';
@@ -10,11 +9,7 @@ import { notify } from 'Components/common/notify';
 
 import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
-import {
-	isOnDemandEnv,
-	isProductionEnvironment,
-	isServer,
-} from 'Utils/envUtils';
+import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { shouldEnableApplePay } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
@@ -28,18 +23,15 @@ import {
 } from 'Constants/analytics';
 import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 import {
-	ADYEN,
 	APPLE_PAY,
 	BNPL_SAVED_CARD_ID,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
 	COOKIE,
-	customEvents,
 	ENABLE_PAYMENT_VERIFICATION_FLOW_FULL_SCALE,
 	ERROR_LOG_TAGS,
 	GOOGLE_PAY,
-	HEADOUT_DOMAIN,
 	LOG_CATEGORIES,
 	NEW_PAYMENT_VERIFICATION_FLOW_ENABLED_TGIDS,
 	PAYMENT_GATEWAY_TYPE,
@@ -51,7 +43,6 @@ import { strings } from 'Constants/strings';
 
 import { sendException } from './coralogix/log';
 import { getItineraryDetailsFromBooking } from './bookingUtils';
-import { dispatchEvent } from './eventUtils';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
 import { error } from './logUtils';
@@ -392,65 +383,15 @@ const trackRedirection = ({
 	});
 
 export const handleChargeAction = ({ bookingRequest, chargeAction }: any) => {
-	const {
-		lang,
-		publicKey,
-		paymentGatewayType,
-		paymentMethod,
-		paymentGateway,
-	} = bookingRequest;
-	const { actionData, actionHttpMethod, actionUrl } = chargeAction;
-	if (
-		paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN &&
-		paymentMethod === PAYMENT_METHOD.CARD
-	) {
-		const { MD, PaReq } = actionData;
-		const fetchWebpage = async () => {
-			try {
-				const configuration = {
-					locale:
-						ADYEN.SUPPORTED_LOCALES[lang as keyof Object] ||
-						ADYEN.SUPPORTED_LOCALES['en'],
-					environment: isProductionEnvironment() ? 'live' : 'test',
-					clientKey: publicKey,
-				};
-				trackRedirection({ paymentGateway, paymentGatewayType });
-				// @ts-expect-error TS(2345): Argument of type '{ locale: Function | (() => string)... Remove this comment to see the full error message
-				const checkout = await AdyenCheckout(configuration);
-				// @ts-ignore
-				checkout
-					?.create('card')
-					?.mount('#adyen-payment-fields-wrapper')
-					?.handleAction({
-						paymentMethodType: 'scheme',
-						url: actionUrl,
-						// @ts-ignore
-						data: {
-							MD,
-							PaReq,
-							TermUrl: window.location.href,
-						},
-						method: actionHttpMethod,
-						type: 'redirect',
-					});
-			} catch (error) {
-				//
-			}
-		};
+	const { paymentGatewayType, paymentMethod, paymentGateway } =
+		bookingRequest;
+	const { actionUrl } = chargeAction;
 
-		const { type } = actionData;
-		if (type === ADYEN.NATIVE_3DS) {
-			dispatchEvent(customEvents.ADTEN_CHALLENGE_MODAL_OPEN);
-		} else {
-			fetchWebpage();
-		}
-	} else {
-		if (paymentMethod === PAYMENT_METHOD.CARD) {
-			trackRedirection({ paymentGateway, paymentGatewayType });
-		}
-
-		window.location.replace(actionUrl);
+	if (paymentMethod === PAYMENT_METHOD.CARD) {
+		trackRedirection({ paymentGateway, paymentGatewayType });
 	}
+
+	window.location.replace(actionUrl);
 };
 
 export const enableCheckoutTokenization = (bookingRequest: any) => {
@@ -566,21 +507,6 @@ export const handleBookingErrorState = async ({
 		dispatch(handleBookingError({ err, bookingRequest }));
 		customAction?.();
 	}
-};
-
-export const getAdyenEnv = () => {
-	if (
-		isProductionEnvironment() ||
-		process.env.NEXT_PUBLIC_BASE_URL?.includes(HEADOUT_DOMAIN)
-	) {
-		return ADYEN.ENV.LIVE;
-	}
-
-	if (isOnDemandEnv()) {
-		return ADYEN.ENV.ODE;
-	}
-
-	return ADYEN.ENV.TEST;
 };
 
 export const checkWhichPaymentMethod = (paymentMethod: TPaymentMethod) => {

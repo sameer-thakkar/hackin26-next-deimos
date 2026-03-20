@@ -158,6 +158,11 @@ class MyDocument extends Document {
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
 					<link
+						rel='preconnect'
+						href='https://use.typekit.net'
+						crossOrigin='anonymous'
+					/>
+					<link
 						rel='preconnect dns-prefetch'
 						href='//cdn-imgix.headout.com'
 					/>

@@ -1,9 +1,8 @@
 import { CheckoutFieldType } from 'Components/common/paymentFields/interface';
 
-import { fromEntries, isNonEmptyObject } from 'Utils/gen';
 import { startsWith } from 'Utils/stringUtils';
 
-import { ADYEN, CARD_BIN_LENGTH } from 'Constants/constants';
+import { CARD_BIN_LENGTH } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import amex from 'Static/svg/desktop/amex.svg';
@@ -301,37 +300,18 @@ export const mapBrandToBackendReceivedBrand = (brand: string) => {
 
 export const getDefaultPaymentFieldErrorLabel = (fieldType: string) => {
 	switch (fieldType) {
-		case ADYEN.FIELD_TYPE.CARD_NUMBER:
 		case CheckoutFieldType.CARD_NUMBER:
 			return strings.CPUD_ENTER_VALID_CARD;
 
-		case ADYEN.FIELD_TYPE.EXPIRY_DATE:
 		case CheckoutFieldType.EXPIRY_DATE:
 			return strings.CPUD_EXPIRED_CARD_ERROR;
 
-		case ADYEN.FIELD_TYPE.CVV:
 		case CheckoutFieldType.CVV:
 			return strings.CPUD_MIN_CVV_ERROR;
 		default:
 			return null;
 	}
 };
-
-export const getAdyenPaymentFieldErrors = (errorState: any) =>
-	isNonEmptyObject(errorState)
-		? fromEntries(
-				Object.entries(errorState)
-					.filter(
-						([_fieldType, fieldErrorInfo]: any) =>
-							!!fieldErrorInfo && !fieldErrorInfo.isValid,
-					)
-					.map(([fieldType, fieldErrorInfo]: any) => [
-						fieldType,
-						fieldErrorInfo?.['errorI18n'] ||
-							getDefaultPaymentFieldErrorLabel(fieldType),
-					]),
-		  )
-		: null;
 
 export const isCardBinAllowed = (
 	cardBin: string,

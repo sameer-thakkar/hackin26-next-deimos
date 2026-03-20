@@ -58,6 +58,11 @@ export const trackEvent = ({ eventName, ...labelProps }: any) => {
 	(window as any).dataLayer.push(allProps);
 };
 
+// Cache of last-pushed dataLayer variable values — avoids O(n) array scan on every push.
+// Bounded to prevent unbounded memory growth in long-running SPA sessions.
+const DATA_LAYER_VAR_CACHE_MAX_SIZE = 64;
+const dataLayerVarCache = new Map<string, any>();
+
 export const sendVariableToDataLayer = ({ name, value }: any) => {
 	if (isServer()) return;
 	if (typeof window !== 'undefined' && !(window as any).dataLayer) {
@@ -67,14 +72,8 @@ export const sendVariableToDataLayer = ({ name, value }: any) => {
 		return;
 	}
 
-	const lastVariableEntry = (window as any).dataLayer[
-		(window as any).dataLayer
-			.map((prop: {}) => Object.keys(prop)[0])
-			.lastIndexOf(name)
-	];
-
-	if (lastVariableEntry) {
-		const prevValue = Object.values(lastVariableEntry)[0];
+	const prevValue = dataLayerVarCache.get(name);
+	if (prevValue !== undefined) {
 		const isEqual =
 			typeof prevValue === 'string'
 				? prevValue === value
@@ -82,6 +81,12 @@ export const sendVariableToDataLayer = ({ name, value }: any) => {
 		if (isEqual) return;
 	}
 
+	// Evict oldest entry when cache exceeds limit (LRU-style)
+	if (dataLayerVarCache.size >= DATA_LAYER_VAR_CACHE_MAX_SIZE) {
+		const oldestKey = dataLayerVarCache.keys().next().value;
+		if (oldestKey !== undefined) dataLayerVarCache.delete(oldestKey);
+	}
+	dataLayerVarCache.set(name, value);
 	(window as any).dataLayer.push({
 		[name]: value,
 	});

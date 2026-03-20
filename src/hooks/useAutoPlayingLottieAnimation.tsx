@@ -33,16 +33,18 @@ export const useAutoPlayingLottieAnimation = ({
 		)
 			return;
 
-		import('lottie-web').then(lottieWebInstance => {
-			setAnimation(
-				lottieWebInstance.default.loadAnimation({
-					...animationProperties,
-					renderer: 'svg',
-					autoplay: false,
-					container: ref.current!,
-				}),
-			);
-		});
+		import(/* webpackChunkName: "lottie-web" */ 'lottie-web').then(
+			lottieWebInstance => {
+				setAnimation(
+					lottieWebInstance.default.loadAnimation({
+						...animationProperties,
+						renderer: 'svg',
+						autoplay: false,
+						container: ref.current!,
+					}),
+				);
+			},
+		);
 	}, [additionalAnimationLoadingCondition]);
 
 	useEffect(() => {

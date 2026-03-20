@@ -99,15 +99,17 @@ const NoSearchResultFound = ({ helmetFunctions }: any) => {
 	const lottieContainerRef = useRef(null);
 
 	useEffect(() => {
-		import('lottie-web').then(lottieWebInstance => {
-			lottieWebInstance.default.loadAnimation({
-				autoplay: true,
-				loop: true,
-				path: DINO_LOTTIE_URL,
-				// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'Element'.
-				container: lottieContainerRef.current,
-			});
-		});
+		import(/* webpackChunkName: "lottie-web" */ 'lottie-web').then(
+			lottieWebInstance => {
+				lottieWebInstance.default.loadAnimation({
+					autoplay: true,
+					loop: true,
+					path: DINO_LOTTIE_URL,
+					// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'Element'.
+					container: lottieContainerRef.current,
+				});
+			},
+		);
 	}, []);
 
 	return (

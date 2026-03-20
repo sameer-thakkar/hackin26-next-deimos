@@ -1,4 +1,3 @@
-import type { BrowserInfo } from '@adyen/adyen-web/dist/types/types';
 import type { CartItem } from 'src/types/cart';
 import type { Pricing } from 'src/types/pricing';
 
@@ -610,18 +609,6 @@ const setVariantFlow = ({
 		type: ActionTypes.SET_VARIANT_FLOW,
 	};
 };
-
-export const setBookingBrowserInfo = ({
-	id,
-	browserInfo,
-}: {
-	id: string;
-	browserInfo: BrowserInfo;
-}) => ({
-	id: String(id),
-	browserInfo,
-	type: ActionTypes.SET_ADYEN_BROWSER_INFO,
-});
 
 const transferCartSelections = (
 	bookingDetails: ICartSelectionItemDetails,

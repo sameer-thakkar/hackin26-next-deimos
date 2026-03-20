@@ -36,7 +36,3 @@ declare namespace paypal {
 		PAYPAL = 'paypal',
 	}
 }
-
-declare module 'react-lottie' {
-	export default React.Component;
-}

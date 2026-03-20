@@ -1,4 +1,5 @@
-import Lottie from 'react-lottie';
+import { useEffect, useRef } from 'react';
+import type { AnimationItem } from 'lottie-web';
 
 import { loaderWrapperStyles } from 'Components/desktop/verificationPage/styles';
 
@@ -9,22 +10,41 @@ type SpinnerLoaderProps = {
 };
 
 export const SpinnerLoader = ({ isVisible = true }: SpinnerLoaderProps) => {
+	const lottieContainerRef = useRef<HTMLDivElement | null>(null);
+	const animationRef = useRef<AnimationItem | null>(null);
+
+	useEffect(() => {
+		if (!isVisible || !lottieContainerRef.current) return;
+
+		import(/* webpackChunkName: "lottie-web" */ 'lottie-web')
+			.then(lottieWebInstance => {
+				if (!lottieContainerRef.current) return;
+				animationRef.current = lottieWebInstance.default.loadAnimation({
+					animationData: LoaderLottie,
+					autoplay: true,
+					loop: true,
+					container: lottieContainerRef.current,
+					renderer: 'svg',
+					rendererSettings: {
+						preserveAspectRatio: 'xMidYMid meet',
+					},
+				});
+			})
+			.catch(() => {
+				// Silently handle import failure — spinner animation won't render
+			});
+
+		return () => {
+			animationRef.current?.destroy();
+			animationRef.current = null;
+		};
+	}, [isVisible]);
+
 	if (!isVisible) return null;
 
 	return (
 		<div className={loaderWrapperStyles}>
-			<Lottie
-				options={{
-					animationData: LoaderLottie,
-					loop: true,
-					autoplay: true,
-					rendererSettings: {
-						preserveAspectRatio: 'xMidYMid meet',
-					},
-				}}
-				height={64}
-				width={64}
-			/>
+			<div ref={lottieContainerRef} style={{ width: 64, height: 64 }} />
 		</div>
 	);
 };

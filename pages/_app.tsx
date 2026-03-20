@@ -6,7 +6,6 @@ import Router, { useRouter } from 'next/router';
 import withRedux from 'next-redux-wrapper';
 import { QueryClientProvider } from '@tanstack/react-query';
 import classNames from 'classnames';
-import dayjs from 'dayjs';
 import Cookies from 'js-cookie';
 import cookie, { setCookie } from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
@@ -307,6 +306,11 @@ type Props = {
 class AppElementsClass extends App<Props> {
 	static getInitialProps: any;
 
+	get isDesktop() {
+		const { deviceType } = this.props as Record<string, any>;
+		return deviceType === DEVICE_TYPE.DESKTOP;
+	}
+
 	constructor(props: any) {
 		super(props);
 
@@ -480,9 +484,10 @@ class AppElementsClass extends App<Props> {
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store, lang, isCookieBannerShown } = this.props;
+		const { isDesktop } = this;
 
 		const { hostname } = location;
-		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
+		initializeDynamicViewPorts({ isMobile: !isDesktop });
 		initializeCoralogixRum();
 		store.dispatch(fetchUserGeoLocation());
 
@@ -523,7 +528,7 @@ class AppElementsClass extends App<Props> {
 				domain: nakedDomain,
 				path: '/',
 				httpOnly: false,
-				expires: dayjs().add(60, 'minutes').toDate(),
+				expires: new Date(Date.now() + 60 * 60 * 1000),
 			});
 		}
 
@@ -632,7 +637,7 @@ class AppElementsClass extends App<Props> {
 		const hasBrowserLangDetectionExpTracked =
 			cookies[COOKIE.BROWSER_LANG_DETECTION_EXP_TRACKED];
 
-		const excludedLanguagesForTracking = PlatformUtils.isDesktop()
+		const excludedLanguagesForTracking = isDesktop
 			? BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_DWEB
 			: BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_MWEB;
 
@@ -805,17 +810,17 @@ class AppElementsClass extends App<Props> {
 		const countryName = getCountryName(countryCode);
 
 		const {
-			// @ts-expect-error TS(2339): Property 'location' does not exist on type 'Readon... Remove this comment to see the full error message
 			location: { query, asPath },
-			// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<A... Remove this comment to see the full error message
 			host,
 			cookies: serverCookies,
-		} = this.props;
+		} = this.props as Record<string, any>;
 		const { lang, id } = query;
+		const { isDesktop } = this;
 		const { code: defaultCityCurrencyCode } = currency ?? {};
 		const cookies = isServerfromEnvUtils() ? serverCookies : Cookies.get();
+
 		setCustomDimensions({
-			platform: PlatformUtils.isDesktop()
+			platform: isDesktop
 				? ANALYTICS_PLATFORM.DESKTOP
 				: ANALYTICS_PLATFORM.MOBILE,
 			isSignedIn: !!user,
@@ -889,6 +894,7 @@ class AppElementsClass extends App<Props> {
 			err,
 			zStore,
 		} = this.props as Record<string, any>;
+		const { isDesktop } = this;
 		const hasError = statusCode !== undefined && statusCode >= 400;
 		const {
 			showTimerPopUp,
@@ -953,7 +959,7 @@ class AppElementsClass extends App<Props> {
 		});
 
 		const mainContentClass = cx(
-			PlatformUtils.isDesktop() ? headerClassDesktop : headerClassMobile,
+			isDesktop ? headerClassDesktop : headerClassMobile,
 			mainContentStyles({
 				isVisible: Boolean(
 					!hasError && pageLoaded && !showVerificationLoader,

@@ -137,26 +137,6 @@ export const SecurityTextWrapper = styled.div`
 	}
 `;
 
-export const customAdyenStyles = {
-	base: {
-		color: `${colors.GREY_DS.G2} !important`,
-		fontSize: '14px',
-		fontSmoothing: 'antialiased',
-		fontFamily:
-			'-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-		fontWeight: '300',
-		letterSpacing: '0.4px',
-		fontFeatureSettings: "'SS04' 1",
-		lineHeight: '20px',
-		backgroundClip: 'text',
-		boxShadow:
-			'inset 0 0 0 1px rgba(255, 255, 255, 0), inset 0 0 0 100px rgba(255, 255, 255,1)',
-	},
-	placeholder: {
-		color: colors.GREY_DS.G3,
-	},
-};
-
 export const customCheckoutStyles = {
 	base: {
 		color: `${colors.GREY_DS.G2} !important`,

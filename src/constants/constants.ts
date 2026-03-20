@@ -1026,7 +1026,6 @@ const BROADWAY_ACCORDION = {
 };
 
 export const RESERVATION_SESSION_STORAGE_KEY = 'reservationSessions';
-const ADYEN_NATIVE3DS_RESULT_SESSION_KEY = '@h0_pv_n3ds_rtk_v2';
 /**
  * Session storage key used to indicate that the confirmation page should show the spinner loader.
  * This flag is set when the new payment verification flow is enabled for a TGID and the payment method is Apple Pay.
@@ -2285,52 +2284,6 @@ export const WHY_HEADOUT_LIST_DATA = [
 
 export const BLANK_PLACEHOLDER = ' ';
 
-export const ADYEN = {
-	SUPPORTED_LOCALES: {
-		en: 'en-US',
-		es: 'es-ES',
-		fr: 'fr-FR',
-		de: 'de-DE',
-		it: 'it-IT',
-		nl: 'nl-NL',
-		pt: 'pt-PT',
-		ar: 'ar',
-		ko: 'ko-KR',
-		pl: 'pl-PL',
-		ru: 'ru-RU',
-	},
-	FIELD_TYPE: {
-		CARD_NUMBER: 'encryptedCardNumber',
-		EXPIRY_DATE: 'encryptedExpiryDate',
-		EXPIRY_MONTH: 'encryptedExpiryMonth',
-		EXPIRY_YEAR: 'encryptedExpiryYear',
-		CVV: 'encryptedSecurityCode',
-	},
-	THREE_DS_SANDBOX_URL: 'https://test.adyen.com/hpp/3d/validate.shtml',
-	NATIVE_3DS: 'threeDS2',
-	PLACEHOLDER_LABELS: {
-		'creditCard.numberField.placeholder': CARD_NUMBER_PLACEHOLDER,
-		'creditCard.cvcField.placeholder.4digits': '',
-		'creditCard.cvcField.placeholder.3digits': '',
-	},
-	EMPTY_PLACEHOLDERS: {
-		'creditCard.numberField.placeholder': BLANK_PLACEHOLDER,
-		'creditCard.expiryDateField.placeholder': BLANK_PLACEHOLDER,
-		'creditCard.cvcField.placeholder.4digits': BLANK_PLACEHOLDER,
-		'creditCard.cvcField.placeholder.3digits': BLANK_PLACEHOLDER,
-	},
-	ANALYTICS_FIELD_NAME: {
-		encryptedCardNumber: 'Card Number',
-		encryptedExpiryDate: 'Expiry',
-		encryptedSecurityCode: 'CVV',
-	},
-	ENV: {
-		LIVE: 'live',
-		TEST: 'test',
-		ODE: 'odeadyen',
-	},
-};
-
 export const SEARCH_ENTITY_TYPE = {
 	CITY: 'city',
 	PRODUCT: 'product',
@@ -2689,10 +2642,7 @@ export const SKIP_FLEXI_DESCRIPTOR_LIST = [
 	2895, 4851, 7312, 25078, 26765, 26612, 28318,
 ];
 
-export const customEvents = {
-	ADTEN_CHALLENGE_MODAL_OPEN: 'adyen::challengeModal:open',
-	ADTEN_CHALLENGE_MODAL_CLOSE: 'adyen::challengeModal:close',
-} as const;
+export const customEvents = {} as const;
 
 const CONFETTI_LOTTIE = `https://tourlandish.s3.amazonaws.com/assets/lottie/confetti.json?fslkafjd`;
 

@@ -117,24 +117,30 @@ const WhyHeadoutSection = () => {
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
 		const containerEle = lottieContainerRef.current;
-		import('lottie-web').then(lottieWebInstance => {
-			for (let i = 0; i < (containerEle as any).children.length; i++) {
-				const perk = globalPerks[i];
-				const animation = lottieWebInstance.default.loadAnimation({
-					autoplay: false,
-					loop: true,
-					path: WHY_HEADOUT_LIST_DATA[i].url,
-					container: (containerEle as any).children[i].firstChild,
-					...(perk && {
-						rendererSettings: {
-							title: perk.title,
-							description: perk.text,
-						},
-					}),
-				});
-				lottieWebAnimations.current.push(animation);
-			}
-		});
+		import(/* webpackChunkName: "lottie-web" */ 'lottie-web').then(
+			lottieWebInstance => {
+				for (
+					let i = 0;
+					i < (containerEle as any).children.length;
+					i++
+				) {
+					const perk = globalPerks[i];
+					const animation = lottieWebInstance.default.loadAnimation({
+						autoplay: false,
+						loop: true,
+						path: WHY_HEADOUT_LIST_DATA[i].url,
+						container: (containerEle as any).children[i].firstChild,
+						...(perk && {
+							rendererSettings: {
+								title: perk.title,
+								description: perk.text,
+							},
+						}),
+					});
+					lottieWebAnimations.current.push(animation);
+				}
+			},
+		);
 	}, []);
 
 	const playAnimation = (index: any) => () =>

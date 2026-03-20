@@ -10,6 +10,7 @@ import { MastheadSection } from 'Containers/common/collectionsPage/components/ma
 import { getBreadcrumbsForCollection } from 'Containers/common/collectionsPage/utils';
 import { ChildCollectionSectionSkeleton } from 'Containers/common/entertainmentCollectionPage/components/childCollectionSection/ChildCollectionSectionSkeleton';
 import { SectionsTabCarousel } from 'Containers/common/entertainmentCollectionPage/components/sectionsTabCarousel';
+import { TopShows } from 'Containers/common/entertainmentCollectionPage/components/topShows';
 
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
@@ -40,11 +41,6 @@ import {
 import { entertainmentCollectionPageRecipe } from './styles';
 import type { TEntertainmentCollectionPageProps } from './types';
 
-const TopShows = dynamic(() =>
-	import(
-		/* webpackChunkName: "collection-top-shows" */ 'Containers/common/entertainmentCollectionPage/components/topShows'
-	).then(mod => mod.TopShows),
-);
 const ChildCollectionSection = dynamic(
 	() =>
 		import(

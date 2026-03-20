@@ -17,10 +17,10 @@ import {
 	getPayloadLongFormUID,
 	getPOICollectionsPageData,
 	getRedirectUrlForCollection,
-	type RedirectTargetPage,
 	saveRecentlyViewedCollection,
 	trackCollectionPageView,
 } from 'Containers/common/collectionsPage/utils';
+import type { RedirectTargetPage } from 'Containers/common/collectionsPage/utils/types';
 import { ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_OFFSET } from 'Containers/common/entertainmentCollectionPage/constants';
 
 import { BrandLoader } from 'Components/common/brandLoader';
@@ -61,6 +61,8 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
 
 const CollectionsDesktopPage = dynamic(
 	() =>
@@ -206,13 +208,6 @@ const CollectionsPage = (props: any) => {
 CollectionsPage.displayName = 'CollectionPage';
 
 CollectionsPage.getInitialProps = async (ctx: any) => {
-	// ── Dynamic imports: Heavy server-only dependencies ──
-	// These are loaded at runtime inside getInitialProps so webpack does NOT
-	// include them in the client bundle, reducing parse/eval TBT on mobile.
-	const { redirectionInfo } = await import(
-		/* webpackChunkName: "collectionToCategoryRedirection" */ 'Static/json/collectionToCategoryRedirection'
-	);
-
 	const {
 		store,
 		query,

@@ -41,3 +41,4 @@ export const getProductCardLabels = () => ({
 });
 
 export const PRODUCT_CARDS_FETCH_LIMIT = 9;
+export const EAGER_CARD_COUNT = 2;

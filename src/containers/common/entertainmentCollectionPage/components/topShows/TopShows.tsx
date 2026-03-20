@@ -165,7 +165,7 @@ export const TopShows = ({
 							product={productCard}
 							lang={lang}
 							imagePriority={
-								index === 0 && isMobile
+								index <= 1 && isMobile
 									? EImageFetchPriority.High
 									: EImageFetchPriority.Low
 							}

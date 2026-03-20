@@ -19,6 +19,7 @@ import {
 	type TAvailabilityFilter,
 } from 'Containers/common/collectionsPage/components/dateFilters';
 import { MastheadSection } from 'Containers/common/collectionsPage/components/mastheadSection';
+import { ProductCardsSection } from 'Containers/common/collectionsPage/components/productCardsSection';
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
@@ -68,12 +69,6 @@ const FloatingActionButton = dynamic(
 	{
 		ssr: false,
 	},
-);
-
-const ProductCardsSection = dynamic(() =>
-	import(
-		/* webpackChunkName: "productCardsSection" */ 'Containers/common/collectionsPage/components/productCardsSection'
-	).then(mod => mod.ProductCardsSection),
 );
 
 const DownloadSection = dynamic(
