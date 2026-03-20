@@ -419,8 +419,6 @@ export const COOKIE = {
 	CLARITY_PROJECT_ID: 'clarity-pid',
 	LOGIN_SUCCESS_TRACKER: 'magic-signin-success',
 	CASHBACK_EXP_VIEWED: 'cshbck-exp',
-	BROWSER_LANG_DETECTION_EXP_TRACKED:
-		'browser-lang-detection-experiment-tracked',
 	IMPACT_CLICK_ID: 'irclickid',
 	EXPERIMENT_OVERRIDE: 'experimentOverride',
 	LIVE_INVENTORY: 'live-inventory',

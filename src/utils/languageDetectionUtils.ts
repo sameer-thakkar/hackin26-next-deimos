@@ -172,3 +172,41 @@ export function getSupportedLangFromAcceptLanguageHeader(
 		supportedLanguages,
 	);
 }
+
+/**
+ * Builds the redirect URL for browser language detection.
+ *
+ * For normal traffic: simply prepends the detected language to the current path.
+ *
+ * For affiliate traffic: the lang prefix in the URL (e.g. /es/) is not the
+ * visitor's choice — it was hardcoded by the affiliate. So we strip it and
+ * replace with the detected browser lang. We also update the `languageCode`
+ * query param if present, so it stays consistent with the new lang.
+ *
+ * @param supportedLang - The detected browser language to redirect to
+ * @param asPath - Current path including query string (location.asPath)
+ * @param isAffiliateTraffic - Whether the request has an affiliate code
+ * @param paramLang - The lang prefix currently in the URL (e.g. "es"), if any
+ * @param languageCodeQueryParam - The query param key for language (e.g. "languageCode")
+ */
+export function buildBrowserLangRedirectPath(
+	supportedLang: string,
+	asPath: string,
+	isAffiliateTraffic: boolean,
+	paramLang: string | null | undefined,
+	languageCodeQueryParam: string,
+): string {
+	if (!isAffiliateTraffic) {
+		return `/${supportedLang}${asPath}`;
+	}
+	const pathWithoutLang = paramLang
+		? asPath.replace(`/${paramLang}/`, '/')
+		: asPath;
+	const [path, qs] = `/${supportedLang}${pathWithoutLang}`.split('?');
+	if (!qs) return path;
+	const qsObj = new URLSearchParams(qs);
+	if (qsObj.has(languageCodeQueryParam)) {
+		qsObj.set(languageCodeQueryParam, supportedLang);
+	}
+	return `${path}?${qsObj.toString()}`;
+}

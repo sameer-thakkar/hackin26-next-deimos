@@ -95,10 +95,6 @@ export const ANALYTICS_PROPERTIES = {
 	IS_VIDEO_PRESENT: 'Is Video Present',
 	HSID_LOAD_TIME: 'HSID Load Time',
 	EXPERIMENT_NAME: 'Experiment Name',
-	BROWSER_PREFERENCE_LANGUAGE_PRIMARY: 'Primary Browser Preference Language',
-	BROWSER_PREFERENCE_LANGUAGE_SECONDARY:
-		'Secondary Browser Preference Language',
-	BROWSER_PREFERENCE_LANGUAGES: 'Browser Preference Languages',
 	LOAD_TIME: 'Load Time',
 	EFFECTIVE_LOAD_TIME: 'Effective Load Time',
 	AB_TEST_ID: 'AB Test ID',

@@ -36,10 +36,7 @@ import {
 import { mainContentStyles } from 'Components/common/loaderOverlay/styles';
 import ServiceWorker from 'Components/common/serviceWorker';
 
-import {
-	EXPERIMENT_GROUP_COOKIE_KEY_PREFIX,
-	getAndSetExperimentsFromHeaders,
-} from 'Hooks/useGetSetExperiment';
+import { getAndSetExperimentsFromHeaders } from 'Hooks/useGetSetExperiment';
 import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
 	getLastVisitedCollectionId,
@@ -75,7 +72,10 @@ import {
 } from 'Utils/gen';
 import { isWhitelabel } from 'Utils/hostUtils';
 import initCookies from 'Utils/initialiseCookies';
-import { getSupportedLangFromAcceptLanguageHeader } from 'Utils/languageDetectionUtils';
+import {
+	buildBrowserLangRedirectPath,
+	getSupportedLangFromAcceptLanguageHeader,
+} from 'Utils/languageDetectionUtils';
 import {
 	getFirstValidLocale,
 	getLocalizationLabels,
@@ -130,7 +130,6 @@ import { changePage } from 'Actions/page';
 import { setPromoDetails } from 'Actions/promo';
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { changeUserProfileType, setSandboxID } from 'Actions/user';
-import type { EXPERIMENT_VARIANTS } from 'Reducers/experiments';
 import {
 	getExperiment,
 	getExperiments,
@@ -145,8 +144,6 @@ import {
 	ANALYTICS_PLATFORM,
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
-	BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_DWEB,
-	BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_MWEB,
 	COLLECTION_TYPE,
 	COOKIE,
 	CREATORS_CAMPAIGN_ROUTE,
@@ -170,7 +167,7 @@ import {
 	TIME,
 	UserProfileTypes,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { AccessibilityGlobalStyle } from 'Static/globalStyles/accessibility';
@@ -630,43 +627,6 @@ class AppElementsClass extends App<Props> {
 		window.addEventListener('beforeunload', () => {
 			this.componentMountedRouteStartHandler('', { shallow: false });
 		});
-
-		const browserLangDetectionExpVariant =
-			cookies[
-				`${EXPERIMENT_GROUP_COOKIE_KEY_PREFIX}${EXPERIMENT_NAMES.BROWSER_LANG_DETECTION_EXPERIMENT}`
-			];
-		const hasBrowserLangDetectionExpTracked =
-			cookies[COOKIE.BROWSER_LANG_DETECTION_EXP_TRACKED];
-
-		const excludedLanguagesForTracking = isDesktop
-			? BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_DWEB
-			: BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_MWEB;
-
-		const shouldTrackBrowserLangDetectionExp =
-			browserLangDetectionExpVariant &&
-			!hasBrowserLangDetectionExpTracked &&
-			!excludedLanguagesForTracking.includes(lang);
-
-		if (shouldTrackBrowserLangDetectionExp) {
-			const browserLanguages = navigator?.languages?.map(lang =>
-				lang.toUpperCase(),
-			);
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.EXPERIMENT_VIEWED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.BROWSER_LANG_DETECTION_EXPERIMENT,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-					browserLangDetectionExpVariant,
-				[ANALYTICS_PROPERTIES.BROWSER_PREFERENCE_LANGUAGE_PRIMARY]:
-					browserLanguages?.[0],
-				[ANALYTICS_PROPERTIES.BROWSER_PREFERENCE_LANGUAGE_SECONDARY]:
-					browserLanguages?.[1],
-				[ANALYTICS_PROPERTIES.BROWSER_PREFERENCE_LANGUAGES]:
-					browserLanguages?.join(','),
-			});
-			Cookies.set(COOKIE.BROWSER_LANG_DETECTION_EXP_TRACKED, 'true');
-		}
-
 		this.trackUKExtraChargeExperiment();
 	}
 
@@ -1148,6 +1108,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				? query.lang[0]?.toLowerCase()
 				: query.lang;
 		const isRewriteFallbackLang = query.isRWFallbackLang;
+		const isAffiliateTraffic = !!query[QUERY_PARAM.AFFILIATE_CODE];
 		const languageFromUrl = getLanguageFromUrl(location);
 		const cookieHSID = cookies?.[COOKIE.SANDBOX_ID];
 		const { host } = req ? req.headers : window.location;
@@ -1219,7 +1180,10 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			localizationSpan?.finish();
 		};
 
-		if (hasValidLanguageCode(languageFromUrl, paramLang)) {
+		if (
+			hasValidLanguageCode(languageFromUrl, paramLang) &&
+			!isAffiliateTraffic
+		) {
 			let [asPath, queryParam] = location.asPath?.split('?') ?? [];
 			if (queryParam) {
 				let queryParamObj = new URLSearchParams(queryParam);
@@ -1422,35 +1386,23 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			parallelFetchesSpan?.finish();
 
 			const languages = getLanguages(store.getState());
-			const experiments: Record<string, EXPERIMENT_VARIANTS> =
-				getAndSetExperimentsFromHeaders({
-					headers: req.headers,
-					dispatch: store.dispatch,
-				});
-			const browserLangDetectionExperimentVariant =
-				experiments[EXPERIMENT_NAMES.BROWSER_LANG_DETECTION_EXPERIMENT];
-			const affiliateCode = query[QUERY_PARAM.AFFILIATE_CODE];
+			const hasExplicitLangInUrl =
+				!!paramLang && !isRewriteFallbackLang && !isAffiliateTraffic;
 			const eligibleForBrowserLangDetection =
-				browserLangDetectionExperimentVariant === VARIANTS.TREATMENT &&
-				!isUABot &&
-				!(paramLang && !isRewriteFallbackLang) &&
-				!cookieLang &&
-				!affiliateCode;
+				!isUABot && !hasExplicitLangInUrl && !cookieLang;
 			const acceptLanguageHeader = req.headers[HEADER.ACCEPT_LANGUAGE];
 			if (acceptLanguageHeader && eligibleForBrowserLangDetection) {
 				const supportedLang = getSupportedLangFromAcceptLanguageHeader(
 					acceptLanguageHeader,
 					languages,
 				);
-				const excludedLanguages =
-					deviceType === DEVICE_TYPE.DESKTOP
-						? BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_DWEB
-						: BROWSER_LANG_DETECTION_EXCLUDED_LANGUAGES_MWEB;
+				const isNonDefaultLang = supportedLang !== DEFAULT_LANG;
+				const isAffiliateWithForcedLang =
+					isAffiliateTraffic && !!paramLang;
 				const shouldRedirectToSupportedLang =
 					supportedLang &&
-					supportedLang !== DEFAULT_LANG &&
-					!location?.asPath?.includes?.(`/${supportedLang}/`) &&
-					!excludedLanguages.includes(supportedLang);
+					(isNonDefaultLang || isAffiliateWithForcedLang) &&
+					!location?.asPath?.includes?.(`/${supportedLang}/`);
 
 				if (shouldRedirectToSupportedLang) {
 					store.dispatch(
@@ -1459,10 +1411,14 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 							context: ctx,
 						}),
 					);
-					return redirectTo(
-						res,
-						`/${supportedLang}${location.asPath}`,
+					const finalRedirect = buildBrowserLangRedirectPath(
+						supportedLang,
+						location.asPath,
+						isAffiliateTraffic,
+						paramLang,
+						QUERY_PARAM.LANGUAGE_CODE,
 					);
+					return redirectTo(res, finalRedirect);
 				}
 			}
 
