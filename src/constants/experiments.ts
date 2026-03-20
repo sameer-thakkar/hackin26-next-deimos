@@ -12,6 +12,7 @@ export const VARIANTS = {
 	SHOW_SCARCITY_BOOSTERS: 'Treatment',
 	TREATMENT: 'Treatment',
 };
+const AA_EXPERIMENT = 'aa-experiment';
 const GUIDE_PROFILES_EXPERIMENT = 'guide_profiles_experiment';
 const SCARCITY_BOOSTERS = 'Scarcity Boosters Experiment';
 const UK_EXTRA_CHARGE_EXPERIMENT = 'uk-extra-charge-experiment';
@@ -23,6 +24,7 @@ const CALENDAR_OPEN_ON_SELECT_PAGE = 'calendar-open-on-select-page';
 const BROWSER_LANG_DETECTION_EXPERIMENT = 'browser-lang-detection-experiment';
 
 export const EXPERIMENT_NAMES = {
+	AA_EXPERIMENT,
 	BROWSER_LANG_DETECTION_EXPERIMENT,
 	CALENDAR_OPEN_ON_SELECT_PAGE,
 	CARD_CURRENCY_CHARGE_EXPERIMENT,

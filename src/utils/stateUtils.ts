@@ -1385,3 +1385,17 @@ export const getGuideProfilesExperimentBucket = (
 export const getExperimentsLoading = (state: any): boolean => {
 	return state?.experiments?.isLoading ?? true;
 };
+
+export const getExperimentVariant = (
+	state: any,
+	experimentName: string,
+): string | undefined => {
+	return state?.experiments?.experiments?.[experimentName];
+};
+
+export const getExperimentTracked = (
+	state: any,
+	experimentName: string,
+): boolean => {
+	return state?.experiments?.experimentTracked?.[experimentName];
+};

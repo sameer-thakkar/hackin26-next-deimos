@@ -24,6 +24,7 @@ import ExperimentProvider from 'HOC/experimentProvider';
 import CommonHeader from 'Containers/common/commonHeader';
 import Footer from 'Containers/common/footer';
 
+import AAExperimentTracker from 'Components/common/aaExperimentTracker';
 import Analytics from 'Components/common/analytics';
 import Conditional from 'Components/common/conditional';
 import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
@@ -1088,6 +1089,7 @@ class AppElementsClass extends App<Props> {
 											isPageLoaded={pageLoaded}
 										/>
 									</Conditional>
+									<AAExperimentTracker />
 									<PerformanceMonitor />
 								</ExperimentProvider>
 							</ToastProvider>
