@@ -6,6 +6,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { css } from '@headout/pixie/css';
+import { token } from '@headout/pixie/tokens';
 
 import Conditional from 'Components/common/conditional';
 import Price from 'Components/common/price';
@@ -42,7 +43,7 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 
 	.tour-price {
 		grid-area: price;
-		color: ${colors.GREY['44']};
+		color: ${token('colors.core.grey.900')};
 		margin-right: 0.125rem;
 		${({ $isPinnedCard }) =>
 			$isPinnedCard
