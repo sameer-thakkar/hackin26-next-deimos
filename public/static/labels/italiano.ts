@@ -2622,7 +2622,7 @@ export const IT = {
 		EVERY_X_MINS: 'Every {0}',
 		VIEW_LOCATION: 'Guarda la posizione',
 		TOP_ATTRACTIONS: 'Attrazioni principali',
-		ROUTES_SCHEDULES: 'Routes & Schedule',
+		ROUTES_SCHEDULES: 'Percorsi e orari',
 
 		SELECT_PREFFERED_TOUR: 'Scegli il tuo tour',
 		SELECT_A_TOUR: 'Seleziona un tour',

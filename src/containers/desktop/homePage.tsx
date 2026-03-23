@@ -27,7 +27,6 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
-import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	mapDispatchToProps,
@@ -46,6 +45,7 @@ import {
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 	SEARCH_LOCATION,
+	TOP_RECOMMENDATIONS_QA_MARKER,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -222,9 +222,7 @@ const HomePage = ({
 					showCityName
 					productCarouselRef={headoutPicksCarouselRef}
 					onSlideChanged={headoutPicksSwiperProps.onSlideChanged}
-					parentIdentifier={createSanitisedIdentifer(
-						strings.CTP_CFP_HEADOUT_PICKS.title,
-					)}
+					parentIdentifier={TOP_RECOMMENDATIONS_QA_MARKER}
 					ariaListLabel="Headout's top recommendations carousel. Use left and right arrow keys to navigate through recommendations."
 				/>
 			</div>

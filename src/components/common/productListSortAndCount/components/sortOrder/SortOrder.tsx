@@ -10,7 +10,7 @@ import {
 } from 'Utils/urlUtils';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { SORT_FILTER_KEYS } from 'Constants/constants';
+import { SORT_FILTER_KEYS, SORT_ORDER_KEY } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { AVAILABLE_SORT_MODES } from './constants';
@@ -57,19 +57,28 @@ export const SortOrder: FC<TSortOrderProps> = ({
 	isMobile = false,
 	showRecommended = false,
 	defaultSortMode = 'POPULARITY',
+	isAutomatedProductRankings = true,
 }) => {
-	// Filter available modes based on showRecommended prop
-	const availableModes = useMemo(
-		() =>
-			showRecommended
-				? AVAILABLE_SORT_MODES
-				: Object.fromEntries(
-						Object.entries(AVAILABLE_SORT_MODES).filter(
-							([key]) => key !== 'RECOMMENDED',
-						),
-				  ),
-		[showRecommended],
-	);
+	// Filter available modes based on showRecommended prop, then adjust POPULARITY
+	// order based on isAutomatedProductRankings (ASC when true, DESC when false)
+	const availableModes = useMemo(() => {
+		const filtered = showRecommended
+			? AVAILABLE_SORT_MODES
+			: Object.fromEntries(
+					Object.entries(AVAILABLE_SORT_MODES).filter(
+						([key]) => key !== 'RECOMMENDED',
+					),
+			  );
+		return {
+			...filtered,
+			POPULARITY: {
+				...filtered.POPULARITY,
+				order: isAutomatedProductRankings
+					? SORT_ORDER_KEY.ASC
+					: SORT_ORDER_KEY.DESC,
+			},
+		};
+	}, [showRecommended, isAutomatedProductRankings]);
 
 	const [filters, setFilters] = useState<QueryFilters>(
 		() => getFilters(location) as QueryFilters,

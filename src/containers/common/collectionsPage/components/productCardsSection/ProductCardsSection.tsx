@@ -21,6 +21,7 @@ export const ProductCardsSection = ({
 	availabilityFilter = 'all',
 	onInfoClick,
 	onAvailableFiltersChange,
+	isBot,
 }: TProductCardsSectionProps) => {
 	// Get all product data, selectors, and loading states
 	const { currenciesMap, lang, productObjects, isLoading, error } =
@@ -96,6 +97,7 @@ export const ProductCardsSection = ({
 							isMultiVariantComboProduct={
 								isMultiVariantComboProduct
 							}
+							isBot={isBot}
 						/>
 					);
 

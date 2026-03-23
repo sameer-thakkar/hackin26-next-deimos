@@ -33,7 +33,11 @@ import {
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCity, getCurrentCity } from 'Utils/stateUtils';
+import {
+	getCity,
+	getCurrentCity,
+	isBot as isBotSelector,
+} from 'Utils/stateUtils';
 
 import { ECollectionType } from 'ReduxTypes/collection';
 
@@ -174,6 +178,7 @@ const CollectionsPage = ({
 			cityUrlSlugs: city?.urlSlugs,
 		};
 	}, shallowEqual);
+	const isBot = useSelector(isBotSelector);
 	const { payloadData } = payloadLongFormContent || {};
 	const payloadBlocks = payloadData?.data?.content?.blocks;
 
@@ -279,6 +284,7 @@ const CollectionsPage = ({
 							hasValidHighlightedTGID ? highlightTGID : undefined
 						}
 						disableRatingsLabel={!ratingsInfo.showLabel}
+						isBot={isBot}
 					/>
 				</Box>
 

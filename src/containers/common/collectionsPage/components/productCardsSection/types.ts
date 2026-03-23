@@ -32,4 +32,7 @@ export type TProductCardsSectionProps = {
 	 * Example: ['all', 'today'] if products are available today but not tomorrow
 	 */
 	onAvailableFiltersChange?: (filters: TAvailabilityFilter[]) => void;
+
+	/** If its a bot */
+	isBot?: boolean;
 };

@@ -518,6 +518,7 @@ const GlobalCategoryPageElements = ({
 		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
 		: NEXT_NEW_PRODUCTS_PAGINATION;
 	const topExpClass = topExpTitleStyles({ shouldShowCollections });
+	const isTourListPage = pageType === FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE;
 
 	return (
 		<>
@@ -612,6 +613,7 @@ const GlobalCategoryPageElements = ({
 					fetchTopExperiencesProducts={onFetchProductList}
 					isMobile={true}
 					isLoading={isLoading}
+					isAutomatedProductRankings={!isTourListPage}
 				/>
 
 				<div className='feed-container' ref={productCardGridRef}>

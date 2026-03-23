@@ -19,6 +19,7 @@ const ProductListSortAndCount = ({
 	isMobile = false,
 	showRecommended = false,
 	defaultSortMode = 'POPULARITY',
+	isAutomatedProductRankings = true,
 }: TProductListSortAndCountProps) => {
 	const styles = productListSortAndCountStyles({ isMobile });
 
@@ -48,6 +49,7 @@ const ProductListSortAndCount = ({
 				isMobile={isMobile}
 				showRecommended={showRecommended}
 				defaultSortMode={defaultSortMode}
+				isAutomatedProductRankings={isAutomatedProductRankings}
 			/>
 		</Box>
 	);

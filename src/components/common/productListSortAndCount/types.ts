@@ -25,4 +25,9 @@ export type TProductListSortAndCountProps = {
 		| 'POPULARITY'
 		| 'PRICE_LOW_TO_HIGH'
 		| 'PRICE_HIGH_TO_LOW';
+	/**
+	 * Whether automated product rankings are in use.
+	 * When true, POPULARITY sort order is ASC; when false, it is DESC.
+	 */
+	isAutomatedProductRankings?: boolean;
 };

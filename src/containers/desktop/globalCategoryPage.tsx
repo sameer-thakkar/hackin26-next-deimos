@@ -411,6 +411,7 @@ const GlobalCategoryPageElements = ({
 							fetchTopExperiencesProducts={
 								onFetchProductListCallback
 							}
+							isAutomatedProductRankings={!isTourListPage}
 							showRecommended={isTourListPage}
 							defaultSortMode={
 								isTourListPage ? 'RECOMMENDED' : 'POPULARITY'

@@ -57,6 +57,7 @@ export const ProductCard = memo(
 		onDescriptorsHover,
 		onInfoClick,
 		isMultiVariantComboProduct,
+		isBot,
 	}: TProductCardProps) => {
 		const router = useRouter();
 		const position = index + 1;
@@ -283,6 +284,7 @@ export const ProductCard = memo(
 				disableRatingsLabel,
 				productBoosterText: boosterLabel,
 				onMoreInfoClick: onInfoClick ? handleMoreInfo : undefined,
+				enableTitleLink: isBot,
 			}),
 			[
 				product,
@@ -297,6 +299,7 @@ export const ProductCard = memo(
 				boosterLabel,
 				onInfoClick,
 				handleMoreInfo,
+				isBot,
 			],
 		);
 

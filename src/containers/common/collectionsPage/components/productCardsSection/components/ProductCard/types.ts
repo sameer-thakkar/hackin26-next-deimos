@@ -73,6 +73,8 @@ export type TProductCardProps = {
 	onInfoClick?: (productId: number) => void;
 	/** Whether the product is a multi-variant combo product */
 	isMultiVariantComboProduct: boolean;
+	/** If its a bot */
+	isBot?: boolean;
 };
 
 /**
