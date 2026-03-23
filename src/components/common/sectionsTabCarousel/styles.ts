@@ -30,7 +30,6 @@ export const sectionsTabCarouselContainerStyles = cva({
 				width: '100%',
 				margin: 'token(spacing.space.32) auto token(spacing.space.24)',
 				padding: 'token(spacing.space.16) 0',
-				top: 'space.128',
 
 				'& .cities-card-list': {
 					width: '[75rem]',

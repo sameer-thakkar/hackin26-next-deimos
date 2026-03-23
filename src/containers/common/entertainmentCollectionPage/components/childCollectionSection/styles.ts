@@ -41,6 +41,12 @@ export const verticalProductCardRootOverrideStyles = css.raw({
 	},
 });
 
+export const verticalProductCardPosterOverrideStyles = css.raw({
+	height: 'auto !important',
+	width: '100%',
+	aspectRatio: '[0.67]',
+});
+
 export const swiperWrapperOverrideStyles = css.raw({
 	paddingLeft: 'space.16',
 	overflowY: 'hidden',

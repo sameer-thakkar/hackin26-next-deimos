@@ -19,6 +19,7 @@ import type { TProductCard } from '@headout/espeon/types';
 import {
 	childCollectionSectionStylesRecipe,
 	swiperWrapperOverrideStyles,
+	verticalProductCardPosterOverrideStyles,
 	verticalProductCardRootOverrideStyles,
 } from 'Containers/common/entertainmentCollectionPage/components/childCollectionSection/styles';
 import type { TChildCollectionSectionProps } from 'Containers/common/entertainmentCollectionPage/components/childCollectionSection/types';
@@ -185,6 +186,7 @@ export const ChildCollectionSection = ({
 							labels={labels}
 							overrideStyles={{
 								root: verticalProductCardRootOverrideStyles,
+								poster: verticalProductCardPosterOverrideStyles,
 							}}
 							isMobile={isMobile}
 							currenciesMap={currenciesMap}

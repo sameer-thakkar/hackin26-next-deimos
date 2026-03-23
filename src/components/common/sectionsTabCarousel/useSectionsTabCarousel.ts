@@ -3,6 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getSectionContainerId } from 'Utils/cityUtils';
 import { debounce } from 'Utils/gen';
 
+import { DESKTOP_HEADER_CLASSNAME } from 'Constants/constants';
+
 import type { TSectionTabInfo, TSectionTabsCarouselProps } from './types';
 
 export const useSectionsTabCarousel = ({
@@ -25,6 +27,13 @@ export const useSectionsTabCarousel = ({
 
 	const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
 	const [isSticking, setIsSticking] = useState(false);
+	// The actual CSS `top` the carousel sticks at — header height for desktop,
+	// fixed mobile header height for mobile. Used for the sticky IO rootMargin
+	// so the shadow only appears once the element is truly stuck.
+	const MOBILE_STICKY_TOP = 56; // matches `top: space.56` in styles
+	const [stickyTop, setStickyTop] = useState(
+		isMobile ? MOBILE_STICKY_TOP : 0,
+	);
 
 	const debouncedSetActiveSectionId = useMemo(
 		() =>
@@ -99,7 +108,9 @@ export const useSectionsTabCarousel = ({
 	]);
 
 	// IntersectionObserver on a sentinel element to detect sticky state
-	// without reading getBoundingClientRect on every scroll event
+	// without reading getBoundingClientRect on every scroll event.
+	// rootMargin uses stickyTop (= actual CSS `top` of the carousel, i.e. the
+	// header height) so the shadow only appears once the element is truly stuck.
 	const registerStickyObserver = useCallback(() => {
 		stickyObserver.current = new IntersectionObserver(
 			([entry]) => {
@@ -107,9 +118,7 @@ export const useSectionsTabCarousel = ({
 			},
 			{
 				root: null,
-				// When sentinel (placed just above the carousel) exits viewport top,
-				// the carousel has become sticky
-				rootMargin: `${-(topOffset as number)}px 0px 0px 0px`,
+				rootMargin: `-${stickyTop}px 0px 0px 0px`,
 				threshold: 0,
 			},
 		);
@@ -117,7 +126,7 @@ export const useSectionsTabCarousel = ({
 		if (stickySentinelRef.current) {
 			stickyObserver.current.observe(stickySentinelRef.current);
 		}
-	}, [topOffset]);
+	}, [stickyTop]);
 
 	const scrollToTabByLazyContainerId = (
 		id: string,
@@ -153,7 +162,9 @@ export const useSectionsTabCarousel = ({
 	}, [sectionTabInfos, registerScrollObserver]);
 
 	// Sticky detection via IO sentinel (works for both mobile and desktop)
-	// Scroll listener retained only for the cheap reset-at-top check
+	// Scroll listener retained only for the cheap reset-at-top check.
+	// Re-registers the sticky observer whenever stickyTop changes so that the
+	// rootMargin always matches the carousel's actual CSS `top`.
 	useEffect(() => {
 		registerStickyObserver();
 		window.addEventListener('scroll', handleScroll, { passive: true });
@@ -164,6 +175,34 @@ export const useSectionsTabCarousel = ({
 			debouncedSetActiveSectionId.cancel();
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isMobile, stickyTop]);
+
+	// Sync the carousel's inline `top` style and stickyTop state with the
+	// actual header height on desktop. This handles pages where the header's
+	// second row is hidden (shorter header) and any viewport-width changes.
+	// stickyTop in turn drives the sticky IO rootMargin.
+	useEffect(() => {
+		if (isMobile) return;
+
+		const header = document.querySelector<HTMLElement>(
+			`.${DESKTOP_HEADER_CLASSNAME}`,
+		);
+		if (!header || !sectionsTabCarouselContainerRef.current) return;
+
+		const applyTop = () => {
+			const height = header.offsetHeight;
+			if (sectionsTabCarouselContainerRef.current) {
+				sectionsTabCarouselContainerRef.current.style.top = `${height}px`;
+			}
+			setStickyTop(height);
+		};
+
+		applyTop();
+
+		const ro = new ResizeObserver(applyTop);
+		ro.observe(header);
+
+		return () => ro.disconnect();
 	}, [isMobile]);
 
 	useEffect(() => {

@@ -62,9 +62,6 @@ const ReviewsSection = dynamic(
 		import(
 			/* webpackChunkName: 'GlobalReviewSection' */ 'Components/desktop/globalReviewSection'
 		),
-	{
-		ssr: false,
-	},
 );
 
 const PartnersSection = dynamic(

@@ -176,9 +176,7 @@ export const TopShows = ({
 							currenciesMap={currenciesMap}
 							overrideStyles={{
 								root: verticalProductCardRootOverrideStyles,
-								...(isMobile && {
-									poster: verticalProductCardPosterOverrideStyles,
-								}),
+								poster: verticalProductCardPosterOverrideStyles,
 							}}
 							onClick={handleProductCardClick}
 						/>
