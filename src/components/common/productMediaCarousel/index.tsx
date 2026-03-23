@@ -23,6 +23,7 @@ import {
 	LeftArrowShadow,
 	productMediaSlidesWrapperOverrideStyles,
 	RightArrowShadow,
+	slideOverrideStyles,
 	StyledContainer,
 } from './style';
 
@@ -156,6 +157,7 @@ const ProductCardMediaCarousel = ({
 						: {}
 				}
 				ariaLabel={ariaLabel}
+				slideOverrideStyles={slideOverrideStyles}
 			>
 				{productImages.map((image, i) =>
 					video?.url && i === 0 ? (

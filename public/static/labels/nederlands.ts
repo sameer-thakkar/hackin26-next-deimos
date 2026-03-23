@@ -1222,7 +1222,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top attracties en bezienswaardigheden',
-		CITY: 'Top dingen om te doen in de {0}',
+		CITY: 'Beste dingen om te doen in {0}',
 		SIMILAR_COLLECTION: 'Gelijkaardige dingen in {0}',
 		NO_CITY: 'Topactiviteiten',
 	},

@@ -2392,7 +2392,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -2607,7 +2607,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -2780,7 +2780,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -2948,7 +2948,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -3171,7 +3171,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -3339,7 +3339,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -3554,7 +3554,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -3751,7 +3751,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -3948,7 +3948,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -4145,7 +4145,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -4368,7 +4368,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -4571,7 +4571,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -4733,7 +4733,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -4930,7 +4930,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -5091,7 +5091,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -5314,7 +5314,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -6895,7 +6895,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -7087,7 +7087,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -7283,7 +7283,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -7479,7 +7479,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -7671,7 +7671,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -7867,7 +7867,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -8069,7 +8069,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -8265,7 +8265,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -8467,7 +8467,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -8656,7 +8656,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -8828,7 +8828,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -9023,7 +9023,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -9212,7 +9212,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -9414,7 +9414,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -9603,7 +9603,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -9805,7 +9805,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >
@@ -10001,7 +10001,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         tabindex="0"
                       >
                         <div
-                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                          class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
                           data-index="0"
                           style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         >

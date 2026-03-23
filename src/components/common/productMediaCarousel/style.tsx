@@ -172,3 +172,7 @@ export const RightArrowShadow = styled.div`
 export const productMediaSlidesWrapperOverrideStyles = pandaCSS.raw({
 	pointerEvents: 'none',
 });
+
+export const slideOverrideStyles = pandaCSS.raw({
+	cursor: 'pointer!',
+});
