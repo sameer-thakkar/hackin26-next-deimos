@@ -43,6 +43,7 @@ const HelmetUtilities = (props: any) => {
 		},
 		nextUrl,
 		prevUrl,
+		heroImagePreloadUrls = [],
 	} = props;
 
 	const isNotHOMainDomain = host !== HEADOUT_DOMAIN;
@@ -114,6 +115,15 @@ const HelmetUtilities = (props: any) => {
 
 	return (
 		<Head>
+			{heroImagePreloadUrls?.map((url: string) => (
+				<link
+					key={url}
+					rel='preload'
+					as='image'
+					href={url}
+					fetchPriority='high'
+				/>
+			))}
 			<title translate='no'>{title || 'Headout'}</title>
 			{nextUrl ? <link rel='next' href={nextUrl} /> : null}
 			{prevUrl ? <link rel='prev' href={prevUrl} /> : null}

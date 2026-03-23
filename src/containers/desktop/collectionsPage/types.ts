@@ -5,7 +5,6 @@ export type TCollectionsPageProps = {
 	collectionType: ECollectionType;
 	lang: string;
 	payloadLongFormContent?: Record<string, any>;
-	helmetFunctions: any;
 	query?: {
 		product_id?: string;
 		utm_source?: string;

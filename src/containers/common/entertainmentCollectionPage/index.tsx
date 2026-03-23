@@ -19,7 +19,6 @@ import { usePopupTracking } from 'Hooks/usePopupTracking';
 import { trackPageView } from 'Utils/analytics';
 import { getSectionContainerId } from 'Utils/cityUtils';
 import { scheduleIdleTask } from 'Utils/deferUtils';
-import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCity } from 'Utils/stateUtils';
 
@@ -81,12 +80,7 @@ const EntertainmentCollectionPage = (
 		state => state.collections[String(props.id)],
 	);
 
-	const {
-		helmetFunctions,
-		lang,
-		id: collectionId,
-		payloadLongFormContent,
-	} = props;
+	const { lang, id: collectionId, payloadLongFormContent } = props;
 
 	const onOverrideLazyload = useMemo(
 		() => () => dispatch(setLazyOverride()),
@@ -210,7 +204,6 @@ const EntertainmentCollectionPage = (
 
 	return (
 		<Box className={styles.root} ref={collectionWrapperRef as any}>
-			<HelmetUtilities {...helmetFunctions} />
 			<Box className={styles.contentWrapper}>
 				<Box className={styles.collectionHeaderContainer}>
 					<MastheadSection

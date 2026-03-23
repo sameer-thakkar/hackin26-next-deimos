@@ -34,7 +34,6 @@ import {
 } from 'Utils/collectionsUtils';
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
-import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getCity,
 	getCurrentCity,
@@ -114,7 +113,6 @@ const CollectionsPage = ({
 	collectionType,
 	lang,
 	payloadLongFormContent,
-	helmetFunctions,
 	query,
 }: TCollectionsPageProps) => {
 	const [productFilter, setProductFilter] = useState<ECollectionCardFilter>(
@@ -349,8 +347,6 @@ const CollectionsPage = ({
 
 	return (
 		<Box className={styles.root}>
-			<HelmetUtilities {...helmetFunctions} />
-
 			<FloatingActionButton
 				isVisible={showFloatingActionButton}
 				buttonText={strings.CPEX_VIEW_ALL}

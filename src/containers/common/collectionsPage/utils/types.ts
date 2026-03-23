@@ -185,4 +185,6 @@ export type TCollectionHelmetDataParams = {
 	getOpenGraphImageParamters: (
 		params: TOpenGraphImageParams,
 	) => TOpenGraphImageResult;
+	productCardImageUrls?: string[];
+	isEntertainment?: boolean;
 };

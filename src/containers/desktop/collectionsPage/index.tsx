@@ -32,7 +32,6 @@ import {
 } from 'Utils/collectionsUtils';
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
-import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getCity,
 	getCurrentCity,
@@ -91,7 +90,6 @@ const CollectionsPage = ({
 	collectionType,
 	lang,
 	payloadLongFormContent,
-	helmetFunctions,
 	query,
 }: TCollectionsPageProps) => {
 	const experiencesSectionRef = useRef<HTMLDivElement>(null);
@@ -260,8 +258,6 @@ const CollectionsPage = ({
 	return (
 		<>
 			<Box className={styles.root}>
-				<HelmetUtilities {...helmetFunctions} />
-
 				<FloatingActionButton
 					targetSectionRef={experiencesSectionRef}
 					onTrackCTA={trackViewAllExperiencesCTA}

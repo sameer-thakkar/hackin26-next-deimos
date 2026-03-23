@@ -32,6 +32,7 @@ import {
 } from 'Utils/collectionsUtils';
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCurrentCity,
@@ -175,33 +176,38 @@ const CollectionsPage = (props: any) => {
 
 	if (ENTERTAINMENT_COLLECTION_IDS.includes(Number(id))) {
 		return (
-			<EntertainmentCollectionPage
-				id={id}
-				helmetFunctions={helmetFunctions}
-				lang={lang}
-				payloadLongFormContent={payloadLongFormContent}
-			/>
+			<>
+				<HelmetUtilities {...helmetFunctions} />
+				<EntertainmentCollectionPage
+					id={id}
+					lang={lang}
+					payloadLongFormContent={payloadLongFormContent}
+				/>
+			</>
 		);
 	}
 
-	return isDesktop ? (
-		<CollectionsDesktopPage
-			id={id}
-			collectionType={collectionType}
-			lang={lang}
-			payloadLongFormContent={payloadLongFormContent}
-			helmetFunctions={helmetFunctions}
-			query={query}
-		/>
-	) : (
-		<CollectionsMobilePage
-			id={id}
-			collectionType={collectionType}
-			lang={lang}
-			payloadLongFormContent={payloadLongFormContent}
-			helmetFunctions={helmetFunctions}
-			query={query}
-		/>
+	return (
+		<>
+			<HelmetUtilities {...helmetFunctions} />
+			{isDesktop ? (
+				<CollectionsDesktopPage
+					id={id}
+					collectionType={collectionType}
+					lang={lang}
+					payloadLongFormContent={payloadLongFormContent}
+					query={query}
+				/>
+			) : (
+				<CollectionsMobilePage
+					id={id}
+					collectionType={collectionType}
+					lang={lang}
+					payloadLongFormContent={payloadLongFormContent}
+					query={query}
+				/>
+			)}
+		</>
 	);
 };
 
@@ -472,6 +478,14 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 
 	const payloadLongFormUID = getPayloadLongFormUID(id);
 
+	const productCardImageUrls = productCards
+		?.slice(0, 2)
+		.map(
+			(card: TProductCard) =>
+				card.verticalImageUrl || card.medias?.[0]?.url,
+		)
+		.filter(Boolean) as string[];
+
 	// Generate helmet metadata
 	const helmetFunctions = getCollectionHelmetData({
 		collectionInfo,
@@ -489,6 +503,8 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		serverPayloadLongFormContent,
 		localizedStrings,
 		getOpenGraphImageParamters,
+		productCardImageUrls,
+		isEntertainment: isEntertainmentCollection,
 	});
 
 	return {

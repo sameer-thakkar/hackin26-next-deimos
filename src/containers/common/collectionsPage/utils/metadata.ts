@@ -2,6 +2,8 @@ import type { TCollection } from 'Zustand/entityTypes/collection';
 import { getCollectionById } from 'Zustand/slices/collection';
 import type { TStoreState } from 'Zustand/type';
 
+import { generateImgixUrl } from '@headout/espeon/utils/image';
+
 import { removeCategoryDefaultParamsKeys } from 'Utils/categoryUtils';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import {
@@ -16,7 +18,66 @@ import { getBaseUrl, getStringifiedQueryFromObject } from 'Utils/urlUtils';
 
 import { DEVICE_TYPE, PAGE_TYPE } from 'Constants/constants';
 
+import { HERO_IMAGE_PARAMS } from '../constants';
+
 import type { TCollectionHelmetDataParams } from './types';
+
+const buildImgixPreloadUrl = (
+	url: string,
+	params: (typeof HERO_IMAGE_PARAMS)[keyof typeof HERO_IMAGE_PARAMS],
+): string =>
+	generateImgixUrl({
+		url,
+		width: params.width,
+		height: params.height,
+		density: params.density,
+		quality: params.quality,
+		...('aspectRatio' in params ? { aspectRatio: params.aspectRatio } : {}),
+		format: 'auto',
+		autoCrop: true,
+		addDarkOverlay: false,
+		blurFill: false,
+	});
+
+const getHeroImagePreloadUrls = ({
+	heroImageUrl,
+	productCardImageUrls,
+	isMobile,
+	isEntertainment,
+}: {
+	heroImageUrl: string | undefined;
+	productCardImageUrls: string[];
+	isMobile: boolean;
+	isEntertainment: boolean;
+}): string[] => {
+	// Desktop: always the masthead hero image
+	if (!isMobile) {
+		if (!heroImageUrl) return [];
+		return [
+			buildImgixPreloadUrl(
+				heroImageUrl,
+				HERO_IMAGE_PARAMS.DESKTOP_MASTHEAD,
+			),
+		];
+	}
+
+	// Mobile entertainment: first two vertical poster cards
+	if (isEntertainment) {
+		return productCardImageUrls.map(url =>
+			buildImgixPreloadUrl(url, HERO_IMAGE_PARAMS.MOBILE_VERTICAL_POSTER),
+		);
+	}
+
+	// Mobile regular: first horizontal product card
+	const firstUrl = productCardImageUrls[0];
+	if (!firstUrl) return [];
+	return [
+		buildImgixPreloadUrl(
+			firstUrl,
+			HERO_IMAGE_PARAMS.MOBILE_HORIZONTAL_CARD,
+		),
+	];
+};
 
 const getCollectionCanonicalUrl = ({
 	urlSlugs,
@@ -208,6 +269,8 @@ export const getCollectionHelmetData = (
 		serverPayloadLongFormContent,
 		localizedStrings,
 		getOpenGraphImageParamters,
+		productCardImageUrls,
+		isEntertainment,
 	} = params;
 
 	const { content, seoInfo, ratings } = collectionInfo ?? {};
@@ -246,6 +309,17 @@ export const getCollectionHelmetData = (
 		  })
 		: false;
 
+	const isMobile = deviceType === DEVICE_TYPE.MOBILE;
+	const heroImageUrl = collectionInfo?.medias?.find(
+		m => m.type === 'IMAGE',
+	)?.url;
+	const heroImagePreloadUrls = getHeroImagePreloadUrls({
+		heroImageUrl,
+		productCardImageUrls: productCardImageUrls ?? [],
+		isMobile,
+		isEntertainment: isEntertainment ?? false,
+	});
+
 	return {
 		title,
 		metaDescription,
@@ -276,5 +350,6 @@ export const getCollectionHelmetData = (
 			faqBlock,
 			videoData,
 		}),
+		heroImagePreloadUrls,
 	};
 };
