@@ -1147,8 +1147,8 @@ class HeaderElements extends React.Component<
 										onClick={() =>
 											this.setShowLanguageDropdown()
 										}
-										primaryText={`${languageText} / ${currency}`}
-										aria-label={`Language and Currency - ${languageText} / ${currency}`}
+										primaryText={`${languageText} | ${currency}`}
+										aria-label={`Language and Currency - ${languageText} | ${currency}`}
 										size='small'
 										state='default'
 										variant={
