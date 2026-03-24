@@ -50,7 +50,12 @@ ProfileTypePageElements.getInitialProps = async (ctx: any) => {
 	// Redirect removed tabs (booking/credits) on server side
 	if (profileTypePage === 'booking' || profileTypePage === 'credits') {
 		if (ctx.res) {
-			ctx.res.writeHead(302, { Location: '/' });
+			ctx.res.writeHead(302, {
+				Location: '/',
+				'Cache-Control': 'private, no-cache, no-store, must-revalidate',
+				Pragma: 'no-cache',
+				Expires: '0',
+			});
 			ctx.res.end();
 		}
 		return {
