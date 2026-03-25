@@ -30,8 +30,8 @@ importers:
         specifier: 5.12.0
         version: 5.12.0(@headout/pixie@2.2.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 2.48.0
-        version: 2.48.0(ed5086d092d5fa641ab97eba3a911585)
+        specifier: 2.49.0
+        version: 2.49.0(1ee2a13267e9d90d1030bc70711eb142)
       '@headout/onix':
         specifier: 4.2.5
         version: 4.2.5(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -1983,8 +1983,8 @@ packages:
       react-dom: ^18.3.1
       react-hook-form: ^7.54.2
 
-  '@headout/espeon@2.48.0':
-    resolution: {integrity: sha512-57sVWBK9J2t5Pdl3v/Fk80uA9kdslcJSqJv35uPvKrQwZAzw/iNj5vv9hbht+Burplq5HZknbwp5ajgDr2z8Ag==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.48.0/b55f303b8edc2fba0ed2a0bf83221f362121cb65}
+  '@headout/espeon@2.49.0':
+    resolution: {integrity: sha512-F874T5ow+O1gVIa7+nbbD/lZPPN7kC5tOvRmrk++P1yZG2QdfJQGtSUIWdpycEhxXCOFSzpVy15TdJgSoXexHg==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.49.0/b9041e482ddb7da0c5e1202289cc9bfc5948761a}
     peerDependencies:
       '@headout/eevee': 5.12.0
       '@headout/onix': 4.2.8
@@ -15014,7 +15014,7 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@2.48.0(ed5086d092d5fa641ab97eba3a911585)':
+  '@headout/espeon@2.49.0(1ee2a13267e9d90d1030bc70711eb142)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.8
       '@googlemaps/polyline-codec': 1.0.28
@@ -15047,6 +15047,7 @@ snapshots:
       react-scroll: 1.9.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-zoom-pan-pinch: 3.6.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       swiper: 11.1.14
+      web-vitals: 3.5.2
     transitivePeerDependencies:
       - '@types/react'
       - webpack
