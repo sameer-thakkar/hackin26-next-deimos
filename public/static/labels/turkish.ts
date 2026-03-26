@@ -1016,7 +1016,7 @@ export const TR = {
 			RATINGS_LABEL: '{0}+ gezginin favorisi',
 			RATINGS_DESCRIPTION: 'Güncel değerlendirmeleri inceleyin',
 			AUTHORISED_LABEL:
-				'Headout is an authorized and trusted partner of this venue.',
+				'Headout, bu tesisin yetkili ve güvenilir iş ortağıdır.',
 			OVERVIEW_LABEL: 'Ziyaretçi rehberi',
 			OVERVIEW_DESCRIPTION:
 				'Mutlaka görmeniz gerekenler ve önemli bilgiler',

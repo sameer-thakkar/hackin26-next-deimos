@@ -1011,7 +1011,7 @@ export const DA = {
 			RATINGS_LABEL: '{0}+ rejsende er vilde med dette',
 			RATINGS_DESCRIPTION: 'Læs vores seneste anmeldelser',
 			AUTHORISED_LABEL:
-				'Headout is an authorized and trusted partner of this venue.',
+				'Headout er dette steds autoriserede og betroede partner.',
 			OVERVIEW_LABEL: 'Guide til besøgende',
 			OVERVIEW_DESCRIPTION: 'Must-see highlights & vigtig info',
 		},
