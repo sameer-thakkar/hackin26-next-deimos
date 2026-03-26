@@ -70,6 +70,7 @@ import {
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchCollections } from 'Thunks/collections';
 import { changeCity } from 'Actions/city';
+import { changeCurrency } from 'Actions/currency';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -83,6 +84,7 @@ import {
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
+import { USD_CURRENCY_CODE } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -602,6 +604,7 @@ type HeaderElementsProps = {
 	booking?: any;
 	fetchingStatus?: number;
 	onCityChange?: (...args: any[]) => any;
+	changeCurrency: typeof changeCurrency;
 	categoriesByCityCode?: any[];
 	location?: any;
 	superCategories?: any;
@@ -695,6 +698,15 @@ class HeaderElements extends React.Component<
 				attributes: true,
 				characterData: false,
 			});
+		}
+
+		if (this.props?.currentCityCode) {
+			const currencyCode =
+				this.props?.currencyCode ||
+				this.props?.citiesMap?.[this.props.currentCityCode]?.country
+					?.currency?.code ||
+				USD_CURRENCY_CODE;
+			this.props.changeCurrency({ currencyCode });
 		}
 		this.checkCollectionHeaderDivOverflow();
 	}
@@ -1070,7 +1082,7 @@ class HeaderElements extends React.Component<
 			currencyCode ||
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 			citiesMap?.[currentCityCode]?.country?.currency?.code ||
-			'USD';
+			USD_CURRENCY_CODE;
 		const languageText =
 			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 			languageMap.find(({ code }) => code === languageCode)
@@ -1327,6 +1339,7 @@ const mapDispatchToProps = {
 	onFetchCategoriesByCityCode: fetchCategoriesByCityCode,
 	onCitySelected: changeCity,
 	onFetchCollections: fetchCollections,
+	changeCurrency: changeCurrency,
 };
 
 const Header = withRouter(

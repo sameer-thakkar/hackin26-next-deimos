@@ -48,6 +48,7 @@ import {
 } from 'Utils/urlUtils';
 
 import { setActiveModal as setActiveModalInRedux } from 'Actions/app';
+import { changeCurrency } from 'Actions/currency';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
@@ -59,6 +60,7 @@ import {
 	SEARCH_LOCATION,
 	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
+import { USD_CURRENCY_CODE } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -364,6 +366,7 @@ type HeaderElementsProps = {
 	setActiveModal: (activeModal: string | null) => void;
 	className?: string;
 	isAtTop?: boolean;
+	changeCurrency: (args: Parameters<typeof changeCurrency>[0]) => void;
 };
 
 type HeaderElementsState = any;
@@ -414,6 +417,15 @@ class HeaderElements extends React.Component<
 				attributes: true,
 				characterData: false,
 			});
+		}
+
+		if (this.props?.currentCityCode) {
+			const currencyCode =
+				this.props?.currencyCode ||
+				this.props?.citiesMap?.[this.props.currentCityCode]?.country
+					?.currency?.code ||
+				USD_CURRENCY_CODE;
+			this.props.changeCurrency({ currencyCode });
 		}
 	}
 
@@ -614,7 +626,7 @@ class HeaderElements extends React.Component<
 			currencyCode ||
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
 			citiesMap?.[currentCityCode]?.country?.currency?.code ||
-			'USD';
+			USD_CURRENCY_CODE;
 		const currencyLocalSymbol =
 			currenciesMap?.[currency]?.localSymbol || '$';
 		const languageText =
@@ -821,6 +833,9 @@ const mapStateToProps = (state: any, ownProps: any) => {
 const mapDispatchToProps = (dispatch: any) => ({
 	setActiveModal(activeModal: string | null) {
 		dispatch(setActiveModalInRedux(activeModal));
+	},
+	changeCurrency(args: Parameters<typeof changeCurrency>[0]) {
+		dispatch(changeCurrency(args));
 	},
 });
 
