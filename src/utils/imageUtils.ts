@@ -258,5 +258,3 @@ const applyPrimaryColorFromImage = (imageUrl: string, container: any) => {
 
 	img.src = imageUrl;
 };
-
-export const isLottieUrl = (url: string): boolean => url.endsWith('.json');

@@ -31,11 +31,7 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	HOME_PAGE,
-} from 'Constants/analytics';
+import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
 	BANNER_HOMEPAGE_MOBILE,
 	BANNER_IMAGE_URLS_MOBILE,
@@ -49,14 +45,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
-
-const HomepagePromoBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'HomepagePromoBanner' */ 'Components/common/HomepagePromoBanner'
-		),
-	{ ssr: false },
-);
 
 const ReviewsSection = dynamic(
 	() =>
@@ -195,33 +183,6 @@ class HomePage extends React.Component<HomePageProps> {
 						/>
 					</div>
 				</TrackScrollIntoView>
-
-				<Conditional if={!lang || lang === DEFAULT_LANG}>
-					<TrackScrollIntoView
-						callback={trackSectionViews(
-							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-							HOME_PAGE.PROMO_BANNER,
-						)}
-					>
-						<div className='image-promo-container'>
-							<HomepagePromoBanner
-								onBannerClick={_event => {
-									trackEvent({
-										eventName:
-											ANALYTICS_EVENTS.HOME_PAGE
-												.CTA_CLICKED,
-										[ANALYTICS_PROPERTIES.CTA_TYPE]:
-											ANALYTICS_PROPERTIES.BANNER,
-										[ANALYTICS_PROPERTIES.LABEL]:
-											HOME_PAGE.PROMO_BANNER,
-										[ANALYTICS_PROPERTIES.SECTION]:
-											HOME_PAGE.PROMO_BANNER,
-									});
-								}}
-							/>
-						</div>
-					</TrackScrollIntoView>
-				</Conditional>
 
 				<TrackScrollIntoView
 					callback={trackSectionViews(
