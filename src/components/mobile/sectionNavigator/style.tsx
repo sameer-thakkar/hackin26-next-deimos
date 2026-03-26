@@ -11,7 +11,7 @@ export const SectionNavigatorWrapper = styled.div<{
 }>`
 	position: fixed;
 	bottom: 0;
-	right: 1.5rem;
+	right: 1rem;
 	display: flex;
 	align-items: flex-end;
 	flex-direction: column;
@@ -26,27 +26,51 @@ export const SectionNavigatorWrapper = styled.div<{
 	`}
 `;
 
-export const NavigatorToggle = styled.button`
+export const NavigatorToggle = styled.button<{ $isOpen: boolean }>`
 	background: ${colors.GREY['22']};
-	border-radius: 0.375rem;
+	border-radius: 0.5rem;
 	box-shadow: 0 0.125rem 0.75rem 0 rgba(0, 0, 0, 0.35);
-	padding: 0.75rem;
 	position: relative;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	transition: all 0.3s;
 	height: 2.5625rem;
 	width: 2.5625rem;
+	cursor: pointer;
 
-	svg {
-		path {
-			fill: ${colors.WHITE};
+	span {
+		display: block;
+		position: absolute;
+		height: 1.5px;
+		width: 48%;
+		background: ${colors.WHITE};
+		border-radius: 1px;
+		transition: transform 280ms var(--easings-functional-standard),
+			opacity 280ms var(--easings-functional-standard),
+			top 280ms var(--easings-functional-standard);
+
+		&:nth-child(1) {
+			top: ${({ $isOpen }) =>
+				$isOpen ? 'calc(50% - 0.75px)' : 'calc(50% - 7px)'};
+			transform: ${({ $isOpen }) =>
+				$isOpen ? 'rotate(45deg)' : 'rotate(0)'};
+		}
+
+		&:nth-child(2) {
+			top: calc(50% - 0.75px);
+			opacity: ${({ $isOpen }) => ($isOpen ? 0 : 1)};
+		}
+
+		&:nth-child(3) {
+			top: ${({ $isOpen }) =>
+				$isOpen ? 'calc(50% - 0.75px)' : 'calc(50% + 5.5px)'};
+			transform: ${({ $isOpen }) =>
+				$isOpen ? 'rotate(-45deg)' : 'rotate(0)'};
 		}
 	}
 `;
 
-export const NavigatorMenu = styled.div`
+export const NavigatorMenu = styled.div<{ $isOpen: boolean }>`
 	max-height: 20rem;
 	width: 17rem;
 	background: ${colors.GREY['22']};
@@ -54,6 +78,15 @@ export const NavigatorMenu = styled.div`
 	margin-bottom: 0.75rem;
 	padding: 0.75rem 0.9375rem 0.9375rem 1rem;
 	display: flex;
+	position: absolute;
+	bottom: 100%;
+	right: 0;
+	transform-origin: bottom right;
+	transition: transform 280ms var(--easings-functional-standard),
+		opacity 280ms var(--easings-functional-standard);
+	transform: ${({ $isOpen }) => ($isOpen ? 'scale(1)' : 'scale(0)')};
+	opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
+	pointer-events: ${({ $isOpen }) => ($isOpen ? 'auto' : 'none')};
 `;
 
 export const NavigatorLine = styled.div`
@@ -140,18 +173,19 @@ export const GradientOverlay = styled.div<{ $direction?: 'top' | 'bottom' }>`
 	width: 100%;
 	height: 2.625rem;
 	position: absolute;
+	left: 0;
 	${({ $direction }) =>
 		$direction === 'top'
 			? `
         background: linear-gradient(180deg, #222 0%, rgba(34, 34, 34, 0.00) 100%);
         border-radius: 0.75rem 0.75rem 0 0;
-        margin-top: 0.6875rem;
+        top: 0;
     `
 			: $direction === 'bottom'
 			? `
         background: linear-gradient(180deg, rgba(34, 34, 34, 0.00) 0%, #222 100%);
         border-radius: 0 0 0.75rem 0.75rem;
-        bottom: 4.1875rem;
+        bottom: 0;
     `
 			: ''}
 `;

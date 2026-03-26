@@ -4,10 +4,6 @@ import classNames from 'classnames';
 import { Text } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
-import RenderOneOf from 'Components/common/renderOneOf';
-
-import BurgerMenu from 'Assets/svg/burgerMenu';
-import { CloseSvg } from 'Assets/svg/productCard';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { truncateWithEllipsis } from 'Utils/gen';
@@ -244,77 +240,71 @@ const SectionNavigator = ({
 			className={showNavigator ? 'is-visible' : ''}
 			$hasDiscount={originalPrice > finalPrice}
 		>
-			<Conditional if={showMenu}>
-				<NavigatorMenu
-					className={classNames({
-						'is-active': showMenu,
-					})}
-				>
-					<NavigatorLine />
-					<NavigatorItems ref={menuRef}>
-						<NavigatorItem>
-							<button onClick={scrollToTop}>
-								{strings.PP_SCROLL_TO_TOP}
-							</button>
-						</NavigatorItem>
+			<NavigatorMenu
+				$isOpen={showMenu}
+				aria-hidden={!showMenu}
+				className={classNames({
+					'is-active': showMenu,
+				})}
+			>
+				<NavigatorLine />
+				<NavigatorItems ref={menuRef}>
+					<NavigatorItem>
+						<button onClick={scrollToTop}>
+							{strings.PP_SCROLL_TO_TOP}
+						</button>
+					</NavigatorItem>
 
-						{sections.map((section, index) => {
-							const { sectionId, label, isNew } = section;
-							return (
-								<NavigatorItem
-									key={index}
-									className={classNames({
-										'is-active':
-											activeSection === sectionId,
-									})}
+					{sections.map((section, index) => {
+						const { sectionId, label, isNew } = section;
+						return (
+							<NavigatorItem
+								key={index}
+								className={classNames({
+									'is-active': activeSection === sectionId,
+								})}
+							>
+								<Conditional if={activeSection === sectionId}>
+									<NavigatorIndicator />
+								</Conditional>
+								<button
+									onClick={() =>
+										handleSectionClick(sectionId)
+									}
 								>
-									<Conditional
-										if={activeSection === sectionId}
-									>
-										<NavigatorIndicator />
-									</Conditional>
-									<button
-										onClick={() =>
-											handleSectionClick(sectionId)
-										}
-									>
-										{truncateWithEllipsis({
-											text: label,
-											limit: 30,
-										})}
-										{isNew && (
-											<div className='new-tag'>
-												<Text
-													className='new-tag-text'
-													textStyle='ui.label.extraSmall'
-													color='core.primary.white'
-												>
-													{strings.CMN_NEW}
-												</Text>
-											</div>
-										)}
-									</button>
-								</NavigatorItem>
-							);
-						})}
-					</NavigatorItems>
-				</NavigatorMenu>
-
+									{truncateWithEllipsis({
+										text: label,
+										limit: 30,
+									})}
+									{isNew && (
+										<div className='new-tag'>
+											<Text
+												className='new-tag-text'
+												textStyle='ui.label.extraSmall'
+												color='core.primary.white'
+											>
+												{strings.CMN_NEW}
+											</Text>
+										</div>
+									)}
+								</button>
+							</NavigatorItem>
+						);
+					})}
+				</NavigatorItems>
 				<Conditional if={!!overlayMode}>
 					<GradientOverlay $direction={overlayMode!} />
 				</Conditional>
-			</Conditional>
+			</NavigatorMenu>
 
 			<NavigatorToggle
 				aria-label={`${showMenu ? 'Close' : 'Open'} navigator menu`}
 				onClick={toggleMenu}
+				$isOpen={showMenu}
 			>
-				<div className='navigator-icon'>
-					<RenderOneOf positionalConditions={[!showMenu, showMenu]}>
-						<BurgerMenu height={16} width={16} />
-						<CloseSvg height={12} width={12} />
-					</RenderOneOf>
-				</div>
+				<span />
+				<span />
+				<span />
 			</NavigatorToggle>
 		</SectionNavigatorWrapper>
 	);
