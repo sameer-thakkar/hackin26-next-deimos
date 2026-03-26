@@ -328,23 +328,6 @@ export const checkIfSitemapPage = (pageType: string) =>
 	pageType === PAGE_TYPE.CITIES_SITEMAP ||
 	pageType === PAGE_TYPE.COLLECTIONS_SITEMAP;
 
-export const generateRandomArray = (range: any) => {
-	let currentIndex = range,
-		randomIndex;
-	const array = Array.from({ length: range }).map((_, i) => i);
-	while (currentIndex != 0) {
-		randomIndex = Math.floor(Math.random() * currentIndex);
-		currentIndex--;
-
-		[array[currentIndex], array[randomIndex]] = [
-			array[randomIndex],
-			array[currentIndex],
-		];
-	}
-
-	return array;
-};
-
 /**
  * Queries the dom element multiple times over an interval (warning: should not be used commonly)
  * @param selector string: DOM Selector: id, class etc.

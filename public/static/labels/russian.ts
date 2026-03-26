@@ -1515,6 +1515,7 @@ export const RU = {
 	},
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Что говорят наши гости',
+		GLOBAL_SECTION_HEADING: 'Миллионы людей путешествуют с нами',
 		SORTING: {
 			MOST_RELEVANT: 'Самые актуальные',
 			MOST_RECENT: 'Самые новые',

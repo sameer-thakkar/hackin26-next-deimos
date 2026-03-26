@@ -12,13 +12,13 @@ export const reviewSectionHeaderStyles = sva({
 			paddingStart: 'space.16',
 		},
 		text: {
-			color: 'semantic.text.white',
+			color: 'semantic.text.grey.2',
 			textStyle: 'heading.regular',
 			paddingRight: 'space.80',
 		},
 		icon: {
 			position: 'absolute',
-			end: '[10px]',
+			end: 'space.16',
 		},
 	},
 });

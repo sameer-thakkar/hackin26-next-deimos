@@ -6,7 +6,6 @@ import * as store from 'store';
 import { renderWithEnv } from 'Tests/helper';
 
 import * as dateUtils from 'Utils/dateUtils';
-import * as genUtils from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 
 import {
@@ -18,11 +17,7 @@ import HomePageMobile from './homePage';
 
 jest.mock('lottie-web');
 jest.mock('Components/common/lazyComponent');
-jest.mock('Utils/gen', () => ({
-	__esModule: true,
-	...jest.requireActual('Utils/gen'),
-	generateRandomArray: jest.fn(),
-}));
+jest.mock('Components/common/GlobalReviewSection');
 
 jest.mock('Utils/platformUtils', () => ({
 	__esModule: true,
@@ -46,9 +41,6 @@ beforeEach(() => {
 	jest.spyOn(PlatformUtils, 'isDesktop').mockImplementation(() => false);
 
 	(store as any).get.mockReturnValue(recentlyViewedEntities);
-	(genUtils.generateRandomArray as jest.Mock).mockImplementation(range => {
-		return Array.from({ length: range }, (_, i) => i);
-	});
 	(dateUtils.checkLastVisitedInDays as jest.Mock).mockReturnValue(true);
 });
 

@@ -56,6 +56,25 @@ Object.defineProperty(window, 'CSS', {
 	writable: true,
 });
 
+// Mock window.location for jsdom environment
+Object.defineProperty(window, 'location', {
+	value: {
+		href: 'http://localhost/',
+		origin: 'http://localhost',
+		protocol: 'http:',
+		host: 'localhost',
+		hostname: 'localhost',
+		port: '',
+		pathname: '/',
+		search: '',
+		hash: '',
+		assign: jest.fn(),
+		replace: jest.fn(),
+		reload: jest.fn(),
+	},
+	writable: true,
+});
+
 window.matchMedia =
 	window.matchMedia ||
 	function () {

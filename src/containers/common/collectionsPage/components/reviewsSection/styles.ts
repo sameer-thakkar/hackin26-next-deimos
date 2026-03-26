@@ -1,7 +1,7 @@
 import { sva } from '@headout/pixie/css';
 
 export const collectionReviewsSectionRecipe = sva({
-	slots: ['root', 'headingContainer', 'heading'],
+	slots: ['root', 'headingContainer', 'heading', 'skeletonCarousel'],
 	base: {
 		root: {
 			display: 'flex',
@@ -39,6 +39,27 @@ export const collectionReviewsSectionRecipe = sva({
 
 			_mobile: {
 				textStyle: 'heading.regular',
+			},
+		},
+		skeletonCarousel: {
+			display: 'flex',
+			flexDirection: 'row',
+			overflowX: 'auto',
+			'&::-webkit-scrollbar': {
+				display: 'none',
+			},
+			'& > *': {
+				flexShrink: 0,
+			},
+
+			_mobile: {
+				gap: 'space.24',
+				width: 'calc(100% + 2rem)',
+				marginLeft: '[-1rem]',
+				paddingRight: 'space.16',
+				'& > *:first-child': {
+					marginLeft: 'space.16',
+				},
 			},
 		},
 	},

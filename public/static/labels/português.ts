@@ -2228,6 +2228,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'O que nossos clientes dizem',
+		GLOBAL_SECTION_HEADING: 'Milhões de pessoas adoram viajar com a gente',
 		SORTING: {
 			MOST_RELEVANT: 'Mais relevante',
 			MOST_RECENT: 'Mais recente',

@@ -1472,6 +1472,8 @@ export const KO = {
 		HEADING_BOOSTER_TEXT: '3,500만 명 이상이 사랑한 앱',
 		SECTION_HEADING:
 			'수백만 명의 사람들이 우리와 함께 외출하는 것을 좋아합니다',
+		GLOBAL_SECTION_HEADING:
+			'수백만 명의 사람들이 우리와 함께 외출하는 것을 좋아합니다',
 		SORTING: {
 			MOST_RELEVANT: 'Most Relevant',
 			MOST_RECENT: '가장 최근',

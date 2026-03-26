@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Text } from '@headout/eevee';
 
-import HeartEnvelope from 'Assets/svg/heartEnvelope';
+import HeartBlimp from 'Assets/svg/HeartBlimp';
 
 import { strings } from 'Constants/strings';
 
@@ -15,7 +15,7 @@ export const ReviewSectionHeader: React.FC = () => {
 			<Text as='h2' className={styles.text}>
 				{strings.REVIEWS_SECTION.SECTION_HEADING}
 			</Text>
-			<HeartEnvelope className={styles.icon} aria-hidden />
+			<HeartBlimp className={styles.icon} aria-hidden />
 		</div>
 	);
 };

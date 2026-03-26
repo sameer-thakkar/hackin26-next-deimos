@@ -1860,6 +1860,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Les derniers avis',
+		GLOBAL_SECTION_HEADING:
+			'Des millions de personnes adorent partir avec nous',
 		SORTING: {
 			MOST_RELEVANT: 'Le plus pertinent',
 			MOST_RECENT: 'Le plus récent',

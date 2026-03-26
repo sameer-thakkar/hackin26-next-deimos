@@ -2144,6 +2144,7 @@ export const DE = {
 
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Das sagen unsere Gäste',
+		GLOBAL_SECTION_HEADING: 'Unsere Gäste lieben Headout',
 		SORTING: {
 			MOST_RELEVANT: 'Relevanteste',
 			MOST_RECENT: 'Neueste',

@@ -1464,6 +1464,8 @@ export const JA = {
 		HEADING_BOOSTER_TEXT: '3500万人以上に愛されている',
 		SECTION_HEADING:
 			'何百万人もの人々が私たちと一緒に出かけることを望んでいる',
+		GLOBAL_SECTION_HEADING:
+			'何百万人もの人々が私たちと一緒に出かけることを望んでいる',
 		SORTING: {
 			MOST_RELEVANT: '最も関連性が高い',
 			MOST_RECENT: '最近',

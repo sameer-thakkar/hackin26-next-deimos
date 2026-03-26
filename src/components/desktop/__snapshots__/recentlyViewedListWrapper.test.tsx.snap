@@ -503,7 +503,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
           aria-keyshortcuts="ArrowLeft, ArrowRight"
           aria-label="Continue booking carousel. Use left and right arrow keys to navigate through experiences."
           aria-roledescription="carousel"
-          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+          data-swiper-slides-wrapper="true"
           id=":r0:"
           role="region"
           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -544,7 +545,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Combo: Royal Palace of Madrid Skip-the-Line Tickets + Torres Bermejas Flamenco Show Tickets media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":r2:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -662,6 +664,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.2
                             </span>
@@ -765,7 +768,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Vatican Museums & Sistine Chapel Tickets media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":r4:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -853,6 +857,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.3
                             </span>
@@ -944,7 +949,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Classic Whale-Watching Helicopter Tour from Kaikoura media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":r6:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -1118,7 +1124,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Luxury Daytime or Sunset Santorini Catamaran Cruise with Meal & Open Bar media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":r8:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -1236,6 +1243,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.8
                             </span>
@@ -1347,7 +1355,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Full-Day Tour of Naples and Pompeii with Optional Guide media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":ra:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -1521,7 +1530,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="By Speedboat: PhiPhi, Khai Island, Pi Leh Lagoon & Viking Cave Tour with Park Fees media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":rc:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -1639,6 +1649,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.3
                             </span>
@@ -1742,7 +1753,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Moulin Rouge Show with Dinner & Optional Return Transfer media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":re:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -1860,6 +1872,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.5
                             </span>
@@ -1945,7 +1958,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Montserrat Experience Tickets with Audio Guide media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":rg:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -2063,6 +2077,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.2
                             </span>
@@ -2148,7 +2163,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Back to the Future media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":ri:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -2266,6 +2282,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.7
                             </span>
@@ -2351,7 +2368,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="2-Park Hopper: Singapore Zoo + River Wonders Tickets media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":rk:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -2469,6 +2487,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               3.0
                             </span>
@@ -2580,7 +2599,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Burj Khalifa At the Top Tickets: Level 124 & 125 media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":rm:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -2698,6 +2718,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.2
                             </span>
@@ -2789,7 +2810,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Tickets to Burj Khalifa At the Top: Level 124 & 125 with Meal at Rooftop at The Burj Club media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":ro:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -2957,7 +2979,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Rome in a Day: Vatican Museums & Colosseum Guided Tour media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":rq:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -3075,6 +3098,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.4
                             </span>
@@ -3160,7 +3184,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Mont-Saint-Michel Abbey Immersive Night Show Tickets media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":rs:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -3327,7 +3352,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="Tickets to Burj Khalifa At the Top: Level 124 & 125 with Exclusive Offers media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":ru:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -3445,6 +3471,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.2
                             </span>
@@ -3556,7 +3583,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                           aria-keyshortcuts="ArrowLeft, ArrowRight"
                           aria-label="London Eye Admission Tickets media"
                           aria-roledescription="carousel"
-                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
+                          data-swiper-slides-wrapper="true"
                           id=":r10:"
                           role="region"
                           style="width: calc(100% + 0rem); transform: translateX(-0rem);"
@@ -3674,6 +3702,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             <span
                               aria-hidden="true"
                               class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
                             >
                               4.4
                             </span>

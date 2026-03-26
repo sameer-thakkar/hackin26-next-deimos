@@ -7,6 +7,7 @@ import { getIconName } from '@headout/onix/web/utils/index';
 
 import type { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
 import {
+	categorySwiperWrapperOverride,
 	catTextStyles,
 	HorizontalTabSection,
 	StyledSubCategoryLinkCTA,
@@ -207,6 +208,7 @@ const CategoriesAndSubCategories = forwardRef<
 						role='tablist'
 						ariaRoleDescription=''
 						ariaLabel='Browse themes'
+						wrapperOverrideStyles={categorySwiperWrapperOverride}
 					>
 						{getCategoryTabs()}
 					</Swiper>

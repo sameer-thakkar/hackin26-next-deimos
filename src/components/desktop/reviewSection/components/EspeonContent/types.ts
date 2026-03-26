@@ -28,7 +28,7 @@ export type TReviewContentProps = {
 	initialMediaFilter?: boolean;
 	initialReviewSortType?: EReviewSortType | null;
 	initialReviewRatingFilter?: EReviewRatingFilter | null;
-	portalContainer?: HTMLDivElement | null;
+	shouldAutoFetchOnOpen?: boolean;
 };
 
 export interface IUseEspeonReviewsProps {
@@ -65,6 +65,7 @@ export interface IUseEspeonReviewsProps {
 	collapsed?: boolean;
 	onShowAllClick?: () => void;
 	modalRef?: React.RefObject<any>;
+	shouldAutoFetchOnOpen?: boolean;
 
 	// Platform specific
 	isMobile?: boolean;

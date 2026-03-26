@@ -39,6 +39,7 @@ export const useEspeonReviews = ({
 	modalRef,
 	isMobile = false,
 	reduxState = {},
+	shouldAutoFetchOnOpen = false,
 }: IUseEspeonReviewsProps) => {
 	const { reviewsDetails } = product ?? {};
 	const { ratingsCount, ratingsSplit, averageRating } = reviewsDetails ?? {};
@@ -166,8 +167,9 @@ export const useEspeonReviews = ({
 				collapsed,
 				onShowAllClick,
 				modalRef,
+				shouldAutoFetchOnOpen,
 			}),
-		[showPopup, collapsed, onShowAllClick, modalRef],
+		[showPopup, collapsed, onShowAllClick, modalRef, shouldAutoFetchOnOpen],
 	);
 
 	// Return all the computed values and configuration

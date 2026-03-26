@@ -1498,6 +1498,8 @@ export const DA = {
 	},
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Det siger vores gæster',
+		GLOBAL_SECTION_HEADING:
+			'Millioner af mennesker benytter Headout, når de skal ud og opleve verden',
 		SORTING: {
 			MOST_RELEVANT: 'Mest relevant',
 			MOST_RECENT: 'Seneste',

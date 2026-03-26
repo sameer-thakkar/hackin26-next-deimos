@@ -28,6 +28,7 @@ const EspeonMobileReviewSection: React.FC<IEspeonMobileReviewSectionProps> = ({
 	onMediaFilterChange,
 	reduxState,
 	paginationStep = 10,
+	shouldAutoFetchOnOpen = false,
 }) => {
 	const { id, reviewsDetails } = product || {};
 	const { displayConfig } = reviewsDetails || {};
@@ -75,6 +76,7 @@ const EspeonMobileReviewSection: React.FC<IEspeonMobileReviewSectionProps> = ({
 		onShowAllClick: onShowMoreClick,
 		isMobile: true,
 		reduxState,
+		shouldAutoFetchOnOpen,
 	});
 
 	const labels: TReviewsSectionLabels = useMemo(

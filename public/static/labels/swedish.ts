@@ -1494,6 +1494,7 @@ export const SV = {
 	},
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Det här säger våra gäster',
+		GLOBAL_SECTION_HEADING: 'Miljontals älskar att resa med oss',
 		SORTING: {
 			MOST_RELEVANT: 'Mest relevant',
 			MOST_RECENT: 'Senaste',

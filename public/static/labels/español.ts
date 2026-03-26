@@ -2220,6 +2220,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'La opinión de nuestros viajeros',
+		GLOBAL_SECTION_HEADING:
+			'A millones de personas les encanta viajar con nosotros',
 		SORTING: {
 			MOST_RELEVANT: 'Más relevante',
 			MOST_RECENT: 'Más reciente',

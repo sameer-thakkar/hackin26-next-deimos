@@ -2220,6 +2220,7 @@ export const IT = {
 
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Cosa dicono i nostri ospiti',
+		GLOBAL_SECTION_HEADING: 'I nostri ospiti amano Headout',
 		SORTING: {
 			MOST_RELEVANT: 'Più rilevanti',
 			MOST_RECENT: 'Più recenti',

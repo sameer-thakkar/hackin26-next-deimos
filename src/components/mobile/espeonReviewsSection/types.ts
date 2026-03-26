@@ -30,4 +30,5 @@ export interface IEspeonMobileReviewSectionProps {
 	onReviewSortChange?: (sort: EReviewSortType | null) => void;
 	onMediaFilterChange?: (hasMediaFilter: boolean) => void;
 	reduxState?: any;
+	shouldAutoFetchOnOpen?: boolean;
 }

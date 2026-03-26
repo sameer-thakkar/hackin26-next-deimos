@@ -648,6 +648,7 @@ class ProductPageElements extends ProductPageBase {
 		mediaFilter: false,
 		showInitialReviewProps: true,
 		hasScrolled: false,
+		shouldAutoFetch: false,
 	};
 
 	componentDidMount() {
@@ -710,6 +711,7 @@ class ProductPageElements extends ProductPageBase {
 				this.setState({
 					overlayVisible: false,
 					showInitialReviewProps: true,
+					shouldAutoFetch: false, // Reset when overlay closes
 				});
 			}
 		}
@@ -995,6 +997,7 @@ class ProductPageElements extends ProductPageBase {
 					product={product}
 					currentLanguage={this.props.lang}
 					paginationStep={REVIEWS_PAGINATION_LIMIT}
+					shouldAutoFetchOnOpen={this.state.shouldAutoFetch}
 				/>
 			</ReviewOverlayWrapper>
 		);
@@ -1269,6 +1272,15 @@ class ProductPageElements extends ProductPageBase {
 	showRatingReviewOverlay = () => {
 		this.setState({
 			showInitialReviewProps: false,
+			shouldAutoFetch: false, // Not from "show more reviews" CTA
+		});
+		this.showOverlay('reviews');
+	};
+
+	// Handler for when "show more reviews" CTA is clicked in VerticalReviewsSection
+	handleShowMoreClickFromVerticalReviews = () => {
+		this.setState({
+			shouldAutoFetch: true,
 		});
 		this.showOverlay('reviews');
 	};
@@ -1818,8 +1830,9 @@ class ProductPageElements extends ProductPageBase {
 									isAccordionPanelOpen
 								>
 									<ReviewSection
-										onShowMoreClick={() =>
-											this.showOverlay('reviews')
+										onShowMoreClick={
+											this
+												.handleShowMoreClickFromVerticalReviews
 										}
 										userReviews={topUserReviews}
 										averageRating={averageRating}

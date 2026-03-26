@@ -1515,6 +1515,7 @@ export const RO = {
 	},
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Ce spun oaspeții noștri',
+		GLOBAL_SECTION_HEADING: 'Milioane de oameni iubesc să ne aleaga',
 		SORTING: {
 			MOST_RELEVANT: 'Cel mai relevant',
 			MOST_RECENT: 'Cel mai recent',

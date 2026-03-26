@@ -1516,6 +1516,7 @@ export const PL = {
 	},
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Co mówią nasi klienci',
+		GLOBAL_SECTION_HEADING: 'Miliony ludzi uwielbiają podróże z nami',
 		SORTING: {
 			MOST_RELEVANT: 'Najistotniejsze',
 			MOST_RECENT: 'Ostatnie',

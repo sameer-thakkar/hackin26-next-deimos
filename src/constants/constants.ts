@@ -2932,6 +2932,10 @@ export const FALLBACK_GUEST_COUNT = 45;
 
 export const DEFAULT_LANG = 'en';
 
+export const GLOBAL_REVIEWS_KEY = 'global-reviews';
+export const GLOBAL_REVIEWS_FETCH_COUNT = 10;
+export const GLOBAL_REVIEWS_SKELETON_COUNT = 10;
+
 // Product Page Overlay Sections
 export const REVIEW_SECTION_HASH = 'showReviews';
 export const LOCATION_MAP_SECTION_HASH = 'showLocationMap';

@@ -28,7 +28,7 @@ const EspeonContent: React.FC<TReviewContentProps> = ({
 	initialMediaFilter,
 	initialReviewSortType,
 	initialReviewRatingFilter,
-	portalContainer,
+	shouldAutoFetchOnOpen,
 }) => {
 	const { reviewsDetails } = product || {};
 	const { displayConfig } = reviewsDetails || {};
@@ -77,6 +77,7 @@ const EspeonContent: React.FC<TReviewContentProps> = ({
 		modalRef,
 		isMobile: false,
 		reduxState: {},
+		shouldAutoFetchOnOpen,
 	});
 
 	const labels: TReviewsSectionLabels = useMemo(() => getLabels(strings), []);
@@ -107,7 +108,6 @@ const EspeonContent: React.FC<TReviewContentProps> = ({
 			initialRatingFilter={initialRatingFilter}
 			initialShowOnlyReviewsWithMedia={initialShowOnlyReviewsWithMedia}
 			modalConfig={modalConfig}
-			portalContainer={portalContainer}
 			data-testid='espeon-reviews-content'
 		/>
 	);

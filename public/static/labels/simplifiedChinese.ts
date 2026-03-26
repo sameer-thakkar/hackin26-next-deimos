@@ -1411,6 +1411,7 @@ export const ZH_HANS = {
 		HEADING: '来自满意的客户',
 		HEADING_BOOSTER_TEXT: '受到 3500 多万人的喜爱',
 		SECTION_HEADING: '数百万人喜欢和我们一起出游',
+		GLOBAL_SECTION_HEADING: '数百万人喜欢和我们一起出游',
 		SORTING: {
 			MOST_RELEVANT: '最相关',
 			MOST_RECENT: '最近',

@@ -8,7 +8,6 @@ import * as store from 'store';
 import { renderWithEnv } from 'Tests/helper';
 
 import * as dateUtils from 'Utils/dateUtils';
-import * as genUtils from 'Utils/gen';
 
 import {
 	initialStateHomePage,
@@ -21,11 +20,7 @@ expect.extend(toHaveNoViolations);
 
 jest.mock('lottie-web');
 jest.mock('Components/common/lazyComponent');
-jest.mock('utils/gen', () => ({
-	__esModule: true,
-	...jest.requireActual('utils/gen'),
-	generateRandomArray: jest.fn(),
-}));
+jest.mock('Components/common/GlobalReviewSection');
 
 jest.mock('utils/dateUtils', () => ({
 	__esModule: true,
@@ -41,9 +36,6 @@ beforeEach(() => {
 	jest.restoreAllMocks();
 
 	(store as any).get.mockReturnValue(recentlyViewedEntities);
-	(genUtils.generateRandomArray as jest.Mock).mockImplementation(range => {
-		return Array.from({ length: range }, (_, i) => i);
-	});
 	(dateUtils.checkLastVisitedInDays as jest.Mock).mockReturnValue(true);
 });
 

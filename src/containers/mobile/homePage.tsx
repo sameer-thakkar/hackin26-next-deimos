@@ -49,7 +49,7 @@ import RecentlyViewedProductList from './recentlyViewedListWrapper';
 const ReviewsSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "reviews-section" */ 'Components/mobile/globalReviewSection'
+			/* webpackChunkName: "reviews-section" */ 'Components/common/GlobalReviewSection'
 		),
 );
 
@@ -225,14 +225,13 @@ class HomePage extends React.Component<HomePageProps> {
 					/>
 					<SpaceBlock space={3} />
 				</Conditional>
-				<Conditional if={!lang || lang === DEFAULT_LANG}>
-					<ReviewsSection
-						onScrollIntoView={trackSectionViews(
-							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-							HOME_PAGE.REVIEWS,
-						)}
-					/>
-				</Conditional>
+				<ReviewsSection
+					isMobile
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.REVIEWS,
+					)}
+				/>
 				<PartnersSection
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,

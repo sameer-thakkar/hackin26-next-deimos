@@ -129,10 +129,6 @@ export const MobileSubCategoryCarouselContainer = styled.div<{
 		display: none;
 	}
 
-	.custom-swiper-slides-wrapper {
-		padding-right: 1rem;
-	}
-
 	${({ $variant }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
 		styledCss`
@@ -257,6 +253,7 @@ export const LinkContainer = styled.li<{
 `;
 
 export const mobileSubCategorySlidesWrapperOverrideStyles = css.raw({
+	paddingRight: 'space.24',
 	'& > div:first-child': {
 		paddingLeft: 'space.16',
 	},

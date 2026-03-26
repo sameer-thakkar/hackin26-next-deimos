@@ -9,7 +9,13 @@ export type TReviewListActions = {
 	addReviewList: (key: string, reviews: TReview[]) => void;
 };
 
-export type TReviewListSlice = TReviewListState & TReviewListActions;
+export type TReviewListLoaders = {
+	loadGlobalReviews: (language: string, limit?: number) => Promise<void>;
+};
+
+export type TReviewListSlice = TReviewListState &
+	TReviewListActions &
+	TReviewListLoaders;
 
 export type TReviewList = {
 	[key: string]: string[];

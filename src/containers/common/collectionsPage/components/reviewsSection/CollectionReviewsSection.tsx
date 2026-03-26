@@ -1,10 +1,12 @@
 import { useMemo } from 'react';
 
 import { Box, Text } from '@headout/eevee';
-import { ReviewsSection as EspeonReviewsSection } from '@headout/espeon/components/ReviewsSection';
+import {
+	ReviewCardSkeleton,
+	ReviewsSection as EspeonReviewsSection,
+} from '@headout/espeon/components/ReviewsSection';
 import { cx } from '@headout/pixie/css';
 
-import { ReviewsSectionSkeletonWrapper } from 'Containers/common/collectionsPage/components/reviewsSection/components/ReviewsSectionSkeletonWrapper';
 import { useCollectionReviews } from 'Containers/common/collectionsPage/hooks/useCollectionReviews';
 
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
@@ -92,7 +94,42 @@ export const CollectionReviewsSection = ({
 		[lang],
 	);
 
-	if (loading) return <ReviewsSectionSkeletonWrapper isMobile={isMobile} />;
+	const sectionTitle = useMemo(
+		() => (
+			<Box
+				className={cx(
+					styles.headingContainer,
+					'core-section-header-container',
+				)}
+			>
+				<Text as='h3' className={styles.heading}>
+					{strings.REVIEWS_SECTION.SECTION_HEADING}
+				</Text>
+				<HeartBlimp />
+			</Box>
+		),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[isMobile],
+	);
+
+	if (loading) {
+		return (
+			<TrackScrollIntoView callback={trackReviewsView}>
+				<Box as='section' className={styles.root}>
+					{sectionTitle}
+					<Box className={styles.skeletonCarousel}>
+						{Array.from({ length: 10 }).map((_, index) => (
+							<ReviewCardSkeleton
+								key={index}
+								variant='default'
+								isMobile={isMobile}
+							/>
+						))}
+					</Box>
+				</Box>
+			</TrackScrollIntoView>
+		);
+	}
 
 	if (error) return null;
 
@@ -104,19 +141,7 @@ export const CollectionReviewsSection = ({
 					shouldFocusProductCardOnCTAClick
 					isMobile={isMobile}
 					showTrustPilotBadge={false}
-					sectionTitle={
-						<Box
-							className={cx(
-								styles.headingContainer,
-								'core-section-header-container',
-							)}
-						>
-							<Text as='h3' className={styles.heading}>
-								{strings.REVIEWS_SECTION.SECTION_HEADING}
-							</Text>
-							<HeartBlimp />
-						</Box>
-					}
+					sectionTitle={sectionTitle}
 					lang={lang}
 					strings={memoizedStrings}
 					zIndexForImageGallery={100002} // to keep above header

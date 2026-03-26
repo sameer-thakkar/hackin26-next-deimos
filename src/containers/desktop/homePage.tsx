@@ -47,8 +47,11 @@ import { strings } from 'Constants/strings';
 const ReviewsSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'GlobalReviewSection' */ 'Components/desktop/globalReviewSection'
+			/* webpackChunkName: 'GlobalReviewSection' */ 'Components/common/GlobalReviewSection'
 		),
+	{
+		ssr: false,
+	},
 );
 
 const PartnersSection = dynamic(
@@ -203,14 +206,12 @@ const HomePage = ({
 				/>
 				<SpaceBlock space={5} />
 			</Conditional>
-			<Conditional if={!lang || lang === DEFAULT_LANG}>
-				<ReviewsSection
-					onScrollIntoView={trackSectionViews(
-						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-						HOME_PAGE.REVIEWS,
-					)}
-				/>
-			</Conditional>
+			<ReviewsSection
+				onScrollIntoView={trackSectionViews(
+					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+					HOME_PAGE.REVIEWS,
+				)}
+			/>
 			<PartnersSection
 				onScrollIntoView={trackSectionViews(
 					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,

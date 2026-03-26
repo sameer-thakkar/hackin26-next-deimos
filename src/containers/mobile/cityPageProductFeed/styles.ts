@@ -43,6 +43,13 @@ export const filterContainerStyles = css({
 export const reviewSectionOverrideStyles = {
 	mWebCarousel: css.raw({
 		paddingBottom: 'space.12',
+		paddingLeft: 'space.16',
+		gap: 'space.16',
+		_after: {
+			content: '""',
+			flexShrink: 0,
+			width: 'space.16',
+		},
 	}),
 };
 

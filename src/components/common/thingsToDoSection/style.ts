@@ -85,7 +85,7 @@ export const thingsToDoSectionStylesRecipe = sva({
 			'16px': {
 				root: {
 					'@media (max-width: 768px)': {
-						'& .custom-swiper-slides-wrapper': {
+						'& [data-swiper-slides-wrapper]': {
 							paddingLeft: 'space.16 !important',
 						},
 					},
@@ -105,7 +105,7 @@ export const thingsToDoSectionStylesRecipe = sva({
 			'24px': {
 				root: {
 					'@media (max-width: 768px)': {
-						'& .custom-swiper-slides-wrapper': {
+						'& [data-swiper-slides-wrapper]': {
 							paddingLeft: 'space.24 !important',
 						},
 					},

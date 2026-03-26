@@ -10,6 +10,7 @@ export type TReviewSectionProps = {
 	persona?: number;
 	categoryId?: number;
 	subCategoryId?: number;
+	loading?: boolean;
 	overrideStyles?: {
 		[key in keyof ReturnType<
 			typeof reviewSectionStylesRecipe

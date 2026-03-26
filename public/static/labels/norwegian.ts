@@ -1489,6 +1489,7 @@ export const NO = {
 	},
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Dette sier gjestene våre',
+		GLOBAL_SECTION_HEADING: 'Millioner av mennesker elsker å reise med oss',
 		SORTING: {
 			MOST_RELEVANT: 'Mest relevant',
 			MOST_RECENT: 'Nyest',

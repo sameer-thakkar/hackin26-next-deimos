@@ -94,13 +94,6 @@ export const HorizontalTabSection = styled.div`
 	@media (max-width: 768px) {
 		margin-top: 1.5rem;
 	}
-
-	.custom-swiper-slides-wrapper {
-		@media (max-width: 768px) {
-			padding-left: 1rem;
-			scroll-padding-left: 1rem;
-		}
-	}
 `;
 
 const TabSectionMobile = styled.ul`
@@ -294,6 +287,13 @@ export const StyledSubCategoryLinkCTA = styled.div`
 		}
 	}
 `;
+
+export const categorySwiperWrapperOverride = pixieCss.raw({
+	_mobile: {
+		paddingLeft: 'space.16',
+		scrollPaddingLeft: 'space.16',
+	},
+});
 
 export const catTextStyles = pixieCss({
 	'& span': {

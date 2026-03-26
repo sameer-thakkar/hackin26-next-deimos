@@ -1500,6 +1500,7 @@ export const TR = {
 	},
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Konuklarımızın görüşleri',
+		GLOBAL_SECTION_HEADING: 'Milyonlarca kişi bizimle yola çıkmayı seviyor',
 		SORTING: {
 			MOST_RELEVANT: 'En alakalı',
 			MOST_RECENT: 'En güncel',

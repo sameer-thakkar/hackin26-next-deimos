@@ -300,11 +300,13 @@ export const createModalConfig = ({
 	collapsed,
 	onShowAllClick,
 	modalRef,
+	shouldAutoFetchOnOpen,
 }: {
 	showPopup?: boolean;
 	collapsed?: boolean;
 	onShowAllClick?: () => void;
 	modalRef?: React.RefObject<any>;
+	shouldAutoFetchOnOpen?: boolean;
 }): TVerticalReviewsSectionProps['modalConfig'] => {
 	if (!showPopup) return null;
 
@@ -314,6 +316,7 @@ export const createModalConfig = ({
 			onShowAllClick?.();
 			modalRef?.current?.open?.();
 		},
+		shouldAutoFetchOnOpen,
 	};
 };
 

@@ -47,14 +47,8 @@ const ReviewSection = ({
 	const { reviewsDetails } = product;
 	const { ratingsCount, ratingsSplit } = reviewsDetails;
 
-	const [modalContentElement, setModalContentElement] =
-		useState<HTMLDivElement | null>(null);
-
-	const modalContentRef = useCallback((node: HTMLDivElement | null) => {
-		setModalContentElement(node);
-	}, []);
-
 	const [modalOpen, setModalOpen] = useState(false);
+	const [shouldAutoFetch, setShouldAutoFetch] = useState(false);
 
 	useEffect(() => {
 		if (onlyShowPopup || isPopupOpen) {
@@ -91,6 +85,12 @@ const ReviewSection = ({
 			);
 		});
 
+	// Wrap onShowAllClick to track when modal is opened via "show more reviews" CTA
+	const handleShowAllClick = useCallback(() => {
+		setShouldAutoFetch(true);
+		onShowAllClick?.();
+	}, [onShowAllClick]);
+
 	if (!product) {
 		return null;
 	}
@@ -106,7 +106,7 @@ const ReviewSection = ({
 		reviewCountries,
 		lang: lang!,
 		showPopup,
-		onShowAllClick,
+		onShowAllClick: handleShowAllClick,
 	};
 
 	const handleReviewFilterChange = (filter: EReviewRatingFilter | null) => {
@@ -148,8 +148,11 @@ const ReviewSection = ({
 
 	const handleModalOpenChange = (open: boolean) => {
 		setModalOpen(open);
-		if (!open && handleModalClose) {
-			handleModalClose();
+		if (!open) {
+			setShouldAutoFetch(false);
+			if (handleModalClose) {
+				handleModalClose();
+			}
 		}
 	};
 
@@ -197,10 +200,7 @@ const ReviewSection = ({
 							</div>
 
 							{/* Scrollable Content */}
-							<div
-								className={styles.content}
-								ref={modalContentRef}
-							>
+							<div className={styles.content}>
 								<EspeonContent
 									collapsed={false}
 									{...commonReviewContentProps}
@@ -215,7 +215,7 @@ const ReviewSection = ({
 											? 'filtered-modal'
 											: 'default-modal'
 									}
-									portalContainer={modalContentElement}
+									shouldAutoFetchOnOpen={shouldAutoFetch}
 								/>
 							</div>
 						</Modal.Content>
@@ -232,6 +232,7 @@ const ReviewSection = ({
 					onMediaFilterChange={handleMediaFilterChange}
 					onReviewsUpdate={handleReviewsUpdate}
 					{...initialFilters}
+					shouldAutoFetchOnOpen={false}
 				/>
 			</Conditional>
 		</>

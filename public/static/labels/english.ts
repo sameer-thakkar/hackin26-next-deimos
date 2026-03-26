@@ -1811,6 +1811,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		HEADING: 'From the happy customers',
 		HEADING_BOOSTER_TEXT: 'Loved by 35 million+',
 		SECTION_HEADING: 'What our guests say',
+		GLOBAL_SECTION_HEADING: 'Millions love heading out with us',
 		SORTING: {
 			MOST_RELEVANT: 'Most relevant',
 			MOST_RECENT: 'Most recent',

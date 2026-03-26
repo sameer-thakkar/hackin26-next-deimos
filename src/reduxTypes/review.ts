@@ -16,6 +16,11 @@ export type TTourGroupInfo = {
 	urlText: string;
 };
 
+export type TPersonaLabel = {
+	reviewPersonaLabel: 'COUPLE' | 'GROUP' | 'SOLO' | 'FAMILY' | string | null;
+	localisedLabel: string | null;
+};
+
 export type TReview = {
 	id: number;
 	tourId?: number;
@@ -36,6 +41,7 @@ export type TReview = {
 	sourceLanguage?: string | null;
 	currentLanguage?: string;
 	tourGroup?: TTourGroupInfo;
+	personaLabel?: TPersonaLabel | null;
 };
 
 type TReducedReviewWithMedia = {
@@ -74,6 +80,7 @@ export interface TReviewMediasResponse {
 		sourceLanguage: string;
 		nonCustomerCountryName: any;
 		source: 'CUSTOMER' | 'TOURLANDISH' | 'PARTNER';
+		personaLabel?: TPersonaLabel | null;
 	}>;
 	nextUrl: string;
 	prevUrl: string;

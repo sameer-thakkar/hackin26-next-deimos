@@ -1734,6 +1734,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	REVIEWS_SECTION: {
 		SECTION_HEADING: 'Wat onze gasten zeggen',
+		GLOBAL_SECTION_HEADING: 'Miljoenen zijn dol op Headout',
 		SORTING: {
 			MOST_RELEVANT: 'Meest relevant',
 			MOST_RECENT: 'Meest recent',

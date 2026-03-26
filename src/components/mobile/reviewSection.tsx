@@ -51,6 +51,7 @@ type Props = {
 	onReviewSortChange?: (sort: EReviewSortType | null) => void;
 	onMediaFilterChange?: (hasMediaFilter: boolean) => void;
 	reduxState?: any;
+	shouldAutoFetchOnOpen?: boolean;
 };
 
 type State = {
@@ -311,6 +312,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			hideUserMedia,
 			isInModal,
 			userReviews,
+			shouldAutoFetchOnOpen,
 		} = this.props;
 
 		return (
@@ -341,6 +343,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 				onReviewSortChange={this.props.onReviewSortChange}
 				onMediaFilterChange={this.props.onMediaFilterChange}
 				reduxState={this.props.reduxState}
+				shouldAutoFetchOnOpen={shouldAutoFetchOnOpen}
 			/>
 		);
 	}
