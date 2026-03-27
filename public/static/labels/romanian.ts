@@ -1017,9 +1017,10 @@ export const RO = {
 		HEADER: {
 			EXPERIENCE_ONLY_THE_BEST: 'Experimentați ce este mai bun din {0}',
 			OUT_OF: '#{0} din {1} în {2}',
+			TOP_RANKING: 'Cele mai bune lucruri de făcut în {0}',
 			DESCRIPTION:
 				'Am făcut noi munca grea – găsiți doar cele mai bune experiențe {0} dintre sute de opțiuni, pentru ca dvs. să alegeți cu ușurință.',
-			RATINGS_LABEL: 'Peste {0} de călători adoră acest lucru',
+			RATINGS_LABEL: 'Peste {0} călători din întreaga lume apreciază',
 			RATINGS_DESCRIPTION: 'Citiți recenziile noastre recente',
 			AUTHORISED_LABEL:
 				'Headout este un partener autorizat și de încredere al acestui loc.',

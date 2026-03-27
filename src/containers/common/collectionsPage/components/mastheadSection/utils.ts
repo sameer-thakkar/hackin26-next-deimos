@@ -1,6 +1,6 @@
 import type { TBannerBadgeConfig } from '@headout/espeon/components/Masthead';
 import { EBannerBadgeType } from '@headout/espeon/components/Masthead';
-import { formatRatingsCount } from '@headout/espeon/utils/number';
+import { getLocalizedBannerRatingsCount } from '@headout/espeon/utils/number';
 
 import { strings } from 'Constants/strings';
 
@@ -29,10 +29,11 @@ const shouldShowRatingBadge = (ratingsInfo?: {
 export const getBannerBadges = ({
 	ratingsInfo,
 	isPartner,
+	lang,
 }: TGetBannerBadgesParams): TBannerBadgeConfig[] => {
 	const badges = [];
 	const formattedRatingCount = ratingsInfo
-		? formatRatingsCount(ratingsInfo.ratingsCount)
+		? getLocalizedBannerRatingsCount(ratingsInfo.ratingsCount, lang)
 		: '';
 	const ratingsText = strings.formatString(
 		strings.COLLECTIONS_PAGE.HEADER.RATINGS_LABEL,
@@ -125,5 +126,8 @@ export const getRankingText = (
 				collectionRanking.totalCount,
 				cityDisplayName,
 		  )
-		: strings.formatString(strings.TOP_ATTRACTION.CITY, cityDisplayName);
+		: strings.formatString(
+				strings.COLLECTIONS_PAGE.HEADER.TOP_RANKING,
+				cityDisplayName,
+		  );
 };

@@ -1005,13 +1005,14 @@ export const DA = {
 		},
 		HEADER: {
 			EXPERIENCE_ONLY_THE_BEST: 'Oplev det bedste af {0}',
-			OUT_OF: '#{0} ud af {1} i {2}',
+			OUT_OF: 'Nr. {0} ud af {1} i {2}',
+			TOP_RANKING: 'De mest populære ting at lave i {0}',
 			DESCRIPTION:
 				'Vi har gjort det hårde arbejde. Find de bedste {0} oplevelser blandt flere hundrede, så du nemt kan vælge.',
-			RATINGS_LABEL: '{0}+ rejsende er vilde med dette',
+			RATINGS_LABEL: 'Over {0} rejsende fra hele verden er vilde med det',
 			RATINGS_DESCRIPTION: 'Læs vores seneste anmeldelser',
 			AUTHORISED_LABEL:
-				'Headout er dette steds autoriserede og betroede partner.',
+				'Headout er autoriseret og betroet partner for dette sted.',
 			OVERVIEW_LABEL: 'Guide til besøgende',
 			OVERVIEW_DESCRIPTION: 'Must-see highlights & vigtig info',
 		},

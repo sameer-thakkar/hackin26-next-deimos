@@ -1234,6 +1234,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		HEADER: {
 			EXPERIENCE_ONLY_THE_BEST: 'Experience only the best of {0}',
 			OUT_OF: '#{0} out of {1} in {2}',
+			TOP_RANKING: 'Top things to do in {0}',
 			DESCRIPTION:
 				'We’ve done the hard work - Find only the best {0} experiences from hundreds of them so you can choose easily.',
 			RATINGS_LABEL: '{0}+ travellers from around the world love this',

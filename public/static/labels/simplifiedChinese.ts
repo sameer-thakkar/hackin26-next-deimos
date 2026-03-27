@@ -967,6 +967,7 @@ export const ZH_HANS = {
 				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_LABEL: '游客指南',
 			OVERVIEW_DESCRIPTION: '必看亮点& 关键信息',
+			TOP_RANKING: '最值得去的地方 {0}',
 		},
 	},
 	TOP_ATTRACTION: {

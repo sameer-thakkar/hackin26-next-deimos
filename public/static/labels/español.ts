@@ -1623,11 +1623,12 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		},
 
 		HEADER: {
-			EXPERIENCE_ONLY_THE_BEST: '{0}: descubre solo lo mejor',
+			EXPERIENCE_ONLY_THE_BEST: '{0}: las mejores experiencias',
 			OUT_OF: 'N.º {0} de {1} en {2}',
+			TOP_RANKING: 'Experiencias populares en {0}',
 			DESCRIPTION:
 				'Te hemos seleccionado las {0} mejores experiencias de entre cientos para ayudarte a tomar una decisión.',
-			RATINGS_LABEL: 'A más de {0} personas les encanta',
+			RATINGS_LABEL: 'A más de {0} personas de todo el mundo les encanta',
 			RATINGS_DESCRIPTION: 'Lee las reseñas más recientes',
 			AUTHORISED_LABEL:
 				'Headout es un socio autorizado y de confianza de esta atracción.',

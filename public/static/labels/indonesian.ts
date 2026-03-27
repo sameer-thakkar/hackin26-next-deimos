@@ -895,6 +895,7 @@ export const ID = {
 			NEXT_AVAILABLE: 'Tersedia Berikutnya',
 		},
 		HEADER: {
+			TOP_RANKING: 'Hal terbaik untuk dilakukan di {0}',
 			AUTHORISED_LABEL:
 				'Headout is an authorized and trusted partner of this venue.',
 		},

@@ -1010,10 +1010,11 @@ export const TR = {
 		},
 		HEADER: {
 			EXPERIENCE_ONLY_THE_BEST: 'En iyi {0} deneyimlerini keşfedin',
-			OUT_OF: '{2} şehrindeki {1} deneyim arasında {0} numara',
+			OUT_OF: '{2} Keşfine Çıkın {1} deneyim arasında {0} numara',
+			TOP_RANKING: '{0} şehrinde yapılacak en iyi aktiviteler',
 			DESCRIPTION:
 				'Zor kısmı biz hallettik - Yüzlercesi arasından en iyi {0} deneyimleri burada; daha kolay seçim yapıp daha çok gezme fırsatı.',
-			RATINGS_LABEL: '{0}+ gezginin favorisi',
+			RATINGS_LABEL: 'Dünya çapında {0}’den fazla gezginin tercihi',
 			RATINGS_DESCRIPTION: 'Güncel değerlendirmeleri inceleyin',
 			AUTHORISED_LABEL:
 				'Headout, bu tesisin yetkili ve güvenilir iş ortağıdır.',

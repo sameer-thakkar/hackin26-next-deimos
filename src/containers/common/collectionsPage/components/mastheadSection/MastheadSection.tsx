@@ -35,6 +35,7 @@ export const MastheadSection = ({
 		isMobile,
 		hasRanking,
 		rankingText,
+		language,
 		loading,
 		error,
 	} = useMastheadData({ collectionId, secondaryCityCode });
@@ -62,8 +63,9 @@ export const MastheadSection = ({
 			getBannerBadges({
 				ratingsInfo,
 				isPartner: true,
+				lang: language,
 			}),
-		[ratingsInfo],
+		[ratingsInfo, language],
 	);
 
 	if (loading || !collection || error) {

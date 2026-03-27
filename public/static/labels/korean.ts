@@ -989,6 +989,7 @@ export const KO = {
 		HEADER: {
 			EXPERIENCE_ONLY_THE_BEST: '최고의 기능만을 경험하세요 {0}',
 			OUT_OF: '#{0} 에서 {1} 으로 {2}',
+			TOP_RANKING: '인기 즐길 거리 {0}',
 			DESCRIPTION:
 				'수백 개의 체험 중에서 최고의 {0} 체험만을 엄선하여 쉽게 선택할 수 있도록 노력했습니다.',
 			RATINGS_LABEL: '{0}+ 여행자들이 좋아하는 기능',

@@ -990,6 +990,7 @@ export const JA = {
 				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_LABEL: 'ビジターガイド',
 			OVERVIEW_DESCRIPTION: '必見のハイライト主要情報',
+			TOP_RANKING: 'の人気観光スポット {0}',
 		},
 	},
 	TOP_ATTRACTION: {

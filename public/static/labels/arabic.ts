@@ -976,6 +976,7 @@ export const AR = {
 		HEADER: {
 			AUTHORISED_LABEL:
 				'Headout is an authorized and trusted partner of this venue.',
+			TOP_RANKING: 'أهم الأشياء التي يمكنك فعلها في {0}',
 		},
 	},
 

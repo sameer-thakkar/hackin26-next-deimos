@@ -1019,9 +1019,11 @@ export const PL = {
 		HEADER: {
 			EXPERIENCE_ONLY_THE_BEST: '{0} – doświadcz tego, co najlepsze',
 			OUT_OF: '#{0} z {1} w: {2}',
+			TOP_RANKING: 'Popularne atrakcje: {0}',
 			DESCRIPTION:
 				'Wykonaliśmy trudną robotę za Ciebie – wybraliśmy tylko najlepsze wycieczki w: {0}, żeby ułatwić Ci wybór.',
-			RATINGS_LABEL: 'Ponad {0} podróżników to uwielbia',
+			RATINGS_LABEL:
+				'Uwielbiane przez ponad {0}+ podróżników z całego świata',
 			RATINGS_DESCRIPTION: 'Przeczytaj nasze ostatnie recenzje',
 			AUTHORISED_LABEL:
 				'Headout jest autoryzowanym i zaufanym partnerem tego obiektu.',

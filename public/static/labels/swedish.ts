@@ -1007,9 +1007,10 @@ export const SV = {
 		HEADER: {
 			EXPERIENCE_ONLY_THE_BEST: 'Upplev endast det bästa av {0}',
 			OUT_OF: '#{0} av {1} i {2}',
+			TOP_RANKING: 'De bästa upplevelserna i {0}',
 			DESCRIPTION:
 				'Vi har gjort jobbet! Välj helt enkelt de bästa {0}-upplevelserna bland hundratals alternativ.',
-			RATINGS_LABEL: 'Över {0} resenärer älskar detta',
+			RATINGS_LABEL: 'Över {0} resenärer från hela världen älskar detta',
 			RATINGS_DESCRIPTION: 'Läs våra senaste recensioner',
 			AUTHORISED_LABEL:
 				'Headout är en auktoriserad och betrodd partner till resmålet.',

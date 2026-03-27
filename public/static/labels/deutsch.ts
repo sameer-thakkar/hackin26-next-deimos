@@ -1536,11 +1536,12 @@ export const DE = {
 		},
 
 		HEADER: {
-			EXPERIENCE_ONLY_THE_BEST: '{0}: Erleben Sie nur das Beste',
+			EXPERIENCE_ONLY_THE_BEST: '{0}: Die besten Erlebnisse',
 			OUT_OF: 'Platz {0} von {1} in {2}',
+			TOP_RANKING: 'Top-Erlebnisse in {0}',
 			DESCRIPTION:
 				'Um Ihnen die Entscheidung zu erleichtern, haben wir aus Hunderten von Erlebnissen die besten {0} für Sie ausgewählt.',
-			RATINGS_LABEL: 'Von über {0} Reisenden empfohlen',
+			RATINGS_LABEL: 'Von über {0} Reisenden weltweit empfohlen',
 			RATINGS_DESCRIPTION: 'Lesen Sie aktuelle Bewertungen',
 			AUTHORISED_LABEL:
 				'Headout ist ein autorisierter und zuverlässiger Partner dieses Veranstaltungsortes.',

@@ -1022,12 +1022,14 @@ export const RU = {
 		HEADER: {
 			EXPERIENCE_ONLY_THE_BEST: '{0}: откройте для себя все самое лучшее',
 			OUT_OF: '#{0} из {1} в {2}',
+			TOP_RANKING: 'Лучшие развлечения в {0}',
 			DESCRIPTION:
 				'Мы всё подготовили - посетите {0}, мы подобрали лучшие развлечения чтобы вам было проще выбрать.',
-			RATINGS_LABEL: 'Более {0} путешественникам это понравилось',
+			RATINGS_LABEL:
+				'Это понравилось более {0} путешественников со всего мира',
 			RATINGS_DESCRIPTION: 'Прочитать свежие отзывы',
 			AUTHORISED_LABEL:
-				'Headout - авторизованный и надежный партнер этого места.',
+				'Headout - avtorazovanniy i nadezhnyy partner etogo mesta.',
 			OVERVIEW_LABEL: 'Путеводитель путешественника',
 			OVERVIEW_DESCRIPTION:
 				'Основные достопримечательности и важная информация',

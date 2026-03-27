@@ -184,6 +184,7 @@ export const useMastheadData = ({
 		hasRanking,
 		rankingText,
 		poiCount,
+		language,
 		loading: dataLoading,
 		error,
 	};

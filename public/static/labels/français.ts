@@ -1360,11 +1360,12 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 
 		HEADER: {
-			EXPERIENCE_ONLY_THE_BEST: '{0} : Ne découvrez que le meilleur',
-			OUT_OF: '{0} sur {1} à {2}',
+			EXPERIENCE_ONLY_THE_BEST: '{0} : les meilleures expériences',
+			OUT_OF: 'N°{0} sur {1} à {2}',
+			TOP_RANKING: 'Activités populaires à {0}',
 			DESCRIPTION:
 				"Nous avons fait le travail pour vous : voici notre sélection des {0} meilleures expériences parmi des centaines d'autres.",
-			RATINGS_LABEL: '{0} autres personnes ont adoré',
+			RATINGS_LABEL: 'Recommandé par plus de {0} personnes',
 			RATINGS_DESCRIPTION: 'Voir les avis récents',
 			AUTHORISED_LABEL:
 				'Headout est un partenaire autorisé et de confiance de ce site.',

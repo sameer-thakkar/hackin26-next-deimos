@@ -1003,9 +1003,10 @@ export const NO = {
 		HEADER: {
 			EXPERIENCE_ONLY_THE_BEST: 'Opplev det beste av {0}',
 			OUT_OF: '#{0} av {1} i {2}',
+			TOP_RANKING: 'De beste tingene å gjøre i {0}',
 			DESCRIPTION:
 				'Vi har tatt grovarbeidet. Finn bare de beste {0} opplevelsene av flere hundre, slik at det blir lett for deg å velge.',
-			RATINGS_LABEL: '{0}+ reisende elsker dette',
+			RATINGS_LABEL: 'Over {0} reisende fra hele verden liker dette',
 			RATINGS_DESCRIPTION: 'Les de nyligste anmeldelsene',
 			AUTHORISED_LABEL:
 				'Headout er en autorisert og betrodd partner av dette stedet.',

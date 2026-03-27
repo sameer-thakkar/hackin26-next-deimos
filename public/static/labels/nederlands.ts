@@ -1207,11 +1207,13 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 
 		HEADER: {
-			EXPERIENCE_ONLY_THE_BEST: 'Ontdek het beste van {0}',
-			OUT_OF: 'Nr. {0} van {1} tot {2}',
+			EXPERIENCE_ONLY_THE_BEST: '{0}: ontdek de beste ervaringen',
+			OUT_OF: 'Nr. {0} van {1} in {2}',
+			TOP_RANKING: 'De beste dingen om te doen in {0}',
 			DESCRIPTION:
 				'Wij hebben ons best gedaan. Hier zijn {0} topervaringen geselecteerd uit honderden.',
-			RATINGS_LABEL: 'Ruim {0} reizigers houden van deze ervaring',
+			RATINGS_LABEL:
+				'Meer dan {0} reizigers van over de hele wereld vonden dit leuk',
 			RATINGS_DESCRIPTION: 'Lees onze recente beoordelingen',
 			AUTHORISED_LABEL:
 				'Headout is een erkende en betrouwbare partner van deze locatie.',

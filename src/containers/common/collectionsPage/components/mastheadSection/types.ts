@@ -10,6 +10,7 @@ export type TGetBannerBadgesParams = {
 		averageRating: number;
 	};
 	isPartner: boolean;
+	lang: string;
 };
 
 export type TUseMastheadDataOptions = {

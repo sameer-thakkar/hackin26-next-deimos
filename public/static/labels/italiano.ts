@@ -1633,14 +1633,16 @@ export const IT = {
 		},
 
 		HEADER: {
-			EXPERIENCE_ONLY_THE_BEST: 'Scopri il meglio di {0}',
-			OUT_OF: 'Numero {0} di {1} a {2}',
+			EXPERIENCE_ONLY_THE_BEST: '{0}: le esperienze migliori',
+			OUT_OF: 'Attrazione numero {0} su {1} a {2}',
+			TOP_RANKING: '{0} | Le migliori cose da fare',
 			DESCRIPTION:
 				'Ci abbiamo pensato noi. Ecco {0} esperienze top selezionate su centinaia.',
-			RATINGS_LABEL: 'Oltre {0} viaggiatori amano questa esperienza',
+			RATINGS_LABEL:
+				'Più di {0} persone in tutto il mondo hanno già scelto queste esperienze',
 			RATINGS_DESCRIPTION: 'Leggi le ultime recensioni',
 			AUTHORISED_LABEL:
-				'Headout è un partner autorizzato e affidabile di questa attrazione.',
+				'Headout è un partner autorizzato e di fiducia di questa attrazione',
 			OVERVIEW_LABEL: 'Panoramica',
 			OVERVIEW_DESCRIPTION: '{0}: tutto quello che devi sapere',
 		},
