@@ -11,13 +11,7 @@ export interface LinkedTgidConfig {
 	cutoffDate: string; // YYYY-MM-DD format
 }
 
-export const LINKED_TGID_CONFIGS: LinkedTgidConfig[] = [
-	{
-		tgidA: '3031',
-		tgidB: '40361',
-		cutoffDate: '2026-04-01', // April 1st, 2026
-	},
-];
+export const LINKED_TGID_CONFIGS: LinkedTgidConfig[] = [];
 
 /**
  * Get linked TGID config for a given TGID
@@ -27,8 +21,8 @@ export const getLinkedTgidConfig = (
 ): LinkedTgidConfig | null => {
 	const tgidStr = String(tgid);
 	return (
-		LINKED_TGID_CONFIGS.find(
-			config => config.tgidA === tgidStr || config.tgidB === tgidStr,
+		LINKED_TGID_CONFIGS?.find(
+			config => config?.tgidA === tgidStr || config?.tgidB === tgidStr,
 		) ?? null
 	);
 };
