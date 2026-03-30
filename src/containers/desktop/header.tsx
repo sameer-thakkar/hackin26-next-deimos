@@ -41,6 +41,7 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import { error } from 'Utils/logUtils';
 import {
 	getCategoriesInfoByCityCode,
@@ -496,6 +497,14 @@ export const DropdownContainer = styled.div`
 		max-height: initial;
 	}
 
+	&.external-whitelabel-language-currency-dropdown {
+		left: auto;
+		right: 0;
+		transform: none;
+		max-width: calc(100vw - 2rem);
+		overflow-x: hidden;
+	}
+
 	&.fixed-width {
 		width: 9.25rem;
 	}
@@ -613,6 +622,8 @@ type HeaderElementsProps = {
 	host?: string;
 	showDownloadHeadoutApp?: boolean;
 	showSearch?: boolean;
+	showHelpLink?: boolean;
+	showLoginWrapper?: boolean;
 	transparentBar?: boolean;
 	isAtTop?: boolean;
 	isBot?: boolean;
@@ -1065,10 +1076,12 @@ class HeaderElements extends React.Component<
 			location,
 			paramLang,
 			fetchingStatus,
-
+			host,
 			currentCityCode,
 			showDownloadHeadoutApp,
 			showSearch,
+			showHelpLink,
+			showLoginWrapper,
 			citiesMap,
 			currencyCode,
 			languageMap,
@@ -1089,6 +1102,10 @@ class HeaderElements extends React.Component<
 				?.displayName || strings.LANGUAGE;
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
+		const isExternalWhitelabelHiddenNav =
+			isExternalWhitelabel({ host }) &&
+			!showHelpLink &&
+			!showLoginWrapper;
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isGuaranteePage = this.isGuaranteePage();
 		const isCreatorsCampaignPage = this.isCreatorsCampaignPage();
@@ -1180,6 +1197,10 @@ class HeaderElements extends React.Component<
 									<CurrencyDisclaimerTooltip />
 									<DropdownContainer
 										className={`currency-language-selector ${
+											isExternalWhitelabelHiddenNav
+												? 'external-whitelabel-language-currency-dropdown'
+												: ''
+										} ${
 											!showLanguageDropdown
 												? 'hidden'
 												: ''
@@ -1191,6 +1212,9 @@ class HeaderElements extends React.Component<
 											languageCode={languageCode}
 											currencyCode={currency}
 											isOpen={showLanguageDropdown}
+											isExternalWhitelabelHiddenNav={
+												isExternalWhitelabelHiddenNav
+											}
 											onCloseModal={() =>
 												this.setShowLanguageDropdown(
 													false,
@@ -1207,7 +1231,11 @@ class HeaderElements extends React.Component<
 									!isCreatorsCampaignPage
 								}
 							>
-								<HelpButton transparentBar={transparentBar} />
+								<Conditional if={showHelpLink}>
+									<HelpButton
+										transparentBar={transparentBar}
+									/>
+								</Conditional>
 
 								<Conditional if={!this.hideSignUpBox()}>
 									<HeaderLoginBox
@@ -1332,6 +1360,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		showDownloadHeadoutApp:
 			getDomainConfig(state)?.['showDownloadHeadoutApp'],
 		showSearch: getDomainConfig(state)?.['showSearch'],
+		showHelpLink: getDomainConfig(state)?.['showHelpLink'] ?? true,
+		showLoginWrapper: getDomainConfig(state)?.login?.showWrapper ?? true,
 	};
 };
 

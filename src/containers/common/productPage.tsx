@@ -12,6 +12,7 @@ import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/i
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
 import { formatPrice } from 'Utils/currencyUtils';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import {
 	isHOHOItinerary as checkIfHOHOItinerary,
 	isItineraryValid,
@@ -100,6 +101,8 @@ type ProductPageElementsProps = {
 	booking?: any;
 	pinnedReviews?: TReview[];
 	pinnedReviewsConfig?: TPinnedReviewsConfig;
+	hideHeadoutCarousel?: boolean;
+	hideDownloadSection?: boolean;
 	zState: {
 		productMeetingPointDetails: TProductMeetingPointDetailsSliceState['productMeetingPointDetails'];
 	};
@@ -400,6 +403,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		reviews: getReviewsFromStore(state?.reviewStore, id),
 		user: getUser(state),
 		host: getHost(state),
+		hideHeadoutCarousel: isExternalWhitelabel({ host }),
+		hideDownloadSection: isExternalWhitelabel({ host }),
 		hsid: getSandboxID(state),
 		similarProductIds,
 		cookies: ownProps.cookies,

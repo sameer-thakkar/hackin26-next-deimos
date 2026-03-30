@@ -12,6 +12,7 @@ export const getWhitelistedCategoryIds = ({ host }: any) => {
 	switch (subdomain) {
 		case 'margotickets':
 		case 'evanevans':
+		case 'theatreland':
 			return [String(LTD_COLLECTION_ID)];
 		default:
 			return null;
@@ -40,13 +41,15 @@ export const isWhitelabel = ({ host }: { host?: string }) => {
 	}
 };
 
-const isExternalWhitelabel = ({ host }: { host?: string }) => {
+export const isExternalWhitelabel = ({ host }: { host?: string }) => {
 	switch (host) {
 		case 'book.tickets.co.uk':
 		case 'margotickets.headout.com':
 		case 'evanevans.headout.com':
 		case 'evanevans.test-headout.com':
 		case 'barcelonapass.headout.com':
+		case 'theatreland.headout.com':
+		case 'theatreland.test-headout.com':
 			return true;
 		default:
 			return false;

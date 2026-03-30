@@ -91,6 +91,8 @@ const CollectionsPage = ({
 	lang,
 	payloadLongFormContent,
 	query,
+	hideHeadoutCarousel = false,
+	hideDownloadSection = false,
 }: TCollectionsPageProps) => {
 	const experiencesSectionRef = useRef<HTMLDivElement>(null);
 	const collectionPoisFetchRef = useRef(false);
@@ -299,7 +301,7 @@ const CollectionsPage = ({
 					</LazyComponent>
 				</Conditional>
 
-				<Conditional if={lang === DEFAULT_LANG}>
+				<Conditional if={lang === DEFAULT_LANG && !hideHeadoutCarousel}>
 					<LazyComponent placeHolderHeight='417px'>
 						<HowHOWorksCarouselSlice
 							sectionViewedEvent={
@@ -315,9 +317,11 @@ const CollectionsPage = ({
 					</Box>
 				</LazyComponent>
 			</Box>
-			<LazyComponent>
-				<DownloadAppSection />
-			</LazyComponent>
+			<Conditional if={!hideDownloadSection}>
+				<LazyComponent>
+					<DownloadAppSection />
+				</LazyComponent>
+			</Conditional>
 		</>
 	);
 };

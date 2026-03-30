@@ -11,7 +11,12 @@ import LoadingDots from 'Components/common/loadingDots';
 import HeaderUserBox from 'Components/common/profileSection/headerUserBox';
 
 import { trackEvent } from 'Utils/analytics';
-import { getCurrentPage, getUser, getUserFetchStatus } from 'Utils/stateUtils';
+import {
+	getCurrentPage,
+	getDomainConfig,
+	getUser,
+	getUserFetchStatus,
+} from 'Utils/stateUtils';
 
 import { fetchUserDetails, signOut } from 'Thunks/user';
 import { openLoginModal } from 'Actions/user';
@@ -117,6 +122,7 @@ type HeaderLoginProps = {
 	openModal?: (...args: any[]) => any;
 	isUserInfoLoading?: boolean;
 	secondaryButton?: any;
+	showWrapper?: boolean;
 };
 
 const HeaderLogin = ({
@@ -129,6 +135,7 @@ const HeaderLogin = ({
 	openModal,
 	checkoutFlow,
 	secondaryButton,
+	showWrapper = true,
 }: HeaderLoginProps) => {
 	React.useEffect(() => {
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
@@ -142,6 +149,8 @@ const HeaderLogin = ({
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		openModal();
 	};
+	if (!showWrapper) return null;
+
 	if (user) {
 		return (
 			<HeaderUserBox
@@ -178,6 +187,7 @@ const mapStateToProps = (state: any) => ({
 	currentPage: getCurrentPage(state),
 	user: getUser(state),
 	isUserInfoLoading: getUserFetchStatus(state),
+	showWrapper: getDomainConfig(state)?.login?.showWrapper ?? true,
 });
 
 const mapDispatchToProps = {

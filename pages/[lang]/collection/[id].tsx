@@ -33,11 +33,13 @@ import {
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCurrentCity,
 	getCurrentCurrency,
 	getDeviceType,
+	getHost,
 } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
@@ -124,14 +126,18 @@ const CollectionsPage = (props: any) => {
 		};
 	});
 
-	const { isDesktop, currentCity } = useSelector(state => {
-		const currentCity = getCurrentCity(state);
+	const { isDesktop, currentCity, isExternalWhitelabelHost } = useSelector(
+		state => {
+			const currentCity = getCurrentCity(state);
+			const host = getHost(state);
 
-		return {
-			isDesktop: getDeviceType(state) === DEVICE_TYPE.DESKTOP,
-			currentCity,
-		};
-	});
+			return {
+				isDesktop: getDeviceType(state) === DEVICE_TYPE.DESKTOP,
+				currentCity,
+				isExternalWhitelabelHost: isExternalWhitelabel({ host }),
+			};
+		},
+	);
 
 	const payloadLongFormContent = useCSRLongform(
 		payloadLongFormUID,
@@ -182,6 +188,9 @@ const CollectionsPage = (props: any) => {
 					id={id}
 					lang={lang}
 					payloadLongFormContent={payloadLongFormContent}
+					hideHeadoutCarousel={isExternalWhitelabelHost}
+					hideDownloadSection={isExternalWhitelabelHost}
+					hideWhyHeadoutStrip={isExternalWhitelabelHost}
 				/>
 			</>
 		);
@@ -197,6 +206,8 @@ const CollectionsPage = (props: any) => {
 					lang={lang}
 					payloadLongFormContent={payloadLongFormContent}
 					query={query}
+					hideHeadoutCarousel={isExternalWhitelabelHost}
+					hideDownloadSection={isExternalWhitelabelHost}
 				/>
 			) : (
 				<CollectionsMobilePage
@@ -205,6 +216,7 @@ const CollectionsPage = (props: any) => {
 					lang={lang}
 					payloadLongFormContent={payloadLongFormContent}
 					query={query}
+					hideHeadoutCarousel={isExternalWhitelabelHost}
 				/>
 			)}
 		</>

@@ -20,6 +20,11 @@ const container = css({
 	backgroundColor: 'semantic.surface.light.white',
 });
 
+const constrainedContainer = css({
+	width: 'min(57.75rem, calc(100vw - 2rem))',
+	overflowX: 'hidden',
+});
+
 const pickerContainer = css({
 	position: 'relative',
 	display: 'flex',
@@ -80,6 +85,7 @@ const LanguageCurrencyPicker = ({
 	location,
 	currencyCode,
 	isOpen = true,
+	isExternalWhitelabelHiddenNav = false,
 }: any) => {
 	const pickerRef = useRef(null);
 	useCaptureClickOutside(pickerRef, onCloseModal);
@@ -90,7 +96,13 @@ const LanguageCurrencyPicker = ({
 	});
 
 	return (
-		<div ref={pickerRef} className={container}>
+		<div
+			ref={pickerRef}
+			className={cx(
+				container,
+				isExternalWhitelabelHiddenNav && constrainedContainer,
+			)}
+		>
 			<div
 				className={cx(
 					pickerContainer,

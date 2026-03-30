@@ -1322,6 +1322,8 @@ class ProductPageElements extends ProductPageBase {
 
 		const productMeetingPointDetailsData =
 			productMeetingPointDetails[String(product?.id)] ?? null;
+		const hideHeadoutCarousel = this.props.hideHeadoutCarousel ?? false;
+		const hideDownloadSection = this.props.hideDownloadSection ?? false;
 		const {
 			overlayVisible,
 			overlayHeaderClass,
@@ -2061,7 +2063,9 @@ class ProductPageElements extends ProductPageBase {
 				</ProductWrapper>
 
 				<Conditional if={!this.isInWebviewMode()}>
-					<Conditional if={this.props.lang === 'en'}>
+					<Conditional
+						if={this.props.lang === 'en' && !hideHeadoutCarousel}
+					>
 						<SpaceBlock space={1} />
 						<HowHOWorksCarouselSlice
 							isMobile
@@ -2079,7 +2083,9 @@ class ProductPageElements extends ProductPageBase {
 						shouldShowEntities={shouldShowEntities}
 						pagePadding='16px'
 					/>
-					<DownloadAppSection />
+					<Conditional if={!hideDownloadSection}>
+						<DownloadAppSection />
+					</Conditional>
 					<WhyHeadoutStrip />
 				</Conditional>
 

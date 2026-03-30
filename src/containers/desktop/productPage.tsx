@@ -906,6 +906,9 @@ class ProductPageElements extends ProductPageBase {
 		const productMeetingPointDetailsData =
 			productMeetingPointDetails[String(product?.id)] ?? null;
 
+		const hideHeadoutCarousel = this.props.hideHeadoutCarousel ?? false;
+		const hideDownloadSection = this.props.hideDownloadSection ?? false;
+
 		if (!product || !currentCity) {
 			return <BrandLoader isLoading />;
 		}
@@ -1727,7 +1730,9 @@ class ProductPageElements extends ProductPageBase {
 						onClick={this.handleVariantBarClick}
 					/>
 				</Conditional>
-				<Conditional if={this.props.lang === 'en'}>
+				<Conditional
+					if={this.props.lang === 'en' && !hideHeadoutCarousel}
+				>
 					<HowHOWorksCarouselSlice
 						sectionViewedEvent={
 							ANALYTICS_EVENTS.PRODUCT_PAGE.SECTION_VIEWED
@@ -1735,7 +1740,9 @@ class ProductPageElements extends ProductPageBase {
 					/>
 					<SpaceBlock space={6} />
 				</Conditional>
-				<DownloadAppSection />
+				<Conditional if={!hideDownloadSection}>
+					<DownloadAppSection />
+				</Conditional>
 			</div>
 		);
 	}

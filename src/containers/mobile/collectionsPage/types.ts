@@ -5,6 +5,7 @@ export type TCollectionsPageProps = {
 	collectionType: ECollectionType;
 	lang: string;
 	payloadLongFormContent?: Record<string, any>;
+	hideHeadoutCarousel?: boolean;
 	query?: {
 		product_id?: string;
 		utm_source?: string;

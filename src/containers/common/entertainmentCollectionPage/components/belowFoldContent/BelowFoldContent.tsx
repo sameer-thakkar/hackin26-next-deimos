@@ -57,6 +57,9 @@ const BreadCrumb = dynamic(
 export const BelowFoldContent = ({
 	collectionId,
 	isMobile,
+	hideHeadoutCarousel = false,
+	hideDownloadSection = false,
+	hideWhyHeadoutStrip = false,
 	payloadLongFormContent,
 	primaryCityCode,
 	primaryCityDisplayName,
@@ -64,6 +67,8 @@ export const BelowFoldContent = ({
 	breadcrumbLinkUrls = [],
 }: TBelowFoldContentProps) => {
 	const lang = useSelector(getCurrentLanguageCode);
+	const shouldShowHeadoutBranding =
+		lang === DEFAULT_LANG && !hideHeadoutCarousel;
 	const { payloadData } = payloadLongFormContent || {};
 	const payloadBlocks = payloadData?.data?.content?.blocks;
 
@@ -106,7 +111,7 @@ export const BelowFoldContent = ({
 					</LazyComponent>
 				</Conditional>
 
-				<Conditional if={lang === DEFAULT_LANG}>
+				<Conditional if={shouldShowHeadoutBranding}>
 					<LazyComponent placeHolderHeight='417px'>
 						<HowHOWorksCarouselSlice
 							isMobile={isMobile}
@@ -128,11 +133,13 @@ export const BelowFoldContent = ({
 				</LazyComponent>
 			</Box>
 
-			<LazyComponent>
-				<DownloadAppSection />
-			</LazyComponent>
+			<Conditional if={!hideDownloadSection}>
+				<LazyComponent>
+					<DownloadAppSection />
+				</LazyComponent>
+			</Conditional>
 
-			<Conditional if={isMobile}>
+			<Conditional if={isMobile && !hideWhyHeadoutStrip}>
 				<LazyComponent>
 					<WhyHeadoutStrip />
 				</LazyComponent>

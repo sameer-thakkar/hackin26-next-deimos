@@ -114,6 +114,7 @@ const CollectionsPage = ({
 	lang,
 	payloadLongFormContent,
 	query,
+	hideHeadoutCarousel = false,
 }: TCollectionsPageProps) => {
 	const [productFilter, setProductFilter] = useState<ECollectionCardFilter>(
 		ECollectionCardFilter.ALL,
@@ -418,7 +419,7 @@ const CollectionsPage = ({
 				</LazyComponent>
 			</Conditional>
 
-			<Conditional if={lang === 'en'}>
+			<Conditional if={lang === 'en' && !hideHeadoutCarousel}>
 				<LazyComponent placeHolderHeight='417px'>
 					<HowHOWorksCarouselSlice
 						isMobile

@@ -80,7 +80,14 @@ const EntertainmentCollectionPage = (
 		state => state.collections[String(props.id)],
 	);
 
-	const { lang, id: collectionId, payloadLongFormContent } = props;
+	const {
+		lang,
+		id: collectionId,
+		payloadLongFormContent,
+		hideHeadoutCarousel = false,
+		hideDownloadSection = false,
+		hideWhyHeadoutStrip = false,
+	} = props;
 
 	const onOverrideLazyload = useMemo(
 		() => () => dispatch(setLazyOverride()),
@@ -324,6 +331,9 @@ const EntertainmentCollectionPage = (
 				<BelowFoldContent
 					collectionId={collectionId}
 					isMobile={!isDesktop}
+					hideHeadoutCarousel={hideHeadoutCarousel}
+					hideDownloadSection={hideDownloadSection}
+					hideWhyHeadoutStrip={hideWhyHeadoutStrip}
 					payloadLongFormContent={payloadLongFormContent}
 					collectionDisplayName={collectionDisplayName}
 					primaryCityCode={primaryCity?.code}
