@@ -137,7 +137,7 @@ export const NL = {
 	PP_HEADING_INCLUSIONS: 'Inclusief',
 	PP_HEADING_EXCLUSIONS: 'Exclusief',
 	PP_HEADING_ADD_INFO: 'Extra Informatie',
-	PP_HEADING_MY_TICKETS: 'Mijn kaartjes',
+	PP_HEADING_MY_TICKETS: 'Mijn tickets',
 	PP_HEADING_WHERE: 'Waar?',
 	PP_HEADING_MEETING_POINT: 'Locatie',
 	PP_LABEL_VIEW_GMAP: 'Bekijk in Google Maps',

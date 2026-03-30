@@ -322,7 +322,7 @@ const CollectionsPage = ({
 					cityDisplayName,
 				),
 			),
-		[cityDisplayName],
+		[cityDisplayName, lang],
 	);
 
 	const belowFoldSections = useMemo(

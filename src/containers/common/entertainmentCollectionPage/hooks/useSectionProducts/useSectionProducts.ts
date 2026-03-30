@@ -37,8 +37,18 @@ export const useSectionProducts = (
 	const hasInitialFetch = useRef(false);
 	const isPrefetchingRef = useRef(false);
 	const paginationErrorRef = useRef(false);
+	const prevEndpointRef = useRef<string | undefined>(undefined);
 
 	const { endpoint } = sectionMetadata;
+
+	// Reset fetch state when endpoint changes (e.g. language/currency change),
+	// so we re-fetch even if the component instance stayed mounted.
+	if (endpoint !== prevEndpointRef.current) {
+		hasInitialFetch.current = false;
+		isPrefetchingRef.current = false;
+		paginationErrorRef.current = false;
+		prevEndpointRef.current = endpoint;
+	}
 
 	const productListKey = useMemo(
 		() => getProductListKey(sectionMetadata, collectionId),

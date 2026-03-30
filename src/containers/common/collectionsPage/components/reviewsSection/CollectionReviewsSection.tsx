@@ -109,7 +109,7 @@ export const CollectionReviewsSection = ({
 			</Box>
 		),
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-		[isMobile],
+		[isMobile, lang],
 	);
 
 	if (loading) {

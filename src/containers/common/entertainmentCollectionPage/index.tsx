@@ -249,7 +249,7 @@ const EntertainmentCollectionPage = (
 						{firstFoldChildCollectionSection.map(
 							(section, index) => (
 								<LazyComponent
-									key={`child-collection-section-${section.displayName}-${index}`}
+									key={`child-collection-section-${section.name}-${index}`}
 									id={getSectionContainerId({
 										type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 										title: section.displayName,
@@ -289,7 +289,7 @@ const EntertainmentCollectionPage = (
 						{secondFoldChildCollectionSection.map(
 							(section, index) => (
 								<LazyComponent
-									key={`child-collection-section-${section.displayName}-${index}`}
+									key={`child-collection-section-${section.name}-${index}`}
 									id={getSectionContainerId({
 										type: LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 										title: section.displayName,

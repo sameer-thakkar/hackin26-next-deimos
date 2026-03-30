@@ -77,7 +77,7 @@ export const BelowFoldContent = ({
 					primaryCityDisplayName || '',
 				),
 			),
-		[primaryCityDisplayName],
+		[primaryCityDisplayName, lang],
 	);
 
 	const sections = useMemo(

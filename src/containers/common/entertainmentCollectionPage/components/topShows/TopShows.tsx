@@ -68,6 +68,7 @@ export const TopShows = ({
 		isMobile,
 		isBot: !isUser,
 	});
+	const { displayName: title } = sectionMetadata;
 
 	const noOfCardsToFetch =
 		ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_CARDS_TO_FETCH[
@@ -155,7 +156,7 @@ export const TopShows = ({
 				textStyle={isMobile ? 'heading.regular' : 'display.xs'}
 				color='semantic.text.grey.2'
 			>
-				{strings.ENTERTAINMENT_COLLECTIONS.TOP_SHOWS}
+				{title}
 			</Text>
 			<Box className={styles.productGrid}>
 				<Conditional if={hasProducts}>
