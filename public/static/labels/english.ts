@@ -4548,6 +4548,23 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			ERROR_CTA: 'Try again',
 		},
 	},
+	DEX_PN_PAGE: {
+		PAGE_TITLE: 'Dex Audio Guide',
+		HERO_TITLE: 'Your tickets include Dex, an interactive audioguide',
+		FEATURE_CINEMATIC_AUDIO:
+			'Cinematic audio that makes history come alive',
+		FEATURE_ASK_QUESTIONS: 'Ask questions and get answers in real time',
+		FEATURE_FUN_CHARACTERS: 'Stories brought to life by fun characters',
+		BEFORE_YOU_GO_TITLE: 'Before you go',
+		TIP_HEADPHONES: 'Bring your headphones for the best experience',
+		TIP_DOWNLOAD: 'Download the Dex app before you arrive at the venue',
+		DOWNLOAD_CTA: 'Download Dex audio guide',
+		INVITE_CODE_LABEL: 'Paste invite code in the Dex app:',
+		INVITE_CODE_COPIED: 'Invite code copied',
+		RATED_HIGHLY: 'Rated highly by',
+		RATED_HIGHLY_LINE2: 'Headout guests',
+		DESKTOP_ONLY_MESSAGE: 'Built for mobile only',
+	},
 };
 
 export const EN = {

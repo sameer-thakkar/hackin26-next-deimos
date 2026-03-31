@@ -886,6 +886,7 @@ class AppElementsClass extends App<Props> {
 			'/feedback',
 			location,
 		);
+		const isDexPnPage = doesCurrentRouteIncludeString('/dex-pn', location);
 		const isGuaranteePage = doesCurrentRouteIncludeString(
 			'/guarantee',
 			location,
@@ -897,12 +898,13 @@ class AppElementsClass extends App<Props> {
 		);
 
 		// to hide footer
-		const hideCommonFooter = false;
+		const hideCommonFooter = isDexPnPage;
 
-		const hideWhyHeadoutStrip = isGuaranteePage || isCreatorsCampaignPage;
+		const hideWhyHeadoutStrip =
+			isGuaranteePage || isCreatorsCampaignPage || isDexPnPage;
 
 		// to hide Header
-		const hideCommonHeader = isFeedbackPage;
+		const hideCommonHeader = isFeedbackPage || isDexPnPage;
 
 		const isDev = isDevelopmentEnvironment();
 

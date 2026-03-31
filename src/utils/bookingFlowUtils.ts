@@ -474,6 +474,7 @@ export const hideMobileStickyFooter = ({ currentPage, location }: any) =>
 	(isBookingFlowPage({ currentPage, location }) &&
 		hideFooterOnMobileBookingFlow({ location })) ||
 	doesCurrentRouteIncludeString('/profile/booking', location) ||
+	doesCurrentRouteIncludeString('/dex-pn', location) ||
 	doesCurrentRouteIncludeString('/audio-guide', location) ||
 	doesCurrentRouteIncludeString('/confirmation', location) ||
 	doesCurrentRouteIncludeString(CREATORS_CAMPAIGN_ROUTE, location);

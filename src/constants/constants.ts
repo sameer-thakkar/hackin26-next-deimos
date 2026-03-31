@@ -209,6 +209,7 @@ export const PAGE_TYPE = {
 	GUARANTEE: 'Guarantee Page',
 	CREATORS_CAMPAIGN: 'Creators Campaign Page',
 	PAYMENT_VERIFICATION: 'Payment Verification Page',
+	DEX_PN: 'Dex PN Page',
 };
 
 export const COLLECTION_TYPE = {
