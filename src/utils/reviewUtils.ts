@@ -203,8 +203,7 @@ export const fetchFilteredReviews = async ({
 		params,
 	);
 
-	const reviewsResponse = await fetch(url);
-
+	const reviewsResponse = await fetch(url, { credentials: 'omit' });
 	return await reviewsResponse.json();
 };
 

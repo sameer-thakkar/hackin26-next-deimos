@@ -3,7 +3,6 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 import cookie from 'nookies';
-import Error from 'pages/_error';
 import type { TStaticStringLabels } from 'types/common.type';
 import type { TStoreState } from 'Zustand/type';
 

@@ -1,6 +1,7 @@
 import type { MutableRefObject } from 'react';
 
 import type { TModalRef } from '@headout/espeon/components/common/Modal';
+import type { TSupportedLanguageCode } from '@headout/espeon/constants/localisation';
 import type {
 	EReviewRatingFilter,
 	EReviewSortType,
@@ -17,7 +18,7 @@ import type { TReviewMediasResponse } from 'ReduxTypes/review';
 export type TReviewSectionProps = {
 	product?: any;
 	params?: any;
-	lang?: string;
+	lang?: TSupportedLanguageCode;
 	userReviews?: any;
 	collapsed?: boolean;
 	compactHeader?: boolean;

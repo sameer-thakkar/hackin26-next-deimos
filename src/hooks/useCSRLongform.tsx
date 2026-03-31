@@ -47,7 +47,7 @@ const useCSRLongform = (
 		fetchPayload();
 	}, [lang, currentLFCUID, payloadPreview, deferToIdle, serverLFC]);
 
-	const { payloadData } = lfcContent;
+	const { payloadData } = lfcContent ?? {};
 
 	return payloadData?.data?.uid === currentLFCUID ? lfcContent : {};
 };

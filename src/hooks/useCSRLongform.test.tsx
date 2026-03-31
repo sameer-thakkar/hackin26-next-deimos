@@ -1,9 +1,8 @@
-import type { PropsWithChildren } from 'react';
+import type { ComponentType, PropsWithChildren } from 'react';
 import { Provider } from 'react-redux';
 import mockRouter from 'next-router-mock';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { waitFor } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { render, waitFor } from '@testing-library/react';
 
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import { queryClient } from 'Utils/queryClient';
@@ -14,6 +13,34 @@ import useCSRLongform from './useCSRLongform';
 
 jest.mock('Utils/payloadUtils');
 jest.mock('next/router', () => require('next-router-mock'));
+
+const renderHook = <TProps, TResult>(
+	callback: (props: TProps) => TResult,
+	options: {
+		wrapper?: ComponentType<PropsWithChildren<{}>>;
+		initialProps?: TProps;
+	} = {},
+) => {
+	const { wrapper: Wrapper, initialProps } = options;
+	const result: { current: TResult | undefined } = { current: undefined };
+
+	const TestComponent = ({ hookProps }: { hookProps: TProps }) => {
+		result.current = callback(hookProps);
+		return null;
+	};
+
+	const ui = <TestComponent hookProps={initialProps as TProps} />;
+	const renderResult = Wrapper
+		? render(ui, { wrapper: Wrapper })
+		: render(ui);
+
+	return {
+		result: result as { current: TResult },
+		rerender: (newProps: TProps) =>
+			renderResult.rerender(<TestComponent hookProps={newProps} />),
+		unmount: renderResult.unmount,
+	};
+};
 
 describe('hook > useCSRLongform', () => {
 	const mockGetPayloadLongFormContent =
@@ -38,6 +65,7 @@ describe('hook > useCSRLongform', () => {
 
 	beforeEach(() => {
 		jest.clearAllMocks();
+		mockGetPayloadLongFormContent.mockResolvedValue({} as any);
 		mockRouter.setCurrentUrl('/');
 	});
 
@@ -61,7 +89,7 @@ describe('hook > useCSRLongform', () => {
 		});
 
 		it('should initialize with empty object when serverLFC is empty object', async () => {
-			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
+			mockGetPayloadLongFormContent.mockResolvedValue({} as any);
 
 			const { result } = renderHook(
 				() => useCSRLongform('test-uid', {}),
@@ -91,7 +119,7 @@ describe('hook > useCSRLongform', () => {
 
 		it('should not fetch when currentLFCUID is empty string', async () => {
 			// Empty string is falsy but might still trigger fetch, so we mock it
-			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
+			mockGetPayloadLongFormContent.mockResolvedValue({} as any);
 
 			renderHook(() => useCSRLongform('', {}), {
 				wrapper: createWrapper(),
@@ -138,7 +166,7 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
+			mockGetPayloadLongFormContent.mockResolvedValue(newContent);
 
 			renderHook(() => useCSRLongform('new-uid', serverLFC), {
 				wrapper: createWrapper(),
@@ -163,7 +191,7 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
+			mockGetPayloadLongFormContent.mockResolvedValue(newContent);
 
 			renderHook(() => useCSRLongform('fresh-uid', {}), {
 				wrapper: createWrapper(),
@@ -188,7 +216,7 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
+			mockGetPayloadLongFormContent.mockResolvedValue(newContent);
 
 			renderHook(() => useCSRLongform('null-server-uid', null), {
 				wrapper: createWrapper(),
@@ -213,7 +241,7 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
+			mockGetPayloadLongFormContent.mockResolvedValue(newContent);
 
 			renderHook(() => useCSRLongform('preview-uid', {}), {
 				wrapper: createWrapper(),
@@ -240,7 +268,7 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
+			mockGetPayloadLongFormContent.mockResolvedValue(newContent);
 
 			renderHook(() => useCSRLongform('no-preview-uid', {}), {
 				wrapper: createWrapper(),
@@ -267,7 +295,7 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
+			mockGetPayloadLongFormContent.mockResolvedValue(newContent);
 
 			renderHook(() => useCSRLongform('spanish-uid', {}), {
 				wrapper: createWrapper('es'),
@@ -325,7 +353,7 @@ describe('hook > useCSRLongform', () => {
 					},
 				};
 
-				mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
+				mockGetPayloadLongFormContent.mockResolvedValue(newContent);
 
 				renderHook(() => useCSRLongform(`${lang}-uid`, {}), {
 					wrapper: createWrapper(lang),
@@ -353,7 +381,7 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce(newContent);
+			mockGetPayloadLongFormContent.mockResolvedValue(newContent);
 
 			const { result } = renderHook(
 				() => useCSRLongform('expected-uid', {}),
@@ -393,7 +421,7 @@ describe('hook > useCSRLongform', () => {
 				},
 			};
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
+			mockGetPayloadLongFormContent.mockResolvedValue({} as any);
 
 			const { result } = renderHook(
 				() => useCSRLongform('new-different-uid', serverLFC),
@@ -409,7 +437,7 @@ describe('hook > useCSRLongform', () => {
 		it('should handle error response from getPayloadLongFormContent', async () => {
 			const errorResponse = { error: new Error('Fetch failed') };
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce(errorResponse);
+			mockGetPayloadLongFormContent.mockResolvedValue(errorResponse);
 
 			const { result } = renderHook(
 				() => useCSRLongform('error-uid', {}),
@@ -425,7 +453,7 @@ describe('hook > useCSRLongform', () => {
 		it('should handle serverLFC without payloadData', async () => {
 			const serverLFC = { someOtherData: 'data' };
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
+			mockGetPayloadLongFormContent.mockResolvedValue({} as any);
 
 			const { result } = renderHook(
 				() => useCSRLongform('test-uid', serverLFC as any),
@@ -438,7 +466,7 @@ describe('hook > useCSRLongform', () => {
 		it('should handle serverLFC with null payloadData', async () => {
 			const serverLFC = { payloadData: null };
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
+			mockGetPayloadLongFormContent.mockResolvedValue({} as any);
 
 			const { result } = renderHook(
 				() => useCSRLongform('test-uid', serverLFC as any),
@@ -451,7 +479,7 @@ describe('hook > useCSRLongform', () => {
 		it('should handle serverLFC with payloadData but no data', async () => {
 			const serverLFC = { payloadData: {} };
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
+			mockGetPayloadLongFormContent.mockResolvedValue({} as any);
 
 			const { result } = renderHook(
 				() => useCSRLongform('test-uid', serverLFC as any),
@@ -464,7 +492,7 @@ describe('hook > useCSRLongform', () => {
 		it('should handle fetched content without payloadData', async () => {
 			const invalidContent = { someData: 'value' };
 
-			mockGetPayloadLongFormContent.mockResolvedValueOnce(
+			mockGetPayloadLongFormContent.mockResolvedValue(
 				invalidContent as any,
 			);
 
@@ -479,7 +507,7 @@ describe('hook > useCSRLongform', () => {
 		});
 
 		it('should handle empty response from getPayloadLongFormContent', async () => {
-			mockGetPayloadLongFormContent.mockResolvedValueOnce({} as any);
+			mockGetPayloadLongFormContent.mockResolvedValue({} as any);
 
 			const { result } = renderHook(
 				() => useCSRLongform('empty-uid', {}),
@@ -492,7 +520,7 @@ describe('hook > useCSRLongform', () => {
 		});
 
 		it('should handle null response from getPayloadLongFormContent', async () => {
-			mockGetPayloadLongFormContent.mockResolvedValueOnce(null as any);
+			mockGetPayloadLongFormContent.mockResolvedValue(null as any);
 
 			const { result } = renderHook(
 				() => useCSRLongform('null-uid', {}),

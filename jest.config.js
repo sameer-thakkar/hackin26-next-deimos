@@ -32,6 +32,9 @@ const esModules = [
 	'dom7',
 	'@react-leaflet',
 	'react-leaflet',
+	'kdbush',
+	'@turf',
+	'geokdbush',
 ].join('|');
 const { pathsToModuleNameMapper } = require('ts-jest');
 const { compilerOptions } = require('./tsconfig');

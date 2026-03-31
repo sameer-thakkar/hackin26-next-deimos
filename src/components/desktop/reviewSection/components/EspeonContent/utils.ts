@@ -1,3 +1,4 @@
+import type { TReviewsMediaFetcher } from '@headout/espeon/components/modals/AllReviewsModal';
 import type { TVerticalReviewsSectionProps } from '@headout/espeon/components/ReviewsSection';
 import type {
 	EReviewRatingFilter,
@@ -14,6 +15,7 @@ import fetchWrapper from 'Utils/fetchWrapper';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { DEFAULT_LANG } from 'Constants/constants';
 
 /**
  * Fetches review media data using the fetchWrapper utility
@@ -317,6 +319,34 @@ export const createModalConfig = ({
 			modalRef?.current?.open?.();
 		},
 		shouldAutoFetchOnOpen,
+	};
+};
+
+/**
+ * Creates a reviewsMediaFetcher compatible with AllReviewsModal's TReviewsMediaFetcher type.
+ * Wraps deimos's fetchReviewMedia API call.
+ */
+export const createReviewsMediaFetcher = ({
+	language = DEFAULT_LANG,
+}: {
+	language?: string;
+}): TReviewsMediaFetcher => {
+	return async ({ tgid, offset = 0, limit = 5 }) => {
+		const result = await fetchReviewMedia({
+			tgId: tgid,
+			language,
+			limit,
+			offset,
+		});
+
+		if (result.success && result.data) {
+			return {
+				items: result.data.items ?? [],
+				nextOffset: result.data.nextOffset ?? null,
+			};
+		}
+
+		return { items: [], nextOffset: null };
 	};
 };
 

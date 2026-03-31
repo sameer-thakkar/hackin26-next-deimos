@@ -1,24 +1,29 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { connect } from 'react-redux';
 
-import { Button, Icon, Modal, Text } from '@headout/eevee';
+import { AllReviewsModal } from '@headout/espeon/components/modals/AllReviewsModal';
 import type { EReviewRatingFilter } from '@headout/espeon/types';
 import { EReviewSortType } from '@headout/espeon/types';
-import Cross from '@headout/onix/web/ui/cross/Cross';
 
 import Conditional from 'Components/common/conditional';
 import RatingBar from 'Components/common/ratingBar';
 import type { TProps as TTravelerMediaProps } from 'Components/common/travelerMediaTiles/interface';
 import type { TReviewContentProps } from 'Components/desktop/reviewSection/components/EspeonContent/types';
 
+import { getRatingFilterLabel, getSortTypeLabel } from 'Utils/reviewUtils';
 import { getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
+import { DEFAULT_LANG } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import EspeonContent from './components/EspeonContent';
-import { reviewModalStyles } from './styles';
+import { useEspeonReviews } from './components/EspeonContent/useEspeonReviews';
+import {
+	createReviewsMediaFetcher,
+	getLabels,
+} from './components/EspeonContent/utils';
 import type { TReviewSectionProps } from './types';
 
 const ReviewSection = ({
@@ -36,16 +41,20 @@ const ReviewSection = ({
 	isPopupOpen,
 }: TReviewSectionProps) => {
 	const { id } = product;
+	const emptyReduxState = useMemo(() => ({}), []);
 	const [pageReviewFilter, setPageReviewFilter] =
 		useState<EReviewRatingFilter | null>(null);
 	const [pageReviewSort, setPageReviewSort] =
 		useState<EReviewSortType | null>(EReviewSortType.MostRelevant);
 	const [pageMediaFilter, setPageMediaFilter] = useState<boolean>(false);
-	const [currentFilteredReviews, setCurrentFilteredReviews] =
-		useState(userReviews);
 
 	const { reviewsDetails } = product;
-	const { ratingsCount, ratingsSplit } = reviewsDetails;
+	const { ratingsCount, ratingsSplit, displayConfig } = reviewsDetails;
+	const {
+		exposeLoadMore = true,
+		exposeFiltering = true,
+		exposeSorting = true,
+	} = displayConfig ?? {};
 
 	const [modalOpen, setModalOpen] = useState(false);
 	const [shouldAutoFetch, setShouldAutoFetch] = useState(false);
@@ -85,11 +94,71 @@ const ReviewSection = ({
 			);
 		});
 
+	const handleReviewFilterChange = (filter: EReviewRatingFilter | null) => {
+		setPageReviewFilter(filter);
+	};
+
+	const handleReviewSortChange = (sort: EReviewSortType | null) => {
+		setPageReviewSort(sort);
+	};
+
+	const handleMediaFilterChange = (hasMedia: boolean) => {
+		setPageMediaFilter(hasMedia);
+	};
+
+	const handleModalOpenChange = (open: boolean) => {
+		setModalOpen(open);
+		if (!open) {
+			setShouldAutoFetch(false);
+			if (handleModalClose) {
+				handleModalClose();
+			}
+		}
+	};
+
+	// Reuse useEspeonReviews to get reviewsFetcher and trackingContext
+	// (same hook EspeonContent uses — avoids duplicating fetch/tracking logic)
+	const {
+		reviewsFetcher: modalReviewsFetcher,
+		trackingContext: modalTrackingContext,
+	} = useEspeonReviews({
+		product,
+		id,
+		userReviews,
+		reviewCountries,
+		language: lang!,
+		showPopup,
+		collapsed,
+		onShowAllClick,
+		isMobile: false,
+		reduxState: emptyReduxState,
+	});
+
+	const reviewsMediaFetcher = useMemo(
+		() => createReviewsMediaFetcher({ language: lang }),
+		[lang],
+	);
+
+	// Create labels for AllReviewsModal
+	const labels = useMemo(() => getLabels(strings), []);
+
 	// Wrap onShowAllClick to track when modal is opened via "show more reviews" CTA
 	const handleShowAllClick = useCallback(() => {
 		setShouldAutoFetch(true);
 		onShowAllClick?.();
 	}, [onShowAllClick]);
+
+	const modalConfig = useMemo(
+		() => ({
+			isModal: true,
+			openModal: () => {
+				handleShowAllClick();
+				setModalOpen(true);
+			},
+			shouldAutoFetchOnOpen: shouldAutoFetch,
+		}),
+		[handleShowAllClick, shouldAutoFetch],
+	);
 
 	if (!product) {
 		return null;
@@ -109,36 +178,18 @@ const ReviewSection = ({
 		onShowAllClick: handleShowAllClick,
 	};
 
-	const handleReviewFilterChange = (filter: EReviewRatingFilter | null) => {
-		setPageReviewFilter(filter);
-	};
-
-	const handleReviewSortChange = (sort: EReviewSortType | null) => {
-		setPageReviewSort(sort);
-	};
-
-	const handleMediaFilterChange = (hasMedia: boolean) => {
-		setPageMediaFilter(hasMedia);
-	};
-
-	const handleReviewsUpdate = (reviews: any[]) => {
-		setCurrentFilteredReviews(reviews);
-	};
-
 	let initialFilters: {
 		initialReviewRatingFilter?: EReviewRatingFilter | null;
 		initialMediaFilter?: boolean;
 		initialReviewSortType?: EReviewSortType | null;
 	} = {};
 	if (showInitialReviewProps) {
-		// When showInitialReviewProps is true, use current page filters (from show all button)
 		initialFilters = {
 			initialReviewRatingFilter: pageReviewFilter,
 			initialMediaFilter: pageMediaFilter,
 			initialReviewSortType: pageReviewSort,
 		};
 	} else {
-		// When showInitialReviewProps is false, use default values (from independent modal button)
 		initialFilters = {
 			initialReviewRatingFilter: null,
 			initialMediaFilter: false,
@@ -146,81 +197,44 @@ const ReviewSection = ({
 		};
 	}
 
-	const handleModalOpenChange = (open: boolean) => {
-		setModalOpen(open);
-		if (!open) {
-			setShouldAutoFetch(false);
-			if (handleModalClose) {
-				handleModalClose();
-			}
-		}
-	};
-
-	const styles = reviewModalStyles();
-
 	return (
 		<>
 			<Conditional if={showPopup}>
-				<Modal.Root
+				<AllReviewsModal
+					key={
+						showInitialReviewProps
+							? 'filtered-modal'
+							: 'default-modal'
+					}
 					open={modalOpen}
 					onOpenChange={handleModalOpenChange}
-				>
-					<Modal.Portal>
-						<Modal.Overlay />
-						<Modal.Content
-							width='762px'
-							height='90%'
-							className={styles.modalContent}
-						>
-							{/* Fixed Header */}
-							<div className={styles.header}>
-								<Modal.Title asChild>
-									<Text textStyle={'heading.medium'}>
-										{strings.REVIEWS.plural}
-									</Text>
-								</Modal.Title>
-								<Modal.Close asChild>
-									<Button
-										as='button'
-										variant='primary'
-										btnType='transparent'
-										size='small'
-										icon={
-											<Icon
-												svg={Cross}
-												height={16}
-												width={16}
-											/>
-										}
-										aria-label='Close'
-										data-qa-marker='qaid-review-section-modal-close-button'
-										data-testid='modal-close-icon'
-									/>
-								</Modal.Close>
-							</div>
-
-							{/* Scrollable Content */}
-							<div className={styles.content}>
-								<EspeonContent
-									collapsed={false}
-									{...commonReviewContentProps}
-									{...initialFilters}
-									userReviews={
-										showInitialReviewProps
-											? currentFilteredReviews
-											: userReviews
-									}
-									key={
-										showInitialReviewProps
-											? 'filtered-modal'
-											: 'default-modal'
-									}
-									shouldAutoFetchOnOpen={shouldAutoFetch}
-								/>
-							</div>
-						</Modal.Content>
-					</Modal.Portal>
-				</Modal.Root>
+					title={strings.REVIEWS.plural}
+					tgid={String(id)}
+					lang={lang ?? DEFAULT_LANG}
+					isMobile={false}
+					initialReviews={userReviews}
+					reviewsDetails={reviewsDetails}
+					reviewsFetcher={modalReviewsFetcher}
+					reviewsMediaFetcher={reviewsMediaFetcher}
+					strings={labels}
+					trackingContext={modalTrackingContext}
+					getRatingFilterLabel={getRatingFilterLabel}
+					getSortTypeLabel={getSortTypeLabel}
+					exposeSorting={exposeSorting}
+					exposeFiltering={exposeFiltering}
+					showLoadMore={exposeLoadMore}
+					reviewsPerPage={initialShowCount}
+					initialSortType={
+						initialFilters.initialReviewSortType ?? undefined
+					}
+					initialRatingFilter={
+						initialFilters.initialReviewRatingFilter
+					}
+					initialShowOnlyReviewsWithMedia={
+						initialFilters.initialMediaFilter
+					}
+					modalConfig={modalConfig}
+				/>
 			</Conditional>
 
 			<Conditional if={!onlyShowPopup}>
@@ -230,7 +244,6 @@ const ReviewSection = ({
 					onReviewFilterChange={handleReviewFilterChange}
 					onReviewSortChange={handleReviewSortChange}
 					onMediaFilterChange={handleMediaFilterChange}
-					onReviewsUpdate={handleReviewsUpdate}
 					{...initialFilters}
 					shouldAutoFetchOnOpen={false}
 				/>

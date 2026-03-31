@@ -99,3 +99,19 @@ beforeAll(() => {
 		disconnect() {}
 	};
 });
+
+// Radix UI generates element IDs with colons (e.g., `radix-:r5`) which are valid HTML
+// but invalid in CSS selectors. jsdom's nwsapi throws a SyntaxError when evaluating
+// CSS rules containing these IDs. Wrap getComputedStyle to suppress these errors so
+// @testing-library/user-event's pointer-events checks don't throw.
+const _getComputedStyle = window.getComputedStyle.bind(window);
+(window as any).getComputedStyle = (
+	element: Element,
+	pseudoElt?: string | null,
+) => {
+	try {
+		return _getComputedStyle(element, pseudoElt);
+	} catch {
+		return {} as CSSStyleDeclaration;
+	}
+};

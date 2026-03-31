@@ -8709,6 +8709,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       </div>
       <ul
         class="marquee_partners1_wrapper"
+        style="width: 100%; height: 100%; display: flex; flex-direction: row; overflow: hidden; list-style: none;"
       >
         <li>
           <div
@@ -9256,6 +9257,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       />
       <ul
         class="marquee_partners2_wrapper"
+        style="width: 100%; height: 100%; display: flex; flex-direction: row; overflow: hidden; list-style: none; transform: rotateY(180deg);"
       >
         <li>
           <div

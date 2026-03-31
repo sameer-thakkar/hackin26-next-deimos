@@ -1,6 +1,6 @@
-import { RichText } from 'prismic-reactjs';
-import type { TAccordion } from '@headout/espeon/components/LongformBlocks/LongformBlockAccordion';
 import type { TCollection } from 'Zustand/entityTypes/collection';
+
+import type { TAccordion } from '@headout/espeon/components/LongformBlocks/LongformBlockAccordion';
 
 import embedStructuredData from 'Components/common/embedStructuredData';
 
