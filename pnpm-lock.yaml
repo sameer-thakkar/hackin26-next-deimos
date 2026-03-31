@@ -24,8 +24,8 @@ importers:
         specifier: headout/aer#97cc59800b7b755891e636b14659610f8bc5beca
         version: git+https://git@github.com:headout/aer.git#97cc59800b7b755891e636b14659610f8bc5beca(@babel/core@7.26.0(supports-color@8.1.1))(@types/react@18.3.5)(prop-types@15.8.1)(react-is@19.1.0)(react@18.3.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@17.0.45)(typescript@5.7.3))
       '@headout/aqua':
-        specifier: 1.105.1
-        version: 1.105.1(d5cb0f820e3270892abd01e78977e520)
+        specifier: 1.108.6
+        version: 1.108.6(99ad3b329e07eba2330292870cb7efd0)
       '@headout/eevee':
         specifier: 5.13.0
         version: 5.13.0(@headout/pixie@2.2.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -1927,8 +1927,8 @@ packages:
       prop-types: ^15.7.2
       react: ^17.0.2
 
-  '@headout/aqua@1.105.1':
-    resolution: {integrity: sha512-jEfoYEG1hSaWWWCc+gAuu2qreFrAxnsW4QbnNnQ5v6j1dlbz7SX88UjrQvCcfZjLAT2K3Uv97QbjCa0ODCAB7w==, tarball: https://npm.pkg.github.com/download/@headout/aqua/1.105.1/a3aa39f9659a432983778151c7074f616c234cb7}
+  '@headout/aqua@1.108.6':
+    resolution: {integrity: sha512-puonrAplC+yeXT9zobTGoKuOgMCPeH2k67mPPPaSACoQ9K7214do4onbwhImsbEVQIXEpjRkKB/uEa0sQV//vw==, tarball: https://npm.pkg.github.com/download/@headout/aqua/1.108.6/d5a8f512709807fe3492bf75fb66b7a7b00d979f}
     peerDependencies:
       '@headout/fresh-aer': '*'
       '@react-native-community/netinfo': ^9.3.0
@@ -1937,6 +1937,8 @@ packages:
       '@react-navigation/native': '*'
       '@sentry/react-native': 6.14.0
       '@tanstack/query-core': 5.77.2
+      '@types/google-map-react': '*'
+      google-map-react: '*'
       jotai: ^2.7.1
       jotai-redux: ^0.2.1
       jotai-tanstack-query: ^0.9.0
@@ -1949,7 +1951,6 @@ packages:
       next: '*'
       qrcode.react: ^4.1.0
       react: '*'
-      react-gmaps: ^1.9.0
       react-localization: '*'
       react-native: '*'
       react-native-blob-util: ^0.16.2
@@ -2211,6 +2212,9 @@ packages:
 
   '@kwsites/promise-deferred@1.1.1':
     resolution: {integrity: sha512-GaHYm+c0O9MjZRu0ongGBRbinu8gVAMd2UZjji6jVmqKtZluZnptXGWhz1E8j8D2HJ3f/yMxKAUC0b+57wncIw==, tarball: https://registry.npmjs.org/@kwsites/promise-deferred/-/promise-deferred-1.1.1.tgz}
+
+  '@mapbox/point-geometry@0.1.0':
+    resolution: {integrity: sha512-6j56HdLTwWGO0fJPlrZtdU/B13q8Uwmo18Ck2GnGgN9PCFyKTZ3UbXeEdRFh18i9XQ92eH2VdtpJHpBD3aripQ==, tarball: https://registry.npmjs.org/@mapbox/point-geometry/-/point-geometry-0.1.0.tgz}
 
   '@mswjs/cookies@0.2.2':
     resolution: {integrity: sha512-mlN83YSrcFgk7Dm1Mys40DLssI1KdJji2CMKN8eOlBqsTADYzj2+jWzsANsUTFbxDMWPD5e9bfA1RGqBpS3O1g==, tarball: https://registry.npmjs.org/@mswjs/cookies/-/cookies-0.2.2.tgz}
@@ -4113,6 +4117,9 @@ packages:
 
   '@types/geojson@7946.0.16':
     resolution: {integrity: sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==, tarball: https://registry.npmjs.org/@types/geojson/-/geojson-7946.0.16.tgz}
+
+  '@types/google-map-react@2.1.10':
+    resolution: {integrity: sha512-8/0UllZS7tF08WNBRPQlSJCkETvz3e3sZoPxzDaWkj2iV5dmFSnOKXVtoeKo8dLZSe+RkLn479t1wj6nXmLLSA==, tarball: https://registry.npmjs.org/@types/google-map-react/-/google-map-react-2.1.10.tgz}
 
   '@types/google.maps@3.58.0':
     resolution: {integrity: sha512-rZPrbNHoGxeY70uuQYFLGQqcz5mLd3pZy0u286GSugvN7PLFsHNRF2wN2QXtUgNiC33IC0LX+MD3LGAC3wN7Eg==, tarball: https://registry.npmjs.org/@types/google.maps/-/google.maps-3.58.0.tgz}
@@ -6536,6 +6543,9 @@ packages:
   eventemitter3@3.1.2:
     resolution: {integrity: sha512-tvtQIeLVHjDkJYnzf2dgVMxfuSGJeM/7UCG17TT4EumTfNtF+0nebF/4zWOIkCreAbtNqhGEboB6BWrwqNaw4Q==, tarball: https://registry.npmjs.org/eventemitter3/-/eventemitter3-3.1.2.tgz}
 
+  eventemitter3@4.0.7:
+    resolution: {integrity: sha512-8guHBZCwKnFhYdHr2ysuRWErTwhoN2X8XELRlrRwpmfeY2jjuUN4taQMsULKUVo1K4DvZl+0pgfyoysHxvmvEw==, tarball: https://registry.npmjs.org/eventemitter3/-/eventemitter3-4.0.7.tgz}
+
   eventid@2.0.1:
     resolution: {integrity: sha512-sPNTqiMokAvV048P2c9+foqVJzk49o6d4e0D/sq5jog3pw+4kBgyR0gaM1FM7Mx6Kzd9dztesh9oYz1LWWOpzw==, tarball: https://registry.npmjs.org/eventid/-/eventid-2.0.1.tgz}
     engines: {node: '>=10'}
@@ -7114,6 +7124,13 @@ packages:
   google-logging-utils@1.1.1:
     resolution: {integrity: sha512-rcX58I7nqpu4mbKztFeOAObbomBbHU2oIb/d3tJfF3dizGSApqtSwYJigGCooHdnMyQBIw8BrWyK96w3YXgr6A==, tarball: https://registry.npmjs.org/google-logging-utils/-/google-logging-utils-1.1.1.tgz}
     engines: {node: '>=14'}
+
+  google-map-react@2.2.5:
+    resolution: {integrity: sha512-6n4pb4Ckmt3TnvJ5fNPSu2kceIItMrJR413YfX89tNq95nTipFwxL2lmeR+IHFl1cXzKpFvQ4leXzJza0LlapA==, tarball: https://registry.npmjs.org/google-map-react/-/google-map-react-2.2.5.tgz}
+    engines: {node: '>=10'}
+    peerDependencies:
+      react: ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
   google-proto-files@3.0.3:
     resolution: {integrity: sha512-7JaU/smPA/FpNsCaXyVjitwiQyn5zYC/ETA+xag3ziovBojIWvzevyrbVqhxgnQdgMJ0p1RVSvpzQL6hkg6yGw==, tarball: https://registry.npmjs.org/google-proto-files/-/google-proto-files-3.0.3.tgz}
@@ -14937,7 +14954,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@headout/aqua@1.105.1(d5cb0f820e3270892abd01e78977e520)':
+  '@headout/aqua@1.108.6(99ad3b329e07eba2330292870cb7efd0)':
     dependencies:
       '@headout/fresh-aer': 2.8.4(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@react-native-async-storage/async-storage': 1.24.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
@@ -14948,9 +14965,11 @@ snapshots:
       '@sentry/react-native': 4.15.2(encoding@0.1.13)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1)
       '@tanstack/query-core': 5.77.2
       '@tanstack/react-query': 5.77.2(react@18.3.1)
+      '@types/google-map-react': 2.1.10
       axios: 0.26.1
       dayjs: 1.11.13
       fuse.js: 6.6.2
+      google-map-react: 2.2.5(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       jotai: 2.10.3(@types/react@18.3.5)(react@18.3.1)
       jotai-redux: 0.2.1(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1))
       jotai-tanstack-query: 0.9.0(@tanstack/query-core@5.77.2)(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1))
@@ -14963,7 +14982,6 @@ snapshots:
       next: 14.2.28(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.8.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       qrcode.react: 4.1.0(react@18.3.1)
       react: 18.3.1
-      react-gmaps: 1.9.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-localization: 1.0.19(react@18.3.1)
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
       react-native-blob-util: 0.16.4(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -15369,6 +15387,8 @@ snapshots:
       - supports-color
 
   '@kwsites/promise-deferred@1.1.1': {}
+
+  '@mapbox/point-geometry@0.1.0': {}
 
   '@mswjs/cookies@0.2.2':
     dependencies:
@@ -18484,6 +18504,10 @@ snapshots:
 
   '@types/geojson@7946.0.16': {}
 
+  '@types/google-map-react@2.1.10':
+    dependencies:
+      '@types/react': 18.3.5
+
   '@types/google.maps@3.58.0': {}
 
   '@types/graceful-fs@4.1.9':
@@ -21424,6 +21448,8 @@ snapshots:
 
   eventemitter3@3.1.2: {}
 
+  eventemitter3@4.0.7: {}
+
   eventid@2.0.1:
     dependencies:
       uuid: 8.3.2
@@ -22237,6 +22263,15 @@ snapshots:
   google-logging-utils@0.0.2: {}
 
   google-logging-utils@1.1.1: {}
+
+  google-map-react@2.2.5(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      '@googlemaps/js-api-loader': 1.16.8
+      '@mapbox/point-geometry': 0.1.0
+      eventemitter3: 4.0.7
+      prop-types: 15.8.1
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
 
   google-proto-files@3.0.3:
     dependencies:
