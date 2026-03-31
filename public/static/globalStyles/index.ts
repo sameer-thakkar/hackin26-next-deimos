@@ -3,6 +3,8 @@ import { loadingDotsAnimation } from 'styles/animations';
 
 import { animations } from '@headout/eevee/animations';
 
+import { portalFlip } from 'Containers/common/notFound/styles';
+
 import { boosterShimmerAnimation } from 'Components/common/dex/animations';
 import {
 	float,
@@ -1028,5 +1030,6 @@ export const keyframeTokens = defineKeyframes({
 	rotateSvgPageLoaderDashOffset,
 	spinAnimation,
 	boosterShimmerAnimation,
+	portalFlip,
 	...animations,
 });
