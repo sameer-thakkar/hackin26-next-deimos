@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 /* eslint-disable-next-line no-restricted-imports */
-import styled, { css } from 'styled-components';
+import styled, { css as styledCss } from 'styled-components';
 import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import type { TProductMeetingPointDetailsSliceState } from 'Zustand/slices/productMeetingPointDetails/type';
 
@@ -13,6 +13,7 @@ import { Box } from '@headout/eevee';
 import type { EReviewRatingFilter } from '@headout/espeon/types';
 import { EReviewSortType } from '@headout/espeon/types';
 import { getLocalizedCount } from '@headout/espeon/utils/number';
+import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
@@ -63,6 +64,7 @@ import { getAllPlacesToVisitURL } from 'Utils/categoryUtils';
 import { getCityCountryCode, getCityCountryName } from 'Utils/cityUtils';
 import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import {
 	isCruisesItinerary as checkIfCruisesItinerary,
 	isHOHOItinerary as checkIfHOHOItinerary,
@@ -226,6 +228,8 @@ const ProductMeetingPointMap = dynamic(
 	{ ssr: false },
 );
 
+const whitelabelBreadCrumbStyle = css({ mb: '[6rem]' });
+
 const ProductPageWrapper = styled.div<{
 	$hasMachineTranslatedContent?: boolean;
 }>`
@@ -243,7 +247,7 @@ const ProductPageWrapper = styled.div<{
 		padding-bottom: 1.5rem;
 		${({ $hasMachineTranslatedContent }) =>
 			!$hasMachineTranslatedContent &&
-			css`
+			styledCss`
 				border-bottom: 1px solid ${colors.GREY.E2};
 			`}
 	}
@@ -1323,6 +1327,9 @@ class ProductPageElements extends ProductPageBase {
 		const productMeetingPointDetailsData =
 			productMeetingPointDetails[String(product?.id)] ?? null;
 		const hideHeadoutCarousel = this.props.hideHeadoutCarousel ?? false;
+		const isExternalWhitelabelHost = isExternalWhitelabel({
+			host: this.props.host,
+		});
 		const hideDownloadSection = this.props.hideDownloadSection ?? false;
 		const {
 			overlayVisible,
@@ -2076,13 +2083,21 @@ class ProductPageElements extends ProductPageBase {
 						<SpaceBlock space={3} />
 					</Conditional>
 
-					<BreadCrumbs
-						params={query}
-						location={location}
-						currentPage={currentPage}
-						shouldShowEntities={shouldShowEntities}
-						pagePadding='16px'
-					/>
+					<div
+						className={
+							isExternalWhitelabelHost
+								? whitelabelBreadCrumbStyle
+								: undefined
+						}
+					>
+						<BreadCrumbs
+							params={query}
+							location={location}
+							currentPage={currentPage}
+							shouldShowEntities={shouldShowEntities}
+							pagePadding='16px'
+						/>
+					</div>
 					<Conditional if={!hideDownloadSection}>
 						<DownloadAppSection />
 					</Conditional>

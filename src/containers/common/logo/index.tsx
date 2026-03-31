@@ -38,6 +38,7 @@ const LogoSection: React.FC<
 	linkProps,
 	layout = 'fill',
 	forceFullyWhitewash = false,
+	opaqueBgOnWhitewash = false,
 }) => {
 	const isWhitelabelHost = isWhitelabel({ host });
 	const {
@@ -55,6 +56,7 @@ const LogoSection: React.FC<
 		whitewash: forceFullyWhitewash || invertLogo,
 		'whitelabel-logo': isWhitelabelHost,
 		'with-powered-by': showPoweredLogo,
+		'logo-opaque-bg': opaqueBgOnWhitewash && forceFullyWhitewash,
 	});
 
 	const logoDimensions = !isWhitelabelHost

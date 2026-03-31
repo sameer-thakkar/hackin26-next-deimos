@@ -9,6 +9,7 @@ import { useZStore } from 'Zustand/ZustandProvider';
 
 import type { TLanguageCode } from '@headout/aqua';
 import { Box } from '@headout/eevee';
+import { cx } from '@headout/pixie/css';
 
 import {
 	BelowFoldSections,
@@ -34,9 +35,11 @@ import {
 } from 'Utils/collectionsUtils';
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import {
 	getCity,
 	getCurrentCity,
+	getHost,
 	isBot as isBotSelector,
 } from 'Utils/stateUtils';
 
@@ -50,7 +53,7 @@ import {
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { collectionsPageRecipe } from './styles';
+import { collectionsPageRecipe, whitelabelBreadCrumbStyle } from './styles';
 import type { TCollectionsPageProps, TIdleWindow } from './types';
 import { ECollectionCardFilter } from './types';
 
@@ -209,6 +212,8 @@ const CollectionsPage = ({
 		};
 	}, shallowEqual);
 	const isBot = useSelector(isBotSelector);
+	const host = useSelector(getHost);
+	const isExternalWhitelabelHost = isExternalWhitelabel({ host });
 	const { payloadData } = payloadLongFormContent || {};
 	const payloadBlocks = payloadData?.data?.content?.blocks;
 
@@ -430,7 +435,12 @@ const CollectionsPage = ({
 				</LazyComponent>
 			</Conditional>
 
-			<LazyComponent className={styles.breadCrumbWrapper}>
+			<LazyComponent
+				className={cx(
+					styles.breadCrumbWrapper,
+					isExternalWhitelabelHost && whitelabelBreadCrumbStyle,
+				)}
+			>
 				<BreadCrumb
 					linkTexts={linkTexts}
 					linkUrls={linkUrls}

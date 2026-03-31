@@ -23,6 +23,7 @@ import {
 	getCitiesMap,
 	getCurrentCityCode,
 	getCurrentPage,
+	getDomainConfig,
 	getHost,
 	getUser,
 } from 'Utils/stateUtils';
@@ -133,6 +134,7 @@ type StickyFooterElementsProps = {
 	gtm?: any;
 	paramLang: string;
 	user: any;
+	showLoginWrapper?: boolean;
 };
 
 type StickyFooterElementsState = any;
@@ -260,6 +262,7 @@ class StickyFooterElements extends React.Component<
 			currentCityCode,
 			paramLang,
 			user,
+			showLoginWrapper = true,
 		} = this.props;
 		const isUserLoggedIn = Boolean(user);
 		const { pathname } = location;
@@ -327,34 +330,36 @@ class StickyFooterElements extends React.Component<
 							</LSpan>
 						</div>
 					</button>
-					<Link
-						href={`${paramLang ? '/[lang]' : ''}/profile`}
-						as={`${paramLang ? `/${paramLang}` : ''}/profile`}
-						className={`tile account-tab`}
-						onClick={this.switchActiveTab}
-					>
-						<>
-							{isUserLoggedIn ? (
-								<>{this.getUserImage()}</>
-							) : (
-								<div className='icon'>
-									<Icon
-										svg={
-											activeTab === 'account-tab'
-												? UserFilled
-												: User
-										}
-										width={20}
-									/>
+					<Conditional if={showLoginWrapper}>
+						<Link
+							href={`${paramLang ? '/[lang]' : ''}/profile`}
+							as={`${paramLang ? `/${paramLang}` : ''}/profile`}
+							className={`tile account-tab`}
+							onClick={this.switchActiveTab}
+						>
+							<>
+								{isUserLoggedIn ? (
+									<>{this.getUserImage()}</>
+								) : (
+									<div className='icon'>
+										<Icon
+											svg={
+												activeTab === 'account-tab'
+													? UserFilled
+													: User
+											}
+											width={20}
+										/>
+									</div>
+								)}
+								<div className='footer-element-text'>
+									<LSpan className={'text'}>
+										{strings.STICKY_FOOTER.HEADING.ACCOUNT}
+									</LSpan>
 								</div>
-							)}
-							<div className='footer-element-text'>
-								<LSpan className={'text'}>
-									{strings.STICKY_FOOTER.HEADING.ACCOUNT}
-								</LSpan>
-							</div>
-						</>
-					</Link>
+							</>
+						</Link>
+					</Conditional>
 				</StickyFooterWrapper>
 			</Conditional>
 		);
@@ -368,6 +373,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	currentCityCode: getCurrentCityCode(state),
 	paramLang: ownProps.router.query.lang,
 	user: getUser(state) || null,
+	showLoginWrapper: getDomainConfig(state)?.login?.showWrapper ?? true,
 });
 
 const StickyFooter = withRouter(connect(mapStateToProps)(StickyFooterElements));

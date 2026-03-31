@@ -41,6 +41,10 @@ export const isWhitelabel = ({ host }: { host?: string }) => {
 	}
 };
 
+export const isTheatreland = ({ host }: { host?: string }) =>
+	host === 'theatreland.headout.com' ||
+	host === 'theatreland.test-headout.com';
+
 export const isExternalWhitelabel = ({ host }: { host?: string }) => {
 	switch (host) {
 		case 'book.tickets.co.uk':

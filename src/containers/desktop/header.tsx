@@ -41,7 +41,7 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
-import { isExternalWhitelabel } from 'Utils/hostUtils';
+import { isExternalWhitelabel, isTheatreland } from 'Utils/hostUtils';
 import { error } from 'Utils/logUtils';
 import {
 	getCategoriesInfoByCityCode,
@@ -1106,6 +1106,7 @@ class HeaderElements extends React.Component<
 			isExternalWhitelabel({ host }) &&
 			!showHelpLink &&
 			!showLoginWrapper;
+		const isTheatrelandHost = isTheatreland({ host });
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isGuaranteePage = this.isGuaranteePage();
 		const isCreatorsCampaignPage = this.isCreatorsCampaignPage();
@@ -1138,6 +1139,7 @@ class HeaderElements extends React.Component<
 						{/* @ts-expect-error TS(2739): Type '{ forceFullyWhitewash: any; clickUrl: string... Remove this comment to see the full error message */}
 						<Logo
 							forceFullyWhitewash={isTransparentHeader}
+							opaqueBgOnWhitewash={isTheatrelandHost}
 							clickUrl={landingUrl || '/'}
 						/>
 

@@ -15,6 +15,12 @@ export const LogoWrapper = styled.div`
 		&.whitewash {
 			filter: brightness(0) invert(1) !important;
 		}
+		&.logo-opaque-bg {
+			filter: none !important;
+			background: white;
+			padding-right: 2px;
+			border-radius: 2px;
+		}
 	}
 
 	.whitelabel-logo:not(.with-powered-by) {

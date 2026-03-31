@@ -27,6 +27,7 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
+import { isTheatreland } from 'Utils/hostUtils';
 import { searchInputFocusHandler } from 'Utils/searchUtils';
 import {
 	getActiveModal,
@@ -620,7 +621,8 @@ class HeaderElements extends React.Component<
 			location,
 			isAtTop,
 		} = this.props;
-		const { activeModal } = this.props;
+		const { activeModal, host } = this.props;
+		const isTheatrelandHost = isTheatreland({ host });
 		if (!languageMap) return;
 		const currency =
 			currencyCode ||
@@ -681,6 +683,7 @@ class HeaderElements extends React.Component<
 							{/* @ts-expect-error */}
 							<Logo
 								forceFullyWhitewash={transparentBar}
+								opaqueBgOnWhitewash={isTheatrelandHost}
 								clickUrl='/'
 							/>
 						</Conditional>

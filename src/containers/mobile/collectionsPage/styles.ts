@@ -1,4 +1,6 @@
-import { sva } from '@headout/pixie/css';
+import { css, sva } from '@headout/pixie/css';
+
+export const whitelabelBreadCrumbStyle = css({ mb: '[6rem]' });
 
 export const collectionsPageRecipe = sva({
 	slots: [

@@ -6,6 +6,7 @@ export interface ILogoSection {
 	layout?: ILayoutValue;
 	whitewash?: boolean;
 	forceFullyWhitewash?: boolean;
+	opaqueBgOnWhitewash?: boolean;
 	confirmationPageLogo?: boolean;
 }
 
