@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import Router from 'next/router';
 
 import {
 	RECENTLY_SEARCHED,
@@ -184,11 +185,28 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		inputRef.current?.focus();
 	};
 
+	const handleSearchSubmitOnKeyboard = () => {
+		const hasInputValue = universalInputValue.trim();
+		const hasSearchResultsAndUrl =
+			combinedSearchResults.length && searchPageUrl;
+
+		if (!hasInputValue || !hasSearchResultsAndUrl) {
+			inputRef.current?.blur();
+			return;
+		}
+
+		handleResultsClick({
+			searchType: ANALYTICS_PROPERTIES.ENTER_KEY,
+		});
+		Router.push(searchPageUrl);
+	};
+
 	const handleKeyDown = (event: React.KeyboardEvent) => {
 		const { key } = event;
 
 		if (key === 'Enter') {
-			inputRef.current.blur();
+			event.preventDefault();
+			handleSearchSubmitOnKeyboard();
 		}
 	};
 
