@@ -267,6 +267,64 @@ const StyledFootNote = styled.div`
 	}
 `;
 
+type CalendarInventoryItem = {
+	isDummy: boolean;
+	isEmpty: boolean;
+	isAvailable: boolean;
+	date: string | null;
+	day: string | null;
+	priceTag: unknown;
+	key: string | number;
+};
+
+/**
+ * Strips leading all-unavailable 7-day rows from the first month's inventory,
+ * then pads the remaining items to a full row of 7 with empty placeholder cells.
+ * This keeps the calendar grid aligned with the Mon–Sun day-of-week headers.
+ * A fresh array is always returned to avoid mutating the original prop.
+ *
+ * @param invs - Inventory items for the first calendar month, sourced from `inventoryListsMap`.
+ * @returns A new array with leading unavailable rows removed and trailing empty cells appended.
+ */
+function processFirstMonthInventory(
+	invs: CalendarInventoryItem[],
+): CalendarInventoryItem[] {
+	let result = invs;
+	let i = 0,
+		count = 0;
+	while (i < result.length) {
+		if (!result[i].isAvailable) count++;
+		if ((i + 1) % TOTAL_WEEK_DAYS === 0) {
+			if (count === TOTAL_WEEK_DAYS) {
+				// Whole row is unavailable — drop it and restart
+				count = 0;
+				i = -1;
+				result = result.slice(TOTAL_WEEK_DAYS);
+			} else {
+				// Row has at least one available date — keep the rest
+				break;
+			}
+		}
+		i++;
+	}
+	// Pad the final partial row so the grid doesn't collapse mid-week
+	const remainder = result.length % TOTAL_WEEK_DAYS;
+	if (remainder > 0 && result.length < TOTAL_WEEK_DAYS) {
+		const paddingCount = TOTAL_WEEK_DAYS - remainder;
+		const padding = Array.from({ length: paddingCount }, (_, j) => ({
+			isDummy: false,
+			isEmpty: true,
+			isAvailable: false,
+			date: null,
+			day: null,
+			priceTag: null,
+			key: `empty-pad-${j}`,
+		}));
+		result = [...result, ...padding];
+	}
+	return result;
+}
+
 const Calendar = ({
 	selfRef,
 	product,
@@ -566,31 +624,12 @@ const Calendar = ({
 		const months = [...invListsMap.keys()];
 		// Logic for truncated calendars
 		if (type === CAL_TYPES.REGULAR_CALENDAR && months.length >= 1) {
-			let firstMonthInvs = invListsMap.get(months[0]),
-				i = 0,
-				count = 0;
-			while (i < (firstMonthInvs as any).length) {
-				if (!(firstMonthInvs as any)[i].isAvailable) count++;
-				/**
-				 * If first 7 invs of the array are unavailable => Slice first 7 invs (remove the whole row from calendar)
-				 * If count < 7, then we have atleast one available inv => Show the complete row and whole calendar afterwards
-				 */
-				if ((i + 1) % TOTAL_WEEK_DAYS === 0) {
-					if (count === TOTAL_WEEK_DAYS) {
-						// reset counters values and slice first seven invs
-						count = 0;
-						i = -1;
-						firstMonthInvs = (firstMonthInvs as any).slice(
-							TOTAL_WEEK_DAYS,
-							(firstMonthInvs as any).length,
-						);
-					} else {
-						break;
-					}
-				}
-				i++;
-			}
-			invListsMap.set(months[0], firstMonthInvs);
+			invListsMap.set(
+				months[0],
+				processFirstMonthInventory(
+					invListsMap.get(months[0]) as CalendarInventoryItem[],
+				),
+			);
 		}
 		setTruncatedInvListsMap(invListsMap);
 	}, [inventoryListsMap, type]);
