@@ -147,6 +147,7 @@ import {
 	COLLECTION_TYPE,
 	COOKIE,
 	CREATORS_CAMPAIGN_ROUTE,
+	DEX_PN_ROUTE,
 	CUSTOM_HEADER,
 	DEFAULT_LANG,
 	DEVICE_TYPE,
@@ -886,7 +887,7 @@ class AppElementsClass extends App<Props> {
 			'/feedback',
 			location,
 		);
-		const isDexPnPage = doesCurrentRouteIncludeString('/dex-pn', location);
+		const isDexPnPage = doesCurrentRouteIncludeString(DEX_PN_ROUTE, location);
 		const isGuaranteePage = doesCurrentRouteIncludeString(
 			'/guarantee',
 			location,

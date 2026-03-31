@@ -89,6 +89,7 @@ import {
 	COOKIE,
 	COOKIE_DELIMITER,
 	CREATORS_CAMPAIGN_ROUTE,
+	DEX_PN_ROUTE,
 	DEVICE_TYPE,
 	FLEXIBLE_START_TIME,
 	GRAND_PRIX,
@@ -474,7 +475,7 @@ export const hideMobileStickyFooter = ({ currentPage, location }: any) =>
 	(isBookingFlowPage({ currentPage, location }) &&
 		hideFooterOnMobileBookingFlow({ location })) ||
 	doesCurrentRouteIncludeString('/profile/booking', location) ||
-	doesCurrentRouteIncludeString('/dex-pn', location) ||
+	doesCurrentRouteIncludeString(DEX_PN_ROUTE, location) ||
 	doesCurrentRouteIncludeString('/audio-guide', location) ||
 	doesCurrentRouteIncludeString('/confirmation', location) ||
 	doesCurrentRouteIncludeString(CREATORS_CAMPAIGN_ROUTE, location);

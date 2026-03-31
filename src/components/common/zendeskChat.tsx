@@ -12,6 +12,8 @@ import {
 	isHelpPageUrl,
 } from 'Utils/urlUtils';
 
+import { DEX_PN_ROUTE } from 'Constants/constants';
+
 interface IZendeskChat {
 	isBot?: boolean;
 	location?: any;
@@ -27,6 +29,7 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 	const isConfirmationPage = isConfirmationPageUrl(pathname);
 	const isCartRecommendationsPage = isCartRecommendationsPageUrl(pathname);
 	const isEmbeddableVoucherPage = pathname === '/voucher/embed';
+	const isDexPnPage = pathname === DEX_PN_ROUTE;
 
 	const { zendeskChatDisableStatusFromStore } = useSelector(state => ({
 		zendeskChatDisableStatusFromStore:
@@ -40,6 +43,7 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 			isEmbeddableVoucherPage ||
 			zendeskChatDisableStatusFromStore ||
 			isCartRecommendationsPage ||
+			isDexPnPage ||
 			!isDesktop ||
 			!isZendeskChatEnabled,
 		[
@@ -48,6 +52,7 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 			isZendeskChatEnabled,
 			zendeskChatDisableStatusFromStore,
 			isCartRecommendationsPage,
+			isDexPnPage,
 		],
 	);
 

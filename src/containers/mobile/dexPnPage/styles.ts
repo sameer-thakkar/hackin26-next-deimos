@@ -162,8 +162,11 @@ export const dexPnStyles = sva({
 			transform: 'scaleX(-1)',
 		},
 		reviewCardWrapper: {
+			width: '100%',
+			overflow: 'hidden',
 			'& > *': {
 				height: '100%',
+				minWidth: '0!',
 				margin: '0!',
 				boxShadow: 'none!',
 				borderWidth: '1px!',
