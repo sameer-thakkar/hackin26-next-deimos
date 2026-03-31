@@ -43,7 +43,7 @@ export const useFetchCollectionProducts = (
 				filteredCollections.map(collection =>
 					loadProductsByCollectionId({
 						collectionId: `${collection.id}`,
-						limit: 4,
+						limit: 6,
 						lang,
 						currencyParam,
 					}),

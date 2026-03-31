@@ -57,7 +57,7 @@ export const topAttractionsDataLoader = async (props: {
 				lang,
 				currencyParam,
 				collectionId: String(item.id),
-				limit: 4,
+				limit: 6,
 				offset: 0,
 			});
 		},

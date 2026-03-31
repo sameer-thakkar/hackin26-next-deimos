@@ -168,7 +168,7 @@ const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 				>
 					<SliceTopAttractionsSectionLoader
 						collectionCardCount={4}
-						experienceCardCount={4}
+						experienceCardCount={6}
 						showExperienceCardsForFirst={true}
 					/>
 					<SliceTopAttractionsSection
