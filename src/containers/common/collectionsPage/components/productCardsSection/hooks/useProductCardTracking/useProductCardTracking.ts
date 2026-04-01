@@ -1,6 +1,8 @@
 import { useCallback, useRef } from 'react';
 import type { TProduct } from 'Zustand/entityTypes/product';
 
+import type { TLanguages } from '@headout/espeon/constants/localisation';
+
 import { trackEvent } from 'Utils/analytics';
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { getProductBoosterPresentation } from 'Utils/productBoostersUtils';
@@ -26,7 +28,10 @@ export const useProductCardTracking = ({
 		(product: TProduct & { position: number }) => {
 			scheduleIdleTask(() => {
 				const { hasBooster, boosterVolume } =
-					getProductBoosterPresentation(product.guestCount);
+					getProductBoosterPresentation(
+						product.guestCount,
+						lang as TLanguages,
+					);
 
 				trackEvent({
 					eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_VIEWED,
@@ -44,7 +49,7 @@ export const useProductCardTracking = ({
 				});
 			});
 		},
-		[],
+		[lang],
 	);
 
 	const handleCardClick = useCallback(

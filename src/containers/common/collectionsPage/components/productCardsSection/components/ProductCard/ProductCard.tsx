@@ -7,6 +7,7 @@ import { Button } from '@headout/eevee';
 // Static: nested dynamic imports aren't preloaded by Next.js, causing a chunk waterfall
 import { HorizontalProductCardMweb } from '@headout/espeon/components/HorizontalProductCard/HorizontalProductCardMweb';
 import { HorizontalProductCardSkeleton } from '@headout/espeon/components/HorizontalProductCard/HorizontalProductCardSkeleton';
+import type { TLanguages } from '@headout/espeon/constants/localisation';
 import type { TProductCard } from '@headout/espeon/types';
 
 import {
@@ -66,7 +67,11 @@ export const ProductCard = memo(
 		});
 
 		const { boosterLabel, hasBooster, boosterVolume } = useMemo(
-			() => getProductBoosterPresentation(product.guestCount),
+			() =>
+				getProductBoosterPresentation(
+					product.guestCount,
+					lang as TLanguages,
+				),
 			[product.guestCount, lang],
 		);
 
