@@ -2133,7 +2133,7 @@ export const TR = {
 	SCROLL_TO_DETAILS: 'Detaylar için kaydırın',
 
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'Geçen ay +{0} rezervasyon',
+		BOOKED_THIS: '{0} kişi rezervasyon yaptı',
 		SEE_MORE: '{0} Alternatifi Gör',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

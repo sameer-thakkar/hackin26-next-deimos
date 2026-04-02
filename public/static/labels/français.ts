@@ -2563,7 +2563,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: '{0}+ réservations en un mois',
+		BOOKED_THIS: 'Déjà {0} réservations',
 		SEE_MORE: 'Voir {0} autres',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

@@ -1,4 +1,4 @@
-import { shortenNumberToUnits } from '@headout/espeon/utils/number';
+import { formatBookingCount } from '@headout/espeon/utils/booking';
 
 import { getRandomImage } from 'Utils/reviewUtils';
 
@@ -25,10 +25,11 @@ export const mapCollectionsToCardProps = ({
 			cityCode: collectionCityCode,
 			ratings,
 			listingPrice,
-			lastMonthBookingCount,
+			guestCount,
 		} = collection;
 
 		const products = allCollectionProducts[String(collectionId)] ?? [];
+		const { aggregate } = guestCount || {};
 
 		const { firstUserImage, secondUserImage } =
 			getCollectionImages(displayName);
@@ -54,13 +55,11 @@ export const mapCollectionsToCardProps = ({
 
 		return {
 			collectionInfo: collectionInfo,
-			...(lastMonthBookingCount && {
-				bookingInfo: {
-					visibleBookingsCount: shortenNumberToUnits(
-						lastMonthBookingCount,
-					),
-				},
-			}),
+			bookingInfo: {
+				...(aggregate && {
+					lifetimeGuestCount: formatBookingCount(aggregate, lang),
+				}),
+			},
 			rankImageUrl: COLLECTION_CARD_RANK_FONTS[index] || undefined,
 			firstUserImage,
 			secondUserImage,
@@ -71,7 +70,7 @@ export const mapCollectionsToCardProps = ({
 			shouldShowSeeAll: products.length >= 3,
 			lang,
 			labels: {
-				bookings: strings.TOFU.BOOKINGS_LAST_MONTH,
+				bookings: strings.TOFU.BOOKED_THIS,
 				from: strings.FROM,
 				new: strings.CMN_NEW,
 				offPercentage: strings.OFF_PERCENT,

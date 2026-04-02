@@ -2058,7 +2058,7 @@ export const ZH_HANS = {
 		},
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: '{0}+ 上月预订量',
+		BOOKED_THIS: '已有 {0} 人预订',
 		SEE_MORE: '参见{0} 更多',
 	},
 	ENTERTAINMENT_COLLECTIONS: {

@@ -3289,7 +3289,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		SELECT_CTA_TYPE: 'Zoek een andere plek',
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: '{0}+ boekingen in een maand',
+		BOOKED_THIS: '{0} keer geboekt',
 		SEE_MORE: 'Zie {0} andere',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

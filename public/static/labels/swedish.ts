@@ -2124,7 +2124,7 @@ export const SV = {
 		'Betygen består av verifierade recensioner från både Headout-gäster och våra betrodda partner som driver upplevelsen lokalt. Alla recensioner kommer från verkliga resenärer som har deltagit i upplevelsen.',
 	SCROLL_TO_DETAILS: 'Skrolla för mer information',
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'Över {0} bokningar förra månaden',
+		BOOKED_THIS: '{0} har bokat detta',
 		SEE_MORE: 'Se fler',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

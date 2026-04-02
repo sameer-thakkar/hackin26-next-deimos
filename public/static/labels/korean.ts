@@ -2148,7 +2148,7 @@ export const KO = {
 		},
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: '{0}+ 지난달 예약 건수',
+		BOOKED_THIS: '{0}명이 예약했어요',
 		SEE_MORE: '{0} 자세히 보기',
 	},
 	ENTERTAINMENT_COLLECTIONS: {

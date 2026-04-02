@@ -4060,7 +4060,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: '{0}+ bookings last month',
+		BOOKED_THIS: '{0} booked this',
 		SEE_MORE: 'See {0} more',
 	},
 	ENTERTAINMENT_COLLECTIONS: {

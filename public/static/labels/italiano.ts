@@ -2919,7 +2919,7 @@ export const IT = {
 	},
 
 	TOFU: {
-		BOOKINGS_LAST_MONTH: '{0}+ prenotazioni in un mese',
+		BOOKED_THIS: 'Prenotato da {0} persone',
 		SEE_MORE: 'Vedi altri {0}',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

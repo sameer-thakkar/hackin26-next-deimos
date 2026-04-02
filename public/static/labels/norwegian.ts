@@ -2115,7 +2115,7 @@ export const NO = {
 	SCROLL_TO_DETAILS: 'Rull for flere opplysninger',
 
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'Mer enn {0} bestillinger forrige måned',
+		BOOKED_THIS: '{0} har bestilt dette',
 		SEE_MORE: 'Se {0} flere',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

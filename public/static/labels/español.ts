@@ -3891,7 +3891,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SELECT_CTA_TYPE: 'Seleccionar otro horario',
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'Más de {0} reservas en un mes',
+		BOOKED_THIS: 'Reservado {0} veces',
 		SEE_MORE: 'Ver {0} más',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

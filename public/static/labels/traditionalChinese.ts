@@ -100,6 +100,10 @@ export const ZH_HANT = {
 		1: '糟糕至極',
 	},
 
+	TOFU: {
+		BOOKED_THIS: '已有 {0} 人预订',
+		SEE_MORE: '参见{0} 更多',
+	},
 	// productBottomTrustInfo.jsx PBTI
 	PBTI_TITLE_1: '百分之百支付保障',
 

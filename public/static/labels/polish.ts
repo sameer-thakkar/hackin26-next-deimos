@@ -3020,7 +3020,7 @@ export const PL = {
 	},
 	SCROLL_TO_DETAILS: 'Przewiń, aby dowiedzieć się więcej',
 	TOFU: {
-		BOOKINGS_LAST_MONTH: '{0}+ rezerwacji w zeszłym miesiącu',
+		BOOKED_THIS: 'Zarezerwowane przez {0} użytkowników',
 		SEE_MORE: 'Zobacz jeszcze {0}',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

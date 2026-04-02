@@ -3823,7 +3823,7 @@ export const DE = {
 		SELECT_CTA_TYPE: 'Anderes Zeitfenster wählen',
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'Über {0} Buchungen letzten Monat',
+		BOOKED_THIS: 'Über {0}mal gebucht',
 		SEE_MORE: '{0} weitere anzeigen',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

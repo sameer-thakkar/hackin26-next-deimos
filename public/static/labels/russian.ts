@@ -3018,7 +3018,7 @@ export const RU = {
 	},
 	SCROLL_TO_DETAILS: 'Пролистайте для большей информации',
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'Более {0} бронирований в прошлом месяце',
+		BOOKED_THIS: 'Это забронировали {0} гостей',
 		SEE_MORE: 'Посмотреть ещё {0}',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

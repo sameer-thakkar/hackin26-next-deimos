@@ -3894,7 +3894,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SELECT_CTA_TYPE: 'Encontre outro horário.',
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'Mais de {0} reservas em um mês',
+		BOOKED_THIS: '{0} pessoas já reservaram',
 		SEE_MORE: 'Ver mais {0}',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

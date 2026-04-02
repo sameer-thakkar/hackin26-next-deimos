@@ -2147,7 +2147,7 @@ export const RO = {
 	},
 	SCROLL_TO_DETAILS: 'Derulați pentru mai multe detalii',
 	TOFU: {
-		BOOKINGS_LAST_MONTH: '{0}+ rezervări luna trecută',
+		BOOKED_THIS: '{0} au rezervat',
 		SEE_MORE: 'Vedeți încă {0}',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

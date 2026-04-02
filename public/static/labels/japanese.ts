@@ -2143,7 +2143,7 @@ export const JA = {
 		},
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: '{0}+ 先月の予約状況',
+		BOOKED_THIS: '{0}名が予約しました',
 		SEE_MORE: '{0} もっと見る',
 	},
 	ENTERTAINMENT_COLLECTIONS: {
