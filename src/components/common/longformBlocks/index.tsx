@@ -6,7 +6,7 @@ import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
 
 import { blockComponents } from './constants';
 
-const Blocks = ({ blocks }: any) => {
+const Blocks = ({ blocks, variant }: any) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const currentPage = useSelector(state => getCurrentPage(state));
 
@@ -22,7 +22,7 @@ const Blocks = ({ blocks }: any) => {
 				);
 
 				const shouldDisplay = !hideBlock;
-				const commonProps = { isMobile, currentPage };
+				const commonProps = { isMobile, currentPage, variant };
 
 				if (
 					blockType &&

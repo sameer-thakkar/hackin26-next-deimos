@@ -45,7 +45,10 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 		};
 
 		const params = new URLSearchParams();
-		if (draft === 'true') params.append('draft', 'true');
+		if (draft === 'true') {
+			params.append('draft', 'true');
+			params.append('bypassCache', 'true');
+		}
 		if (lang && typeof lang === 'string')
 			params.append('locale', getPayloadLangCode(lang));
 
