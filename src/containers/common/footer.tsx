@@ -481,13 +481,13 @@ const FooterElements = (props: FooterElementsProps) => {
 			icon: <Icon svg={Help} height={12} width={12} />,
 			onClick: onInitiateHelp,
 		},
-		{
-			label: strings.FT_CHAT,
-			href: '',
-			rel: 'noreferrer noopener',
-			icon: <Icon svg={Chatbox} height={12} width={12} />,
-			onClick: onInitiateChat,
-		},
+		// {
+		// 	label: strings.FT_CHAT,
+		// 	href: '',
+		// 	rel: 'noreferrer noopener',
+		// 	icon: <Icon svg={Chatbox} height={12} width={12} />,
+		// 	onClick: onInitiateChat,
+		// },
 		{
 			label: strings.FT_CALL,
 			href: '',
