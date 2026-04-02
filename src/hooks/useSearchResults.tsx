@@ -14,6 +14,7 @@ import { addQueryParamsToUrl } from 'Utils/urlUtils';
 
 import {
 	MAX_RESULTS_SEARCH_DROPDOWN,
+	MAX_SEARCH_QUERY_LENGTH,
 	SEARCH_DEBOUNCE_DELAY,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
@@ -109,7 +110,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 	};
 
 	const fetchSearchResults = () => {
-		if (searchQuery?.length > 30) {
+		if (searchQuery?.length > MAX_SEARCH_QUERY_LENGTH) {
 			setIsFetchingResults(false);
 			clearSearchResults();
 			return;

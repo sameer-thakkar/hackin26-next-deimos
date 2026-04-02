@@ -884,6 +884,7 @@ export const MWEB_DRAWER_TYPES = {
 };
 
 export const SEARCH_DEBOUNCE_DELAY = 250;
+export const MAX_SEARCH_QUERY_LENGTH = 200;
 
 const LIVE_CHAT_DELAY = 7000;
 
