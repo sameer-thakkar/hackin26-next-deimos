@@ -30,8 +30,8 @@ importers:
         specifier: 5.14.3
         version: 5.14.3(@headout/pixie@2.2.2)(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(country-telephone-data@0.6.3)(libphonenumber-js@1.12.37)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.71.1(react@18.3.1))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 2.56.1
-        version: 2.56.1(80b6bacd63ab1c5c817cdd163305a343)
+        specifier: 2.57.0
+        version: 2.57.0(80b6bacd63ab1c5c817cdd163305a343)
       '@headout/onix':
         specifier: 4.2.8
         version: 4.2.8(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -2269,8 +2269,8 @@ packages:
       react-dom: ^18.3.1
       react-hook-form: ^7.54.2
 
-  '@headout/espeon@2.56.1':
-    resolution: {integrity: sha512-wAMVHM7NCDLpR5BIFe7sGaXMRA8xihr/4/HoRvBy2BUb4rSWT8YVzYIw8YpLyo+Eyv/0jeJ6gBA+uqihSVRudw==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.56.1/3094153810d7e980ff959b5e6721010da491c93e}
+  '@headout/espeon@2.57.0':
+    resolution: {integrity: sha512-zl5yjadxY2BPt880MYRT4cTgawnwEzR2b3ALthAzezgE3kmSV6PymLotT+BrWgw8q9m0N0XeRseeLxjoSYX5Yw==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.57.0/ff4f3034bf776d4431e175e9ae9196e5c54dfc49}
     peerDependencies:
       '@headout/eevee': 5.14.3
       '@headout/onix': 4.2.8
@@ -15236,7 +15236,7 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@2.56.1(80b6bacd63ab1c5c817cdd163305a343)':
+  '@headout/espeon@2.57.0(80b6bacd63ab1c5c817cdd163305a343)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.10
       '@googlemaps/polyline-codec': 1.0.28
