@@ -15,6 +15,7 @@ import type { TTopShowsProps } from 'Containers/common/entertainmentCollectionPa
 import {
 	ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_CARDS_TO_FETCH,
 	ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_PRODUCT_CARD_SCROLL_OFFSET,
+	QAID_TOP_SHOWS_SHOW_MORE_BUTTON,
 } from 'Containers/common/entertainmentCollectionPage/constants';
 
 import useOnScreen from 'Hooks/useOnScreen';
@@ -198,6 +199,7 @@ export const TopShows = ({
 						)}
 						state={isFetching ? 'loading' : 'default'}
 						width={isMobile ? '100%' : 266}
+						data-qa-marker={QAID_TOP_SHOWS_SHOW_MORE_BUTTON}
 						{...buttonAdditionalProps}
 					/>
 				</Box>

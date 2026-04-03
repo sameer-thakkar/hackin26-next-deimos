@@ -28,6 +28,7 @@ import {
 	CHILD_COLLECTION_SECTION_PREFETCH_THRESHOLD,
 	CHILD_COLLECTION_SECTION_SLIDES_TO_SCROLL_BY,
 	CHILD_COLLECTION_SECTION_SLIDES_TO_SHOW,
+	QAID_CHILD_COLLECTION_SECTION_TITLE,
 } from 'Containers/common/entertainmentCollectionPage/constants';
 import { useSectionProducts } from 'Containers/common/entertainmentCollectionPage/hooks/useSectionProducts';
 
@@ -156,6 +157,7 @@ export const ChildCollectionSection = ({
 					as='h3'
 					textStyle={isMobile ? 'heading.regular' : 'display.xs'}
 					color='semantic.text.grey.2'
+					data-qa-marker={QAID_CHILD_COLLECTION_SECTION_TITLE}
 				>
 					{title}
 				</Text>

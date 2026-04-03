@@ -86,6 +86,14 @@ export const CHILD_COLLECTION_SECTION_DEFAULT_LIMIT =
 export const CHILD_COLLECTION_SECTION_DEFAULT_OFFSET = 0;
 
 // ============================================================================
+// QA Markers
+// ============================================================================
+
+export const QAID_TOP_SHOWS_SHOW_MORE_BUTTON = 'qaid-show-more-shows';
+export const QAID_CHILD_COLLECTION_SECTION_TITLE =
+	'qaid-child-collection-section-title';
+
+// ============================================================================
 // Page Layout Constants
 // ============================================================================
 
