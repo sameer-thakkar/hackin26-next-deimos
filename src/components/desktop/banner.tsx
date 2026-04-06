@@ -78,6 +78,8 @@ type Props = {
 	renderImage?: boolean;
 	cityDisplayName: string;
 	bannerIndex: number;
+	hideText?: boolean;
+	imageHeight?: number;
 };
 
 const Banner = ({
@@ -86,6 +88,8 @@ const Banner = ({
 	renderImage = false,
 	cityDisplayName,
 	bannerIndex,
+	hideText = false,
+	imageHeight,
 }: Props) => {
 	const { currentPage }: { currentPage: string } = useSelector(state => ({
 		currentPage: getCurrentPage(state),
@@ -99,7 +103,8 @@ const Banner = ({
 		bannerAltText ||
 		strings.formatString(strings.BANNER_CITY.SUB_HEADING, cityDisplayName);
 	const isVideo = type === LANDING_PAGE_BANNER_TYPES.VIDEO;
-	const { width, height } = getBannerDimensions(currentPage);
+	const { width, height: defaultHeight } = getBannerDimensions(currentPage);
+	const height = imageHeight ?? defaultHeight;
 
 	const style = {
 		display: 'block',
@@ -128,7 +133,7 @@ const Banner = ({
 				})
 			}
 		>
-			<Conditional if={bannerIndex === 0}>
+			<Conditional if={bannerIndex === 0 && !hideText}>
 				<BannerTextContainer isVideo={isVideo}>
 					<BannerHeading isVideo={isVideo}>
 						{strings.formatString(
@@ -177,6 +182,8 @@ const Banner = ({
 					layout={'responsive'}
 					priority={renderImage}
 					alt={altText}
+					// When a fixed imageHeight overrides the natural aspect ratio, crop to fill the container
+					{...(imageHeight ? { fit: 'crop', cropFaces: false } : {})}
 				/>
 			)}
 		</SliderImageWrapper>

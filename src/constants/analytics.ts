@@ -544,6 +544,7 @@ export const CITY_PAGE = {
 	REVIEWS: 'Reviews',
 	TOP_OFFERS: 'Top Offers',
 	COMBOS: 'Combos',
+	PROMO_BANNERS: 'Promo Banners',
 };
 
 export const PRODUCT_PAGE = {

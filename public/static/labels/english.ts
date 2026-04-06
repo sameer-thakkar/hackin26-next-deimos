@@ -4548,6 +4548,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			ERROR_CTA: 'Try again',
 		},
 	},
+
+	/* ************* Promo banners section *************** */
+	EXCLUSIVE_DEALS: 'Exclusive deals',
+  
 	DEX_PN_PAGE: {
 		PAGE_TITLE: 'Dex Audio Guide',
 		HERO_TITLE: 'Your tickets include Dex, an interactive audioguide',

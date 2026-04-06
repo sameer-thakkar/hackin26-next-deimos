@@ -1292,4 +1292,5 @@ export const ID = {
 	EXPIRES_ON: 'Expires on ',
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 	DO_MORE_SAVE_MORE: 'Do more, save more',
+	EXCLUSIVE_DEALS: 'Exclusive deals',
 };

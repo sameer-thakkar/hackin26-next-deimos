@@ -2336,4 +2336,5 @@ export const SV = {
 			'Över <gradient>{0} miljoner gäster</gradient> litar på Headout när de bokar fler än <gradient>10 000 upplevelser</gradient> världen över',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Nästa upplevelse väntar',
 	},
+	EXCLUSIVE_DEALS: 'Exclusive deals',
 };

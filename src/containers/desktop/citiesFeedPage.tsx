@@ -18,6 +18,7 @@ import ProductCardList from 'Components/common/productCardList';
 import { SectionsTabCarousel } from 'Components/common/sectionsTabCarousel';
 import type { TSectionTabInfo } from 'Components/common/sectionsTabCarousel/types';
 import NavigationButtons from 'Components/desktop/navigationButtons';
+import PromoBannersSection from 'Components/desktop/promoBannersSection';
 import { TopAttractionSectionContainer } from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
@@ -430,6 +431,13 @@ const CitiesPageElements = ({
 								parentIdentifier={createSanitisedIdentifer(
 									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 								)}
+							/>
+						</div>
+					) : null}
+					{!lang || lang === DEFAULT_LANG ? (
+						<div className='core-column-container'>
+							<PromoBannersSection
+								cityDisplayName={cityDisplayName}
 							/>
 						</div>
 					) : null}

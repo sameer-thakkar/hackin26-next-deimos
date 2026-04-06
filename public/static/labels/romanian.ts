@@ -2360,4 +2360,5 @@ export const RO = {
 			'<gradient>{0} de milioane de oaspeți</gradient> rezervă peste <gradient>10.000 de experiențe</gradient> cu Headout',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Următoarea experiență vă așteaptă',
 	},
+	EXCLUSIVE_DEALS: 'Exclusive deals',
 };

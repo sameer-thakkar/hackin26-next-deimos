@@ -2370,4 +2370,5 @@ export const KO = {
 	},
 	CURRENCY_TOOLTIP:
 		'가격을 미국 달러($)로 표시하고 있습니다. 여기에서 통화를 변경합니다요',
+	EXCLUSIVE_DEALS: 'Exclusive deals',
 };

@@ -754,4 +754,5 @@ export const ZH_HANT = {
 		WITH: 'with',
 		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
 	},
+	EXCLUSIVE_DEALS: 'Exclusive deals',
 };

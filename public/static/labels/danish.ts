@@ -2341,4 +2341,5 @@ export const DA = {
 			'<gradient>{0} millioner gæster</gradient> booker over <gradient>10.000 oplevelser</gradient> globalt med Headout',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Din næste oplevelse venter',
 	},
+	EXCLUSIVE_DEALS: 'Exclusive deals',
 };

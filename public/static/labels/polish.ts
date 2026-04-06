@@ -3394,4 +3394,5 @@ export const PL = {
 			},
 		],
 	},
+	EXCLUSIVE_DEALS: 'Exclusive deals',
 };

@@ -4189,4 +4189,5 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			},
 		],
 	},
+	EXCLUSIVE_DEALS: 'Exclusive deals',
 };

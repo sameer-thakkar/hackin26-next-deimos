@@ -4115,4 +4115,5 @@ export const DE = {
 			},
 		],
 	},
+	EXCLUSIVE_DEALS: 'Exclusive deals',
 };

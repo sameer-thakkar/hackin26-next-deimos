@@ -4257,4 +4257,5 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			},
 		],
 	},
+	EXCLUSIVE_DEALS: 'Exclusive deals',
 };
