@@ -2594,7 +2594,17 @@ export const COUPON_ERROR = {
 	LIMIT_REACHED_ERROR_CODE: 'CAL-0415',
 };
 
-const DISABLE_SELECT_PAGE_COLLECTIONS = [1011, 1019, 1143];
+/**
+ * Collection IDs that use a paginated grid layout showing all products,
+ * instead of the default limited view (COLLECTION_PAGE_PRODUCT_CARD_COUNT).
+ *
+ * These collections are also excluded from experience count capping
+ * in the universal search dropdown.
+ *
+ * Add a collection ID here when its page should display all products
+ * rather than being limited to COLLECTION_PAGE_PRODUCT_CARD_COUNT (9).
+ */
+export const DISABLE_SELECT_PAGE_COLLECTIONS = [1011, 1019, 1143];
 const DISABLE_SELECT_PAGE_TGIDS = [
 	'25089',
 	'2449',

@@ -9,6 +9,13 @@ import Conditional from 'Components/common/conditional';
 
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
+import {
+	COLLECTION_PAGE_PRODUCT_CARD_COUNT,
+	DISABLE_SELECT_PAGE_COLLECTIONS,
+	ENTERTAINMENT_COLLECTION_IDS,
+	SEARCH_ENTITY_TYPE,
+} from 'Constants/constants';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -163,6 +170,29 @@ const SearchResultsElements = ({
 								urlSlugs?.[lang?.toUpperCase() || 'EN'];
 						}
 
+						const isCollection =
+							searchType === SEARCH_ENTITY_TYPE.COLLECTION;
+						const exceedsCardLimit =
+							experiencesCount >
+							COLLECTION_PAGE_PRODUCT_CARD_COUNT;
+						const collectionId = Number(id);
+						const isSelectPageEnabled =
+							!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
+								collectionId,
+							);
+						const isNotEntertainmentCollection =
+							!ENTERTAINMENT_COLLECTION_IDS.includes(
+								collectionId,
+							);
+						const shouldCapExperienceCount =
+							isCollection &&
+							exceedsCardLimit &&
+							isSelectPageEnabled &&
+							isNotEntertainmentCollection;
+						const countExperiencesValue = shouldCapExperienceCount
+							? COLLECTION_PAGE_PRODUCT_CARD_COUNT
+							: experiencesCount;
+
 						return (
 							<SearchItem
 								pageLinkHref={pageLinkHref}
@@ -186,7 +216,7 @@ const SearchResultsElements = ({
 								rank={index + 1}
 								entityId={id || cityCode}
 								onSearchItemClick={onSearchItemClick}
-								countExperiences={experiencesCount}
+								countExperiences={countExperiencesValue}
 							/>
 						);
 					})}
