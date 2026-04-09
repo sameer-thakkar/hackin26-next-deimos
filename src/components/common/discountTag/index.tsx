@@ -1,39 +1,39 @@
-import { Box } from '@headout/eevee';
-import { css } from '@headout/pixie/css';
+import { token } from '@headout/pixie/tokens';
+
+import { SavedTag } from 'Components/common/priceBlock';
 
 import { DiscountTagOpener } from 'Assets/svg/discountTagOpener';
 
-import { SavedTag } from '../priceBlock';
+import { revealedStyles, wrapperStyles } from './styles';
 
 export type TDiscountTagProps = {
 	discount: string | number;
+	isUnavailable?: boolean;
+	isInView?: boolean;
 };
 
-const DiscountTag = ({ discount }: TDiscountTagProps) => {
+const UNAVAILABLE_FILL = token('colors.core.grey.500');
+
+const DiscountTag = ({
+	discount,
+	isUnavailable,
+	isInView = true,
+}: TDiscountTagProps) => {
 	return (
-		<Box
-			className={css({
-				display: 'flex',
-				flexDirection: 'row',
-				alignItems: 'center',
-				'& div.discount-tag': {
-					borderTopLeftRadius: 'radius.0 !important',
-					borderBottomRightRadius: 'radius.4 !important',
-					borderBottomLeftRadius: 'radius.0 !important',
-					borderTopRightRadius: 'radius.4 !important',
-					paddingLeft: '0 !important',
-					display: 'flex',
-					alignItems: 'center',
-					height: '20px',
-					backgroundColor: '#088943 !important',
-					marginLeft: '-space.1',
-					textStyle: 'ui.label.small.heavy !important',
-				},
-			})}
-		>
-			<DiscountTagOpener height={20} />
-			<SavedTag className='discount-tag'>{discount}</SavedTag>
-		</Box>
+		<div className={`${wrapperStyles} ${isInView ? revealedStyles : ''}`}>
+			<DiscountTagOpener
+				height={20}
+				{...(isUnavailable && { fill: UNAVAILABLE_FILL })}
+			/>
+			<SavedTag
+				className='discount-tag'
+				{...(isUnavailable && {
+					style: { backgroundColor: UNAVAILABLE_FILL },
+				})}
+			>
+				{discount}
+			</SavedTag>
+		</div>
 	);
 };
 

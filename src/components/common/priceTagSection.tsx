@@ -4,10 +4,9 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
+import DiscountTag from 'Components/common/discountTag';
 import Price from 'Components/common/price';
 import { SavedTag } from 'Components/common/priceBlock';
-
-import { DiscountTagOpener } from 'Assets/svg/discountTagOpener';
 
 import { strings } from 'Constants/strings';
 
@@ -64,7 +63,7 @@ export const PricingSection = styled.div<{
 			padding-left: 0;
 			display: flex;
 			align-items: center;
-			background-color: #088943;
+			background-color: token(colors.core.okaygreen.700);
 		}
 	}
 
@@ -148,13 +147,13 @@ const PriceTagSection = ({
 
 	const discountElement = (
 		<div className='discount-wrapper'>
-			<DiscountTagOpener />
-			<SavedTag>
-				{strings.formatString(
+			<DiscountTag
+				discount={strings.formatString(
 					strings?.HOHO.OFF_PERCENT,
 					Number(bestDiscount),
 				)}
-			</SavedTag>
+				isUnavailable={isUnavailable}
+			/>
 		</div>
 	);
 	return (

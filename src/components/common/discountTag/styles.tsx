@@ -2,6 +2,7 @@
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css as pixieCss } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -57,3 +58,29 @@ export const StyledDiscountBadgeContainer = styled.div<{
 	white-space: nowrap;
 	${({ $shouldPointLeft }) => !$shouldPointLeft && pointRightStyles};
 `;
+
+export const wrapperStyles = pixieCss({
+	display: 'flex',
+	flexDirection: 'row',
+	alignItems: 'center',
+	transform: 'scaleX(0.5)',
+	opacity: 'opacity.0',
+	transformOrigin: 'left center',
+	'& div.discount-tag': {
+		borderTopLeftRadius: 'radius.0 !important',
+		borderBottomRightRadius: 'radius.4 !important',
+		borderBottomLeftRadius: 'radius.0 !important',
+		borderTopRightRadius: 'radius.4 !important',
+		paddingLeft: '0 !important',
+		display: 'flex',
+		alignItems: 'center',
+		height: '[20px]',
+		marginLeft: '-space.1',
+		textStyle: 'ui.label.small.heavy !important',
+		whiteSpace: 'nowrap',
+	},
+});
+
+export const revealedStyles = pixieCss({
+	animation: 'discountTagReveal 0.5s token(easings.cubic.standard) forwards',
+});

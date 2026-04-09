@@ -75,7 +75,7 @@ export const SavedTag = styled.div`
 	border-radius: 0.25rem;
 	letter-spacing: 0.0125rem;
 	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
-	background-color: ${colors.GREEN_3};
+	background-color: ${token('colors.core.okaygreen.700')};
 	text-transform: none;
 	text-align: center;
 `;

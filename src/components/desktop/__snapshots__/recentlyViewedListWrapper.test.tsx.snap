@@ -114,7 +114,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   -moz-letter-spacing: 0.2px;
   -ms-letter-spacing: 0.2px;
   letter-spacing: 0.2px;
-  background-color: #088229;
+  background-color: #078842;
   text-transform: none;
   text-align: center;
 }
@@ -700,7 +700,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             data-qa-marker="qaid-product-card-scratch-price"
                           />
                           <div
-                            class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
+                            class="d_flex flex_row items_center transform_scaleX(0.5) opacity_opacity.0 origin_left_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_[20px] [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy! [&_div.discount-tag]:white-space_nowrap animation_discountTagReveal_0.5s_token(easings.cubic.standard)_forwards"
                           >
                             <svg
                               fill="none"
@@ -710,7 +710,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             >
                               <path
                                 d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
-                                fill="#088943"
+                                fill="#078842"
                               />
                             </svg>
                             <div
@@ -1281,7 +1281,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             from 
                           </div>
                           <div
-                            class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
+                            class="d_flex flex_row items_center transform_scaleX(0.5) opacity_opacity.0 origin_left_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_[20px] [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy! [&_div.discount-tag]:white-space_nowrap animation_discountTagReveal_0.5s_token(easings.cubic.standard)_forwards"
                           >
                             <svg
                               fill="none"
@@ -1291,7 +1291,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             >
                               <path
                                 d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
-                                fill="#088943"
+                                fill="#078842"
                               />
                             </svg>
                             <div
@@ -1685,7 +1685,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             data-qa-marker="qaid-product-card-scratch-price"
                           />
                           <div
-                            class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
+                            class="d_flex flex_row items_center transform_scaleX(0.5) opacity_opacity.0 origin_left_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_[20px] [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy! [&_div.discount-tag]:white-space_nowrap animation_discountTagReveal_0.5s_token(easings.cubic.standard)_forwards"
                           >
                             <svg
                               fill="none"
@@ -1695,7 +1695,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             >
                               <path
                                 d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
-                                fill="#088943"
+                                fill="#078842"
                               />
                             </svg>
                             <div
@@ -2525,7 +2525,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             from 
                           </div>
                           <div
-                            class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
+                            class="d_flex flex_row items_center transform_scaleX(0.5) opacity_opacity.0 origin_left_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_[20px] [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy! [&_div.discount-tag]:white-space_nowrap animation_discountTagReveal_0.5s_token(easings.cubic.standard)_forwards"
                           >
                             <svg
                               fill="none"
@@ -2535,7 +2535,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             >
                               <path
                                 d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
-                                fill="#088943"
+                                fill="#078842"
                               />
                             </svg>
                             <div
@@ -3509,7 +3509,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             from 
                           </div>
                           <div
-                            class="d_flex flex_row items_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_20px [&_div.discount-tag]:bg_#088943! [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy!"
+                            class="d_flex flex_row items_center transform_scaleX(0.5) opacity_opacity.0 origin_left_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_[20px] [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy! [&_div.discount-tag]:white-space_nowrap animation_discountTagReveal_0.5s_token(easings.cubic.standard)_forwards"
                           >
                             <svg
                               fill="none"
@@ -3519,7 +3519,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                             >
                               <path
                                 d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
-                                fill="#088943"
+                                fill="#078842"
                               />
                             </svg>
                             <div
