@@ -28,6 +28,7 @@ import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
 
 import { trackEvent } from 'Utils/analytics';
 import { showCategories } from 'Utils/categoryUtils';
+import { isCityCodeNotGlobal } from 'Utils/cityUtils';
 import {
 	getCollectionLimit,
 	getCollectionPageUrl,
@@ -876,10 +877,19 @@ class HeaderElements extends React.Component<
 	};
 
 	getHeaderLeftItems = () => {
-		const { host, currentPage, isBot: isBotFromProps, router } = this.props;
+		const {
+			host,
+			currentPage,
+			currentCityCode,
+			isBot: isBotFromProps,
+			router,
+		} = this.props;
 		const productClickUrl = this.getProductClickUrl();
 
 		if (!showCategories({ host })) return null;
+
+		const showBestSellers =
+			!isBotFromProps && isCityCodeNotGlobal(currentCityCode);
 
 		const bestSellers = (
 			<LinkCTA
@@ -905,7 +915,7 @@ class HeaderElements extends React.Component<
 		const topThreeCollections = this.getTopCollectionsLink();
 
 		return [
-			...(isBotFromProps ? [] : [bestSellers]),
+			...(showBestSellers ? [bestSellers] : []),
 			topThreeCollections && [...topThreeCollections],
 		];
 	};
