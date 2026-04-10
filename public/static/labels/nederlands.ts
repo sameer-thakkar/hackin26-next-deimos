@@ -3581,5 +3581,5 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			},
 		],
 	},
-	EXCLUSIVE_DEALS: 'Exclusive deals',
+	FEATURED_BANNER_TITLE: 'Featured experiences',
 };

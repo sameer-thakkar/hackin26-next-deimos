@@ -88,7 +88,7 @@ const PromoBannersSection = ({
 			<ItemCarouselSection
 				className='core-section-header-container'
 				data-qa-marker={PROMO_BANNERS_QA_MARKER}
-				sectionTitle={strings.EXCLUSIVE_DEALS}
+				sectionTitle={strings.FEATURED_BANNER_TITLE}
 				sectionTitleAs='h2'
 				items={items}
 				slidesToShow={1}

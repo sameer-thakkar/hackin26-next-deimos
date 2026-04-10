@@ -2366,5 +2366,5 @@ export const JA = {
 		REVIEWS_SECTION_TITLE: 'ゲストからのコメント',
 	},
 	CURRENCY_TOOLTIP: 'USD ($) で表示されています。ここで通貨を変更する。',
-	EXCLUSIVE_DEALS: 'Exclusive deals',
+	FEATURED_BANNER_TITLE: 'Featured experiences',
 };

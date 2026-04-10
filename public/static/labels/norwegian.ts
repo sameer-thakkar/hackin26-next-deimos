@@ -2323,5 +2323,5 @@ export const NO = {
 			'<gradient>{0} mill. gjester</gradient> stoler på Headout for over <gradient>10 000 opplevelser</gradient> verden over',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Din neste opplevelse venter',
 	},
-	EXCLUSIVE_DEALS: 'Exclusive deals',
+	FEATURED_BANNER_TITLE: 'Featured experiences',
 };

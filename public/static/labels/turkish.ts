@@ -2348,5 +2348,5 @@ export const TR = {
 			'<gradient>{0} milyon misafir</gradient>, <gradient>10.000’i aşkın deneyimi</gradient> <gradient>Headout ile güvenle satın alıyor</gradient>',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Bir sonraki deneyiminiz sizi bekliyor',
 	},
-	EXCLUSIVE_DEALS: 'Exclusive deals',
+	FEATURED_BANNER_TITLE: 'Featured experiences',
 };

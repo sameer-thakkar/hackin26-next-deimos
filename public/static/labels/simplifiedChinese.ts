@@ -2266,5 +2266,5 @@ export const ZH_HANS = {
 		REVIEWS_SECTION_TITLE: '聆听嘉宾的心声',
 	},
 	CURRENCY_TOOLTIP: '您正在查看的价格单位为美元 ($)。在此更改货币。',
-	EXCLUSIVE_DEALS: 'Exclusive deals',
+	FEATURED_BANNER_TITLE: 'Featured experiences',
 };

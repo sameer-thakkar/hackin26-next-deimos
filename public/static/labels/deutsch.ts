@@ -4115,5 +4115,5 @@ export const DE = {
 			},
 		],
 	},
-	EXCLUSIVE_DEALS: 'Exclusive deals',
+	FEATURED_BANNER_TITLE: 'Featured experiences',
 };

@@ -4550,8 +4550,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	/* ************* Promo banners section *************** */
-	EXCLUSIVE_DEALS: 'Exclusive deals',
-  
+	FEATURED_BANNER_TITLE: 'Featured experiences',
+
 	DEX_PN_PAGE: {
 		PAGE_TITLE: 'Dex Audio Guide',
 		HERO_TITLE: 'Your tickets include Dex, an interactive audioguide',

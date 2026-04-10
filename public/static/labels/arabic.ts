@@ -1385,5 +1385,5 @@ export const AR = {
 	},
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 	DO_MORE_SAVE_MORE: 'Do more, save more',
-	EXCLUSIVE_DEALS: 'Exclusive deals',
+	FEATURED_BANNER_TITLE: 'Featured experiences',
 };

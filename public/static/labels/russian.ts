@@ -3323,5 +3323,5 @@ export const RU = {
 			'<gradient>{0} миллиона гостей</gradient> доверяют Headout, более <gradient>10 000 впечатлений</gradient> по всему миру',
 		FOR_YOUR_NEXT_EXPERIENCE: 'Ваше следующее впечатление ждёт вас',
 	},
-	EXCLUSIVE_DEALS: 'Exclusive deals',
+	FEATURED_BANNER_TITLE: 'Featured experiences',
 };
