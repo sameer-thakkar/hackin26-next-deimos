@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
@@ -36,25 +36,27 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 			getDomainConfig(state)?.disableLiveChat,
 	}));
 
-	const shouldHideZenchatWidget = useMemo(
-		() =>
-			isHelpPage ||
-			isConfirmationPage ||
-			isEmbeddableVoucherPage ||
-			zendeskChatDisableStatusFromStore ||
-			isCartRecommendationsPage ||
-			isDexPnPage ||
-			!isDesktop ||
-			!isZendeskChatEnabled,
-		[
-			isConfirmationPage,
-			isHelpPage,
-			isZendeskChatEnabled,
-			zendeskChatDisableStatusFromStore,
-			isCartRecommendationsPage,
-			isDexPnPage,
-		],
-	);
+	// const shouldHideZenchatWidget = useMemo(
+	// 	() =>
+	// 		isHelpPage ||
+	// 		isConfirmationPage ||
+	// 		isEmbeddableVoucherPage ||
+	// 		zendeskChatDisableStatusFromStore ||
+	// 		isCartRecommendationsPage ||
+	// 		isDexPnPage ||
+	// 		!isDesktop ||
+	// 		!isZendeskChatEnabled,
+	// 	[
+	// 		isConfirmationPage,
+	// 		isHelpPage,
+	// 		isZendeskChatEnabled,
+	// 		zendeskChatDisableStatusFromStore,
+	// 		isCartRecommendationsPage,
+	// 		isDexPnPage,
+	// 	],
+	// );
+
+	const shouldHideZenchatWidget = true;
 
 	const showWidget = () => {
 		ZendeskApi('messenger', 'show');
