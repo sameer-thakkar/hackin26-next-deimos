@@ -1517,9 +1517,11 @@ export const TR = {
 			SUB_HEADING: 'Seçtiğiniz filtrelere uygun yorum bulamadık.',
 			CTA: 'Tüm yorumları gör',
 		},
-		VERIFIED_REVIEW: 'Doğrulanmış ortak incelemesi',
+		VERIFIED_REVIEW: 'Ortak Aracılığıyla Paylaşılan Yorum',
 		REVIEW_SECTION_HEADER: 'Konuklarımızın görüşleri',
 		TRUST_VB_TAG: 'Doğrulanmış rezervasyon',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'Bu yorum, katılımcı tarafından bu deneyimi düzenleyen yerel iş ortağına iletilmiş ve Headout ile paylaşılmıştır.',
 		HEADING: 'Mutlu müşterilerden',
 		HEADING_BOOSTER_TEXT: '35 milyondan fazla kişi tarafından sevildi',
 		SEE_MORE_BUTTON_TEXT: '{0} yorumu görüntüle',

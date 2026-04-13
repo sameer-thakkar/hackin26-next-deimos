@@ -25,13 +25,13 @@ importers:
         version: git+https://git@github.com:headout/aer.git#97cc59800b7b755891e636b14659610f8bc5beca(@babel/core@7.29.0(supports-color@8.1.1))(@types/react@18.3.28)(prop-types@15.8.1)(react-is@19.2.4)(react@18.3.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@17.0.45)(typescript@5.9.3))
       '@headout/aqua':
         specifier: 1.108.6
-        version: 1.108.6(wcgg3tpnftvgap4wnltkb3e4f4)
+        version: 1.108.6(051aabea4f13c4c29328c7ce09fd7654)
       '@headout/eevee':
         specifier: 5.14.3
         version: 5.14.3(@headout/pixie@2.2.2)(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(country-telephone-data@0.6.3)(libphonenumber-js@1.12.37)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.71.1(react@18.3.1))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 2.59.1
-        version: 2.59.1(euvq3y42sohhyoxn7fqmvnaiaa)
+        specifier: 2.60.0
+        version: 2.60.0(80b6bacd63ab1c5c817cdd163305a343)
       '@headout/onix':
         specifier: 4.2.8
         version: 4.2.8(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -2269,8 +2269,8 @@ packages:
       react-dom: ^18.3.1
       react-hook-form: ^7.54.2
 
-  '@headout/espeon@2.59.1':
-    resolution: {integrity: sha512-KVTFVTujYd8rl84eISMzq3VDZVwWfpMVT6AVA3wJ4o1tqky2aDoT71BwBYTV4JyR3IEiPU/J4UOQ8LwAeAyueg==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.59.1/647b88b5e137bbd9ece1f20987472213f2c56fab}
+  '@headout/espeon@2.60.0':
+    resolution: {integrity: sha512-UoBUsJ9jWAawhkjl90i5d7McL30IPcM0gxeKzcWZM6399y6pbJL4Xhk5dDMxYNOVsAyM4CFhvCONPFyUs/DtFw==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.60.0/6b34e720205160587579611004219b151afd586f}
     peerDependencies:
       '@headout/eevee': 5.14.3
       '@headout/onix': 4.2.8
@@ -15159,7 +15159,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@headout/aqua@1.108.6(wcgg3tpnftvgap4wnltkb3e4f4)':
+  '@headout/aqua@1.108.6(051aabea4f13c4c29328c7ce09fd7654)':
     dependencies:
       '@headout/fresh-aer': 2.8.4(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@react-native-async-storage/async-storage': 1.24.0(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
@@ -15236,7 +15236,7 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@2.59.1(euvq3y42sohhyoxn7fqmvnaiaa)':
+  '@headout/espeon@2.60.0(80b6bacd63ab1c5c817cdd163305a343)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.10
       '@googlemaps/polyline-codec': 1.0.28

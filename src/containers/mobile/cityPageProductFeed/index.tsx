@@ -415,6 +415,9 @@ const CityPageProductFeed = ({
 									strings.REVIEWS_SECTION.VERIFIED_REVIEW,
 								VERIFIED_BOOKING:
 									strings.REVIEWS_SECTION.TRUST_VB_TAG,
+								PARTNER_VERIFIED_TOOLTIP_CONTENT:
+									strings.REVIEWS_SECTION
+										.PARTNER_VERIFIED_TOOLTIP_CONTENT,
 								X_MORE: strings.PARTNER_INFO.X_MORE,
 								READ_MORE: strings.READ_MORE,
 								READ_LESS: strings.SEE_LESS,

@@ -1829,8 +1829,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 				"We couldn't find reviews matching your selected filters.",
 			CTA: 'Show all reviews',
 		},
-		VERIFIED_REVIEW: 'Verified Partner Review',
+		VERIFIED_REVIEW: 'Review via Partner',
 		TRUST_VB_TAG: 'Verified booking',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'This review was submitted by a guest to the local partner who runs this experience, and shared with Headout.',
 		REVIEW_SECTION_HEADER: 'What our guests say',
 		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
 		REVIEW_CARD_MODAL_TITLE: 'Review',

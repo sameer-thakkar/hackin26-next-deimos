@@ -1517,8 +1517,10 @@ export const DA = {
 				'Vi kunne ikke finde nogen anmeldelser, der passer til dine filtre.',
 			CTA: 'Vis alle anmeldelser',
 		},
-		VERIFIED_REVIEW: 'Verificeret partneranmeldelse',
+		VERIFIED_REVIEW: 'Anmeldelse via partner',
 		TRUST_VB_TAG: 'Bekræftet booking',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'Denne anmeldelse er indsendt af en gæst til den lokale partner, der står for denne oplevelse, og er blevet delt med Headout.',
 		REVIEW_SECTION_HEADER: 'Hvad vores gæster siger',
 		HEADING: 'Fra glade kunder',
 		HEADING_BOOSTER_TEXT: 'Elsket af over 35 millioner',

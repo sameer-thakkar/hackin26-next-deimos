@@ -1533,9 +1533,11 @@ export const RU = {
 			SUB_HEADING: 'Мы не смогли найти отзывы по вашим фильтрам.',
 			CTA: 'Показать все отзывы',
 		},
-		VERIFIED_REVIEW: 'Проверенный отзыв партнера',
+		VERIFIED_REVIEW: 'Отзыв от партнера',
 		REVIEW_SECTION_HEADER: 'Что говорят наши гости',
 		TRUST_VB_TAG: 'Проверенное бронирование',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'Этот отзыв гость оставил местному партнеру, который организует эту экскурсию, и поделился им с Headout.',
 		HEADING: 'От довольных клиентов',
 		HEADING_BOOSTER_TEXT: 'Любим более чем 35 миллионами',
 		SEE_MORE_BUTTON_TEXT: 'Показать все {0} отзывов',

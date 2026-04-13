@@ -1490,8 +1490,10 @@ export const KO = {
 			SUB_HEADING: '선택한 필터와 일치하는 리뷰를 찾을 수 없습니다.',
 			CTA: '모든 후기 보기',
 		},
-		VERIFIED_REVIEW: '검증된 파트너 리뷰',
+		VERIFIED_REVIEW: '제휴사를 통한 리뷰',
 		TRUST_VB_TAG: '예약 확인',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'이 후기는 이 체험을 운영하는 현지 파트너에게 방문객이 남긴 것으로, Headout에 공유되었습니다.',
 		REVIEW_SECTION_HEADER: '게스트의 의견',
 		SEE_MORE_BUTTON_TEXT: '{0} 리뷰 모두 보기',
 		REVIEW_CARD_MODAL_TITLE: '검토',

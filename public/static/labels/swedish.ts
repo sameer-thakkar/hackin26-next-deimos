@@ -1512,9 +1512,11 @@ export const SV = {
 				'Vi kunde inte hitta recensioner som matchar ditt valda filter.',
 			CTA: 'Visa alla recensioner',
 		},
-		VERIFIED_REVIEW: 'Verifierad partnerrecension',
+		VERIFIED_REVIEW: 'Recension via partner',
 		REVIEW_SECTION_HEADER: 'Så här säger våra gäster',
 		TRUST_VB_TAG: 'Verifierad bokning',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'Den här recensionen har lämnats av en gäst till vår lokala samarbetspartner som arrangerar den här upplevelsen, och sedan delats med Headout.',
 		HEADING: 'Från nöjda kunder',
 		HEADING_BOOSTER_TEXT: 'Älskad av 35 miljoner+',
 		SEE_MORE_BUTTON_TEXT: 'Visa alla {0} recensioner',

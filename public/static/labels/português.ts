@@ -2246,9 +2246,11 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 				'Não encontramos avaliações com os filtros selecionados.',
 			CTA: 'Ver todas avaliações',
 		},
-		VERIFIED_REVIEW: 'Avaliação de parceiro verificada',
+		VERIFIED_REVIEW: 'Avaliação através do parceiro',
 		REVIEW_SECTION_HEADER: 'Avaliações de participantes',
 		TRUST_VB_TAG: 'Reserva verificada',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'Essa avaliação foi enviada por um visitante ao parceiro local que organiza essa experiência e compartilhada com a Headout.',
 		HEADING: 'Opinião dos nossos visitantes',
 		HEADING_BOOSTER_TEXT: 'Mais de 35 milhões aprovam',
 		SEE_MORE_BUTTON_TEXT: 'Ver todas as {0} avaliações',

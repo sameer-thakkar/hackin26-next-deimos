@@ -2239,9 +2239,11 @@ export const IT = {
 				'Non abbiamo trovato recensioni per i filtri selezionati.',
 			CTA: 'Vedi le recensioni',
 		},
-		VERIFIED_REVIEW: 'Recensione verificata del partner',
+		VERIFIED_REVIEW: 'Recensione tramite partner',
 		REVIEW_SECTION_HEADER: 'Cosa dicono i nostri clienti',
 		TRUST_VB_TAG: 'Prenotazione verificata',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			"Questa recensione è stata lasciata da un ospite al partner locale che gestisce l'esperienza, ed è poi stata condivisa con Headout.",
 		HEADING: 'Cosa dicono i nostri ospiti',
 		HEADING_BOOSTER_TEXT: 'Oltre 35 milioni di ospiti',
 		SEE_MORE_BUTTON_TEXT: 'Mostra tutte le {0} recensioni',

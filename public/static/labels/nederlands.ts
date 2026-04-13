@@ -1753,9 +1753,11 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 				'Er zijn geen beoordelingen die aan je geselecteerde filters voldoen.',
 			CTA: 'Alle beoordelingen',
 		},
-		VERIFIED_REVIEW: 'Geverifieerde partnerbeoordeling',
+		VERIFIED_REVIEW: 'Via onze partner',
 		REVIEW_SECTION_HEADER: 'Wat onze gasten zeggen',
 		TRUST_VB_TAG: 'Geverifieerde boeking',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'Deze beoordeling is achtergelaten bij de partner die de ervaring organiseert en daarna met Headout gedeeld.',
 		HEADING: 'Van tevreden gasten',
 		HEADING_BOOSTER_TEXT: 'Meer dan 35 miljoen gasten',
 		SEE_MORE_BUTTON_TEXT: 'Toon alle {0} beoordelingen',

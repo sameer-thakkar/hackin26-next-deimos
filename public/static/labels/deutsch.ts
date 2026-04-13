@@ -2162,9 +2162,11 @@ export const DE = {
 				'Wir konnten keine Bewertungen für die gewählten Filter finden.',
 			CTA: 'Alle anzeigen',
 		},
-		VERIFIED_REVIEW: 'Verifizierte Partnerrezension',
+		VERIFIED_REVIEW: 'Über den Anbieter',
 		REVIEW_SECTION_HEADER: 'Was unsere Gäste sagen',
 		TRUST_VB_TAG: 'Bestätigte Buchung',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'Diese Bewertung wurde von einem Gast an den lokalen Anbieter dieses Erlebnisses übermittelt und mit Headout geteilt.',
 		HEADING: 'Von glücklichen Gästen',
 		HEADING_BOOSTER_TEXT: 'Über 35 Millionen Gäste',
 		SEE_MORE_BUTTON_TEXT: 'Alle {0} Bewertungen anzeigen',

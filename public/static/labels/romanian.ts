@@ -1532,9 +1532,11 @@ export const RO = {
 			SUB_HEADING: 'Nu am găsit recenzii care să corespundă filtrelor.',
 			CTA: 'Toate recenziile',
 		},
-		VERIFIED_REVIEW: 'Recenzie verificată a partenerului',
+		VERIFIED_REVIEW: 'Recenzie prin intermediul partenerului',
 		REVIEW_SECTION_HEADER: 'Ce spun oaspeții noștri',
 		TRUST_VB_TAG: 'Rezervare verificată',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'Această recenzie a fost trimisă de un vizitator către partenerul local care organizează această experiență și a fost distribuită pe Headout.',
 		HEADING: 'De la clienți fericiți',
 		HEADING_BOOSTER_TEXT: 'Iubit de peste 35 de milioane',
 		SEE_MORE_BUTTON_TEXT: 'Vizualizați toate cele {0} recenzii',

@@ -1535,9 +1535,11 @@ export const PL = {
 				'Nie udało się znaleźć recenzji pasujących do wybranych filtrów.',
 			CTA: 'Pokaż wszystkie',
 		},
-		VERIFIED_REVIEW: 'Zweryfikowana opinia partnera',
+		VERIFIED_REVIEW: 'Recenzja od partnera',
 		REVIEW_SECTION_HEADER: 'Co mówią nasi podróżnicy',
 		TRUST_VB_TAG: 'Zweryfikowana rezerwacja',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'Ta recenzja została przesłana przez odwiedzającego do lokalnego partnera, który organizuje tę wycieczkę, a następnie udostępniona Headout.',
 		HEADING: 'From the happy customers',
 		HEADING_BOOSTER_TEXT: 'Loved by 35 million+',
 		SEE_MORE_BUTTON_TEXT: 'Pokaż wszystkie recenzje {0}',

@@ -1879,9 +1879,11 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 				"Aucun commentaire n'a été trouvé pour les filtres sélectionnés.",
 			CTA: 'Voir tous les commentaires',
 		},
-		VERIFIED_REVIEW: 'Avis de partenaire vérifié',
+		VERIFIED_REVIEW: 'Avis transmis par un partenaire',
 		REVIEW_SECTION_HEADER: 'Les avis de nos voyageurs',
 		TRUST_VB_TAG: 'Réservation vérifiée',
+		PARTNER_VERIFIED_TOOLTIP_CONTENT:
+			'Cet avis a été soumis par un·e participant·e au partenaire qui gère cette expérience, puis partagé avec Headout.',
 		HEADING: "Ce qu'en disent nos visiteurs",
 		HEADING_BOOSTER_TEXT: 'Aimé par +35 M de gens',
 		SEE_MORE_BUTTON_TEXT: 'Afficher les {0} avis',
