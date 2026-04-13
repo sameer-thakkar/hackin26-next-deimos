@@ -28,7 +28,6 @@ const shouldShowRatingBadge = (ratingsInfo?: {
 
 export const getBannerBadges = ({
 	ratingsInfo,
-	isPartner,
 	lang,
 }: TGetBannerBadgesParams): TBannerBadgeConfig[] => {
 	const badges = [];
@@ -39,7 +38,6 @@ export const getBannerBadges = ({
 		strings.COLLECTIONS_PAGE.HEADER.RATINGS_LABEL,
 		formattedRatingCount,
 	);
-	const authorisedText = strings.COLLECTIONS_PAGE.HEADER.AUTHORISED_LABEL;
 	const showRatingsBadge = shouldShowRatingBadge(ratingsInfo);
 
 	if (showRatingsBadge) {
@@ -47,14 +45,6 @@ export const getBannerBadges = ({
 			badgeText: ratingsText,
 			badgeSubtitle: `${ratingsInfo!.averageRating}/5`,
 			type: EBannerBadgeType.Reviews,
-		});
-	}
-
-	if (isPartner) {
-		badges.push({
-			badgeText: authorisedText,
-			badgeSubtitle: '',
-			type: EBannerBadgeType.Authorised,
 		});
 	}
 

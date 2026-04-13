@@ -1543,8 +1543,6 @@ export const DE = {
 				'Um Ihnen die Entscheidung zu erleichtern, haben wir aus Hunderten von Erlebnissen die besten {0} für Sie ausgewählt.',
 			RATINGS_LABEL: 'Von über {0} Reisenden weltweit empfohlen',
 			RATINGS_DESCRIPTION: 'Lesen Sie aktuelle Bewertungen',
-			AUTHORISED_LABEL:
-				'Headout ist ein autorisierter und zuverlässiger Partner dieses Veranstaltungsortes.',
 			OVERVIEW_LABEL: 'Alles auf einen Blick',
 			OVERVIEW_DESCRIPTION: '{0}: alle Details anzeigen',
 		},

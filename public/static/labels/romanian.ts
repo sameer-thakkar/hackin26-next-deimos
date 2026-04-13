@@ -1022,8 +1022,6 @@ export const RO = {
 				'Am făcut noi munca grea – găsiți doar cele mai bune experiențe {0} dintre sute de opțiuni, pentru ca dvs. să alegeți cu ușurință.',
 			RATINGS_LABEL: 'Peste {0} călători din întreaga lume apreciază',
 			RATINGS_DESCRIPTION: 'Citiți recenziile noastre recente',
-			AUTHORISED_LABEL:
-				'Headout este un partener autorizat și de încredere al acestui loc.',
 			OVERVIEW_LABEL: 'Ghid pentru vizitatori',
 			OVERVIEW_DESCRIPTION: 'Atracții de neratat & informații esențiale',
 		},

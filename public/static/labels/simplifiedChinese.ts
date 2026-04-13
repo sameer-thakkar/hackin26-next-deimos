@@ -963,8 +963,6 @@ export const ZH_HANS = {
 				'我们已经完成了艰巨的工作--从数百个{0} 体验中找出最佳体验，让您轻松选择。',
 			RATINGS_LABEL: '{0}+ 旅客喜欢这个',
 			RATINGS_DESCRIPTION: '看看他们怎么说',
-			AUTHORISED_LABEL:
-				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_LABEL: '游客指南',
 			OVERVIEW_DESCRIPTION: '必看亮点& 关键信息',
 			TOP_RANKING: '最值得去的地方 {0}',

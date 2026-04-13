@@ -9,7 +9,6 @@ export type TGetBannerBadgesParams = {
 		ratingsCount: number;
 		averageRating: number;
 	};
-	isPartner: boolean;
 	lang: string;
 };
 

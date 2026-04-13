@@ -1240,8 +1240,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			RATINGS_LABEL: '{0}+ travellers from around the world love this',
 			RATINGS_DESCRIPTION: 'See what they have to say',
 			OVERVIEW_LABEL: "Visitor's guide",
-			AUTHORISED_LABEL:
-				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_DESCRIPTION: 'Must-see highlights & key info',
 		},
 	},

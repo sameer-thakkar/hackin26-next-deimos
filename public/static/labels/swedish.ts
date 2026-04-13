@@ -1012,8 +1012,6 @@ export const SV = {
 				'Vi har gjort jobbet! Välj helt enkelt de bästa {0}-upplevelserna bland hundratals alternativ.',
 			RATINGS_LABEL: 'Över {0} resenärer från hela världen älskar detta',
 			RATINGS_DESCRIPTION: 'Läs våra senaste recensioner',
-			AUTHORISED_LABEL:
-				'Headout är en auktoriserad och betrodd partner till resmålet.',
 			OVERVIEW_LABEL: 'Besökarens guide',
 			OVERVIEW_DESCRIPTION: 'Absoluta höjdpunkter och viktig information',
 		},

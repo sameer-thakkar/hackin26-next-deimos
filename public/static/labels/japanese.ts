@@ -986,8 +986,6 @@ export const JA = {
 				'数百の体験談の中から、最高の{0} 体験談だけを見つけ、簡単に選ぶことができます。',
 			RATINGS_LABEL: '{0}+ 旅行者はこれが大好き',
 			RATINGS_DESCRIPTION: '彼らのコメントを見る',
-			AUTHORISED_LABEL:
-				'Headout is an authorized and trusted partner of this venue.',
 			OVERVIEW_LABEL: 'ビジターガイド',
 			OVERVIEW_DESCRIPTION: '必見のハイライト主要情報',
 			TOP_RANKING: 'の人気観光スポット {0}',

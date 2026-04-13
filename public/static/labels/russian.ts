@@ -1028,8 +1028,6 @@ export const RU = {
 			RATINGS_LABEL:
 				'Это понравилось более {0} путешественников со всего мира',
 			RATINGS_DESCRIPTION: 'Прочитать свежие отзывы',
-			AUTHORISED_LABEL:
-				'Headout - avtorazovanniy i nadezhnyy partner etogo mesta.',
 			OVERVIEW_LABEL: 'Путеводитель путешественника',
 			OVERVIEW_DESCRIPTION:
 				'Основные достопримечательности и важная информация',

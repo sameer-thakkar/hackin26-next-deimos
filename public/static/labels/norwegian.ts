@@ -1008,8 +1008,6 @@ export const NO = {
 				'Vi har tatt grovarbeidet. Finn bare de beste {0} opplevelsene av flere hundre, slik at det blir lett for deg å velge.',
 			RATINGS_LABEL: 'Over {0} reisende fra hele verden liker dette',
 			RATINGS_DESCRIPTION: 'Les de nyligste anmeldelsene',
-			AUTHORISED_LABEL:
-				'Headout er en autorisert og betrodd partner av dette stedet.',
 			OVERVIEW_LABEL: 'Besøksguide',
 			OVERVIEW_DESCRIPTION: 'Høydepunkter og viktig informasjon',
 		},

@@ -1641,8 +1641,6 @@ export const IT = {
 			RATINGS_LABEL:
 				'Più di {0} persone in tutto il mondo hanno già scelto queste esperienze',
 			RATINGS_DESCRIPTION: 'Leggi le ultime recensioni',
-			AUTHORISED_LABEL:
-				'Headout è un partner autorizzato e di fiducia di questa attrazione',
 			OVERVIEW_LABEL: 'Panoramica',
 			OVERVIEW_DESCRIPTION: '{0}: tutto quello che devi sapere',
 		},

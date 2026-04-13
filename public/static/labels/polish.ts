@@ -1025,8 +1025,6 @@ export const PL = {
 			RATINGS_LABEL:
 				'Uwielbiane przez ponad {0}+ podróżników z całego świata',
 			RATINGS_DESCRIPTION: 'Przeczytaj nasze ostatnie recenzje',
-			AUTHORISED_LABEL:
-				'Headout jest autoryzowanym i zaufanym partnerem tego obiektu.',
 			OVERVIEW_LABEL: 'Przewodnik dla odwiedzających',
 			OVERVIEW_DESCRIPTION: 'Obowiązkowe atrakcje i ważne informacje',
 		},

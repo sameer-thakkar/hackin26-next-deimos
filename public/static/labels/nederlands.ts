@@ -1215,8 +1215,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			RATINGS_LABEL:
 				'Meer dan {0} reizigers van over de hele wereld vonden dit leuk',
 			RATINGS_DESCRIPTION: 'Lees onze recente beoordelingen',
-			AUTHORISED_LABEL:
-				'Headout is een erkende en betrouwbare partner van deze locatie.',
 			OVERVIEW_LABEL: 'Overzicht',
 			OVERVIEW_DESCRIPTION: 'Alles wat je moet weten over {0}',
 		},

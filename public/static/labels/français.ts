@@ -1367,8 +1367,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 				"Nous avons fait le travail pour vous : voici notre sélection des {0} meilleures expériences parmi des centaines d'autres.",
 			RATINGS_LABEL: 'Recommandé par plus de {0} personnes',
 			RATINGS_DESCRIPTION: 'Voir les avis récents',
-			AUTHORISED_LABEL:
-				'Headout est un partenaire autorisé et de confiance de ce site.',
 			OVERVIEW_LABEL: 'Aperçu',
 			OVERVIEW_DESCRIPTION: '{0} : Tout ce que vous devez savoir',
 		},

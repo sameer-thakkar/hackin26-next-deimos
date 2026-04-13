@@ -1607,8 +1607,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 				'Fizemos o trabalho pesado por você: confira apenas as {0} melhores experiências entre centenas para facilitar sua escolha.',
 			RATINGS_LABEL: 'Mais de {0} viajantes do mundo todo curtiram',
 			RATINGS_DESCRIPTION: 'Leia nossas avaliações recentes',
-			AUTHORISED_LABEL:
-				'A Headout é um parceiro autorizado e confiável desse local.',
 			OVERVIEW_LABEL: 'Visão geral',
 			OVERVIEW_DESCRIPTION: 'Saiba tudo sobre {0}',
 		},

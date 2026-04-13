@@ -1011,8 +1011,6 @@ export const DA = {
 				'Vi har gjort det hårde arbejde. Find de bedste {0} oplevelser blandt flere hundrede, så du nemt kan vælge.',
 			RATINGS_LABEL: 'Over {0} rejsende fra hele verden er vilde med det',
 			RATINGS_DESCRIPTION: 'Læs vores seneste anmeldelser',
-			AUTHORISED_LABEL:
-				'Headout er autoriseret og betroet partner for dette sted.',
 			OVERVIEW_LABEL: 'Guide til besøgende',
 			OVERVIEW_DESCRIPTION: 'Must-see highlights & vigtig info',
 		},

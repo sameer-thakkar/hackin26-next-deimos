@@ -62,7 +62,6 @@ export const MastheadSection = ({
 		() =>
 			getBannerBadges({
 				ratingsInfo,
-				isPartner: true,
 				lang: language,
 			}),
 		[ratingsInfo, language],

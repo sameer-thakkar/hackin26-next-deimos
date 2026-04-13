@@ -1016,8 +1016,6 @@ export const TR = {
 				'Zor kısmı biz hallettik - Yüzlercesi arasından en iyi {0} deneyimleri burada; daha kolay seçim yapıp daha çok gezme fırsatı.',
 			RATINGS_LABEL: 'Dünya çapında {0}’den fazla gezginin tercihi',
 			RATINGS_DESCRIPTION: 'Güncel değerlendirmeleri inceleyin',
-			AUTHORISED_LABEL:
-				'Headout, bu tesisin yetkili ve güvenilir iş ortağıdır.',
 			OVERVIEW_LABEL: 'Ziyaretçi rehberi',
 			OVERVIEW_DESCRIPTION:
 				'Mutlaka görmeniz gerekenler ve önemli bilgiler',

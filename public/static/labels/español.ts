@@ -1630,8 +1630,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 				'Te hemos seleccionado las {0} mejores experiencias de entre cientos para ayudarte a tomar una decisión.',
 			RATINGS_LABEL: 'A más de {0} personas de todo el mundo les encanta',
 			RATINGS_DESCRIPTION: 'Lee las reseñas más recientes',
-			AUTHORISED_LABEL:
-				'Headout es un socio autorizado y de confianza de esta atracción.',
 			OVERVIEW_LABEL: 'Información general',
 			OVERVIEW_DESCRIPTION: '{0}: todo lo que tienes que saber',
 		},
