@@ -127,7 +127,10 @@ import { setExperimentTracked } from 'Actions/experiments';
 import { changeLanguage } from 'Actions/language';
 import { changePage } from 'Actions/page';
 import { setPromoDetails } from 'Actions/promo';
-import { setServerPageStatus } from 'Actions/serverStatus';
+import {
+	setCurrentRequestPath,
+	setServerPageStatus,
+} from 'Actions/serverStatus';
 import { changeUserProfileType, setSandboxID } from 'Actions/user';
 import {
 	getExperiment,
@@ -1085,6 +1088,12 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		} catch {
 			// Silently fail - don't break page load if SSR context fails
 		}
+	}
+
+	// Store current request path in Redux early so getApiCDNBaseUrlV2
+	// can decide whether to use internal cluster URLs for this request.
+	if (isServer && asPath) {
+		store.dispatch(setCurrentRequestPath(asPath.split('?')[0]));
 	}
 
 	const tracer = isServer ? require('dd-trace') : null;

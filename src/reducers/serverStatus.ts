@@ -3,6 +3,7 @@ import { isServer } from 'Utils/envUtils';
 import { ActionTypes } from 'Actions/actions';
 
 const initialState = {
+	currentRequestPath: '',
 	pageStatus: {},
 	APIStatus: {},
 };
@@ -10,6 +11,12 @@ const initialState = {
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
 export const serverStatus = (state = initialState, action) => {
 	switch (action.type) {
+		case ActionTypes.SET_CURRENT_REQUEST_PATH: {
+			return {
+				...state,
+				currentRequestPath: action.path,
+			};
+		}
 		case ActionTypes.SET_SERVER_PAGE_STATUS: {
 			const { pageUrl, statusCode, info } = action;
 			if (isServer()) {

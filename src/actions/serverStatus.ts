@@ -1,5 +1,10 @@
 import { ActionTypes } from 'Actions/actions';
 
+export const setCurrentRequestPath = (path: string) => ({
+	type: ActionTypes.SET_CURRENT_REQUEST_PATH,
+	path,
+});
+
 // @ts-expect-error TS(7006): Parameter 'pageUrl' implicitly has an 'any' type.
 export const setServerPageStatus = (pageUrl, statusCode, info = '') => ({
 	type: ActionTypes.SET_SERVER_PAGE_STATUS,

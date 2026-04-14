@@ -89,7 +89,7 @@ environmentVariables:
     # NEXT_PUBLIC_BASE_HOST: ""
     # NEXT_PUBLIC_API_BASE_URL: ""
     # NEXT_PUBLIC_API_CDN_BASE_URL: ""
-    # NEXT_PUBLIC_API_BASE_URL_INTERNAL: ""
+    # API_BASE_URL_INTERNAL: ""
     # NEXT_PUBLIC_CDN_BASE_URL: ""
     # NEXT_PUBLIC_NODE_ENV: ""
     # NEXT_PUBLIC_AIRTABLE_API_KEY: ""
@@ -98,7 +98,7 @@ environmentVariables:
     NEXT_PUBLIC_BASE_HOST: 'www.localhost.com'
     NEXT_PUBLIC_API_BASE_URL: 'https://api.localhost.com'
     NEXT_PUBLIC_API_CDN_BASE_URL: 'https://api.localhost.com'
-    NEXT_PUBLIC_API_BASE_URL_INTERNAL: 'https://api.localhost.com'
+    API_BASE_URL_INTERNAL: 'https://api.localhost.com'
     NEXT_PUBLIC_CDN_BASE_URL: 'https://assets-web.test-headout.com'
     NEXT_PUBLIC_NODE_ENV: 'development'
     NEXT_PUBLIC_AIRTABLE_API_KEY: 'keyVxWBHqS7PO79vb'

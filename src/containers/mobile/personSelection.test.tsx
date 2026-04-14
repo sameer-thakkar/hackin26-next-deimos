@@ -95,7 +95,7 @@ describe('mobile >> personSelection', () => {
 
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_BASE_URL_INTERNAL}/api/v5/booking/breakup/`,
+			url: `${process.env.API_BASE_URL_INTERNAL}/api/v5/booking/breakup/`,
 			status: 200,
 			response: {},
 		});

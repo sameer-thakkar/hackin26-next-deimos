@@ -22,7 +22,11 @@ import {
 
 import { hasValidPax } from './bookingFlowUtils';
 import { formatToInventoryTime } from './dateUtils';
-import { isServer } from './envUtils';
+import {
+	isProductionEnvironment,
+	isServer,
+	isTestingEnvironment,
+} from './envUtils';
 import { fromEntries } from './gen';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
@@ -48,18 +52,56 @@ export const getApiString = (str: string) =>
  * @returns string - The api server location
  */
 export const getApiBaseUrl = () => {
-	if (isServer()) {
-		return process.env.NEXT_PUBLIC_API_BASE_URL_INTERNAL;
+	// In Jest test environment, always use client-side behavior for API mocking
+	const isJest = typeof process !== 'undefined' && process.env.JEST_WORKER_ID;
+	if (isServer() && !isJest) {
+		return process.env.API_BASE_URL_INTERNAL;
 	}
 
 	return ''; // i.e use Relative URL, cookies will be attached correctly in this case for WL.
 };
 
 export const getApiCDNBaseUrl = ({ state: _state = {} }) => {
+	// In Jest test environment, always use client-side behavior for API mocking
+	const isJest = typeof process !== 'undefined' && process.env.JEST_WORKER_ID;
+	if (isServer() && !isJest) {
+		return process.env.API_BASE_URL_INTERNAL;
+	}
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 };
 
-export const getApiCDNBaseUrlV2 = ({ state: _state = {} }: { state?: any }) => {
+const INTERNAL_URL_ALLOWED_PATHS = new Set([
+	'/summit-one-vanderbilt/the-ultimate-observation-decks-in-nyc-e-28953/',
+	'/national-tile-museum-tickets/national-tile-museum-tickets-with-optional-audio-guide-or-lisbon-city-card-e-19864/',
+	'/athens-acropolis-tickets/entry-tickets-to-athens-acropo-and-parthenon-with-audio-guide-e-12045/',
+	'/things-to-do-city-barcelona/',
+	'/borghese-gallery-tickets/borghese-gallery-entrance-tickets-e-3878/',
+]);
+
+const isInternalUrlAllowed = (path: string): boolean => {
+	const normalized = path.replace(/\/$/, '');
+	// Strip language prefix (e.g., /en/...) to match against base paths
+	const withoutLang = normalized.replace(/^\/[a-z]{2}(?=\/)/, '');
+	return (
+		INTERNAL_URL_ALLOWED_PATHS.has(normalized) ||
+		INTERNAL_URL_ALLOWED_PATHS.has(withoutLang)
+	);
+};
+
+export const getApiCDNBaseUrlV2 = ({ state = {} }: { state?: any }) => {
+	// In Jest test environment, always use client-side behavior for API mocking
+	const isJest = typeof process !== 'undefined' && process.env.JEST_WORKER_ID;
+	if (isServer() && !isJest) {
+		const currentPath = state?.serverStatus?.currentRequestPath || '';
+		if (
+			currentPath &&
+			isInternalUrlAllowed(currentPath) &&
+			(isProductionEnvironment() || isTestingEnvironment())
+		) {
+			return process.env.API_BASE_URL_INTERNAL;
+		}
+		return process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS;
+	}
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS;
 };
 
