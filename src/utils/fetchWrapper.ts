@@ -38,6 +38,7 @@ const TRAILING_SLASH_SOURCES = [
 	'headout.com/api',
 	'test-headout.com/api',
 	process.env.NEXT_PUBLIC_API_BASE_URL_INTERNAL,
+	process.env.API_BASE_URL_INTERNAL,
 ];
 
 const addTrailingSlash = (url?: string) => {
