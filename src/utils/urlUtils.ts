@@ -71,11 +71,11 @@ export const getApiCDNBaseUrl = ({ state: _state = {} }) => {
 };
 
 const INTERNAL_URL_ALLOWED_PATHS = new Set([
-	'/summit-one-vanderbilt/the-ultimate-observation-decks-in-nyc-e-28953/',
-	'/national-tile-museum-tickets/national-tile-museum-tickets-with-optional-audio-guide-or-lisbon-city-card-e-19864/',
-	'/athens-acropolis-tickets/entry-tickets-to-athens-acropo-and-parthenon-with-audio-guide-e-12045/',
-	'/things-to-do-city-barcelona/',
-	'/borghese-gallery-tickets/borghese-gallery-entrance-tickets-e-3878/',
+	'/summit-one-vanderbilt/the-ultimate-observation-decks-in-nyc-e-28953',
+	'/national-tile-museum-tickets/national-tile-museum-tickets-with-optional-audio-guide-or-lisbon-city-card-e-19864',
+	'/athens-acropolis-tickets/entry-tickets-to-athens-acropo-and-parthenon-with-audio-guide-e-12045',
+	'/things-to-do-city-barcelona',
+	'/borghese-gallery-tickets/borghese-gallery-entrance-tickets-e-3878',
 ]);
 
 const isInternalUrlAllowed = (path: string): boolean => {
