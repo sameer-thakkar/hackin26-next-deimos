@@ -109,12 +109,11 @@ type ProductPageElementsProps = {
 };
 
 class ProductPageElements extends Component<ProductPageElementsProps> {
-	onComponentMount = (secondaryCity?: string) => {
+	onComponentMount = () => {
 		const {
 			id,
 			lang,
 			changePage,
-			fetchProduct,
 			fetchTravelerMediaByTgid,
 			fetchCalendarInventories,
 			fetchLinkedCalendarInventories,
@@ -122,12 +121,6 @@ class ProductPageElements extends Component<ProductPageElementsProps> {
 			resetBookingStore,
 		} = this.props;
 		changePage(PAGE_TYPE.EXPERIENCE);
-		fetchProduct({
-			id,
-			lang,
-			secondaryCity,
-			message: `product page - client - ${window?.location?.href}`,
-		});
 		// Use linked calendar fetch for linked TGIDs
 		const linkedConfig = id ? getLinkedTgidConfig(id) : null;
 		if (linkedConfig) {
@@ -140,10 +133,9 @@ class ProductPageElements extends Component<ProductPageElementsProps> {
 	};
 
 	componentDidMount() {
-		const { id, lang, product, currentCityCode, resetBookingStore } =
-			this.props;
+		const { id, lang, product, resetBookingStore } = this.props;
 
-		const { currency, listingPrice, city: productCity } = product || {};
+		const { currency, listingPrice } = product || {};
 		if (listingPrice) {
 			const { finalPrice } = listingPrice;
 			const experiencePrice = formatPrice(finalPrice, currency);
@@ -153,25 +145,15 @@ class ProductPageElements extends Component<ProductPageElementsProps> {
 			});
 		}
 
-		const productPrimaryCityCode = productCity.code;
-		const secondaryCity =
-			currentCityCode !== productPrimaryCityCode ? currentCityCode : '';
-
 		resetBookingStore({ id, lang });
-		this.onComponentMount(secondaryCity);
+		this.onComponentMount();
 		this.updateDocumentTitle();
 	}
 
 	componentDidUpdate(prevProps: ProductPageElementsProps) {
-		const { id, product, currentCityCode } = this.props;
+		const { id } = this.props;
 		if (id !== prevProps.id) {
-			const productPrimaryCityCode = product.city.code;
-			const secondaryCity =
-				currentCityCode !== productPrimaryCityCode
-					? currentCityCode
-					: '';
-
-			this.onComponentMount(secondaryCity);
+			this.onComponentMount();
 		}
 
 		this.updateDocumentTitle();
