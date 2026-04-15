@@ -235,8 +235,7 @@ class ProductPageElements extends Component<ProductPageElementsProps> {
 	generateNavigationSections(): SectionNavigatorItem[] {
 		const nodes = document.querySelectorAll('.accordion-content');
 		const headings: string[] = [];
-		const itinerarySectionHeading = this.getItinerarySectionHeading();
-		const newSections: string[] = [itinerarySectionHeading];
+		const newSections: string[] = [];
 		nodes.forEach(elem => {
 			const heading = this.getAccordionHeading(elem);
 			if (heading) {
