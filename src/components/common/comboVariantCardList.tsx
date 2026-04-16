@@ -13,8 +13,8 @@ const VariantCardSliderWrapper = styled.div<{
 	$hideRightGradient?: boolean;
 	$isDesktop?: boolean;
 }>`
-	${({ $isDesktop }) => !$isDesktop && 'margin: 0 -16px;'}
-	${({ $isDesktop }) => !$isDesktop && 'padding: 0 16px;'}
+	${({ $isDesktop }) => !$isDesktop && 'margin: -8px -16px;'}
+	${({ $isDesktop }) => !$isDesktop && 'padding: 8px 16px;'}
 	.arrow-button-wrapper {
 		top: initial;
 		bottom: 50%;
@@ -22,7 +22,12 @@ const VariantCardSliderWrapper = styled.div<{
 	}
 
 	@media (max-width: 768px) {
-		overflow-y: scroll;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		&::-webkit-scrollbar {
+			display: none;
+		}
 	}
 
 	position: relative;
@@ -38,6 +43,7 @@ const VariantCardSliderWrapper = styled.div<{
 	.arrow-button-list {
 		transform: translateX(0);
 		width: 100%;
+		overflow: visible;
 
 		> div {
 			margin-bottom: 0;
@@ -49,22 +55,21 @@ const VariantCardSlider = styled.div<{ $sliderPos: number }>`
 	display: grid;
 	grid-auto-flow: column;
 	grid-template-columns: max-content;
-	grid-column-gap: 1rem;
+	grid-column-gap: 1.5rem;
 	margin-bottom: 1.5rem;
 	transform: translateX(-${({ $sliderPos }) => $sliderPos}rem);
 	transition: transform 0.2s ease-in-out !important;
 
 	@media (max-width: 768px) {
 		width: max-content;
-		overflow-y: scroll;
 	}
 `;
 
 // Local constants
 const elementsToShow = 3;
-const variantCardMargin = 1;
-const singleLayoutAreaWidth = 55.8125;
-const multiLayoutAreaWidth = 49.4375;
+const variantCardMargin = 1.5;
+const singleLayoutAreaWidth = 49.5;
+const multiLayoutAreaWidth = 49.5;
 
 type Props = {
 	variants: any;

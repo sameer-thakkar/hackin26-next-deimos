@@ -7,10 +7,11 @@ import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import type { TProductMeetingPointDetailsSliceState } from 'Zustand/slices/productMeetingPointDetails/type';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Box } from '@headout/eevee';
+import { Box, Button, Text } from '@headout/eevee';
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 import type { TModalRef } from '@headout/espeon/components/common/Modal';
 import { css as pixieCss } from '@headout/pixie/css';
+import { token } from '@headout/pixie/tokens';
 
 import HeadoutPitch from 'Containers/common/headoutPitch';
 import ProductPageBase, {
@@ -90,6 +91,7 @@ import {
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
+	BUTTON_LOADING_THRESHOLD_TIME,
 	HIDE_CANCELLABLE_DESCRIPTOR_TGIDS,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -161,12 +163,6 @@ const ReviewSection = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: "reviewSection" */ 'Components/desktop/reviewSection'
-		),
-);
-const SelectedVariantBar = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'SelectedVariantBar' */ 'Components/desktop/selectedVariantBar'
 		),
 );
 const SideBarAlert = dynamic(
@@ -376,9 +372,30 @@ const FeedSectionContainer = styled.div`
 `;
 
 const VariantListHeading = styled.h2`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	color: ${colors.GREY['44']};
 	margin: 2.5rem 0 2rem;
+`;
+
+const SelectedVariantSection = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: ${token('spacing.space.32')} 0 ${token('spacing.space.16')};
+	border-bottom: ${token('spacing.space.1')} solid
+		${token('colors.core.grey.300')};
+
+	.selected-variant-name {
+		display: grid;
+		row-gap: 0.25rem;
+		place-self: center end;
+		max-width: 25rem;
+		margin-right: auto;
+		min-width: 80%;
+	}
+
+	.selected-variant-cta {
+		height: fit-content;
+		min-width: 8.875rem;
+	}
 `;
 
 export const ProductName = styled.h1`
@@ -496,6 +513,12 @@ class ProductPageElements extends ProductPageBase {
 			if (!sectionId) return;
 			const headerOffset = 132;
 
+			const removeScrollToParam = () => {
+				const url = new URL(window.location.href);
+				url.searchParams.delete('scrollTo');
+				window.history.replaceState(null, '', url.toString());
+			};
+
 			// Special handling for highlights section to show both pinned reviews and highlights
 			if (sectionId === strings.PP_HEADING_HIGHLIGHTS) {
 				const pinnedReviewsElement = document.getElementById(
@@ -511,6 +534,7 @@ class ProductPageElements extends ProductPageBase {
 						behavior: 'smooth',
 					});
 					this.setState({ hasScrolled: true });
+					removeScrollToParam();
 					return;
 				}
 			}
@@ -529,6 +553,7 @@ class ProductPageElements extends ProductPageBase {
 				});
 
 				this.setState({ hasScrolled: true });
+				removeScrollToParam();
 			}
 		}
 	}
@@ -648,6 +673,43 @@ class ProductPageElements extends ProductPageBase {
 		smoothScroll(variantSectionNode, 500, () => {}, null, false, 150);
 	};
 
+	/**
+	 * Handles variant selection in combo products. Tracks the selection, updates
+	 * the booking state, then scrolls the variant section so the selected card
+	 * and the "Next" CTA both fit within the viewport with ~150px top padding
+	 * to account for the sticky header.
+	 */
+	onSelectVariantClick = (selectedVariantId: string) => {
+		const { product, setBookingVariantId } = this.props;
+		const { id } = product;
+
+		this.trackVariantSelection({
+			id,
+			variantId: selectedVariantId,
+			product,
+		});
+		setBookingVariantId(
+			{
+				id,
+				variantId: selectedVariantId,
+			},
+			false,
+		);
+		setTimeout(() => {
+			const node = this.variantSection.current;
+			if (node) {
+				smoothScroll(
+					node,
+					500,
+					() => {},
+					null,
+					false,
+					-(node.offsetHeight - window.innerHeight + 150),
+				);
+			}
+		}, 100);
+	};
+
 	setIsButtonLoading = (state: boolean) => {
 		this.setState({ isButtonLoading: state });
 	};
@@ -668,6 +730,18 @@ class ProductPageElements extends ProductPageBase {
 			...getExperiencePageEventCommonProperties(product),
 			...(isOpenDated && { 'Flow Type': flowType }),
 		});
+		// Add scrollTo param so browser back returns to variant section (only for multi-variant combo products)
+		if (checkIfMultiVariantComboProduct(product)) {
+			const url = new URL(window.location.href);
+			if (!url.searchParams.has('scrollTo')) {
+				url.searchParams.set(
+					'scrollTo',
+					strings.PP_HEADING_VARIANT_SECTION,
+				);
+				window.history.replaceState(null, '', url.toString());
+			}
+		}
+
 		routeToBookingFlow(
 			id,
 			booking,
@@ -1063,6 +1137,18 @@ class ProductPageElements extends ProductPageBase {
 			formatString: strings.formatString,
 		};
 
+		const selectedVariantName = variants?.find(
+			(v: any) => v?.id === variantId,
+		)?.name;
+
+		const handleNextClick = () => {
+			this.setIsButtonLoading(true);
+			setTimeout(() => {
+				this.setIsButtonLoading(false);
+			}, BUTTON_LOADING_THRESHOLD_TIME);
+			this.handleVariantBarClick();
+		};
+
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
@@ -1174,31 +1260,52 @@ class ProductPageElements extends ProductPageBase {
 										id={strings.PP_HEADING_VARIANT_SECTION}
 									>
 										<VariantListHeading>
-											{strings.SELECT_OPTION}
+											<Text
+												textStyle='heading.regular'
+												color='core.grey.800'
+											>
+												{strings.SELECT_YOUR_OPTION}
+											</Text>
 										</VariantListHeading>
 
 										<ComboVariantCardList
 											isMultiLayout={useMultiLayout}
 											variants={variants}
-											selectVariant={selectedVariantId => {
-												this.trackVariantSelection({
-													id,
-													variantId:
-														selectedVariantId,
-													product,
-												});
-												setBookingVariantId(
-													{
-														id,
-														variantId:
-															selectedVariantId,
-													},
-													false,
-												);
-											}}
+											selectVariant={
+												this.onSelectVariantClick
+											}
 											// @ts-expect-error
 											selectedVariantId={variantId}
 										/>
+										<Conditional if={variantId}>
+											<SelectedVariantSection>
+												<Box className='selected-variant-name'>
+													<Text
+														textStyle='subheading.large'
+														color='core.grey.800'
+													>
+														{selectedVariantName}
+													</Text>
+												</Box>
+												<Box className='selected-variant-cta'>
+													<Button
+														as={'button'}
+														state={
+															isButtonLoading
+																? 'loading'
+																: 'default'
+														}
+														data-qa-marker='combo-variant-next-button'
+														onClick={
+															handleNextClick
+														}
+														primaryText={
+															strings.NEXT
+														}
+													/>
+												</Box>
+											</SelectedVariantSection>
+										</Conditional>
 									</div>
 								</Conditional>
 
@@ -1723,15 +1830,6 @@ class ProductPageElements extends ProductPageBase {
 					</FeedSectionContainer>
 				</ProductPageWrapper>
 
-				<Conditional if={variantId}>
-					<SelectedVariantBar
-						isButtonLoading={isButtonLoading}
-						setIsButtonLoading={this.setIsButtonLoading}
-						selectedVariantId={variantId}
-						product={product}
-						onClick={this.handleVariantBarClick}
-					/>
-				</Conditional>
 				<Conditional
 					if={this.props.lang === 'en' && !hideHeadoutCarousel}
 				>

@@ -9,7 +9,7 @@ import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import type { TProductMeetingPointDetailsSliceState } from 'Zustand/slices/productMeetingPointDetails/type';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Box } from '@headout/eevee';
+import { Box, Text } from '@headout/eevee';
 import type { EReviewRatingFilter } from '@headout/espeon/types';
 import { EReviewSortType } from '@headout/espeon/types';
 import { getLocalizedCount } from '@headout/espeon/utils/number';
@@ -601,7 +601,6 @@ const MapsIconSvgWrapper = styled.div`
 `;
 
 const VariantListHeading = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 	margin-bottom: 1.5rem;
 	margin-top: 1.75rem;
 	scroll-margin-top: 5rem;
@@ -1617,7 +1616,12 @@ class ProductPageElements extends ProductPageBase {
 								className='variant-selection-heading'
 								id={strings.PP_HEADING_VARIANT_SECTION}
 							>
-								{strings.SELECT_OPTION}
+								<Text
+									textStyle='heading.regular'
+									color='core.grey.800'
+								>
+									{strings.SELECT_YOUR_OPTION}
+								</Text>
 							</VariantListHeading>
 							<ComboVariantCardList
 								variants={variants}

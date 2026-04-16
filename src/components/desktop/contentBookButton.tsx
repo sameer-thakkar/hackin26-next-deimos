@@ -176,6 +176,22 @@ const ContentBookButton = ({
 					const variantId = firstVariant?.id ?? selectedVariantId;
 					const tourId = firstVariant?.tours?.[0]?.id;
 
+					// Add scrollTo param so browser back returns to variant section
+					if (isMultiVariantComboProduct) {
+						const url = new URL(window.location.href);
+						if (!url.searchParams.has('scrollTo')) {
+							url.searchParams.set(
+								'scrollTo',
+								strings.PP_HEADING_VARIANT_SECTION,
+							);
+							window.history.replaceState(
+								null,
+								'',
+								url.toString(),
+							);
+						}
+					}
+
 					setIsButtonLoading(true);
 					routeToBookingFlow(
 						id,
