@@ -1531,7 +1531,8 @@ export const RU = {
 			SUB_HEADING: 'Мы не смогли найти отзывы по вашим фильтрам.',
 			CTA: 'Показать все отзывы',
 		},
-		VERIFIED_REVIEW: 'Отзыв от партнера',
+		VERIFIED_REVIEW: 'От партнера',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Отзыв от партнера',
 		REVIEW_SECTION_HEADER: 'Что говорят наши гости',
 		TRUST_VB_TAG: 'Проверенное бронирование',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

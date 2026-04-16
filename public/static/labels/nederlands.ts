@@ -1752,6 +1752,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			CTA: 'Alle beoordelingen',
 		},
 		VERIFIED_REVIEW: 'Via onze partner',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Beoordeling via partner',
 		REVIEW_SECTION_HEADER: 'Wat onze gasten zeggen',
 		TRUST_VB_TAG: 'Geverifieerde boeking',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

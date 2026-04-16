@@ -1505,7 +1505,8 @@ export const NO = {
 				'Vi fant ingen anmeldelser som samsvarer med filtrene du valgte.',
 			CTA: 'Vis alle anmeldelser',
 		},
-		VERIFIED_REVIEW: 'Anmeldelse via partner',
+		VERIFIED_REVIEW: 'Via Partner',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Anmeldelse via partner',
 		REVIEW_SECTION_HEADER: 'Dette sier gjestene våre',
 		TRUST_VB_TAG: 'Verifisert bestilling',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

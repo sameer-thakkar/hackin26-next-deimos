@@ -1877,7 +1877,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 				"Aucun commentaire n'a été trouvé pour les filtres sélectionnés.",
 			CTA: 'Voir tous les commentaires',
 		},
-		VERIFIED_REVIEW: 'Avis transmis par un partenaire',
+		VERIFIED_REVIEW: 'Via notre partenaire',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Avis transmis par un partenaire',
 		REVIEW_SECTION_HEADER: 'Les avis de nos voyageurs',
 		TRUST_VB_TAG: 'Réservation vérifiée',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

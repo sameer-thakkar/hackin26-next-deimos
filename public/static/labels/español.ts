@@ -2237,7 +2237,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 				'No hay reseñas que coincidan con los filtros seleccionados',
 			CTA: 'Ver las reseñas',
 		},
-		VERIFIED_REVIEW: 'Reseña enviada al socio local',
+		VERIFIED_REVIEW: 'A través del socio',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Reseña enviada al socio local',
 		REVIEW_SECTION_HEADER: 'Reseñas de viajeros/as',
 		TRUST_VB_TAG: 'Reserva verificada',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

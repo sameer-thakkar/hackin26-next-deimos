@@ -2161,6 +2161,7 @@ export const DE = {
 			CTA: 'Alle anzeigen',
 		},
 		VERIFIED_REVIEW: 'Über den Anbieter',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Bewertung durch den Anbieter',
 		REVIEW_SECTION_HEADER: 'Was unsere Gäste sagen',
 		TRUST_VB_TAG: 'Bestätigte Buchung',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

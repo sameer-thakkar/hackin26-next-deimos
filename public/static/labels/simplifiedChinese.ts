@@ -1426,7 +1426,8 @@ export const ZH_HANS = {
 			SUB_HEADING: '我们无法找到符合您所选筛选条件的评论。',
 			CTA: '显示所有评价',
 		},
-		VERIFIED_REVIEW: '通过合作伙伴进行审核',
+		VERIFIED_REVIEW: 'Via Partner',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: '通过合作伙伴进行审核',
 		TRUST_VB_TAG: '确认预订',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:
 			'该点评由一位游客提交给运营该体验的当地合作伙伴，并分享给了Headout。',

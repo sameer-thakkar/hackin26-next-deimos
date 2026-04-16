@@ -1533,7 +1533,8 @@ export const PL = {
 				'Nie udało się znaleźć recenzji pasujących do wybranych filtrów.',
 			CTA: 'Pokaż wszystkie',
 		},
-		VERIFIED_REVIEW: 'Recenzja od partnera',
+		VERIFIED_REVIEW: 'Za pośrednictwem partnera',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Recenzja od partnera',
 		REVIEW_SECTION_HEADER: 'Co mówią nasi podróżnicy',
 		TRUST_VB_TAG: 'Zweryfikowana rezerwacja',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

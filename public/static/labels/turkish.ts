@@ -1515,7 +1515,8 @@ export const TR = {
 			SUB_HEADING: 'Seçtiğiniz filtrelere uygun yorum bulamadık.',
 			CTA: 'Tüm yorumları gör',
 		},
-		VERIFIED_REVIEW: 'Ortak Aracılığıyla Paylaşılan Yorum',
+		VERIFIED_REVIEW: 'Ortak aracılığıyla',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Ortak Aracılığıyla Paylaşılan Yorum',
 		REVIEW_SECTION_HEADER: 'Konuklarımızın görüşleri',
 		TRUST_VB_TAG: 'Doğrulanmış rezervasyon',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

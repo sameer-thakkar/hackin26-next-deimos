@@ -1530,7 +1530,9 @@ export const RO = {
 			SUB_HEADING: 'Nu am găsit recenzii care să corespundă filtrelor.',
 			CTA: 'Toate recenziile',
 		},
-		VERIFIED_REVIEW: 'Recenzie prin intermediul partenerului',
+		VERIFIED_REVIEW: 'Prin intermediul partenerului',
+		PARTNER_VERIFIED_TOOLTIP_TITLE:
+			'Recenzie prin intermediul partenerului',
 		REVIEW_SECTION_HEADER: 'Ce spun oaspeții noștri',
 		TRUST_VB_TAG: 'Rezervare verificată',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

@@ -1510,7 +1510,8 @@ export const SV = {
 				'Vi kunde inte hitta recensioner som matchar ditt valda filter.',
 			CTA: 'Visa alla recensioner',
 		},
-		VERIFIED_REVIEW: 'Recension via partner',
+		VERIFIED_REVIEW: 'Via partner',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Recension via partner',
 		REVIEW_SECTION_HEADER: 'Så här säger våra gäster',
 		TRUST_VB_TAG: 'Verifierad bokning',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

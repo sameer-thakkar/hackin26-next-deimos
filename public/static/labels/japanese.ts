@@ -1481,7 +1481,8 @@ export const JA = {
 				'選択されたフィルターに一致するレビューは見つかりませんでした。',
 			CTA: 'すべてのレビューを表示',
 		},
-		VERIFIED_REVIEW: 'パートナー経由のレビュー',
+		VERIFIED_REVIEW: 'Via Partner',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'パートナー経由のレビュー',
 		TRUST_VB_TAG: '予約確認済み',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:
 			'このレビューは、この体験を運営する現地パートナーにゲストから投稿されたもので、Headoutにも共有されました。',

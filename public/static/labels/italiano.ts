@@ -2237,7 +2237,8 @@ export const IT = {
 				'Non abbiamo trovato recensioni per i filtri selezionati.',
 			CTA: 'Vedi le recensioni',
 		},
-		VERIFIED_REVIEW: 'Recensione tramite partner',
+		VERIFIED_REVIEW: 'Tramite un partner',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Recensione tramite partner',
 		REVIEW_SECTION_HEADER: 'Cosa dicono i nostri clienti',
 		TRUST_VB_TAG: 'Prenotazione verificata',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:

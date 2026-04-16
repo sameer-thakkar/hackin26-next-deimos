@@ -2244,7 +2244,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 				'Não encontramos avaliações com os filtros selecionados.',
 			CTA: 'Ver todas avaliações',
 		},
-		VERIFIED_REVIEW: 'Avaliação através do parceiro',
+		VERIFIED_REVIEW: 'Através do parceiro',
+		PARTNER_VERIFIED_TOOLTIP_TITLE: 'Avaliação através do parceiro',
 		REVIEW_SECTION_HEADER: 'Avaliações de participantes',
 		TRUST_VB_TAG: 'Reserva verificada',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:
