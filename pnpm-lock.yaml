@@ -25,13 +25,13 @@ importers:
         version: git+https://git@github.com:headout/aer.git#97cc59800b7b755891e636b14659610f8bc5beca(@babel/core@7.29.0(supports-color@8.1.1))(@types/react@18.3.28)(prop-types@15.8.1)(react-is@19.2.4)(react@18.3.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@17.0.45)(typescript@5.9.3))
       '@headout/aqua':
         specifier: 1.108.6
-        version: 1.108.6(051aabea4f13c4c29328c7ce09fd7654)
+        version: 1.108.6(wcgg3tpnftvgap4wnltkb3e4f4)
       '@headout/eevee':
         specifier: 5.14.3
         version: 5.14.3(@headout/pixie@2.2.2)(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(country-telephone-data@0.6.3)(libphonenumber-js@1.12.37)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.71.1(react@18.3.1))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 2.60.7
-        version: 2.60.7(80b6bacd63ab1c5c817cdd163305a343)
+        specifier: 2.60.8
+        version: 2.60.8(euvq3y42sohhyoxn7fqmvnaiaa)
       '@headout/onix':
         specifier: 4.2.8
         version: 4.2.8(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -2269,8 +2269,8 @@ packages:
       react-dom: ^18.3.1
       react-hook-form: ^7.54.2
 
-  '@headout/espeon@2.60.7':
-    resolution: {integrity: sha512-M0YcLSKrOHL6Y/reXbGm3nGCnv88IFaLMmrG9XjWJ8D06p6paeBgPg18yI/9Bvgwzywb7fpAnZtOSzVw5sXD9w==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.60.7/38d672f1c48ed0da560d53d1a1215b7083251f1a}
+  '@headout/espeon@2.60.8':
+    resolution: {integrity: sha512-RlDo7R6h4RNw68vKwaFkY8C/NQiGAXh+zt7DTPdl9se7g8emECsHhO4CX1PqtYxyL7WzpJ3EnQVwaKjkolwVUQ==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.60.8/77b0fa482be4f821a17006bdf40f522f4ef75880}
     peerDependencies:
       '@headout/eevee': 5.14.3
       '@headout/onix': 4.2.8
@@ -5195,7 +5195,7 @@ packages:
   basic-ftp@5.1.0:
     resolution: {integrity: sha512-RkaJzeJKDbaDWTIPiJwubyljaEPwpVWkm9Rt5h9Nd6h7tEXTJ3VB4qxdZBioV7JO5yLUaOKwz7vDOzlncUsegw==, tarball: https://registry.npmjs.org/basic-ftp/-/basic-ftp-5.1.0.tgz}
     engines: {node: '>=10.0.0'}
-    deprecated: Security vulnerability fixed in 5.2.1, please upgrade
+    deprecated: Security vulnerability fixed in 5.2.0, please upgrade
 
   bcrypt-pbkdf@1.0.2:
     resolution: {integrity: sha512-qeFIXtP4MSoi6NLqO12WfqARWWuCKi2Rn/9hJLEmtB5yTNr9DqFWkJRCf2qShWzPeAMRnOgCrq0sg/KLv5ES9w==, tarball: https://registry.npmjs.org/bcrypt-pbkdf/-/bcrypt-pbkdf-1.0.2.tgz}
@@ -15159,7 +15159,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@headout/aqua@1.108.6(051aabea4f13c4c29328c7ce09fd7654)':
+  '@headout/aqua@1.108.6(wcgg3tpnftvgap4wnltkb3e4f4)':
     dependencies:
       '@headout/fresh-aer': 2.8.4(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@react-native-async-storage/async-storage': 1.24.0(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
@@ -15236,7 +15236,7 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@2.60.7(80b6bacd63ab1c5c817cdd163305a343)':
+  '@headout/espeon@2.60.8(euvq3y42sohhyoxn7fqmvnaiaa)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.10
       '@googlemaps/polyline-codec': 1.0.28

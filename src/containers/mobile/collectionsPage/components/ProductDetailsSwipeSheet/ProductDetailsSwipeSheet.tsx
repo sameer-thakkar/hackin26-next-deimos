@@ -6,8 +6,13 @@ import { useZStore } from 'Zustand/ZustandProvider';
 import type { TLanguageCode } from '@headout/aqua';
 import { ProductDetailsSwipeSheet as EspeonProductDetailsSwipeSheet } from '@headout/espeon/components/ProductDetailsSwipeSheet';
 
-import { getProductCardClickUrl } from 'Utils/productUtils';
-import { getCurrenciesMap, getCurrentCityCode } from 'Utils/stateUtils';
+import { getProductCardClickUrl } from 'Containers/common/collectionsPage/components/productCardsSection/components/ProductCard/utils';
+
+import {
+	getBasicStageFromFlowType,
+	getBookingFlowUrl,
+} from 'Utils/bookingFlowUtils';
+import { getCurrenciesMap } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -26,24 +31,39 @@ export const ProductDetailsSwipeSheet = ({
 
 	// Fetch data from Redux
 	const currenciesMap = useSelector(getCurrenciesMap);
-	const currentCityCode = useSelector(getCurrentCityCode);
 
 	// Early return if product not found
 	if (!product) {
 		return null;
 	}
 
-	const productCityCode = product.primaryCity?.code;
-
+	const clickUrl = getProductCardClickUrl({ product });
 	const handleCtaClick = () => {
-		const clickUrl = getProductCardClickUrl({
-			productCard: product,
-			paramLang: lang,
-			paramCity:
-				productCityCode !== currentCityCode ? currentCityCode : '',
-		});
+		const isMultiVariantComboProduct = Boolean(
+			product.multiVariant && product.combo,
+		);
+		if (isMultiVariantComboProduct) {
+			router.push({
+				pathname: clickUrl,
+				query: { scrollTo: strings.PP_HEADING_VARIANT_SECTION },
+			});
+		} else {
+			const stage = getBasicStageFromFlowType(product?.flowType || '');
+			const bookingFlowUrl = getBookingFlowUrl({
+				id: product.id,
+				lang,
+				stage,
+				flowType: product?.flowType,
+			});
+			window.location.href = bookingFlowUrl;
+		}
+	};
 
-		router.push(clickUrl);
+	const handleHighlightsMoreDetailsClick = () => {
+		router.push({
+			pathname: clickUrl,
+			query: { scrollTo: strings.PP_HEADING_HIGHLIGHTS },
+		});
 	};
 
 	return (
@@ -66,6 +86,7 @@ export const ProductDetailsSwipeSheet = ({
 				discount: strings.OFF_PERCENT,
 			}}
 			onCtaClick={handleCtaClick}
+			onHighlightsCtaClick={handleHighlightsMoreDetailsClick}
 		/>
 	);
 };

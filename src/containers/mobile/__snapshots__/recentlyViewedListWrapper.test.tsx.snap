@@ -331,12 +331,20 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
 @media (min-width:768px) {
   .c0 {
     top: 0;
+    -webkit-transition: top 0.2s ease-in-out 0s;
+    transition: top 0.2s ease-in-out 0s;
   }
 
   .c0:hover {
     top: -0.1875rem;
-    -webkit-transition: top 0.2s ease-in-out 0s;
-    transition: top 0.2s ease-in-out 0s;
+  }
+
+  .c0:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -0.37rem;
+    height: 0.37rem;
+    width: 100%;
   }
 }
 

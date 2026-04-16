@@ -68,7 +68,7 @@ export const ProTipsSection = ({
 
 	return (
 		<TrackScrollIntoView callback={trackProTipsView}>
-			<Box as='section' className={styles.root}>
+			<Box as='section' data-section='pro-tips' className={styles.root}>
 				<EspeonProTipsSection
 					title={heading}
 					tips={tipsList}
