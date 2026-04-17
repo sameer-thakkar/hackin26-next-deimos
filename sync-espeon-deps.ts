@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 
 import { execSync } from 'child_process';
-import { satisfies } from 'compare-versions';
+import { compareVersions, satisfies, validate } from 'compare-versions';
 import fs from 'fs';
 import path from 'path';
 
@@ -85,19 +85,61 @@ const isPandacssDevOk =
 	pandacssDev &&
 	satisfies(currentPandacssDev, pandacssDev);
 
+/** First x.y.z in a version string (handles prefixes like ^, ~, alpha). */
+const firstCoreSemver = (v: string): string | null => {
+	const m = v.match(/(\d+\.\d+\.\d+)/);
+	return m ? m[1] : null;
+};
+
+/** True when the root package pins a *newer* core semver than espeon's peer (never downgrade). */
+const wouldDowngrade = (
+	current: string | undefined,
+	peerPin: string,
+): boolean => {
+	if (!current) return false;
+	const cur = firstCoreSemver(current);
+	const peer = firstCoreSemver(peerPin);
+	if (!cur || !peer || !validate(cur) || !validate(peer)) return false;
+	return compareVersions(cur, peer) > 0;
+};
+
 const packagesToUpgrade: string[] = [];
 
 if (!isEeveeOk) {
-	packagesToUpgrade.push(`@headout/eevee@${eevee}`);
+	if (wouldDowngrade(currentEevee, eevee)) {
+		console.log(
+			`Keeping @headout/eevee@${currentEevee} (newer than espeon peer ${eevee}).`,
+		);
+	} else {
+		packagesToUpgrade.push(`@headout/eevee@${eevee}`);
+	}
 }
 if (!isOnixOk) {
-	packagesToUpgrade.push(`@headout/onix@${onix}`);
+	if (wouldDowngrade(currentOnix, onix)) {
+		console.log(
+			`Keeping @headout/onix@${currentOnix} (newer than espeon peer ${onix}).`,
+		);
+	} else {
+		packagesToUpgrade.push(`@headout/onix@${onix}`);
+	}
 }
 if (!isPixieOk) {
-	packagesToUpgrade.push(`@headout/pixie@${pixie}`);
+	if (wouldDowngrade(currentPixie, pixie)) {
+		console.log(
+			`Keeping @headout/pixie@${currentPixie} (newer than espeon peer ${pixie}).`,
+		);
+	} else {
+		packagesToUpgrade.push(`@headout/pixie@${pixie}`);
+	}
 }
 if (!isPandacssDevOk) {
-	packagesToUpgrade.push(`@pandacss/dev@${pandacssDev}`);
+	if (wouldDowngrade(currentPandacssDev, pandacssDev)) {
+		console.log(
+			`Keeping @pandacss/dev@${currentPandacssDev} (newer than espeon peer ${pandacssDev}).`,
+		);
+	} else {
+		packagesToUpgrade.push(`@pandacss/dev@${pandacssDev}`);
+	}
 }
 
 if (packagesToUpgrade.length === 0) {

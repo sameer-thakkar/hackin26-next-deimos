@@ -2,6 +2,15 @@
  * Utility functions for generating consistent review list keys in Zustand store
  */
 
+import { GLOBAL_REVIEWS_KEY } from 'Constants/constants';
+
+/**
+ * Review list and `reviewsDataLoaded` key for homepage global reviews for a given language.
+ */
+export const generateGlobalReviewKey = (language: string): string => {
+	return `${GLOBAL_REVIEWS_KEY}-${language.toUpperCase()}`;
+};
+
 /**
  * Generate a review list key for collection reviews
  * @param collectionId - The collection ID

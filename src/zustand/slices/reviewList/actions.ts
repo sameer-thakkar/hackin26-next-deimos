@@ -16,13 +16,12 @@ export const reviewListStoreActions: TStateCreator<
 			const existingReviewIds = state.reviewList[key]!;
 
 			reviews.forEach(review => {
-				if (!existingReviewIds.includes(String(review.id))) {
-					state.reviews[String(review.id)] = review;
-					existingReviewIds.push(String(review.id));
+				const id = String(review.id);
+				state.reviews[id] = review;
+				if (!existingReviewIds.includes(id)) {
+					existingReviewIds.push(id);
 				}
 			});
-
-			state.reviewList[key] = existingReviewIds;
 		});
 	},
 });

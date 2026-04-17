@@ -133,6 +133,7 @@ export const globalReviewSectionStyles = sva({
 			minHeight: '100%',
 		},
 		headingContainerDesktop: {
+			width: '100%',
 			maxWidth: '24.375rem',
 			gridArea: 'heading',
 			alignSelf: 'flex-end',
@@ -161,6 +162,10 @@ export const globalReviewSectionStyles = sva({
 			fontFeatureSettings: 'normal',
 			lineHeight: 'lh.54',
 			letterSpacing: 'ls.6',
+			maxWidth: '100%',
+			overflowWrap: 'break-word',
+			// Prefer balanced line breaks when the container width forces wrapping
+			textWrap: 'balance',
 		},
 		lottieContainerDesktop: {
 			display: 'inline-block',
@@ -206,6 +211,10 @@ export const globalReviewSectionStyles = sva({
 				lineHeight: 'lh.28',
 				letterSpacing: 'ls.0',
 				flex: 1,
+				minWidth: 0,
+				maxWidth: '100%',
+				overflowWrap: 'break-word',
+				textWrap: 'balance',
 			},
 		},
 		lottieContainerMobile: {

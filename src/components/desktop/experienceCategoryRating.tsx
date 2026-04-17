@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { type KeyboardEvent, type MouseEvent, useCallback } from 'react';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -42,6 +42,11 @@ const ExperienceCategoryWrapper = styled.div`
 const ProductRating = styled.button<{ $hasReviews?: boolean }>`
 	display: flex;
 	align-items: center;
+	cursor: ${({ $hasReviews }) => ($hasReviews ? 'pointer' : 'default')};
+
+	&:disabled {
+		cursor: default;
+	}
 `;
 
 type Props = {
@@ -73,6 +78,14 @@ const ExperienceCategoryRating = ({
 		onRatingsClick?.();
 	}, [trackWidgetClick, onRatingsClick, showRatings]);
 
+	const handleRatingCountClick = useCallback(
+		(e?: MouseEvent<HTMLSpanElement> | KeyboardEvent<HTMLSpanElement>) => {
+			e?.stopPropagation();
+			onRatingClick();
+		},
+		[onRatingClick],
+	);
+
 	return (
 		<ExperienceCategoryWrapper>
 			<Conditional if={!!primarySubCategory?.displayName}>
@@ -86,11 +99,13 @@ const ExperienceCategoryRating = ({
 			<ProductRating
 				aria-label='View product ratings'
 				$hasReviews={reviewsCount > 0}
+				disabled={!showRatings}
+				onClick={onRatingClick}
 			>
 				<StarRating
 					rating={averageRating}
 					ratingCount={ratingsCount}
-					onRatingCountClick={onRatingClick}
+					onRatingCountClick={handleRatingCountClick}
 					size='medium'
 					multipleStars={false}
 					lang={lang}

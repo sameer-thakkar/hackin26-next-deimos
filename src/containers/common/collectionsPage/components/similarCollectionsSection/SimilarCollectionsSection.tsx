@@ -197,6 +197,7 @@ export const SimilarCollectionsSection = ({
 					slideFocusable={false}
 					slideOverrideStyles={swiperOverrideStyles.slide}
 					rootOverrideStyles={swiperOverrideStyles.root}
+					wrapperOverrideStyles={swiperOverrideStyles.wrapper}
 					slideGap={token('spacing.space.16')}
 					{...(isMobile && {
 						slideWidth: 'variable',

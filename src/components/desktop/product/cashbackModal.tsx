@@ -80,24 +80,30 @@ const CashbackModal = ({
 	useCaptureClickOutside(modalRef, closeModal);
 
 	useEffect(() => {
-		if (!lottieContainerRef.current) return;
+		if (!showModal || !lottieContainerRef.current) return;
 
+		let animation: { destroy: () => void } | undefined;
+		let isMounted = true;
 		import(/* webpackChunkName: "lottie-web" */ 'lottie-web').then(
 			lottie => {
-				const animation = lottie.default.loadAnimation({
+				if (!isMounted || !lottieContainerRef.current) return;
+				animation = lottie.default.loadAnimation({
 					renderer: 'svg',
 					loop: true,
 					autoplay: true,
 					path: CASHBACK_LOTTIE_URL,
-					container: lottieContainerRef.current!,
+					container: lottieContainerRef.current,
 				});
-
-				return () => {
-					animation.destroy();
-				};
 			},
 		);
+
+		return () => {
+			isMounted = false;
+			animation?.destroy();
+		};
 	}, [showModal]);
+
+	if (typeof document === 'undefined') return null;
 
 	return createPortal(
 		showModal ? (

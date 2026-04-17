@@ -234,32 +234,29 @@ class ProductPageElements extends Component<ProductPageElementsProps> {
 
 	generateNavigationSections(): SectionNavigatorItem[] {
 		const nodes = document.querySelectorAll('.accordion-content');
-		const headings: string[] = [];
-		const newSections: string[] = [];
-		nodes.forEach(elem => {
-			const heading = this.getAccordionHeading(elem);
-			if (heading) {
-				headings.push(heading.trim());
+		const slugCounts = new Map<string, number>();
+		const sectionNodes = Array.from(nodes).flatMap((elem, index) => {
+			const heading = this.getAccordionHeading(elem)?.trim();
+			if (!heading) {
+				elem.removeAttribute('id');
+				return [];
 			}
+			const baseSlug =
+				heading
+					.toLowerCase()
+					.replace(/[^a-z0-9]+/g, '-')
+					.replace(/^-|-$/g, '') || `section-${index}`;
+			const count = slugCounts.get(baseSlug) ?? 0;
+			slugCounts.set(baseSlug, count + 1);
+			const slug = count === 0 ? baseSlug : `${baseSlug}-${count}`;
+			elem.id = slug;
+			return [{ elem, heading }];
 		});
 
-		nodes.forEach((elem, index) => {
-			elem.id = headings[index];
-		});
-
-		return Array.from(nodes).map(({ id }) => {
-			if (newSections.includes(id)) {
-				return {
-					sectionId: id,
-					label: id,
-					isNew: true,
-				};
-			}
-			return {
-				sectionId: id,
-				label: id,
-			};
-		});
+		return sectionNodes.map(({ elem, heading }) => ({
+			sectionId: elem.id,
+			label: heading,
+		}));
 	}
 
 	getItinerarySectionHeading() {

@@ -38,6 +38,15 @@ export const Descriptor = styled.div`
 	gap: 0.625rem;
 	height: fit-content;
 
+	/* Single-line title: vertically align icon + label; icon top nudge is for multi-line only */
+	&:has(.descriptor-info.no-subtext) {
+		align-items: center;
+
+		.descriptor-icon {
+			margin-top: 0;
+		}
+	}
+
 	@media (max-width: 767px) {
 		&.is-combo {
 			display: grid;
@@ -53,10 +62,6 @@ export const Descriptor = styled.div`
 
 				&-info {
 					grid-area: info;
-
-					&.no-subtext {
-						margin-top: 0.625rem;
-					}
 				}
 
 				&-action {
@@ -76,7 +81,7 @@ export const Descriptor = styled.div`
 		}
 
 		&.is-combo {
-			.descriptor-info {
+			.descriptor-info:not(.no-subtext) {
 				margin-top: 0.625rem;
 			}
 		}

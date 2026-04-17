@@ -66,16 +66,24 @@ const InfoDrawer: React.FC<React.PropsWithChildren<InfoDrawerProps>> = ({
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
 
+		let animation: { destroy: () => void } | undefined;
+		let isMounted = true;
 		import(/* webpackChunkName: "lottie-web" */ 'lottie-web').then(
 			lottieWebInstance => {
-				lottieWebInstance.default.loadAnimation({
+				if (!isMounted || !lottieContainerRef.current) return;
+				animation = lottieWebInstance.default.loadAnimation({
 					autoplay: true,
 					loop: true,
 					path: CASHBACK_LOTTIE_URL,
-					container: lottieContainerRef.current!,
+					container: lottieContainerRef.current,
 				});
 			},
 		);
+
+		return () => {
+			isMounted = false;
+			animation?.destroy();
+		};
 	}, []);
 
 	return (

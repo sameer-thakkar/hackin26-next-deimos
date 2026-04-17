@@ -33,8 +33,10 @@ export const useAutoPlayingLottieAnimation = ({
 		)
 			return;
 
+		let isMounted = true;
 		import(/* webpackChunkName: "lottie-web" */ 'lottie-web').then(
 			lottieWebInstance => {
+				if (!isMounted || !ref.current) return;
 				setAnimation(
 					lottieWebInstance.default.loadAnimation({
 						...animationProperties,
@@ -45,7 +47,17 @@ export const useAutoPlayingLottieAnimation = ({
 				);
 			},
 		);
+
+		return () => {
+			isMounted = false;
+		};
 	}, [additionalAnimationLoadingCondition]);
+
+	useEffect(() => {
+		return () => {
+			animation?.destroy();
+		};
+	}, [animation]);
 
 	useEffect(() => {
 		if (!animation) return;

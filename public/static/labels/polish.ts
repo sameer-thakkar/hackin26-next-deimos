@@ -3021,7 +3021,7 @@ export const PL = {
 	},
 	SCROLL_TO_DETAILS: 'Przewiń, aby dowiedzieć się więcej',
 	TOFU: {
-		BOOKED_THIS: 'Zarezerwowane przez {0} użytkowników',
+		BOOKED_THIS: 'Zarezerwowane {0} razy',
 		SEE_MORE: 'Zobacz jeszcze {0}',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {
@@ -3228,7 +3228,7 @@ export const PL = {
 		availability: 'Ta aktywność jest dostępna tylko o tej godzinie',
 	},
 	PRODUCT_BOOSTERS: {
-		BOOKED_THIS: 'Zarezerwowane przez {0} użytkowników',
+		BOOKED_THIS: 'Zarezerwowane {0} razy',
 	},
 	GUARANTEE_PAGE: {
 		HERO: {

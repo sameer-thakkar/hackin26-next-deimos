@@ -120,12 +120,6 @@ const HtmlSection = dynamic(
 			/* webpackChunkName: 'HtmlSection' */ 'Components/common/htmlSection'
 		),
 );
-const MapSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'MapSection' */ 'Components/common/mapSection'
-		),
-);
 const ProductCardList = dynamic(
 	() =>
 		import(
@@ -1104,7 +1098,7 @@ class ProductPageElements extends ProductPageBase {
 			pinnedReviewsConfig ?? {};
 
 		const showPinnedReviews =
-			pinnedReviews && exposePinnedReviews && showRatings;
+			pinnedReviews?.length && exposePinnedReviews && showRatings;
 
 		const pinnedReviewsLabels = {
 			...pickByKeys(strings, ['REVIEWS_SECTION']),

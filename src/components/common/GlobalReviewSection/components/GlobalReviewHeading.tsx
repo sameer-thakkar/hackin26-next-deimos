@@ -7,7 +7,7 @@ import type { TGlobalReviewHeadingProps } from '../types';
 
 const GlobalReviewHeading = ({
 	isMobile,
-	headingParts,
+	heading,
 	lottieContainerRef,
 }: TGlobalReviewHeadingProps) => {
 	const styles = globalReviewSectionStyles();
@@ -23,9 +23,7 @@ const GlobalReviewHeading = ({
 				as={isMobile ? 'h1' : 'h2'}
 				className={cx(styles.headingText, 'notranslate')}
 			>
-				{headingParts[0]}
-				<br />
-				{headingParts[1]}
+				{heading}
 				<Conditional if={!isMobile}>
 					<Box
 						ref={lottieContainerRef as any}

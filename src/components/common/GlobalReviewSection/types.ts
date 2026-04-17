@@ -7,6 +7,6 @@ export type TGlobalReviewSectionProps = {
 
 export type TGlobalReviewHeadingProps = {
 	isMobile: boolean;
-	headingParts: string[];
+	heading: string;
 	lottieContainerRef: MutableRefObject<HTMLDivElement | null>;
 };

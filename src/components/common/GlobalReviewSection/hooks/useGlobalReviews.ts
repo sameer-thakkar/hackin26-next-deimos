@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { shallow } from 'zustand/shallow';
+import { generateGlobalReviewKey } from 'Zustand/slices/reviewList/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import type { TSupportedLanguageCode } from '@headout/espeon/constants/localisation';
@@ -10,42 +11,52 @@ import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getReviewCardStrings } from 'Utils/reviewUtils';
 import { getCurrentLanguageCode, isBot } from 'Utils/stateUtils';
 
-import {
-	DEFAULT_LANG,
-	GLOBAL_REVIEWS_FETCH_COUNT,
-	GLOBAL_REVIEWS_KEY,
-} from 'Constants/constants';
+import { DEFAULT_LANG, GLOBAL_REVIEWS_FETCH_COUNT } from 'Constants/constants';
 
 export const useGlobalReviews = () => {
 	const lang = useSelector(getCurrentLanguageCode) as TSupportedLanguageCode;
 	const isBotRequest = useSelector(isBot);
 
 	const loadGlobalReviews = useZStore(state => state.loadGlobalReviews);
+
+	const normalizedLang = (lang ?? DEFAULT_LANG).toUpperCase();
+	const reviewListKey = useMemo(
+		() => generateGlobalReviewKey(normalizedLang),
+		[normalizedLang],
+	);
+
 	const reviews = useZStore(
 		state =>
-			(state.reviewList[GLOBAL_REVIEWS_KEY] ?? [])
+			(state.reviewList[reviewListKey] ?? [])
 				.map(id => state.reviews[id])
 				.filter(Boolean) as unknown as TReview[],
 		shallow,
 	);
+
+	const dataLoaded = useZStore(
+		state => state.reviewsDataLoaded[reviewListKey] ?? false,
+	);
+
+	const shouldFetch = !dataLoaded;
 
 	const reviewsWithMedia = useMemo(
 		() => reviews.filter(review => (review?.reviewMedias?.length ?? 0) > 0),
 		[reviews],
 	);
 
-	const fetcher = useCallback(
-		() =>
-			loadGlobalReviews(
-				(lang ?? DEFAULT_LANG).toUpperCase(),
-				GLOBAL_REVIEWS_FETCH_COUNT,
-			),
-		[loadGlobalReviews, lang],
+	const fetcher = useCallback(async () => {
+		await loadGlobalReviews(normalizedLang, GLOBAL_REVIEWS_FETCH_COUNT);
+	}, [loadGlobalReviews, normalizedLang]);
+
+	const { loading: fetchLoading } = useFetchQuery(
+		[lang, reviewListKey],
+		fetcher,
+		{
+			enabled: !!lang && !isBotRequest && shouldFetch,
+		},
 	);
 
-	const { loading: isLoadingReviews } = useFetchQuery([lang], fetcher, {
-		enabled: !!lang && !isBotRequest,
-	});
+	const isLoadingReviews = fetchLoading && shouldFetch;
 
 	const reviewStrings = useMemo(
 		() => getReviewCardStrings(),

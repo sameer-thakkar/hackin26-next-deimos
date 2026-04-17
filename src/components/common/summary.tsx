@@ -35,6 +35,9 @@ class Summary extends React.PureComponent<Props> {
 		(this as any).formattedData = this.formatData(this.props.content);
 	}
 
+	extractHeadingText = (heading: string) =>
+		heading.match(/<h2[^>]*>(.*?)<\/h2>/)?.[1]?.trim() ?? '';
+
 	formatData = (summary: any) => {
 		const match = summary.match(/<h2>(.*?)<\/h2>/g);
 		if (!match) {
@@ -69,7 +72,13 @@ class Summary extends React.PureComponent<Props> {
 					summary.indexOf(result[i + 1]),
 				);
 			}
-			data.push(obj);
+			if (this.extractHeadingText(obj.title)) {
+				data.push(obj);
+			} else if (data.length > 0) {
+				data[data.length - 1].content += obj.content;
+			} else {
+				preData += obj.content;
+			}
 		}
 
 		return { preData, data };
@@ -86,9 +95,9 @@ class Summary extends React.PureComponent<Props> {
 			size,
 		} = this.props;
 		const isDesktop = PlatformUtils.isDesktop();
-		const headings = data?.map(
-			(d: any) => d.title?.match(/<h2>(.*?)<\/h2>/)[1],
-		);
+		const headings = data
+			?.map((d: any) => this.extractHeadingText(d.title))
+			.filter(Boolean);
 
 		return (
 			<SummaryWrapper>

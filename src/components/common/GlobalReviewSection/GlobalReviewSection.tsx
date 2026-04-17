@@ -20,6 +20,7 @@ import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimati
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 
 import { GLOBAL_REVIEWS_SKELETON_COUNT, HEART_URL } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import Conditional from '../conditional';
 import RenderOneOf from '../renderOneOf';
@@ -35,7 +36,6 @@ import {
 	swiperWrapperOverride,
 } from './styles';
 import type { TGlobalReviewSectionProps } from './types';
-import { getHeadingParts } from './utils';
 
 const GlobalReviewSection = ({
 	onScrollIntoView,
@@ -54,11 +54,7 @@ const GlobalReviewSection = ({
 		[isMobile],
 	);
 
-	const headingParts = useMemo(
-		() => getHeadingParts(isMobile ? 'love' : 'Millions'),
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-		[isMobile, lang],
-	);
+	const heading = strings.REVIEWS_SECTION.GLOBAL_SECTION_HEADING;
 
 	const slider = useRef<TSwiperRefActions>(null);
 	const lottieContainerRef = useRef<HTMLDivElement | null>(null);
@@ -119,13 +115,13 @@ const GlobalReviewSection = ({
 					<RenderOneOf positionalConditions={[isMobile, !isMobile]}>
 						<GlobalReviewHeading
 							isMobile={isMobile}
-							headingParts={headingParts}
+							heading={heading}
 							lottieContainerRef={lottieContainerRef}
 						/>
 						<Box className={styles.leftCol}>
 							<GlobalReviewHeading
 								isMobile={isMobile}
-								headingParts={headingParts}
+								heading={heading}
 								lottieContainerRef={lottieContainerRef}
 							/>
 							<NavigationButtons

@@ -63,7 +63,6 @@ export function useFetchQuery<T>(
 	const [data, setData] = useState<T | null | undefined>(null);
 	const [error, setError] = useState<Error | null>(null);
 	const [loading, setLoading] = useState(options?.enabled ?? true);
-
 	useEffect(() => {
 		if (!options?.enabled) {
 			setLoading(false);

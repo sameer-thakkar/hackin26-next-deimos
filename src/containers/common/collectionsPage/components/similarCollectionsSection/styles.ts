@@ -16,11 +16,6 @@ export const pageSectionOverrideStyles = sva({
 			gap: '[28px]',
 			marginBottom: '[0!]',
 
-			'& .custom-swiper-slides-wrapper': {
-				paddingTop: 'space.4',
-				overflowY: 'hidden',
-			},
-
 			_mobile: {
 				maxWidth: '[100vw]',
 				minWidth: 'unset',
@@ -34,7 +29,7 @@ export const pageSectionOverrideStyles = sva({
 }).raw();
 
 export const swiperOverrideStyles = sva({
-	slots: ['slide', 'root'],
+	slots: ['slide', 'root', 'wrapper'],
 	base: {
 		slide: {
 			_desktop: {
@@ -45,11 +40,18 @@ export const swiperOverrideStyles = sva({
 			},
 		},
 		root: {
-			overflowY: 'visible',
+			overflowY: 'hidden',
 
 			_mobile: {
 				width: '[100%]',
 				scrollSnapType: 'x mandatory',
+			},
+		},
+		wrapper: {
+			overflowY: 'hidden',
+
+			_desktop: {
+				paddingTop: 'space.4',
 			},
 		},
 	},

@@ -1,5 +1,7 @@
 // @ts-check
 
+import path from 'node:path';
+
 // @ts-ignore
 import withImages from 'next-images';
 import moduleTranspiler from 'next-transpile-modules';
@@ -159,6 +161,16 @@ const nextConfig = {
 			'react-native$': 'react-native-web',
 			'react-native-svg': 'svgs',
 			'react-native-linear-gradient': 'react-native-web-linear-gradient',
+			...(options.isServer
+				? {
+						'lottie-web': path.resolve(
+							'./src/server/stubs/lottieWeb.ts',
+						),
+						'lottie-react': path.resolve(
+							'./src/server/stubs/lottieReact.tsx',
+						),
+					}
+				: {}),
 		};
 
 		config.resolve.extensions = [

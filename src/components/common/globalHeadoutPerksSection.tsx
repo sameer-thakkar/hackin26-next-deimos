@@ -117,8 +117,10 @@ const WhyHeadoutSection = () => {
 	useEffect(() => {
 		if (!lottieContainerRef.current) return;
 		const containerEle = lottieContainerRef.current;
+		let isMounted = true;
 		import(/* webpackChunkName: "lottie-web" */ 'lottie-web').then(
 			lottieWebInstance => {
+				if (!isMounted) return;
 				for (
 					let i = 0;
 					i < (containerEle as any).children.length;
@@ -141,6 +143,14 @@ const WhyHeadoutSection = () => {
 				}
 			},
 		);
+
+		return () => {
+			isMounted = false;
+			lottieWebAnimations.current.forEach(animation => {
+				animation?.destroy?.();
+			});
+			lottieWebAnimations.current = [];
+		};
 	}, []);
 
 	const playAnimation = (index: any) => () =>
