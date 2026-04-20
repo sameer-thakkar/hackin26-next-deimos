@@ -97,6 +97,9 @@ const UniversalSearch = ({
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
+		topCategorySearchCodeResults,
+		topSubCategorySearchCodeResults,
+		rawSearchResults,
 		experimentationInfoByType,
 		suggestionsRequestId,
 	} = useSearchResults(universalInputValue, lang);
@@ -178,9 +181,9 @@ const UniversalSearch = ({
 
 		if (!isUniversalSearchInputFocused) {
 			handleSearchBarDropdownEvent({
-				searchLocation,
 				initialState,
 				placement: searchLocation,
+				query: universalInputValue,
 			});
 		}
 		setIsUniversalSearchInputFocused(true);
@@ -242,7 +245,9 @@ const UniversalSearch = ({
 		const hasResults = universalInputValue
 			? topCitySearchCodeResults.length > 0 ||
 			  topCollectionsSearchCodeResults.length > 0 ||
-			  topProductSearchCodeResults.length > 0
+			  topProductSearchCodeResults.length > 0 ||
+			  topCategorySearchCodeResults.length > 0 ||
+			  topSubCategorySearchCodeResults.length > 0
 			: true;
 
 		const getDropdownItem = (itemIndex: number) =>
@@ -294,9 +299,12 @@ const UniversalSearch = ({
 	}, [onSearchFocusOut]);
 
 	const combinedSearchResults = getCombinedSearchResults({
+		rawSearchResults,
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
+		topCategorySearchCodeResults,
+		topSubCategorySearchCodeResults,
 		universalInputValue,
 	});
 	const showSearchResultsPageLink =

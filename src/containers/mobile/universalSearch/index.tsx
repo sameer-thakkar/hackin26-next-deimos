@@ -107,6 +107,9 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
+		topCategorySearchCodeResults,
+		topSubCategorySearchCodeResults,
+		rawSearchResults,
 		experimentationInfoByType,
 		suggestionsRequestId,
 	} = useSearchResults(universalInputValue, lang);
@@ -172,6 +175,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 
 		handleSearchBarDropdownEvent({
 			initialState,
+			query: universalInputValue,
 		});
 		if (!recentCitySearches?.length) setShouldFetchClosebyCities(true);
 		setIsUniversalSearchInputFocused(true);
@@ -283,15 +287,20 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 	}, []);
 
 	const combinedSearchResults = getCombinedSearchResults({
+		rawSearchResults,
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
+		topCategorySearchCodeResults,
+		topSubCategorySearchCodeResults,
 		universalInputValue,
 	});
 	const doesUniversalSearchResultExists = !!(
 		topCitySearchCodeResults?.length > 0 ||
 		topProductSearchCodeResults?.length > 0 ||
-		topCollectionsSearchCodeResults?.length > 0
+		topCollectionsSearchCodeResults?.length > 0 ||
+		topCategorySearchCodeResults?.length > 0 ||
+		topSubCategorySearchCodeResults?.length > 0
 	);
 	const noResultsFound =
 		universalInputValue &&

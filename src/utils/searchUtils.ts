@@ -41,15 +41,33 @@ export const searchInputFocusHandler = ({
 	}, timeout);
 };
 
-const labelResults = ({ arr, key = 'searchType', val }: any) => {
-	return arr.map((item: any) => {
-		item[key] = val;
+const labelResults = ({
+	arr,
+	key = 'searchType',
+	val,
+}: {
+	arr: Array<Object>;
+	key?: string;
+	val: string;
+}) => {
+	return arr.map(item => {
+		(item as Record<string, unknown>)[key] = val;
 		return item;
 	});
 };
 
-const getCityCountryDescription = ({ cityName, countryName }: any) =>
-	`${cityName}${countryName ? `, ${countryName}` : ''}`;
+const getCityCountryDescription = ({
+	cityName,
+	countryName,
+}: {
+	cityName?: string;
+	countryName?: string;
+}) => {
+	if (!cityName && !countryName) return '';
+	if (!cityName) return countryName;
+	if (!countryName) return cityName;
+	return `${cityName}, ${countryName}`;
+};
 
 export const getOrderedSearchGroups = <T>({
 	cityResults,
@@ -94,36 +112,54 @@ export const getOrderedSearchGroups = <T>({
 };
 
 export const getCombinedSearchResults = ({
+	rawSearchResults = [],
 	topCitySearchCodeResults,
 	topProductSearchCodeResults,
 	topCollectionsSearchCodeResults,
+	topCategorySearchCodeResults = [],
+	topSubCategorySearchCodeResults = [],
 	universalInputValue,
 }: {
+	rawSearchResults?: Array<{ type: string; values: Array<Object> }>;
 	topCitySearchCodeResults: Array<Object>;
 	topProductSearchCodeResults: Array<Object>;
 	topCollectionsSearchCodeResults: Array<Object>;
+	topCategorySearchCodeResults?: Array<Object>;
+	topSubCategorySearchCodeResults?: Array<Object>;
 	universalInputValue: string;
 }) => {
-	const collectionResults = labelResults({
-		arr: topCollectionsSearchCodeResults,
-		val: SEARCH_ENTITY_TYPE.COLLECTION,
-	});
-	const productResults = labelResults({
-		arr: topProductSearchCodeResults,
-		val: SEARCH_ENTITY_TYPE.PRODUCT,
-	});
-	const cityResults = labelResults({
-		arr: topCitySearchCodeResults,
-		val: SEARCH_ENTITY_TYPE.CITY,
-	});
-
-	const orderedGroups = getOrderedSearchGroups({
-		cityResults,
-		productResults,
-		collectionResults,
-		query: universalInputValue,
-	});
-	const combinedResults: any[] = orderedGroups.flatMap(g => g.items);
+	// Use backend order: flatten raw results preserving exact sequence
+	const combinedResults: any[] = rawSearchResults.length
+		? rawSearchResults.flatMap(({ type, values }) => {
+				const searchType =
+					SEARCH_ENTITY_TYPE[type as keyof typeof SEARCH_ENTITY_TYPE];
+				if (!searchType) return [];
+				return labelResults({ arr: values, val: searchType });
+		  })
+		: // Fallback for when rawSearchResults is not available (e.g., recent/nearby)
+		  getOrderedSearchGroups({
+				cityResults: labelResults({
+					arr: topCitySearchCodeResults,
+					val: SEARCH_ENTITY_TYPE.CITY,
+				}),
+				productResults: labelResults({
+					arr: topProductSearchCodeResults,
+					val: SEARCH_ENTITY_TYPE.PRODUCT,
+				}),
+				collectionResults: labelResults({
+					arr: topCollectionsSearchCodeResults,
+					val: SEARCH_ENTITY_TYPE.COLLECTION,
+				}),
+				categoryResults: labelResults({
+					arr: topCategorySearchCodeResults,
+					val: SEARCH_ENTITY_TYPE.CATEGORY,
+				}),
+				subcategoryResults: labelResults({
+					arr: topSubCategorySearchCodeResults,
+					val: SEARCH_ENTITY_TYPE.SUBCATEGORY,
+				}),
+				query: universalInputValue,
+		  }).flatMap(g => g.items);
 
 	combinedResults.forEach(results => {
 		let pageHref, countryAndCityDescription;
@@ -139,6 +175,8 @@ export const getCombinedSearchResults = ({
 				break;
 			case SEARCH_ENTITY_TYPE.COLLECTION:
 			case SEARCH_ENTITY_TYPE.PRODUCT:
+			case SEARCH_ENTITY_TYPE.CATEGORY:
+			case SEARCH_ENTITY_TYPE.SUBCATEGORY:
 				pageHref = urlSlug;
 				countryAndCityDescription = getCityCountryDescription({
 					cityName: city?.displayName || cityName,

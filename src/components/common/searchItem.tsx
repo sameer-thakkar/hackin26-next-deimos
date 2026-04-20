@@ -107,7 +107,10 @@ const SearchItem = ({
 		countryName ||
 		recentSearchCityAndCountryName;
 	const shouldShowExperienceCount =
-		searchType === SEARCH_ENTITY_TYPE.COLLECTION && !!countExperiences;
+		(searchType === SEARCH_ENTITY_TYPE.COLLECTION ||
+			searchType === SEARCH_ENTITY_TYPE.CATEGORY ||
+			searchType === SEARCH_ENTITY_TYPE.SUBCATEGORY) &&
+		!!countExperiences;
 
 	if (!pageLinkHref) return null;
 	return (

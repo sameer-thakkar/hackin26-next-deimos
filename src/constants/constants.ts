@@ -457,6 +457,7 @@ export const CUSTOM_HEADER = {
 	CHANNEL: 'x-channel',
 	UK_EXTRA_CHARGE_PRICE_TRANSPARENCY_HEADER:
 		'x-headout-price-transparency-enabled',
+	SEARCH_SORT_CAT_SUB_CAT: 'x-headout-search-sort-cat-subcat',
 };
 
 const CHANNEL_NAME_ID_MAP = {
@@ -2307,7 +2308,7 @@ const SEARCH_INDEX_SETTINGS = {
 	},
 };
 
-export const MAX_RESULTS_SEARCH_DROPDOWN = 6;
+export const MAX_RESULTS_SEARCH_DROPDOWN = 7;
 
 export const UNIVERSAL_SEARCH_ID = 'universal-search-input';
 

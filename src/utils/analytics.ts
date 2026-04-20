@@ -734,7 +734,7 @@ export const trackSearchSuggestionsViewed = ({
 		eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTIONS_VIEWED,
 		Placement: searchLocation,
 		[ANALYTICS_PROPERTIES.NUMBER_OF_SUGGESTIONS]: numOfSuggestions,
-		Query: query,
+		[ANALYTICS_PROPERTIES.QUERY]: query,
 		...flattenVisibleCounts(visibleCounts),
 		[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
 		...flattenRankRanges(entityRankRanges),
@@ -788,7 +788,7 @@ export const handleSearchResultsClick = ({
 	trackEvent({
 		eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTION_CLICKED,
 		[ANALYTICS_PROPERTIES.SUGGESTION_TYPE]: suggestionType,
-		Query: query,
+		[ANALYTICS_PROPERTIES.QUERY]: query,
 		Ranking: rank,
 		[ANALYTICS_PROPERTIES.SUGGESTION_STATE]:
 			resultTitle || ANALYTICS_PROPERTIES.USER_QUERY,
@@ -803,12 +803,18 @@ export const handleSearchResultsClick = ({
 export const handleSearchBarDropdownEvent = ({
 	initialState,
 	placement,
-}: any) => {
+	query,
+}: {
+	initialState?: string;
+	placement?: string;
+	query?: string;
+}) => {
 	trackEvent({
 		eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
 		[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
 		...(placement && { [ANALYTICS_PROPERTIES.PLACEMENT]: placement }),
 		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: startSearchSession(),
+		[ANALYTICS_PROPERTIES.QUERY]: query ?? '',
 	});
 };
 

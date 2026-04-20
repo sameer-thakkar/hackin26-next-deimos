@@ -93,6 +93,7 @@ const SearchResultsElements = ({
 						if (index >= numberOfResults || !result) return;
 
 						const {
+							code,
 							cityCode,
 							displayName,
 							name,
@@ -103,7 +104,7 @@ const SearchResultsElements = ({
 							id,
 							urlSlugs,
 							urlSlug,
-							experiencesCount, // only valid for collections
+							experiencesCount, // collections, categories, subcategories
 						} = result;
 						let { imageUrl } = result;
 						let countryName,
@@ -155,6 +156,10 @@ const SearchResultsElements = ({
 									? pageAsPath
 									: urlSlug;
 								break;
+							case 'category':
+							case 'subcategory':
+								pageLinkHref = urlSlug;
+								break;
 							default:
 								break;
 						}
@@ -198,7 +203,7 @@ const SearchResultsElements = ({
 								pageLinkHref={pageLinkHref}
 								key={`${searchType}_${
 									displayName || name || ''
-								}_${id || cityCode}`}
+								}_${id ?? code ?? cityCode}`}
 								recentSearchDisplayName={
 									recentSearchDisplayName
 								}
@@ -214,7 +219,7 @@ const SearchResultsElements = ({
 								displayName={displayName}
 								name={name}
 								rank={index + 1}
-								entityId={id || cityCode}
+								entityId={id ?? code ?? cityCode}
 								onSearchItemClick={onSearchItemClick}
 								countExperiences={countExperiencesValue}
 							/>

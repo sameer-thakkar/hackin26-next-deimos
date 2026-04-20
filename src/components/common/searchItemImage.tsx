@@ -80,13 +80,15 @@ const FallbackIcons = {
 	city: <Icon svg={Location} />,
 	collections: <CollectionsSvg />,
 	product: <Icon svg={Tickets} />,
+	category: <CollectionsSvg />,
+	subcategory: <CollectionsSvg />,
 	default: <Icon svg={Location} />,
 };
 
 type SearchItemImageProps = {
 	imageUrl: string;
 	alt: string;
-	searchType: 'city' | 'product' | 'collections';
+	searchType: 'city' | 'product' | 'collections' | 'category' | 'subcategory';
 };
 
 const SearchItemImage = ({
@@ -96,7 +98,13 @@ const SearchItemImage = ({
 }: SearchItemImageProps) => {
 	const [error, setError] = useState(false);
 	const isFallback = imageUrl?.includes('/fallback/');
-	const showStackedCards = searchType === SEARCH_ENTITY_TYPE.COLLECTION;
+	const showStackedCards = [
+		SEARCH_ENTITY_TYPE.COLLECTION,
+		SEARCH_ENTITY_TYPE.CATEGORY,
+		SEARCH_ENTITY_TYPE.SUBCATEGORY,
+	].includes(
+		searchType as (typeof SEARCH_ENTITY_TYPE)[keyof typeof SEARCH_ENTITY_TYPE],
+	);
 
 	const handleImageError = () => setError(true);
 

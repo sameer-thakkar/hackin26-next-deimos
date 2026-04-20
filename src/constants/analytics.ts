@@ -106,6 +106,7 @@ export const ANALYTICS_PROPERTIES = {
 	SUBCATEGORY: 'Subcategory',
 	EXPERIENCE: 'Product',
 	SEARCH_BUTTON: 'Search Button',
+	QUERY: 'Query',
 	SEARCH_QUERY: 'Search Query',
 	ENTER_KEY: 'Enter Key',
 	NUMBER_OF_SUGGESTIONS: 'Number of Suggestions',
