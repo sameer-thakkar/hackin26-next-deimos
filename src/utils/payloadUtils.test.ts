@@ -40,7 +40,7 @@ describe('test > payloadUtils', () => {
 			const result = await getPayloadLongFormContent({ uid: 'test-uid' });
 
 			expect(mockFetch).toHaveBeenCalledWith(
-				`/feapi/payload-longform?uid=test-uid&lang=${DEFAULT_LANG}`,
+				`/feapi/payload-longform/?uid=test-uid&lang=${DEFAULT_LANG}`,
 			);
 			expect(result).toEqual(mockData);
 			expect(mockSendCoralogixLog).not.toHaveBeenCalled();
@@ -61,7 +61,7 @@ describe('test > payloadUtils', () => {
 			});
 
 			expect(mockFetch).toHaveBeenCalledWith(
-				`/feapi/payload-longform?uid=test-uid&draft=true&lang=${DEFAULT_LANG}`,
+				`/feapi/payload-longform/?uid=test-uid&draft=true&lang=${DEFAULT_LANG}`,
 			);
 			expect(result).toEqual(mockData);
 		});
@@ -81,7 +81,7 @@ describe('test > payloadUtils', () => {
 			});
 
 			expect(mockFetch).toHaveBeenCalledWith(
-				'/feapi/payload-longform?uid=test-uid&lang=es',
+				'/feapi/payload-longform/?uid=test-uid&lang=es',
 			);
 			expect(result).toEqual(mockData);
 		});
@@ -102,7 +102,7 @@ describe('test > payloadUtils', () => {
 			});
 
 			expect(mockFetch).toHaveBeenCalledWith(
-				'/feapi/payload-longform?uid=test-uid&draft=true&lang=fr',
+				'/feapi/payload-longform/?uid=test-uid&draft=true&lang=fr',
 			);
 			expect(result).toEqual(mockData);
 		});
@@ -120,7 +120,7 @@ describe('test > payloadUtils', () => {
 
 			// When lang is not provided, it should use DEFAULT_LANG in the URL
 			expect(mockFetch).toHaveBeenCalledWith(
-				`/feapi/payload-longform?uid=test-uid&lang=${DEFAULT_LANG}`,
+				`/feapi/payload-longform/?uid=test-uid&lang=${DEFAULT_LANG}`,
 			);
 		});
 
@@ -137,7 +137,7 @@ describe('test > payloadUtils', () => {
 
 			// draft=false should not add draft to params, but lang is still added
 			expect(mockFetch).toHaveBeenCalledWith(
-				`/feapi/payload-longform?uid=test-uid&lang=${DEFAULT_LANG}`,
+				`/feapi/payload-longform/?uid=test-uid&lang=${DEFAULT_LANG}`,
 			);
 		});
 
@@ -344,7 +344,7 @@ describe('test > payloadUtils', () => {
 				});
 
 				expect(mockFetch).toHaveBeenCalledWith(
-					`/feapi/payload-longform?uid=test-uid&lang=${lang}`,
+					`/feapi/payload-longform/?uid=test-uid&lang=${lang}`,
 				);
 			}
 		});
@@ -414,7 +414,7 @@ describe('test > payloadUtils', () => {
 			await getPayloadLongFormContent({ uid: specialUid });
 
 			expect(mockFetch).toHaveBeenCalledWith(
-				`/feapi/payload-longform?uid=${specialUid}&lang=${DEFAULT_LANG}`,
+				`/feapi/payload-longform/?uid=${specialUid}&lang=${DEFAULT_LANG}`,
 			);
 		});
 
@@ -520,7 +520,7 @@ describe('test > payloadUtils', () => {
 			expect(callArgs).toContain('uid=test-uid');
 			expect(callArgs).toContain('draft=true');
 			expect(callArgs).toContain('lang=es');
-			expect(callArgs).toMatch(/^\/feapi\/payload-longform\?/);
+			expect(callArgs).toMatch(/^\/feapi\/payload-longform\/\?/);
 		});
 
 		it('should handle consecutive successful requests', async () => {
@@ -547,11 +547,11 @@ describe('test > payloadUtils', () => {
 			expect(mockFetch).toHaveBeenCalledTimes(2);
 			expect(mockFetch).toHaveBeenNthCalledWith(
 				1,
-				`/feapi/payload-longform?uid=uid-1&lang=${DEFAULT_LANG}`,
+				`/feapi/payload-longform/?uid=uid-1&lang=${DEFAULT_LANG}`,
 			);
 			expect(mockFetch).toHaveBeenNthCalledWith(
 				2,
-				`/feapi/payload-longform?uid=uid-2&lang=${DEFAULT_LANG}`,
+				`/feapi/payload-longform/?uid=uid-2&lang=${DEFAULT_LANG}`,
 			);
 		});
 

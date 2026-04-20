@@ -23,7 +23,7 @@ export const getPayloadLongFormContent = async ({
 
 		const isServer = typeof window === 'undefined';
 		const baseUrl = isServer ? getBaseUrl() : '';
-		const endpoint = `${baseUrl}/feapi/payload-longform?${params.toString()}`;
+		const endpoint = `${baseUrl}/feapi/payload-longform/?${params.toString()}`;
 
 		const response = await fetch(endpoint);
 
