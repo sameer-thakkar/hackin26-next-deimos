@@ -2,7 +2,9 @@ import { css } from '@headout/pixie/css';
 
 export const pageSectionContentStyles = css.raw({
 	_mobile: {
-		margin: '0 0 0 token(spacing.space.16)',
+		margin: '[0]',
+		paddingLeft: 'space.16',
+		overflowX: 'hidden',
 	},
 });
 
@@ -14,4 +16,8 @@ export const viewAllLinkStyles = css({
 
 export const chevronRightIcon = css({
 	marginLeft: '[0.1786rem]',
+});
+
+export const carouselOverrideStyles = css({
+	marginRight: '-space.16',
 });

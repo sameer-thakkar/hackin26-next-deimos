@@ -23,6 +23,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import {
+	carouselOverrideStyles,
 	chevronRightIcon,
 	pageSectionContentStyles,
 	viewAllLinkStyles,
@@ -127,7 +128,11 @@ export const HorizontalCityCardGallery = ({
 			data-qa-marker='qaid-nearby-cities-section'
 			data-qa-marker-title='qaid-heading-2'
 		>
-			<SliceNearbyThingsToDoSection items={cityItems} onClick={onClick} />
+			<SliceNearbyThingsToDoSection
+				items={cityItems}
+				onClick={onClick}
+				className={carouselOverrideStyles}
+			/>
 		</PageSection>
 	);
 };
