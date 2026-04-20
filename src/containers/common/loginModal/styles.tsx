@@ -1,210 +1,218 @@
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
-
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { css } from '@headout/pixie/css';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-export const LoginModalWrapper = styled.div`
-	.core-modal-container {
-		background: rgba(0, 0, 0, 0.4);
-		cursor: pointer;
-		// This is to ensure that the modal is above the header
-		z-index: 100002;
-
-		.core-modal-content {
-			min-width: auto;
-			min-height: auto;
-			padding: 1.5rem;
-			border-radius: 0.5rem;
-			cursor: initial;
-
-			.login-modal {
-				width: 25.5rem;
-				display: grid;
-				grid-template: 'title close' 'subtitle close' 'oauth-login oauth-login' 'divider divider' 'email-login email-login' / auto min-content;
-
-				.login-modal-exit {
-					grid-area: close;
-					cursor: pointer;
-
-					svg {
-						height: 1rem;
-						width: 1rem;
-					}
-				}
-
-				.email-sent-wrapper {
-					grid-column: 1 / -1;
-					display: flex;
-					flex-direction: column;
-					align-items: center;
-				}
-
-				.email-sent-svg {
-					height: 2.5rem;
-					width: 2.5rem;
-					margin-bottom: 0.625rem;
-				}
-
-				.login-wrapper {
-					grid-area: oauth-login;
-					margin-top: 1.5rem;
-					display: grid;
-				}
-
-				.fb-login-button,
-				.google-login-button {
-					height: 3rem;
-				}
-
-				.login-modal-divider {
-					grid-area: divider;
-					margin: 2rem 0;
-					color: ${colors.GREY_DS.G3};
-					display: flex;
-					align-items: center;
-					text-transform: uppercase;
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-
-					&::before,
-					&::after {
-						content: '';
-						flex-grow: 1;
-						background: ${colors.GREY_DS.G6};
-						height: 1px;
-					}
-
-					&::before {
-						margin: 0.125rem 0.3125rem 0 0;
-					}
-
-					&::after {
-						margin: 0.125rem 0 0 0.3125rem;
-					}
-				}
-
-				.email-login-box-wrapper {
-					grid-area: email-login;
-				}
-			}
-		}
-	}
-
-	&.expanded-modal {
-		.core-modal-content {
-			width: 100%;
-			bottom: 0;
-			position: fixed;
-			border-radius: 1rem 1rem 0 0;
-			padding: 1rem 1rem 2rem 1rem;
-
-			.login-modal {
-				width: 100%;
-				height: 100%;
-				display: flex;
-				flex-direction: column;
-				overflow-y: hidden;
-				position: relative;
-
-				.login-modal-exit {
-					position: absolute;
-					right: 0;
-					top: 4px;
-					cursor: pointer;
-				}
-
-				.email-login-box-wrapper {
-					display: grid;
-					grid-template-areas: 'title' 'subtitle' 'field' 'cta';
-					grid-template-rows: repeat(4, min-content);
-					height: 100%;
-					padding: 0 0 1.25rem;
-
-					h3 {
-						grid-area: title;
-					}
-
-					.input-field-validated-wrapper {
-						grid-area: field;
-
-						input {
-							padding: 0.625rem 0.3125rem;
-						}
-					}
-
-					p {
-						grid-area: subtitle;
-						font-size: 0.75rem;
-					}
-
-					.send-email-button {
-						grid-area: cta;
-						height: fit-content;
-						align-self: end;
-						border: none;
-						padding: 0.625rem 0;
-
-						span {
-							font-size: 0.875rem;
-							font-weight: normal;
-						}
-
-						&:focus {
-							outline: 0;
-						}
-					}
-				}
-
-				.email-sent-wrapper {
-					margin-top: 2rem;
-					display: flex;
-					flex-direction: column;
-					align-items: center;
-					height: calc(100% - 4rem);
-					justify-content: flex-start;
-				}
-
-				.continue-browsing {
-					width: 100%;
-					height: 48px;
-					padding: 12px 16px;
-					margin-top: 1.5rem;
-					border: none;
-					border-radius: 1rem;
-					background: ${colors.GREY[22]};
-					cursor: pointer;
-
-					span {
-						color: ${colors.WHITE};
-						font-size: space.16;
-						line-height: space.24;
-						font-weight: 600;
-					}
-
-					&:active {
-						opacity: 0.8;
-					}
-				}
-			}
-		}
-	}
-`;
-
-export const titleStyles = css({
-	textStyle: 'heading.medium',
-	paddingBottom: 'space.12',
-	'@media (max-width: 768px)': {
-		textStyle: 'heading.regular',
+/**
+ * Content styles — applied via espeon Modal's contentClassName.
+ * Replaces .core-modal-content from old LoginModalWrapper.
+ */
+export const contentBaseStyles = css({
+	cursor: 'initial',
+	width: '[28.5rem]!',
+	_mobile: {
+		top: 'auto!',
+		bottom: '[0]!',
+		width: '[100%]!',
+		translate: '[0 50%]!',
+		borderBottomRadius: 0,
 	},
 });
 
+export const loginModalHeaderStyles = css({
+	border: 'none!',
+	paddingBottom: 0,
+	paddingInline: 'space.24',
+});
+
+/**
+ * Common divider styles shared between desktop and mobile layouts.
+ */
+const loginModalDividerStyles = {
+	gridArea: 'divider',
+	marginBlock: 'space.32',
+	color: 'token(colors.core.grey.700)',
+	display: 'flex',
+	alignItems: 'center',
+	textTransform: 'uppercase',
+	textStyle: 'ui.label.small.heavy',
+	_before: {
+		content: '""',
+		flexGrow: 1,
+		backgroundColor: 'token(colors.core.grey.300)',
+		height: '[1px]',
+		marginTop: 'space.2',
+		marginRight: 'space.5',
+	},
+	_after: {
+		content: '""',
+		flexGrow: 1,
+		backgroundColor: 'token(colors.core.grey.300)',
+		height: '[1px]',
+		marginTop: 'space.2',
+		marginLeft: 'space.5',
+	},
+} as const;
+
+/**
+ * .login-modal container — desktop: grid layout, mobile: flex column.
+ */
+const loginModalDesktopStyles = css({
+	display: 'grid',
+	padding: 'space.24',
+	gridTemplate:
+		"'title close' 'subtitle close' 'oauth-login oauth-login' 'divider divider' 'email-login email-login' / auto min-content",
+	'& .login-modal-divider': loginModalDividerStyles,
+	'& .email-login-box-wrapper': {
+		gridArea: 'email-login',
+	},
+	'& .email-sent-svg': {
+		height: '[2.5rem]',
+		width: '[2.5rem]',
+		marginBottom: 'space.10',
+	},
+});
+
+const loginModalMobileStyles = css({
+	height: '[100%]',
+	padding: '0',
+	display: 'flex',
+	flexDirection: 'column',
+	overflowY: 'hidden',
+	position: 'relative',
+	'& .email-login-box-wrapper': {
+		display: 'grid',
+		gridTemplateAreas: "'title' 'subtitle' 'field' 'cta'",
+		gridTemplateRows: 'repeat(4, min-content)',
+		height: '[100%]',
+		paddingBottom: 'space.20',
+		'& h3': {
+			gridArea: 'title',
+		},
+		'& .input-field-validated-wrapper': {
+			gridArea: 'field',
+			'& input': {
+				paddingBlock: 'space.10',
+				paddingInline: '[0.3125rem]',
+			},
+		},
+		'& p': {
+			gridArea: 'subtitle',
+			fontSize: '[0.75rem]',
+		},
+		'& .send-email-button': {
+			gridArea: 'cta',
+			height: 'fit-content',
+			alignSelf: 'end',
+			border: 'none',
+			paddingBlock: 'space.10',
+			'& span': {
+				fontSize: '[0.875rem]',
+				fontWeight: 'normal',
+			},
+			'&:focus': {
+				outline: 0,
+			},
+		},
+	},
+	'& .login-modal-divider': loginModalDividerStyles,
+	'& .email-sent-svg': {
+		height: '[2.5rem]',
+		width: '[2.5rem]',
+		marginBottom: 'space.10',
+	},
+});
+
+export const getLoginModalStyles = (isMobile: boolean) =>
+	isMobile ? loginModalMobileStyles : loginModalDesktopStyles;
+
+/**
+ * Email sent wrapper
+ */
+export const getEmailSentWrapperStyles = (isMobile: boolean) =>
+	isMobile
+		? css({
+				marginTop: 'space.32',
+				display: 'flex',
+				flexDirection: 'column',
+				alignItems: 'center',
+				height: '[calc(100% - 4rem)]',
+				justifyContent: 'flex-start',
+		  })
+		: css({
+				gridColumn: '1 / -1',
+				display: 'flex',
+				flexDirection: 'column',
+				alignItems: 'center',
+		  });
+
+/**
+ * OAuth login wrapper (.login-wrapper)
+ */
+export const loginWrapperStyles = css({
+	gridArea: 'oauth-login',
+	marginTop: 'space.24',
+	display: 'grid',
+	'& .fb-login-button, & .google-login-button': {
+		height: '[3rem]',
+	},
+});
+
+/**
+ * Mobile "continue browsing" button
+ */
+export const continueBrowsingStyles = css({
+	width: '[100%]',
+	height: '[3rem]',
+	paddingBlock: 'space.12',
+	paddingInline: 'space.16',
+	marginTop: 'space.24',
+	border: 'none',
+	borderRadius: 'radius.16',
+	background: 'core.grey.900',
+	cursor: 'pointer',
+	'& span': {
+		color: 'core.primary.white',
+		fontSize: '[1rem]',
+		lineHeight: '[1.5rem]',
+		fontWeight: 600,
+	},
+	'&:active': {
+		opacity: 'opacity.80',
+	},
+});
+
+/**
+ * Subtitle
+ */
 export const subtitleStyles = css({
 	textStyle: 'ui.label.medium',
+	gridArea: 'subtitle',
 	'@media (max-width: 768px)': {
 		textStyle: 'ui.label.small',
-		paddingTop: 'space.12',
 	},
+});
+
+/**
+ * DraggableBottomSheet header for mobile login
+ */
+export const bottomSheetHeaderStyles = css({
+	display: 'flex',
+	alignItems: 'center',
+	justifyContent: 'space-between',
+	padding: 'space.16',
+	paddingInline: 'space.24',
+	borderBottom: '1px solid',
+	borderColor: 'core.grey.300',
+	textStyle: 'heading.small',
+});
+
+export const closeButtonStyles = css({
+	cursor: 'pointer',
+	'& > svg > path': {
+		stroke: 'core.grey.600',
+	},
+});
+
+export const bottomSheetContentStyles = css({
+	padding: 'space.16',
+	paddingBottom: 'space.32',
+	overflowY: 'auto',
 });

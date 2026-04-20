@@ -83,20 +83,6 @@ export type TPickupPopupSlideProps = {
 		userDetails: Array<UserField[]>,
 	) => void;
 };
-
-export type TPickupModalProps = {
-	isMobile?: boolean;
-	onSetUserDetails?: (
-		bookingId: number,
-		userDetails: Array<UserField[]>,
-	) => void;
-	onSetTourUserDetails?: (
-		bookingId: number,
-		tourId: number,
-		userDetails: Array<UserField[]>,
-	) => void;
-};
-
 export type TViewOnMapCTAProps = {
 	onClick: () => void;
 	iconRight?: ReactElement;

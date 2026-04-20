@@ -1,19 +1,29 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
-import { Modal, type TModalRef } from '@headout/espeon/components/common/Modal';
-import { css } from '@headout/pixie/css';
+import { Modal } from '@headout/espeon/components/modals/Modal';
+
+import LinkCTA from 'Components/common/linkCTA';
 
 import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-import LinkCTA from '../../linkCTA';
-
 import { DeleteConfirmationContent } from './components/deleteConfirmationContent';
 import { DeleteErrorContainer } from './components/deleteError';
 import { DeleteLoadingContainer } from './components/deleteLoader';
 import { DeleteSuccessContainer } from './components/deleteSuccess';
+import {
+	DELETE_ACCOUNT_ARIA_LABEL,
+	EMPTY_MODAL_TITLE,
+	QA_MARKERS,
+} from './constants';
+import {
+	containerStyles,
+	deleteModalContentStyles,
+	deleteModalHeaderStyles,
+	modalContentContainerStyles,
+} from './styles';
 
 export enum DELETE_ACCOUNT_MODAL_TYPE {
 	INITIAL = 'INITIAL',
@@ -24,7 +34,7 @@ export enum DELETE_ACCOUNT_MODAL_TYPE {
 }
 
 export const DeleteAccountSection = () => {
-	const modalRef = useRef<TModalRef>(null);
+	const [isOpen, setIsOpen] = useState(false);
 	const [viewState, setViewState] = useState<DELETE_ACCOUNT_MODAL_TYPE>(
 		DELETE_ACCOUNT_MODAL_TYPE.INITIAL,
 	);
@@ -32,7 +42,7 @@ export const DeleteAccountSection = () => {
 
 	const onDeleteAccount = () => {
 		setViewState(DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION);
-		modalRef.current?.open();
+		setIsOpen(true);
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.USER_PROFILE.DELETE_ACCOUNT,
 		});
@@ -43,8 +53,12 @@ export const DeleteAccountSection = () => {
 	};
 
 	const handleCloseModal = () => {
-		modalRef.current?.close();
+		setIsOpen(false);
 		onCloseModal();
+	};
+
+	const handleOpenChange = (open: boolean) => {
+		if (!open) handleCloseModal();
 	};
 
 	const handleStateChange = (newState: DELETE_ACCOUNT_MODAL_TYPE) => {
@@ -62,27 +76,32 @@ export const DeleteAccountSection = () => {
 				size='regular'
 				text={strings.DELETE_ACCOUNT}
 				onClick={onDeleteAccount}
-				aria-label='Delete Account'
+				aria-label={DELETE_ACCOUNT_ARIA_LABEL}
 				className='item-link account-item'
 				underline={false}
-				data-qa-marker='delete-account-button'
+				data-qa-marker={QA_MARKERS.DELETE_ACCOUNT_BUTTON}
 			/>
 			<Modal
-				ref={modalRef}
-				headerScrollBehavior={false}
-				showCloseIcon={
+				open={isOpen}
+				onOpenChange={handleOpenChange}
+				closeOnOverlayClick={
 					viewState === DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION
 				}
-				onClose={onCloseModal}
-				data-qa-marker='delete-account-modal'
+				contentClassName={deleteModalContentStyles}
+				dataTestId={QA_MARKERS.DELETE_ACCOUNT_MODAL}
+				header={{
+					size: 'small',
+					title: EMPTY_MODAL_TITLE,
+					className: deleteModalHeaderStyles,
+				}}
 			>
-				<div className={modalContentContainer}>
+				<div className={modalContentContainerStyles}>
 					{viewState === DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION && (
 						<div
 							className={`${
 								isAnimating ? 'animate-out' : 'animate-in'
 							}`}
-							data-qa-marker='delete-account-confirmation'
+							data-qa-marker={QA_MARKERS.CONFIRMATION}
 						>
 							<DeleteConfirmationContent
 								onClose={handleCloseModal}
@@ -92,10 +111,10 @@ export const DeleteAccountSection = () => {
 					)}
 					{viewState === DELETE_ACCOUNT_MODAL_TYPE.LOADING && (
 						<div
-							className={`${container} ${
+							className={`${containerStyles} ${
 								isAnimating ? 'animate-out' : 'animate-in'
 							}`}
-							data-qa-marker='delete-account-loading'
+							data-qa-marker={QA_MARKERS.LOADING}
 						>
 							<DeleteLoadingContainer />
 						</div>
@@ -105,7 +124,7 @@ export const DeleteAccountSection = () => {
 							className={`${
 								isAnimating ? 'animate-out' : 'animate-in'
 							}`}
-							data-qa-marker='delete-account-success'
+							data-qa-marker={QA_MARKERS.SUCCESS}
 						>
 							<DeleteSuccessContainer
 								onClose={handleCloseModal}
@@ -114,10 +133,10 @@ export const DeleteAccountSection = () => {
 					)}
 					{viewState === DELETE_ACCOUNT_MODAL_TYPE.ERROR && (
 						<div
-							className={`${container} ${
+							className={`${containerStyles} ${
 								isAnimating ? 'animate-out' : 'animate-in'
 							}`}
-							data-qa-marker='delete-account-error'
+							data-qa-marker={QA_MARKERS.ERROR}
 						>
 							<DeleteErrorContainer onClose={handleCloseModal} />
 						</div>
@@ -127,28 +146,3 @@ export const DeleteAccountSection = () => {
 		</>
 	);
 };
-
-const container = css({
-	width: '420px',
-	maxHeight: '182px',
-	display: 'flex',
-	flexDirection: 'column',
-	alignItems: 'center',
-	justifyContent: 'center',
-});
-
-const modalContentContainer = css({
-	position: 'relative',
-	width: '100%',
-	height: '100%',
-	'& .animate-in': {
-		opacity: 1,
-		transform: 'scale(1)',
-		transition: 'all 0.3s ease-in-out',
-	},
-	'& .animate-out': {
-		opacity: 0,
-		transform: 'scale(0.95)',
-		transition: 'all 0.3s ease-in-out',
-	},
-});

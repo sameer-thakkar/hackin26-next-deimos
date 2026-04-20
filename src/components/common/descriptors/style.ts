@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -218,64 +219,6 @@ const DescriptorAction = styled.button`
 	}
 `;
 
-export const ModalWrapper = styled.div`
-	.core-modal-container {
-		background: rgba(0, 0, 0, 0.4);
-		.core-modal-content {
-			min-width: auto;
-			min-height: auto;
-			border-radius: 0.5rem;
-			.operating-hours-modal {
-				.modal-header {
-					display: flex;
-					justify-content: space-between;
-					align-items: center;
-					padding: 0.75rem 1.5rem;
-					border-bottom: 0.0625rem solid ${colors.GREY_DS.G6};
-					${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-					color: ${colors.GREY_DS.G2};
-				}
-
-				.modal-tabs {
-					display: flex;
-					gap: 1.5rem;
-					border-bottom: 0.0625rem solid ${colors.GREY_DS.G6};
-					padding: 0 1.5rem;
-
-					.modal-tab-item {
-						padding-bottom: 0.5rem;
-						border-bottom: 0.0625rem solid transparent;
-						margin-bottom: -0.0625rem;
-						color: ${colors.GREY_DS.G3};
-						${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
-						transition: border-bottom ease-in-out 0.3s;
-
-						&.selected {
-							color: ${colors.GREY['22']};
-							border-bottom: 0.0625rem solid ${colors.GREY['22']};
-						}
-					}
-				}
-
-				.oh-dweb-tbody {
-					padding: 1rem 1.5rem 1.5rem;
-				}
-
-				&.is-combo {
-					.modal-header {
-						padding: 0.75rem 1.5rem 1rem 1.5rem;
-						border-bottom: none;
-					}
-
-					.oh-dweb-tbody {
-						padding: 1.5rem;
-					}
-				}
-			}
-		}
-	}
-`;
-
 // Combo Table Styles
 export const ComboMwebDrawerContainer = styled.div`
 	.oh-mweb-tbody {
@@ -426,3 +369,33 @@ export const SingleMwebDrawerContainer = styled.div`
 		overflow-y: auto;
 	}
 `;
+
+export const ohModalContentStyles = css({
+	width: '[fit-content]!',
+	minWidth: '[620px]',
+	maxWidth: '[900px]',
+});
+
+export const modalHeaderStyles = css({
+	borderBottom: '0!',
+	paddingBlock: 'space.16!',
+	paddingInline: 'space.24!',
+});
+
+export const comboOhTabRootOverrideStyles = css.raw({
+	paddingBlock: '0',
+	marginBottom: '0',
+	overflowX: 'auto',
+	scrollbarWidth: 'none',
+
+	'&::-webkit-scrollbar': {
+		display: 'none',
+	},
+});
+
+export const flexibleCancellationHeaderStyles = css({
+	right: '0',
+	zIndex: '1',
+	position: 'absolute',
+	borderBottom: 'none!',
+});

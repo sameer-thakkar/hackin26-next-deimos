@@ -1,10 +1,11 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
 
 import { Icon } from '@headout/eevee';
+import { Modal } from '@headout/espeon/components/modals/Modal';
 import DexAudio from '@headout/onix/web/category/boosters/DexAudio';
 import GuidedTourStroke from '@headout/onix/web/category/tours/GuidedTours';
 import AudioStroke from '@headout/onix/web/ui/stroke/Audio';
@@ -31,13 +32,14 @@ import {
 	DescriptorActionTitle,
 	DescriptorsWrapper,
 	DescriptorTitle,
+	flexibleCancellationHeaderStyles,
 	IconWrapper,
 	InfoWrapper,
 	LongDescriptorsWrapper,
-	ModalWrapper,
+	modalHeaderStyles,
+	ohModalContentStyles,
 } from 'Components/common/descriptors/style';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
 import type {
 	TOperatingDaySchedule,
@@ -450,6 +452,11 @@ const LongDescriptors = ({
 	]);
 
 	const experienceDescriptors = getDescriptorsData();
+	const ohModalTitle = useMemo(() => {
+		return operatingHoursTableInfo?.isCombo
+			? strings.OPERATING_HOURS
+			: `${poiInfo?.[0]?.name}: ${strings.OPERATING_HOURS}`;
+	}, [operatingHoursTableInfo, poiInfo]);
 
 	return (
 		<LongDescriptorsWrapper>
@@ -573,39 +580,43 @@ const LongDescriptors = ({
 						</RenderOneOf>
 					</PopUpSlide>
 
-					<ModalWrapper onClick={handleClose}>
-						<Modal open={showOhTable}>
-							<RenderOneOf
-								positionalConditions={[
-									!operatingHoursTableInfo.isCombo,
-									operatingHoursTableInfo.isCombo,
-								]}
-							>
-								<SingleOhTableDweb
-									poiName={poiInfo?.[0]?.name}
-									closeCallback={handleClose}
-									daySchedules={
-										operatingHoursTableInfo.daySchedules as TOperatingDaySchedule[]
-									}
-									lang={lang}
-									timezone={experienceTimezone}
-									holidays={poiInfo?.[0]?.holidays}
-									freeEntryDays={poiInfo?.[0]?.freeEntryDays}
-								/>
+					<Modal
+						open={showOhTable}
+						onOpenChange={(open: boolean) => !open && handleClose()}
+						title={ohModalTitle}
+						contentClassName={ohModalContentStyles}
+						header={{
+							size: 'large',
+							className: modalHeaderStyles,
+						}}
+					>
+						<RenderOneOf
+							positionalConditions={[
+								!operatingHoursTableInfo.isCombo,
+								operatingHoursTableInfo.isCombo,
+							]}
+						>
+							<SingleOhTableDweb
+								daySchedules={
+									operatingHoursTableInfo.daySchedules as TOperatingDaySchedule[]
+								}
+								lang={lang}
+								timezone={experienceTimezone}
+								holidays={poiInfo?.[0]?.holidays}
+								freeEntryDays={poiInfo?.[0]?.freeEntryDays}
+							/>
 
-								<ComboOhTableDweb
-									daySchedules={
-										operatingHoursTableInfo.daySchedules as TComboDaySchedule[]
-									}
-									closeCallback={handleClose}
-									lang={lang}
-									timezone={experienceTimezone}
-									holidays={holidaysByPoi}
-									freeEntryDays={freeEntryDaysByPoi}
-								/>
-							</RenderOneOf>
-						</Modal>
-					</ModalWrapper>
+							<ComboOhTableDweb
+								daySchedules={
+									operatingHoursTableInfo.daySchedules as TComboDaySchedule[]
+								}
+								lang={lang}
+								timezone={experienceTimezone}
+								holidays={holidaysByPoi}
+								freeEntryDays={freeEntryDaysByPoi}
+							/>
+						</RenderOneOf>
+					</Modal>
 				</RenderOneOf>
 			)}
 
@@ -630,8 +641,13 @@ const LongDescriptors = ({
 					>
 						<Modal
 							open={showFlexibleCancellationInfo}
-							showCloseButton
-							onRequestClose={handleKnowMoreClose}
+							onOpenChange={(open: boolean) =>
+								!open && handleKnowMoreClose()
+							}
+							contentClassName={ohModalContentStyles}
+							header={{
+								className: flexibleCancellationHeaderStyles,
+							}}
 						>
 							<FlexibleCancellationInfo
 								isMobile={isMobile}

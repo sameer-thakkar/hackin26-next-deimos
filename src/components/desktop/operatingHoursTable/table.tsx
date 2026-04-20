@@ -18,7 +18,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledTable = styled.table`
 	.oh-dweb-tbody {
-		padding: 1.5rem 2rem 2rem;
+		padding: 1.5rem 1.5rem 2rem;
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;

@@ -1,6 +1,3 @@
-import type { MutableRefObject } from 'react';
-
-import type { TModalRef } from '@headout/espeon/components/common/Modal';
 import type { TSupportedLanguageCode } from '@headout/espeon/constants/localisation';
 import type {
 	EReviewRatingFilter,
@@ -32,7 +29,6 @@ export type TReviewSectionProps = {
 	showPopup?: boolean;
 	onlyShowPopup?: boolean;
 	handleModalClose?: () => void;
-	modalController?: MutableRefObject<TModalRef>;
 	showInitialReviewProps?: boolean;
 	isPopupOpen?: boolean;
 };

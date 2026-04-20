@@ -2,8 +2,10 @@ import React from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-/* Components, Assets */
-import Modal from 'Components/common/modalRevamped';
+import { Box } from '@headout/eevee';
+import { Modal } from '@headout/espeon/components/modals/Modal';
+
+import { calendarModalContentStyles } from 'Components/common/calendarModalStyles';
 
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 
@@ -177,7 +179,6 @@ const DummyCalendar = ({
 	inventoryListsMap,
 	wrapperClass,
 	selfRef,
-	allowPageScroll,
 }: any) => {
 	const getDateListCalendar = () => {
 		return (
@@ -228,9 +229,10 @@ const DummyCalendar = ({
 		return (
 			<Modal
 				open={true}
-				containerClassName={'calendar-modal-container'}
-				contentClassName={'calendar-content-wrapper'}
-				allowPageScroll={allowPageScroll}
+				onOpenChange={() => {}}
+				hideHeader
+				closeOnOverlayClick={false}
+				contentClassName={calendarModalContentStyles}
 			>
 				<CalendarContainer ref={selfRef} className={wrapperClass}>
 					<div className='calendar-content'>
@@ -286,17 +288,18 @@ const DummyCalendar = ({
 		return (
 			<Modal
 				open={true}
-				containerClassName={'calendar-modal-container'}
-				contentClassName={'calendar-content-wrapper'}
-				allowPageScroll={allowPageScroll}
+				onOpenChange={() => {}}
+				hideHeader
+				closeOnOverlayClick={false}
+				contentClassName={calendarModalContentStyles}
 			>
 				<CalendarContainer ref={selfRef} className={wrapperClass}>
-					<div className='calendar-content'>
+					<Box className='calendar-content'>
 						{getMonthWrapper(isSingleMonth)}
 						{!isSingleMonth && getMonthWrapper(isSingleMonth, true)}
-					</div>
+					</Box>
 					<FootNote>
-						<div className='footnote-content'></div>
+						<Box className='footnote-content'></Box>
 					</FootNote>
 				</CalendarContainer>
 			</Modal>

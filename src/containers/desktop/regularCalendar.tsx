@@ -5,14 +5,14 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button, Text } from '@headout/eevee';
+import { Modal } from '@headout/espeon/components/modals/Modal';
 import { css } from '@headout/pixie/css';
 
 import DateBig from 'Containers/common/dateBig';
 
+import { calendarModalContentStyles } from 'Components/common/calendarModalStyles';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Components, Containers */
-import Modal from 'Components/common/modalRevamped';
 import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
 import SingleTypePaxSelector from 'Components/common/singleTypePaxSelector';
 import DummyCalendar from 'Components/desktop/dummyCalendar';
@@ -49,30 +49,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const { MONTHS_FIRST_INDEX, MONTHS_LAST_INDEX } = CALENDAR_CONSTS;
 
-const ModalWrapper = styled.div``;
-
-const CalendarWrapper = styled.div<{
-	animateOpening?: boolean;
-	animateClosing?: boolean;
-	close?: boolean;
-}>`
+const CalendarWrapper = styled.div`
 	align-items: stretch;
-	@keyframes openAnimation {
-		from {
-			scale: 0.9;
-		}
-		to {
-			scale: 1;
-		}
-	}
-	@keyframes closeAnimation {
-		from {
-			scale: 1;
-		}
-		to {
-			scale: 0.9;
-		}
-	}
 	background: ${colors.WHITE};
 	border-radius: 0.5rem;
 	box-shadow: 0 0 0.0625rem rgba(0, 0, 0, 0.1),
@@ -80,12 +58,6 @@ const CalendarWrapper = styled.div<{
 	border: 1px solid ${colors.GREY['EB']};
 	display: flex;
 	overflow: hidden;
-	animation: ${({ animateOpening, animateClosing, close }) => {
-		if (close && animateClosing)
-			return `closeAnimation 150ms cubic-bezier(0.7, 0, 1, 1) forwards`;
-		if (animateOpening)
-			return `openAnimation 200ms cubic-bezier(0, 0, 0.3, 1) forwards`;
-	}};
 `;
 
 const CalendarContainer = styled.div`
@@ -347,10 +319,10 @@ const RegularCalendar = ({
 	afterDateChange,
 	onFetchPricing,
 	lang,
-	isCalendarClosing,
+	isCalendarClosing: _isCalendarClosing,
 	onClose,
-	animateOpening = true,
-	animateClosing = true,
+	animateOpening: _animateOpening = true,
+	animateClosing: _animateClosing = true,
 	routeToBookingFlow = true,
 	highlightSelectedDate = true,
 	showOriginalPriceAsPrimary = false,
@@ -358,10 +330,33 @@ const RegularCalendar = ({
 	onPeopleChange,
 	skipTimeSlotAnimation = false,
 }: any) => {
-	const [currVisibleMonth, setCurrVisibleMonth] = useState(null);
-	const [nextVisibleMonth, setNextVisibleMonth] = useState(null);
+	const [currVisibleMonth, setCurrVisibleMonth] = useState(() => {
+		const months = [...inventoryListsMap.keys()];
+		if (!months.length) return null;
+		if (selectedDate) {
+			const currSelectedMonth = formatInMonthTitleFormat(selectedDate);
+			const idx = months.indexOf(currSelectedMonth);
+			return months[idx >= 0 ? idx : 0];
+		}
+		return months[0];
+	});
+	const [nextVisibleMonth, setNextVisibleMonth] = useState(() => {
+		const months = [...inventoryListsMap.keys()];
+		if (months.length <= 1) return null;
+		if (selectedDate) {
+			const currSelectedMonth = formatInMonthTitleFormat(selectedDate);
+			const idx = months.indexOf(currSelectedMonth);
+			const currMonthIndex = idx >= 0 ? idx : 0;
+			return currMonthIndex >= months.length - 1
+				? months[currMonthIndex - 1 >= 0 ? currMonthIndex - 1 : 0]
+				: months[currMonthIndex + 1];
+		}
+		return months[1];
+	});
 	const [timeSlotsVisible, setTimeSlotsVisible] = useState(false);
-	const [isSingleMonthCalendar, setIsSingleMonthCalendar] = useState(false);
+	const [isSingleMonthCalendar, setIsSingleMonthCalendar] = useState(
+		() => [...inventoryListsMap.keys()].length === 1,
+	);
 	const MonthScrollDir = timeSlotsVisible
 		? { LEFT: -1, RIGHT: +1 }
 		: { LEFT: -2, RIGHT: +2 };
@@ -766,133 +761,112 @@ const RegularCalendar = ({
 		);
 
 	return (
-		<ModalWrapper>
-			<Modal
-				open={true}
-				containerClassName={'calendar-modal-container'}
-				contentClassName={'calendar-content-wrapper'}
-				animateOpening={animateOpening}
-				animateClosing={animateClosing}
-				close={isCalendarClosing}
-			>
-				<CalendarWrapper
-					ref={selfRef}
-					className={wrapperClass}
-					animateOpening={animateOpening}
-					animateClosing={animateClosing}
-					close={isCalendarClosing}
-				>
-					<div>
-						{getCalendarHTML()}
-						{getFootNote()}
-					</div>
-					<Conditional if={timeSlotsVisible}>
-						<TimeSlotWrapper
-							skipAnimation={skipTimeSlotAnimation}
-							delayAnimation={dateSelectedInSecondMonth}
-							isMultiTimeSlot={showTimeHeading}
-							isBroadwayTimeSlot={isBroadwayTimeSlot}
-						>
-							<TimeSlotAvailableTimeWrapper>
-								<Conditional if={selectedDate}>
-									<div
-										data-qa-marker='calendar-date-heading'
-										className='date'
-									>
-										{dayjs(selectedDate).format(
-											'MMM DD, YYYY',
-										)}
-									</div>
-								</Conditional>
-
+		<Modal
+			open={!_isCalendarClosing}
+			onOpenChange={() => {}}
+			hideHeader
+			closeOnOverlayClick={false}
+			contentClassName={calendarModalContentStyles}
+		>
+			<CalendarWrapper ref={selfRef} className={wrapperClass}>
+				<div>
+					{getCalendarHTML()}
+					{getFootNote()}
+				</div>
+				<Conditional if={timeSlotsVisible}>
+					<TimeSlotWrapper
+						skipAnimation={skipTimeSlotAnimation}
+						delayAnimation={dateSelectedInSecondMonth}
+						isMultiTimeSlot={showTimeHeading}
+						isBroadwayTimeSlot={isBroadwayTimeSlot}
+					>
+						<TimeSlotAvailableTimeWrapper>
+							<Conditional if={selectedDate}>
 								<div
-									data-qa-marker='calendar-time-heading'
-									className='heading'
+									data-qa-marker='calendar-date-heading'
+									className='date'
 								>
-									{showTimeHeading
-										? strings.LTT.SELECT_TIME
-										: strings.LTT.AVAILABLE_TIME}
+									{dayjs(selectedDate).format('MMM DD, YYYY')}
 								</div>
-								<FilterTime
-									pricing={pricing}
-									autoSelect={
-										!isBroadwayTimeSlot
-											? true
-											: allTimes?.length === 1
-									}
-									date={selectedDate}
-									filteredTime={selectedTime}
-									fetchPricing={onFetchPricing}
-									lang={lang}
-									showContinueButton
-									routeToBookingFlow={
-										!isBroadwayTimeSlot
-											? routeToBookingFlow
-											: false
-									}
-									isInCalendar
-									highlightSelectedTimeSlot={
-										isBroadwayTimeSlot
-									}
-									onConfirm={
-										!isBroadwayTimeSlot
-											? onClose
-											: undefined
-									}
-									isBroadwayTimeSlot={isBroadwayTimeSlot}
-								/>
-
-								<Conditional
-									if={isBroadwayTimeSlot && selectedTime}
-								>
-									<PaxSelectorWrapper>
-										<div
-											data-qa-marker='calendar-pax-selector-heading'
-											className='heading'
-										>
-											{strings.CP_SELECT_NUMBER_OF_TIX}
-										</div>
-										<SingleTypePaxSelector
-											id={id}
-											isInCalendar={true}
-											pricing={pricing}
-											booking={booking}
-											onPeopleChange={onPeopleChange}
-											maxPax={6}
-											broadwayClick={null}
-											isDesktop={true}
-										/>
-									</PaxSelectorWrapper>
-								</Conditional>
-							</TimeSlotAvailableTimeWrapper>
-							<Conditional
-								if={
-									isBroadwayTimeSlot &&
-									selectedTime &&
-									paxCount
-								}
-							>
-								<ButtonWrapper>
-									<Button
-										as='button'
-										onClick={onClose}
-										primaryText={strings.NEXT}
-										size='medium'
-										state='default'
-										btnType='primary'
-										variant='primary'
-										data-qa-marker={
-											'cta-proceed-to-payment'
-										}
-										data-qa-id={'cta-proceed-to-payment'}
-									/>
-								</ButtonWrapper>
 							</Conditional>
-						</TimeSlotWrapper>
-					</Conditional>
-				</CalendarWrapper>
-			</Modal>
-		</ModalWrapper>
+
+							<div
+								data-qa-marker='calendar-time-heading'
+								className='heading'
+							>
+								{showTimeHeading
+									? strings.LTT.SELECT_TIME
+									: strings.LTT.AVAILABLE_TIME}
+							</div>
+							<FilterTime
+								pricing={pricing}
+								autoSelect={
+									!isBroadwayTimeSlot
+										? true
+										: allTimes?.length === 1
+								}
+								date={selectedDate}
+								filteredTime={selectedTime}
+								fetchPricing={onFetchPricing}
+								lang={lang}
+								showContinueButton
+								routeToBookingFlow={
+									!isBroadwayTimeSlot
+										? routeToBookingFlow
+										: false
+								}
+								isInCalendar
+								highlightSelectedTimeSlot={isBroadwayTimeSlot}
+								onConfirm={
+									!isBroadwayTimeSlot ? onClose : undefined
+								}
+								isBroadwayTimeSlot={isBroadwayTimeSlot}
+							/>
+
+							<Conditional
+								if={isBroadwayTimeSlot && selectedTime}
+							>
+								<PaxSelectorWrapper>
+									<div
+										data-qa-marker='calendar-pax-selector-heading'
+										className='heading'
+									>
+										{strings.CP_SELECT_NUMBER_OF_TIX}
+									</div>
+									<SingleTypePaxSelector
+										id={id}
+										isInCalendar={true}
+										pricing={pricing}
+										booking={booking}
+										onPeopleChange={onPeopleChange}
+										maxPax={6}
+										broadwayClick={null}
+										isDesktop={true}
+									/>
+								</PaxSelectorWrapper>
+							</Conditional>
+						</TimeSlotAvailableTimeWrapper>
+						<Conditional
+							if={isBroadwayTimeSlot && selectedTime && paxCount}
+						>
+							<ButtonWrapper>
+								<Button
+									as='button'
+									onClick={onClose}
+									primaryText={strings.NEXT}
+									size='medium'
+									state='default'
+									btnType='primary'
+									variant='primary'
+									data-qa-marker={'cta-proceed-to-payment'}
+									data-qa-id={'cta-proceed-to-payment'}
+								/>
+							</ButtonWrapper>
+						</Conditional>
+					</TimeSlotWrapper>
+				</Conditional>
+			</CalendarWrapper>
+		</Modal>
 	);
 };
 

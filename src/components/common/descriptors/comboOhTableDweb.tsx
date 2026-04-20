@@ -1,19 +1,15 @@
-import { useMemo, useState } from 'react';
-import classNames from 'classnames';
+import { useMemo } from 'react';
+
+import { ETabVariant, Tabs } from '@headout/espeon/components/common/Tabs';
 
 import type { TComboDaySchedule } from 'Components/common/descriptors/interface';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { comboOhTabRootOverrideStyles } from 'Components/common/descriptors/style';
 import PoiOHAdditionalInfoBanner from 'Components/common/poiOHAdditionalInfoBanner';
 import { getValidDates } from 'Components/common/poiOHAdditionalInfoBanner/utils';
 import OhDwebTable from 'Components/desktop/operatingHoursTable/table';
 
-import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
-
-import { strings } from 'Constants/strings';
-
 type TComboOhTableDwebProps = {
 	daySchedules: TComboDaySchedule[];
-	closeCallback: () => void;
 	lang: string;
 	timezone: string;
 	holidays?: Record<string, string[]>;
@@ -22,61 +18,55 @@ type TComboOhTableDwebProps = {
 
 const ComboOhTableDweb = ({
 	daySchedules,
-	closeCallback,
 	lang,
 	timezone,
 	holidays = {},
 	freeEntryDays = {},
 }: TComboOhTableDwebProps) => {
-	const [selectedIndex, setSelectedIndex] = useState(0);
-	const currentOh = useMemo(
-		() => daySchedules[selectedIndex],
-		[selectedIndex, daySchedules],
-	);
-	const validHolidays = useMemo(
-		() => getValidDates(holidays[currentOh.poiName]),
-		[holidays, currentOh],
-	);
-	const validFreeEntryDays = useMemo(
-		() => getValidDates(freeEntryDays[currentOh.poiName]),
-		[freeEntryDays, currentOh],
+	const tabListItems = useMemo(
+		() =>
+			daySchedules.map(({ poiName }) => ({
+				label: poiName,
+				id: poiName,
+			})),
+		[daySchedules],
 	);
 
 	return (
-		<div className='operating-hours-modal is-combo'>
-			<div className='modal-header'>
-				<LSpan className='block'>{strings.OPERATING_HOURS}</LSpan>
-				<button onClick={closeCallback}>
-					<CloseIcon className='close-icon' />
-				</button>
-			</div>
+		<Tabs
+			tabListItems={tabListItems}
+			hideNavigationArrows
+			variant={ETabVariant.Large}
+			tabsGap={24}
+			defaultTextColor='core.grey.600'
+			activeTextColor='core.grey.800'
+			tabContainerBorderColor='core.grey.300'
+			tabRootOverrideStyles={comboOhTabRootOverrideStyles}
+			initialTabOffset={24}
+			markerLeftOffset={24}
+		>
+			{daySchedules.map(({ poiName, operatingDaySchedules }) => {
+				const validHolidays = getValidDates(holidays[poiName]);
+				const validFreeEntryDays = getValidDates(
+					freeEntryDays[poiName],
+				);
 
-			<div className='modal-tabs'>
-				{daySchedules.map(({ poiName }, index) => (
-					<button
-						key={index}
-						className={classNames({
-							'modal-tab-item': true,
-							selected: poiName === currentOh.poiName,
-						})}
-						onClick={() => setSelectedIndex(index)}
-					>
-						{poiName}
-					</button>
-				))}
-			</div>
-
-			<OhDwebTable
-				operatingDaySchedules={currentOh.operatingDaySchedules}
-				isActiveSchedule
-				lang={lang}
-				timezone={timezone}
-			/>
-			<PoiOHAdditionalInfoBanner
-				holidays={validHolidays ?? []}
-				freeEntryDays={validFreeEntryDays ?? []}
-			/>
-		</div>
+				return (
+					<Tabs.Panel key={poiName} value={poiName}>
+						<OhDwebTable
+							operatingDaySchedules={operatingDaySchedules}
+							isActiveSchedule
+							lang={lang}
+							timezone={timezone}
+						/>
+						<PoiOHAdditionalInfoBanner
+							holidays={validHolidays ?? []}
+							freeEntryDays={validFreeEntryDays ?? []}
+						/>
+					</Tabs.Panel>
+				);
+			})}
+		</Tabs>
 	);
 };
 

@@ -281,6 +281,7 @@ class BookButtonCardElements extends React.Component<
 			// @ts-expect-error TS(2339): Property 'showDateSelector' does not exist on type... Remove this comment to see the full error message
 			showDateSelector,
 			product,
+			isCalendarOpen,
 			onTimeChange,
 			onFetchPricing,
 			resetBookingTime,

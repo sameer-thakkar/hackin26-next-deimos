@@ -175,7 +175,7 @@ const legalText = css({
 
 const legalTextHeadingWithMargin = css({
 	textStyle: 'heading.medium',
-	color: 'Color/Semantic/Text/grey-1',
+	color: 'semantic.text.grey.1',
 	marginTop: '8px',
 });
 

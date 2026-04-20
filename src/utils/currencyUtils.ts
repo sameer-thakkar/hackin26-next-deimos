@@ -175,7 +175,12 @@ export const getPriceFormatWithTrimRule = (
 			]);
 			break;
 		case TRIM_RULES.TRUNCATE_ALL:
-			return '';
+			finalPriceParts = getPricePartsExcluding(priceParts, [
+				'fraction',
+				'currency',
+				'compact',
+			]);
+			break;
 		default:
 			finalPriceParts = priceParts;
 	}
@@ -260,8 +265,12 @@ const getShortPriceParts = (() => {
 
 function countCharactersInParts(priceParts: Intl.NumberFormatPart[]) {
 	return priceParts.reduce((totalLength: number, part: any) => {
-		// filter spaces
-		if (!/\s/.test(part.value) && part.type !== 'decimal') {
+		// filter spaces, decimal points, and group separators (thousands separators)
+		if (
+			!/\s/.test(part.value) &&
+			part.type !== 'decimal' &&
+			part.type !== 'group'
+		) {
 			totalLength += part.value?.trim().length;
 		}
 		return totalLength;

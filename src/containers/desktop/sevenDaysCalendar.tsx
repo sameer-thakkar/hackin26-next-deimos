@@ -4,12 +4,13 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box } from '@headout/eevee';
+import { Modal } from '@headout/espeon/components/modals/Modal';
 
 import DateBig from 'Containers/common/dateBig';
 
+import { calendarModalContentStyles } from 'Components/common/calendarModalStyles';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Components, Assets */
-import Modal from 'Components/common/modalRevamped';
 import DummyCalendar from 'Components/desktop/dummyCalendar';
 
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
@@ -31,8 +32,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const { SEVEN_DAY_CAL } = CALENDAR_CONSTS;
 const { MAX_MONTHS_IN_A_COL, MAX_MONTHS_AT_A_TIME } = SEVEN_DAY_CAL;
-
-const ModalWrapper = styled.div``;
 
 const LimitedDatesStrip = styled.div`
 	position: sticky;
@@ -369,48 +368,44 @@ const SevenDaysCalendar = ({
 
 	const monthsLength = [...inventoryListsMap.keys()].length;
 	return (
-		<ModalWrapper>
-			<Modal
-				open={true}
-				containerClassName={'calendar-modal-container'}
-				contentClassName={'calendar-content-wrapper'}
-			>
-				<CalendarWrapper className={wrapperClass} ref={selfRef}>
-					{monthsLength > MAX_MONTHS_AT_A_TIME &&
-						firstColIndexs[0] !== 0 && (
-							<StyledStrip
-								// @ts-expect-error TS(2769): No overload matches this call.
-								isLeft
-								onClick={() =>
-									onMonthChange(MonthScrollDir.LEFT)
-								}
-							>
-								<RightArrowSvgThicker />
-							</StyledStrip>
-						)}
-					<div>
-						<LimitedDatesStrip>
-							<LSpan className='limited-dates-text'>
-								{strings.LIMITED_DATES_AVAILABLE}
-							</LSpan>
-						</LimitedDatesStrip>
-						{getCalendarHTML()}
-						{getFootNote()}
-					</div>
-					{monthsLength > MAX_MONTHS_AT_A_TIME &&
-						// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-						secondColIndexs[1] !== monthsLength && (
-							<StyledStrip
-								onClick={() =>
-									onMonthChange(MonthScrollDir.RIGHT)
-								}
-							>
-								<RightArrowSvgThicker />
-							</StyledStrip>
-						)}
-				</CalendarWrapper>
-			</Modal>
-		</ModalWrapper>
+		<Modal
+			open={true}
+			onOpenChange={() => {}}
+			hideHeader
+			closeOnOverlayClick={false}
+			contentClassName={calendarModalContentStyles}
+		>
+			<CalendarWrapper className={wrapperClass} ref={selfRef}>
+				{monthsLength > MAX_MONTHS_AT_A_TIME &&
+					firstColIndexs[0] !== 0 && (
+						<StyledStrip
+							// @ts-expect-error TS(2769): No overload matches this call.
+							isLeft
+							onClick={() => onMonthChange(MonthScrollDir.LEFT)}
+						>
+							<RightArrowSvgThicker />
+						</StyledStrip>
+					)}
+				<Box>
+					<LimitedDatesStrip>
+						<LSpan className='limited-dates-text'>
+							{strings.LIMITED_DATES_AVAILABLE}
+						</LSpan>
+					</LimitedDatesStrip>
+					{getCalendarHTML()}
+					{getFootNote()}
+				</Box>
+				{monthsLength > MAX_MONTHS_AT_A_TIME &&
+					// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+					secondColIndexs[1] !== monthsLength && (
+						<StyledStrip
+							onClick={() => onMonthChange(MonthScrollDir.RIGHT)}
+						>
+							<RightArrowSvgThicker />
+						</StyledStrip>
+					)}
+			</CalendarWrapper>
+		</Modal>
 	);
 };
 

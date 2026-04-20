@@ -1,21 +1,28 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
-import { Box, Text } from '@headout/eevee';
-import { css } from '@headout/pixie/css';
+import { Box, Icon, Text } from '@headout/eevee';
+import { Modal } from '@headout/espeon/components/modals/Modal';
+import CloseIcon from '@headout/onix/web/ui/cross/Cross';
 
 import {
-	LoginModalWrapper,
+	bottomSheetContentStyles,
+	bottomSheetHeaderStyles,
+	closeButtonStyles,
+	contentBaseStyles,
+	continueBrowsingStyles,
+	getEmailSentWrapperStyles,
+	getLoginModalStyles,
+	loginModalHeaderStyles,
+	loginWrapperStyles,
 	subtitleStyles,
-	titleStyles,
 } from 'Containers/common/loginModal/styles';
 
 import Conditional from 'Components/common/conditional';
+import { DraggableBottomSheet } from 'Components/common/draggableBottomSheet';
 import LoginEmailSent from 'Components/common/loginEmailSent';
 import LoginWrapper from 'Components/common/loginWrapper';
-import Modal from 'Components/common/modal';
-
-import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
+import RenderOneOf from 'Components/common/renderOneOf';
 
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -65,19 +72,13 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 		}
 	}
 
-	onOutsideClick = (e: any) => {
-		if (String(e.target.className).includes('core-modal-container')) {
-			this.triggerClose();
-		}
-	};
-
 	componentWillUnmount() {
 		this.triggerClose();
 	}
 
 	onSend = (email: any) => this.setState({ email });
 
-	getLoginModalContent = (user: any) => {
+	getLoginModalContent = () => {
 		const { isSaveCardFlowEnabled } = this.props;
 		const subtitle = isSaveCardFlowEnabled
 			? strings.SAVED_CARDS.LOGIN_MODAL.SUBTITLE
@@ -85,18 +86,16 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 
 		return (
 			<>
-				<Text as='h2' className={titleStyles}>
-					{this.getTitle()}
-				</Text>
 				<Text as='p' className={subtitleStyles}>
 					{subtitle}
 				</Text>
 				<LoginWrapper
-					user={user}
+					user={this.props.user}
 					showGoogleLogin={this.props.showGoogleLogin}
 					showAppleLogin={this.props.showAppleLogin}
 					hideEmailButton
 					addDivider={!this.props.shouldHideEmailLogin}
+					className={loginWrapperStyles}
 				/>
 
 				<Conditional if={!this.props.shouldHideEmailLogin}>
@@ -123,55 +122,91 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 		});
 	};
 
+	getSheetHeader = () => (
+		<Box className={bottomSheetHeaderStyles}>
+			<Text as='span' textStyle='heading.regular'>
+				{this.getTitle()}
+			</Text>
+			<Icon
+				svg={CloseIcon}
+				width={20}
+				height={20}
+				onClick={this.triggerClose}
+				className={closeButtonStyles}
+			/>
+		</Box>
+	);
+
+	renderContent = () => {
+		const { email, isMobile } = this.state;
+		return (
+			<Box as='div' className={getLoginModalStyles(isMobile)}>
+				<RenderOneOf positionalConditions={[!!email]}>
+					<>
+						<Box
+							as='div'
+							className={getEmailSentWrapperStyles(isMobile)}
+						>
+							<LoginEmailSent email={email} />
+						</Box>
+
+						<Conditional if={isMobile}>
+							<button
+								className={continueBrowsingStyles}
+								onClick={this.triggerClose}
+							>
+								<Text as='span'>
+									{strings.LOGIN_MODAL.OKAY_GOT_IT}
+								</Text>
+							</button>
+						</Conditional>
+					</>
+					{this.getLoginModalContent()}
+				</RenderOneOf>
+			</Box>
+		);
+	};
+
 	render() {
 		const { isOpen, user } = this.props;
 		if (!isOpen || user) {
 			return null;
 		}
-		const { email, isMobile } = this.state;
-		return (
-			<LoginModalWrapper
-				className={`login-modal-wrapper ${
-					isMobile ? 'expanded-modal' : ''
-				}`}
-				onClick={this.onOutsideClick}
-			>
-				<Modal open={isOpen}>
-					<Box as='div' className='login-modal'>
-						<Box
-							as='div'
-							className='login-modal-exit'
-							onClick={this.triggerClose}
-						>
-							<CloseSvg />
-						</Box>
-						{email ? (
-							<>
-								<Box as='div' className='email-sent-wrapper'>
-									<LoginEmailSent email={email} />
-								</Box>
+		const { isMobile } = this.state;
 
-								<Conditional if={isMobile}>
-									<button
-										className='continue-browsing'
-										onClick={this.triggerClose}
-									>
-										<Text as='span'>
-											{strings.LOGIN_MODAL.OKAY_GOT_IT}
-										</Text>
-									</button>
-								</Conditional>
-							</>
-						) : (
-							// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
-							this.getLoginModalContent()
-						)}
+		if (isMobile) {
+			return (
+				<DraggableBottomSheet
+					enableDrag
+					header={this.getSheetHeader()}
+					hidePill
+					onCloseCompletion={this.triggerClose}
+					sheetHeight='auto'
+				>
+					<Box className={bottomSheetContentStyles}>
+						{this.renderContent()}
 					</Box>
-					<Conditional if={isMobile && !email}>
-						<MobileHorizontalDivider />
-					</Conditional>
-				</Modal>
-			</LoginModalWrapper>
+				</DraggableBottomSheet>
+			);
+		}
+
+		return (
+			<Modal
+				open={!!isOpen}
+				onOpenChange={(open: boolean) => {
+					if (!open) this.triggerClose();
+				}}
+				title={(this.getTitle() as string) ?? ''}
+				closeOnOverlayClick
+				contentClassName={contentBaseStyles}
+				dataTestId='login-modal'
+				header={{
+					size: 'medium',
+					className: loginModalHeaderStyles,
+				}}
+			>
+				{this.renderContent()}
+			</Modal>
 		);
 	}
 }
@@ -192,21 +227,3 @@ const mapDispatchToProps = {
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(LoginModal);
-
-const MobileHorizontalDivider = () => (
-	<div
-		className={css({
-			'@media (max-width: 768px)': {
-				position: 'absolute',
-				top: '52px',
-				left: '0',
-				right: '0',
-				borderWidth: '1px',
-				borderBottom: 'none',
-				borderLeft: 'none',
-				borderRight: 'none',
-				borderColor: '#E2E2E2',
-			},
-		})}
-	/>
-);

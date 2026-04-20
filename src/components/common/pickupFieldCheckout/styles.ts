@@ -163,59 +163,11 @@ export const pickupSwipeSheetContainerStyles = css({
 });
 /** Swipesheet styles: End*/
 
-/** Modal styles: Start*/
-export const pickupModalRootStyles = css({
-	width: DIMENSIONS.MODAL_WIDTH,
-	maxWidth: DIMENSIONS.MODAL_WIDTH,
-	height: '100%',
-});
-
-export const pickupModalOverlayStyles = css({
-	'& .core-modal-container': {
-		background: 'rgba(0, 0, 0, 0.4)',
-	},
-	'& .core-modal-content': {
-		minWidth: 'auto!',
-		minHeight: 'auto!',
-		borderRadius: 'radius.12',
-	},
-});
-
-export const pickupModalBodyStyles = css({
-	padding: '0!',
-	height: DIMENSIONS.MODAL_HEIGHT,
-});
-
-export const pickupModalStyles = css({
-	height: DIMENSIONS.MODAL_HEIGHT,
-	'& [data-testid="modal-close-button"]': {
-		'&:hover': {
-			backgroundColor: 'transparent',
-		},
-	},
-});
-
-export const pickupModalHeaderStyles = css({
-	display: 'flex',
-	alignItems: 'center',
-	justifyContent: 'space-between',
-	width: '100%',
-	height: '100%',
-});
-
 export const pickupSlideHeaderContentStyles = css({
 	display: 'flex',
 	flexDirection: 'column',
 	gap: 'space.2',
 });
-
-export const pickupModalHeaderContainerStyles = css({
-	paddingX: 'space.20!',
-	paddingY: 'space.14!',
-	borderBottom: '0px !important',
-	minHeight: '56px',
-});
-/** Modal styles: End*/
 
 /** Search bar styles: Start*/
 const pickupSearchContainerStyles = css({

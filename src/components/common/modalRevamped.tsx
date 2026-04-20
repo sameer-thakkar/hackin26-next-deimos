@@ -40,10 +40,6 @@ const CoreModalContainer = styled.div<{
 		top: 50%;
 	}
 
-	&.calendar-modal-container {
-		align-items: flex-start;
-	}
-
 	.calendar-content-wrapper {
 		min-width: auto;
 		min-height: auto;

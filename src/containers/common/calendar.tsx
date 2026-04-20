@@ -140,10 +140,15 @@ const Calendar = ({
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
-	const CALENDAR_CLOSE_TIME = isDesktop ? 150 : 250;
+	const CALENDAR_CLOSE_TIME = isDesktop ? 300 : 350;
 	let calendarType: any;
 	const [node, setNode] = useState(null);
-	const [minInventoryMap, setMinInventoryMap] = useState(null);
+	const [minInventoryMap, setMinInventoryMap] = useState(() => {
+		if (inventoryData?.inventoryMap) {
+			return new Map(Object.entries(inventoryData.inventoryMap));
+		}
+		return null;
+	});
 	const [isCalendarClosing, setCalendarClosing] = useState(false);
 	const [isCalendarOpening, setCalendarOpening] = useState(true);
 	const hasCustomDateChange = !!onDateChange;
@@ -358,7 +363,6 @@ const Calendar = ({
 	const computeMinInventoryMap = useCallback(() => {
 		let { inventoryMap } = inventoryData;
 		let minInventoryMap = new Map(Object.entries(inventoryMap));
-		// @ts-expect-error TS(2345): Argument of type 'Map<string, unknown>' is not ass... Remove this comment to see the full error message
 		setMinInventoryMap(minInventoryMap);
 	}, [inventoryData]);
 

@@ -36,7 +36,6 @@ export const useEspeonReviews = ({
 	showPopup,
 	collapsed = false,
 	onShowAllClick,
-	modalRef,
 	isMobile = false,
 	reduxState = {},
 	shouldAutoFetchOnOpen = false,
@@ -166,10 +165,9 @@ export const useEspeonReviews = ({
 				showPopup,
 				collapsed,
 				onShowAllClick,
-				modalRef,
 				shouldAutoFetchOnOpen,
 			}),
-		[showPopup, collapsed, onShowAllClick, modalRef, shouldAutoFetchOnOpen],
+		[showPopup, collapsed, onShowAllClick, shouldAutoFetchOnOpen],
 	);
 
 	// Return all the computed values and configuration

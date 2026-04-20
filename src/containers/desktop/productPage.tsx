@@ -9,7 +9,6 @@ import type { TProductMeetingPointDetailsSliceState } from 'Zustand/slices/produ
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Button, Text } from '@headout/eevee';
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
-import type { TModalRef } from '@headout/espeon/components/common/Modal';
 import { css as pixieCss } from '@headout/pixie/css';
 import { token } from '@headout/pixie/tokens';
 
@@ -648,7 +647,6 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	modalController = createRef<TModalRef>();
 	variantSection = createRef<HTMLDivElement>();
 	resetSectionNavigatorElementRef = createRef<HTMLDivElement>();
 
@@ -1578,9 +1576,6 @@ class ProductPageElements extends ProductPageBase {
 												showInitialReviewProps={
 													this.state
 														.showInitialReviewProps
-												}
-												modalController={
-													this.modalController
 												}
 											/>
 										</AccordionContentSection>

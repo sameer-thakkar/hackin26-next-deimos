@@ -4,12 +4,12 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Modal } from '@headout/espeon/components/modals/Modal';
 
 import DateBig from 'Containers/common/dateBig';
 
+import { calendarModalContentStyles } from 'Components/common/calendarModalStyles';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-/* Components, Containers */
-import Modal from 'Components/common/modalRevamped';
 import DummyCalendar from 'Components/desktop/dummyCalendar';
 
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
@@ -32,8 +32,6 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-const ModalWrapper = styled.div``;
 
 export const CalendarWrapper = styled.div`
 	background: ${colors.WHITE};
@@ -474,16 +472,16 @@ const RegularCalendarForBroadway = ({
 	if (isStaticPositioned) return getCalendarWrapper();
 
 	return (
-		<ModalWrapper>
-			<Modal
-				open={true}
-				containerClassName={'calendar-modal-container'}
-				contentClassName={'calendar-content-wrapper'}
-				data-qa-marker='broadway-calendar-modal'
-			>
-				{getCalendarWrapper()}
-			</Modal>
-		</ModalWrapper>
+		<Modal
+			open={true}
+			onOpenChange={() => {}}
+			hideHeader
+			closeOnOverlayClick={false}
+			contentClassName={calendarModalContentStyles}
+			dataTestId='broadway-calendar-modal'
+		>
+			{getCalendarWrapper()}
+		</Modal>
 	);
 };
 
