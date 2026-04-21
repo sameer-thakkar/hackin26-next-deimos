@@ -13,6 +13,7 @@
 
 import type { NextApiRequest, NextApiResponse } from 'next';
 
+import { setApiCacheHeaders } from 'Utils/cacheHeaders';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import fetch from 'Utils/fetchWrapper';
 import { getPayloadLangCode } from 'Utils/localizationUtils';
@@ -20,7 +21,10 @@ import { getPayloadLangCode } from 'Utils/localizationUtils';
 import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
+	const isDraft = req.query.draft === 'true';
+
 	if (req.method !== 'GET') {
+		setApiCacheHeaders(res, { isDraft: false, statusCode: 405 });
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
 
@@ -28,6 +32,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 		const { uid, draft, lang } = req.query;
 
 		if (!uid || typeof uid !== 'string') {
+			setApiCacheHeaders(res, { isDraft, statusCode: 400 });
 			return res.status(400).json({ error: 'uid is required' });
 		}
 
@@ -35,6 +40,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 		const apiKey = process.env.PAYLOAD_API_KEY;
 
 		if (!baseUrl || !apiKey) {
+			setApiCacheHeaders(res, { isDraft, statusCode: 500 });
 			return res
 				.status(500)
 				.json({ error: 'Server configuration error; missing secrets' });
@@ -75,6 +81,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 				},
 			});
 
+			setApiCacheHeaders(res, { isDraft, statusCode: status });
 			return res.status(status).json({
 				error: `Upstream API error: ${statusText}`,
 			});
@@ -82,6 +89,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 
 		const data = await response.json();
 
+		setApiCacheHeaders(res, { isDraft, statusCode: 200 });
 		res.status(200).json({ payloadData: data });
 	} catch (e) {
 		const error = e as Error & { status?: number };
@@ -98,7 +106,11 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 			},
 		});
 
-		res.status(error.status || 500).json({
+		const statusCode = error.status || 500;
+		// Always no-cache for unexpected errors; error.status is untyped and
+		// could be a transient 4xx (e.g. 429) we don't want the CDN to pin.
+		setApiCacheHeaders(res, { isDraft, statusCode: 500 });
+		res.status(statusCode).json({
 			error: error || 'Internal server error',
 		});
 	}
