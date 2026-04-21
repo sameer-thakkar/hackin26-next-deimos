@@ -107,7 +107,9 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 		});
 
 		const statusCode = error.status || 500;
-		setApiCacheHeaders(res, { isDraft, statusCode });
+		// Always no-cache for unexpected errors; error.status is untyped and
+		// could be a transient 4xx (e.g. 429) we don't want the CDN to pin.
+		setApiCacheHeaders(res, { isDraft, statusCode: 500 });
 		res.status(statusCode).json({
 			error: error || 'Internal server error',
 		});
