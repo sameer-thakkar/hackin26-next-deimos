@@ -118,26 +118,25 @@ const removeScripts = (html: string) => {
 };
 
 /**
- * Safely converts HTML into simple string. removes scripts.
- * @param htmlString
- * @returns innerText like string (note: does not handle decoding HTML entites)
+ * Safely converts HTML into plain text. Removes scripts, strips tags,
+ * and decodes HTML entities (e.g. &amp; → &) so the result matches
+ * what the browser's innerText would return.
  */
 export const extractInnerTextFromHTMLString = (htmlString: string) => {
 	if (!htmlString) return '';
 
-	let tempHtmlString = removeScripts(htmlString);
-	const tagRegex = /<[^>]*>/g;
-	const textWithoutTags = tempHtmlString.replace(tagRegex, '');
+	const sanitized = removeScripts(htmlString);
 
-	const whitespaceRegex = /\s+/g;
-	const textWithoutMultipleSpaces = textWithoutTags.replace(
-		whitespaceRegex,
-		' ',
-	);
+	if (typeof DOMParser !== 'undefined') {
+		const doc = new DOMParser().parseFromString(sanitized, 'text/html');
+		return (doc.body.textContent ?? '').replace(/\s+/g, ' ').trim();
+	}
 
-	const trimmedText = textWithoutMultipleSpaces.trim();
-
-	return trimmedText;
+	// SSR fallback: strip tags and collapse whitespace (entities stay encoded)
+	return sanitized
+		.replace(/<[^>]*>/g, '')
+		.replace(/\s+/g, ' ')
+		.trim();
 };
 
 const truncateText = (text: string, maxLength: number, suffix = '...') => {

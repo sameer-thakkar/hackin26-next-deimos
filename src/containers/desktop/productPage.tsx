@@ -649,6 +649,15 @@ class ProductPageElements extends ProductPageBase {
 
 	variantSection = createRef<HTMLDivElement>();
 	resetSectionNavigatorElementRef = createRef<HTMLDivElement>();
+	sectionExpandMap: Record<string, () => void> = {};
+
+	handleRegisterSectionExpand = (heading: string, expandFn: () => void) => {
+		this.sectionExpandMap[heading] = expandFn;
+	};
+
+	handleDeregisterSectionExpand = (heading: string) => {
+		delete this.sectionExpandMap[heading];
+	};
 
 	scrollToVariantSection = () => {
 		const { product, inventoryData } = this.props;
@@ -820,11 +829,17 @@ class ProductPageElements extends ProductPageBase {
 	);
 
 	handleSectionNavigatorTabSelection = (activeTabId: string) => {
-		const target = document.getElementById(activeTabId);
-
-		if (target) {
-			target.setAttribute('open', 'true');
-			target.ariaExpanded = 'true';
+		// activeTabId is a slug (e.g. "highlights"), but sectionExpandMap
+		// is keyed by heading text (e.g. "Highlights"). Resolve via the
+		// navigatorSections state which maps sectionId → label.
+		const { navigatorSections } = this.state as {
+			navigatorSections: { sectionId: string; label: string }[];
+		};
+		const heading = navigatorSections?.find(
+			s => s.sectionId === activeTabId,
+		)?.label;
+		if (heading) {
+			this.sectionExpandMap[heading]?.();
 		}
 	};
 
@@ -1373,6 +1388,12 @@ class ProductPageElements extends ProductPageBase {
 										trackSectionClick={
 											this.trackSectionInteraction
 										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
+										}
 										isAccordionPanelOpen
 									/>
 								</Conditional>
@@ -1392,6 +1413,12 @@ class ProductPageElements extends ProductPageBase {
 										}
 										trackSectionClick={
 											this.trackSectionInteraction
+										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
 										}
 										isAccordionPanelOpen
 									/>
@@ -1413,6 +1440,12 @@ class ProductPageElements extends ProductPageBase {
 										trackSectionClick={
 											this.trackSectionInteraction
 										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
+										}
 										isAccordionPanelOpen
 									/>
 								</Conditional>
@@ -1433,6 +1466,12 @@ class ProductPageElements extends ProductPageBase {
 										trackSectionClick={
 											this.trackSectionInteraction
 										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
+										}
 										isAccordionPanelOpen
 									/>
 								</Conditional>
@@ -1448,6 +1487,12 @@ class ProductPageElements extends ProductPageBase {
 										}
 										trackSectionClick={
 											this.trackSectionInteraction
+										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
 										}
 									>
 										<div className='itinerary-section'>
@@ -1527,6 +1572,12 @@ class ProductPageElements extends ProductPageBase {
 										trackSectionClick={
 											this.trackSectionInteraction
 										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
+										}
 										isAccordionPanelOpen
 									/>
 								</Conditional>
@@ -1548,6 +1599,13 @@ class ProductPageElements extends ProductPageBase {
 											}
 											trackSectionClick={
 												this.trackSectionInteraction
+											}
+											onRegisterExpand={
+												this.handleRegisterSectionExpand
+											}
+											onDeregisterExpand={
+												this
+													.handleDeregisterSectionExpand
 											}
 										>
 											<ReviewSection
@@ -1597,6 +1655,12 @@ class ProductPageElements extends ProductPageBase {
 										trackSectionClick={
 											this.trackSectionInteraction
 										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
+										}
 									/>
 								</Conditional>
 								<Conditional
@@ -1615,6 +1679,12 @@ class ProductPageElements extends ProductPageBase {
 										trackSectionClick={
 											this.trackSectionInteraction
 										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
+										}
 									/>
 								</Conditional>
 								<Conditional if={showOpSchedule}>
@@ -1630,6 +1700,12 @@ class ProductPageElements extends ProductPageBase {
 										}
 										trackSectionClick={
 											this.trackSectionInteraction
+										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
 										}
 									>
 										<>
@@ -1667,6 +1743,12 @@ class ProductPageElements extends ProductPageBase {
 										trackSectionClick={
 											this.trackSectionInteraction
 										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
+										}
 									/>
 								</Conditional>
 
@@ -1685,6 +1767,12 @@ class ProductPageElements extends ProductPageBase {
 										trackSectionClick={
 											this.trackSectionInteraction
 										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
+										}
 									/>
 								</Conditional>
 								<Conditional if={showMeetingPointSection}>
@@ -1702,6 +1790,12 @@ class ProductPageElements extends ProductPageBase {
 										}
 										trackSectionClick={
 											this.trackSectionInteraction
+										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
 										}
 									>
 										<Conditional
@@ -1755,6 +1849,12 @@ class ProductPageElements extends ProductPageBase {
 										trackSectionClick={
 											this.trackSectionInteraction
 										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
+										}
 									/>
 								</Conditional>
 
@@ -1768,6 +1868,12 @@ class ProductPageElements extends ProductPageBase {
 										}
 										trackSectionClick={
 											this.trackSectionInteraction
+										}
+										onRegisterExpand={
+											this.handleRegisterSectionExpand
+										}
+										onDeregisterExpand={
+											this.handleDeregisterSectionExpand
 										}
 									/>
 								</Conditional>

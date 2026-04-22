@@ -5,6 +5,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { StarRating } from '@headout/espeon/components/StarRating';
+import { token } from '@headout/pixie/tokens';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -13,7 +14,6 @@ import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const ExperienceCategoryWrapper = styled.div`
@@ -26,13 +26,12 @@ const ExperienceCategoryWrapper = styled.div`
 		display: flex;
 		gap: 0.75rem;
 		align-items: center;
-		text-transform: uppercase;
-		color: ${colors.GREY_DS['G3']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+		color: ${token('colors.core.grey.800')};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
 
 	.dot-spacer {
-		background: ${colors.GREY_DS['G4a']};
+		background: ${token('colors.core.grey.700')};
 		height: 0.25rem;
 		width: 0.25rem;
 		border-radius: 0.625rem;
@@ -88,14 +87,6 @@ const ExperienceCategoryRating = ({
 
 	return (
 		<ExperienceCategoryWrapper>
-			<Conditional if={!!primarySubCategory?.displayName}>
-				<LSpan className='product-category'>
-					{primarySubCategory?.displayName}
-				</LSpan>
-
-				<div className='dot-spacer' />
-			</Conditional>
-
 			<ProductRating
 				aria-label='View product ratings'
 				$hasReviews={reviewsCount > 0}
@@ -113,6 +104,14 @@ const ExperienceCategoryRating = ({
 					ratingLabelText={strings.CMN_NEW}
 				/>
 			</ProductRating>
+
+			<Conditional if={!!primarySubCategory?.displayName}>
+				<div className='dot-spacer' />
+
+				<LSpan className='product-category'>
+					{primarySubCategory?.displayName}
+				</LSpan>
+			</Conditional>
 		</ExperienceCategoryWrapper>
 	);
 };

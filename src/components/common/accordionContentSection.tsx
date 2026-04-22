@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -54,6 +54,8 @@ type AccordionContentSectionProps = {
 	containerClass?: string;
 	containerDataQAMarker?: string;
 	overflow?: 'hidden' | 'visible';
+	onRegisterExpand?: (heading: string, expandFn: () => void) => void;
+	onDeregisterExpand?: (heading: string) => void;
 };
 
 const AccordionContentSection = ({
@@ -68,12 +70,34 @@ const AccordionContentSection = ({
 	size,
 	containerClass,
 	containerDataQAMarker,
+	onRegisterExpand,
+	onDeregisterExpand,
 }: AccordionContentSectionProps) => {
 	const accordionRef = useRef<HTMLUListElement>(null);
+	const [isOpen, setIsOpen] = useState(isAccordionPanelOpen);
+	const onRegisterExpandRef = useRef(onRegisterExpand);
+	const onDeregisterExpandRef = useRef(onDeregisterExpand);
+	onRegisterExpandRef.current = onRegisterExpand;
+	onDeregisterExpandRef.current = onDeregisterExpand;
 
 	const extractedHeading = heading
 		? heading
 		: htmlContent?.match(/<h[1-6]>([^>]*)</)?.[1] || null;
+
+	const resolvedTitle = extractInnerTextFromHTMLString(
+		extractedHeading ?? '',
+	);
+
+	useEffect(() => {
+		if (resolvedTitle) {
+			onRegisterExpandRef.current?.(resolvedTitle, () => setIsOpen(true));
+		}
+		return () => {
+			if (resolvedTitle) {
+				onDeregisterExpandRef.current?.(resolvedTitle);
+			}
+		};
+	}, [resolvedTitle]);
 
 	useEffect(() => {
 		let hasFiredOnce = false;
@@ -98,6 +122,7 @@ const AccordionContentSection = ({
 
 	const trackAccordionClickOnChange = useCallback(
 		(collapsed: boolean) => {
+			setIsOpen(!collapsed);
 			if (!accordionRef.current) return;
 			trackSectionClick?.({
 				accordionState: collapsed,
@@ -118,11 +143,9 @@ const AccordionContentSection = ({
 				<Accordion.Item
 					size='medium'
 					flushAlignment
-					title={extractInnerTextFromHTMLString(
-						extractedHeading ?? '',
-					)}
+					title={resolvedTitle}
 					useSchema={false}
-					collapsed={!isAccordionPanelOpen}
+					collapsed={!isOpen}
 					onClick={trackAccordionClickOnChange}
 				>
 					<Box className='content-body'>

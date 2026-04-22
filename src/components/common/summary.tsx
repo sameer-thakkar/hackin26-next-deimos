@@ -27,6 +27,8 @@ type Props = {
 	isAccordionPanelOpen?: boolean;
 	sectionLabel?: string;
 	size?: string;
+	onRegisterExpand?: (heading: string, expandFn: () => void) => void;
+	onDeregisterExpand?: (heading: string) => void;
 };
 
 class Summary extends React.PureComponent<Props> {
@@ -93,6 +95,8 @@ class Summary extends React.PureComponent<Props> {
 			isAccordionPanelOpen,
 			sectionLabel,
 			size,
+			onRegisterExpand,
+			onDeregisterExpand,
 		} = this.props;
 		const isDesktop = PlatformUtils.isDesktop();
 		const headings = data
@@ -126,6 +130,8 @@ class Summary extends React.PureComponent<Props> {
 							trackSectionViews={trackSectionViews}
 							trackSectionClick={trackSectionClick}
 							isAccordionPanelOpen={isAccordionPanelOpen}
+							onRegisterExpand={onRegisterExpand}
+							onDeregisterExpand={onDeregisterExpand}
 						/>
 					))}
 				</Conditional>

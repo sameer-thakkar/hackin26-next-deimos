@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
@@ -10,6 +10,7 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
 
+import useOnScreen from 'Hooks/useOnScreen';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { getCurrentLanguageCode, getSelectedVariantId } from 'Utils/stateUtils';
 
@@ -90,6 +91,11 @@ const OriginalPriceText = styled.div`
 
 const TourBasicPriceWrapper = ({ product }: any) => {
 	const { currency, listingPrice, variants } = product;
+	const discountRef = useRef<HTMLDivElement>(null);
+	const isDiscountInView = useOnScreen({
+		ref: discountRef,
+		disconnectAfterOneIntersection: true,
+	});
 
 	const { language, selectedVariantId } = useSelector(state => ({
 		language: getCurrentLanguageCode(state),
@@ -128,7 +134,7 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 					</LSpan>
 				</FromText>
 			)}
-			<PriceDiscountWrapper className={finalPriceClass}>
+			<PriceDiscountWrapper ref={discountRef} className={finalPriceClass}>
 				<ListingPrice>
 					<FinalPriceText className={finalPriceClass}>
 						{getLocalisedPrice(finalPrice, currency, language)}
@@ -140,6 +146,7 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 							strings.OFF_PERCENT,
 							bestDiscount,
 						)}
+						isInView={isDiscountInView}
 					/>
 				</Conditional>
 			</PriceDiscountWrapper>
