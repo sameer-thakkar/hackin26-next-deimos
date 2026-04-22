@@ -18,7 +18,6 @@ type THOAttribution = {
 	adgroupId?: string | null; // Adgroup ID
 	device?: string | null; // Device
 	keyword?: string | null; // Keyword
-	ttoclid?: string | null; // TTOCLID
 };
 
 const MAX_ATTRIBUTION_LENGTH = 10;
@@ -55,6 +54,16 @@ const useAttribution = () => {
 		const keywordParam = searchParams.get(QUERY_PARAM.KEYWORD);
 
 		const currentHost = getNakedDomain(host);
+
+		// Set ttoclid as a standalone cookie before the blacklist guard
+		// so deep-links to /book/ still capture TikTok attribution.
+		if (ttoclid) {
+			Cookies.set({}, COOKIE.TIKTOK_CLICK_ID, ttoclid, {
+				path: '/',
+				domain: currentHost,
+			});
+		}
+
 		/**
 		 * PS: is likely direct traffic, not guaranteed.
 		 * no-follow config and/or privacy centric browsers.
@@ -76,9 +85,6 @@ const useAttribution = () => {
 			}),
 			...(wbraid && {
 				[QUERY_PARAM.APPLE_WBRAID]: wbraid,
-			}),
-			...(ttoclid && {
-				[QUERY_PARAM.TTOCLID]: ttoclid,
 			}),
 			...(campaignId && {
 				[QUERY_PARAM.CAMPAIGN_ID]: campaignId,

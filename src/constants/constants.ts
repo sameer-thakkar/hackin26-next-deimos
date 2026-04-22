@@ -425,6 +425,7 @@ export const COOKIE = {
 	LIVE_INVENTORY: 'live-inventory',
 	CONSENT_POLICY_STATE: 'consent-state',
 	HEADOUT_ATTRIBUTION_TRACKER: 'h-attr',
+	TIKTOK_CLICK_ID: 'ttoclid',
 	TTD_TGIDS: 'ttd-tgids',
 	PARTNER_TRACE_ID: 'partner-trace-id',
 	USER_PREFERENCES: 'user-preferences',
