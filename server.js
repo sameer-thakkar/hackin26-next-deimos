@@ -16,6 +16,22 @@ require('dd-trace').init({
 	// Report hostname for better host identification
 	reportHostname: true,
 });
+
+const http = require('http');
+const https = require('https');
+const CacheableLookup = require('cacheable-lookup');
+
+// Cache DNS for 5 minutes. K8s internal service ClusterIPs are stable for the
+// lifetime of the service, so overriding the default 5s CoreDNS TTL is safe.
+// errorTtl:5 prevents retry storms when CoreDNS is slow/flaky.
+const dnsCache = new CacheableLookup({
+	maxTtl: 300,
+	errorTtl: 5,
+});
+
+dnsCache.install(http.globalAgent);
+dnsCache.install(https.globalAgent);
+
 const express = require('express');
 const next = require('next');
 // @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message

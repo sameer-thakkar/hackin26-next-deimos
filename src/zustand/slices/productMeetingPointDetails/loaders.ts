@@ -12,13 +12,12 @@ export const productMeetingPointDetailsStoreLoaders: TStateCreator<
 		productId: string,
 		language = DEFAULT_LANG,
 	) => {
+		const { ssrApiBaseUrl, addProductMeetingPointDetails } = get();
 		const { result } = await fetchProductMeetingPointDetailsById(
 			productId,
-			{
-				language,
-			},
+			{ language },
+			ssrApiBaseUrl || undefined,
 		);
-		const { addProductMeetingPointDetails } = get();
 		addProductMeetingPointDetails(productId, result);
 	},
 });

@@ -298,7 +298,15 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 					state: store.getState(),
 				})}/api/v2/tour-group/basic-info/get/id/${id}`,
 			);
+			const basicInfoJsonSpan = tracer?.startSpan(
+				'basic_info_response_json',
+				{
+					childOf: parentSpan,
+				},
+			);
 			const json = await response.json();
+			basicInfoJsonSpan?.finish();
+
 			const { city, allTags, url: sanitizedUrl, secondaryCities } = json;
 
 			isSecondaryCity =
@@ -307,7 +315,11 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 				secondaryCities.includes(cityParam);
 
 			const cityCode = isSecondaryCity ? cityParam : city.code;
+			const changeCitySpan = tracer?.startSpan('change_city_dispatch', {
+				childOf: parentSpan,
+			});
 			store.dispatch(changeCity({ cityCode, context: ctx }));
+			changeCitySpan?.finish();
 
 			const isOneTimeEvent = allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
 
@@ -386,9 +398,14 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			),
 			store.dispatch(fetchPinnedReviewsByTgid({ tgId: id, lang })),
 		]);
+		const postFetchProcessingSpan = tracer?.startSpan(
+			'post_fetch_processing',
+			{ childOf: parentSpan },
+		);
 		const product = getProduct(store.getState(), id);
 
 		if (!product) {
+			postFetchProcessingSpan?.finish();
 			return renderError(res, 404, 'Product not found');
 		}
 		const country = getCountryFromCurrentCity(store.getState());
@@ -404,6 +421,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
 
 			if (normalizedCurrentPath !== normalizedCorrectUrl) {
+				postFetchProcessingSpan?.finish();
 				return redirectTo(
 					res,
 					`${correctLangUrl}${location.search}`,
@@ -469,6 +487,8 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		if (isServer()) {
 			store.dispatch(resetSlots({ productId: id }));
 		}
+
+		postFetchProcessingSpan?.finish();
 
 		return {
 			id,

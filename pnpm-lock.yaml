@@ -56,6 +56,9 @@ importers:
       '@turf/turf':
         specifier: ^7.2.0
         version: 7.3.4
+      cacheable-lookup:
+        specifier: '6'
+        version: 6.1.0
       card-validator:
         specifier: ^8.1.1
         version: 8.1.1
@@ -5328,6 +5331,10 @@ packages:
   cache-base@1.0.1:
     resolution: {integrity: sha512-AKcdTnFSWATd5/GCPRxr2ChwIJ85CeyrEyjRHlKxQ56d4XJMGym0uAiKn0xbLOGOl3+yRpOTi484dVCEc5AUzQ==, tarball: https://registry.npmjs.org/cache-base/-/cache-base-1.0.1.tgz}
     engines: {node: '>=0.10.0'}
+
+  cacheable-lookup@6.1.0:
+    resolution: {integrity: sha512-KJ/Dmo1lDDhmW2XDPMo+9oiy/CeqosPguPCrgcVzKyZrL6pM1gU2GmPY/xo6OQPTUaA/c0kwHuywB4E6nmT9ww==, tarball: https://registry.npmjs.org/cacheable-lookup/-/cacheable-lookup-6.1.0.tgz}
+    engines: {node: '>=10.6.0'}
 
   cachedir@2.3.0:
     resolution: {integrity: sha512-A+Fezp4zxnit6FanDmv9EqXNAi3vt9DWp51/71UEhXukb7QUuvtv9344h91dyAxuTLoSYJFU299qzR3tzwPAhw==, tarball: https://registry.npmjs.org/cachedir/-/cachedir-2.3.0.tgz}
@@ -19808,6 +19815,8 @@ snapshots:
       to-object-path: 0.3.0
       union-value: 1.0.1
       unset-value: 1.0.0
+
+  cacheable-lookup@6.1.0: {}
 
   cachedir@2.3.0: {}
 

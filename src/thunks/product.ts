@@ -4,6 +4,7 @@ import { notify } from 'Components/common/notify';
 
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
+import { isServer } from 'Utils/envUtils';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
@@ -182,6 +183,11 @@ export const fetchProduct =
 
 		return Promise.all([fetchProductPromise, fetchVariantsPromise])
 			.then(([productJson, variantsJson]) => {
+				// eslint-disable-next-line @typescript-eslint/no-var-requires
+				const tracer = isServer() ? require('dd-trace') : null;
+				const span = tracer?.startSpan('receive_product_dispatch', {
+					childOf: tracer?.scope()?.active(),
+				});
 				if (isTranslationRequest) {
 					dispatch(
 						receiveTranslatedProductContent({
@@ -199,6 +205,7 @@ export const fetchProduct =
 						}),
 					);
 				}
+				span?.finish();
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));

@@ -1,6 +1,6 @@
 import { strings } from 'Constants/strings';
 
-import { isOnDemandEnv } from './envUtils';
+import { isOnDemandEnv, isServer } from './envUtils';
 
 const REQUEST_TIMED_OUT = strings.REQUEST_TIMEOUT_TRY_AGAIN;
 
@@ -30,6 +30,7 @@ const resolveResponse = (response: any) => {
 		return Promise.resolve(response);
 	}
 	if (
+		isServer() ||
 		response.url.includes(process.env.NEXT_PUBLIC_HEADOUT_ROOT_DOMAIN) ||
 		response.url.includes('book.') ||
 		isOnDemandEnv()

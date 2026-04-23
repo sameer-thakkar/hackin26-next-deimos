@@ -101,6 +101,7 @@ import {
 } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
+	getApiCDNBaseUrlV2,
 	getCurrencyFromUrl,
 	getLanguageFromUrl,
 	getLocationObjectFromRouter,
@@ -1106,6 +1107,9 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		: null;
 
 	try {
+		const preSetupSpan = parentSpan
+			? tracer?.startSpan('pre_fetch_setup', { childOf: parentSpan })
+			: null;
 		const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
 		const isUABot = req
 			? req.headers['x-bot'] === 'true'
@@ -1127,11 +1131,24 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		const { host } = req ? req.headers : window.location;
 		const zStore = createZStore();
 
+		// Mirror the resolved SSR API base URL into Zustand so Zustand actions
+		// (e.g. fetchProductMeetingPointDetailsById) can use the correct URL
+		// without importing the Redux store. setCurrentRequestPath has already
+		// been dispatched above so store.getState() returns the correct path here.
+		if (isServer) {
+			zStore
+				.getState()
+				.setSsrApiBaseUrl(
+					getApiCDNBaseUrlV2({ state: store.getState() }) ?? '',
+				);
+		}
+
 		if (cookieHSID) {
 			store.dispatch(setSandboxID({ hsid: cookieHSID }));
 		}
 
 		if (query?.amp) {
+			preSetupSpan?.finish();
 			return redirectTo(res, location.asPath.replace('?amp=1', ''), 301);
 		}
 
@@ -1217,6 +1234,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				'',
 			)}${queryParam}`;
 
+			preSetupSpan?.finish();
 			return redirectTo(res, updatedPath);
 		} else if (paramLang) {
 			if (
@@ -1236,6 +1254,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 					originalLang !== paramLang &&
 					ACTIVE_LANGUAGE_CODES.includes(paramLang)
 				) {
+					preSetupSpan?.finish();
 					return redirectTo(
 						res,
 						location.asPath.replace(
@@ -1249,6 +1268,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 					paramLang === 'en' &&
 					!location.pathname.includes('/voucher')
 				) {
+					preSetupSpan?.finish();
 					return redirectTo(
 						res,
 						`${location.asPath.replace(`/${paramLang}/`, '/')}`,
@@ -1259,6 +1279,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 					location.pathname.includes('/voucher') &&
 					!SEO_INDEXABLE_LANGUAGE_CODES.includes(paramLang)
 				) {
+					preSetupSpan?.finish();
 					return redirectTo(
 						res,
 						`${location.asPath.replace(`/${paramLang}/`, '/en/')}`,
@@ -1275,6 +1296,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 						context: ctx,
 					}),
 				);
+				preSetupSpan?.finish();
 				return redirectTo(
 					res,
 					`/${cookieLang}${location.asPath.replace(
@@ -1290,6 +1312,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 						assignLocalizationLabels(),
 					]);
 
+					preSetupSpan?.finish();
 					return {
 						...renderError(res, 404, 'Invalid language code'),
 						localizedStrings,
@@ -1308,6 +1331,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 					context: ctx,
 				}),
 			);
+			preSetupSpan?.finish();
 			return redirectTo(res, `/${cookieLang}${location.asPath}`);
 		}
 
@@ -1321,16 +1345,20 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				)
 			) {
 				if (host.startsWith('book.')) {
+					preSetupSpan?.finish();
 					return redirectTo(
 						res,
 						`https://${host.replace('book.', 'www.')}`,
 					);
 				}
 				if (host.startsWith('barcelonapass.')) {
+					preSetupSpan?.finish();
 					return redirectTo(res, BARCELONA_PASS_URL);
 				}
 			}
 		}
+
+		preSetupSpan?.finish();
 
 		if (isServer) {
 			const cookieInitSpan = parentSpan
@@ -1398,6 +1426,11 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			]);
 			parallelFetchesSpan?.finish();
 
+			const postParallelSetupSpan = parentSpan
+				? tracer.startSpan('post_parallel_setup', {
+						childOf: parentSpan,
+				  })
+				: null;
 			const languages = getLanguages(store.getState());
 			const hasExplicitLangInUrl =
 				!!paramLang && !isRewriteFallbackLang && !isAffiliateTraffic;
@@ -1431,6 +1464,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 						paramLang,
 						QUERY_PARAM.LANGUAGE_CODE,
 					);
+					postParallelSetupSpan?.finish();
 					return redirectTo(res, finalRedirect);
 				}
 			}
@@ -1481,6 +1515,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 					channel: cookieChannel,
 				}),
 			);
+			postParallelSetupSpan?.finish();
 		}
 
 		const promiseList = [];
@@ -1613,7 +1648,9 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			: null;
 		const zStoreState = Object.fromEntries(
 			Object.entries(zStore.getState()).filter(
-				([_, v]) => typeof v !== 'function',
+				// Exclude functions (Zustand actions) and ssrApiBaseUrl — the internal
+				// cluster URL must not be serialized into __NEXT_DATA__ and sent to clients.
+				([k, v]) => typeof v !== 'function' && k !== 'ssrApiBaseUrl',
 			),
 		);
 		zStoreFilterSpan?.finish();

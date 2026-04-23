@@ -45,6 +45,33 @@ export const getSEOLanguageLabel = (lang: string) => {
 export const getApiString = (str: string) =>
 	(str || '').toUpperCase().replace(/-/g, '_');
 
+// Experimental allowlist: five product pages routed through the internal
+// cluster URL for SSR perf measurement. Remove this set (and the
+// isInternalUrlAllowed branch in getApiCDNBaseUrlV2) once the experiment
+// concludes. Any slug rename silently disables the optimisation.
+const INTERNAL_URL_ALLOWED_PATHS = new Set([
+	'/summit-one-vanderbilt/the-ultimate-observation-decks-in-nyc-e-28953',
+	'/national-tile-museum-tickets/national-tile-museum-tickets-with-optional-audio-guide-or-lisbon-city-card-e-19864',
+	'/athens-acropolis-tickets/entry-tickets-to-athens-acropo-and-parthenon-with-audio-guide-e-12045',
+	'/things-to-do-city-barcelona',
+	'/borghese-gallery-tickets/borghese-gallery-entrance-tickets-e-3878',
+]);
+
+const isInternalUrlAllowed = (path: string): boolean => {
+	const normalized = path.replace(/\/$/, '');
+	// Strip language prefix to match against base paths. Handles bare 2-letter
+	// codes (/en/, /fr/) as well as 2-letter-Script / 2-letter-Region forms
+	// used elsewhere in the app (/zh-Hans/, /zh-Hant/, /pt-BR/).
+	const withoutLang = normalized.replace(
+		/^\/[a-z]{2}(?:-[A-Za-z]{2,4})?(?=\/)/,
+		'',
+	);
+	return (
+		INTERNAL_URL_ALLOWED_PATHS.has(normalized) ||
+		INTERNAL_URL_ALLOWED_PATHS.has(withoutLang)
+	);
+};
+
 /**
  * Returns internal host for server-side calls, else the public endpoint
  * Uses environment variables API_HOST_INTERNAL,
@@ -70,24 +97,6 @@ export const getApiCDNBaseUrl = ({ state: _state = {} }) => {
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 };
 
-const INTERNAL_URL_ALLOWED_PATHS = new Set([
-	'/summit-one-vanderbilt/the-ultimate-observation-decks-in-nyc-e-28953',
-	'/national-tile-museum-tickets/national-tile-museum-tickets-with-optional-audio-guide-or-lisbon-city-card-e-19864',
-	'/athens-acropolis-tickets/entry-tickets-to-athens-acropo-and-parthenon-with-audio-guide-e-12045',
-	'/things-to-do-city-barcelona',
-	'/borghese-gallery-tickets/borghese-gallery-entrance-tickets-e-3878',
-]);
-
-const isInternalUrlAllowed = (path: string): boolean => {
-	const normalized = path.replace(/\/$/, '');
-	// Strip language prefix (e.g., /en/...) to match against base paths
-	const withoutLang = normalized.replace(/^\/[a-z]{2}(?=\/)/, '');
-	return (
-		INTERNAL_URL_ALLOWED_PATHS.has(normalized) ||
-		INTERNAL_URL_ALLOWED_PATHS.has(withoutLang)
-	);
-};
-
 export const getApiCDNBaseUrlV2 = ({ state = {} }: { state?: any }) => {
 	// In Jest test environment, always use client-side behavior for API mocking
 	const isJest = typeof process !== 'undefined' && process.env.JEST_WORKER_ID;
@@ -98,7 +107,10 @@ export const getApiCDNBaseUrlV2 = ({ state = {} }: { state?: any }) => {
 			isInternalUrlAllowed(currentPath) &&
 			(isProductionEnvironment() || isTestingEnvironment())
 		) {
-			return process.env.API_BASE_URL_INTERNAL;
+			return (
+				process.env.API_BASE_URL_INTERNAL ||
+				process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS
+			);
 		}
 		return process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS;
 	}

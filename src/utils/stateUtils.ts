@@ -1128,15 +1128,15 @@ export const getFetchPoiInfoBaseApiUrl = (
 ) => {
 	let baseUrl;
 	if (poiId) {
-		baseUrl = `${getApiCDNBaseUrlV2(state)}/api/v1/pois/${poiId}`;
+		baseUrl = `${getApiCDNBaseUrlV2({ state })}/api/v1/pois/${poiId}`;
 	} else if (tourgroupId) {
-		baseUrl = `${getApiCDNBaseUrlV2(
+		baseUrl = `${getApiCDNBaseUrlV2({
 			state,
-		)}/api/v6/tour-groups/${tourgroupId}/pois`;
+		})}/api/v6/tour-groups/${tourgroupId}/pois`;
 	} else if (collectionId) {
-		baseUrl = `${getApiCDNBaseUrlV2(
+		baseUrl = `${getApiCDNBaseUrlV2({
 			state,
-		)}/api/v1/collection/${collectionId}/pois`;
+		})}/api/v1/collection/${collectionId}/pois`;
 	}
 
 	return addQueryParamsToUrl(baseUrl, {

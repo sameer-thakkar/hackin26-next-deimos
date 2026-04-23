@@ -23,6 +23,7 @@ import { poiSlice } from './slices/poi';
 import { productSlice } from './slices/product';
 import { productListSlice } from './slices/productList';
 import { productMeetingPointDetailsSlice } from './slices/productMeetingPointDetails';
+import { requestContextSlice } from './slices/requestContext';
 import { reviewListSlice } from './slices/reviewList';
 import { reviewsSlice } from './slices/reviews';
 import { starredCategoriesAndSubCategoriesSlice } from './slices/starredCategoriesAndSubCategories';
@@ -55,6 +56,7 @@ const slices = [
 	nearByCitiesSlice,
 	poiSlice,
 	productMeetingPointDetailsSlice,
+	requestContextSlice,
 ];
 
 export const createZStore = (

@@ -19,6 +19,7 @@ import type { TPoiSlice } from './slices/poi';
 import type { TProductSlice } from './slices/product';
 import type { TProductListSlice } from './slices/productList';
 import type { TProductMeetingPointDetailsSlice } from './slices/productMeetingPointDetails';
+import type { TRequestContextSlice } from './slices/requestContext';
 import type { TReviewListSlice } from './slices/reviewList';
 import type { TReviewsSlice } from './slices/reviews';
 import type { TStarredCategoriesAndSubCategoriesSlice } from './slices/starredCategoriesAndSubCategories';
@@ -48,7 +49,8 @@ export type TStoreState = TProductSlice &
 	TCitiesSlice &
 	TNearByCitiesSlice &
 	TPoiSlice &
-	TProductMeetingPointDetailsSlice;
+	TProductMeetingPointDetailsSlice &
+	TRequestContextSlice;
 
 export type TStateCreator<T> = StateCreator<
 	TStoreState,

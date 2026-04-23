@@ -1,5 +1,6 @@
 import { notify } from 'Components/common/notify';
 
+import { isServer } from 'Utils/envUtils';
 import {
 	getApiCurrencyParameter,
 	getBaseRequestOptions,
@@ -31,7 +32,13 @@ export const fetchSlots =
 			return fetch(url, options)
 				.then(response => response.json())
 				.then(slotsJson => {
+					// eslint-disable-next-line @typescript-eslint/no-var-requires
+					const tracer = isServer() ? require('dd-trace') : null;
+					const span = tracer?.startSpan('receive_slots_dispatch', {
+						childOf: tracer?.scope()?.active(),
+					});
 					dispatch(receiveSlots(productId, slotsJson));
+					span?.finish();
 				})
 				.catch(err => {
 					notify.showNetworkError(err);
