@@ -1213,7 +1213,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			DESCRIPTION:
 				'Wij hebben ons best gedaan. Hier zijn {0} topervaringen geselecteerd uit honderden.',
 			RATINGS_LABEL:
-				'Meer dan {0} reizigers van over de hele wereld vonden dit leuk',
+				'{0} bezoekers van over de hele wereld raden dit aan',
 			RATINGS_DESCRIPTION: 'Lees onze recente beoordelingen',
 			OVERVIEW_LABEL: 'Overzicht',
 			OVERVIEW_DESCRIPTION: 'Alles wat je moet weten over {0}',

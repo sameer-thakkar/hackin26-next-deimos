@@ -984,7 +984,7 @@ export const JA = {
 			OUT_OF: '#{1} のうち{0}{2}',
 			DESCRIPTION:
 				'数百の体験談の中から、最高の{0} 体験談だけを見つけ、簡単に選ぶことができます。',
-			RATINGS_LABEL: '{0}+ 旅行者はこれが大好き',
+			RATINGS_LABEL: '世界中の{0}人以上の旅行者に支持されています',
 			RATINGS_DESCRIPTION: '彼らのコメントを見る',
 			OVERVIEW_LABEL: 'ビジターガイド',
 			OVERVIEW_DESCRIPTION: '必見のハイライト主要情報',

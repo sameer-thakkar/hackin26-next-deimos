@@ -1,10 +1,14 @@
 import type { TBannerBadgeConfig } from '@headout/espeon/components/Masthead';
 import { EBannerBadgeType } from '@headout/espeon/components/Masthead';
-import { getLocalizedBannerRatingsCount } from '@headout/espeon/utils/number';
+import {
+	getLocalizedBannerRatingsCount,
+	getLocalizedCount,
+} from '@headout/espeon/utils/number';
 
 import { strings } from 'Constants/strings';
 
 import {
+	COMPACT_FORMAT_LANGS,
 	MIN_AVERAGE_RATING_FOR_BADGE,
 	MIN_RATINGS_COUNT_FOR_BADGE,
 	TOP_RANKING_COUNT,
@@ -32,7 +36,9 @@ export const getBannerBadges = ({
 }: TGetBannerBadgesParams): TBannerBadgeConfig[] => {
 	const badges = [];
 	const formattedRatingCount = ratingsInfo
-		? getLocalizedBannerRatingsCount(ratingsInfo.ratingsCount, lang)
+		? COMPACT_FORMAT_LANGS.includes(lang)
+			? getLocalizedBannerRatingsCount(ratingsInfo.ratingsCount, lang)
+			: getLocalizedCount(ratingsInfo.ratingsCount, lang)
 		: '';
 	const ratingsText = strings.formatString(
 		strings.COLLECTIONS_PAGE.HEADER.RATINGS_LABEL,

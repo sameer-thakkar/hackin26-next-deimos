@@ -992,7 +992,7 @@ export const KO = {
 			TOP_RANKING: '인기 즐길 거리 {0}',
 			DESCRIPTION:
 				'수백 개의 체험 중에서 최고의 {0} 체험만을 엄선하여 쉽게 선택할 수 있도록 노력했습니다.',
-			RATINGS_LABEL: '{0}+ 여행자들이 좋아하는 기능',
+			RATINGS_LABEL: '전 세계 {0}+ 여행객이 선택했어요',
 			RATINGS_DESCRIPTION: '고객 의견 보기',
 			OVERVIEW_LABEL: '방문자 가이드',
 			OVERVIEW_DESCRIPTION: '꼭 봐야 할 하이라이트 & 주요 정보',

@@ -1237,9 +1237,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			TOP_RANKING: 'Top things to do in {0}',
 			DESCRIPTION:
 				'We’ve done the hard work - Find only the best {0} experiences from hundreds of them so you can choose easily.',
-			RATINGS_LABEL: '{0}+ travellers from around the world love this',
+			RATINGS_LABEL: '{0} travellers from around the world love this',
 			RATINGS_DESCRIPTION: 'See what they have to say',
 			OVERVIEW_LABEL: "Visitor's guide",
+			AUTHORISED_LABEL:
+				'Headout is an authorized and trusted partner of this venue',
 			OVERVIEW_DESCRIPTION: 'Must-see highlights & key info',
 		},
 	},

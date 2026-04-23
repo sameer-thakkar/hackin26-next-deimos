@@ -961,7 +961,7 @@ export const ZH_HANS = {
 			OUT_OF: '#{0} out of{1} in{2}',
 			DESCRIPTION:
 				'我们已经完成了艰巨的工作--从数百个{0} 体验中找出最佳体验，让您轻松选择。',
-			RATINGS_LABEL: '{0}+ 旅客喜欢这个',
+			RATINGS_LABEL: '已获得来自全球的 {0}+ 旅客好评',
 			RATINGS_DESCRIPTION: '看看他们怎么说',
 			OVERVIEW_LABEL: '游客指南',
 			OVERVIEW_DESCRIPTION: '必看亮点& 关键信息',
