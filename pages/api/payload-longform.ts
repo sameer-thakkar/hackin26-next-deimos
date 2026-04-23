@@ -15,7 +15,6 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 
 import { setApiCacheHeaders } from 'Utils/cacheHeaders';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
-import fetch from 'Utils/fetchWrapper';
 import { getPayloadLangCode } from 'Utils/localizationUtils';
 
 import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
@@ -62,7 +61,10 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 			params.toString() ? `?${params.toString()}` : ''
 		}`;
 
-		const response = await fetch(endpoint, { headers });
+		const response = await fetch(endpoint, {
+			headers,
+			signal: AbortSignal.timeout(10_000),
+		});
 
 		if (!response.ok) {
 			const { status, statusText } = response;
@@ -107,11 +109,9 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
 		});
 
 		const statusCode = error.status || 500;
-		// Always no-cache for unexpected errors; error.status is untyped and
-		// could be a transient 4xx (e.g. 429) we don't want the CDN to pin.
-		setApiCacheHeaders(res, { isDraft, statusCode: 500 });
+		setApiCacheHeaders(res, { isDraft, statusCode });
 		res.status(statusCode).json({
-			error: error || 'Internal server error',
+			error: error.message || 'Internal server error',
 		});
 	}
 };

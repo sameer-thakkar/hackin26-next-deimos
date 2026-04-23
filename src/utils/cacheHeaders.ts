@@ -29,6 +29,13 @@ export const API_CACHE_TTL = {
 
 const NO_CACHE = 'private, no-cache, no-store, must-revalidate';
 
+/**
+ * Transient 4xx codes that must never be CDN-cached. A brief timeout or
+ * rate-limit from upstream would otherwise pin a 4-hour error at the edge
+ * and starve recovery traffic from reaching origin.
+ */
+const TRANSIENT_STATUS_CODES = new Set([408, 429]);
+
 type ApiCacheInput = {
 	/** Draft / preview requests must never be CDN-cached */
 	isDraft: boolean;
@@ -39,7 +46,11 @@ export const setApiCacheHeaders = (
 	res: NextApiResponse,
 	{ isDraft, statusCode }: ApiCacheInput,
 ) => {
-	if (isDraft || statusCode >= 500) {
+	if (
+		isDraft ||
+		statusCode >= 500 ||
+		TRANSIENT_STATUS_CODES.has(statusCode)
+	) {
 		res.setHeader('Cache-Control', NO_CACHE);
 		return;
 	}
