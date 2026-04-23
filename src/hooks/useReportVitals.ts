@@ -1,4 +1,5 @@
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 
 import { useReportVitals } from '@headout/espeon/hooks/useReportVitals';
 import {
@@ -8,6 +9,7 @@ import {
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { getHost, getProduct } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
@@ -16,7 +18,12 @@ const useReportVitalsWithOmniscient = () => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const platform = isDesktop ? 'desktop' : 'mobile';
 	const pageType = currentPage || 'unknown';
-	const mbType = 'headout';
+	const { query } = useRouter();
+	const product = useSelector((state: any) => getProduct(state, query?.id));
+	const pageSubType = 'unknown';
+	const service = 'next-deimos';
+	const host = useSelector(getHost);
+	const domain = host || 'unknown';
 	const omniscientUrl = process.env.NEXT_PUBLIC_OMNISCIENT_URL;
 
 	useReportVitals({
@@ -31,7 +38,9 @@ const useReportVitalsWithOmniscient = () => {
 					event: ANALYTICS_EVENTS.WEB_VITALS_CAPTURED,
 					browser: detectBrowser(),
 					platform,
-					mbType,
+					pageSubType,
+					service,
+					domain,
 					pageType: pageType.toLowerCase(),
 					...metrics,
 				});
