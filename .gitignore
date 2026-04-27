@@ -66,15 +66,103 @@ styled-system-studio
 templates/
 memory/
 scripts/
-.claude/
 specs/
 .kiro/
 
 .mcp.json
 # HeadoutAgentsConfig - managed by headout/HeadoutAgentsConfig
-.claude/
+# ho agent configs: .claude
+.claude/**
+!.claude/*/
+!.claude/*/*-ho
+!.claude/*/*-ho/**
+!.claude/*/*-ho.md
+!.claude/*/*-ho.mdc
+!.claude/hooks/*-ho.sh
+!.claude/hooks/dist/
+!.claude/hooks/dist/*-ho.mjs
+!.claude/settings.json
+!.claude/scripts/status.sh
+!.claude/skills/skill-rules.json
+!.claude/CLAUDE.md
+!.claude/AGENTS.md
 .claude.backup.*
-.cursor/
+# ho agent configs end: .claude
+# ho agent configs: .cursor
+.cursor/**
+!.cursor/*/
+!.cursor/*/*-ho
+!.cursor/*/*-ho/**
+!.cursor/*/*-ho.md
+!.cursor/*/*-ho.mdc
+!.cursor/hooks/*-ho.sh
+!.cursor/hooks/dist/
+!.cursor/hooks/dist/*-ho.mjs
+!.cursor/hooks.json
+!.cursor/mcp.json
+!.cursor/skills/skill-rules.json
+!.cursor/CLAUDE.md
+!.cursor/AGENTS.md
+!.cursor/worktrees.json
 .cursor.backup.*
-.agents-manifest.json
-.agents-version
+# ho agent configs end: .cursor
+# ho agent configs: .windsurf
+.windsurf/**
+!.windsurf/*/
+!.windsurf/*/*-ho
+!.windsurf/*/*-ho/**
+!.windsurf/*/*-ho.md
+!.windsurf/*/*-ho.mdc
+!.windsurf/skill-rules.json
+.windsurf.backup.*
+# ho agent configs end: .windsurf
+# ho agent configs: .codex
+.codex/**
+!.codex/*/
+!.codex/*/*-ho
+!.codex/*/*-ho/**
+!.codex/*/*-ho.md
+!.codex/*/*-ho.mdc
+!.codex/skills/skill-rules.json
+!.codex/config.toml
+.codex.backup.*
+# ho agent configs end: .codex
+# ho agent configs: .opencode
+.opencode/**
+!.opencode/*/
+!.opencode/*/*-ho
+!.opencode/*/*-ho/**
+!.opencode/*/*-ho.md
+!.opencode/*/*-ho.mdc
+!.opencode/skill-rules.json
+!.opencode/opencode.json
+.opencode.backup.*
+# ho agent configs end: .opencode
+# ho agent configs: .factory
+.factory/**
+!.factory/*/
+!.factory/*/*-ho
+!.factory/*/*-ho/**
+!.factory/*/*-ho.md
+!.factory/*/*-ho.mdc
+!.factory/hooks/*-ho.sh
+!.factory/hooks/dist/
+!.factory/hooks/dist/*-ho.mjs
+!.factory/skills/skill-rules.json
+!.factory/mcp.json
+.factory.backup.*
+# ho agent configs end: .factory
+# ho agent configs: .agent
+.agent/**
+!.agent/*/
+!.agent/*/*-ho
+!.agent/*/*-ho/**
+!.agent/*/*-ho.md
+!.agent/*/*-ho.mdc
+!.agent/skills/skill-rules.json
+.agent.backup.*
+# ho agent configs end: .agent
+# ho agent configs footer: manifests
+!.agents-manifest.json
+!.agents-version
+.github.backup.*
