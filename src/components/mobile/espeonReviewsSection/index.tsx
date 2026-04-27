@@ -4,6 +4,7 @@ import type { TReviewsSectionLabels } from '@headout/espeon/components/ReviewsSe
 import { VerticalReviewsSection } from '@headout/espeon/components/ReviewsSection';
 import { EReviewSortType } from '@headout/espeon/types';
 
+import type { TDisplayConfig } from 'Components/desktop/reviewSection/components/EspeonContent/types';
 import { useEspeonReviews } from 'Components/desktop/reviewSection/components/EspeonContent/useEspeonReviews';
 import { getLabels } from 'Components/desktop/reviewSection/components/EspeonContent/utils';
 
@@ -31,13 +32,13 @@ const EspeonMobileReviewSection: React.FC<IEspeonMobileReviewSectionProps> = ({
 	shouldAutoFetchOnOpen = false,
 }) => {
 	const { id, reviewsDetails } = product || {};
-	const { displayConfig } = reviewsDetails || {};
 	const {
 		exposeRatings = true,
 		exposeLoadMore = true,
 		exposeFiltering = true,
 		exposeSorting = true,
-	} = displayConfig || {};
+		exposeCountryBanner = false,
+	}: TDisplayConfig = reviewsDetails?.displayConfig ?? {};
 
 	const {
 		reviewsFetcher,
@@ -64,6 +65,7 @@ const EspeonMobileReviewSection: React.FC<IEspeonMobileReviewSectionProps> = ({
 		exposeLoadMore,
 		exposeFiltering,
 		exposeSorting,
+		exposeCountryBanner,
 		initialReviewRatingFilter,
 		initialReviewSortType,
 		initialMediaFilter,

@@ -7,7 +7,7 @@ import { getRatingFilterLabel, getSortTypeLabel } from 'Utils/reviewUtils';
 
 import { strings } from 'Constants/strings';
 
-import type { TReviewContentProps } from './types';
+import type { TDisplayConfig, TReviewContentProps } from './types';
 import { useEspeonReviews } from './useEspeonReviews';
 import { getLabels } from './utils';
 
@@ -30,13 +30,13 @@ const EspeonContent: React.FC<TReviewContentProps> = ({
 	shouldAutoFetchOnOpen,
 }) => {
 	const { reviewsDetails } = product || {};
-	const { displayConfig } = reviewsDetails || {};
 	const {
 		exposeRatings = true,
 		exposeLoadMore = true,
 		exposeFiltering = true,
 		exposeSorting = true,
-	} = displayConfig ?? {};
+		exposeCountryBanner = false,
+	}: TDisplayConfig = reviewsDetails?.displayConfig ?? {};
 
 	const {
 		reviewsFetcher,
@@ -63,6 +63,7 @@ const EspeonContent: React.FC<TReviewContentProps> = ({
 		exposeLoadMore,
 		exposeFiltering,
 		exposeSorting,
+		exposeCountryBanner,
 		initialReviewRatingFilter,
 		initialReviewSortType,
 		initialMediaFilter,

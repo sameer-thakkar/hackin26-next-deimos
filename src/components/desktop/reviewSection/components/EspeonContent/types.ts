@@ -7,6 +7,14 @@ import type { TReviewCountries } from 'Components/common/aggregatedCountries/int
 
 import type { TReviewMediasResponse } from 'ReduxTypes/review';
 
+export type TDisplayConfig = {
+	exposeRatings?: boolean;
+	exposeSorting?: boolean;
+	exposeFiltering?: boolean;
+	exposeLoadMore?: boolean;
+	exposeCountryBanner?: boolean;
+};
+
 export type TReviewContentProps = {
 	collapsed: boolean;
 	id: string;
@@ -44,6 +52,7 @@ export interface IUseEspeonReviewsProps {
 	exposeLoadMore?: boolean;
 	exposeFiltering?: boolean;
 	exposeSorting?: boolean;
+	exposeCountryBanner?: boolean;
 
 	// Initial values
 	initialReviewRatingFilter?: EReviewRatingFilter | null;

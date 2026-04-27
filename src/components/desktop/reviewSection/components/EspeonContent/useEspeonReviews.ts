@@ -26,6 +26,7 @@ export const useEspeonReviews = ({
 	exposeLoadMore = true,
 	exposeFiltering = true,
 	exposeSorting = true,
+	exposeCountryBanner,
 	initialReviewRatingFilter = null,
 	initialReviewSortType = EReviewSortType.MostRelevant,
 	initialMediaFilter = false,
@@ -142,8 +143,9 @@ export const useEspeonReviews = ({
 
 	// Create aggregated countries data
 	const aggregatedCountries = useMemo(
-		() => createAggregatedCountries({ reviewCountries }),
-		[reviewCountries],
+		() =>
+			createAggregatedCountries({ reviewCountries, exposeCountryBanner }),
+		[reviewCountries, exposeCountryBanner],
 	);
 
 	// Create guest snapshots data

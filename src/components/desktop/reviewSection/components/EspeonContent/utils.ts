@@ -238,15 +238,13 @@ export const createRatingsDisplay = ({
 
 export const createAggregatedCountries = ({
 	reviewCountries,
+	exposeCountryBanner,
 }: {
 	reviewCountries?: any;
+	exposeCountryBanner?: boolean;
 }): TVerticalReviewsSectionProps['aggregatedCountries'] => {
-	if (
-		reviewCountries?.countries?.length &&
-		reviewCountries.countries.length <= 5
-	) {
-		return null;
-	}
+	if (!exposeCountryBanner) return null;
+	if (!reviewCountries?.countries?.length) return null;
 
 	return {
 		reviewCountries: {

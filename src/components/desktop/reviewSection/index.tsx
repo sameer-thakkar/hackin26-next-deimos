@@ -8,7 +8,10 @@ import { EReviewSortType } from '@headout/espeon/types';
 import Conditional from 'Components/common/conditional';
 import RatingBar from 'Components/common/ratingBar';
 import type { TProps as TTravelerMediaProps } from 'Components/common/travelerMediaTiles/interface';
-import type { TReviewContentProps } from 'Components/desktop/reviewSection/components/EspeonContent/types';
+import type {
+	TDisplayConfig,
+	TReviewContentProps,
+} from 'Components/desktop/reviewSection/components/EspeonContent/types';
 
 import { getRatingFilterLabel, getSortTypeLabel } from 'Utils/reviewUtils';
 import { getTravelerMedia } from 'Utils/stateUtils';
@@ -54,7 +57,7 @@ const ReviewSection = ({
 		exposeLoadMore = true,
 		exposeFiltering = true,
 		exposeSorting = true,
-	} = displayConfig ?? {};
+	}: TDisplayConfig = displayConfig ?? {};
 
 	const [modalOpen, setModalOpen] = useState(false);
 	const [shouldAutoFetch, setShouldAutoFetch] = useState(false);
