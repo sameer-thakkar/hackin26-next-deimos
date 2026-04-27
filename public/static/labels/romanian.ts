@@ -56,6 +56,8 @@ export const RO = {
 		BOOKED_THIS: '{0} au rezervat',
 	},
 	CBB_CHECK_AVAIL: 'Verificați disponibilitatea',
+	CBB_CHECK_AVAIL_EXP_A: 'Verificare disponibilitate',
+	CBB_CHECK_AVAIL_EXP_B: 'Verificați disponibilitatea',
 	CBB_BOOK_NOW: 'Rezervați acum',
 	PPSC_CONTACT_TITLE: 'Aveți întrebări?',
 	PPSC_CONTACT_DESC:

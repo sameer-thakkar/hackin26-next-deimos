@@ -320,6 +320,7 @@ const footerMailIconStylesOverride = css({
 const footerBottomLinksStyles = css({
 	display: 'flex',
 	gap: 'space.8',
+	flexWrap: 'wrap',
 
 	'@media (max-width: 768px)': {
 		width: 'min(100%, 21rem)',

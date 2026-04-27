@@ -109,6 +109,8 @@ export const ES = {
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: 'Ver disponibilidad',
+	CBB_CHECK_AVAIL_EXP_A: 'Ver fechas disponibles',
+	CBB_CHECK_AVAIL_EXP_B: 'Ver disponibilidad',
 	CBB_CTA: 'Comprar',
 
 	// suppoertcard.jsx, PPSC , pp-> Product page

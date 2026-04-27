@@ -7,6 +7,9 @@ import styled from 'styled-components';
 
 import { Button } from '@headout/eevee';
 
+import { buildExpClickTrackingProps } from 'Components/common/contentBookButton/helper';
+import { useCtaExperiment } from 'Components/common/contentBookButton/useCtaExperiment';
+
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
@@ -26,6 +29,7 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getProduct,
+	isBot as selectIsBot,
 } from 'Utils/stateUtils';
 
 import {
@@ -41,6 +45,7 @@ const BookNowButtonContainer = styled.div`
 `;
 
 type ContentBookButtonProps = {
+	isBot?: boolean;
 	product?: any;
 	booking: any;
 	inventoryData?: any;
@@ -60,6 +65,7 @@ const ContentBookButton = ({
 	inventoryData,
 	isButtonLoading,
 	setIsButtonLoading,
+	isBot = false,
 }: ContentBookButtonProps) => {
 	const [isButtonWaitingForInventory, setIsButtonWaitingForInventory] =
 		useState(!!inventoryData);
@@ -83,23 +89,50 @@ const ContentBookButton = ({
 		}
 	}, [isButtonWaitingForInventory, inventoryData]);
 
-	if (!booking) return null;
-
 	const { id, listingPrice } = product;
-	const { selectedDate, selectedVariantId } = booking;
 	const { sortedInventoryDates } = inventoryData ?? {};
 
 	let isProductAvailable = Boolean(listingPrice);
 	if (sortedInventoryDates) {
 		isProductAvailable =
-			Boolean(listingPrice) && sortedInventoryDates?.length;
+			Boolean(listingPrice) && Boolean(sortedInventoryDates?.length);
 	}
 
 	const isMultiVariantComboProduct = checkIfMultiVariantComboProduct(product);
 	const isOpenDated = isTourGroupOpenDated(product);
+	const hasComboVariantsForCta = hasComboVariants(product);
+	const selectedVariantId = booking?.selectedVariantId;
+
+	const {
+		normalizedLang,
+		isCtaExperimentPending,
+		isExperimentCopy,
+		primaryLabel,
+		ctaCopyBucket,
+	} = useCtaExperiment({
+		lang,
+		isBot,
+		isOpenDated,
+		hasComboVariants: hasComboVariantsForCta,
+		isProductAvailable,
+		isMultiVariantCombo: isMultiVariantComboProduct,
+		selectedVariantId,
+	});
+
+	if (!booking) return null;
+
+	const { selectedDate } = booking;
 
 	const isPrivateAirportTransferFlow =
 		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
+
+	const getCtaCopyClickTrackingProps = () =>
+		buildExpClickTrackingProps({
+			normalizedLang,
+			ctaCopyBucket,
+			isExperimentCopy,
+			primaryLabel,
+		});
 
 	const onClick = () => {
 		let flowType;
@@ -122,6 +155,7 @@ const ContentBookButton = ({
 				'Experience Date': selectedDate,
 				...getExperiencePageEventCommonProperties(product),
 				...(isOpenDated && { 'Flow Type': flowType }),
+				...getCtaCopyClickTrackingProps(),
 			});
 		if (
 			isMultiVariantComboProduct &&
@@ -132,21 +166,6 @@ const ContentBookButton = ({
 		} else {
 			setIsButtonLoading(true);
 			goToNextStage();
-		}
-	};
-
-	const getCTAText = () => {
-		switch (true) {
-			case isOpenDated && !hasComboVariants(product):
-				return strings.CBB_BOOK_NOW;
-			case !isProductAvailable:
-				return strings.CMN_UNAVAILABLE;
-			case isMultiVariantComboProduct && !selectedVariantId:
-				return strings.CBB_CHECK_AVAIL;
-			default:
-				return isMultiVariantComboProduct
-					? strings.NEXT
-					: strings.CBB_CHECK_AVAIL;
 		}
 	};
 
@@ -218,11 +237,12 @@ const ContentBookButton = ({
 	const isLoading = isButtonLoading || isButtonWaitingForInventory;
 	const isDisabled =
 		!isProductAvailable || isButtonLoading || isButtonWaitingForInventory;
-	const buttonState = isLoading
-		? 'loading'
-		: isDisabled
-		? 'disabled'
-		: 'default';
+	const buttonState =
+		isCtaExperimentPending || isLoading
+			? 'loading'
+			: isDisabled
+			? 'disabled'
+			: 'default';
 
 	return (
 		<BookNowButtonContainer>
@@ -230,8 +250,9 @@ const ContentBookButton = ({
 				as='button'
 				size='medium'
 				btnType='primary'
+				width='100%'
 				variant='primary'
-				primaryText={getCTAText()}
+				primaryText={primaryLabel}
 				data-qa-marker='tour-CTA-button'
 				onClick={isProductAvailable ? onClick : noop}
 				state={buttonState}
@@ -242,12 +263,14 @@ const ContentBookButton = ({
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { id, lang } = ownProps.router.query;
+
 	return {
 		product: getProduct(state, id),
 		booking: getBooking(state, id),
 		inventoryData: getCalendarInventories(state, id),
 		location: ownProps.router,
 		lang,
+		isBot: selectIsBot(state),
 	};
 };
 

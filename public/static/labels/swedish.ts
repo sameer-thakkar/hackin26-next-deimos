@@ -56,6 +56,8 @@ export const SV = {
 		YOUR_PICK: 'Ditt val',
 	},
 	CBB_CHECK_AVAIL: 'Kontrollera tillgänglighet',
+	CBB_CHECK_AVAIL_EXP_A: 'Se tillgänglighet',
+	CBB_CHECK_AVAIL_EXP_B: 'Kontrollera tillgänglighet',
 	CBB_BOOK_NOW: 'Boka nu',
 	PPSC_CONTACT_TITLE: 'Har du några frågor?',
 	PPSC_CONTACT_DESC: 'Du är välkommen att kontakta vår support dygnet runt',

@@ -83,6 +83,8 @@ export const DE = {
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: 'Verfügbarkeit prüfen',
+	CBB_CHECK_AVAIL_EXP_A: 'Erlebnis planen',
+	CBB_CHECK_AVAIL_EXP_B: 'Tickets auswählen',
 
 	// suppoertcard.jsx, PPSC , pp-> Product page
 	PPSC_CONTACT_TITLE: 'Haben Sie Fragen?',
