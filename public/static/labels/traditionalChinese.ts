@@ -754,5 +754,133 @@ export const ZH_HANT = {
 		WITH: 'with',
 		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
 	},
+	REVIEWS_SECTION: {
+		HEADING: 'What our guests say',
+		HEADING_BOOSTER_TEXT: 'Loved by 35 million+',
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: 'Couple',
+			SOLO: 'Solo',
+			FAMILY: 'Family',
+			GROUP: 'Group',
+		},
+	},
 	FEATURED_BANNER_TITLE: 'Featured experiences',
+	GUARANTEE_PAGE: {
+		HERO: {
+			PRIMARY_HEADING: 'The Headout',
+			SCROLL_TO_VIEW: 'SCROLL TO VIEW',
+			PROMO_TITLE: 'Protects every booking you make',
+			PROMO_DESCRIPTION:
+				'We go to the furthest extent to make sure your experience is nothing short of great. You deserve that, always.',
+		},
+		CARDS: [
+			{
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'ticket',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					"You'll always receive valid tickets for exactly what you've booked and in time for your visit. If we ever fail to deliver the right tickets, we'll fix it promptly and well before your visit.",
+					"If we don't get it right, you'll get a full refund immediately.",
+				],
+			},
+			{
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'experience',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					'Your experience will happen as described. If an attraction is closed or our local partner cancels, you will be immediately rebooked to a comparable or a better experience.',
+					"If you aren't happy with it, you'll get a refund immediately.",
+				],
+			},
+			{
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'assistance',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					"You're never on your own. We're available 24/7 in multiple languages over email, call, or chat, and aim to resolve all queries within 48 hours.",
+					"If we anticipate a delay due to on-ground partner dependencies, we'll always share a clear update within 24 hours of you contacting us.",
+				],
+			},
+		],
+		FAQ: {
+			TITLE: 'Frequently asked questions',
+			ITEMS: [
+				{
+					ID: 'promise-include',
+					QUESTION:
+						'Are all bookings covered by the Headout Promise?',
+					SECTIONS: [
+						{
+							DESCRIPTION:
+								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There\u2019s nothing extra to buy or opt into.',
+							LinkText:
+								'Please refer to the Terms of Use for more details',
+						},
+					],
+					DEFAULT_EXPANDED: true,
+				},
+				{
+					ID: 'protected-against',
+					QUESTION: "What's guaranteed under the Headout Promise?",
+					SECTIONS: [
+						{
+							TITLE: 'Ticket guarantee',
+							DESCRIPTION:
+								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn\u2019t cover wrong options selected by you or venue system failures.',
+						},
+						{
+							TITLE: 'Experience guarantee',
+							DESCRIPTION:
+								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn\u2019t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+						},
+						{
+							TITLE: 'Assistance guarantee',
+							DESCRIPTION:
+								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+						},
+					],
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'not-covered',
+					QUESTION: 'What happens if the guarantees are not met?',
+					ANSWER: 'If the Ticket or Experience Guarantee isn\u2019t met, we\u2019ll first try to fix the issue. If we\u2019re unable to do so, we\u2019ll refund you. Throughout the process, we\u2019ll keep you clearly and proactively informed as part of our 24/7 Assistance Guarantee.',
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'claim-benefits',
+					QUESTION:
+						'How do I claim the benefits under the Headout Promise?',
+					ANSWER: 'Just contact Headout\u2019s 24/7 support, share your booking details and we\u2019ll take it from there.',
+					DEFAULT_EXPANDED: false,
+				},
+			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				'順暢而難忘的體驗\n\n搭乘電梯參加艾菲爾鐵塔導覽絕對物超所值。預約入場為我們節省了大量時間，從頭到尾整體安排非常完善。我們的導遊知識豐富、引人入勝，分享了許多有趣的事實和故事，讓整個體驗更加愉快。\n\n搭乘電梯輕鬆舒適，從二樓，尤其是從頂層欣賞到的景色令人嘆為觀止。有了入場保障，所有壓力都消除了，我們可以完全沉浸在那一刻。\n\n我強烈推薦這個導覽給任何到訪巴黎、希望享受順暢體驗和令人難忘城市美景的人。這絕對是整趟旅行的精彩亮點！',
+			REVIEW_2:
+				'透過Headout應用程式預訂我們在杜拜野生動物園公園的週末遊覽輕鬆順暢，毫無麻煩。應用程式易於操作，票務情況一目瞭然，即時確認讓規劃過程毫無壓力。即使在繁忙的週末，憑數位門票入場也十分順利。遊覽本身令人愉快且組織有序，公園維護得精美，野生動物園體驗令人難忘。整體而言，Headout讓整次出遊都非常便捷。',
+			REVIEW_3:
+				'從頭到尾都令人叫絕的夜晚：工作人員親切友善，入場組織有序且快捷。場地美麗而充滿歷史底蘊。演出準時開始，台上全是那種能在倫敦舞台上看到的充滿活力的專業演員。Hamilton從頭到尾都扣人心弦，結尾既精彩又感人，無價之寶。向演員和幕後團隊致敬：棒極了！',
+			REVIEW_4:
+				'老少皆宜的絕妙體驗\n有很多藝術展覽可以參觀，尤其是氣球、球體和水藝術展覽\n我犯了個錯誤，到達時已超過了日期，門票已過期！不過，Alfarsi先生非常熱心，立刻幫我們解決了問題並安排了新票',
+			REVIEW_5:
+				'哈利法塔是我們杜拜假期中絕對的亮點。Headout的價格極具競爭力。我們透過Headout預訂了含Cafe Treat的哈利法塔門票、未來博物館、杜拜水族館、杜拜框架以及全球村門票。\n\n現場購票或透過其他應用程式購票價格高太多了。我認為Headout與第三方供應商的合作關係非常緊密，而其他應用程式還在追趕中。\n\n我們的體驗絕對精彩。我、妻子和孩子在杜拜玩得非常盡興。每當要規劃參觀某個著名景點時，總能感受到Headout默默提供的貼心支持。整體而言，這是一次非常值得的旅行。\n\n快速提示：線上購票不僅省錢，還能省去在每個景點門口排長隊的寶貴時間。',
+			REVIEW_6:
+				'Redouan帶領的一次堪稱典範的導覽！這是了解麥地那的絕佳方式。導覽詳盡而引人入勝，節奏恰到好處，讓人能充分吸收；每個景點都有充足的時間。導遊完全靈活地滿足我們的需求，知識豐富，並提供了寶貴的建議，幫助我們充分利用摩洛哥之行的剩餘時間。強烈推薦。',
+			REVIEW_7:
+				'簡直太棒了！我們的導遊Hazly太出色了，怎麼感謝他都不夠！他耐心地向我們展示和解釋一切。當其他船匆匆而過時，我們總是留在後面，欣賞令人嘆為觀止的風景和沿途遇到的美麗動物。Hazly向我們詳細介紹了動物和紅樹林的一切，對每個人都無比耐心和體貼。他肯定知道最完美的角度——他為我們拍的照片美得令人難以置信！有Hazly作為我們的導遊，真的太感激了；我們感覺他遠遠超出了職責所在，遠勝當天遇到的其他任何導遊。導覽本身無可挑剔，帶你參觀所有值得一看的地方，在每個地方都有充足的時間，毫不匆忙。我們真的非常非常非常建議大家選擇這家公司，如果可以，一定要指名Hazly！相信我，你不會後悔的！',
+			REVIEW_8:
+				'透過Headout預訂Kennedy Space Center門票，成為我們整個佛羅里達之旅最精彩的亮點之一。從第一步開始，體驗就無縫順暢——即時確認、清晰指引，參觀當天入場完全無壓力。Kennedy Space Center本身令人嘆為觀止，深深觸動人心。站在真實的火箭旁，近距離見到傳奇太空梭Atlantis，並搭乘巴士遊覽歷史性發射場，讓我們彷彿置身於太空歷史之中。這對全家人來說是一次無比振奮人心、感人至深且富有教育意義的體驗，對我們的孩子而言更是純粹的魔法。Headout以頂級服務呈現了世界級的景點。這真是一生一次的體驗，值得每一分錢，也是我們永遠銘記的回憶。強烈推薦。',
+			REVIEW_9:
+				'透過Headout預訂既快速又簡單。我在富國島期間已經使用了兩次，分別去了Sunset Town的SunWorld Aquatopia/纜車/Kiss Bridge以及VinWonders主題樂園。價格最優惠，即時確認，還有可掃描的二維碼，入場輕鬆便捷。',
+			REVIEW_10:
+				'我們對奇琴伊察非常滿意。我搞錯了日期，但貴公司的工作人員幫助了我，更改了導覽日期。他們溝通得非常順暢。導遊也非常出色。我給一切評分優秀。',
+		},
+	},
 };

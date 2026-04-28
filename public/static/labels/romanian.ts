@@ -1537,10 +1537,20 @@ export const RO = {
 		TRUST_VB_TAG: 'Rezervare verificată',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:
 			'Această recenzie a fost trimisă de un vizitator către partenerul local care organizează această experiență și a fost distribuită pe Headout.',
-		HEADING: 'De la clienți fericiți',
+		HEADING: 'Ce spun oaspeții noștri',
 		HEADING_BOOSTER_TEXT: 'Iubit de peste 35 de milioane',
 		SEE_MORE_BUTTON_TEXT: 'Vizualizați toate cele {0} recenzii',
 		REVIEW_CARD_MODAL_TITLE: 'Review',
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: 'Cuplu',
+			SOLO: 'Solo',
+			FAMILY: 'Familie',
+			GROUP: 'Grup',
+		},
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, cum vă doriți',
@@ -2272,25 +2282,38 @@ export const RO = {
 	GUARANTEE_PAGE: {
 		HERO: {
 			PRIMARY_HEADING: 'Headout',
-			SECONDARY_HEADING: 'protejează fiecare rezervare pe care o faceți.',
-			DESCRIPTION:
+			PROMO_TITLE: 'protejează fiecare rezervare pe care o faceți.',
+			PROMO_DESCRIPTION:
 				'Facem tot ce ne stă în putință pentru a ne asigura că experiența dvs. este extraordinară. Meritați asta, întotdeauna.',
+			SCROLL_TO_VIEW: 'DERULAȚI ÎN JOS',
 		},
 		CARDS: [
 			{
-				TITLE: 'Garanție 100% a biletelor',
-				DETAILS:
-					'Veți primi întotdeauna bilete valabile pentru exact ceea ce ați rezervat și la timp pentru vizita dvs. Dacă nu reușim vreodată să livrăm biletele potrivite, vom remedia problema prompt și cu mult timp înainte de vizita dvs. Dacă nu o facem cum trebuie, veți primi imediat o rambursare completă.',
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'biletelor',
+				TITLE_SUFFIX: ' garanție',
+				POINTS: [
+					'Veți primi întotdeauna bilete valabile pentru exact ceea ce ați rezervat și la timp pentru vizita dvs. Dacă nu reușim vreodată să livrăm biletele potrivite, vom remedia problema prompt și cu mult timp înainte de vizita dvs.',
+					'Dacă nu o facem cum trebuie, veți primi imediat o rambursare completă.',
+				],
 			},
 			{
-				TITLE: 'Experiență 100% garantată',
-				DETAILS:
-					'Experiența dvs. se va desfășura conform descrierii. În cazul în care o atracție este închisă sau partenerul nostru local anulează, veți fi redirecționat imediat către o experiență comparabilă sau mai bună. Dacă nu sunteți mulțumiți, veți primi imediat o rambursare.',
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'experiență',
+				TITLE_SUFFIX: ' garantată',
+				POINTS: [
+					'Experiența dvs. se va desfășura conform descrierii. În cazul în care o atracție este închisă sau partenerul nostru local anulează, veți fi redirecționat imediat către o experiență comparabilă sau mai bună.',
+					'Dacă nu sunteți mulțumiți, veți primi imediat o rambursare.',
+				],
 			},
 			{
-				TITLE: 'Garanție de asistență de 100%',
-				DETAILS:
-					'Nu sunteți niciodată pe cont propriu. Suntem disponibili 24/7 în mai multe limbi prin e-mail, apel sau chat și ne propunem să rezolvăm toate întrebările în termen de 48 de ore. În cazul în care anticipăm o întârziere din cauza dependenței de partenerii de pe teren, vom transmite întotdeauna o actualizare clară în termen de 24 de ore de la data la care ne contactați.',
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'asistență',
+				TITLE_SUFFIX: ' garanție',
+				POINTS: [
+					'Nu sunteți niciodată pe cont propriu. Suntem disponibili 24/7 în mai multe limbi prin e-mail, apel sau chat și ne propunem să rezolvăm toate întrebările în termen de 48 de ore.',
+					'În cazul în care anticipăm o întârziere din cauza dependenței de partenerii de pe teren, vom transmite întotdeauna o actualizare clară în termen de 24 de ore de la data la care ne contactați.',
+				],
 			},
 		],
 		FAQ: {
@@ -2347,6 +2370,28 @@ export const RO = {
 					DEFAULT_EXPANDED: false,
 				},
 			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				'O experiență fără cusur și de neuitat\n\nTurul ghidat al Turnului Eiffel cu liftul a meritat absolut. Intrarea rezervată ne-a economisit mult timp, iar totul a fost foarte bine organizat de la început până la sfârșit. Ghidul nostru era bine informat și captivant, împărtășind fapte și povești interesante care au făcut experiența și mai plăcută.\n\nUrcarea cu liftul a fost ușoară și confortabilă, iar priveliștile de la etajul doi și mai ales de la vârf au fost uimitoare. Accesul garantat a eliminat tot stresul, astfel că ne-am putut bucura pe deplin de moment.\n\nRecomand cu căldură acest tur oricui vizitează Parisul și dorește o experiență fără bătăi de cap și priveliști memorabile ale orașului. Fără îndoială, un punct culminant al călătoriei!',
+			REVIEW_2:
+				'Rezervarea vizitei noastre de weekend la Dubai Safari Park prin aplicația Headout a fost simplă și fără probleme. Aplicația era ușor de navigat, disponibilitatea biletelor era clară, iar confirmarea instantanee a făcut planificarea fără stres. Intrarea cu bilete digitale a decurs perfect, chiar și într-un weekend aglomerat. Vizita în sine a fost plăcută și bine organizată, cu un parc îngrijit frumos și o experiență safari memorabilă. În general, Headout a făcut întreaga ieșire foarte convenabilă.',
+			REVIEW_3:
+				'O seară de excepție de la bun început: o intrare bine organizată și rapidă cu personal amabil și de ajutor. Un loc frumos, cu istorie. Un spectacol care a început la timp și a prezentat toți profesioniștii plini de energie pe care te aștepți să îi vezi pe o scenă londoneză. Hamilton captivează de la început până la sfârșit, iar finalul minunat și emoționant nu a avut preț. Bravo distribuției și echipei: ura, ura, ura!',
+			REVIEW_4:
+				'Experiență uimitoare atât pentru copii, cât și pentru adulți\nMulte expoziții de artă de văzut, în special baloanele, sfera și expoziția de artă cu apă\nAm făcut o greșeală și am ajuns la o dată ulterioară, biletele expiraseră! Totuși, dl Alfarsi a fost extrem de de ajutor și a reușit să rezolve problema și să ne procure bilete noi imediat',
+			REVIEW_5:
+				'Burj Khalifa a fost un punct culminant absolut al vacanței noastre în Dubai. Tarifele Headout erau extrem de competitive. Am rezervat Burj Khalifa cu Cafe Treat, Museum of the Future, Dubai Aquarium, Dubai Frame și bilete Global Village, toate prin Headout.\n\nBiletele la fața locului sau din alte aplicații erau mult prea scumpe. Cred că parteneriatele Headout cu furnizori terți sunt foarte puternice, în timp ce alte aplicații sunt încă în urmă.\n\nExperiența noastră a fost absolut uimitoare. Eu, soția și copilul ne-am bucurat mult în Dubai. De fiecare dată când trebuia să planificăm o vizită la un loc important, sprijinul discret al Headout se simțea mereu. În general, a fost o călătorie bine cheltuită.\n\nSfat rapid: cumpărați biletele online pentru a economisi bani și timp prețios petrecut la cozi lungi în fața fiecărui obiectiv.',
+			REVIEW_6:
+				'Un tur exemplar cu Redouan! A fost o modalitate fantastică de a cunoaște Medina. Turul a fost detaliat și fascinant, dar într-un ritm perfect pentru a absorbi totul; a fost mult timp la fiecare atracție. Complet flexibil și atent la nevoile noastre, foarte bine informat și a dat sfaturi valoroase pentru a scoate tot ce e mai bun din restul călătoriei noastre în Maroc. Recomandat cu căldură.',
+			REVIEW_7:
+				'Incredibil de bun! Ghidul nostru de tur Hazly a fost fantastic, nu îi putem mulțumi îndeajuns pentru tot! A luat timp să ne arate și să ne explice totul. În timp ce alte bărci treceau în grabă pe lângă tot, noi rămâneam mereu în urmă bucurându-ne de priveliștile uimitoare și de toate animalele frumoase pe care le-am întâlnit. Hazly ne-a explicat totul despre animale și mangrove și a fost incredibil de răbdător și atent cu toată lumea. Cu siguranță știe unghiul perfect — fotografiile făcute de el arată incredibil! Pur și simplu nu ne putem exprima suficientă recunoștință pentru a-l fi avut pe Hazly ca ghid; simțim că a depășit cu mult așteptările și a eclipsat orice alt ghid pe care l-am întâlnit în acea zi. Turul în sine este pur și simplu perfect, deoarece vizitezi tot ce există de văzut și petreci mai mult decât suficient timp în fiecare loc fără grabă. Chiar, chiar, chiar sfătuim pe toată lumea să aleagă această companie și, dacă este posibil, să ceară Hazly! Credeți-mă, nu veți regreta!',
+			REVIEW_8:
+				'Rezervarea biletelor la Kennedy Space Center prin Headout s-a dovedit a fi unul dintre cele mai memorabile momente ale întregii noastre călătorii în Florida. Chiar de la primul pas, experiența a fost perfectă — confirmare instantanee, instrucțiuni clare și intrare complet fără stres în ziua vizitei. Kennedy Space Center în sine este absolut spectaculos și profund emoționant. Să stai lângă rachete reale, să vezi de aproape legendarul navetă spațială Atlantis și să faci turul cu autobuzul prin siturile istorice de lansare ne-a făcut să ne simțim parte din istoria spațiului. A fost o experiență incredibil de inspiratoare, emoționantă și educativă pentru întreaga noastră familie și magie pură pentru copilul nostru. Headout a oferit o atracție de clasă mondială cu un serviciu de top. Cu adevărat o experiență unică în viață, care merită fiecare ban, și ceva de care ne vom aminti pentru totdeauna. Recomandat cu căldură.',
+			REVIEW_9:
+				'Rezervarea cu Headout este rapidă și ușoară. L-am folosit de două ori până acum în timp ce eram pe Insula Phu Quoc pentru a merge la SunWorld Aquatopia/Telecabina/Kiss Bridge în Sunset Town și parcul tematic VinWonders. Cele mai bune prețuri și confirmare instantanee cu coduri QR scanabile pentru a facilita intrarea.',
+			REVIEW_10:
+				'Suntem foarte mulțumiți de Chichén Itzá. Confundasem data, dar personalul companiei dumneavoastră m-a ajutat și a schimbat data turului. Au comunicat foarte plăcut. Ghidul a fost de asemenea foarte bun. Evaluez totul ca excelent.',
 		},
 	},
 	PROCESSING_YOUR_PAYMENT: 'Plăți în curs',

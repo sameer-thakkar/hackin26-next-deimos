@@ -119,6 +119,7 @@ const StyledMobileHeader = styled.header<{
 	$isTravelGuidePage?: boolean;
 	$isCollectionPage?: boolean;
 	$showOutline?: boolean;
+	$hideHeader?: boolean;
 }>`
 	&.mobile-header {
 		position: sticky;
@@ -140,8 +141,11 @@ const StyledMobileHeader = styled.header<{
 		outline-width: ${({ $isAtTop, $transparentBg }) =>
 			$isAtTop || $transparentBg ? '0' : '1px'};
 		outline-style: solid;
+		opacity: ${({ $hideHeader }) => ($hideHeader ? 0 : 1)};
+		pointer-events: ${({ $hideHeader }) => ($hideHeader ? 'none' : 'auto')};
 		transition: background 0.2s ease-out, outline-width 0.2s ease-out,
-			outline-color 0.2s ease-out, box-shadow 0.2s ease-out;
+			outline-color 0.2s ease-out, box-shadow 0.2s ease-out,
+			opacity 300ms cubic-bezier(0.7, 0, 0.3, 1);
 		/* Optimize rendering performance */
 		will-change: background, outline-width;
 		box-shadow: ${({ $transparentBg }) =>
@@ -367,6 +371,7 @@ type HeaderElementsProps = {
 	setActiveModal: (activeModal: string | null) => void;
 	className?: string;
 	isAtTop?: boolean;
+	hideHeader?: boolean;
 	changeCurrency: (args: Parameters<typeof changeCurrency>[0]) => void;
 };
 
@@ -620,6 +625,7 @@ class HeaderElements extends React.Component<
 			className = '',
 			location,
 			isAtTop,
+			hideHeader,
 		} = this.props;
 		const { activeModal, host } = this.props;
 		const isTheatrelandHost = isTheatreland({ host });
@@ -668,6 +674,7 @@ class HeaderElements extends React.Component<
 				$isTravelGuidePage={travelGuidePage}
 				$isAtTop={isAtTop}
 				$showOutline={showOutline}
+				$hideHeader={hideHeader}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
 			>

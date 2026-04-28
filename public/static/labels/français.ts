@@ -1883,10 +1883,20 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		TRUST_VB_TAG: 'Réservation vérifiée',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:
 			'Cet avis a été soumis par un·e participant·e au partenaire qui gère cette expérience, puis partagé avec Headout.',
-		HEADING: "Ce qu'en disent nos visiteurs",
+		HEADING: 'Les avis de nos voyageurs',
 		HEADING_BOOSTER_TEXT: 'Aimé par +35 M de gens',
 		SEE_MORE_BUTTON_TEXT: 'Afficher les {0} avis',
 		REVIEW_CARD_MODAL_TITLE: 'Avis',
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: 'Couple',
+			SOLO: 'Solo',
+			FAMILY: 'Famille',
+			GROUP: 'Groupe',
+		},
 	},
 
 	PERSONA_AFFINITY: {
@@ -4095,25 +4105,38 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	GUARANTEE_PAGE: {
 		HERO: {
 			PRIMARY_HEADING: 'Headout',
-			SECONDARY_HEADING: 'la protection de vos réservations',
-			DESCRIPTION:
+			PROMO_TITLE: 'la protection de vos réservations',
+			PROMO_DESCRIPTION:
 				"Nous faisons le maximum pour que votre expérience soit inoubliable. C'est normal, vous le méritez.",
+			SCROLL_TO_VIEW: 'DÉFILER POUR VOIR',
 		},
 		CARDS: [
 			{
-				TITLE: 'Billets garantis à 100 %',
-				DETAILS:
-					"Nous vous enverrons toujours des billets valides correspondant exactement à votre réservation et à temps pour votre visite. Si jamais nous ne parvenons pas à vous envoyer les bons billets, nous corrigerons le tir rapidement et bien avant votre visite. Si le problème n'est pas résolu, vous serez immédiatement remboursé·e.",
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'billets',
+				TITLE_SUFFIX: ' garantis',
+				POINTS: [
+					'Nous vous enverrons toujours des billets valides correspondant exactement à votre réservation et à temps pour votre visite. Si jamais nous ne parvenons pas à vous envoyer les bons billets, nous corrigerons le tir rapidement et bien avant votre visite.',
+					"Si le problème n'est pas résolu, vous serez immédiatement remboursé·e.",
+				],
 			},
 			{
-				TITLE: 'Expérience garantie à 100 %',
-				DETAILS:
-					"Votre expérience se déroulera comme indiqué. Si une attraction est fermée ou si notre partenaire local annule, vous serez immédiatement redirigé·e vers une expérience similaire ou meilleure. Si vous n'êtes pas satisfait·e, vous serez immédiatement remboursé·e.",
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'expérience',
+				TITLE_SUFFIX: ' garantie',
+				POINTS: [
+					'Votre expérience se déroulera comme indiqué. Si une attraction est fermée ou si notre partenaire local annule, vous serez immédiatement redirigé·e vers une expérience similaire ou meilleure.',
+					"Si vous n'êtes pas satisfait·e, vous serez immédiatement remboursé·e.",
+				],
 			},
 			{
-				TITLE: 'Assistance garantie à 100 %',
-				DETAILS:
-					"Vous n'êtes jamais seul·e. Nous sommes disponibles 24h/24 et 7j/7 en plusieurs langues par e-mail, téléphone ou chat, et nous nous efforçons de répondre à toutes les demandes dans les 48 heures. En cas de retard prévisible dû à des contraintes liées à nos partenaires sur place, nous vous informerons toujours clairement dans les 24 heures après nous avoir contactés.",
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'assistance',
+				TITLE_SUFFIX: ' garantie',
+				POINTS: [
+					"Vous n'êtes jamais seul·e. Nous sommes disponibles 24h/24 et 7j/7 en plusieurs langues par e-mail, téléphone ou chat, et nous nous efforçons de répondre à toutes les demandes dans les 48 heures.",
+					'En cas de retard prévisible dû à des contraintes liées à nos partenaires sur place, nous vous informerons toujours clairement dans les 24 heures après nous avoir contactés.',
+				],
 			},
 		],
 		FAQ: {
@@ -4171,6 +4194,28 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 					DEFAULT_EXPANDED: false,
 				},
 			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				"Une expérience fluide et inoubliable\n\nLa visite guidée de la Tour Eiffel en ascenseur en valait absolument la peine. L'entrée réservée nous a fait gagner beaucoup de temps, et tout était très bien organisé du début à la fin. Notre guide était compétent et captivant, partageant des anecdotes et des faits intéressants qui ont rendu l'expérience encore plus agréable.\n\nMonter en ascenseur était facile et confortable, et les vues depuis le deuxième étage, et surtout depuis le sommet, étaient à couper le souffle. Avoir un accès garanti a éliminé tout stress, ce qui nous a permis de profiter pleinement du moment.\n\nJe recommande vivement cette visite à toute personne se rendant à Paris qui souhaite une expérience sans accroc et des vues mémorables sur la ville. Un moment fort du voyage, sans aucun doute !",
+			REVIEW_2:
+				"Réserver notre visite au Dubai Safari Park le week-end via l'application Headout s'est révélé simple et sans tracas. L'application était facile à utiliser, la disponibilité des billets était claire, et la confirmation instantanée a rendu la planification sans stress. L'entrée avec les billets numériques était parfaite, même un week-end chargé. La visite elle-même était agréable et bien organisée, avec un parc magnifiquement entretenu et une expérience de safari mémorable. Dans l'ensemble, Headout a rendu toute la sortie très pratique.",
+			REVIEW_3:
+				"Une soirée exceptionnelle de bout en bout : une entrée bien organisée et rapide avec un personnel aimable et serviable. Une salle magnifique et historique. Un spectacle qui a commencé à l'heure et mettait en scène tous les professionnels pleins d'énergie que l'on s'attend à voir sur une scène londonienne. Hamilton captive du début à la fin, et la fin magnifique et émouvante était inestimable. Bravo à la distribution et à l'équipe : bravo, bravo, bravo !",
+			REVIEW_4:
+				"Une expérience extraordinaire pour les enfants comme pour les adultes\nDe nombreuses expositions d'art à découvrir, notamment les expositions sur les ballons, la sphère et l'art aquatique\nJ'avais fait une erreur et je suis arrivé à une date ultérieure, les billets étaient expirés ! Cependant, M. Alfarsi a été d'une aide précieuse et a réussi à résoudre le problème et à nous obtenir de nouveaux billets immédiatement",
+			REVIEW_5:
+				"Le Burj Khalifa a été un point fort absolu de nos vacances à Dubaï. Les tarifs Headout étaient très compétitifs. Nous avons réservé le Burj Khalifa avec Cafe Treat, le Museum of the Future, le Dubai Aquarium, le Dubai Frame et les billets pour Global Village, tout cela via Headout.\n\nLes billets sur place ou via d'autres applications étaient bien trop chers. Je pense que les partenariats de Headout avec des fournisseurs tiers sont très solides, tandis que les autres applications sont encore à la traîne.\n\nNotre expérience était absolument incroyable. Nous avons, ma femme, mon enfant et moi-même, beaucoup profité de Dubaï. Chaque fois que nous devions planifier une visite d'un lieu emblématique, Headout nous a guidés discrètement. Dans l'ensemble, ce fut un voyage bien dépensé.\n\nConseil rapide : achetez vos billets en ligne pour économiser gros et vous éviter de longues files d'attente devant chaque site.",
+			REVIEW_6:
+				"Une visite exemplaire avec Redouan ! C'était une façon fantastique de découvrir la Médina. La visite était détaillée et fascinante, mais à un rythme parfait pour tout absorber ; il y avait largement le temps à chaque attraction. Totalement flexible et attentif à nos besoins, très bien informé, et il nous a donné de précieux conseils pour profiter au maximum du reste de notre voyage au Maroc. Vraiment très recommandé.",
+			REVIEW_7:
+				"Tout simplement époustouflant ! Notre guide Hazly était fantastique, on ne peut pas le remercier assez pour tout ! Il a pris le temps de nous montrer et de nous expliquer tout. Tandis que les autres bateaux passaient en vitesse, nous nous attardions toujours pour profiter des vues magnifiques et de tous les beaux animaux que nous croisions. Hazly nous a tout expliqué sur les animaux et la mangrove et était incroyablement patient et attentionné avec tout le monde. Il connaît l'angle parfait, c'est certain — les photos qu'il a prises de nous sont incroyables ! On ne peut vraiment pas assez remercier Hazly d'avoir été notre guide ; on a l'impression qu'il est allé bien au-delà et a surpassé de loin tous les autres guides rencontrés ce jour-là. La visite elle-même est parfaite, car vous voyez tout ce qu'il y a à voir et passez plus que suffisamment de temps à chaque endroit sans aucune précipitation. Nous conseillons vraiment vraiment vraiment à tout le monde de choisir cette entreprise et, si possible, de demander Hazly ! Croyez-moi, vous ne le regretterez pas !",
+			REVIEW_8:
+				"Réserver les billets du Kennedy Space Center via Headout s'est révélé être l'un des moments forts de tout notre voyage en Floride. Dès la première étape, l'expérience était parfaite — confirmation instantanée, instructions claires et entrée totalement sans stress le jour de la visite. Le Kennedy Space Center lui-même est absolument spectaculaire et profondément émouvant. Se tenir à côté de vraies fusées, voir de près la légendaire navette spatiale Atlantis et faire la visite en bus des sites de lancement historiques nous a fait sentir partie intégrante de l'histoire spatiale. Ce fut une expérience incroyablement inspirante, émouvante et éducative pour toute notre famille, et de la pure magie pour notre enfant. Headout a offert une attraction de classe mondiale avec un service de premier ordre. Vraiment une expérience unique dans une vie, qui vaut chaque euro dépensé, et dont nous nous souviendrons pour toujours. Hautement recommandé.",
+			REVIEW_9:
+				"Réserver avec Headout est rapide et facile. Je l'ai utilisé deux fois jusqu'à présent lors de mon séjour sur l'île de Phu Quoc pour aller à SunWorld Aquatopia/Téléphérique/Pont des Baisers à Sunset Town et au parc à thème VinWonders. Meilleurs prix et confirmation instantanée avec des QR codes scannables pour faciliter l'entrée.",
+			REVIEW_10:
+				"Nous sommes très satisfaits de Chichén Itzá. J'avais confondu la date, mais le personnel de votre entreprise m'a aidé et a changé la date de la visite. Ils ont communiqué de manière très agréable. Le guide était également très bon. Je note tout excellent.",
 		},
 	},
 	PROCESSING_YOUR_PAYMENT: 'Paiement en cours',

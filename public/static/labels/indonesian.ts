@@ -1291,4 +1291,130 @@ export const ID = {
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 	DO_MORE_SAVE_MORE: 'Do more, save more',
 	FEATURED_BANNER_TITLE: 'Featured experiences',
+	REVIEWS_SECTION: {
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: 'Couple',
+			SOLO: 'Solo',
+			FAMILY: 'Family',
+			GROUP: 'Group',
+		},
+	},
+	GUARANTEE_PAGE: {
+		HERO: {
+			PRIMARY_HEADING: 'The Headout',
+			SCROLL_TO_VIEW: 'SCROLL TO VIEW',
+			PROMO_TITLE: 'Protects every booking you make',
+			PROMO_DESCRIPTION:
+				'We go to the furthest extent to make sure your experience is nothing short of great. You deserve that, always.',
+		},
+		CARDS: [
+			{
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'ticket',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					"You'll always receive valid tickets for exactly what you've booked and in time for your visit. If we ever fail to deliver the right tickets, we'll fix it promptly and well before your visit.",
+					"If we don't get it right, you'll get a full refund immediately.",
+				],
+			},
+			{
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'experience',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					'Your experience will happen as described. If an attraction is closed or our local partner cancels, you will be immediately rebooked to a comparable or a better experience.',
+					"If you aren't happy with it, you'll get a refund immediately.",
+				],
+			},
+			{
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'assistance',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					"You're never on your own. We're available 24/7 in multiple languages over email, call, or chat, and aim to resolve all queries within 48 hours.",
+					"If we anticipate a delay due to on-ground partner dependencies, we'll always share a clear update within 24 hours of you contacting us.",
+				],
+			},
+		],
+		FAQ: {
+			TITLE: 'Frequently asked questions',
+			ITEMS: [
+				{
+					ID: 'promise-include',
+					QUESTION:
+						'Are all bookings covered by the Headout Promise?',
+					SECTIONS: [
+						{
+							DESCRIPTION:
+								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There’s nothing extra to buy or opt into.',
+							LinkText:
+								'Please refer to the Terms of Use for more details',
+						},
+					],
+					DEFAULT_EXPANDED: true,
+				},
+				{
+					ID: 'protected-against',
+					QUESTION: "What's guaranteed under the Headout Promise?",
+					SECTIONS: [
+						{
+							TITLE: 'Ticket guarantee',
+							DESCRIPTION:
+								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn’t cover wrong options selected by you or venue system failures.',
+						},
+						{
+							TITLE: 'Experience guarantee',
+							DESCRIPTION:
+								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+						},
+						{
+							TITLE: 'Assistance guarantee',
+							DESCRIPTION:
+								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+						},
+					],
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'not-covered',
+					QUESTION: 'What happens if the guarantees are not met?',
+					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Assistance Guarantee.',
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'claim-benefits',
+					QUESTION:
+						'How do I claim the benefits under the Headout Promise?',
+					ANSWER: 'Just contact Headout’s 24/7 support, share your booking details and we’ll take it from there.',
+					DEFAULT_EXPANDED: false,
+				},
+			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				'Pengalaman yang lancar dan tak terlupakan\n\nTour Menara Eiffel dengan Pemandu menggunakan Lift sangat sepadan dengan harganya. Tiket masuk yang sudah dipesan menghemat banyak waktu kami, dan semuanya terorganisir dengan sangat baik dari awal hingga akhir. Pemandu kami berpengetahuan luas dan mengasyikkan, berbagi fakta dan cerita menarik yang membuat pengalaman ini semakin menyenangkan.\n\nNaik lift terasa mudah dan nyaman, dan pemandangan dari lantai dua, terutama dari puncak, sungguh memukau. Dengan akses yang terjamin, semua stres hilang sehingga kami bisa menikmati momen sepenuhnya.\n\nSaya sangat merekomendasikan tur ini kepada siapa saja yang mengunjungi Paris dan ingin mendapatkan pengalaman tanpa hambatan serta pemandangan kota yang tak terlupakan. Ini pasti jadi sorotan utama perjalanan!',
+			REVIEW_2:
+				'Memesan kunjungan akhir pekan ke Dubai Safari Park melalui aplikasi Headout sangat mudah dan bebas masalah. Aplikasinya mudah dinavigasi, ketersediaan tiket jelas, dan konfirmasi instan membuat perencanaan tanpa stres. Masuk dengan tiket digital berjalan lancar, bahkan di akhir pekan yang ramai. Kunjungannya sendiri menyenangkan dan terorganisir dengan baik, dengan taman yang terawat indah dan pengalaman safari yang berkesan. Secara keseluruhan, Headout membuat seluruh perjalanan menjadi sangat nyaman.',
+			REVIEW_3:
+				'Malam yang luar biasa dari awal hingga akhir: masuk yang terorganisir dan cepat dengan staf yang ramah dan membantu. Venue yang indah dan bersejarah. Pertunjukan yang tepat waktu dimulai dengan para profesional penuh energi yang bisa diharapkan di panggung London. Hamilton memikat dari awal hingga akhir, dan ending yang indah dan menyentuh hati sungguh tak ternilai. Selamat kepada seluruh pemeran dan kru: hidup, hidup, hidup!',
+			REVIEW_4:
+				'Pengalaman luar biasa untuk anak-anak maupun orang dewasa\nBanyak pameran seni yang bisa dilihat, terutama pameran balon, bola, dan seni air\nSaya melakukan kesalahan dan tiba pada tanggal yang lebih lambat, tiket sudah kedaluwarsa! Namun, Pak Alfarsi sangat membantu dan berhasil menyelesaikan masalah serta memberikan tiket baru kepada kami dengan segera',
+			REVIEW_5:
+				'Burj Khalifa adalah sorotan mutlak liburan kami di Dubai. Harga Headout sangat kompetitif. Kami memesan Burj Khalifa dengan Cafe Treat, Museum of the Future, Dubai Aquarium, Dubai Frame, dan tiket Global Village semuanya melalui Headout.\n\nTiket di lokasi atau dari aplikasi lain jauh lebih mahal. Saya pikir kemitraan Headout dengan vendor pihak ketiga sangat kuat sementara aplikasi lain masih tertinggal.\n\nPengalaman kami sungguh luar biasa. Saya, istri, dan anak sangat menikmati Dubai. Setiap kali harus merencanakan kunjungan ke tempat terkenal, dukungan tidak langsung dari Headout selalu terasa. Secara keseluruhan, ini adalah perjalanan yang sangat berharga.\n\nTips cepat: beli tiket Anda secara online untuk menghemat banyak uang dan waktu berharga dari antrean panjang di setiap tempat.',
+			REVIEW_6:
+				'Tur teladan bersama Redouan! Ini adalah cara fantastis untuk mengenal Medina. Turnya detail dan menarik namun dengan tempo yang sempurna untuk menyerap semuanya; ada banyak waktu di setiap atraksi. Sepenuhnya fleksibel dan memperhatikan kebutuhan kami, sangat berpengetahuan dan memberikan saran berharga untuk memaksimalkan sisa perjalanan kami ke Maroko. Sangat direkomendasikan.',
+			REVIEW_7:
+				'Luar biasa sekali! Pemandu tur kami Hazly sangat luar biasa, tidak bisa cukup berterima kasih kepadanya atas segalanya! Ia meluangkan waktu untuk menunjukkan dan menjelaskan semuanya kepada kami. Sementara perahu lain bergegas melewati segalanya, kami selalu tinggal di belakang menikmati pemandangan yang menakjubkan dan semua hewan indah yang kami temui. Hazly menjelaskan kepada kami semuanya tentang hewan dan bakau dan sangat sabar serta penuh perhatian kepada semua orang. Ia pasti tahu sudut yang sempurna — foto-foto yang ia ambil untuk kami terlihat luar biasa! Kami sungguh tidak bisa cukup berterima kasih karena memiliki Hazly sebagai pemandu kami; kami merasa ia melampaui ekspektasi dan jauh melampaui pemandu mana pun yang kami temui sepanjang hari. Tur itu sendiri sempurna karena mengunjungi semua yang ada untuk dilihat dan menghabiskan lebih dari cukup waktu di setiap tempat tanpa terburu-buru. Kami benar-benar benar-benar merekomendasikan semua orang untuk memilih perusahaan ini dan jika memungkinkan, minta Hazly! Percaya saya, Anda tidak akan menyesal!',
+			REVIEW_8:
+				'Memesan tiket Kennedy Space Center melalui Headout ternyata menjadi salah satu momen terbaik dari seluruh perjalanan Florida kami. Dari langkah pertama, pengalaman ini berjalan mulus — konfirmasi instan, petunjuk yang jelas dan masuk yang sepenuhnya bebas stres pada hari kunjungan. Kennedy Space Center sendiri sungguh spektakuler dan sangat mengharukan. Berdiri di sebelah roket sungguhan, melihat dari dekat Space Shuttle Atlantis yang legendaris dan mengikuti tur bus melalui situs peluncuran bersejarah membuat kami merasa menjadi bagian dari sejarah luar angkasa. Ini adalah pengalaman yang luar biasa menginspirasi, emosional, dan edukatif bagi seluruh keluarga kami, dan keajaiban murni bagi anak kami. Headout menghadirkan atraksi kelas dunia dengan layanan terbaik. Sungguh pengalaman sekali seumur hidup yang sepadan dengan setiap sen yang dikeluarkan, dan sesuatu yang akan kami kenang selamanya. Sangat direkomendasikan.',
+			REVIEW_9:
+				'Memesan dengan Headout cepat dan mudah. Saya sudah menggunakannya dua kali saat berada di Pulau Phu Quoc untuk pergi ke SunWorld Aquatopia/Cable Car/Kiss Bridge di Sunset Town dan Taman Hiburan VinWonders. Harga terbaik dan konfirmasi instan dengan kode QR yang dapat dipindai untuk memudahkan masuk.',
+			REVIEW_10:
+				'Kami sangat senang dengan Chichén Itzá. Saya salah tanggal, tetapi staf perusahaan Anda membantu saya dan mengubah tanggal tur. Mereka berkomunikasi dengan sangat baik. Pemandunya juga sangat bagus. Saya menilai semuanya sangat baik.',
+		},
+	},
 };

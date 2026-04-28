@@ -140,6 +140,7 @@ const HeaderWrapperStyled = styled.header<{
 	$currentPage?: string;
 	$isAtTop?: boolean;
 	$showOutline?: boolean;
+	$hideHeader?: boolean;
 }>`
 	position: sticky;
 	padding-bottom: 0.1px;
@@ -156,7 +157,10 @@ const HeaderWrapperStyled = styled.header<{
 		$showOutline ? colors.GREY_DS.G6 : 'transparent'};
 	outline-width: ${({ $showOutline }) => ($showOutline ? '1px' : 0)};
 	outline-style: solid;
-	transition: outline-width 0.1s cubic-bezier(0.7, 0, 0.3, 1);
+	opacity: ${({ $hideHeader }) => ($hideHeader ? 0 : 1)};
+	pointer-events: ${({ $hideHeader }) => ($hideHeader ? 'none' : 'auto')};
+	transition: outline-width 0.1s cubic-bezier(0.7, 0, 0.3, 1),
+		opacity 300ms cubic-bezier(0.7, 0, 0.3, 1);
 
 	.header {
 		min-width: 62.5rem;
@@ -629,6 +633,7 @@ type HeaderElementsProps = {
 	isAtTop?: boolean;
 	isBot?: boolean;
 	router: NextRouter;
+	hideHeader?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -1099,6 +1104,7 @@ class HeaderElements extends React.Component<
 			currentPage,
 			transparentBar,
 			isAtTop,
+			hideHeader,
 		} = this.props;
 
 		const currency =
@@ -1141,6 +1147,7 @@ class HeaderElements extends React.Component<
 				$isAtTop={isAtTop}
 				$transparentBg={isTransparentHeader}
 				$showOutline={showOutline}
+				$hideHeader={hideHeader}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
 			>

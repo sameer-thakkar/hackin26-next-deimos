@@ -1521,10 +1521,20 @@ export const TR = {
 		TRUST_VB_TAG: 'Doğrulanmış rezervasyon',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:
 			'Bu yorum, katılımcı tarafından bu deneyimi düzenleyen yerel iş ortağına iletilmiş ve Headout ile paylaşılmıştır.',
-		HEADING: 'Mutlu müşterilerden',
+		HEADING: 'Konuklarımızın görüşleri',
 		HEADING_BOOSTER_TEXT: '35 milyondan fazla kişi tarafından sevildi',
 		SEE_MORE_BUTTON_TEXT: '{0} yorumu görüntüle',
 		REVIEW_CARD_MODAL_TITLE: 'Review',
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: 'Çift',
+			SOLO: 'Solo',
+			FAMILY: 'Aile',
+			GROUP: 'Grup',
+		},
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, sizin yolunuz',
@@ -2259,25 +2269,38 @@ export const TR = {
 	GUARANTEE_PAGE: {
 		HERO: {
 			PRIMARY_HEADING: 'Headout',
-			SECONDARY_HEADING: 'Tüm rezervasyonlarınızı korur',
-			DESCRIPTION:
+			PROMO_TITLE: 'Tüm rezervasyonlarınızı korur',
+			PROMO_DESCRIPTION:
 				'Deneyiminizin mükemmel geçmesi için elimizden gelenin en iyisini yapıyoruz. Siz her zaman buna layıksınız.',
+			SCROLL_TO_VIEW: 'AŞAĞI KAYDIR',
 		},
 		CARDS: [
 			{
-				TITLE: '%100 bilet garantisi',
-				DETAILS:
-					'Rezervasyonunuzla tamamen uyumlu ve geçerli olan biletleri zamanında tarafınıza göndeririz. Size doğru biletleri ulaştıramadığımız istisnai durumlarda, süreci anında çözüp ziyaretinizden önce tüm düzenlemeleri eksiksiz tamamlarız. Hata olursa, tam ücret iadesini hiç bekletmeden gerçekleştiririz.',
+				TITLE_PREFIX: '%100 ',
+				TITLE_HIGHLIGHT: 'bilet',
+				TITLE_SUFFIX: ' garantisi',
+				POINTS: [
+					'Rezervasyonunuzla tamamen uyumlu ve geçerli olan biletleri zamanında tarafınıza göndeririz. Size doğru biletleri ulaştıramadığımız istisnai durumlarda, süreci anında çözüp ziyaretinizden önce tüm düzenlemeleri eksiksiz tamamlarız.',
+					'Hata olursa, tam ücret iadesini hiç bekletmeden gerçekleştiririz.',
+				],
 			},
 			{
-				TITLE: '%100 Memnuniyet Garantisi',
-				DETAILS:
-					'Deneyiminiz, size aktardığımız tüm detaylarla tamamen uyumlu şekilde gerçekleştirilecektir. Bir atraksiyonun kapanması veya yerel iş ortağımızın iptali halinde, rezervasyonunuz derhal eşdeğer ya da daha yüksek standartlı bir deneyime yeniden düzenlenir. Memnun kalmazsanız, ödemeniz anında iade edilir.',
+				TITLE_PREFIX: '%100 ',
+				TITLE_HIGHLIGHT: 'memnuniyet',
+				TITLE_SUFFIX: ' garantisi',
+				POINTS: [
+					'Deneyiminiz, size aktardığımız tüm detaylarla tamamen uyumlu şekilde gerçekleştirilecektir. Bir atraksiyonun kapanması veya yerel iş ortağımızın iptali halinde, rezervasyonunuz derhal eşdeğer ya da daha yüksek standartlı bir deneyime yeniden düzenlenir.',
+					'Memnun kalmazsanız, ödemeniz anında iade edilir.',
+				],
 			},
 			{
-				TITLE: '%100 destek garantisi',
-				DETAILS:
-					'Her zaman yanınızdayız. E-posta, telefon veya canlı sohbet üzerinden çok dilli 7/24 hizmetinizdeyiz; tüm talepleri 48 saat içinde çözmeyi hedefliyoruz. Sahadaki iş ortaklarımıza ilişkin olası bir gecikme öngördüğümüzde, bizimle iletişime geçtikten sonraki 24 saat içinde durumu şeffaf biçimde bildiririz.',
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'destek',
+				TITLE_SUFFIX: ' garantisi',
+				POINTS: [
+					'Her zaman yanınızdayız. E-posta, telefon veya canlı sohbet üzerinden çok dilli 7/24 hizmetinizdeyiz; tüm talepleri 48 saat içinde çözmeyi hedefliyoruz.',
+					'Sahadaki iş ortaklarımıza ilişkin olası bir gecikme öngördüğümüzde, bizimle iletişime geçtikten sonraki 24 saat içinde durumu şeffaf biçimde bildiririz.',
+				],
 			},
 		],
 		FAQ: {
@@ -2334,6 +2357,28 @@ export const TR = {
 					DEFAULT_EXPANDED: false,
 				},
 			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				"Sorunsuz ve Unutulmaz Bir Deneyim\n\nAsansörlü Eyfel Kulesi Rehberli Turu kesinlikle değdi. Rezervasyonlu giriş bize çok zaman kazandırdı ve her şey baştan sona çok iyi organize edilmişti. Rehberimiz bilgiliydi ve ilgi çekici anlatımıyla deneyimi daha da keyifli kılan ilginç bilgiler ve hikayeler paylaştı.\n\nAsansörle çıkmak kolay ve rahattı; ikinci kattan, özellikle de tepeden manzaralar nefes kesiciydi. Garantili girişe sahip olmak tüm stresi ortadan kaldırdı, böylece anın tadını çıkarabildik.\n\nParis'i ziyaret eden ve sorunsuz bir deneyim ile şehrin unutulmaz manzaralarını görmek isteyen herkese bu turu şiddetle tavsiye ederim. Kesinlikle gezinin en özel anıydı!",
+			REVIEW_2:
+				'Headout uygulaması aracılığıyla Dubai Safari Park hafta sonu ziyaretimizi rezerve etmek sorunsuz ve zahmetsizdi. Uygulama kullanımı kolaydı, bilet müsaitliği netti ve anında onay planlamamızı stressiz hale getirdi. Dijital biletlerle giriş, yoğun bir hafta sonunda bile sorunsuzdu. Ziyaretin kendisi keyifliydi ve iyi organize edilmişti; güzel bir şekilde bakımlı park ve unutulmaz bir safari deneyimi sundu. Genel olarak, Headout tüm gezimizi çok pratik hale getirdi.',
+			REVIEW_3:
+				'Başından sonuna kadar muhteşem bir akşam: Nazik ve yardımsever personel ile iyi organize edilmiş ve hızlı bir giriş. Güzel, tarihi bir mekan. Zamanında başlayan ve bir Londra sahnesinde görmesi beklenen tüm enerjik profesyonelleri içeren bir gösteri. Hamilton baştan sona sürükleyiciydi ve muhteşem, duygusal final paha biçilmezdi. Oyuncu kadrosuna ve ekibine tebrikler: yaşasın, yaşasın!',
+			REVIEW_4:
+				'Çocuklar ve yetişkinler için harika bir deneyim\nÖzellikle balon, küre ve su sanatı sergileri olmak üzere birçok sanat sergisi görüldü\nBir hata yaptım ve daha sonraki bir tarihte geldim, biletler sona ermişti! Ancak Bay Alfarsi son derece yardımseverdi ve sorunu çözerek bize hemen yeni biletler temin etti',
+			REVIEW_5:
+				"Burj Khalifa, Dubai tatilimizin mutlak zirvesiydi. Headout fiyatları son derece rekabetçiydi. Burj Khalifa'yı Cafe Treat ile birlikte, Geleceğin Müzesi'ni, Dubai Akvaryumu'nu, Dubai Çerçevesi'ni ve Küresel Köy biletlerini hepsini Headout üzerinden rezerve ettik.\n\nYerinde biletler veya diğer uygulamalardan alınan biletler çok pahalıydı. Headout'un üçüncü taraf satıcılarla iş birlikleri diğer uygulamalar hâlâ geri kalmışken çok güçlü. \n\nDeneyimimiz kesinlikle harikaydı. Ben, eşim ve çocuğum Dubai'den çok keyif aldık. Önemli bir yere ziyareti planlamaya gelince, Headout'un sessiz rehberliği her zaman hissedildi. Genel olarak iyi geçirilmiş bir geziydi.\n\nHızlı ipucu: Para biriktirmek ve her mekanın dışındaki uzun kuyruklarda değerli zaman harcamamak için biletlerinizi çevrimiçi satın alın.",
+			REVIEW_6:
+				"Redouan ile örnek bir tur! Medina'yı tanımak için harika bir yoldu. Tur ayrıntılı ve büyüleyiciydi; her şeyi özümsemek için mükemmel bir tempodaydı; her ilgi noktasında yeterince zaman vardı. İhtiyaçlarımıza tamamen esnek ve duyarlıydı, çok bilgiliydi ve Fas gezimizin geri kalanından en iyi şekilde yararlanmak için değerli tavsiyeler verdi. Kesinlikle tavsiye edilir.",
+			REVIEW_7:
+				"İnanılmaz ötesinde! Tur rehberimiz Hazly harikaydı, her şey için ona yeterince teşekkür edemeyiz! Her şeyi göstermek ve açıklamak için zaman ayırdı. Diğer tekneler her şeyin yanından geçip giderken biz her zaman geride kalıp muhteşem manzaraların ve karşılaştığımız tüm güzel hayvanların tadını çıkardık. Hazly bize hayvanlar ve mangrov hakkında her şeyi anlattı ve herkese inanılmaz derecede sabırlı ve düşünceli davrandı. Mükemmel açıyı kesinlikle biliyor — onun çektiği fotoğraflarımız inanılmaz görünüyor! Rehberimiz Hazly olduğu için yeterince teşekkür edemiyoruz; o gün karşılaştığımız diğer rehberlerin çok ötesine geçtiğini hissettik. Turun kendisi sadece mükemmel, çünkü görülecek her şeyi ziyaret ediyorsunuz ve her yerde acele olmadan yeterinden fazla zaman geçiriyorsunuz. Gerçekten gerçekten gerçekten herkese bu şirketi seçmesini ve mümkünse Hazly'yi istemesini tavsiye ediyoruz! İnanın bana, pişman olmayacaksınız!",
+			REVIEW_8:
+				"Headout aracılığıyla Kennedy Space Center biletlerini rezerve etmek, Florida yolculuğumuzun tamamının en önemli anlarından biri oldu. İlk adımdan itibaren deneyim kusursuzdı — anında onay, net talimatlar ve ziyaret günü tamamen stressiz giriş. Kennedy Space Center'ın kendisi kesinlikle muhteşem ve derinden etkileyiciydi. Gerçek roketlerin yanında durmak, efsanevi uzay mekiği Atlantis'i yakından görmek ve tarihi fırlatma alanlarında otobüs turuyla gezmek bizi uzay tarihinin bir parçası gibi hissettirdi. Tüm ailemiz için inanılmaz derecede ilham verici, duygusal ve eğitici bir deneyimdi ve çocuğumuz için saf bir büyüydü. Headout, birinci sınıf hizmetle dünya klasmanında bir ilgi noktası sundu. Gerçek anlamda ömür boyu bir deneyim, her kuruşuna değer ve sonsuza kadar hatırlayacağımız bir anıydı. Kesinlikle tavsiye edilir.",
+			REVIEW_9:
+				"Headout ile rezervasyon yapmak hızlı ve kolaydır. Phu Quoc Adası'ndayken şimdiye kadar iki kez kullandım: Sunset Town'da SunWorld Aquatopia/Teleferik/Kiss Bridge'e ve VinWonders Tema Parkı'na gitmek için. En iyi fiyatlar ve girişi kolaylaştırmak için taranabilir QR kodlarıyla anında onay.",
+			REVIEW_10:
+				"Chichén Itzá'dan çok memnunuz. Tarihi karıştırdım ama şirketinizin çalışanları bana yardımcı oldu ve turun tarihini değiştirdi. Çok kibarca iletişim kurdular. Rehber de çok iyiydi. Her şeyi mükemmel olarak değerlendiriyorum.",
 		},
 	},
 	PROCESSING_YOUR_PAYMENT: 'Ödeme gerçekleştiriyor',

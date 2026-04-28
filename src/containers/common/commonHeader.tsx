@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
+import {
+	DESKTOP_OVERLAY_FADE_END,
+	DESKTOP_SCROLL_DISTANCE_FACTOR,
+} from 'src/lib/guarantee/constants';
 
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
@@ -82,6 +86,7 @@ const CommonHeader = (props: any) => {
 			isCreatorsCampaignPage,
 	);
 	const [isAtTop, setIsAtTop] = useState(true);
+	const [hideHeader, setHideHeader] = useState(isGuaranteePage);
 
 	const isDesktop = PlatformUtils.isDesktop();
 
@@ -138,6 +143,56 @@ const CommonHeader = (props: any) => {
 		isCreatorsCampaignPage,
 	]);
 
+	// Guarantee page: hide header until hero animation scrolls out of view
+	useEffect(() => {
+		if (!isGuaranteePage) {
+			setHideHeader(false);
+			return;
+		}
+
+		setHideHeader(true);
+
+		let rafId: number | null = null;
+		let ticking = false;
+
+		const checkVisibility = () => {
+			if (isDesktop) {
+				// Desktop: header appears when overlay would be fully faded
+				const scrollDistance =
+					window.innerHeight * DESKTOP_SCROLL_DISTANCE_FACTOR;
+				const progress = Math.min(window.scrollY / scrollDistance, 1);
+				setHideHeader(progress < DESKTOP_OVERLAY_FADE_END);
+			} else {
+				// Mobile: header appears when 50% of video is out of viewport
+				const videoContainer = document.querySelector(
+					'[data-mobile-video-container]',
+				);
+				if (videoContainer) {
+					const rect = videoContainer.getBoundingClientRect();
+					const visibleRatio = Math.max(0, rect.bottom) / rect.height;
+					setHideHeader(visibleRatio > 0.5);
+				} else {
+					setHideHeader(false);
+				}
+			}
+			ticking = false;
+		};
+
+		const onScroll = () => {
+			if (!ticking) {
+				ticking = true;
+				rafId = requestAnimationFrame(checkVisibility);
+			}
+		};
+
+		window.addEventListener('scroll', onScroll, { passive: true });
+
+		return () => {
+			window.removeEventListener('scroll', onScroll);
+			if (rafId !== null) cancelAnimationFrame(rafId);
+		};
+	}, [isGuaranteePage, isDesktop]);
+
 	useEffect(() => {
 		let rafId: number | null = null;
 		let lastScrollY = window.scrollY;
@@ -190,6 +245,7 @@ const CommonHeader = (props: any) => {
 			paramLang={lang}
 			transparentBar={effectiveTransparentBar}
 			isAtTop={isAtTop}
+			hideHeader={hideHeader}
 		/>
 	);
 
@@ -205,6 +261,7 @@ const CommonHeader = (props: any) => {
 				'revamped-header-container': isCityPage,
 			})}
 			isAtTop={isAtTop}
+			hideHeader={hideHeader}
 		/>
 	);
 

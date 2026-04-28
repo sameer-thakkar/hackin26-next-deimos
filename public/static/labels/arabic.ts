@@ -1384,4 +1384,132 @@ export const AR = {
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 	DO_MORE_SAVE_MORE: 'Do more, save more',
 	FEATURED_BANNER_TITLE: 'Featured experiences',
+	GUARANTEE_PAGE: {
+		HERO: {
+			PRIMARY_HEADING: 'The Headout',
+			SCROLL_TO_VIEW: 'SCROLL TO VIEW',
+			PROMO_TITLE: 'Protects every booking you make',
+			PROMO_DESCRIPTION:
+				'We go to the furthest extent to make sure your experience is nothing short of great. You deserve that, always.',
+		},
+		CARDS: [
+			{
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'ticket',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					"You'll always receive valid tickets for exactly what you've booked and in time for your visit. If we ever fail to deliver the right tickets, we'll fix it promptly and well before your visit.",
+					"If we don't get it right, you'll get a full refund immediately.",
+				],
+			},
+			{
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'experience',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					'Your experience will happen as described. If an attraction is closed or our local partner cancels, you will be immediately rebooked to a comparable or a better experience.',
+					"If you aren't happy with it, you'll get a refund immediately.",
+				],
+			},
+			{
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'assistance',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					"You're never on your own. We're available 24/7 in multiple languages over email, call, or chat, and aim to resolve all queries within 48 hours.",
+					"If we anticipate a delay due to on-ground partner dependencies, we'll always share a clear update within 24 hours of you contacting us.",
+				],
+			},
+		],
+		FAQ: {
+			TITLE: 'Frequently asked questions',
+			ITEMS: [
+				{
+					ID: 'promise-include',
+					QUESTION:
+						'Are all bookings covered by the Headout Promise?',
+					SECTIONS: [
+						{
+							DESCRIPTION:
+								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There\u2019s nothing extra to buy or opt into.',
+							LinkText:
+								'Please refer to the Terms of Use for more details',
+						},
+					],
+					DEFAULT_EXPANDED: true,
+				},
+				{
+					ID: 'protected-against',
+					QUESTION: "What's guaranteed under the Headout Promise?",
+					SECTIONS: [
+						{
+							TITLE: 'Ticket guarantee',
+							DESCRIPTION:
+								'Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn\u2019t cover wrong options selected by you or venue system failures.',
+						},
+						{
+							TITLE: 'Experience guarantee',
+							DESCRIPTION:
+								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn\u2019t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
+						},
+						{
+							TITLE: 'Assistance guarantee',
+							DESCRIPTION:
+								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+						},
+					],
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'not-covered',
+					QUESTION: 'What happens if the guarantees are not met?',
+					ANSWER: 'If the Ticket or Experience Guarantee isn\u2019t met, we\u2019ll first try to fix the issue. If we\u2019re unable to do so, we\u2019ll refund you. Throughout the process, we\u2019ll keep you clearly and proactively informed as part of our 24/7 Assistance Guarantee.',
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'claim-benefits',
+					QUESTION:
+						'How do I claim the benefits under the Headout Promise?',
+					ANSWER: 'Just contact Headout\u2019s 24/7 support, share your booking details and we\u2019ll take it from there.',
+					DEFAULT_EXPANDED: false,
+				},
+			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				'تجربة سلسة لا تُنسى\n\nكانت جولة برج إيفل الإرشادية بالمصعد تستحق كل لحظة. وفّر لنا الدخول المحجوز الكثير من الوقت، وكان كل شيء منظمًا تنظيمًا رائعًا من البداية إلى النهاية. كان مرشدنا ذا معرفة واسعة وأسلوب جذاب، يشارك حقائق وقصصًا مثيرة للاهتمام جعلت التجربة أكثر متعة.\n\nكان الصعود بالمصعد سهلًا ومريحًا، والمناظر من الطابق الثاني وخاصة من القمة كانت خلابة. أتاح لنا ضمان الدخول التخلص من كل التوتر، فاستطعنا الاستمتاع الكامل بتلك اللحظة.\n\nأوصي بشدة بهذه الجولة لكل من يزور باريس ويريد تجربة خالية من المتاعب ومناظر لا تُنسى على المدينة. إنها بلا شك أبرز لحظات الرحلة!',
+			REVIEW_2:
+				'كان حجز زيارة عطلة نهاية الأسبوع إلى حديقة دبي للحياة البرية عبر تطبيق Headout سلسًا وخاليًا من المتاعب. كان التطبيق سهل التصفح، وتوافر التذاكر واضحًا، والتأكيد الفوري جعل التخطيط خاليًا من التوتر. كان الدخول بالتذاكر الرقمية سلسًا حتى في عطلة نهاية أسبوع مزدحمة. كانت الزيارة نفسها ممتعة ومنظمة تنظيمًا جيدًا، مع حديقة يُعتنى بها بشكل جميل وتجربة سفاري لا تُنسى. بشكل عام، جعل Headout الرحلة بأكملها ميسورة للغاية.',
+			REVIEW_3:
+				'أمسية رائعة من البداية إلى النهاية: دخول منظم وسريع مع طاقم عمل لطيف ومتعاون. مكان رائع ذو طابع تاريخي. عرض بدأ في الموعد المحدد وضم كل المحترفين المفعمين بالحيوية الذين يتوقع المرء رؤيتهم على خشبة مسرح لندني. Hamilton يشدّ الانتباه من البداية حتى النهاية، والخاتمة الرائعة المليئة بالمشاعر كانت لا تُقدَّر بثمن. أحسنتم أيها الممثلون والطاقم: هيا، هيا!',
+			REVIEW_4:
+				'تجربة مذهلة للأطفال والكبار على حد سواء\nمعارض فنية رائعة متعددة، وخاصةً معارض البالونات والكرة والفن المائي\nارتكبت خطأ ووصلت في تاريخ لاحق وانتهت صلاحية التذاكر! غير أن السيد الفارسي كان مفيدًا للغاية وتمكّن من حل المشكلة وتوفير تذاكر جديدة لنا على الفور',
+			REVIEW_5:
+				'كان برج خليفة أبرز نقاط إجازتنا في دبي بلا منازع. أسعار Headout كانت تنافسية للغاية. حجزنا برج خليفة مع Cafe Treat، ومتحف المستقبل، وحوض دبي للأسماك، وإطار دبي، وتذاكر القرية العالمية كلها عبر Headout.\n\nكانت تذاكر الموقع أو التذاكر من التطبيقات الأخرى باهظة الثمن. أعتقد أن شراكات Headout مع موردي الأطراف الثالثة قوية جدًا بينما لا تزال التطبيقات الأخرى متأخرة.\n\nكانت تجربتنا رائعة من كل النواحي. أنا وزوجتي وطفلي استمتعنا كثيرًا في دبي. في كل مرة أردنا التخطيط لزيارة مكان بارز، كنا نشعر دائمًا بالدعم الضمني من Headout. في المجمل، كانت رحلة مُثمرة حقًا.\n\nنصيحة سريعة: اشتر تذاكرك عبر الإنترنت لتوفير المال والوقت الثمين في طوابير الانتظار الطويلة أمام كل موقع.',
+			REVIEW_6:
+				'جولة نموذجية مع Redouan! كانت طريقة رائعة للتعرف على المدينة القديمة. كانت الجولة مفصلة ورائعة لكن بوتيرة مثالية لاستيعاب كل شيء؛ كان هناك وقت وافٍ في كل معلم. مرن تمامًا ومنتبه لاحتياجاتنا، وعلى قدر كبير من المعرفة، وقدّم نصائح قيّمة للاستفادة القصوى من بقية رحلتنا إلى المغرب. موصى به بشدة.',
+			REVIEW_7:
+				'مذهل إلى أبعد الحدود! كان مرشدنا Hazly رائعًا، ولا يمكننا شكره بما يكفي على كل شيء! أخذ وقته ليريَنا ويشرح لنا كل شيء. بينما كانت القوارب الأخرى تمر مسرعةً، كنا نتأخر دائمًا لنستمتع بالمناظر الخلابة والحيوانات الجميلة التي صادفناها. شرح لنا Hazly كل شيء عن الحيوانات وغابات المانغروف، وكان صبورًا بشكل لا يُصدَّق ومتفكرًا مع الجميع. يعرف الزاوية المثالية بالتأكيد، فالصور التي التقطها لنا رائعة! لا نستطيع التعبير عن امتناننا الكافي لوجود Hazly كمرشد لنا؛ نشعر أنه تجاوز التوقعات بكثير وتفوّق على أي مرشد آخر قابلناه خلال اليوم. الجولة نفسها مثالية تمامًا، إذ تزور كل ما هو جدير بالرؤية وتقضي وقتًا أكثر من كافٍ في كل مكان دون أي استعجال. ننصح الجميع بشدة، بشدة، بشدة باختيار هذه الشركة وإن أمكن طلب Hazly! صدّقني، لن تندم!',
+			REVIEW_8:
+				'تبيّن أن حجز تذاكر Kennedy Space Center عبر Headout كان من أبرز لحظات رحلتنا في فلوريدا بأكملها. منذ الخطوة الأولى، كانت التجربة سلسة تمامًا: تأكيد فوري، وتعليمات واضحة، ودخول خالٍ من الضغط تمامًا يوم الزيارة. يُعدّ Kennedy Space Center نفسه مكانًا مذهلًا يمسّ الوجدان. الوقوف بجوار صواريخ حقيقية ورؤية مكوك الفضاء الأسطوري Atlantis عن قرب والجولة بالحافلة عبر مواقع الإطلاق التاريخية جعلنا نشعر بأننا جزء من تاريخ الفضاء. كانت تجربة ملهمة ومؤثرة وتعليمية بشكل لا يُصدق لعائلتنا بأكملها، وكأنها سحر خالص لطفلنا. قدّم Headout معلمًا بمستوى عالمي مع خدمة من الدرجة الأولى. تجربة حقيقية لمرة واحدة في العمر، تستحق كل دولار، وشيء سنتذكره إلى الأبد. موصى به بشدة.',
+			REVIEW_9:
+				'الحجز عبر Headout سريع وسهل. استخدمته مرتين حتى الآن خلال إقامتي في جزيرة فو كووك للذهاب إلى SunWorld Aquatopia/التلفريك/جسر Kiss Bridge في Sunset Town وحديقة VinWonders الترفيهية. أفضل الأسعار وتأكيد فوري مع رموز QR قابلة للمسح لتسهيل الدخول.',
+			REVIEW_10:
+				'نحن سعداء جدًا بتشيتشن إيتزا. كنت قد أخطأت في التاريخ، لكن طاقم شركتكم ساعدني وغيّر تاريخ الجولة. تواصلوا بشكل رائع. كان المرشد أيضًا ممتازًا. أُعطي كل شيء تقييمًا ممتازًا.',
+		},
+	},
+	REVIEWS_SECTION: {
+		HEADING: 'What our guests say',
+		HEADING_BOOSTER_TEXT: 'Loved by 35 million+',
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: 'Couple',
+			SOLO: 'Solo',
+			FAMILY: 'Family',
+			GROUP: 'Group',
+		},
+	},
 };

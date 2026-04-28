@@ -1757,10 +1757,20 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		TRUST_VB_TAG: 'Geverifieerde boeking',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:
 			'Deze beoordeling is achtergelaten bij de partner die de ervaring organiseert en daarna met Headout gedeeld.',
-		HEADING: 'Van tevreden gasten',
+		HEADING: 'Wat onze gasten zeggen',
 		HEADING_BOOSTER_TEXT: 'Meer dan 35 miljoen gasten',
 		SEE_MORE_BUTTON_TEXT: 'Toon alle {0} beoordelingen',
 		REVIEW_CARD_MODAL_TITLE: 'Beoordeling',
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: 'Koppel',
+			SOLO: 'Solo',
+			FAMILY: 'Familie',
+			GROUP: 'Groep',
+		},
 	},
 
 	PERSONA_AFFINITY: {
@@ -3422,25 +3432,38 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	GUARANTEE_PAGE: {
 		HERO: {
 			PRIMARY_HEADING: 'Headout',
-			SECONDARY_HEADING: 'beschermt elke boeking',
-			DESCRIPTION:
+			PROMO_TITLE: 'beschermt elke boeking',
+			PROMO_DESCRIPTION:
 				'We doen er alles aan om ervoor te zorgen dat je ervaring top is. Dat verdien je, altijd.',
+			SCROLL_TO_VIEW: 'SCROLL OMLAAG',
 		},
 		CARDS: [
 			{
-				TITLE: '100% ticketgarantie',
-				DETAILS:
-					'Je ontvangt altijd geldige tickets voor precies wat je hebt geboekt en op tijd voor je bezoek. Als we ooit de verkeerde tickets bezorgen, lossen we dat snel op, ruim voor je bezoek. Als we het niet goed doen, krijg je meteen je geld helemaal terug.',
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'ticket',
+				TITLE_SUFFIX: 'garantie',
+				POINTS: [
+					'Je ontvangt altijd geldige tickets voor precies wat je hebt geboekt en op tijd voor je bezoek. Als we ooit de verkeerde tickets bezorgen, lossen we dat snel op, ruim voor je bezoek.',
+					'Als we het niet goed doen, krijg je meteen je geld helemaal terug.',
+				],
 			},
 			{
-				TITLE: '100% ervaringsgarantie',
-				DETAILS:
-					'Je ervaring zal plaatsvinden zoals beschreven. Als een bezienswaardigheid dicht is of onze lokale partner afzegt, krijg je meteen een andere, vergelijkbare of zelfs betere ervaring. Als je er niet tevreden over bent, krijg je onmiddellijk je geld terug.',
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'ervarings',
+				TITLE_SUFFIX: 'garantie',
+				POINTS: [
+					'Je ervaring zal plaatsvinden zoals beschreven. Als een bezienswaardigheid dicht is of onze lokale partner afzegt, krijg je meteen een andere, vergelijkbare of zelfs betere ervaring.',
+					'Als je er niet tevreden over bent, krijg je onmiddellijk je geld terug.',
+				],
 			},
 			{
-				TITLE: '100% hulpgegarantie',
-				DETAILS:
-					'Je staat er nooit alleen voor. We zijn 24/7 beschikbaar in meerdere talen via e-mail, telefoon of chat, en proberen alle vragen binnen 48 uur op te lossen. Als we denken dat er vertraging komt door dingen bij onze partners ter plaatse, laten we je dat altijd binnen 24 uur nadat je contact met ons hebt opgenomen weten.',
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'hulp',
+				TITLE_SUFFIX: 'gegarantie',
+				POINTS: [
+					'Je staat er nooit alleen voor. We zijn 24/7 beschikbaar in meerdere talen via e-mail, telefoon of chat, en proberen alle vragen binnen 48 uur op te lossen.',
+					'Als we denken dat er vertraging komt door dingen bij onze partners ter plaatse, laten we je dat altijd binnen 24 uur nadat je contact met ons hebt opgenomen weten.',
+				],
 			},
 		],
 		FAQ: {
@@ -3497,6 +3520,28 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 					DEFAULT_EXPANDED: false,
 				},
 			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				'Een soepele en onvergetelijke ervaring\n\nDe begeleide tour van de Eiffeltoren per lift was absoluut de moeite waard. De gereserveerde toegang bespaarde ons veel tijd, en alles was van begin tot eind zeer goed georganiseerd. Onze gids was deskundig en boeiend en deelde interessante feiten en verhalen die de ervaring nog aangenamer maakten.\n\nMet de lift omhoog gaan was gemakkelijk en comfortabel, en de uitzichten vanaf de tweede verdieping en vooral de top waren adembenemend. Gegarandeerde toegang nam alle stress weg, zodat we volledig van het moment konden genieten.\n\nIk raad deze tour ten zeerste aan iedereen aan die Parijs bezoekt en een soepele ervaring en onvergetelijke uitzichten op de stad wil. Zeker een hoogtepunt van de reis!',
+			REVIEW_2:
+				'Het boeken van ons weekendbezoek aan het Dubai Safari Park via de Headout-app verliep soepel en probleemloos. De app was gemakkelijk te navigeren, de beschikbaarheid van tickets was duidelijk en de directe bevestiging maakte het plannen stressvrij. Toegang met digitale tickets verliep naadloos, zelfs op een druk weekend. Het bezoek zelf was prettig en goed georganiseerd, met een prachtig onderhouden park en een memorabele safari-ervaring. Al met al heeft Headout de hele uitstap erg handig gemaakt.',
+			REVIEW_3:
+				'Een geweldige avond van begin tot eind: een goed georganiseerde en snelle toegang met vriendelijk en behulpzaam personeel. Een prachtige, historische locatie. Een show die op tijd begon en alle energieke professionals toonde die je op een Londense scène verwacht. Hamilton boeit van begin tot eind, en het prachtige, emotionele einde was onbetaalbaar. Goed gedaan aan de cast en crew: hoera, hoera, hoera!',
+			REVIEW_4:
+				'Geweldige ervaring voor zowel kinderen als volwassenen\nVeel kunsttentoonstellingen om te zien, met name de ballonnen-, sfeer- en waterkunsttentoonstellingen\nIk had een fout gemaakt en was op een latere datum aangekomen, de tickets waren verlopen! De heer Alfarsi was echter enorm behulpzaam en slaagde erin het probleem op te lossen en ons direct nieuwe tickets te bezorgen',
+			REVIEW_5:
+				"De Burj Khalifa was een absoluut hoogtepunt van onze vakantie in Dubai. De Headout-tarieven waren zeer concurrerend. We boekten de Burj Khalifa met Cafe Treat, het Museum of the Future, het Dubai Aquarium, het Dubai Frame en tickets voor Global Village, allemaal via Headout.\n\nTickets ter plaatse of via andere apps waren veel te duur. Ik denk dat Headout's samenwerking met externe leveranciers erg sterk is, terwijl andere apps nog achterlopen.\n\nOnze ervaring was absoluut geweldig. Ikzelf, mijn vrouw en kind hebben enorm genoten van Dubai. Wanneer het ging om het plannen van een bezoek aan een prominente plek, was de discrete begeleiding van Headout altijd voelbaar. Al met al was het een goed bestede reis.\n\nSnelle tip: koop je tickets online om flink te besparen en kostbare tijd in lange wachtrijen buiten elk locatie te vermijden.",
+			REVIEW_6:
+				'Een voorbeeldige tour met Redouan! Dit was een fantastische manier om de Medina te leren kennen. De tour was gedetailleerd en fascinerend, maar in een perfect tempo om alles in je op te nemen; er was voldoende tijd bij elke attractie. Volledig flexibel en attent voor onze behoeften, zeer deskundig en gaf waardevolle adviezen om het meeste uit de rest van onze reis naar Marokko te halen. Sterk aanbevolen.',
+			REVIEW_7:
+				"Gewoon ongelooflijk! Onze tourguide Hazly was fantastisch, we kunnen hem niet genoeg bedanken voor alles! Hij nam de tijd om ons alles te laten zien en uit te leggen. Terwijl andere boten overal langs schoten, bleven wij altijd achter om te genieten van de prachtige uitzichten en alle mooie dieren die we tegenkwamen. Hazly legde ons alles uit over de dieren en het mangrovebos en was ongelooflijk geduldig en attent met iedereen. Hij weet de perfecte hoek zeker — de foto's die hij van ons nam zien er geweldig uit! We kunnen gewoon niet genoeg bedanken voor het hebben van Hazly als onze gids; we hebben het gevoel dat hij ver boven en buiten gegaan is en verreweg elke andere gids overtroffen heeft die we die dag tegenkwamen. De tour zelf is gewoon perfect, omdat je alles bezoekt wat er te zien is en meer dan genoeg tijd op elke plek doorbrengt zonder enige haast. We raden iedereen echt, echt, echt aan om dit bedrijf te kiezen en, indien mogelijk, naar Hazly te vragen! Geloof me, je zult er geen spijt van hebben!",
+			REVIEW_8:
+				'Het boeken van Kennedy Space Center-tickets via Headout bleek een van de hoogtepunten van onze hele Florida-reis te zijn. Vanaf de allereerste stap was de ervaring naadloos — directe bevestiging, duidelijke instructies en een volledig stressvrije toegang op de dag van het bezoek. Het Kennedy Space Center zelf is absoluut spectaculair en diep ontroerend. Naast echte raketten staan, de legendarische Space Shuttle Atlantis van dichtbij zien en de bustour door historische lanceerlocaties maken ons tot deel van de ruimtevaartgeschiedenis. Het was een ongelooflijk inspirerende, emotionele en educatieve ervaring voor ons hele gezin, en pure magie voor ons kind. Headout leverde een wereldklasse attractie met eersteklas service. Werkelijk een eenmalige ervaring, elke euro waard, en iets dat we voor altijd zullen onthouden. Sterk aanbevolen.',
+			REVIEW_9:
+				'Boeken bij Headout is snel en eenvoudig. Ik heb het tot nu toe twee keer gebruikt terwijl ik op het eiland Phu Quoc was om naar SunWorld Aquatopia/Kabelbaan/Kiss Bridge in Sunset Town en het VinWonders-pretpark te gaan. Beste prijzen en directe bevestiging met scanbare QR-codes voor een gemakkelijke toegang.',
+			REVIEW_10:
+				'We zijn erg blij met Chichén Itzá. Ik had de datum door elkaar gehaald, maar het personeel van uw bedrijf heeft mij geholpen en de datum van de tour gewijzigd. Ze communiceerden erg vriendelijk. De gids was ook erg goed. Ik beoordeel alles als uitstekend.',
 		},
 	},
 	PROCESSING_YOUR_PAYMENT: 'Betaling wordt verwerkt',

@@ -2243,10 +2243,20 @@ export const IT = {
 		TRUST_VB_TAG: 'Prenotazione verificata',
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:
 			"Questa recensione è stata lasciata da un ospite al partner locale che gestisce l'esperienza, ed è poi stata condivisa con Headout.",
-		HEADING: 'Cosa dicono i nostri ospiti',
+		HEADING: 'Cosa dicono i nostri clienti',
 		HEADING_BOOSTER_TEXT: 'Oltre 35 milioni di ospiti',
 		SEE_MORE_BUTTON_TEXT: 'Mostra tutte le {0} recensioni',
 		REVIEW_CARD_MODAL_TITLE: 'Recensione',
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: 'Coppia',
+			SOLO: 'Solo',
+			FAMILY: 'Famiglia',
+			GROUP: 'Gruppo',
+		},
 	},
 
 	PERSONA_AFFINITY: {
@@ -4010,25 +4020,38 @@ export const IT = {
 	GUARANTEE_PAGE: {
 		HERO: {
 			PRIMARY_HEADING: 'La Headout',
-			SECONDARY_HEADING: 'protegge le tue prenotazioni',
-			DESCRIPTION:
+			PROMO_TITLE: 'protegge le tue prenotazioni',
+			PROMO_DESCRIPTION:
 				'Ci impegniamo al massimo per assicurarci che la tua esperienza sia a dir poco fantastica. Te lo meriti, sempre.',
+			SCROLL_TO_VIEW: 'SCORRI PER VEDERE',
 		},
 		CARDS: [
 			{
-				TITLE: 'Garanzia del 100% sui biglietti',
-				DETAILS:
-					'Riceverai sempre i biglietti giusti per ciò che hai prenotato, e in tempo per la tua visita. Se mai non riuscissimo a consegnare i biglietti giusti, risolveremo tempestivamente il problema prima della tua visita. Se non riusciamo a risolvere il problema, riceverai immediatamente un rimborso completo.',
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'biglietti',
+				TITLE_SUFFIX: ' garantiti',
+				POINTS: [
+					'Riceverai sempre i biglietti giusti per ciò che hai prenotato, e in tempo per la tua visita. Se mai non riuscissimo a consegnare i biglietti giusti, risolveremo tempestivamente il problema prima della tua visita.',
+					'Se non riusciamo a risolvere il problema, riceverai immediatamente un rimborso completo.',
+				],
 			},
 			{
-				TITLE: "Garanzia dell'esperienza al 100%",
-				DETAILS:
-					"La tua esperienza andrà come previsto. Se un'attrazione è chiusa o il nostro partner locale annulla l'esperienza, ti offriremo subito un'esperienza analoga o migliore. Puoi anche scegliere di ricevere subito un rimborso.",
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'esperienza',
+				TITLE_SUFFIX: ' garantita',
+				POINTS: [
+					"La tua esperienza andrà come previsto. Se un'attrazione è chiusa o il nostro partner locale annulla l'esperienza, ti offriremo subito un'esperienza analoga o migliore.",
+					'Puoi anche scegliere di ricevere subito un rimborso.',
+				],
 			},
 			{
-				TITLE: 'Garanzia di assistenza al 100%',
-				DETAILS:
-					'Siamo sempre al tuo fianco. Siamo disponibili 24 ore su 24, 7 giorni su 7, in più lingue, via e-mail, chiamata o chat, e puntiamo a risolvere tutte le domande entro 48 ore. Se prevediamo un ritardo dovuto a dipendenze dei partner in loco, condivideremo sempre un chiaro aggiornamento entro 24 ore dal momento in cui ci contatterai.',
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'assistenza',
+				TITLE_SUFFIX: ' garantita',
+				POINTS: [
+					'Siamo sempre al tuo fianco. Siamo disponibili 24 ore su 24, 7 giorni su 7, in più lingue, via e-mail, chiamata o chat, e puntiamo a risolvere tutte le domande entro 48 ore.',
+					'Se prevediamo un ritardo dovuto a dipendenze dei partner in loco, condivideremo sempre un chiaro aggiornamento entro 24 ore dal momento in cui ci contatterai.',
+				],
 			},
 		],
 		FAQ: {
@@ -4085,6 +4108,28 @@ export const IT = {
 					DEFAULT_EXPANDED: false,
 				},
 			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				"Un'esperienza fluida e indimenticabile\n\nIl tour guidato della Torre Eiffel in ascensore è valso assolutamente ogni centesimo. L'ingresso riservato ci ha fatto risparmiare molto tempo, e tutto era organizzato molto bene dall'inizio alla fine. La nostra guida era competente e coinvolgente, condividendo fatti e storie interessanti che hanno reso l'esperienza ancora più piacevole.\n\nSalire in ascensore era semplice e comodo, e le viste dal secondo piano e soprattutto dalla vetta erano mozzafiato. Avere l'accesso garantito ha eliminato tutto lo stress, così abbiamo potuto goderci pienamente il momento.\n\nConsiglio vivamente questo tour a chiunque visiti Parigi e desideri un'esperienza senza intoppi e viste memorabili della città. Sicuramente un momento clou del viaggio!",
+			REVIEW_2:
+				"Prenotare la nostra visita al Dubai Safari Park nel fine settimana tramite l'app Headout è stato semplice e senza problemi. L'app era facile da navigare, la disponibilità dei biglietti era chiara e la conferma immediata ha reso la pianificazione senza stress. L'ingresso con biglietti digitali è stato perfetto, anche in un fine settimana affollato. La visita stessa è stata piacevole e ben organizzata, con un parco magnificamente curato e un'esperienza safari memorabile. Nel complesso, Headout ha reso tutta l'uscita molto conveniente.",
+			REVIEW_3:
+				"Una serata straordinaria dall'inizio alla fine: un ingresso ben organizzato e rapido con un personale gentile e disponibile. Una sede splendida e storica. Uno spettacolo che è iniziato in orario e ha presentato tutti i professionisti pieni di energia che ci si aspetta di vedere su un palcoscenico londinese. Hamilton coinvolge dall'inizio alla fine, e il finale magnifico ed emozionante non aveva prezzo. Bravi al cast e alla troupe: urrà, urrà, urrà!",
+			REVIEW_4:
+				"Esperienza straordinaria per bambini e adulti\nMolte mostre d'arte da vedere, in particolare le mostre sui palloncini, la sfera e l'arte dell'acqua\nHo fatto un errore e sono arrivato in una data successiva, i biglietti erano scaduti! Tuttavia, il signor Alfarsi è stato di grande aiuto e ha risolto il problema e ci ha procurato immediatamente nuovi biglietti",
+			REVIEW_5:
+				'Il Burj Khalifa è stato un assoluto punto culminante della nostra vacanza a Dubai. Le tariffe di Headout erano molto competitive. Abbiamo prenotato il Burj Khalifa con Cafe Treat, il Museum of the Future, il Dubai Aquarium, il Dubai Frame e i biglietti per Global Village, tutto tramite Headout.\n\nI biglietti in loco o tramite altre app erano decisamente troppo costosi. Penso che le collaborazioni di Headout con fornitori terzi siano molto solide, mentre altre app sono ancora in ritardo.\n\nLa nostra esperienza è stata assolutamente straordinaria. Io, mia moglie e mio figlio abbiamo goduito moltissimo Dubai. Ogni volta che si trattava di pianificare una visita a un luogo importante, si sentiva sempre la discreta guida di Headout. Nel complesso, è stato un viaggio ben speso.\n\nConsiglio rapido: acquista i tuoi biglietti online per risparmiare molto e per non sprecare tempo prezioso nelle lunghe code fuori da ogni sito.',
+			REVIEW_6:
+				"Un tour esemplare con Redouan! È stato un modo fantastico per conoscere la Medina. Il tour era dettagliato e affascinante, ma a un ritmo perfetto per assorbire tutto; c'era tutto il tempo necessario ad ogni attrazione. Completamente flessibile e attento alle nostre esigenze, molto esperto e ha dato preziosi consigli per sfruttare al meglio il resto del nostro viaggio in Marocco. Raccomandato vivamente.",
+			REVIEW_7:
+				"Semplicemente incredibile! La nostra guida Hazly era fantastica, non possiamo ringraziarlo abbastanza per tutto! Si è preso il tempo di mostrarci e spiegarci tutto. Mentre le altre barche si precipitavano oltre, noi rimanevamo sempre indietro godendo delle viste magnifiche e di tutti i bellissimi animali che incontravamo. Hazly ci ha spiegato tutto sugli animali e sulla mangrovie ed era incredibilmente paziente e premuroso con tutti. Conosce sicuramente l'angolazione perfetta — le foto che ha scattato di noi sono incredibili! Non riusciamo proprio a ringraziare abbastanza per avere avuto Hazly come guida; ci sembra che sia andato ben oltre e abbia superato di gran lunga qualsiasi altra guida incontrata durante la giornata. Il tour stesso è semplicemente perfetto, poiché si visita tutto ciò che c'è da vedere e si trascorre più che il tempo sufficiente in ogni posto senza alcuna fretta. Consigliamo davvero davvero davvero a tutti di scegliere questa compagnia e, se possibile, di chiedere di Hazly! Credeteci, non ve ne pentirete!",
+			REVIEW_8:
+				"Prenotare i biglietti del Kennedy Space Center tramite Headout si è rivelato uno dei punti salienti di tutto il nostro viaggio in Florida. Fin dal primo passo, l'esperienza è stata impeccabile: conferma immediata, istruzioni chiare e ingresso completamente privo di stress il giorno della visita. Il Kennedy Space Center stesso è assolutamente spettacolare e profondamente commovente. Stare accanto a veri razzi, vedere da vicino la leggendaria navetta spaziale Atlantis e fare il tour in autobus dei siti di lancio storici ci ha fatto sentire parte della storia spaziale. È stata un'esperienza incredibilmente stimolante, emozionante ed educativa per tutta la nostra famiglia, e pura magia per nostro figlio. Headout ha offerto un'attrazione di livello mondiale con un servizio di prim'ordine. Davvero un'esperienza unica nella vita, che vale ogni euro, e qualcosa che ricorderemo per sempre. Altamente raccomandato.",
+			REVIEW_9:
+				"Prenotare con Headout è veloce e facile. L'ho usato due volte finora mentre ero sull'isola di Phu Quoc per andare a SunWorld Aquatopia/Funivia/Kiss Bridge a Sunset Town e al parco a tema VinWonders. I migliori prezzi e conferma istantanea con codici QR scansionabili per rendere l'ingresso facile.",
+			REVIEW_10:
+				'Siamo molto soddisfatti di Chichén Itzá. Avevo sbagliato la data, ma il personale della vostra azienda mi ha aiutato e ha cambiato la data del tour. Hanno comunicato in modo molto cordiale. Anche la guida era molto brava. Valuto tutto eccellente.',
 		},
 	},
 	PROCESSING_YOUR_PAYMENT: 'Pagamento in elaborazione',

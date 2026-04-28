@@ -1809,7 +1809,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 	},
 	REVIEWS_SECTION: {
-		HEADING: 'From the happy customers',
+		HEADING: 'What our guests say',
 		HEADING_BOOSTER_TEXT: 'Loved by 35 million+',
 		SECTION_HEADING: 'What our guests say',
 		GLOBAL_SECTION_HEADING: 'Millions love heading out with us',
@@ -1837,6 +1837,16 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		REVIEW_SECTION_HEADER: 'What our guests say',
 		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
 		REVIEW_CARD_MODAL_TITLE: 'Review',
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: 'Couple',
+			SOLO: 'Solo',
+			FAMILY: 'Family',
+			GROUP: 'Group',
+		},
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, your way',
@@ -2612,7 +2622,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 							'The Ticket Guarantee does not apply where (a) You selected the wrong date, time or ticket option; (b) ticket fails to work due to venue technical systems, entry system failures, or scanning hardware issues outside our control; or (c) delay or non-delivery caused due to your email settings, incorrect contact information.',
 						],
 					},
-					'Support Guarantee: Headout provides 24/7 multilingual customer support before, during, and after your Experience. You may reach out via chat, call, or email, and Headout will make reasonable efforts to resolve your query as quickly as possible.',
+					'Assistance Guarantee: Headout provides 24/7 multilingual customer support before, during, and after your Experience. You may reach out via chat, call, or email, and Headout will make reasonable efforts to resolve your query as quickly as possible.',
 					{
 						text: 'Claiming Benefits under Headout Promise:',
 						subItems: [
@@ -2914,7 +2924,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 							'The Ticket Guarantee does not apply where (a) You selected the wrong date, time or ticket option; (b) ticket fails to work due to venue technical systems, entry system failures, or scanning hardware issues outside our control; or (c) delay or non-delivery caused due to your email settings, incorrect contact information.',
 						],
 					},
-					'Support Guarantee: Headout provides 24/7 multilingual customer support before, during, and after your Experience. You may reach out via chat, call, or email, and Headout will make reasonable efforts to resolve your query as quickly as possible.',
+					'Assistance Guarantee: Headout provides 24/7 multilingual customer support before, during, and after your Experience. You may reach out via chat, call, or email, and Headout will make reasonable efforts to resolve your query as quickly as possible.',
 					{
 						text: 'Claiming Benefits under Headout Promise:',
 						subItems: [
@@ -4311,25 +4321,38 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	GUARANTEE_PAGE: {
 		HERO: {
 			PRIMARY_HEADING: 'The Headout',
-			SECONDARY_HEADING: 'protects every booking you make',
-			DESCRIPTION:
+			SCROLL_TO_VIEW: 'SCROLL TO VIEW',
+			PROMO_TITLE: 'Protects every booking you make',
+			PROMO_DESCRIPTION:
 				'We go to the furthest extent to make sure your experience is nothing short of great. You deserve that, always.',
 		},
 		CARDS: [
 			{
-				TITLE: '100% ticket guarantee',
-				DETAILS:
-					"You'll always receive valid tickets for exactly what you've booked and in time for your visit. If we ever fail to deliver the right tickets, we'll fix it promptly and well before your visit. If we don't get it right, you'll get a full refund immediately.",
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'ticket',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					"You'll always receive valid tickets for exactly what you've booked and in time for your visit. If we ever fail to deliver the right tickets, we'll fix it promptly and well before your visit.",
+					"If we don't get it right, you'll get a full refund immediately.",
+				],
 			},
 			{
-				TITLE: '100% experience guarantee',
-				DETAILS:
-					"Your experience will happen as described. If an attraction is closed or our local partner cancels, you will be immediately rebooked to a comparable or a better experience. If you aren't happy with it, you'll get a refund immediately.",
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'experience',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					'Your experience will happen as described. If an attraction is closed or our local partner cancels, you will be immediately rebooked to a comparable or a better experience.',
+					"If you aren't happy with it, you'll get a refund immediately.",
+				],
 			},
 			{
-				TITLE: '100% assistance guarantee',
-				DETAILS:
-					"You're never on your own. We're available 24/7 in multiple languages over email, call, or chat, and aim to resolve all queries within 48 hours. If we anticipate a delay due to on-ground partner dependencies, we'll always share a clear update within 24 hours of you contacting us.",
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'assistance',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					"You're never on your own. We're available 24/7 in multiple languages over email, call, or chat, and aim to resolve all queries within 48 hours.",
+					"If we anticipate a delay due to on-ground partner dependencies, we'll always share a clear update within 24 hours of you contacting us.",
+				],
 			},
 		],
 		FAQ: {
@@ -4364,7 +4387,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 								'Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn’t cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.',
 						},
 						{
-							TITLE: 'Support guarantee',
+							TITLE: 'Assistance guarantee',
 							DESCRIPTION:
 								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
 						},
@@ -4374,7 +4397,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 				{
 					ID: 'not-covered',
 					QUESTION: 'What happens if the guarantees are not met?',
-					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Support Guarantee.',
+					ANSWER: 'If the Ticket or Experience Guarantee isn’t met, we’ll first try to fix the issue. If we’re unable to do so, we’ll refund you. Throughout the process, we’ll keep you clearly and proactively informed as part of our 24/7 Assistance Guarantee.',
 					DEFAULT_EXPANDED: false,
 				},
 				{
@@ -4385,6 +4408,28 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 					DEFAULT_EXPANDED: false,
 				},
 			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				'A smooth and unforgettable experience\n\nThe Eiffel Tower Guided Tour by Elevator was absolutely worth it. The reserved entry saved us a lot of time, and everything was very well organized from start to finish. Our guide was knowledgeable and engaging, sharing interesting facts and stories that made the experience even more enjoyable.\n\nTaking the elevator up was easy and comfortable, and the views from the second floor and especially the summit were breathtaking. Having guaranteed access removed all the stress, so we could fully enjoy the moment.\n\nI highly recommend this tour to anyone visiting Paris who wants a seamless experience and memorable views of the city. Definitely a highlight of the trip!',
+			REVIEW_2:
+				'Booking our Dubai Safari Park weekend visit through the Headout app was smooth and hassle-free. The app was easy to navigate, ticket availability was clear, and instant confirmation made planning stress-free. Entry with digital tickets was seamless, even on a busy weekend. The visit itself was enjoyable and well organized, with a beautifully maintained park and a memorable safari experience. Overall, Headout made the entire outing convenient.',
+			REVIEW_3:
+				'A stellar evening from beginning to end: A well-organized and speedy entry with kind and helpful staff. A beautiful, historic venue. A show that started on time and featured all the high-energy professionals one would expect to see on a London stage. Hamilton engages from start to finish, and the gorgeous, emotional ending was priceless. Well done to the cast and crew: hip, hip, hooray!',
+			REVIEW_4:
+				'Amazing experience for kids and adults alike\nMany art exhibitions to see, especially the balloons, sphere and water art exhibitions\nI had made a mistake and arrived on a later date, tickets expired! However, Mr Alfarsi was super helpful and managed to sort the issue and get us new tickets immediately',
+			REVIEW_5:
+				"Burj Khalifa was an absolute highlight of our vacation in Dubai. Headout rates were super competitive. We booked Burj Khalifa with Cafe Treat, Museum of the Future, Dubai Aquarium, Dubai Frame, Global Village tickets all via Headout.\n\nOn-site tickets or tickets from other apps were way too costly. I think Headout's tie-ups with Third Party vendors is very strong while other apps are still lagging behind.\n\nOur Experience was absolutely amazing. Self, wife & kid enjoyed a lot in Dubai. Whenever it came to planning a visit to any prominent place... Tacit Hand Holding by Headout was always felt. Overall... It was a trip well spent.\n\nQuick tip, buy your tickets online to save big bucks & to save precious time on long queues outside each site.",
+			REVIEW_6:
+				'An exemplary tour by Redouan! This was a fantastic way to get to know the Medina. The tour was detailed and fascinating but at the perfect pace to take it all in; there was plenty of time at each attraction. Totally flexible and attentive to our needs, very knowledgeable and gave valuable advice for getting the rest out of our trip to Morocco. Very highly recommended.',
+			REVIEW_7:
+				"Beyond amazing! Our tour guide Hazly was fantastic, can't thank him enough for everything! He took his time to show and explain us everything. While other boats just rushed by everything, we always stayed behind enjoying the amazing views and all the beautiful animals we came across with. Hazly explained us everything about the animals and the mangrove and was incredibly patient and thoughtful with everyone. He knows the perfect angle for sure, our photos taken by him look incredible! We just can't thank enough for having Hazly as our guide, we feel like he went beyond and topped by far any other guide we came across during the day. The tour itself is just perfect, since you visit everything there's to see and spend more than enough time at every spot without any rush. We really really really advise everyone to pick this company and if possible, ask for Hazly! Believe me, you won't regret it!",
+			REVIEW_8:
+				'Booking Kennedy Space Center tickets through Headout turned out to be one of the highlights of our entire Florida journey. From the very first step, the experience was seamless — instant confirmation, clear instructions and completely stress-free entry on the day of the visit. Kennedy Space Center itself is absolutely spectacular and deeply moving. Standing next to real rockets, seeing the legendary Space Shuttle Atlantis up close and taking the bus tour through historic launch sites made us feel part of space history. It was an incredibly inspiring, emotional and educational experience for our whole family, and pure magic for our child. Headout delivered a world-class attraction with top-tier service. Truly a once-in-a-lifetime experience, worth every dollar, and something we will remember forever. Highly recommended.',
+			REVIEW_9:
+				"Booking with Headout is fast and easy. I've used it twice so far while on Phu Quoc Island to go to SunWorld Aquatopia/Cable Car/Kiss Bridge in Sunset Town and VinWonders Theme Park. Best prices and instant confirmation with scannable QR codes to make entrance easy.",
+			REVIEW_10:
+				'We are very happy with Chichén Itzá. I had mixed up the date, but your company staff helped me, changed the date of the tour. They communicated very nicely. The guide was also very good. I rate everything excellent.',
 		},
 	},
 	PROCESSING_YOUR_PAYMENT: 'Processing your payment',

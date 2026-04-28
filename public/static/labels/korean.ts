@@ -1467,7 +1467,7 @@ export const KO = {
 		},
 	},
 	REVIEWS_SECTION: {
-		HEADING: '행복한 고객으로부터',
+		HEADING: '게스트의 의견',
 		HEADING_BOOSTER_TEXT: '3,500만 명 이상이 사랑한 앱',
 		SECTION_HEADING:
 			'수백만 명의 사람들이 우리와 함께 외출하는 것을 좋아합니다',
@@ -1496,6 +1496,16 @@ export const KO = {
 		REVIEW_SECTION_HEADER: '게스트의 의견',
 		SEE_MORE_BUTTON_TEXT: '{0} 리뷰 모두 보기',
 		REVIEW_CARD_MODAL_TITLE: '검토',
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: '커플',
+			SOLO: '혼자',
+			FAMILY: '가족',
+			GROUP: '그룹',
+		},
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}나만의 방식',
@@ -2372,4 +2382,118 @@ export const KO = {
 	CURRENCY_TOOLTIP:
 		'가격을 미국 달러($)로 표시하고 있습니다. 여기에서 통화를 변경합니다요',
 	FEATURED_BANNER_TITLE: 'Featured experiences',
+	GUARANTEE_PAGE: {
+		HERO: {
+			PRIMARY_HEADING: 'The Headout',
+			SCROLL_TO_VIEW: 'SCROLL TO VIEW',
+			PROMO_TITLE: 'Protects every booking you make',
+			PROMO_DESCRIPTION:
+				'We go to the furthest extent to make sure your experience is nothing short of great. You deserve that, always.',
+		},
+		CARDS: [
+			{
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'ticket',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					"You'll always receive valid tickets for exactly what you've booked and in time for your visit. If we ever fail to deliver the right tickets, we'll fix it promptly and well before your visit.",
+					"If we don't get it right, you'll get a full refund immediately.",
+				],
+			},
+			{
+				TITLE_PREFIX: '100% ',
+				TITLE_HIGHLIGHT: 'experience',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					'Your experience will happen as described. If an attraction is closed or our local partner cancels, you will be immediately rebooked to a comparable or a better experience.',
+					"If you aren't happy with it, you'll get a refund immediately.",
+				],
+			},
+			{
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'assistance',
+				TITLE_SUFFIX: ' guarantee',
+				POINTS: [
+					"You're never on your own. We're available 24/7 in multiple languages over email, call, or chat, and aim to resolve all queries within 48 hours.",
+					"If we anticipate a delay due to on-ground partner dependencies, we'll always share a clear update within 24 hours of you contacting us.",
+				],
+			},
+		],
+		FAQ: {
+			TITLE: 'Frequently asked questions',
+			ITEMS: [
+				{
+					ID: 'promise-include',
+					QUESTION:
+						'Are all bookings covered by the Headout Promise?',
+					SECTIONS: [
+						{
+							DESCRIPTION:
+								'Yes. Every booking made on our website and app is automatically covered by the Headout Promise. There\u2019s nothing extra to buy or opt into.',
+							LinkText:
+								'Please refer to the Terms of Use for more details',
+						},
+					],
+					DEFAULT_EXPANDED: true,
+				},
+				{
+					ID: 'protected-against',
+					QUESTION: "What's guaranteed under the Headout Promise?",
+					SECTIONS: [
+						{
+							TITLE: 'Ticket guarantee',
+							DESCRIPTION:
+								"Covers incorrect, delayed, or non-working tickets caused by a Headout error. Doesn't cover wrong options selected by you or venue system failures.",
+						},
+						{
+							TITLE: 'Experience guarantee',
+							DESCRIPTION:
+								"Covers unexpected venue closures, partner-led cancellations, no-show of guides, or missing key inclusions in your booking. Doesn't cover user cancellations, late arrival, weather or crowd-related issues, or subjective expectations.",
+						},
+						{
+							TITLE: 'Assistance guarantee',
+							DESCRIPTION:
+								'24/7 access to our team for help before, during, and after your experience. We provide help in multiple languages. Please refer to the Terms of Use linked above for more details.',
+						},
+					],
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'not-covered',
+					QUESTION: 'What happens if the guarantees are not met?',
+					ANSWER: "If the Ticket or Experience Guarantee isn't met, we'll first try to fix the issue. If we're unable to do so, we'll refund you. Throughout the process, we'll keep you clearly and proactively informed as part of our 24/7 Assistance Guarantee.",
+					DEFAULT_EXPANDED: false,
+				},
+				{
+					ID: 'claim-benefits',
+					QUESTION:
+						'How do I claim the benefits under the Headout Promise?',
+					ANSWER: "Just contact Headout's 24/7 support, share your booking details and we'll take it from there.",
+					DEFAULT_EXPANDED: false,
+				},
+			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				'매끄럽고 잊을 수 없는 경험\n\n엘리베이터를 이용한 에펠탑 가이드 투어는 정말 그 이상의 가치가 있었습니다. 사전 예약 입장 덕분에 시간을 많이 절약할 수 있었고, 처음부터 끝까지 모든 것이 매우 잘 준비되어 있었습니다. 가이드는 지식이 풍부하고 설명이 생생했으며, 흥미로운 사실과 이야기를 나눠주어 경험이 더욱 즐거워졌습니다.\n\n엘리베이터 탑승은 쉽고 편안했으며, 2층에서 바라본 전망, 특히 꼭대기에서의 경치는 정말 숨이 막힐 정도였습니다. 입장이 보장되어 있어 스트레스 없이 그 순간을 온전히 즐길 수 있었습니다.\n\n파리를 방문하는 분들 중 번거로움 없는 경험과 인상적인 도시 전망을 원하신다면 이 투어를 강력히 추천합니다. 여행의 하이라이트임이 틀림없습니다!',
+			REVIEW_2:
+				'Headout 앱을 통해 두바이 사파리 파크 주말 방문을 예약하는 것은 매우 원활하고 편리했습니다. 앱 탐색이 쉬웠고 티켓 가용 여부가 명확했으며, 즉각적인 예약 확인 덕분에 계획이 스트레스 없이 진행되었습니다. 바쁜 주말에도 디지털 티켓으로 입장이 매끄럽게 이루어졌습니다. 방문 자체도 즐거웠고 잘 정돈되어 있었으며, 아름답게 관리된 공원과 인상적인 사파리 체험을 즐길 수 있었습니다. 전반적으로 Headout 덕분에 외출이 매우 편리해졌습니다.',
+			REVIEW_3:
+				'처음부터 끝까지 훌륭한 저녁이었습니다. 친절하고 도움이 되는 직원들 덕분에 잘 정돈된 빠른 입장이 가능했습니다. 아름다운 역사적 공연장이었고, 공연은 정시에 시작하여 런던 무대에서 기대할 수 있는 에너지 넘치는 전문 배우들을 선보였습니다. Hamilton은 처음부터 끝까지 몰입감을 주었고, 아름답고 감동적인 엔딩은 값을 매길 수 없을 정도였습니다. 출연진과 스태프 모두 정말 대단했습니다!',
+			REVIEW_4:
+				'어린이와 어른 모두를 위한 놀라운 경험\n풍선, 구체, 수상 아트 전시 등 많은 예술 전시를 관람할 수 있었습니다\n제가 실수로 더 늦은 날짜에 도착했고 티켓이 만료되었습니다! 하지만 Alfarsi씨가 매우 친절하게 문제를 해결해 주셔서 즉시 새 티켓을 받을 수 있었습니다',
+			REVIEW_5:
+				'부르즈 할리파는 두바이 여행의 절대적인 하이라이트였습니다. Headout의 요금은 매우 경쟁력이 있었습니다. Cafe Treat와 함께하는 부르즈 할리파, 미래 박물관, 두바이 아쿠아리움, 두바이 프레임, 글로벌 빌리지 티켓을 모두 Headout을 통해 예약했습니다.\n\n현장 티켓이나 다른 앱의 티켓은 너무 비쌌습니다. Headout의 서드파티 업체와의 제휴가 매우 강력한 반면, 다른 앱들은 아직 뒤처지고 있다고 생각합니다.\n\n경험은 정말 놀라웠습니다. 저와 아내, 아이 모두 두바이에서 많이 즐겼습니다. 유명한 장소를 방문할 계획을 세울 때마다 Headout의 은근한 도움을 항상 느꼈습니다. 전반적으로 알차게 보낸 여행이었습니다.\n\n빠른 팁: 온라인으로 티켓을 구매하면 비용도 절약하고 각 명소 밖의 긴 줄에서 귀중한 시간도 아낄 수 있습니다.',
+			REVIEW_6:
+				'Redouan과 함께한 모범적인 투어! 메디나를 알아가는 정말 훌륭한 방법이었습니다. 투어는 세세하고 흥미로웠지만 모든 것을 흡수할 수 있는 완벽한 속도로 진행되었으며, 각 명소에서 충분한 시간이 주어졌습니다. 완전히 유연하게 우리의 필요에 맞게 배려해 주었고, 지식이 풍부했으며 모로코 여행의 나머지 부분을 최대한 활용하기 위한 소중한 조언을 아끼지 않았습니다. 강력히 추천합니다.',
+			REVIEW_7:
+				'정말 믿기지 않을 정도로 훌륭했습니다! 투어 가이드 Hazly는 환상적이었고, 모든 것에 대해 충분한 감사를 표할 수 없을 정도입니다! 그는 모든 것을 보여주고 설명해 주는 데 충분한 시간을 들였습니다. 다른 보트들이 서둘러 지나치는 동안 우리는 항상 뒤에 남아 놀라운 전경과 마주친 아름다운 동물들을 즐겼습니다. Hazly는 동물과 맹그로브에 대해 모든 것을 설명해 주었고 모두에게 믿을 수 없을 만큼 인내심 있고 사려 깊었습니다. 그는 완벽한 각도를 알고 있어, 그가 찍어 준 사진들이 정말 멋있습니다! 우리의 가이드가 Hazly였다는 것에 충분히 감사할 수 없습니다. 그가 기대를 훨씬 뛰어넘어 그날 만난 다른 어떤 가이드보다도 월등히 훌륭했다는 느낌이 들었습니다. 투어 자체도 완벽합니다. 볼 수 있는 모든 것을 방문하고 서두르지 않고 각 지점에서 충분한 시간을 보냅니다. 정말 정말 정말 모두에게 이 회사를 선택하길 권하며, 가능하다면 Hazly를 요청하세요! 믿어보세요, 후회하지 않을 거예요!',
+			REVIEW_8:
+				'Headout을 통해 Kennedy Space Center 티켓을 예약한 것은 플로리다 전체 여정의 하이라이트 중 하나였습니다. 첫 번째 단계부터 경험이 원활했습니다. 즉각적인 확인, 명확한 안내 그리고 방문 당일 완전히 스트레스 없는 입장이 이루어졌습니다. Kennedy Space Center 자체는 정말 장관이며 깊은 감동을 주었습니다. 진짜 로켓 옆에 서고, 전설적인 우주왕복선 Atlantis를 가까이서 보고, 역사적인 발사 현장을 버스 투어로 돌아보면서 우주 역사의 일부가 된 것 같은 느낌을 받았습니다. 온 가족에게 믿기 어려울 정도로 영감을 주고 감동적이며 교육적인 경험이었고, 아이에게는 순수한 마법과 같은 시간이었습니다. Headout은 최고 수준의 서비스로 세계 최고 수준의 명소를 제공했습니다. 진정 일생에 한 번인 경험으로, 지불한 모든 금액의 가치가 있었고, 영원히 기억에 남을 것입니다. 적극 추천합니다.',
+			REVIEW_9:
+				'Headout으로 예약하는 것은 빠르고 쉽습니다. 푸꾸옥 섬에 있는 동안 SunWorld Aquatopia/케이블카/Sunset Town의 Kiss Bridge와 VinWonders 테마파크에 가기 위해 지금까지 두 번 사용했습니다. 최저 가격과 즉각적인 예약 확인, 입장을 편하게 해주는 스캔 가능한 QR 코드까지 갖추고 있습니다.',
+			REVIEW_10:
+				'우리는 치첸이트사에 매우 만족합니다. 날짜를 혼동했지만 귀사 직원이 도와주어 투어 날짜를 변경해 주었습니다. 매우 친절하게 소통해 주셨습니다. 가이드도 매우 훌륭했습니다. 모든 것을 최고로 평가합니다.',
+		},
+	},
 };

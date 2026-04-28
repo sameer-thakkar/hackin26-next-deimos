@@ -1521,10 +1521,20 @@ export const DA = {
 		PARTNER_VERIFIED_TOOLTIP_CONTENT:
 			'Denne anmeldelse er indsendt af en gæst til den lokale partner, der står for denne oplevelse, og er blevet delt med Headout.',
 		REVIEW_SECTION_HEADER: 'Hvad vores gæster siger',
-		HEADING: 'Fra glade kunder',
+		HEADING: 'Hvad vores gæster siger',
 		HEADING_BOOSTER_TEXT: 'Elsket af over 35 millioner',
 		SEE_MORE_BUTTON_TEXT: 'Vis alle {0} anmeldelser',
 		REVIEW_CARD_MODAL_TITLE: 'Review',
+		X_MORE: '{0} more',
+		READ_LESS: 'Read less',
+		SHOW_ORIGINAL: 'Show original',
+		SHOW_TRANSLATION: 'Show translation',
+		REVIEW_PERSONAS: {
+			COUPLE: 'Par',
+			SOLO: 'Solo',
+			FAMILY: 'Familie',
+			GROUP: 'Gruppe',
+		},
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0} på din måde',
@@ -2255,25 +2265,38 @@ export const DA = {
 	GUARANTEE_PAGE: {
 		HERO: {
 			PRIMARY_HEADING: 'Headout',
-			SECONDARY_HEADING: 'beskytter alle dine bookinger',
-			DESCRIPTION:
+			PROMO_TITLE: 'beskytter alle dine bookinger',
+			PROMO_DESCRIPTION:
 				'Vi går langt for at sikre, at din oplevelse bliver intet mindre end fantastisk. Det fortjener du, altid.',
+			SCROLL_TO_VIEW: 'SCROLL NED',
 		},
 		CARDS: [
 			{
-				TITLE: '100 % billetgaranti',
-				DETAILS:
-					'Du får altid gyldige billetter til præcis det, du har bestilt, og i god tid før dit besøg. Hvis vi ikke kan levere de rigtige billetter, retter vi det hurtigt og i god tid før dit besøg. Hvis vi ikke gør det godt nok, får du pengene tilbage med det samme.',
+				TITLE_PREFIX: '100 % ',
+				TITLE_HIGHLIGHT: 'billet',
+				TITLE_SUFFIX: 'garanti',
+				POINTS: [
+					'Du får altid gyldige billetter til præcis det, du har bestilt, og i god tid før dit besøg. Hvis vi ikke kan levere de rigtige billetter, retter vi det hurtigt og i god tid før dit besøg.',
+					'Hvis vi ikke gør det godt nok, får du pengene tilbage med det samme.',
+				],
 			},
 			{
-				TITLE: '100% oplevelsesgaranti',
-				DETAILS:
-					'Din oplevelse vil finde sted som beskrevet. Hvis en attraktion er lukket, eller vores lokale partner aflyser, bliver du straks ombooket til en tilsvarende eller bedre oplevelse. Hvis du ikke er tilfreds med den, får du pengene tilbage med det samme.',
+				TITLE_PREFIX: '100 % ',
+				TITLE_HIGHLIGHT: 'oplevelse',
+				TITLE_SUFFIX: 'sgaranti',
+				POINTS: [
+					'Din oplevelse vil finde sted som beskrevet. Hvis en attraktion er lukket, eller vores lokale partner aflyser, bliver du straks ombooket til en tilsvarende eller bedre oplevelse.',
+					'Hvis du ikke er tilfreds med den, får du pengene tilbage med det samme.',
+				],
 			},
 			{
-				TITLE: '100 % garanti for hjælp',
-				DETAILS:
-					'Du er aldrig alene. Vi er tilgængelige døgnet rundt på flere sprog via e-mail, opkald eller chat og tilstræber at løse alle spørgsmål inden for 48 timer. Hvis vi forventer en forsinkelse på grund af afhængighed af lokale partnere, vil vi altid give en klar opdatering inden for 24 timer efter, at du har kontaktet os.',
+				TITLE_PREFIX: '24/7 ',
+				TITLE_HIGHLIGHT: 'assistance',
+				TITLE_SUFFIX: 'garanti',
+				POINTS: [
+					'Du er aldrig alene. Vi er tilgængelige døgnet rundt på flere sprog via e-mail, opkald eller chat og tilstræber at løse alle spørgsmål inden for 48 timer.',
+					'Hvis vi forventer en forsinkelse på grund af afhængighed af lokale partnere, vil vi altid give en klar opdatering inden for 24 timer efter, at du har kontaktet os.',
+				],
 			},
 		],
 		FAQ: {
@@ -2327,6 +2350,28 @@ export const DA = {
 					DEFAULT_EXPANDED: false,
 				},
 			],
+		},
+		REVIEWS: {
+			REVIEW_1:
+				'En glidende og uforglemmelig oplevelse\n\nEiffeltårnets guidede tur med elevator var absolut det værd. Den reserverede adgang sparede os for meget tid, og alt var meget velorganiseret fra start til slut. Vores guide var vidende og engagerende og delte interessante fakta og historier, der gjorde oplevelsen endnu mere fornøjelig.\n\nAt tage elevatoren op var nemt og behageligt, og udsigten fra anden sal og især toppen var betagende. At have garanteret adgang fjernede al stress, så vi fuldt ud kunne nyde øjeblikket.\n\nJeg anbefaler på det varmeste denne tur til alle, der besøger Paris og ønsker en problemfri oplevelse og mindeværdige udsigter over byen. Det er bestemt et højdepunkt på turen!',
+			REVIEW_2:
+				'At booke vores weekendbesøg på Dubai Safari Park via Headout-appen var glat og problemfrit. Appen var nem at navigere, billettilgængelighed var klar, og øjeblikkelig bekræftelse gjorde planlægningen stressfri. Adgang med digitale billetter var problemfri, selv i en travl weekend. Besøget i sig selv var hyggeligt og velorganiseret med en smukt vedligeholdt park og en mindeværdig safarieoplevelse. Samlet set gjorde Headout hele udflugten meget bekvem.',
+			REVIEW_3:
+				'En strålende aften fra begyndelse til slut: En velorganiseret og hurtig adgang med venligt og hjælpsomt personale. Et smukt, historisk sted. Et show der startede til tiden og viste alle de højenergiske professionelle, man forventer at se på en London-scene. Hamilton fænger fra start til slut, og den smukke, følelsesmæssige afslutning var uvurderlig. Flot arbejde til cast og crew: hip, hip, hurra!',
+			REVIEW_4:
+				'Fantastisk oplevelse for børn og voksne\nMange kunstudstillinger at se, særligt balloner, kugle- og vandkunstudstillingerne\nJeg begik en fejl og ankom på en senere dato, billetter var udløbet! Hr. Alfarsi var dog super hjælpsom og lykkedes med at løse problemet og skaffe os nye billetter med det samme',
+			REVIEW_5:
+				'Burj Khalifa var et absolut højdepunkt på vores ferie i Dubai. Headouts priser var super konkurrencedygtige. Vi bookede Burj Khalifa med Cafe Treat, Museum of the Future, Dubai Aquarium, Dubai Frame og Global Village-billetter alt via Headout.\n\nBilletter på stedet eller fra andre apps var alt for dyre. Jeg tror, Headouts samarbejde med tredjepartsleverandører er meget stærkt, mens andre apps stadig halter bagud.\n\nVores oplevelse var absolut fantastisk. Jeg, min kone og barn nød Dubai rigtig meget. Når det kom til at planlægge et besøg på et fremtrædende sted, kunne man altid mærke Headouts stille hjælp. Alt i alt var det en velspenderet rejse.\n\nHurtigt tip: køb dine billetter online for at spare en masse penge og kostbar tid i lange køer uden for hvert sted.',
+			REVIEW_6:
+				'En forbilledlig tur med Redouan! Dette var en fantastisk måde at lære Medina at kende. Turen var detaljeret og fascinerende, men i et perfekt tempo til at tage det hele ind; der var masser af tid ved hver attraktion. Helt fleksibel og opmærksom på vores behov, meget vidende og gav værdifulde råd til at få det bedste ud af resten af vores tur til Marokko. Stærkt anbefalet.',
+			REVIEW_7:
+				'Hinsides fantastisk! Vores tourguide Hazly var fantastisk, kan ikke takke ham nok for alt! Han tog sig tid til at vise og forklare os alt. Mens andre både ilede forbi alt, blev vi altid bagved og nød de fantastiske udsigter og alle de smukke dyr, vi stødte på. Hazly forklarede os alt om dyrene og mangroven og var utroligt tålmodig og hensynsfuld med alle. Han kender den perfekte vinkel, det er sikkert — vores fotos taget af ham ser utrolige ud! Vi kan simpelthen ikke takke nok for at have Hazly som vores guide; vi føler, at han gik langt ud over og toppede enhver anden guide, vi mødte den dag. Selve turen er bare perfekt, da man besøger alt, der er at se, og bruger mere end nok tid på hvert sted uden nogen travlhed. Vi anbefaler virkelig virkelig virkelig alle at vælge dette firma og om muligt spørge efter Hazly! Tro mig, du fortryder det ikke!',
+			REVIEW_8:
+				'At booke Kennedy Space Center-billetter via Headout viste sig at være et af højdepunkterne på hele vores Florida-rejse. Fra allerførste skridt var oplevelsen problemfri — øjeblikkelig bekræftelse, klare instruktioner og helt stressfri adgang på besøgsdagen. Kennedy Space Center i sig selv er absolut spektakulært og dybt rørende. At stå ved siden af rigtige raketter, se den legendariske rumfærge Atlantis på nært hold og tage busruten rundt på historiske affyringsområder fik os til at føle os som en del af rumhistorien. Det var en utrolig inspirerende, følelsesladet og lærerig oplevelse for hele vores familie og ren magi for vores barn. Headout leverede en verdensklasse-attraktion med service i topklasse. Virkelig en oplevelse én gang i livet, hvert dollar værd, og noget vi vil huske for evigt. Stærkt anbefalet.',
+			REVIEW_9:
+				'At booke med Headout er hurtigt og nemt. Jeg har brugt det to gange indtil videre på Phu Quoc-øen for at komme til SunWorld Aquatopia/kabelbane/Kiss Bridge i Sunset Town og VinWonders-forlystelsesparken. Bedste priser og øjeblikkelig bekræftelse med scannbare QR-koder for at gøre adgangen nem.',
+			REVIEW_10:
+				'Vi er meget glade for Chichén Itzá. Jeg forvekslede datoen, men jeres virksomheds personale hjalp mig og ændrede datoen for turen. De kommunikerede meget venligt. Guiden var også meget god. Jeg vurderer alt som fremragende.',
 		},
 	},
 	PROCESSING_YOUR_PAYMENT: 'Betaling i gang',
