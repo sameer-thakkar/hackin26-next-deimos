@@ -162,8 +162,6 @@ export const IT = {
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: 'Verifica la disponibilità',
-	CBB_CHECK_AVAIL_EXP_A: 'Controlla la disponibilità',
-	CBB_CHECK_AVAIL_EXP_B: 'Vai ai biglietti',
 
 	// suppoertcard.jsx, PPSC , pp-> Product page
 	PPSC_CONTACT_TITLE: 'Hai dei dubbi?',

@@ -53,8 +53,6 @@ export const RU = {
 		YOUR_PICK: 'Ваш выбор',
 	},
 	CBB_CHECK_AVAIL: 'Проверить наличие',
-	CBB_CHECK_AVAIL_EXP_A: 'Проверить наличие',
-	CBB_CHECK_AVAIL_EXP_B: 'Проверить наличие',
 	CBB_BOOK_NOW: 'Забронировать сейчас',
 	PPSC_CONTACT_TITLE: 'У вас есть вопросы?',
 	PPSC_CONTACT_DESC: 'Без колебаний обращайтесь в нашу службу поддержки 24/7',

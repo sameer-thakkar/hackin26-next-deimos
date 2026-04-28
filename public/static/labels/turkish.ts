@@ -56,8 +56,6 @@ export const TR = {
 		BOOKED_THIS: '{0} kişi rezervasyon yaptı',
 	},
 	CBB_CHECK_AVAIL: 'Rezervasyon ara',
-	CBB_CHECK_AVAIL_EXP_A: 'Rezervasyon ara',
-	CBB_CHECK_AVAIL_EXP_B: 'Rezervasyon ara',
 	CBB_BOOK_NOW: 'Hemen rezervasyon yapın',
 	PPSC_CONTACT_TITLE: 'Bir sorunuz mu var?',
 	PPSC_CONTACT_DESC:

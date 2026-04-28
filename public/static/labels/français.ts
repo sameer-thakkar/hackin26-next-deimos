@@ -193,8 +193,6 @@ export const FR = {
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: 'Vérifier la disponibilité',
-	CBB_CHECK_AVAIL_EXP_A: 'Voir les offres',
-	CBB_CHECK_AVAIL_EXP_B: 'Voir les dates disponibles',
 
 	// suppoertcard.jsx, PPSC , pp-> Product page
 	PPSC_CONTACT_TITLE: 'Vous avez des questions ?',

@@ -109,8 +109,6 @@ export const PT = {
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: 'Verificar disponibilidade',
-	CBB_CHECK_AVAIL_EXP_A: 'Ver datas disponíveis',
-	CBB_CHECK_AVAIL_EXP_B: 'Verificar disponibilidade',
 	CBB_BOOK_NOW: 'Reserve já',
 	CBB_CTA: 'Vamos lá',
 	// supportcard.jsx, PPSC , pp-> Product page

@@ -53,8 +53,6 @@ export const PL = {
 		YOUR_PICK: 'Twój wybór',
 	},
 	CBB_CHECK_AVAIL: 'Sprawdź dostępność',
-	CBB_CHECK_AVAIL_EXP_A: 'Sprawdź dostępność',
-	CBB_CHECK_AVAIL_EXP_B: 'Sprawdź dostępność',
 	CBB_BOOK_NOW: 'Zarezerwuj teraz',
 	PPSC_CONTACT_TITLE: 'Masz jakieś pytania?',
 	PPSC_CONTACT_DESC:

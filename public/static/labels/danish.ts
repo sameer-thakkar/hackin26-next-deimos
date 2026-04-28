@@ -56,8 +56,6 @@ export const DA = {
 		YOUR_PICK: 'Dit valg',
 	},
 	CBB_CHECK_AVAIL: 'Tjek tilgængelighed',
-	CBB_CHECK_AVAIL_EXP_A: 'Vis tilgængelighed',
-	CBB_CHECK_AVAIL_EXP_B: 'Tjek tilgængelighed',
 	CBB_BOOK_NOW: 'Book nu',
 	PPSC_CONTACT_TITLE: 'Har du nogen spørgsmål?',
 	PPSC_CONTACT_DESC:

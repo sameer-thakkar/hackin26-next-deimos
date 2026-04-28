@@ -4,7 +4,6 @@ import Cookies from 'js-cookie';
 import {
 	setExperimentsData,
 	setExperimentsLoading,
-	setIsClientSideExperimentResolutionPending,
 } from 'src/actions/experiments';
 
 import { sendCoralogixLog } from 'Utils/coralogix/log';
@@ -53,8 +52,6 @@ const getAndSetExperimentFromCookies = ({
 			severity: 'ERROR',
 		});
 		dispatch(setExperimentsLoading(false));
-	} finally {
-		dispatch(setIsClientSideExperimentResolutionPending(false));
 	}
 };
 

@@ -1,14 +1,11 @@
 import defaultsDeep from 'lodash/defaultsDeep';
 
-import type { TSupportedLanguageCode } from '@headout/espeon/constants/localisation';
-
 import dayjs from 'Utils/dayjsUtil';
 import { getBaseUrl } from 'Utils/urlUtils';
 
 import {
 	ACTIVE_LANGUAGE_CODES,
 	COOKIE,
-	DEFAULT_LANG,
 	LANGS_WITH_SPECIAL_PERCENTAGE_FORMATTING,
 	MICROSOFT_LCID_MAP,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
@@ -36,17 +33,6 @@ import 'dayjs/locale/ro';
 import 'dayjs/locale/tr';
 import 'dayjs/locale/sv';
 import 'dayjs/locale/nb';
-
-export const resolveLang = (
-	lang: string | string[] | undefined,
-	fallback: string = DEFAULT_LANG,
-): TSupportedLanguageCode => {
-	const raw = Array.isArray(lang) ? lang[0] : lang ?? fallback;
-	if (typeof raw !== 'string' || !raw) {
-		return fallback.toLowerCase() as TSupportedLanguageCode;
-	}
-	return raw.toLowerCase() as TSupportedLanguageCode;
-};
 
 export const initGlobalLocale = ({
 	lang,

@@ -57,8 +57,6 @@ export const NO = {
 		BOOKED_THIS: '{0} har bestilt dette',
 	},
 	CBB_CHECK_AVAIL: 'Sjekk tilgjengelighet',
-	CBB_CHECK_AVAIL_EXP_A: 'Se tilgjengelighet',
-	CBB_CHECK_AVAIL_EXP_B: 'Sjekk tilgjengelighet',
 	CBB_BOOK_NOW: 'Bestill nå',
 	PPSC_CONTACT_TITLE: 'Har du noen spørsmål?',
 	PPSC_CONTACT_DESC: 'Du kan kontakte supportteamet døgnet rundt',

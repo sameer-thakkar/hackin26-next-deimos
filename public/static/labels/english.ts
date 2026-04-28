@@ -75,8 +75,6 @@ export const LABELS = {
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: 'Check availability',
-	CBB_CHECK_AVAIL_EXP_A: 'Check availability',
-	CBB_CHECK_AVAIL_EXP_B: 'Check availability',
 
 	CBB_BOOK_NOW: 'Book now',
 

@@ -76,8 +76,6 @@ export const NL = {
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: 'Bekijk beschikbaarheid',
-	CBB_CHECK_AVAIL_EXP_A: 'Plan je ervaring',
-	CBB_CHECK_AVAIL_EXP_B: 'Kies je tickets',
 
 	CBB_BOOK_NOW: 'Reserveer nu',
 
