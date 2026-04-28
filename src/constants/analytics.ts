@@ -645,3 +645,6 @@ const SORT_TYPE_LABELS = {
 	PRICE_LOW_TO_HIGH: 'CP_PRICE_LOW_HIGH',
 	PRICE_HIGH_TO_LOW: 'CP_PRICE_HIGH_LOW',
 };
+
+export const PAGE_SUB_TYPE = 'unknown';
+export const SERVICE = 'next-deimos';

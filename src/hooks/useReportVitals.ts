@@ -8,15 +8,17 @@ import {
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { getHost } from 'Utils/stateUtils';
 
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, PAGE_SUB_TYPE, SERVICE } from 'Constants/analytics';
 
 const useReportVitalsWithOmniscient = () => {
 	const currentPage = useSelector((state: any) => state?.page?.currentPage);
 	const isDesktop = PlatformUtils.isDesktop();
 	const platform = isDesktop ? 'desktop' : 'mobile';
 	const pageType = currentPage || 'unknown';
-	const mbType = 'headout';
+	const host = useSelector(getHost);
+	const domain = host || 'unknown';
 	const omniscientUrl = process.env.NEXT_PUBLIC_OMNISCIENT_URL;
 
 	useReportVitals({
@@ -31,7 +33,9 @@ const useReportVitalsWithOmniscient = () => {
 					event: ANALYTICS_EVENTS.WEB_VITALS_CAPTURED,
 					browser: detectBrowser(),
 					platform,
-					mbType,
+					pageSubType: PAGE_SUB_TYPE,
+					service: SERVICE,
+					domain,
 					pageType: pageType.toLowerCase(),
 					...metrics,
 				});
