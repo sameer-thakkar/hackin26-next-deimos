@@ -151,10 +151,10 @@ export const ProductContent = styled.div<{
 	$hasSubtext?: boolean;
 }>`
 	display: grid;
-	grid-gap: 0.25rem 0;
-	grid-template-columns: minmax(0, 1fr) auto;
+	grid-gap: ${token('spacing.space.4')} ${token('spacing.space.6')};
+	grid-template-columns: auto minmax(0, 1fr);
 	grid-template-areas:
-		'tour-l2booster tour-rating'
+		'tour-rating tour-l2booster'
 		'tour-name tour-name'
 		${({ hasDescriptors }) =>
 			hasDescriptors ? `'tour-descriptors tour-descriptors'` : ''}
@@ -172,26 +172,35 @@ export const ProductContent = styled.div<{
 
 export const L2Booster = styled.div`
 	grid-area: tour-l2booster;
-	align-self: center;
+	display: flex;
+	align-items: center;
+	gap: ${token('spacing.space.6')};
+	overflow: hidden;
+
+	.dot-spacer {
+		width: 3px;
+		height: 3px;
+		border-radius: 10px;
+		background: ${token('colors.core.grey.700')};
+		flex-shrink: 0;
+		margin-top: ${token('spacing.space.2')};
+	}
 
 	.l2-booster-label {
-		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
+		color: ${token('colors.core.grey.700')};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
-		width: 12.1875rem;
-	}
-
-	svg {
-		height: 1rem;
-		width: 1rem;
+		flex: 1;
+		min-width: 0;
 	}
 `;
 
 export const ProductRatingContainer = styled.div<{
 	$isSafari?: boolean;
 }>`
+	grid-area: tour-rating;
 	display: flex;
 	align-items: center;
 	justify-self: start;

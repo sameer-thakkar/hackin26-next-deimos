@@ -818,30 +818,48 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 
 .c22 {
   display: grid;
-  grid-gap: 0.25rem 0;
-  grid-template-columns: minmax(0,1fr) auto;
-  grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name' 'tour-descriptors tour-descriptors' 'next-available-date next-available-date' 'tour-price tour-price';
+  grid-gap: 4px 6px;
+  grid-template-columns: auto minmax(0,1fr);
+  grid-template-areas: 'tour-rating tour-l2booster' 'tour-name tour-name' 'tour-descriptors tour-descriptors' 'next-available-date next-available-date' 'tour-price tour-price';
 }
 
 .c32 {
   display: grid;
-  grid-gap: 0.25rem 0;
-  grid-template-columns: minmax(0,1fr) auto;
-  grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name'  'next-available-date next-available-date' 'tour-price tour-price';
+  grid-gap: 4px 6px;
+  grid-template-columns: auto minmax(0,1fr);
+  grid-template-areas: 'tour-rating tour-l2booster' 'tour-name tour-name'  'next-available-date next-available-date' 'tour-price tour-price';
 }
 
-.c23 {
+.c28 {
   grid-area: tour-l2booster;
-  -webkit-align-self: center;
-  -ms-flex-item-align: center;
-  align-self: center;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
 }
 
-.c23 .l2-booster-label {
+.c28 .dot-spacer {
+  width: 3px;
+  height: 3px;
+  border-radius: 10px;
+  background: #666666;
+  -webkit-flex-shrink: 0;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.c28 .l2-booster-label {
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 300;
   font-style: normal;
   font-feature-settings: normal;
   line-height: 16px;
@@ -852,15 +870,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  width: 12.1875rem;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 0;
 }
 
-.c23 svg {
-  height: 1rem;
-  width: 1rem;
-}
-
-.c27 {
+.c26 {
+  grid-area: tour-rating;
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -873,7 +890,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   margin-right: auto;
 }
 
-.c28 {
+.c27 {
   display: grid;
   grid-template-columns: auto auto;
   -webkit-align-items: center;
@@ -888,7 +905,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   color: #666666;
 }
 
-.c25 {
+.c24 {
   grid-area: tour-descriptors;
   display: grid;
   -webkit-align-items: flex-start;
@@ -899,7 +916,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   margin: 0.25rem 0 0.0625rem 0;
 }
 
-.c26 {
+.c25 {
   display: grid;
   grid-template-columns: 1rem auto;
   grid-column-gap: 0.25rem;
@@ -909,7 +926,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   align-items: end;
 }
 
-.c26 .descriptor-text {
+.c25 .descriptor-text {
   color: #666666;
   font-size: 0.875rem;
   line-height: 1rem;
@@ -917,18 +934,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   font-weight: 300;
 }
 
-.c26 svg {
+.c25 svg {
   height: 1rem;
   width: 1rem;
 }
 
-.c24 {
+.c23 {
   grid-area: tour-name;
   width: 100%;
   overflow: hidden;
 }
 
-.c24 span {
+.c23 span {
   overflow: hidden;
   white-space: break-spaces;
   display: -webkit-box !important;
@@ -1961,15 +1978,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Combo
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -1979,11 +1987,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -2009,11 +2017,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.2 out of 5 stars based on 6,240 reviews"
@@ -2066,6 +2074,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Combo
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -2178,15 +2198,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Rome
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -2196,11 +2207,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.3 out of 5 stars based on 27,436 reviews"
@@ -2253,6 +2264,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Rome
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -2353,15 +2376,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Kaikoura
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -2371,11 +2385,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -2401,11 +2415,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="NEW"
@@ -2422,6 +2436,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Kaikoura
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -2522,15 +2548,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Santorini
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -2540,11 +2557,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -2570,11 +2587,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.8 out of 5 stars based on 853 reviews"
@@ -2627,6 +2644,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Santorini
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -2747,15 +2776,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Rome
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -2765,11 +2785,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -2795,11 +2815,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="NEW"
@@ -2816,6 +2836,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Rome
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -2916,15 +2948,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Phuket
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -2934,11 +2957,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -2964,11 +2987,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.3 out of 5 stars based on 553 reviews"
@@ -3021,6 +3044,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Phuket
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -3133,15 +3168,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Paris
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3151,11 +3177,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -3181,11 +3207,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.5 out of 5 stars based on 84 reviews"
@@ -3238,6 +3264,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Paris
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -3332,15 +3370,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Barcelona
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3350,11 +3379,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -3380,11 +3409,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.2 out of 5 stars based on 340 reviews"
@@ -3437,6 +3466,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Barcelona
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -3531,15 +3572,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      London
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3549,11 +3581,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -3579,11 +3611,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.7 out of 5 stars based on 1,160 reviews"
@@ -3636,6 +3668,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      London
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -3730,15 +3774,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Singapore
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3748,11 +3783,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -3778,11 +3813,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 3.0 out of 5 stars based on 37 reviews"
@@ -3835,6 +3870,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Singapore
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -3955,15 +4002,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Dubai
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3973,11 +4011,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -4003,11 +4041,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.2 out of 5 stars based on 21,247 reviews"
@@ -4060,6 +4098,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Dubai
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -4160,15 +4210,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Dubai
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -4178,11 +4219,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -4208,11 +4249,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="NEW"
@@ -4229,6 +4270,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Dubai
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -4323,15 +4376,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Rome
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -4341,11 +4385,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -4371,11 +4415,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.4 out of 5 stars based on 1,790 reviews"
@@ -4428,6 +4472,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Rome
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -4522,15 +4578,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Mont Saint Michel
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -4540,11 +4587,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -4570,11 +4617,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="NEW"
@@ -4591,6 +4638,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </span>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Mont Saint Michel
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -4684,15 +4743,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Dubai
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -4702,11 +4752,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -4732,11 +4782,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.2 out of 5 stars based on 7,691 reviews"
@@ -4789,6 +4839,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Dubai
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -4909,15 +4971,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      London
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -4927,11 +4980,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -4957,11 +5010,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.4 out of 5 stars based on 9,348 reviews"
@@ -5014,6 +5067,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      London
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -6470,15 +6535,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Athens
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -6488,11 +6544,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.4 out of 5 stars based on 32,764 reviews"
@@ -6545,6 +6601,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Athens
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -6664,15 +6732,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Interlaken
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -6682,11 +6741,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -6712,11 +6771,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.5 out of 5 stars based on 2,925 reviews"
@@ -6769,6 +6828,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Interlaken
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -6862,15 +6933,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Barcelona
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -6880,11 +6942,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -6910,11 +6972,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.4 out of 5 stars based on 32,221 reviews"
@@ -6967,6 +7029,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Barcelona
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -7060,15 +7134,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Dubai
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -7078,11 +7143,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.5 out of 5 stars based on 204 reviews"
@@ -7135,6 +7200,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Dubai
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -7254,15 +7331,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Hobart
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -7272,11 +7340,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -7302,11 +7370,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.3 out of 5 stars based on 1,603 reviews"
@@ -7359,6 +7427,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Hobart
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -7452,15 +7532,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      London
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -7470,11 +7541,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -7500,11 +7571,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.6 out of 5 stars based on 4,225 reviews"
@@ -7557,6 +7628,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      London
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -7656,15 +7739,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Rome
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -7674,11 +7748,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -7704,11 +7778,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.4 out of 5 stars based on 60 reviews"
@@ -7761,6 +7835,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Rome
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -7854,15 +7940,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Paris
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -7872,11 +7949,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -7902,11 +7979,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.4 out of 5 stars based on 6,227 reviews"
@@ -7959,6 +8036,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Paris
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -8058,15 +8147,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Hunter Valley
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -8076,11 +8156,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -8106,11 +8186,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.5 out of 5 stars based on 723 reviews"
@@ -8163,6 +8243,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Hunter Valley
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -8249,15 +8341,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      New York
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -8267,11 +8350,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.5 out of 5 stars based on 2,681 reviews"
@@ -8324,6 +8407,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      New York
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -8423,15 +8518,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Munich
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -8441,11 +8527,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -8471,11 +8557,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.3 out of 5 stars based on 505 reviews"
@@ -8528,6 +8614,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Munich
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -8620,15 +8718,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Mexico City
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -8638,11 +8727,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -8668,11 +8757,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.3 out of 5 stars based on 101 reviews"
@@ -8725,6 +8814,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Mexico City
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -8811,15 +8912,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Madrid
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -8829,11 +8921,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -8859,11 +8951,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.7 out of 5 stars based on 78,935 reviews"
@@ -8916,6 +9008,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Madrid
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -9015,15 +9119,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Brisbane
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -9033,11 +9128,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -9063,11 +9158,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.2 out of 5 stars based on 245 reviews"
@@ -9120,6 +9215,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Brisbane
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -9206,15 +9313,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Paris
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -9224,11 +9322,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -9254,11 +9352,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.3 out of 5 stars based on 3,229 reviews"
@@ -9311,6 +9409,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Paris
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -9410,15 +9520,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Prague
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -9428,11 +9529,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -9458,11 +9559,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.3 out of 5 stars based on 1,640 reviews"
@@ -9515,6 +9616,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Prague
+                    </span>
                   </div>
                   <div
                     class="c29"
@@ -9608,15 +9721,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c23"
-                  >
-                    <span
-                      class="notranslate block l2-booster-label"
-                    >
-                      Florence
-                    </span>
-                  </div>
-                  <div
-                    class="c24"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -9626,11 +9730,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25"
+                    class="c24"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <svg
                         aria-hidden="true"
@@ -9656,11 +9760,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27 product-review-wrapper"
+                    class="c26 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c28"
+                      class="c27"
                     >
                       <div
                         aria-label="Rating: 4.1 out of 5 stars based on 13,742 reviews"
@@ -9713,6 +9817,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div
+                    class="c28"
+                  >
+                    <span
+                      class="dot-spacer"
+                    />
+                    <span
+                      class="notranslate l2-booster-label"
+                    >
+                      Florence
+                    </span>
                   </div>
                   <div
                     class="c29"

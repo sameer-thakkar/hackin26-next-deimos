@@ -195,30 +195,48 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
 
 .c4 {
   display: grid;
-  grid-gap: 0.25rem 0;
-  grid-template-columns: minmax(0,1fr) auto;
-  grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name' 'tour-descriptors tour-descriptors' 'next-available-date next-available-date' 'tour-price tour-price';
+  grid-gap: 4px 6px;
+  grid-template-columns: auto minmax(0,1fr);
+  grid-template-areas: 'tour-rating tour-l2booster' 'tour-name tour-name' 'tour-descriptors tour-descriptors' 'next-available-date next-available-date' 'tour-price tour-price';
 }
 
 .c14 {
   display: grid;
-  grid-gap: 0.25rem 0;
-  grid-template-columns: minmax(0,1fr) auto;
-  grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name'  'next-available-date next-available-date' 'tour-price tour-price';
+  grid-gap: 4px 6px;
+  grid-template-columns: auto minmax(0,1fr);
+  grid-template-areas: 'tour-rating tour-l2booster' 'tour-name tour-name'  'next-available-date next-available-date' 'tour-price tour-price';
 }
 
-.c5 {
+.c10 {
   grid-area: tour-l2booster;
-  -webkit-align-self: center;
-  -ms-flex-item-align: center;
-  align-self: center;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
 }
 
-.c5 .l2-booster-label {
+.c10 .dot-spacer {
+  width: 3px;
+  height: 3px;
+  border-radius: 10px;
+  background: #666666;
+  -webkit-flex-shrink: 0;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.c10 .l2-booster-label {
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 300;
   font-style: normal;
   font-feature-settings: normal;
   line-height: 16px;
@@ -229,15 +247,14 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  width: 12.1875rem;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  min-width: 0;
 }
 
-.c5 svg {
-  height: 1rem;
-  width: 1rem;
-}
-
-.c9 {
+.c8 {
+  grid-area: tour-rating;
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -250,7 +267,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   margin-right: auto;
 }
 
-.c10 {
+.c9 {
   display: grid;
   grid-template-columns: auto auto;
   -webkit-align-items: center;
@@ -265,7 +282,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   color: #666666;
 }
 
-.c7 {
+.c6 {
   grid-area: tour-descriptors;
   display: grid;
   -webkit-align-items: flex-start;
@@ -276,7 +293,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   margin: 0.25rem 0 0.0625rem 0;
 }
 
-.c8 {
+.c7 {
   display: grid;
   grid-template-columns: 1rem auto;
   grid-column-gap: 0.25rem;
@@ -286,7 +303,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   align-items: end;
 }
 
-.c8 .descriptor-text {
+.c7 .descriptor-text {
   color: #666666;
   font-size: 0.875rem;
   line-height: 1rem;
@@ -294,18 +311,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   font-weight: 300;
 }
 
-.c8 svg {
+.c7 svg {
   height: 1rem;
   width: 1rem;
 }
 
-.c6 {
+.c5 {
   grid-area: tour-name;
   width: 100%;
   overflow: hidden;
 }
 
-.c6 span {
+.c5 span {
   overflow: hidden;
   white-space: break-spaces;
   display: -webkit-box !important;
@@ -449,15 +466,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Combo
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -467,11 +475,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -497,11 +505,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.2 out of 5 stars based on 6,240 reviews"
@@ -554,6 +562,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Combo
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -667,15 +687,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Rome
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -685,11 +696,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.3 out of 5 stars based on 27,436 reviews"
@@ -742,6 +753,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Rome
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -843,15 +866,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Kaikoura
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -861,11 +875,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -891,11 +905,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="NEW"
@@ -912,6 +926,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </span>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Kaikoura
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -1013,15 +1039,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Santorini
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -1031,11 +1048,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -1061,11 +1078,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.8 out of 5 stars based on 853 reviews"
@@ -1118,6 +1135,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Santorini
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -1239,15 +1268,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Rome
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -1257,11 +1277,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -1287,11 +1307,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="NEW"
@@ -1308,6 +1328,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </span>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Rome
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -1409,15 +1441,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Phuket
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -1427,11 +1450,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -1457,11 +1480,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.3 out of 5 stars based on 553 reviews"
@@ -1514,6 +1537,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Phuket
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -1627,15 +1662,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Paris
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -1645,11 +1671,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -1675,11 +1701,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.5 out of 5 stars based on 84 reviews"
@@ -1732,6 +1758,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Paris
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -1827,15 +1865,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Barcelona
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -1845,11 +1874,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -1875,11 +1904,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.2 out of 5 stars based on 340 reviews"
@@ -1932,6 +1961,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Barcelona
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -2027,15 +2068,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    London
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -2045,11 +2077,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -2075,11 +2107,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.7 out of 5 stars based on 1,160 reviews"
@@ -2132,6 +2164,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    London
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -2227,15 +2271,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Singapore
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -2245,11 +2280,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -2275,11 +2310,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 3.0 out of 5 stars based on 37 reviews"
@@ -2332,6 +2367,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Singapore
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -2453,15 +2500,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Dubai
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -2471,11 +2509,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -2501,11 +2539,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.2 out of 5 stars based on 21,247 reviews"
@@ -2558,6 +2596,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Dubai
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -2659,15 +2709,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Dubai
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -2677,11 +2718,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -2707,11 +2748,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="NEW"
@@ -2728,6 +2769,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </span>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Dubai
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -2823,15 +2876,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Rome
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -2841,11 +2885,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -2871,11 +2915,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.4 out of 5 stars based on 1,790 reviews"
@@ -2928,6 +2972,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Rome
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -3023,15 +3079,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Mont Saint Michel
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -3041,11 +3088,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -3071,11 +3118,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="NEW"
@@ -3092,6 +3139,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </span>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Mont Saint Michel
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -3186,15 +3245,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    Dubai
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -3204,11 +3254,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -3234,11 +3284,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.2 out of 5 stars based on 7,691 reviews"
@@ -3291,6 +3341,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    Dubai
+                  </span>
                 </div>
                 <div
                   class="c11"
@@ -3412,15 +3474,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               >
                 <div
                   class="c5"
-                >
-                  <span
-                    class="notranslate block l2-booster-label"
-                  >
-                    London
-                  </span>
-                </div>
-                <div
-                  class="c6"
                   data-qa-marker="qaid-product-card-title"
                 >
                   <span
@@ -3430,11 +3483,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </span>
                 </div>
                 <div
-                  class="c7"
+                  class="c6"
                   data-qa-marker="qaid-product-card-descriptors"
                 >
                   <div
-                    class="c8"
+                    class="c7"
                   >
                     <svg
                       aria-hidden="true"
@@ -3460,11 +3513,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                 </div>
                 <div
-                  class="c9 product-review-wrapper"
+                  class="c8 product-review-wrapper"
                   data-qa-marker="qaid-product-card-rating"
                 >
                   <div
-                    class="c10"
+                    class="c9"
                   >
                     <div
                       aria-label="Rating: 4.4 out of 5 stars based on 9,348 reviews"
@@ -3517,6 +3570,18 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                       </div>
                     </div>
                   </div>
+                </div>
+                <div
+                  class="c10"
+                >
+                  <span
+                    class="dot-spacer"
+                  />
+                  <span
+                    class="notranslate l2-booster-label"
+                  >
+                    London
+                  </span>
                 </div>
                 <div
                   class="c11"

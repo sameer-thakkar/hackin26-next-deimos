@@ -523,16 +523,6 @@ const ProductCardComponent = ({
 							isTopPicks={isTopPicks}
 							$hasSubtext={hasSubtext}
 						>
-							<Conditional if={showBooster && l2Booster}>
-								<L2Booster>
-									<LSpan
-										data-qa-marker='qaid-l2-booster'
-										className='block l2-booster-label'
-									>
-										{l2Booster}
-									</LSpan>
-								</L2Booster>
-							</Conditional>
 							<StyledProductCardTitleWrapper
 								data-qa-marker='qaid-product-card-title'
 								$hasSubtext={hasSubtext}
@@ -573,6 +563,17 @@ const ProductCardComponent = ({
 									/>
 								</Ratings>
 							</ProductRatingContainer>
+							<Conditional if={showBooster && !!l2Booster}>
+								<L2Booster>
+									<span className='dot-spacer' />
+									<LSpan
+										data-qa-marker='qaid-l2-booster'
+										className='l2-booster-label'
+									>
+										{l2Booster}
+									</LSpan>
+								</L2Booster>
+							</Conditional>
 							<Conditional if={hasSubtext}>
 								<ProductSubText>{subText}</ProductSubText>
 							</Conditional>
