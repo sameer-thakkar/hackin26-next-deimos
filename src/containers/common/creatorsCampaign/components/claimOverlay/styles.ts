@@ -21,10 +21,20 @@ export const styles = {
 	}),
 	imagePlaceholder: css({
 		width: '100%',
-		height: '100%',
 		display: 'flex',
 		justifyContent: 'center',
+		alignItems: 'center',
 		marginBottom: 'space.16',
+		'& picture': {
+			display: 'flex',
+			justifyContent: 'center',
+		},
+		'& img': {
+			maxWidth: '100%',
+			height: 'auto',
+			display: 'block',
+			margin: '0 auto',
+		},
 	}),
 	title: css({
 		textStyle: 'heading.medium',
@@ -33,6 +43,9 @@ export const styles = {
 		'&&': {
 			textAlign: 'center',
 		},
+		'@media (min-width: 1200px)': {
+			textStyle: 'heading.large',
+		},
 	}),
 	subtitle: css({
 		textStyle: 'para.regular',
@@ -40,6 +53,9 @@ export const styles = {
 		marginBottom: 'space.24',
 		'&&': {
 			textAlign: 'center',
+		},
+		'@media (min-width: 1200px)': {
+			textStyle: 'para.medium',
 		},
 	}),
 	actions: css({
@@ -50,5 +66,22 @@ export const styles = {
 	}),
 	button: css({
 		width: '[100%]',
+	}),
+
+	// ─── Desktop Modal ────────────────────────────────────────────────────────
+	desktopContent: css({
+		position: 'relative',
+		padding: 'space.24',
+	}),
+	desktopHeaderRow: css({
+		position: 'absolute',
+		top: '[4px]',
+		right: '0',
+	}),
+	desktopSubtitleError: css({
+		paddingX: '[22px]',
+	}),
+	desktopSubtitleSuccess: css({
+		paddingX: '[43.5px]',
 	}),
 };

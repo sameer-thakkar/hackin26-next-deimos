@@ -1,8 +1,11 @@
 import dynamic from 'next/dynamic';
 
 import { Box, Text } from '@headout/eevee';
+import { cx } from '@headout/pixie/css';
 
-import { AboutTrustPilot } from 'Assets/svg/creatorsCampaign/mobile/AboutTrustpilot';
+import { ABOUT_TRUSTPILOT_URL } from 'Containers/common/creatorsCampaign/constants';
+
+import Image from 'Components/common/image';
 
 import { strings } from 'Constants/strings';
 
@@ -18,9 +21,20 @@ const TrustpilotWidget = dynamic(
 	},
 );
 
-export const TrustpilotCard = () => (
-	<Box className={styles.card}>
-		<AboutTrustPilot />
+type TTrustpilotCardProps = {
+	className?: string;
+};
+
+export const TrustpilotCard = ({ className }: TTrustpilotCardProps) => (
+	<Box className={cx(styles.card, className)}>
+		<Image
+			src={ABOUT_TRUSTPILOT_URL}
+			width={283}
+			height={250}
+			alt=''
+			layout='fixed'
+			className={styles.cardImage}
+		/>
 		<Box className={styles.cardContent}>
 			<Box className={styles.trustpilotBadge}>
 				<TrustpilotWidget

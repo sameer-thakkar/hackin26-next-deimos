@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -137,10 +138,19 @@ const HeaderLogin = ({
 	secondaryButton,
 	showWrapper = true,
 }: HeaderLoginProps) => {
+	const router = useRouter();
+
 	React.useEffect(() => {
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onFetchUserDetails({ cookies });
 	}, []);
+
+	React.useEffect(() => {
+		if (!isUserInfoLoading && !user && router.query.openLogin === 'true') {
+			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
+			openModal();
+		}
+	}, [isUserInfoLoading]);
 
 	const handleSignInButtonClick = () => {
 		trackEvent({

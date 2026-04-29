@@ -9,4 +9,12 @@ export const styles = {
 		overflow: 'hidden',
 		position: 'relative',
 	}),
+	sectionsWrapper: css({
+		'@media (min-width: 1200px)': {
+			display: 'flex',
+			flexDirection: 'column',
+			gap: 'space.96',
+			paddingTop: '[62px]',
+		},
+	}),
 };

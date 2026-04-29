@@ -3,7 +3,10 @@ import dynamic from 'next/dynamic';
 
 import { Box } from '@headout/eevee';
 
+import Conditional from 'Components/common/conditional';
+
 import fetch from 'Utils/fetchWrapper';
+import PlatformUtils from 'Utils/platformUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import {
@@ -12,6 +15,7 @@ import {
 } from 'Constants/constants';
 
 import { HeroSection } from './components/heroSection';
+import { styles } from './styles';
 import type { TCreatorsCampaignProps } from './types';
 
 const AboutHeadout = dynamic(() =>
@@ -29,13 +33,27 @@ const PopularDestinations = dynamic(() =>
 		/* webpackChunkName: "PopularDestinations" */ './components/popularDestinations'
 	).then(mod => mod.PopularDestinations),
 );
+const CreatorsCampaignReviews = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "CreatorsCampaignReviews" */ './components/reviews'
+		).then(mod => mod.CreatorsCampaignReviews),
+	{ ssr: false },
+);
+const TopRecommendations = dynamic(() =>
+	import(
+		/* webpackChunkName: "TopRecommendations" */ './components/topRecommendations'
+	).then(mod => mod.TopRecommendations),
+);
 
 export const CreatorsCampaign = ({
 	campaignId,
 	isSlotAvailable: initialIsSlotAvailable,
+	deepLink,
 }: TCreatorsCampaignProps) => {
+	const isDesktop = PlatformUtils.isDesktop();
 	const [isSlotAvailable, setIsSlotAvailable] = useState(
-		initialIsSlotAvailable,
+		initialIsSlotAvailable ?? false,
 	);
 
 	const refreshCampaignStatus = async () => {
@@ -60,11 +78,20 @@ export const CreatorsCampaign = ({
 			<HeroSection
 				campaignId={campaignId}
 				isSlotAvailable={isSlotAvailable}
+				deepLink={deepLink}
 				onClaimSuccess={refreshCampaignStatus}
 			/>
-			<AboutHeadout />
-			{isSlotAvailable && <HowItWorks />}
-			<PopularDestinations campaignId={campaignId} />
+			<Box className={styles.sectionsWrapper}>
+				<AboutHeadout />
+				{isSlotAvailable && <HowItWorks />}
+				<PopularDestinations campaignId={campaignId} />
+				<Conditional if={isDesktop}>
+					<>
+						<TopRecommendations />
+						<CreatorsCampaignReviews />
+					</>
+				</Conditional>
+			</Box>
 			<Box id={CREATORS_CAMPAIGN_PAGE_CONTENT_START_ID} />
 		</Box>
 	);

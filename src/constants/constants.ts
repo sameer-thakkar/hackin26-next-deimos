@@ -2330,6 +2330,12 @@ export const CREATORS_CAMPAIGN_PAGE_CONTENT_START_ID =
 export const HOW_IT_WORKS_SECTION_ID = 'how-it-works-section';
 export const HEADOUT_APP_STORE_LINK = 'https://headout.app.link/zvFvayPKp1b';
 export const CREATORS_CAMPAIGN_DEVICE_ID = 'creators_campaign_device_id';
+// Per-campaign key (suffix: campaignId) — prevents reclaiming the same campaign
+export const CREATORS_CAMPAIGN_CLAIMED_KEY_PREFIX =
+	'creators_campaign_claimed_';
+// Global key — fast cross-campaign check without iterating all campaign keys
+export const CREATORS_CAMPAIGN_GLOBALLY_CLAIMED_KEY =
+	'creators_campaign_claimed';
 
 export const LIVE_PRICING = {
 	SUPPORTED: 'YES',

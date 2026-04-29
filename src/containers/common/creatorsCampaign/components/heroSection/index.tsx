@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 
@@ -9,19 +7,23 @@ import { cx } from '@headout/pixie/css';
 import Conditional from 'Components/common/conditional';
 
 import fetch from 'Utils/fetchWrapper';
+import * as localStorageUtils from 'Utils/localStorageUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	CREATORS_CAMPAIGN_API_PATH,
+	CREATORS_CAMPAIGN_CLAIMED_KEY_PREFIX,
 	CREATORS_CAMPAIGN_DEVICE_ID,
+	CREATORS_CAMPAIGN_GLOBALLY_CLAIMED_KEY,
 	HOW_IT_WORKS_SECTION_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { useCreatorCampaignTrackEvent } from '../../hooks/useCreatorCampaignTrackEvent';
-import type { TClaimStatus } from '../claimSwipesheet/types';
-import { ClaimStatus } from '../claimSwipesheet/types';
+import type { TClaimStatus } from '../claimOverlay/types';
+import { ClaimStatus } from '../claimOverlay/types';
 
 import { EMAIL_REGEX } from './constants';
 import { HeroBackground } from './HeroBackground';
@@ -32,9 +34,9 @@ import { SlotsAvailableHero } from './SlotsAvailableHero';
 import { styles } from './styles';
 import type { THeroSectionProps } from './types';
 
-const ClaimSwipesheet = dynamic(() =>
-	import(/* webpackChunkName: "ClaimSwipesheet" */ '../claimSwipesheet').then(
-		mod => mod.ClaimSwipesheet,
+const ClaimOverlay = dynamic(() =>
+	import(/* webpackChunkName: "ClaimOverlay" */ '../claimOverlay').then(
+		mod => mod.ClaimOverlay,
 	),
 );
 
@@ -42,20 +44,22 @@ export const HeroSection = ({
 	campaignId,
 	showHowItWorks = true,
 	isSlotAvailable,
+	deepLink,
 	onClaimSuccess,
 }: THeroSectionProps) => {
+	const isDesktop = PlatformUtils.isDesktop();
 	const [isAtTop, setIsAtTop] = useState(true);
 	const [email, setEmail] = useState('');
 	const [emailError, setEmailError] = useState<string | null>(null);
 	const [isLoading, setIsLoading] = useState(false);
 	const [claimStatus, setClaimStatus] = useState<TClaimStatus>(null);
-	const [isSwipesheetOpen, setIsSwipesheetOpen] = useState(false);
+	const [isOverlayOpen, setIsSwipesheetOpen] = useState(false);
 	const trackCampaignEvent = useCreatorCampaignTrackEvent(campaignId);
 
 	useEffect(() => {
-		if (!localStorage.getItem(CREATORS_CAMPAIGN_DEVICE_ID)) {
+		if (!localStorageUtils.read(CREATORS_CAMPAIGN_DEVICE_ID)) {
 			const deviceId = crypto?.randomUUID?.() ?? String(Date.now());
-			localStorage.setItem(CREATORS_CAMPAIGN_DEVICE_ID, deviceId);
+			localStorageUtils.write(CREATORS_CAMPAIGN_DEVICE_ID, deviceId);
 		}
 
 		trackCampaignEvent({
@@ -91,8 +95,32 @@ export const HeroSection = ({
 
 		if (!campaignId) return;
 
+		if (
+			localStorageUtils.read(CREATORS_CAMPAIGN_GLOBALLY_CLAIMED_KEY) ||
+			localStorageUtils.read(
+				`${CREATORS_CAMPAIGN_CLAIMED_KEY_PREFIX}${campaignId}`,
+			)
+		) {
+			setClaimStatus(ClaimStatus.BROWSER_LIMIT);
+			setIsSwipesheetOpen(true);
+			trackCampaignEvent({
+				eventName: ANALYTICS_EVENTS.CREATORS_CAMPAIGN.SIGNUP_FAILED,
+				[ANALYTICS_PROPERTIES.CREATORS_CAMPAIGN.USER_EMAIL]: email,
+				[ANALYTICS_PROPERTIES.CREATORS_CAMPAIGN.FAILURE_REASON]:
+					strings.CREATORS_CAMPAIGN.ANALYTICS
+						.FAILURE_SIGNUP_LIMIT_REACHED,
+			});
+			return;
+		}
+
 		if (!email || !EMAIL_REGEX.test(email)) {
 			setEmailError(strings.CPUD_ERROR_EMAIL);
+			trackCampaignEvent({
+				eventName: ANALYTICS_EVENTS.CREATORS_CAMPAIGN.SIGNUP_FAILED,
+				[ANALYTICS_PROPERTIES.CREATORS_CAMPAIGN.USER_EMAIL]: email,
+				[ANALYTICS_PROPERTIES.CREATORS_CAMPAIGN.FAILURE_REASON]:
+					strings.CREATORS_CAMPAIGN.ANALYTICS.FAILURE_INVALID_EMAIL,
+			});
 			return;
 		}
 
@@ -109,6 +137,16 @@ export const HeroSection = ({
 				},
 				body: JSON.stringify({ email }),
 			});
+
+			// Persist claim flag — scoped to campaign and globally across campaigns
+			localStorageUtils.write(
+				`${CREATORS_CAMPAIGN_CLAIMED_KEY_PREFIX}${campaignId}`,
+				true,
+			);
+			localStorageUtils.write(
+				CREATORS_CAMPAIGN_GLOBALLY_CLAIMED_KEY,
+				true,
+			);
 
 			setClaimStatus(ClaimStatus.SUCCESS);
 			trackCampaignEvent({
@@ -152,7 +190,7 @@ export const HeroSection = ({
 		}
 	};
 
-	const handleSwipesheetClose = () => {
+	const handleOverlayClose = () => {
 		setIsSwipesheetOpen(false);
 		setClaimStatus(null);
 		setEmail('');
@@ -171,10 +209,17 @@ export const HeroSection = ({
 					<HeroBackground isSlotAvailable={isSlotAvailable} />
 				</Box>
 				<Conditional if={isSlotAvailable}>
-					<SlotsAvailableHero />
+					<SlotsAvailableHero
+						email={email}
+						emailError={emailError}
+						isLoading={isLoading}
+						onEmailChange={handleEmailChange}
+						onEmailBlur={handleEmailBlur}
+						onClaim={handleClaim}
+					/>
 				</Conditional>
 				<Conditional if={!isSlotAvailable}>
-					<NoSlotsAvailableHero />
+					<NoSlotsAvailableHero campaignId={campaignId} />
 				</Conditional>
 			</Box>
 
@@ -191,11 +236,11 @@ export const HeroSection = ({
 				</Text>
 			</Conditional>
 
-			<Conditional if={isSlotAvailable}>
+			<Conditional if={isSlotAvailable && !isDesktop}>
 				<OffersMarquee />
 			</Conditional>
 
-			<Conditional if={isSlotAvailable}>
+			<Conditional if={isSlotAvailable && !isDesktop}>
 				<SignUpForm
 					email={email}
 					emailError={emailError}
@@ -206,12 +251,13 @@ export const HeroSection = ({
 				/>
 			</Conditional>
 
-			<ClaimSwipesheet
-				open={isSwipesheetOpen}
+			<ClaimOverlay
+				open={isOverlayOpen}
 				claimStatus={claimStatus}
-				onClose={handleSwipesheetClose}
+				onClose={handleOverlayClose}
 				campaignId={campaignId}
 				email={email}
+				deepLink={deepLink}
 			/>
 		</>
 	);

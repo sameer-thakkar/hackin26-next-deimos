@@ -1,17 +1,26 @@
 import { Box, Text } from '@headout/eevee';
 import { cx } from '@headout/pixie/css';
 
+import Image from 'Components/common/image';
+
 import { styles } from './styles';
-import type { TAboutCard } from './types';
+import type { TAboutCardProps } from './types';
 
 export const AboutCard = ({
-	Icon,
+	iconUrl,
 	title,
 	description,
 	className,
-}: TAboutCard & { className?: string }) => (
+}: TAboutCardProps) => (
 	<Box className={cx(styles.card, className)}>
-		<Icon />
+		<Image
+			src={iconUrl}
+			width={283}
+			height={250}
+			alt=''
+			layout='fixed'
+			className={styles.cardImage}
+		/>
 		<Box className={styles.cardContent}>
 			<Text className={styles.cardContentTitle}>{title}</Text>
 			<Text className={styles.cardContentDescription}>{description}</Text>

@@ -1,6 +1,7 @@
 import { css } from '@headout/pixie/css';
 
 export const styles = {
+	// ─── Mobile ───────────────────────────────────────────────────────────────
 	heroSectionRoot: css({
 		position: 'relative',
 		width: '[100%]',
@@ -10,10 +11,17 @@ export const styles = {
 		marginTop: '[-3.5rem]',
 		zIndex: 0,
 		transform: 'translateZ(0)',
+		'@media (min-width: 1200px)': {
+			marginTop: '[-5rem]',
+			height: '[44.65vw]',
+			maxHeight: '[643px]',
+		},
 	}),
 	heroSectionRootNoSlots: css({
-		height: '[508px]',
-		marginBottom: 'space.48',
+		'@media (max-width: 1200px)': {
+			height: '[508px]',
+			marginBottom: 'space.48',
+		},
 	}),
 	heroSectionBackground: css({
 		position: 'absolute',
@@ -40,11 +48,25 @@ export const styles = {
 		paddingTop: '[78px]',
 		flexDirection: 'column',
 		paddingX: 'space.16',
+		'@media (min-width: 1200px)': {
+			gap: 'space.8',
+			padding: '[0px]',
+			marginTop: '[209px]',
+		},
+	}),
+	heroSectionBodySlotsDesktop: css({
+		'@media (min-width: 1200px)': {
+			marginTop: '[229px]',
+		},
 	}),
 	noSlotsAvailableContent: css({
 		display: 'flex',
 		flexDirection: 'column',
 		gap: 'space.20',
+		'@media (min-width: 1200px)': {
+			gap: 'space.24',
+			maxWidth: '[558px]',
+		},
 	}),
 	noSlotsAvailableSection: css({
 		width: '[100%]',
@@ -53,16 +75,27 @@ export const styles = {
 	noSlotsAvailableTitle: css({
 		textStyle: 'display.small',
 		color: 'semantic.text.white',
+		'@media (min-width: 1200px)': {
+			textStyle: 'display.medium',
+		},
 	}),
 	noSlotsAvailableDescription: css({
 		textStyle: 'para.medium',
 		color: 'semantic.text.white',
 		opacity: 0.8,
 		marginTop: 'space.6',
+		'@media (min-width: 1200px)': {
+			width: '[330px]',
+			marginTop: 'space.8',
+		},
 	}),
 	noSlotsAvailableButton: css({
 		width: '[202px]',
 		maxWidth: '[202px]',
+		'@media (min-width: 1200px)': {
+			width: '[220px]',
+			maxWidth: '[220px]',
+		},
 	}),
 	creditsOfferSection: css({
 		display: 'flex',
@@ -82,13 +115,6 @@ export const styles = {
 		letterSpacing: '0.4px',
 		fontWeight: '500',
 		maxWidth: '85%',
-	}),
-	creditsOfferDescriptionHighlight: css({
-		fontFamily: 'font.family.hd',
-		fontSize: '30px',
-		fontWeight: '700',
-		lineHeight: '34px',
-		letterSpacing: '0.4px',
 	}),
 	creditsOfferBadge: css({
 		color: 'semantic.text.white',
@@ -113,11 +139,18 @@ export const styles = {
 		color: 'semantic.text.white',
 		textStyle: 'subheading.regular',
 		opacity: 1,
-		/* Must be above mobile header z-index (100001) to render over its gradient overlay */
 		zIndex: '[100002]',
 		pointerEvents: 'auto',
 		cursor: 'pointer',
 		paddingRight: 'space.24',
+		'@media (min-width: 1200px)': {
+			top: '[32px]',
+			display: 'flex',
+			alignItems: 'center',
+			textStyle: 'heading.regular',
+			paddingRight: '0',
+			marginRight: 'max(0px, calc((100vw - 75rem) / 2))',
+		},
 	}),
 	marqueeContainer: css({
 		width: '100%',
@@ -125,7 +158,6 @@ export const styles = {
 		overflow: 'hidden',
 		background:
 			'linear-gradient(90.15deg, #01373E 3.4%, #076C4D 37.2%, #309352 76.64%, #070706 101.73%)',
-		/* Prevent vertical flash and reset list so react-light-marquee ul doesn't add extra space */
 		'& > ul': {
 			display: 'flex',
 			flexDirection: 'row',
@@ -197,5 +229,162 @@ export const styles = {
 		display: 'flex',
 		flexDirection: 'column',
 		gap: 'space.8',
+	}),
+
+	// ─── Desktop ──────────────────────────────────────────────────────────────
+	desktopHeroBgImage: css({
+		width: '[100%]',
+		height: '[100%]',
+		objectFit: 'cover',
+		display: 'block',
+	}),
+	mobileBgImage: css({
+		width: '[100%]',
+		height: '[100%]',
+		objectFit: 'cover',
+		display: 'block',
+		'& img': {
+			width: '[100%]',
+			height: '[100%]',
+			objectFit: 'cover',
+			display: 'block',
+		},
+	}),
+	desktopHeroTitle: css({
+		textStyle: 'display.medium',
+		color: 'semantic.text.white',
+		maxWidth: '[500px]',
+	}),
+	desktopHeroTitleHighlight: css({
+		textStyle: 'display.medium',
+		fontWeight: 'font.weight.700',
+	}),
+	desktopBadgesRow: css({
+		display: 'flex',
+		alignItems: 'center',
+		gap: 'space.10',
+		marginTop: 'space.4',
+	}),
+	desktopBadgeText: css({
+		textStyle: 'ui.label.regular.heavy',
+		color: 'semantic.text.white',
+		opacity: 0.8,
+	}),
+	desktopStarIcon: css({
+		display: 'flex',
+		paddingTop: 'space.6',
+		paddingBottom: 'space.1',
+		flexShrink: 0,
+		'& svg': {
+			width: '[10px]',
+			height: '[10px]',
+		},
+	}),
+	desktopEmailError: css({
+		textStyle: 'ui.label.small',
+		color: 'semantic.icon.error',
+		marginTop: 'space.4',
+	}),
+	desktopFormRow: css({
+		display: 'flex',
+		gap: 'space.12',
+		alignItems: 'flex-start',
+		marginTop: 'space.24',
+		position: 'relative',
+		zIndex: 1,
+	}),
+	desktopEmailInputContainer: css({
+		position: 'relative',
+		width: '[343px]',
+		height: '[52px]',
+		flexShrink: 0,
+	}),
+	desktopEmailInput: css({
+		width: '[100%]',
+		height: '[100%]',
+		background: '[#FFFFFF14]',
+		border: '[1px solid #E2E2E21A]',
+		borderRadius: '[12px]',
+		padding: '[18px 12px]',
+		color: 'semantic.text.white',
+		textStyle: 'ui.label.regular',
+		outline: 'none',
+		'&::placeholder': {
+			color: 'semantic.text.white',
+			textStyle: 'ui.label.regular',
+		},
+	}),
+	desktopEmailInputHasError: css({
+		border: '[1px solid]',
+		borderColor: 'semantic.border.destructive',
+	}),
+	desktopEmailInputIcon: css({
+		position: 'absolute',
+		right: '[12px]',
+		top: '[50%]',
+		transform: 'translateY(-50%)',
+		width: '[16px]',
+		height: '[16px]',
+		pointerEvents: 'none',
+		color: '[#FFFFFF]',
+		'& svg': {
+			width: '[16px]',
+			height: '[16px]',
+			stroke: '[#FFFFFF]',
+		},
+	}),
+	desktopEmailInputIconError: css({
+		position: 'absolute',
+		right: '[12px]',
+		top: '[50%]',
+		transform: 'translateY(-50%)',
+		width: '[16px]',
+		height: '[16px]',
+		pointerEvents: 'none',
+		color: 'semantic.icon.error',
+		'& svg': {
+			width: '[16px]',
+			height: '[16px]',
+			stroke: 'semantic.icon.error',
+		},
+	}),
+	desktopClaimButton: css({
+		flexShrink: 0,
+		'& button': {
+			whiteSpace: 'nowrap',
+			height: '[48px]',
+			width: '[109px]',
+			paddingX: 'space.20',
+			marginY: '2px',
+			borderRadius: '[12px]',
+			border: '[1px solid #E2E2E2]',
+		},
+		'& button, & button span': {
+			color: 'semantic.text.grey.1',
+		},
+	}),
+	desktopStarOverlay: css({
+		position: 'absolute',
+		top: '[62px]',
+		left: '[46px]',
+		width: '[256px]',
+		height: '[205px]',
+		pointerEvents: 'none',
+		zIndex: 1,
+	}),
+	desktopCharacterImageWrapper: css({
+		position: 'absolute',
+		bottom: 0,
+		right: 0,
+		width: '[min(845px, calc(100vw - 600px))]',
+		aspectRatio: '[845/513]',
+		zIndex: 0,
+		pointerEvents: 'none',
+	}),
+	desktopCharacterImage: css({
+		width: '[100%]',
+		height: '[100%]',
+		objectFit: 'contain',
+		display: 'block',
 	}),
 };

@@ -16,6 +16,12 @@ export const styles = {
 		flexDirection: 'column',
 		gap: 'space.8',
 		cursor: 'pointer',
+		'@media (min-width: 1200px)': {
+			transition: '[transform 0.2s ease-in-out]',
+			'&:hover': {
+				transform: '[translateY(-3px)]',
+			},
+		},
 	}),
 	textContainer: css({
 		display: 'flex',
@@ -25,9 +31,15 @@ export const styles = {
 	title: css({
 		textStyle: 'ui.label.regular.heavy',
 		color: 'semantic.text.grey.2',
+		'@media (min-width: 1200px)': {
+			textStyle: 'ui.label.large.heavy',
+		},
 	}),
 	subtitle: css({
 		textStyle: 'ui.label.small',
 		color: 'semantic.text.grey.3',
+		'@media (min-width: 1200px)': {
+			textStyle: 'ui.label.regular',
+		},
 	}),
 };

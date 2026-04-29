@@ -13,6 +13,7 @@ import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import Logo from 'Containers/common/logo';
+import { HeaderExperimentLinks } from 'Containers/desktop/HeaderExperimentLinks';
 import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
 
 import Conditional from 'Components/common/conditional';
@@ -1127,9 +1128,10 @@ class HeaderElements extends React.Component<
 		const isGuaranteePage = this.isGuaranteePage();
 		const isCreatorsCampaignPage = this.isCreatorsCampaignPage();
 		const isTransparentHeader =
-			!isCreatorsCampaignPage &&
 			transparentBar &&
-			(isHomePageUrl(location.pathname) || isGuaranteePage);
+			(isHomePageUrl(location.pathname) ||
+				isGuaranteePage ||
+				isCreatorsCampaignPage);
 		const shouldShowSearchStrip =
 			!isTransparentHeader &&
 			showSearch &&
@@ -1166,6 +1168,8 @@ class HeaderElements extends React.Component<
 								location={location}
 							/>
 						</Conditional>
+
+						<HeaderExperimentLinks isAtTop={isAtTop} />
 						<div className='header-element-section-wrapper'>
 							<Conditional
 								if={!(showSearch && showHeaderSecondRow)}

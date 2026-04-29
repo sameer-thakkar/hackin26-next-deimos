@@ -1837,6 +1837,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		REVIEW_SECTION_HEADER: 'What our guests say',
 		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
 		REVIEW_CARD_MODAL_TITLE: 'Review',
+		ALL_PHOTOS: 'All photos',
 		X_MORE: '{0} more',
 		READ_LESS: 'Read less',
 		SHOW_ORIGINAL: 'Show original',
@@ -4527,14 +4528,20 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 				'Follow Headout for exclusive offers, best deals, and amazing travel tips.',
 			MARQUEE_LABEL: 'Exclusive reward for first 100 signups',
 			FREE_CREDITS_TITLE: 'Free ₹1000 in your Headout account',
+			// These three keys form one sentence: "Free {CREDITS_AMOUNT} in your Headout account"
+			// CREDITS_AMOUNT is rendered as a highlighted span between PREFIX and SUFFIX.
+			// If localised in future, replace with a single key + formatString token instead.
+			FREE_CREDITS_DESKTOP_PREFIX: 'Free ',
+			FREE_CREDITS_DESKTOP_SUFFIX: ' in your Headout account',
 			CREDITS_AMOUNT: '₹1000',
-			SIGNUPS_LIMIT: '100',
 			ONE_YEAR_VALIDITY: '1 year validity',
+			HEADOUT_EXCLUSIVE: 'First 100 signups only',
 			EMAIL_PLACEHOLDER: 'Enter your email address',
 			CLAIM_NOW: 'Claim now',
 			HOW_IT_WORKS: 'How it works?',
 			SIGNUP_TO_CLAIM_REWARD: 'Signup to claim reward',
 			FOLLOW_HEADOUT: 'Follow Headout',
+			BROWSE_EXPERIENCES: 'Browse experiences',
 		},
 		ABOUT_HEADOUT: {
 			TITLE: 'About Headout',
@@ -4559,7 +4566,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			STEP_2: 'STEP 2',
 			STEP_2_TITLE: 'Sign in to Headout',
 			STEP_2_DESCRIPTION:
-				"Sign in with your email to access your account on Headout app/website. New here? We'll create one for you automatically.",
+				"Use your email to access your account on Headout app/website. New here? We'll create one for you automatically.",
 			STEP_3: 'STEP 3',
 			STEP_3_TITLE: 'Start exploring',
 			STEP_3_DESCRIPTION:
@@ -4569,23 +4576,24 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			TITLE: "Explore world's top destinations",
 		},
 		ANALYTICS: {
-			EXPERIMENT_NAME: 'Monetary Incentive',
+			EXPERIMENT_NAME: 'Monetary Incentive V2',
 			CTA_TYPE_CLAIM: 'Claim now',
 			CTA_TYPE_DOWNLOAD_APP: 'Download the app',
+			CTA_TYPE_BROWSE_WEBSITE: 'Browse the website',
 			CTA_TYPE_TRY_ANOTHER_EMAIL: 'Try another email',
 			CTA_TYPE_TRY_AGAIN: 'Try again',
+			CTA_TYPE_CLOSE: 'close',
+			FAILURE_INVALID_EMAIL: 'Invalid Email',
 			FAILURE_DUPLICATE_EMAIL: 'Duplicate Email',
+			FAILURE_SIGNUP_LIMIT_REACHED: 'Signup Limit Reached',
 			FAILURE_UNKNOWN: 'Unknown error',
-		},
-		DESKTOP_FALLBACK: {
-			TITLE: 'This page is available on mobile only',
-			SUBTITLE: 'Please switch to your mobile device to view it.',
 		},
 		CLAIM_SWIPESHEET: {
 			SUCCESS_TITLE: '₹1000 added to your account',
 			SUCCESS_SUBTITLE:
 				'Sign in with your email on Headout to use the reward. Valid for 1 year.',
 			SUCCESS_CTA: 'Download the app',
+			BROWSE_WEBSITE: 'Browse the website',
 			DUPLICATE_TITLE: 'Headout credits already claimed',
 			DUPLICATE_SUBTITLE:
 				'This email is already linked to a Headout account with ₹1000 reward. Try another email and we’ll get you started.',
@@ -4594,6 +4602,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			ERROR_SUBTITLE:
 				'Something went wrong with your email. Please try again and we’ll get you signed up.',
 			ERROR_CTA: 'Try again',
+			BROWSER_LIMIT_TITLE: 'Signup Limit Reached',
+			BROWSER_LIMIT_SUBTITLE:
+				'You’ve reached the signup limit. Please try again using a different device.',
+			BROWSER_LIMIT_CTA: 'Try again',
 		},
 	},
 

@@ -1,5 +1,9 @@
 export type TAboutCard = {
-	Icon: React.ComponentType;
+	iconUrl: string;
 	title: string;
 	description: string;
+};
+
+export type TAboutCardProps = TAboutCard & {
+	className?: string;
 };
