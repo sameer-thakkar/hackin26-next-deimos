@@ -1840,7 +1840,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         <p
           class="c13 block"
         >
-          With quality, you also get lowest prices, last-minute availability and 24x7 support.
+          With quality, you also get lowest prices, last-minute availability, and 24/7 support.
         </p>
         <div
           class="c15"

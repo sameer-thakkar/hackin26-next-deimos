@@ -1697,7 +1697,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	GREED_IS_GOOD_TITLE: 'Greed is good',
 
 	GREED_IS_GOOD_TEXT:
-		'With quality, you also get lowest prices, last-minute availability and 24x7 support.',
+		'With quality, you also get lowest prices, last-minute availability, and 24/7 support.',
 
 	WE_DONT_JUDGE_TITLE: 'Experience every flavour',
 
