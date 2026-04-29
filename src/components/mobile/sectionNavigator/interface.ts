@@ -16,6 +16,7 @@ export type SectionNavigatorProps = {
 	topOffset: number;
 	listingPrice: IListingPrice;
 	onSectionClick?: (section: string) => void;
+	onExpandSection?: (sectionId: string) => void;
 	onMenuToggle?: () => void;
 };
 

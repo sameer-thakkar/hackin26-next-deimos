@@ -324,6 +324,28 @@ class ProductPageElements extends Component<ProductPageElementsProps> {
 			[ANALYTICS_PROPERTIES.CONTENT_TYPE]: 'Experience',
 		});
 	};
+
+	sectionExpandMap: Record<string, () => void> = {};
+
+	handleRegisterSectionExpand = (heading: string, expandFn: () => void) => {
+		this.sectionExpandMap[heading] = expandFn;
+	};
+
+	handleDeregisterSectionExpand = (heading: string) => {
+		delete this.sectionExpandMap[heading];
+	};
+
+	handleExpandSection = (sectionId: string) => {
+		const { navigatorSections } = this.state as {
+			navigatorSections: SectionNavigatorItem[];
+		};
+		const heading = navigatorSections?.find(
+			s => s.sectionId === sectionId,
+		)?.label;
+		if (heading) {
+			this.sectionExpandMap[heading]?.();
+		}
+	};
 }
 
 const mapStateToProps = (state: any, ownProps: any) => {

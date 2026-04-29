@@ -33,6 +33,7 @@ import ExperienceCategoryRating from 'Components/desktop/experienceCategoryRatin
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 import type { TPoiData } from 'Components/desktop/operatingHoursTable/type';
+import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
@@ -420,7 +421,7 @@ class ProductPageElements extends ProductPageBase {
 		showMachineTranslatedCalloutBanner: false,
 		showStickySectionNavigation: false,
 		isSectionNavigatorInitialized: false,
-		navigatorSections: [],
+		navigatorSections: [] as SectionNavigatorItem[],
 		isStickySectionNavigationObservableInitialized: false,
 		hasScrolled: false,
 		showReviewModal: false,
@@ -439,7 +440,7 @@ class ProductPageElements extends ProductPageBase {
 			showMachineTranslatedCalloutBanner: false,
 			showStickySectionNavigation: false,
 			isSectionNavigatorInitialized: false,
-			navigatorSections: [],
+			navigatorSections: [] as SectionNavigatorItem[],
 			isStickySectionNavigationObservableInitialized: false,
 			hasScrolled: false,
 			showReviewModal: false,
@@ -649,15 +650,6 @@ class ProductPageElements extends ProductPageBase {
 
 	variantSection = createRef<HTMLDivElement>();
 	resetSectionNavigatorElementRef = createRef<HTMLDivElement>();
-	sectionExpandMap: Record<string, () => void> = {};
-
-	handleRegisterSectionExpand = (heading: string, expandFn: () => void) => {
-		this.sectionExpandMap[heading] = expandFn;
-	};
-
-	handleDeregisterSectionExpand = (heading: string) => {
-		delete this.sectionExpandMap[heading];
-	};
 
 	scrollToVariantSection = () => {
 		const { product, inventoryData } = this.props;
@@ -829,18 +821,7 @@ class ProductPageElements extends ProductPageBase {
 	);
 
 	handleSectionNavigatorTabSelection = (activeTabId: string) => {
-		// activeTabId is a slug (e.g. "highlights"), but sectionExpandMap
-		// is keyed by heading text (e.g. "Highlights"). Resolve via the
-		// navigatorSections state which maps sectionId → label.
-		const { navigatorSections } = this.state as {
-			navigatorSections: { sectionId: string; label: string }[];
-		};
-		const heading = navigatorSections?.find(
-			s => s.sectionId === activeTabId,
-		)?.label;
-		if (heading) {
-			this.sectionExpandMap[heading]?.();
-		}
+		this.handleExpandSection(activeTabId);
 	};
 
 	trackVariantSelection = ({ id, variantId, product }: any) => {

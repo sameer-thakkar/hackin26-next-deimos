@@ -30,6 +30,7 @@ const SectionNavigator = ({
 	topOffset,
 	listingPrice,
 	onSectionClick,
+	onExpandSection,
 	onMenuToggle,
 }: SectionNavigatorProps) => {
 	const [showMenu, setShowMenu] = useState(false);
@@ -102,14 +103,12 @@ const SectionNavigator = ({
 			isAutoScrolled = true;
 
 			setActiveSection(sectionId);
+			onExpandSection?.(sectionId);
 
 			window.scrollTo({
 				top: scrollPosition,
 				behavior: 'smooth',
 			});
-
-			target.setAttribute('open', 'true');
-			target.ariaExpanded = 'true';
 
 			setShowMenu(false);
 

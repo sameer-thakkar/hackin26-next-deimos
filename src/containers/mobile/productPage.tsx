@@ -35,6 +35,7 @@ import HtmlSection from 'Components/common/htmlSection';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SpaceBlock } from 'Components/common/spaceBlock';
+import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
 import ProductBannerContent from 'Components/mobile/productBannerContent';
@@ -641,7 +642,7 @@ class ProductPageElements extends ProductPageBase {
 		isContentTranslating: false,
 		showMachineTranslatedCalloutBanner: false,
 		isSectionNavigatorInitialized: false,
-		navigatorSections: [],
+		navigatorSections: [] as SectionNavigatorItem[],
 		isStickySectionNavigationObservableInitialized: false,
 		isItinerarySwipeSheetOpen: false,
 		selectionStage: BROADWAY_SECTION_STATES.DEFAULT,
@@ -1044,6 +1045,8 @@ class ProductPageElements extends ProductPageBase {
 				sectionLabel={PRODUCT_PAGE.PP_HEADING_MEETING_POINT}
 				trackSectionViews={this.trackSectionViews}
 				trackSectionClick={this.trackSectionInteraction}
+				onRegisterExpand={this.handleRegisterSectionExpand}
+				onDeregisterExpand={this.handleDeregisterSectionExpand}
 				isAccordionPanelOpen
 			>
 				<Conditional if={!!productMeetingPointDetails}>
@@ -1706,6 +1709,12 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 								isAccordionPanelOpen
 							/>
 						</Conditional>
@@ -1722,6 +1731,12 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 								isAccordionPanelOpen
 							/>
 						</Conditional>
@@ -1738,6 +1753,12 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 								isAccordionPanelOpen
 							/>
 						</Conditional>
@@ -1749,6 +1770,12 @@ class ProductPageElements extends ProductPageBase {
 								sectionMaxHeights={150}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 								isAccordionPanelOpen
 							/>
 						</Conditional>
@@ -1760,6 +1787,12 @@ class ProductPageElements extends ProductPageBase {
 								sectionLabel={itinerarySectionHeading}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 								isAccordionPanelOpen
 								overflow='visible'
 							>
@@ -1822,6 +1855,12 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 								isAccordionPanelOpen
 							/>
 						</Conditional>
@@ -1843,6 +1882,12 @@ class ProductPageElements extends ProductPageBase {
 									trackSectionViews={this.trackSectionViews}
 									trackSectionClick={
 										this.trackSectionInteraction
+									}
+									onRegisterExpand={
+										this.handleRegisterSectionExpand
+									}
+									onDeregisterExpand={
+										this.handleDeregisterSectionExpand
 									}
 									isAccordionPanelOpen
 								>
@@ -1889,6 +1934,12 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 							/>
 						</Conditional>
 
@@ -1900,6 +1951,12 @@ class ProductPageElements extends ProductPageBase {
 								sectionMaxHeights={150}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 							/>
 						</Conditional>
 
@@ -1911,6 +1968,12 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 							>
 								{poiInfo?.map(
 									(poiData: any, index: number) =>
@@ -1934,6 +1997,12 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 							/>
 						</Conditional>
 
@@ -1948,6 +2017,12 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 							/>
 						</Conditional>
 
@@ -1964,6 +2039,12 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 							/>
 						</Conditional>
 
@@ -1974,6 +2055,12 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								onRegisterExpand={
+									this.handleRegisterSectionExpand
+								}
+								onDeregisterExpand={
+									this.handleDeregisterSectionExpand
+								}
 							/>
 						</Conditional>
 
@@ -2239,6 +2326,7 @@ class ProductPageElements extends ProductPageBase {
 						onSectionClick={(section: string) => {
 							this.trackFloatingNavigatorItemClicked(section);
 						}}
+						onExpandSection={this.handleExpandSection}
 						onMenuToggle={this.trackFloatingNavigatorClicked}
 					/>
 				</Conditional>
