@@ -213,8 +213,9 @@ const externalRewrites = [
 	},
 	// brand pages
 	{
-		source: '/careers/',
-		destination: 'https://headout.framer.website/careers/',
+		source: '/careers/:path*',
+		destination:
+			'http://headout-hobrandpages.headout-hobrandpages.svc.cluster.local:80/careers/:path*',
 	},
 	{
 		source: '/about-us/',
