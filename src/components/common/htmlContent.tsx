@@ -31,7 +31,8 @@ const HtmlContentWrapper = styled.div`
 
 		p,
 		li,
-		a {
+		a,
+		span {
 			font-size: 1.0625rem;
 		}
 
@@ -53,7 +54,8 @@ const HtmlContentWrapper = styled.div`
 			}
 		}
 
-		p {
+		p,
+		span {
 			line-height: 1.75rem;
 			margin-bottom: 0.625rem;
 
@@ -107,7 +109,8 @@ const HtmlContentWrapper = styled.div`
 
 			p,
 			li,
-			a {
+			a,
+			span {
 				font-size: 0.9375rem;
 				line-height: 1.375rem;
 			}
@@ -116,7 +119,8 @@ const HtmlContentWrapper = styled.div`
 				line-height: 1.5rem;
 			}
 
-			p {
+			p,
+			span {
 				margin-bottom: 0.75rem;
 			}
 
