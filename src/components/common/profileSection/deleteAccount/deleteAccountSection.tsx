@@ -89,9 +89,9 @@ export const DeleteAccountSection = () => {
 				}
 				contentClassName={deleteModalContentStyles}
 				dataTestId={QA_MARKERS.DELETE_ACCOUNT_MODAL}
+				title={EMPTY_MODAL_TITLE}
 				header={{
 					size: 'small',
-					title: EMPTY_MODAL_TITLE,
 					className: deleteModalHeaderStyles,
 				}}
 			>

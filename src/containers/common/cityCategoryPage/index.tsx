@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import SubCategoryCarousel from 'src/components/common/subCategoryCarousel';
 
 import { StarRating } from '@headout/espeon/components/StarRating';
+import { getLanguage } from '@headout/espeon/constants/localisation';
 
 import CityCategoryAdditionalContentSections from 'Containers/common/cityCategoryPage/cityCategoryAdditionalContentSections';
 import CityCategoryTopExperiences from 'Containers/common/cityCategoryPage/cityCategoryTopExperiences';
@@ -320,7 +321,7 @@ const CategoryRatings = ({
 				ratingCount={Number(ratingsCount)}
 				size={isDesktop ? 'medium' : 'regular'}
 				multipleStars={false}
-				lang={lang}
+				lang={getLanguage(lang)}
 				ratingLabelText={strings.CMN_NEW}
 			/>
 		</StyledCategoryRatingsContainer>

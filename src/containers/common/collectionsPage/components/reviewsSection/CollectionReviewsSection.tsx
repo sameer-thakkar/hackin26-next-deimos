@@ -5,6 +5,8 @@ import {
 	ReviewCardSkeleton,
 	ReviewsSection as EspeonReviewsSection,
 } from '@headout/espeon/components/ReviewsSection';
+import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
+import { toEspeonReview } from '@headout/espeon/utils/reviews';
 import { cx } from '@headout/pixie/css';
 
 import { useCollectionReviews } from 'Containers/common/collectionsPage/hooks/useCollectionReviews';
@@ -29,6 +31,8 @@ export const CollectionReviewsSection = ({
 	const { reviews, loading, error } = useCollectionReviews(collectionId);
 
 	const styles = collectionReviewsSectionRecipe();
+
+	const espeonReviews = useMemo(() => reviews.map(toEspeonReview), [reviews]);
 
 	const trackReviewsView = useMemo(
 		() =>
@@ -141,14 +145,13 @@ export const CollectionReviewsSection = ({
 		<TrackScrollIntoView callback={trackReviewsView}>
 			<Box as='section' className={styles.root}>
 				<EspeonReviewsSection
-					reviews={reviews}
+					reviews={espeonReviews}
 					shouldFocusProductCardOnCTAClick
 					isMobile={isMobile}
 					showTrustPilotBadge={false}
 					sectionTitle={sectionTitle}
-					lang={lang}
+					lang={getSupportedLanguage(lang)}
 					strings={memoizedStrings}
-					zIndexForImageGallery={100002} // to keep above header
 					fullWidthHeading={isMobile}
 					consumer='entertainmentPageHO'
 					trackingContext={trackingContext}

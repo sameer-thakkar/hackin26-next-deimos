@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 
 import type { TReviewsSectionLabels } from '@headout/espeon/components/ReviewsSection';
 import { VerticalReviewsSection } from '@headout/espeon/components/ReviewsSection';
+import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
 import { EReviewSortType } from '@headout/espeon/types';
 
 import type { TDisplayConfig } from 'Components/desktop/reviewSection/components/EspeonContent/types';
@@ -94,7 +95,7 @@ const EspeonMobileReviewSection: React.FC<IEspeonMobileReviewSectionProps> = ({
 		<VerticalReviewsSection
 			tgid={id}
 			reviewsFetcher={reviewsFetcher}
-			lang={currentLanguage as any}
+			lang={getSupportedLanguage(currentLanguage)}
 			strings={labels}
 			trackingContext={trackingContext}
 			ratingsDisplay={ratingsDisplay}

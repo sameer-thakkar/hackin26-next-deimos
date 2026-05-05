@@ -1,4 +1,3 @@
-import type { TCard } from '@headout/espeon/components/LongformBlocks/LongformBlockCard';
 import type { TCardGrid } from '@headout/espeon/components/LongformBlocks/LongformBlockCardGrid';
 import { LongformBlockCardGrid } from '@headout/espeon/components/LongformBlocks/LongformBlockCardGrid';
 
@@ -20,8 +19,12 @@ const CardGrid = ({
 	});
 
 	const { title, richText, exitRichText, blocks } = blockData || {};
-	const hasItems = blocks?.some((block: TCard) => {
-		const { title, richText, mediaItems, action } = block?.blockData || {};
+	const hasItems = blocks?.some(block => {
+		if (!block?.blockData) return false;
+		if (block.blockType === 'richtext-block') {
+			return !!block.blockData.richText?.markdown;
+		}
+		const { title, richText, mediaItems, action } = block.blockData;
 		return !!(
 			title ||
 			richText?.markdown ||

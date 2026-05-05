@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 
 import { StarRating } from '@headout/espeon/components/StarRating';
+import { getLanguage } from '@headout/espeon/constants/localisation';
 
 import Conditional from 'Components/common/conditional';
 import type { TProductDescriptor } from 'Components/common/descriptors/interface';
@@ -84,7 +85,7 @@ const ProductBannerContent = ({
 						ratingCount={ratingsCount}
 						size='regular'
 						multipleStars={false}
-						lang={lang}
+						lang={getLanguage(lang)}
 						onRatingCountClick={onRatingClick}
 						showNewLabel={!showRatings}
 						ratingLabelText={strings.CMN_NEW}

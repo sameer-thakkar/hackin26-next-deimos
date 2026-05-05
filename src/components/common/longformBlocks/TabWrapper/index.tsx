@@ -38,6 +38,7 @@ const TabWrapper = ({
 			isMobile={isMobile}
 			Blocks={Blocks}
 			trackingContext={trackingContext}
+			strings={{}}
 		/>
 	);
 };

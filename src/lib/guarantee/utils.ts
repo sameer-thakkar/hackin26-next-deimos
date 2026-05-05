@@ -1,3 +1,5 @@
+import type { TReview } from '@headout/espeon/types';
+
 import { strings } from 'Constants/strings';
 
 import { REVIEWS } from './constants';
@@ -21,7 +23,7 @@ export const getReviewsStrings = () => ({
 	formatString: strings.formatString.bind(strings),
 });
 
-export const getLocalisedReviews = () => {
+export const getLocalisedReviews = (): TReview[] => {
 	const personas = strings.REVIEWS_SECTION?.REVIEW_PERSONAS;
 	const reviewTranslations = strings.GUARANTEE_PAGE?.REVIEWS as Record<
 		string,
@@ -29,6 +31,7 @@ export const getLocalisedReviews = () => {
 	>;
 	return REVIEWS.map(review => ({
 		...review,
+		reviewTime: review.reviewTime ?? '',
 		content: reviewTranslations?.[`REVIEW_${review.id}`] ?? review.content,
 		personaLabel: {
 			...review.personaLabel,

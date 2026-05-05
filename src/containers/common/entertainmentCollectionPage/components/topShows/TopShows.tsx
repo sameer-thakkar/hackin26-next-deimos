@@ -9,6 +9,7 @@ import {
 	VerticalProductCard,
 	VerticalProductCardShimmer,
 } from '@headout/espeon/components/VerticalProductCard';
+import { getLanguage } from '@headout/espeon/constants/localisation';
 import type { TProductCard } from '@headout/espeon/types';
 
 import type { TTopShowsProps } from 'Containers/common/entertainmentCollectionPage/components/topShows/types';
@@ -165,7 +166,7 @@ export const TopShows = ({
 						<VerticalProductCard
 							key={`vertical-top-shows-productCard-${productCard.id}`}
 							product={productCard}
-							lang={lang}
+							lang={getLanguage(lang)}
 							imagePriority={
 								index <= 1 && isMobile
 									? EImageFetchPriority.High

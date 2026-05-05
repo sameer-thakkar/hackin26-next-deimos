@@ -120,7 +120,6 @@ export const CreatorsCampaignReviews = () => {
 					sectionTitle={sectionTitle}
 					lang={lang}
 					strings={reviewStrings}
-					zIndexForImageGallery={100002}
 					fullWidthHeading={false}
 					consumer='entertainmentPageHO'
 					overrideStyles={{

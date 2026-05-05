@@ -62,7 +62,7 @@ export interface IUseEspeonReviewsProps {
 
 	// Callbacks
 	onReviewFilterChange?: (filter: EReviewRatingFilter | null) => void;
-	onReviewSortChange?: (sort: EReviewSortType) => void;
+	onReviewSortChange?: (sort: EReviewSortType | null) => void;
 	onMediaFilterChange?: (hasMediaFilter: boolean) => void;
 
 	// Modal configuration

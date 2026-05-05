@@ -92,7 +92,8 @@ const ProcessingChargeWrapper = styled.div<{ $showTooltipOnClick: boolean }>`
 		$showTooltipOnClick ? '0 -0.5rem -0.5rem' : '0 -1.25rem -0.9375rem'};
 `;
 
-const StyledBox = styled(Box)`
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const StyledBox = styled(Box as any)`
 	p {
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	}

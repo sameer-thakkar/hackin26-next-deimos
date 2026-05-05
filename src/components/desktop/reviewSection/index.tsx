@@ -102,7 +102,7 @@ const ReviewSection = ({
 	};
 
 	const handleReviewSortChange = (sort: EReviewSortType | null) => {
-		setPageReviewSort(sort);
+		setPageReviewSort(sort ?? EReviewSortType.MostRelevant);
 	};
 
 	const handleMediaFilterChange = (hasMedia: boolean) => {
@@ -228,7 +228,8 @@ const ReviewSection = ({
 					showLoadMore={exposeLoadMore}
 					reviewsPerPage={initialShowCount}
 					initialSortType={
-						initialFilters.initialReviewSortType ?? undefined
+						initialFilters.initialReviewSortType ??
+						EReviewSortType.MostRelevant
 					}
 					initialRatingFilter={
 						initialFilters.initialReviewRatingFilter

@@ -6,7 +6,9 @@ import {
 	ReviewCardSkeleton,
 	ReviewsSection as EspeonReviewsSection,
 } from '@headout/espeon/components/ReviewsSection';
+import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
 import { applyStylesOverride } from '@headout/espeon/utils/css';
+import { toEspeonReview } from '@headout/espeon/utils/reviews';
 import { cx } from '@headout/pixie/css';
 
 import { reviewSectionStylesRecipe } from 'Components/common/reviewSection/styles';
@@ -60,6 +62,11 @@ const ReviewSection = ({
 	const isLoading = loadingProp ?? !!isFetching;
 
 	const styles = reviewSectionStylesRecipe();
+
+	const espeonReviews = useMemo(
+		() => (reviews ?? []).map(toEspeonReview),
+		[reviews],
+	);
 
 	const reviewSectionStrings = useMemo(
 		() => ({
@@ -158,14 +165,13 @@ const ReviewSection = ({
 				)}
 			>
 				<EspeonReviewsSection
-					reviews={reviews}
+					reviews={espeonReviews}
 					shouldFocusProductCardOnCTAClick
 					isMobile={isMobile}
 					showTrustPilotBadge={false}
 					sectionTitle={sectionTitle}
-					lang={lang}
+					lang={getSupportedLanguage(lang)}
 					strings={reviewSectionStrings}
-					zIndexForImageGallery={100002} // to keep above header
 					fullWidthHeading={isMobile}
 					consumer='entertainmentPageHO'
 					trackingContext={{

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 
 import { Box, Button, Icon, Swipesheet, Text } from '@headout/eevee';
 import type { TModalRef } from '@headout/espeon/components/common/Modal';
@@ -8,6 +8,7 @@ import { ReviewsSection } from '@headout/espeon/components/ReviewsSection';
 import Cross from '@headout/onix/web/ui/cross/Cross';
 
 import {
+	formatGuideProfileReview,
 	getGuidesCarouselData,
 	getGuidesReviewsData,
 } from 'Components/common/GuideProfilesBanner/utils';
@@ -55,13 +56,13 @@ export const GuideProfilesModal = ({
 	}, [openModal, isMobile]);
 
 	const reviewsSectionTrackingContext = {
-		onReviewCardView: ({ ranking }: { ranking: string }) => {
+		onReviewCardView: (params?: { ranking?: number }) => {
 			trackEvent({
 				eventName:
 					ANALYTICS_EVENTS.GUIDE_PROFILES_EXPERIMENT
 						.GUIDE_REVIEW_VIEWED,
 				[ANALYTICS_PROPERTIES.PLACEMENT]: SELECT_PAGE.SELECT_PAGE_NAME,
-				[ANALYTICS_PROPERTIES.RANKING]: ranking,
+				[ANALYTICS_PROPERTIES.RANKING]: params?.ranking,
 			});
 		},
 		onGuideProfileReviewClick: () => {
@@ -75,10 +76,21 @@ export const GuideProfilesModal = ({
 		},
 	};
 
-	if (!guidesIds || !reviewsIds) return null;
+	const guidesData = useMemo(
+		() => (guidesIds ? getGuidesCarouselData(guidesIds) : []),
+		[guidesIds],
+	);
+	const formattedReviews = useMemo(
+		() =>
+			reviewsIds
+				? getGuidesReviewsData(reviewsIds)
+						.map(formatGuideProfileReview)
+						.filter((r): r is NonNullable<typeof r> => r !== null)
+				: [],
+		[reviewsIds],
+	);
 
-	const guidesData = getGuidesCarouselData(guidesIds);
-	const reviewsData = getGuidesReviewsData(reviewsIds);
+	if (!guidesIds || !reviewsIds) return null;
 
 	const mainContent = (
 		<Box className={styles.mainContent}>
@@ -99,7 +111,7 @@ export const GuideProfilesModal = ({
 			/>
 			<Box className={styles.reviewsSectionWrapper}>
 				<ReviewsSection
-					reviews={reviewsData}
+					reviews={formattedReviews}
 					lang='en'
 					isMobile={isMobile}
 					strings={strings}
@@ -113,7 +125,7 @@ export const GuideProfilesModal = ({
 					}}
 					trackingContext={reviewsSectionTrackingContext}
 					reviewCardTrackingContext={
-						isMobile && reviewsSectionTrackingContext
+						isMobile ? reviewsSectionTrackingContext : undefined
 					}
 				/>
 			</Box>

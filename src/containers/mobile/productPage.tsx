@@ -10,6 +10,11 @@ import type { TProductMeetingPointDetailsSliceState } from 'Zustand/slices/produ
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Text } from '@headout/eevee';
+import type { IItinerary } from '@headout/espeon/components/ItineraryV2';
+import {
+	getLanguage,
+	getSupportedLanguage,
+} from '@headout/espeon/constants/localisation';
 import type { EReviewRatingFilter } from '@headout/espeon/types';
 import { EReviewSortType } from '@headout/espeon/types';
 import { getLocalizedCount } from '@headout/espeon/utils/number';
@@ -958,7 +963,10 @@ class ProductPageElements extends ProductPageBase {
 			ratingsSplit,
 			reviewCountries,
 		} = reviewsDetails;
-		const kFormattedRatingsCount = getLocalizedCount(ratingsCount, lang);
+		const kFormattedRatingsCount = getLocalizedCount(
+			ratingsCount,
+			getLanguage(lang),
+		);
 
 		const header = (
 			<SimpleHeader
@@ -1388,7 +1396,10 @@ class ProductPageElements extends ProductPageBase {
 			showRatings,
 			reviewCountries,
 		} = reviewsDetails;
-		const kFormattedRatingsCount = getLocalizedCount(ratingsCount, lang);
+		const kFormattedRatingsCount = getLocalizedCount(
+			ratingsCount,
+			getLanguage(lang),
+		);
 		const disableTranslate = this.shouldDisableTranslate();
 		const cancellationPolicyContent = getCancellationPolicyContent({
 			cancellationPolicy,
@@ -1681,7 +1692,7 @@ class ProductPageElements extends ProductPageBase {
 										isMobile={true}
 										strings={pinnedReviewsLabels}
 										shouldFocusProductCardOnCTAClick={true}
-										lang={lang}
+										lang={getSupportedLanguage(lang)}
 										onCTAClick={() => {}}
 										trackingContext={getPinnedReviewsTrackingContext(
 											{ product },
@@ -1799,8 +1810,10 @@ class ProductPageElements extends ProductPageBase {
 								<div className='itinerary-section'>
 									<ItineraryV2
 										isMobile={true}
-										itineraryData={itineraryData as any}
-										lang={lang}
+										itineraryData={
+											itineraryData as unknown as IItinerary[]
+										}
+										lang={getSupportedLanguage(lang)}
 										trackEventFn={trackEvent}
 										isBot={isBot}
 										isHohoItinerary={isHOHOItinerary}

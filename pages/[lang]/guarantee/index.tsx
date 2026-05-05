@@ -5,6 +5,7 @@ import {
 } from 'src/lib/guarantee/utils';
 
 import { GuaranteeTemplate } from '@headout/espeon/components/GuaranteeTemplate';
+import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
 
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getCurrentLanguageCode, getDeviceType } from 'Utils/stateUtils';
@@ -35,7 +36,7 @@ const GuaranteePage = ({
 			<GuaranteeTemplate
 				strings={strings.GUARANTEE_PAGE}
 				isMobile={isMobile}
-				lang={lang}
+				lang={getSupportedLanguage(lang)}
 				reviewsData={{
 					reviews: localisedReviews,
 					strings: reviewsStrings,

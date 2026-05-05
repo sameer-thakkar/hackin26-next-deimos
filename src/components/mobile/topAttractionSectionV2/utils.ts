@@ -1,3 +1,4 @@
+import { getLanguage } from '@headout/espeon/constants/localisation';
 import { formatBookingCount } from '@headout/espeon/utils/booking';
 
 import { getRandomImage } from 'Utils/reviewUtils';
@@ -57,7 +58,10 @@ export const mapCollectionsToCardProps = ({
 			collectionInfo: collectionInfo,
 			bookingInfo: {
 				...(aggregate && {
-					lifetimeGuestCount: formatBookingCount(aggregate, lang),
+					lifetimeGuestCount: formatBookingCount(
+						aggregate,
+						getLanguage(lang),
+					),
 				}),
 			},
 			rankImageUrl: COLLECTION_CARD_RANK_FONTS[index] || undefined,
@@ -68,7 +72,7 @@ export const mapCollectionsToCardProps = ({
 				.EXPERIENCES_CARD_TITLE,
 			seeAllText: strings.CMN_SEE_ALL,
 			shouldShowSeeAll: products.length >= 3,
-			lang,
+			lang: getLanguage(lang),
 			labels: {
 				bookings: strings.TOFU.BOOKED_THIS,
 				from: strings.FROM,

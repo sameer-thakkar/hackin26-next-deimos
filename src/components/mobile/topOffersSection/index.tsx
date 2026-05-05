@@ -1,14 +1,14 @@
 import { useMemo, useRef } from 'react';
 import Marquee from 'react-light-marquee';
 import { useSelector } from 'react-redux';
-import type { TMedia } from 'Zustand/entityTypes/generics';
-import { MediaType } from 'Zustand/entityTypes/generics';
+import type { MediaType, TMedia } from 'Zustand/entityTypes/generics';
 import type { TProduct } from 'Zustand/entityTypes/product';
 import { shallow } from 'zustand/shallow';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { Text } from '@headout/eevee';
 import { PageSection } from '@headout/espeon/components/common/PageSection';
+import { EMediaType } from '@headout/espeon/constants/media';
 
 import { getProductListParamKey } from 'Containers/mobile/cityPage/utils';
 
@@ -88,8 +88,8 @@ const TopOffers = ({
 						Number(productCardData.id),
 				},
 				medias: productCardData.medias.filter(
-					media => media.type === MediaType.IMAGE,
-				) as TMedia<MediaType.IMAGE>[],
+					media => media.type === EMediaType.Image,
+				) as unknown as TMedia<MediaType.IMAGE>[],
 			}));
 	}, [productCardsData]);
 

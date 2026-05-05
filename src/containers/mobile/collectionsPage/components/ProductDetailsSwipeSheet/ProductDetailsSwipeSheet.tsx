@@ -3,8 +3,8 @@ import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { useZStore } from 'Zustand/ZustandProvider';
 
-import type { TLanguageCode } from '@headout/aqua';
 import { ProductDetailsSwipeSheet as EspeonProductDetailsSwipeSheet } from '@headout/espeon/components/ProductDetailsSwipeSheet';
+import { getLanguage } from '@headout/espeon/constants/localisation';
 
 import { getProductCardClickUrl } from 'Containers/common/collectionsPage/components/productCardsSection/components/ProductCard/utils';
 
@@ -69,7 +69,7 @@ export const ProductDetailsSwipeSheet = ({
 	return (
 		<EspeonProductDetailsSwipeSheet
 			product={product}
-			lang={lang as TLanguageCode}
+			lang={getLanguage(lang)}
 			currenciesMap={currenciesMap}
 			open={open}
 			setOpen={setOpen}

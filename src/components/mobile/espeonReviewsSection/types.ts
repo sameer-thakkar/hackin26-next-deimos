@@ -24,7 +24,7 @@ export interface IEspeonMobileReviewSectionProps {
 	hideUserMedia?: boolean;
 	isInModal?: boolean;
 	initialReviewRatingFilter?: EReviewRatingFilter | null;
-	initialReviewSortType?: EReviewSortType;
+	initialReviewSortType?: EReviewSortType | null;
 	initialMediaFilter?: boolean;
 	onReviewFilterChange?: (filter: EReviewRatingFilter | null) => void;
 	onReviewSortChange?: (sort: EReviewSortType | null) => void;

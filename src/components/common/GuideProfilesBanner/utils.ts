@@ -1,6 +1,10 @@
 import guideProfilesData from 'public/guideProfilesHardcodedData.json';
 
+import type { TReview } from '@headout/espeon/types';
+
 import { getHostName, getNakedDomain } from 'Utils/urlUtils';
+
+import type { TGuideProfileReview } from './types';
 
 const extractDomain = () => {
 	if (typeof window === 'undefined') return;
@@ -35,4 +39,20 @@ export const getGuidesReviewsData = (reviewIds: string[]) => {
 				id as keyof typeof guideProfilesData.reviews
 			],
 	);
+};
+
+export const formatGuideProfileReview = (
+	review: TGuideProfileReview,
+): TReview | null => {
+	const rating = review.rating ? parseFloat(review.rating) : null;
+	if (rating === null || isNaN(rating)) return null;
+	return {
+		id: review.id,
+		nonCustomerName: review.nonCustomerName,
+		reviewerImgUrl: review.reviewerImageUrl,
+		rating,
+		content: review.content,
+		reviewTime: review.reviewTime,
+		useTranslatedContent: false,
+	};
 };

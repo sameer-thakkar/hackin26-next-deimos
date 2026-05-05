@@ -103,6 +103,7 @@ export const createTrackingContext = ({
 		onRatingFilterClicked: (
 			showOnlyReviewsWithMedia: boolean,
 			ratingFilter: EReviewRatingFilter | null,
+			_currentSortType: EReviewSortType, // espeon passes current sort as context, not a new value — do not forward
 		) => {
 			// Call parent callbacks
 			onReviewFilterChange?.(ratingFilter);

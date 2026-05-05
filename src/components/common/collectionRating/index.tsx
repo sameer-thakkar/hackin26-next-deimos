@@ -1,4 +1,5 @@
 import { Text } from '@headout/eevee';
+import { getLanguage } from '@headout/espeon/constants/localisation';
 import { getLocalizedCount } from '@headout/espeon/utils/number';
 
 import { ratingsOhStylesRecipe } from 'Components/common/collectionRating/styles';
@@ -36,7 +37,7 @@ const CollectionRating = ({
 					className={ratingsOHStyles.ratingsCount}
 					aria-hidden='true'
 				>
-					({getLocalizedCount(ratingsCount, lang)})
+					({getLocalizedCount(ratingsCount, getLanguage(lang))})
 				</Text>
 				<Text as='span' className={'sr-only'} aria-hidden='true'>
 					Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}

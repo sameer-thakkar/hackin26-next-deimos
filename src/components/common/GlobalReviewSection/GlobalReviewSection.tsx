@@ -209,7 +209,7 @@ const GlobalReviewSection = ({
 											>
 												<ReviewCard
 													{...reviewData}
-													lang={lang as any}
+													lang={lang}
 													strings={reviewStrings}
 													variant={
 														EReviewsSectionVariants.Dark

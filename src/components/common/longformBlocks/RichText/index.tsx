@@ -23,6 +23,7 @@ const RichTextBlock = ({
 			blockData={blockData}
 			trackingContext={trackingContext}
 			isMobile={isMobile}
+			strings={{}}
 		/>
 	);
 };

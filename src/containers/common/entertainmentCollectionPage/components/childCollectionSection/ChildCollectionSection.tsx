@@ -13,6 +13,7 @@ import {
 import { EImageFetchPriority } from '@headout/espeon/components/common/Image';
 import { NavigationButtons } from '@headout/espeon/components/common/NavigationButtons';
 import { VerticalProductCard } from '@headout/espeon/components/VerticalProductCard';
+import { getLanguage } from '@headout/espeon/constants/localisation';
 import { useSwiperArrows } from '@headout/espeon/hooks/useSwiperArrows';
 import type { TProductCard } from '@headout/espeon/types';
 
@@ -183,7 +184,7 @@ export const ChildCollectionSection = ({
 						<VerticalProductCard
 							key={`verticalProductCard-${productCard.id}`}
 							product={productCard}
-							lang={lang}
+							lang={getLanguage(lang)}
 							pricingLabels={pricingLabels}
 							labels={labels}
 							overrideStyles={{

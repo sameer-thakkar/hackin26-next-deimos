@@ -3,6 +3,8 @@ import { LongformBlockCard } from '@headout/espeon/components/LongformBlocks/Lon
 
 import { generateCardTrackingContext } from 'Components/common/longformBlocks/Card/utils';
 
+import { strings } from 'Constants/strings';
+
 import type { TExtendedProps } from '../types';
 
 const CardBlock = ({
@@ -19,6 +21,7 @@ const CardBlock = ({
 			blockData={blockData}
 			isMobile={isMobile}
 			trackingContext={trackingContext}
+			strings={strings}
 			{...blockData}
 			{...block}
 		/>

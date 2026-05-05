@@ -1,5 +1,6 @@
 import type { TBannerBadgeConfig } from '@headout/espeon/components/Masthead';
 import { EBannerBadgeType } from '@headout/espeon/components/Masthead';
+import { getLanguage } from '@headout/espeon/constants/localisation';
 import {
 	getLocalizedBannerRatingsCount,
 	getLocalizedCount,
@@ -37,8 +38,11 @@ export const getBannerBadges = ({
 	const badges = [];
 	const formattedRatingCount = ratingsInfo
 		? COMPACT_FORMAT_LANGS.includes(lang)
-			? getLocalizedBannerRatingsCount(ratingsInfo.ratingsCount, lang)
-			: getLocalizedCount(ratingsInfo.ratingsCount, lang)
+			? getLocalizedBannerRatingsCount(
+					ratingsInfo.ratingsCount,
+					getLanguage(lang),
+			  )
+			: getLocalizedCount(ratingsInfo.ratingsCount, getLanguage(lang))
 		: '';
 	const ratingsText = strings.formatString(
 		strings.COLLECTIONS_PAGE.HEADER.RATINGS_LABEL,

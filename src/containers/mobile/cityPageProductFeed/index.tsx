@@ -17,6 +17,8 @@ import { PageSection } from '@headout/espeon/components/common/PageSection';
 import type { TProductInfo } from '@headout/espeon/components/MiniProductCard';
 import { PaginatedProductListMWeb } from '@headout/espeon/components/PaginatedProductListMWeb';
 import { ReviewsSection } from '@headout/espeon/components/ReviewsSection';
+import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
+import { toEspeonReview } from '@headout/espeon/utils/reviews';
 import { getIconName } from '@headout/onix/web/utils/index';
 
 import TravelGuidesBlog from 'Containers/mobile/travelGuidesBlog';
@@ -378,6 +380,8 @@ const CityPageProductFeed = ({
 		},
 	};
 
+	const espeonReviews = useMemo(() => reviews.map(toEspeonReview), [reviews]);
+
 	const interleavedSections = useMemo(() => {
 		const sections = [];
 		if (
@@ -404,7 +408,7 @@ const CityPageProductFeed = ({
 						: TRAVEL_GUIDES_SECTION_INDEX,
 				component: (
 					<ReviewsSection
-						reviews={reviews}
+						reviews={espeonReviews}
 						strings={{
 							...pickByKeys(strings, ['REVIEWS_SECTION']),
 							REVIEW_CARD: {
@@ -447,11 +451,9 @@ const CityPageProductFeed = ({
 						overrideStyles={reviewSectionOverrideStyles}
 						isMobile={true}
 						trackingContext={reviewsTrackingContext}
-						lang={currentLang}
+						lang={getSupportedLanguage(currentLang)}
 						variant='default'
 						sectionTitle={<ReviewSectionHeader />}
-						showRatingValue={true}
-						zIndexForImageGallery={100002} // Because header is 100001
 						shouldFocusProductCardOnCTAClick={false}
 					/>
 				),
@@ -461,7 +463,7 @@ const CityPageProductFeed = ({
 	}, [
 		blogs,
 		productCardsData.length,
-		reviews,
+		espeonReviews,
 		reviewsTrackingContext,
 		currentLang,
 	]);

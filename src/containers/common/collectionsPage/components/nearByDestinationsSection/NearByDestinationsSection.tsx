@@ -7,6 +7,7 @@ import { generateNearbyDestinationsStoreKey } from 'Zustand/slices/collectionLis
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { Box } from '@headout/eevee';
+import type { TCollectionCardExpandableProps } from '@headout/espeon/components/CollectionCardExpandable';
 import { CollectionCardExpandable } from '@headout/espeon/components/CollectionCardExpandable';
 import { ExpandableCardCarousel } from '@headout/espeon/components/common/ExpandableCardCarousel';
 import { HighlightsSectionSkeleton } from '@headout/espeon/components/PoiComponents/HighlightsSection';
@@ -154,7 +155,12 @@ export const NearByDestinationsSection = ({
 								<CollectionCardExpandable
 									key={id}
 									index={index}
-									collectionItem={collectionItem}
+									collectionItem={
+										// Deimos marks durationInMinutes/subcategory/category optional (not all
+										// store states hydrate them); espeon requires them. Safe: the component
+										// guards durationInMinutes with !!check and never reads subcategory/category.
+										collectionItem as TCollectionCardExpandableProps['collectionItem']
+									}
 									isDesktop={isDesktop}
 									strings={{
 										DURATION:

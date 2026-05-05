@@ -4,8 +4,8 @@ import { shallow } from 'zustand/shallow';
 import { generateGlobalReviewKey } from 'Zustand/slices/reviewList/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
-import type { TSupportedLanguageCode } from '@headout/espeon/constants/localisation';
-import type { TReview } from '@headout/espeon/types';
+import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
+import { toEspeonReview } from '@headout/espeon/utils/reviews';
 
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getReviewCardStrings } from 'Utils/reviewUtils';
@@ -14,7 +14,8 @@ import { getCurrentLanguageCode, isBot } from 'Utils/stateUtils';
 import { DEFAULT_LANG, GLOBAL_REVIEWS_FETCH_COUNT } from 'Constants/constants';
 
 export const useGlobalReviews = () => {
-	const lang = useSelector(getCurrentLanguageCode) as TSupportedLanguageCode;
+	const langCode = useSelector(getCurrentLanguageCode);
+	const lang = getSupportedLanguage(langCode);
 	const isBotRequest = useSelector(isBot);
 
 	const loadGlobalReviews = useZStore(state => state.loadGlobalReviews);
@@ -29,7 +30,8 @@ export const useGlobalReviews = () => {
 		state =>
 			(state.reviewList[reviewListKey] ?? [])
 				.map(id => state.reviews[id])
-				.filter(Boolean) as unknown as TReview[],
+				.filter(Boolean)
+				.map(toEspeonReview),
 		shallow,
 	);
 

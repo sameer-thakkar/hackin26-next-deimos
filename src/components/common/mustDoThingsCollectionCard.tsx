@@ -7,6 +7,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { StarRating } from '@headout/espeon/components/StarRating';
+import { getLanguage } from '@headout/espeon/constants/localisation';
 
 /* Components, Assets */
 import Image from 'Components/common/image';
@@ -307,7 +308,7 @@ const MustDoThingsCollectionCard = ({
 							ratingCount={ratings.ratingsCount}
 							size={isDesktop ? 'medium' : 'regular'}
 							multipleStars={false}
-							lang={lang}
+							lang={getLanguage(lang)}
 							showNewLabel={false}
 							ratingLabelText=''
 						/>
