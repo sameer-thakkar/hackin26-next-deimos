@@ -84,6 +84,10 @@ const HtmlContentWrapper = styled.div`
 			}
 		}
 
+		b {
+			font-weight: inherit;
+		}
+
 		a {
 			text-decoration: underline;
 			color: ${colors.CANDY_1};
