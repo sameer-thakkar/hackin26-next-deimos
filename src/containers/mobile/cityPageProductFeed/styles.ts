@@ -68,20 +68,6 @@ export const pageSectionOverrideStyles = {
 	}),
 };
 
-export const contentsStyles = css.raw({
-	maxHeight: '[21.125rem]',
-});
-
-export const headingStyles = css.raw({
-	textStyle: 'heading.regular',
-	alignItems: 'center',
-	color: 'semantic.text.grey.2',
-});
-
-export const crossStyles = css.raw({
-	top: 'space.16',
-});
-
 export const containerStyles = css.raw({
 	gap: 'space.8',
 });

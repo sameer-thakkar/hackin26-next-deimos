@@ -66,10 +66,7 @@ import {
 } from './constants';
 import {
 	containerStyles,
-	contentsStyles,
-	crossStyles,
 	filterContainerStyles,
-	headingStyles,
 	pageSectionOverrideStyles,
 	reviewSectionOverrideStyles,
 } from './styles';
@@ -544,11 +541,6 @@ const CityPageProductFeed = ({
 							}}
 							overrideStyles={{
 								container: containerStyles,
-								dropdownOverlay: {
-									headingStyles: headingStyles,
-									crossStyles: crossStyles,
-									contentsStyles: contentsStyles,
-								},
 							}}
 							trackingContext={{
 								onApplyClicked: onApply,

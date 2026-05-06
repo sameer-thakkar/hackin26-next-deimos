@@ -30,8 +30,8 @@ importers:
         specifier: 6.0.0
         version: 6.0.0(@headout/pixie@2.2.3)(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(country-telephone-data@0.6.3)(libphonenumber-js@1.12.37)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.71.1(react@18.3.1))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 2.67.0
-        version: 2.67.0(d7abf9b84e7b2e6fdba8af176122db1c)
+        specifier: 2.68.0
+        version: 2.68.0(d7abf9b84e7b2e6fdba8af176122db1c)
       '@headout/onix':
         specifier: 4.2.13
         version: 4.2.13(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -2272,8 +2272,26 @@ packages:
       react-dom: ^18.3.1
       react-hook-form: ^7.54.2
 
-  '@headout/espeon@2.67.0':
-    resolution: {integrity: sha512-FcE/3En4RzHnhjwn4K8gI0TMy8sLZVhHUN8edwej4ieFIifyfjq+cjILoy/Kx3alQ8hhbDOrI8ktrIBj1pG8IA==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.67.0/d169f431720d34db68485f35bab18b4426fff3aa}
+  '@headout/espeon@2.58.0-ss-14':
+    resolution: {integrity: sha512-aGuXcVXIG/dEcxm9htC5SnJ7TKFNvc1dYdDCRkahhBaec9qHWW/I2s1iIPANfG52FPLbtzuHfHDzNEoNgMm5Kg==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.58.0-ss-14/db6fc739775e23fd457dd8d9f6c882b3ea1969dd}
+    peerDependencies:
+      '@headout/eevee': 5.14.3
+      '@headout/onix': 4.2.8
+      '@headout/pixie': 2.2.2
+      '@pandacss/dev': ^0.41.0
+      '@radix-ui/react-hover-card': ^1.1.14
+      leaflet: ^1.9.4
+      leaflet-defaulticon-compatibility: ^0.1.2
+      next: ^14.1.3
+      plyr: ^3.7.3
+      react: ^18.3.1
+      react-dom: ^18.3.1
+      react-markdown: 8.0.6
+      react-pdf: 7.7.3
+      swiper: ^11.1.12
+
+  '@headout/espeon@2.68.0':
+    resolution: {integrity: sha512-M/0/NxLsD09jJUTYoR11qfSm5bGSwSJTFQSAc+5IIe8cYrKCjwtYM4AW/YM4D/WJBIn5vDv3FOVAaYGwzoPw1Q==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.68.0/4a1c034e47dc2dfa7a99551abfdf91ebc25f3a3b}
     peerDependencies:
       '@headout/eevee': 6.0.0
       '@headout/onix': 4.2.13
@@ -5191,7 +5209,7 @@ packages:
   basic-ftp@5.1.0:
     resolution: {integrity: sha512-RkaJzeJKDbaDWTIPiJwubyljaEPwpVWkm9Rt5h9Nd6h7tEXTJ3VB4qxdZBioV7JO5yLUaOKwz7vDOzlncUsegw==, tarball: https://registry.npmjs.org/basic-ftp/-/basic-ftp-5.1.0.tgz}
     engines: {node: '>=10.0.0'}
-    deprecated: Security vulnerability fixed in 5.2.0, please upgrade
+    deprecated: Security vulnerability fixed in 5.2.1, please upgrade
 
   bcrypt-pbkdf@1.0.2:
     resolution: {integrity: sha512-qeFIXtP4MSoi6NLqO12WfqARWWuCKi2Rn/9hJLEmtB5yTNr9DqFWkJRCf2qShWzPeAMRnOgCrq0sg/KLv5ES9w==, tarball: https://registry.npmjs.org/bcrypt-pbkdf/-/bcrypt-pbkdf-1.0.2.tgz}
@@ -15239,11 +15257,50 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@2.67.0(d7abf9b84e7b2e6fdba8af176122db1c)':
+  '@headout/espeon@2.58.0-ss-14(d7abf9b84e7b2e6fdba8af176122db1c)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.10
       '@googlemaps/polyline-codec': 1.0.28
       '@headout/eevee': 6.0.0(@headout/pixie@2.2.3)(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(country-telephone-data@0.6.3)(libphonenumber-js@1.12.37)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.71.1(react@18.3.1))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      '@headout/onix': 4.2.13(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      '@headout/pixie': 2.2.3
+      '@pandacss/dev': 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.9.3)
+      '@radix-ui/react-hover-card': 1.1.15(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@types/react-pdf': 7.0.0(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.105.2)
+      babel-plugin-dynamic-import-node: 2.3.3
+      dayjs: 1.11.19
+      dompurify: 3.3.2
+      geojson: 0.5.0
+      jest-coverage-badges: 1.1.2
+      leaflet: 1.9.4
+      leaflet-defaulticon-compatibility: 0.1.2
+      lottie-web: 5.10.0
+      markdown-to-jsx: 7.7.17(react@18.3.1)
+      next: 14.2.35(@babel/core@7.29.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      plyr: 3.8.4
+      qs: 6.15.0
+      react: 18.3.1
+      react-content-loader: 7.1.2(react@18.3.1)
+      react-dom: 18.3.1(react@18.3.1)
+      react-insta-stories: 2.8.0(react@18.3.1)
+      react-leaflet: 4.2.1(leaflet@1.9.4)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react-loading-skeleton: 3.5.0(react@18.3.1)
+      react-markdown: 8.0.6(@types/react@18.3.28)(react@18.3.1)(supports-color@8.1.1)
+      react-pdf: 5.2.0(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.105.2)
+      react-scroll: 1.9.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react-zoom-pan-pinch: 3.7.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      swiper: 11.2.10
+      web-vitals: 3.5.2
+    transitivePeerDependencies:
+      - '@types/react'
+      - webpack
+
+  '@headout/espeon@2.68.0(d7abf9b84e7b2e6fdba8af176122db1c)':
+    dependencies:
+      '@googlemaps/js-api-loader': 1.16.10
+      '@googlemaps/polyline-codec': 1.0.28
+      '@headout/eevee': 6.0.0(@headout/pixie@2.2.3)(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(country-telephone-data@0.6.3)(libphonenumber-js@1.12.37)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.71.1(react@18.3.1))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      '@headout/espeon': 2.58.0-ss-14(d7abf9b84e7b2e6fdba8af176122db1c)
       '@headout/onix': 4.2.13(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/pixie': 2.2.3
       '@pandacss/dev': 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.9.3)
