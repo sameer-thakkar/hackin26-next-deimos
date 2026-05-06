@@ -4,6 +4,7 @@ import Link from 'next/link';
 import styled from 'styled-components';
 
 import { trackEvent } from 'Utils/analytics';
+import { removeBodyScroll } from 'Utils/scrollUtils';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { ALL_COLLECTIONS } from 'Constants/constants';
@@ -121,6 +122,7 @@ class HoverLink extends React.Component<Props, State> {
 			clearTimeout((this as any).timer);
 		}
 		this.setState({ showPopup: true });
+		removeBodyScroll(true);
 		if (isHeaderDropdown) {
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.HEADER.DROPDOWN_SHOWN,
@@ -133,8 +135,16 @@ class HoverLink extends React.Component<Props, State> {
 		(this as any).timer = setTimeout(() => {
 			if (changeCategory) changeCategory(ALL_COLLECTIONS);
 			this.setState({ showPopup: false });
+			removeBodyScroll(false);
 		}, 10);
 	};
+
+	componentWillUnmount() {
+		if ((this as any).timer) {
+			clearTimeout((this as any).timer);
+		}
+		removeBodyScroll(false);
+	}
 
 	render() {
 		return this.getLinkTextElement();

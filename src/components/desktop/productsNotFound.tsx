@@ -59,7 +59,6 @@ const ProductsNotFoundElements = ({
 	const onFiltersResetClick = () => {
 		const { query } = router;
 		const newQuery = removeKeysBasedOnConstant(query, FILTER_KEYS);
-		// @ts-expect-error TS(2554): Expected 3 arguments, but got 1.
 		replacePageQuery(newQuery);
 	};
 

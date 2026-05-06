@@ -84,6 +84,11 @@ const BroadwayDateTimeSelectionDrawer = ({
 
 	const onTempDateChange = (date: any) => {
 		setTempSelectedDate(date);
+		if (typeof window !== 'undefined' && date) {
+			dispatch(
+				setBookingDate({ id, date, defaultSelection: true }, true),
+			);
+		}
 	};
 
 	const handleCalendarClose = () => {
@@ -226,6 +231,7 @@ const BroadwayDateTimeSelectionDrawer = ({
 								animateOpening={false}
 								highlightSelectedDate={!isCalendarOpen}
 								selectedDate={tempSelectedDate}
+								onTempDateChange={onTempDateChange}
 								isBroadway={isBroadway}
 								closeOnOverlayClicked={false}
 								showRawCalendar={true}

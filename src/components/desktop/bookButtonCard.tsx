@@ -303,7 +303,7 @@ class BookButtonCardElements extends React.Component<
 				onClose={
 					!isBroadway ? showDateSelector : this.handleCalendarClose
 				}
-				changeQueryOnSelection={false}
+				changeQueryOnSelection
 				trackCalendarDateSelected={!isSeatmap}
 				onTimeChange={onTimeChange}
 				routeToSelectOnCheckAvailability={!isBroadway && !isSeatmap}

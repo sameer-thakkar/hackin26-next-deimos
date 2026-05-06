@@ -45,6 +45,7 @@ import {
 } from 'Utils/gen';
 import { isExternalWhitelabel, isTheatreland } from 'Utils/hostUtils';
 import { error } from 'Utils/logUtils';
+import { removeBodyScroll } from 'Utils/scrollUtils';
 import {
 	getCategoriesInfoByCityCode,
 	getCitiesMap,
@@ -785,6 +786,13 @@ class HeaderElements extends React.Component<
 		}
 	}
 
+	componentWillUnmount() {
+		if ((this as any).timer) {
+			clearTimeout((this as any).timer);
+		}
+		removeBodyScroll(false);
+	}
+
 	componentDidCatch(err: any, errInfo: any) {
 		error(err, errInfo);
 	}
@@ -805,6 +813,7 @@ class HeaderElements extends React.Component<
 		if (!val) {
 			(this as any).timer = setTimeout(() => {
 				this.setState({ showAppDownloadDropdown: val });
+				removeBodyScroll(false);
 			}, 40);
 		} else {
 			this.setState({
@@ -813,6 +822,7 @@ class HeaderElements extends React.Component<
 				showMoreElementsDropdown: false,
 				showAppDownloadDropdown: val,
 			});
+			removeBodyScroll(true);
 		}
 	};
 

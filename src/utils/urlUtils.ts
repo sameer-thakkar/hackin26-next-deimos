@@ -488,7 +488,7 @@ const getRewriteNormalisedHrefFromCurrentHref = (href: string) => {
 export const replacePageQuery = (
 	query: Record<string, any>,
 	refreshPage = true,
-	options: Record<string, any>,
+	options?: Record<string, any>,
 ) => {
 	const locationPathName = Router.asPath.split('?')[0];
 	const locationHref = Router.pathname;
@@ -577,15 +577,22 @@ export const changePageQuery = (
 	const currentQuery = getQueryObjectFromUrl(
 		typeof window !== 'undefined' ? window.location?.href : Router.asPath,
 	);
-	const date = read('dateQuery');
-	const time = read('timeQuery');
-	// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
+	const dateFromStore = read('dateQuery');
+	const timeFromStore = read('timeQuery');
 	replacePageQuery(
 		{
 			...currentQuery,
 			...query,
-			...(isNonBookingFlow && date && { date }),
-			...(isNonBookingFlow && time && { time }),
+			...(isNonBookingFlow &&
+				dateFromStore &&
+				!(QUERY_PARAM.DATE in query) && {
+					[QUERY_PARAM.DATE]: dateFromStore,
+				}),
+			...(isNonBookingFlow &&
+				timeFromStore &&
+				!(QUERY_PARAM.TIME in query) && {
+					[QUERY_PARAM.TIME]: timeFromStore,
+				}),
 		},
 		refreshPage,
 	);
@@ -597,7 +604,6 @@ export const removePageQuery = (queryParam: any) => {
 	const newQuery = fromEntries(
 		Object.entries(currentQuery).filter(([param]) => param !== queryParam),
 	);
-	// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 	replacePageQuery({ ...newQuery }, false);
 };
 
@@ -714,7 +720,6 @@ export const removeMultiplePageQueries = (queryParams: string[] = []) => {
 			([param]) => !queryParams.includes(param),
 		),
 	);
-	// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 	replacePageQuery({ ...newQuery }, false);
 };
 

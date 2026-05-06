@@ -96,6 +96,11 @@ const SeatmapDateTimeSelectionDrawer = ({
 
 	const onTempDateChange = (date: any) => {
 		setTempSelectedDate(date);
+		if (typeof window !== 'undefined' && date) {
+			dispatch(
+				setBookingDate({ id, date, defaultSelection: true }, true),
+			);
+		}
 	};
 
 	const getTimeSlotHeading = () => {

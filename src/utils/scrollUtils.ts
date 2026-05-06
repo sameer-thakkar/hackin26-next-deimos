@@ -122,7 +122,7 @@ const topPosition = domElement => {
 	return domElement.offsetTop + topPosition(domElement.offsetParent);
 };
 
-export const removeBodyScroll = (remove: any) => {
+export const removeBodyScroll = (remove: boolean) => {
 	if (remove === true) {
 		document.body.style.overflow = 'hidden';
 		document.body.style.top = `-${window.pageYOffset}px`; // done for safari browser in iphone

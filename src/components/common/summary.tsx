@@ -32,11 +32,6 @@ type Props = {
 };
 
 class Summary extends React.PureComponent<Props> {
-	constructor(props: Props) {
-		super(props);
-		(this as any).formattedData = this.formatData(this.props.content);
-	}
-
 	extractHeadingText = (heading: string) =>
 		heading.match(/<h2[^>]*>(.*?)<\/h2>/)?.[1]?.trim() ?? '';
 
@@ -87,7 +82,7 @@ class Summary extends React.PureComponent<Props> {
 	};
 
 	render() {
-		const { preData, data } = (this as any).formattedData;
+		const { preData, data } = this.formatData(this.props.content);
 		const {
 			disableTranslate,
 			trackSectionClick,
@@ -115,7 +110,6 @@ class Summary extends React.PureComponent<Props> {
 				) : null}
 
 				<Conditional if={headings}>
-					{/* @ts-expect-error TS(7031): Binding element 'content' implicitly has an 'any' ... Remove this comment to see the full error message */}
 					{data.map(({ content }, index) => (
 						<AccordionContentSection
 							key={index}

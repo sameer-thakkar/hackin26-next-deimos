@@ -2306,7 +2306,7 @@ class ProductPageElements extends ProductPageBase {
 								nextStepCTAClicked: false,
 							});
 						}}
-						changeQueryOnSelection={false}
+						changeQueryOnSelection
 						trackCalendarDateSelected
 						routeToSelectOnCheckAvailability
 						showTimeSlots={false}
