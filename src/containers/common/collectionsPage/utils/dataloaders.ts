@@ -160,10 +160,14 @@ export const getPOICollectionsPageData = async (
 		);
 	}
 
-	const [, serverPayloadLongFormContent] = await Promise.allSettled([
+	const [, serverPayloadLongFormContentResult] = await Promise.allSettled([
 		Promise.allSettled(pagePromisesList),
 		payloadLongFormContentPromise,
 	]);
+	const serverPayloadLongFormContent =
+		serverPayloadLongFormContentResult.status === 'fulfilled'
+			? serverPayloadLongFormContentResult.value
+			: {};
 
 	// Extract collection data using Zustand utils
 	const collectionInfo = getCollectionById(getState(), collectionId);
@@ -309,10 +313,14 @@ export const getEntertainmentCollectionsPageData = async (
 		...(isBot ? getBotOnlyPromisesList() : []),
 	];
 
-	const [, serverPayloadLongFormContent] = await Promise.allSettled([
+	const [, serverPayloadLongFormContentResult] = await Promise.allSettled([
 		Promise.allSettled(pagePromisesList),
 		payloadLongFormContentPromise,
 	]);
+	const serverPayloadLongFormContent =
+		serverPayloadLongFormContentResult.status === 'fulfilled'
+			? serverPayloadLongFormContentResult.value
+			: {};
 
 	// Extract collection data using Zustand utils
 	const collectionInfo = getCollectionById(getState(), collectionId);
@@ -510,10 +518,14 @@ export const getDayTripCollectionsPageData = async (
 		);
 	}
 
-	const [, serverPayloadLongFormContent] = await Promise.allSettled([
+	const [, serverPayloadLongFormContentResult] = await Promise.allSettled([
 		Promise.allSettled(pagePromisesList),
 		payloadLongFormContentPromise,
 	]);
+	const serverPayloadLongFormContent =
+		serverPayloadLongFormContentResult.status === 'fulfilled'
+			? serverPayloadLongFormContentResult.value
+			: {};
 
 	// Extract collection data using Zustand utils
 	const collectionInfo = getCollectionById(getState(), collectionId);

@@ -41,9 +41,12 @@ const VariantCardSliderWrapper = styled.div<{
 	}
 
 	.arrow-button-list {
+		box-sizing: content-box;
 		transform: translateX(0);
 		width: 100%;
-		overflow: visible;
+		overflow-x: clip;
+		overflow-y: visible;
+		padding: 0 0.25rem;
 
 		> div {
 			margin-bottom: 0;
