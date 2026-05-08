@@ -10,7 +10,7 @@ export const REVIEWS = [
 		rating: 5,
 		content:
 			'A smooth and unforgettable experience\n\nThe Eiffel Tower Guided Tour by Elevator was absolutely worth it. The reserved entry saved us a lot of time, and everything was very well organized from start to finish. Our guide was knowledgeable and engaging, sharing interesting facts and stories that made the experience even more enjoyable.\n\nTaking the elevator up was easy and comfortable, and the views from the second floor and especially the summit were breathtaking. Having guaranteed access removed all the stress, so we could fully enjoy the moment.\n\nI highly recommend this tour to anyone visiting Paris who wants a seamless experience and memorable views of the city. Definitely a highlight of the trip!',
-		reviewTime: null,
+		reviewTime: '',
 		useTranslatedContent: false,
 		nonCustomerCountryCode: 'RO',
 		nonCustomerCountryName: 'Romania',
@@ -52,7 +52,7 @@ export const REVIEWS = [
 		rating: 5,
 		content:
 			'A stellar evening from beginning to end: A well-organized and speedy entry with kind and helpful staff. A beautiful, historic venue. A show that started on time and featured all the high-energy professionals one would expect to see on a London stage. Hamilton engages from start to finish, and the gorgeous, emotional ending was priceless. Well done to the cast and crew: hip, hip, hooray!',
-		reviewTime: null,
+		reviewTime: '',
 		useTranslatedContent: false,
 		nonCustomerCountryCode: 'US',
 		nonCustomerCountryName: 'United States',
@@ -98,7 +98,7 @@ export const REVIEWS = [
 		rating: 5,
 		content:
 			'Booking our Dubai Safari Park weekend visit through the Headout app was smooth and hassle-free. The app was easy to navigate, ticket availability was clear, and instant confirmation made planning stress-free. Entry with digital tickets was seamless, even on a busy weekend. The visit itself was enjoyable and well organized, with a beautifully maintained park and a memorable safari experience. Overall, Headout made the entire outing convenient.',
-		reviewTime: null,
+		reviewTime: '',
 		useTranslatedContent: false,
 		nonCustomerCountryCode: 'AE',
 		nonCustomerCountryName: 'United Arab Emirates',
@@ -164,7 +164,7 @@ export const REVIEWS = [
 		rating: 5,
 		content:
 			'Amazing experience for kids and adults alike\nMany art exhibitions to see, especially the balloons, sphere and water art exhibitions\nI had made a mistake and arrived on a later date, tickets expired! However, Mr Alfarsi was super helpful and managed to sort the issue and get us new tickets immediately',
-		reviewTime: null,
+		reviewTime: '',
 		useTranslatedContent: false,
 		nonCustomerCountryCode: 'AE',
 		nonCustomerCountryName: 'United Arab Emirates',
@@ -205,7 +205,7 @@ export const REVIEWS = [
 		rating: 5,
 		content:
 			"Booking with Headout is fast and easy. I've used it twice so far while on Phu Quoc Island to go to SunWorld Aquatopia/Cable Car/Kiss Bridge in Sunset Town and VinWonders Theme Park. Best prices and instant confirmation with scannable QR codes to make entrance easy.",
-		reviewTime: null,
+		reviewTime: '',
 		useTranslatedContent: false,
 		nonCustomerCountryCode: 'CA',
 		nonCustomerCountryName: 'Canada',
@@ -267,7 +267,7 @@ export const REVIEWS = [
 		rating: 5,
 		content:
 			"Burj Khalifa was an absolute highlight of our vacation in Dubai. Headout rates were super competitive. We booked Burj Khalifa with Cafe Treat, Museum of the Future, Dubai Aquarium, Dubai Frame, Global Village tickets all via Headout.\n\nOn-site tickets or tickets from other apps were way too costly. I think Headout's tie-ups with Third Party vendors is very strong while other apps are still lagging behind.\n\nOur Experience was absolutely amazing. Self, wife & kid enjoyed a lot in Dubai. Whenever it came to planning a visit to any prominent place... Tacit Hand Holding by Headout was always felt. Overall... It was a trip well spent.\n\nQuick tip, buy your tickets online to save big bucks & to save precious time on long queues outside each site.",
-		reviewTime: null,
+		reviewTime: '',
 		useTranslatedContent: false,
 		nonCustomerCountryCode: 'IN',
 		nonCustomerCountryName: 'India',
@@ -332,7 +332,7 @@ export const REVIEWS = [
 		rating: 5,
 		content:
 			'An exemplary tour by Redouan! This was a fantastic way to get to know the Medina. The tour was detailed and fascinating but at the perfect pace to take it all in; there was plenty of time at each attraction. Totally flexible and attentive to our needs, very knowledgeable and gave valuable advice for getting the rest out of our trip to Morocco. Very highly recommended.',
-		reviewTime: null,
+		reviewTime: '',
 		useTranslatedContent: false,
 		nonCustomerCountryCode: 'GB',
 		nonCustomerCountryName: 'United Kingdom',
@@ -398,7 +398,7 @@ export const REVIEWS = [
 		rating: 5,
 		content:
 			"Beyond amazing! Our tour guide Hazly was fantastic, can't thank him enough for everything! He took his time to show and explain us everything. While other boats just rushed by everything, we always stayed behind enjoying the amazing views and all the beautiful animals we came across with. Hazly explained us everything about the animals and the mangrove and was incredibly patient and thoughtful with everyone. He knows the perfect angle for sure, our photos taken by him look incredible! We just can't thank enough for having Hazly as our guide, we feel like he went beyond and topped by far any other guide we came across during the day. The tour itself is just perfect, since you visit everything there's to see and spend more than enough time at every spot without any rush. We really really really advise everyone to pick this company and if possible, ask for Hazly! Believe me, you won't regret it!",
-		reviewTime: null,
+		reviewTime: '',
 		useTranslatedContent: false,
 		nonCustomerCountryCode: 'PT',
 		nonCustomerCountryName: 'Portugal',
@@ -439,7 +439,7 @@ export const REVIEWS = [
 		rating: 5,
 		content:
 			'Booking Kennedy Space Center tickets through Headout turned out to be one of the highlights of our entire Florida journey. From the very first step, the experience was seamless \u2014 instant confirmation, clear instructions and completely stress-free entry on the day of the visit. Kennedy Space Center itself is absolutely spectacular and deeply moving. Standing next to real rockets, seeing the legendary Space Shuttle Atlantis up close and taking the bus tour through historic launch sites made us feel part of space history. It was an incredibly inspiring, emotional and educational experience for our whole family, and pure magic for our child. Headout delivered a world-class attraction with top-tier service. Truly a once-in-a-lifetime experience, worth every dollar, and something we will remember forever. Highly recommended.',
-		reviewTime: null,
+		reviewTime: '',
 		useTranslatedContent: false,
 		nonCustomerCountryCode: 'PL',
 		nonCustomerCountryName: 'Poland',
@@ -496,7 +496,7 @@ export const REVIEWS = [
 		rating: 5,
 		content:
 			'We are very happy with Chich\u00e9n Itz\u00e1. I had mixed up the date, but your company staff helped me, changed the date of the tour. They communicated very nicely. The guide was also very good. I rate everything excellent.',
-		reviewTime: null,
+		reviewTime: '',
 		useTranslatedContent: false,
 		nonCustomerCountryCode: 'LT',
 		nonCustomerCountryName: 'Lithuania',

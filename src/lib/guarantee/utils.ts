@@ -31,7 +31,6 @@ export const getLocalisedReviews = (): TReview[] => {
 	>;
 	return REVIEWS.map(review => ({
 		...review,
-		reviewTime: review.reviewTime ?? '',
 		content: reviewTranslations?.[`REVIEW_${review.id}`] ?? review.content,
 		personaLabel: {
 			...review.personaLabel,
