@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { shallow } from 'zustand/shallow';
@@ -23,10 +23,15 @@ import {
 } from 'Containers/common/collectionsPage/components/nearbyCitiesSection/styles';
 
 import { useFetchQuery } from 'Hooks/useFetchQuery';
-import { trackSectionViews } from 'Utils/analytics';
+import { trackEvent, trackSectionViews } from 'Utils/analytics';
+import { getCityUrl } from 'Utils/cityUtils';
 import { getCurrentLanguageCode, isBot } from 'Utils/stateUtils';
 
-import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	COLLECTION_PAGE,
+} from 'Constants/analytics';
 import { CITIES_SITEMAP_PATH } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -83,6 +88,20 @@ export const NearbyCitiesSection = ({
 		);
 	}, []);
 
+	const handleClick = useCallback(
+		(id: string, index: number, href: string | undefined) => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.COLLECTION_PAGE.CITY_CARD_CLICKED,
+				[ANALYTICS_PROPERTIES.CITY]: nearbyCities[index]?.name,
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+				[ANALYTICS_PROPERTIES.CITY_CODE]: id,
+				[ANALYTICS_PROPERTIES.SECTION]: COLLECTION_PAGE.NEARBY_CITIES,
+			});
+			if (href) router.push(href);
+		},
+		[nearbyCities, router],
+	);
+
 	const items = useMemo(
 		() =>
 			nearbyCities.map(city => ({
@@ -93,7 +112,7 @@ export const NearbyCitiesSection = ({
 				),
 				subtitle: city.country.displayName,
 				imageUrl: city.imageURL,
-				href: city.urlSlugs[lang],
+				href: getCityUrl({ city, paramLang: lang }),
 			})),
 		[nearbyCities, lang],
 	);
@@ -179,6 +198,7 @@ export const NearbyCitiesSection = ({
 				}
 				swiperRef={swiperRef}
 				onSlideChanged={onSlideChanged}
+				onClick={handleClick}
 			/>
 		</PageSection>
 	);
