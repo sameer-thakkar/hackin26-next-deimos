@@ -18,6 +18,7 @@ export type ComputeVisibleAnalyticsResult = {
 
 export type SearchApiResultItem = {
 	type: string;
+	values: Array<Object>;
 	experimentationInfo?: IExperimentationInfo;
 };
 

@@ -175,36 +175,33 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 			.then(res => res.json())
 			.then(res => {
 				setIsFetchingResults(false);
-				const { results } = res;
+				const safeResults: SearchApiResultItem[] = Array.isArray(
+					res?.results,
+				)
+					? res.results
+					: [];
 
 				const expInfoByType: TExperimentationInfoByType = {};
-				if (results.length) {
-					results.forEach(
-						({
-							type,
-							experimentationInfo: resultExpInfo,
-						}: SearchApiResultItem) => {
-							if (resultExpInfo) {
-								expInfoByType[type] = resultExpInfo;
-							}
-						},
-					);
+				safeResults.forEach(
+					({
+						type,
+						experimentationInfo: resultExpInfo,
+					}: SearchApiResultItem) => {
+						if (resultExpInfo) {
+							expInfoByType[type] = resultExpInfo;
+						}
+					},
+				);
 
-					const findValues = (type: string) =>
-						results.find((r: { type: string }) => r.type === type)
-							?.values ?? [];
+				const findValues = (type: string) =>
+					safeResults.find(r => r.type === type)?.values ?? [];
 
-					setRawSearchResults(results);
-					setTopCitySearchCodeResults(findValues('CITY'));
-					setTopProductSearchCodeResults(findValues('PRODUCT'));
-					setTopCollectionsSearchCodeResults(
-						findValues('COLLECTION'),
-					);
-					setTopCategorySearchCodeResults(findValues('CATEGORY'));
-					setTopSubCategorySearchCodeResults(
-						findValues('SUBCATEGORY'),
-					);
-				}
+				setRawSearchResults(safeResults);
+				setTopCitySearchCodeResults(findValues('CITY'));
+				setTopProductSearchCodeResults(findValues('PRODUCT'));
+				setTopCollectionsSearchCodeResults(findValues('COLLECTION'));
+				setTopCategorySearchCodeResults(findValues('CATEGORY'));
+				setTopSubCategorySearchCodeResults(findValues('SUBCATEGORY'));
 				setExperimentationInfoByType(
 					Object.keys(expInfoByType).length
 						? expInfoByType
@@ -213,6 +210,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 			})
 			.catch(() => {
 				setIsFetchingResults(false);
+				clearSearchResults();
 			});
 	};
 

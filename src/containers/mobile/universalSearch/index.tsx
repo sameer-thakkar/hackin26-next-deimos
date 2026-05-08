@@ -161,6 +161,8 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 			suggestionEntityId: entityId,
 			suggestionsRequestId,
 		});
+		setUniversalInputValue('');
+		setIsUniversalSearchInputFocused(false);
 		onClose();
 	};
 
@@ -224,6 +226,8 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 	};
 
 	const onBackIconClick = () => {
+		setUniversalInputValue('');
+		setIsUniversalSearchInputFocused(false);
 		onClose();
 		endSearchSession();
 		trackEvent({

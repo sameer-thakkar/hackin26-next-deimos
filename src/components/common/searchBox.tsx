@@ -12,7 +12,7 @@ import SearchPlaceholder from 'Components/common/searchPlaceholder';
 
 import { SearchBoxIcon } from 'Assets/svg/feedPage/SearchBoxIcon';
 
-import { trackEvent } from 'Utils/analytics';
+import { handleSearchBarDropdownEvent, trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { searchInputFocusHandler } from 'Utils/searchUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
@@ -20,7 +20,7 @@ import { getApiString, getWebPathString } from 'Utils/urlUtils';
 
 import { setActiveModal } from 'Actions/app';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
@@ -175,9 +175,9 @@ const SearchBoxElements = ({
 		}
 		if (searchLocation) {
 			//search results page - search box - mWeb only
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
-				[ANALYTICS_PROPERTIES.INITIAL_STATE]: null,
+			handleSearchBarDropdownEvent({
+				placement: searchLocation,
+				query,
 			});
 		}
 	};

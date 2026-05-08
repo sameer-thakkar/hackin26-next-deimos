@@ -659,9 +659,9 @@ const flattenRankRanges = (
 	entityRankRanges: Record<string, number[]>,
 ): Record<string, number[]> => {
 	const result: Record<string, number[]> = {};
-	for (const [entityType, ranks] of Object.entries(entityRankRanges)) {
-		const prop = RANK_RANGE_PROPERTY_MAP[entityType];
-		if (prop) result[prop] = ranks;
+	for (const [entityType, prop] of Object.entries(RANK_RANGE_PROPERTY_MAP)) {
+		const ranks = entityRankRanges[entityType];
+		result[prop] = ranks && ranks.length ? ranks : [];
 	}
 	return result;
 };
@@ -701,9 +701,10 @@ const flattenVisibleCounts = (
 	visibleCounts: Record<string, number>,
 ): Record<string, number> => {
 	const result: Record<string, number> = {};
-	for (const [entityType, count] of Object.entries(visibleCounts)) {
-		const prop = VISIBLE_COUNT_PROPERTY_MAP[entityType];
-		if (prop) result[prop] = count;
+	for (const [entityType, prop] of Object.entries(
+		VISIBLE_COUNT_PROPERTY_MAP,
+	)) {
+		result[prop] = visibleCounts[entityType] ?? 0;
 	}
 	return result;
 };
@@ -732,27 +733,28 @@ export const trackSearchSuggestionsViewed = ({
 
 	trackEvent({
 		eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTIONS_VIEWED,
-		Placement: searchLocation,
+		Placement: searchLocation || '',
 		[ANALYTICS_PROPERTIES.NUMBER_OF_SUGGESTIONS]: numOfSuggestions,
-		[ANALYTICS_PROPERTIES.QUERY]: query,
+		[ANALYTICS_PROPERTIES.QUERY]: query || '',
 		...flattenVisibleCounts(visibleCounts),
-		[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
+		[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime ?? -1,
 		...flattenRankRanges(entityRankRanges),
-		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: getSearchSessionId(),
-		[ANALYTICS_PROPERTIES.SUGGESTIONS_REQUEST_ID]: suggestionsRequestId,
+		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: getSearchSessionId() || '',
+		[ANALYTICS_PROPERTIES.SUGGESTIONS_REQUEST_ID]:
+			suggestionsRequestId || '',
 		...flattenExperimentationInfo(experimentationInfoByType),
 	});
 };
 
 export const handleSearchResultsClick = ({
-	rank = null,
+	rank = -1,
 	searchType,
-	resultTitle = null,
+	resultTitle = '',
 	query,
 	searchLocation,
 	experimentationInfoByType,
-	suggestionEntityId = null,
-	suggestionsRequestId = null,
+	suggestionEntityId = '',
+	suggestionsRequestId = '',
 }: {
 	rank?: number | null;
 	searchType: string;
@@ -787,15 +789,16 @@ export const handleSearchResultsClick = ({
 
 	trackEvent({
 		eventName: ANALYTICS_EVENTS.SEARCH.SUGGESTION_CLICKED,
-		[ANALYTICS_PROPERTIES.SUGGESTION_TYPE]: suggestionType,
-		[ANALYTICS_PROPERTIES.QUERY]: query,
-		Ranking: rank,
+		[ANALYTICS_PROPERTIES.SUGGESTION_TYPE]: suggestionType || '',
+		[ANALYTICS_PROPERTIES.QUERY]: query || '',
+		Ranking: rank ?? -1,
 		[ANALYTICS_PROPERTIES.SUGGESTION_STATE]:
 			resultTitle || ANALYTICS_PROPERTIES.USER_QUERY,
-		[ANALYTICS_PROPERTIES.PLACEMENT]: searchLocation,
-		[ANALYTICS_PROPERTIES.SUGGESTION_ENTITY_ID]: suggestionEntityId,
-		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: getSearchSessionId(),
-		[ANALYTICS_PROPERTIES.SUGGESTIONS_REQUEST_ID]: suggestionsRequestId,
+		[ANALYTICS_PROPERTIES.PLACEMENT]: searchLocation || '',
+		[ANALYTICS_PROPERTIES.SUGGESTION_ENTITY_ID]: suggestionEntityId ?? '',
+		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: getSearchSessionId() || '',
+		[ANALYTICS_PROPERTIES.SUGGESTIONS_REQUEST_ID]:
+			suggestionsRequestId ?? '',
 		...flattenExperimentationInfo(experimentationInfoByType),
 	});
 };
@@ -811,9 +814,9 @@ export const handleSearchBarDropdownEvent = ({
 }) => {
 	trackEvent({
 		eventName: ANALYTICS_EVENTS.SEARCH.STARTED,
-		[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState,
-		...(placement && { [ANALYTICS_PROPERTIES.PLACEMENT]: placement }),
-		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: startSearchSession(),
+		[ANALYTICS_PROPERTIES.INITIAL_STATE]: initialState ?? '',
+		[ANALYTICS_PROPERTIES.PLACEMENT]: placement ?? '',
+		[ANALYTICS_PROPERTIES.SEARCH_SESSION_ID]: startSearchSession() || '',
 		[ANALYTICS_PROPERTIES.QUERY]: query ?? '',
 	});
 };
