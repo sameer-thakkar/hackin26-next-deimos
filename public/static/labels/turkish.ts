@@ -7,6 +7,7 @@ export const TR = {
 	OFF_PERCENT: '%{0} indirim',
 	CITY_PAGE_TOP_ATTR: 'En popüler yerler',
 	CTP_CFP_RECENTLY_CHECKED: 'Daha önce inceledikleriniz',
+	CONTINUE_BOOKING: 'Rezervasyona devam et',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headout önerileri',
 	},

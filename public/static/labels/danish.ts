@@ -7,6 +7,7 @@ export const DA = {
 	OFF_PERCENT: '{0}% rabat',
 	CITY_PAGE_TOP_ATTR: 'De vigtigste seværdigheder',
 	CTP_CFP_RECENTLY_CHECKED: 'Du tjekkede for nylig dette ud',
+	CONTINUE_BOOKING: 'Fortsæt bestilling',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headouts bedste anbefalinger',
 	},

@@ -7,6 +7,7 @@ export const SV = {
 	OFF_PERCENT: '{0} % rabatt',
 	CITY_PAGE_TOP_ATTR: 'De bästa sevärdheterna',
 	CTP_CFP_RECENTLY_CHECKED: 'Du har nyligen checkat ut',
+	CONTINUE_BOOKING: 'Fortsätt bokningen',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headouts bästa rekommendationer',
 	},

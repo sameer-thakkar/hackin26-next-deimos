@@ -8,6 +8,7 @@ export const NO = {
 	OFF_PERCENT: '{0} % rabatt',
 	CITY_PAGE_TOP_ATTR: 'De beste attraksjonene',
 	CTP_CFP_RECENTLY_CHECKED: 'Du så nylig på',
+	CONTINUE_BOOKING: 'Fortsett bestillingen',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headouts beste anbefalinger',
 	},

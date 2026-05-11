@@ -7,6 +7,7 @@ export const RO = {
 	OFF_PERCENT: '{0}% reducere',
 	CITY_PAGE_TOP_ATTR: 'Atracții de top',
 	CTP_CFP_RECENTLY_CHECKED: 'Ați accesat recent',
+	CONTINUE_BOOKING: 'Continuați rezervarea',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Recomandările de top Headout',
 	},
