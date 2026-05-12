@@ -16,10 +16,10 @@ import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { HEADOUT_APP_STORE_LINK } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { useCreatorCampaignTrackEvent } from '../../hooks/useCreatorCampaignTrackEvent';
 
@@ -36,15 +36,20 @@ const isSafeDeepLink = (url?: string): url is string => {
 	}
 };
 
-const getSwipesheetContent = (claimStatus: ClaimStatus) => {
-	const content = strings.CREATORS_CAMPAIGN.CLAIM_SWIPESHEET;
-
+const getSwipesheetContent = (
+	claimStatus: ClaimStatus,
+	intl: ReturnType<typeof useIntlAdapter>,
+) => {
 	switch (claimStatus) {
 		case ClaimStatus.SUCCESS:
 			return {
-				title: content.SUCCESS_TITLE,
-				subtitle: content.SUCCESS_SUBTITLE,
-				cta: content.SUCCESS_CTA,
+				title: intl.t(
+					'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.SUCCESS_TITLE',
+				),
+				subtitle: intl.t(
+					'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.SUCCESS_SUBTITLE',
+				),
+				cta: intl.t('CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.SUCCESS_CTA'),
 				iconUrl: SWIPESHEET_SUCCESS_URL,
 				iconWidth: 305,
 				iconHeight: 179,
@@ -53,9 +58,13 @@ const getSwipesheetContent = (claimStatus: ClaimStatus) => {
 			};
 		case ClaimStatus.DUPLICATE:
 			return {
-				title: content.DUPLICATE_TITLE,
-				subtitle: content.DUPLICATE_SUBTITLE,
-				cta: content.DUPLICATE_CTA,
+				title: intl.t(
+					'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.DUPLICATE_TITLE',
+				),
+				subtitle: intl.t(
+					'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.DUPLICATE_SUBTITLE',
+				),
+				cta: intl.t('CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.DUPLICATE_CTA'),
 				iconUrl: SWIPESHEET_DUPLICATE_URL,
 				iconWidth: 305,
 				iconHeight: 179,
@@ -64,9 +73,11 @@ const getSwipesheetContent = (claimStatus: ClaimStatus) => {
 			};
 		case ClaimStatus.ERROR:
 			return {
-				title: content.ERROR_TITLE,
-				subtitle: content.ERROR_SUBTITLE,
-				cta: content.ERROR_CTA,
+				title: intl.t('CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.ERROR_TITLE'),
+				subtitle: intl.t(
+					'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.ERROR_SUBTITLE',
+				),
+				cta: intl.t('CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.ERROR_CTA'),
 				iconUrl: SWIPESHEET_ERROR_URL,
 				iconWidth: 305,
 				iconHeight: 146,
@@ -75,9 +86,15 @@ const getSwipesheetContent = (claimStatus: ClaimStatus) => {
 			};
 		case ClaimStatus.BROWSER_LIMIT:
 			return {
-				title: content.BROWSER_LIMIT_TITLE,
-				subtitle: content.BROWSER_LIMIT_SUBTITLE,
-				cta: content.BROWSER_LIMIT_CTA,
+				title: intl.t(
+					'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.BROWSER_LIMIT_TITLE',
+				),
+				subtitle: intl.t(
+					'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.BROWSER_LIMIT_SUBTITLE',
+				),
+				cta: intl.t(
+					'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.BROWSER_LIMIT_CTA',
+				),
 				iconUrl: SWIPESHEET_ERROR_URL,
 				iconWidth: 305,
 				iconHeight: 146,
@@ -95,6 +112,7 @@ export const ClaimOverlay = ({
 	email,
 	deepLink,
 }: TClaimOverlayProps) => {
+	const intl = useIntlAdapter();
 	const contentWrapperRef = useRef<HTMLDivElement>(null);
 	const trackCampaignEvent = useCreatorCampaignTrackEvent(campaignId);
 	const isDesktop = PlatformUtils.isDesktop();
@@ -103,21 +121,27 @@ export const ClaimOverlay = ({
 		if (!isOpen) onClose();
 	};
 
-	const content = claimStatus ? getSwipesheetContent(claimStatus) : null;
+	const content = claimStatus
+		? getSwipesheetContent(claimStatus, intl)
+		: null;
 	const lastContentRef = useRef(content);
 	if (content) lastContentRef.current = content;
 	const displayContent = lastContentRef.current;
 
 	const handlePrimaryClick = useCallback(() => {
-		const analyticsContent = strings.CREATORS_CAMPAIGN.ANALYTICS;
 		const ctaTypeMap: Record<ClaimStatus, string> = {
 			[ClaimStatus.SUCCESS]: isDesktop
-				? analyticsContent.CTA_TYPE_BROWSE_WEBSITE
-				: analyticsContent.CTA_TYPE_DOWNLOAD_APP,
-			[ClaimStatus.DUPLICATE]:
-				analyticsContent.CTA_TYPE_TRY_ANOTHER_EMAIL,
-			[ClaimStatus.ERROR]: analyticsContent.CTA_TYPE_TRY_AGAIN,
-			[ClaimStatus.BROWSER_LIMIT]: analyticsContent.CTA_TYPE_TRY_AGAIN,
+				? intl.t('CREATORS_CAMPAIGN.ANALYTICS.CTA_TYPE_BROWSE_WEBSITE')
+				: intl.t('CREATORS_CAMPAIGN.ANALYTICS.CTA_TYPE_DOWNLOAD_APP'),
+			[ClaimStatus.DUPLICATE]: intl.t(
+				'CREATORS_CAMPAIGN.ANALYTICS.CTA_TYPE_TRY_ANOTHER_EMAIL',
+			),
+			[ClaimStatus.ERROR]: intl.t(
+				'CREATORS_CAMPAIGN.ANALYTICS.CTA_TYPE_TRY_AGAIN',
+			),
+			[ClaimStatus.BROWSER_LIMIT]: intl.t(
+				'CREATORS_CAMPAIGN.ANALYTICS.CTA_TYPE_CLOSE',
+			),
 		};
 
 		if (claimStatus) {
@@ -146,6 +170,7 @@ export const ClaimOverlay = ({
 		deepLink,
 		campaignId,
 		content,
+		intl,
 		isDesktop,
 		trackCampaignEvent,
 	]);
@@ -201,8 +226,9 @@ export const ClaimOverlay = ({
 								}
 								primaryText={
 									displayContent?.isSuccess
-										? strings.CREATORS_CAMPAIGN
-												.CLAIM_SWIPESHEET.BROWSE_WEBSITE
+										? intl.t(
+												'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.BROWSE_WEBSITE',
+										  )
 										: displayContent?.cta ?? ''
 								}
 								icon={

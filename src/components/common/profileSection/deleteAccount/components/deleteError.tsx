@@ -1,9 +1,10 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 
 import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 interface DeleteErrorContainerProps {
 	onClose: () => void;
@@ -12,6 +13,7 @@ interface DeleteErrorContainerProps {
 export const DeleteErrorContainer = ({
 	onClose,
 }: DeleteErrorContainerProps) => {
+	const intl = useIntlAdapter();
 	return (
 		<div
 			className={container}
@@ -21,35 +23,37 @@ export const DeleteErrorContainer = ({
 				className={failedHeadingText}
 				data-qa-marker='delete-account-error-title'
 			>
-				{strings.REQUEST_FAILED}
+				{intl.t('REQUEST_FAILED')}
 			</div>
 			<div
 				className={failedSubText}
 				data-qa-marker='delete-account-error-message'
 			>
-				{strings.WERE_DELETION_INITIATE_REQUEST.split(
-					strings.FT_PRIVACY_MAIL,
-				).map((part: string, index: number, array: string[]) => (
-					<>
-						{part}
-						{index < array.length - 1 && (
-							<Link
-								className={linkText}
-								href={`mailto:${strings.FT_PRIVACY_MAIL}`}
-								data-qa-marker='delete-account-privacy-email'
-							>
-								{strings.FT_PRIVACY_MAIL}
-							</Link>
-						)}
-					</>
-				))}
+				{intl
+					.t('WERE_DELETION_INITIATE_REQUEST')
+					.split(intl.t('FT_PRIVACY_MAIL'))
+					.map((part: string, index: number, array: string[]) => (
+						<Fragment key={`${index}-${part.slice(0, 24)}`}>
+							{part}
+							{index < array.length - 1 && (
+								<Link
+									prefetch={false}
+									className={linkText}
+									href={`mailto:${intl.t('FT_PRIVACY_MAIL')}`}
+									data-qa-marker='delete-account-privacy-email'
+								>
+									{intl.t('FT_PRIVACY_MAIL')}
+								</Link>
+							)}
+						</Fragment>
+					))}
 			</div>
 			<Button
 				as={'button'}
 				size='large'
 				variant='primary'
 				state={'default'}
-				primaryText={strings.GOT_IT}
+				primaryText={intl.t('GOT_IT')}
 				btnType='black'
 				onClick={onClose}
 				className={okayCTA}

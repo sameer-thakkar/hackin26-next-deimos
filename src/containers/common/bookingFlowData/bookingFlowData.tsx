@@ -2,6 +2,13 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCityByCode as getZCityByCode,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import withCookies from 'HOC/withCookies';
 
@@ -54,7 +61,6 @@ import { isReservationFlow } from 'Utils/reserveUtils';
 import {
 	getBooking,
 	getCalendarInventories,
-	getCitiesMap,
 	getCurrentCurrency,
 	getDomainConfig,
 	getHost,
@@ -67,6 +73,7 @@ import {
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter, getSourceFromUrl } from 'Utils/urlUtils';
+import { loadMessages } from 'I18n/loadMessages';
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import type { TFetchavedCardsProps } from 'Thunks/paymentGateway';
@@ -111,7 +118,8 @@ type BookingFlowDataProps = {
 	booking?: any;
 	params?: any;
 	product?: any;
-	citiesMap?: any;
+	cities?: any;
+	currentCity?: any;
 	onMountBookingFlow?: (...args: any[]) => any;
 	onFetchCalendarInventories?: (...args: any[]) => any;
 	onFetchProduct?: (...args: any[]) => any;
@@ -173,7 +181,7 @@ class BookingFlowData extends Component<
 			// @ts-expect-error TS(2339): Property 'hasCalendarData' does not exist on type ... Remove this comment to see the full error message
 			hasCalendarData,
 			userGeoLocation,
-			citiesMap,
+			cities,
 			router,
 		} = this.props;
 		if (!(window as any).google?.payments) {
@@ -216,7 +224,7 @@ class BookingFlowData extends Component<
 
 		const isCheckoutPage = router.asPath.includes('checkout');
 
-		if (product && pricing && citiesMap && !isCheckoutPage) {
+		if (product && pricing && cities && !isCheckoutPage) {
 			this.sendAnalyticsEvents(null);
 		}
 
@@ -243,7 +251,7 @@ class BookingFlowData extends Component<
 		const {
 			product,
 			pricing,
-			citiesMap,
+			cities,
 			supportedPaymentMethods,
 			// @ts-expect-error TS(2339): Property 'requestUserGeoLocation' does not exist o... Remove this comment to see the full error message
 			requestUserGeoLocation,
@@ -303,7 +311,7 @@ class BookingFlowData extends Component<
 			);
 		}
 
-		if (product && pricing && citiesMap) {
+		if (product && pricing && cities) {
 			this.sendAnalyticsEvents(prevProps.booking);
 		}
 
@@ -323,7 +331,7 @@ class BookingFlowData extends Component<
 
 	sendAnalyticsEvents = (prevBooking: any) => {
 		const {
-			citiesMap,
+			cities,
 			product,
 			pricing,
 			booking,
@@ -363,7 +371,11 @@ class BookingFlowData extends Component<
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
 		const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;
-		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+		const tourCityCode = getTourCityCode(product);
+		const timeZone =
+			(tourCityCode
+				? getZCityByCode(cities, tourCityCode)?.timeZone
+				: undefined) || 'UTC';
 		if (!isCombo && date && date !== prevDate) {
 			const inventoryData = getInventoryData(tourId);
 			const { listingPrice, retailPrice } =
@@ -612,9 +624,12 @@ class BookingFlowData extends Component<
 		}
 	};
 
-	updateDocumentTitle = () => {
-		const { product } = this.props;
-		document.title = getProductPageTitle(product) || document.title;
+	updateDocumentTitle = async () => {
+		const { product, lang } = this.props as any;
+		const messages = await loadMessages({ lang });
+		document.title =
+			getProductPageTitle(product, undefined, lang, messages) ||
+			document.title;
 	};
 
 	getMobileBookingFlowHeader = () => {
@@ -759,12 +774,11 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const booking = getBooking(state, id);
 	const supportedPaymentMethods = getSupportedPaymentMethods(state);
 	const paymentGatewayCredentials = getPaymentGatewayCredentials(state);
-	const currentCityCode = state?.city?.currentCityCode;
-	const citiesMap = getCitiesMap(state);
+	const currentCity = getZCurrentCity(ownProps?.zState);
+	const cities = getZCitiesMap(ownProps?.zState);
 	const userGeoLocation = getUserGeoLocation(state);
 	const currencyCode =
-		getCurrentCurrency(state) ||
-		state?.city?.citiesMap?.[currentCityCode]?.country?.currency?.code;
+		getCurrentCurrency(state) || currentCity?.country?.currency?.code;
 	const domainConfig = getDomainConfig(state);
 	const flowType = getAnalyticsFlowType(product);
 	const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;
@@ -796,8 +810,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		supportedPaymentMethods,
 		currencyCode,
 		booking,
-		citiesMap,
-		currentCityCode,
+		cities,
+		currentCity,
 		userGeoLocation,
 		domainConfig,
 		hasCalendarData,
@@ -819,6 +833,18 @@ const mapDispatchToProps = {
 	onPaymentError: setPaymentError,
 };
 
+const ConnectedBookingFlowData = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(BookingFlowData);
+
 export default withCookies(
-	withRouter(connect(mapStateToProps, mapDispatchToProps)(BookingFlowData)),
+	withRouter(
+		withZustandStore(ConnectedBookingFlowData, {
+			selector: state => ({
+				currentCityCode: getZCurrentCityCode(state),
+				cities: getZCitiesMap(state),
+			}),
+		}),
+	),
 );

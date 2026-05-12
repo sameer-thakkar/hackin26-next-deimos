@@ -1,3 +1,4 @@
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { COLLECTION_STORE_KEYS } from 'Zustand/slices/collectionList';
 import type { TStoreState } from 'Zustand/type';
 
@@ -5,7 +6,7 @@ import { getProductListParamKey } from 'Containers/mobile/cityPage/utils';
 
 import { mapOldToNewProductCardList } from 'Utils/converters/productCard';
 import { getApiLanguageParameterValue } from 'Utils/fetchUtils';
-import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { ENTITY_TYPE } from 'Constants/analytics';
 import { SORT_MODE_KEY } from 'Constants/constants';
@@ -49,19 +50,19 @@ export const TopAttractionsDataStoreHelper = {
 		}
 	},
 	rStoreLoadedDataPropsSelector: (state: any) => {
-		const currentCityCode = getCurrentCityCode(state);
 		const lang = getCurrentLanguageCode(state);
 		const apiLang = getApiLanguageParameterValue(lang, true);
 		return {
-			cityCode: currentCityCode,
 			lang: apiLang,
 		};
 	},
 	zStoreLoadedDataPropsSelector: (state: TStoreState) => {
 		const { addCollectionList, addProductList } = state;
+		const cityCode = getCurrentCityCode(state);
 		return {
 			addCollectionList,
 			addProductList,
+			cityCode,
 		};
 	},
 };

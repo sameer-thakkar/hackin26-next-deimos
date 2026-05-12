@@ -1,14 +1,21 @@
-import { isAffiliate } from 'Utils/conciergeUtils';
-
 import { LTD_COLLECTION_ID } from 'Constants/constants';
+import {
+	NON_WHITELABEL_HOST_MARKERS,
+	NON_WHITELABEL_HOSTS,
+} from 'Constants/hostAllowlist';
 
 import { isDevelopmentEnvironment } from './envUtils';
 import { getBaseUrl } from './urlUtils';
 
 export const getWhitelistedCategoryIds = ({ host }: any) => {
-	let subdomain = isDevelopmentEnvironment()
-		? new URL(getBaseUrl() ?? '').host.split('.')[0] // for local development
-		: host.split('.')[0];
+	const resolvedHost = isDevelopmentEnvironment()
+		? new URL(getBaseUrl() ?? '').host // for local development
+		: host;
+	const subdomain = resolvedHost?.split('.')[0];
+
+	if (!subdomain) {
+		return null;
+	}
 	switch (subdomain) {
 		case 'margotickets':
 		case 'evanevans':
@@ -20,25 +27,15 @@ export const getWhitelistedCategoryIds = ({ host }: any) => {
 };
 
 export const isWhitelabel = ({ host }: { host?: string }) => {
-	if (
-		host?.includes('goheadout.com') ||
-		host?.includes('online-tickets.co')
-	) {
+	if (!host) {
 		return false;
 	}
-	switch (host) {
-		case 'www.localhost.com':
-		case 'localhost:4000':
-		case 'www.test-headout.com':
-		case 'www.stage-headout.com':
-		case 'next-deimos.test-headout.internal':
-		case 'next-deimos.headout.internal':
-		case 'www.headout.com': {
-			return false;
-		}
-		default:
-			return true;
+	if (NON_WHITELABEL_HOST_MARKERS.some(marker => host.includes(marker))) {
+		return false;
 	}
+	return !NON_WHITELABEL_HOSTS.includes(
+		host as (typeof NON_WHITELABEL_HOSTS)[number],
+	);
 };
 
 export const isTheatreland = ({ host }: { host?: string }) =>
@@ -63,9 +60,6 @@ export const isExternalWhitelabel = ({ host }: { host?: string }) => {
 export const isNonHeadoutWhitelabel = ({ host }: { host?: string }) =>
 	!(host?.includes('headout') || host?.includes('localhost')) ||
 	isExternalWhitelabel({ host });
-
-const showCashbackInfoSection = (cookies: Record<string, any>, host: string) =>
-	!isAffiliate(cookies) && !isExternalWhitelabel({ host });
 
 export const getHostPrimaryDomainName = (host?: string) =>
 	host?.replace(/www.|book./g, '')?.toUpperCase();

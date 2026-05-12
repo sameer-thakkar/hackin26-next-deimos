@@ -20,13 +20,17 @@ import { isBroadwayShow } from 'Utils/bookingUtils';
 import { formatPrice } from 'Utils/currencyUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getRemainingForPersonTypeText } from 'Utils/pricingUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import { COOKIE } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+type Props = React.ComponentProps<typeof PersonNumberPickerBase> & {
+	intl: TIntlAdapter<string, string>;
+};
 
 const PriceWrapper = styled.div`
 	display: flex;
@@ -76,6 +80,8 @@ const RemainingPaxCount = styled.div`
 `;
 
 export default class PersonNumberPicker extends PersonNumberPickerBase {
+	declare props: Props;
+
 	onChange = (selectedItem: any) => {
 		const { onSelectionChange, personType } = this.props;
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
@@ -130,6 +136,7 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 	}
 
 	renderPricingItem() {
+		const intl = this.props.intl;
 		const {
 			price,
 			// @ts-expect-error TS(2339): Property 'originalPrice' does not exist on type 'R... Remove this comment to see the full error message
@@ -161,6 +168,7 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 		const remainingText = getRemainingForPersonTypeText({
 			paxAvailability,
 			personType: personType!,
+			intl,
 		});
 
 		const cookies = cookie.get();
@@ -202,7 +210,7 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 								if={
 									remainingText &&
 									remainingText !==
-										strings.CVRB.SELL_OUT_SOON &&
+										intl.t('CVRB.SELL_OUT_SOON') &&
 									paxAvailability.length > 1 &&
 									!usingScarcityBoosters
 								}

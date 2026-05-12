@@ -2,6 +2,7 @@ import type { RootStateOrAny } from 'react-redux';
 import type { customUserFieldType } from 'Models/customField';
 import cookies from 'nookies';
 import type { Dispatch } from 'redux';
+import { getCurrentCityTimeZone as getZCurrentCityTimeZone } from 'Zustand/slices/cities/utils';
 
 import { notify } from 'Components/common/notify';
 
@@ -21,7 +22,6 @@ import {
 } from 'Utils/pricingUtils';
 import {
 	getCurrenciesMap,
-	getCurrentCityTimeZone,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 	getProduct,
@@ -37,7 +37,11 @@ import {
 } from 'Actions/pricing';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import { PAGE_TYPE, PRICE_FETCH_STATUS } from 'Constants/constants';
+import {
+	DEFAULT_TIMEZONE,
+	PAGE_TYPE,
+	PRICE_FETCH_STATUS,
+} from 'Constants/constants';
 
 import { fetchSeatingSVG } from './seatingSVG';
 
@@ -95,7 +99,8 @@ export const fetchPricingForRange =
 
 		const currenciesMap = getCurrenciesMap(getState());
 
-		const inventoryTimeZone = getCurrentCityTimeZone(getState());
+		const inventoryTimeZone =
+			getZCurrentCityTimeZone(getState()) || DEFAULT_TIMEZONE;
 		const { livePricingSupported, liveInventoryCheck } = product || {};
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.CHECKOUT,

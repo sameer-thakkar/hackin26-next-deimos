@@ -36,6 +36,7 @@ import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { getAllPaxTypes } from 'Reducers/paxStore';
 
@@ -45,7 +46,6 @@ import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import {
 	RowLayout,
@@ -79,6 +79,7 @@ export const ItinerarySelectionDetails = ({
 	showDateSection?: boolean;
 	isPayNowPage?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const {
 		booking,
 		checkoutMetadata,
@@ -127,15 +128,15 @@ export const ItinerarySelectionDetails = ({
 	const { ticketValidityType: validityType } = ticketValidity;
 	const getTicketValidityDescription = useCallback(
 		() =>
-			strings.formatString(
-				strings.VALIDITY.VALID_UNTIL,
+			intl.formatMessage(
+				'VALIDITY.VALID_UNTIL',
 				getFormattedValidUntilDate({
 					ticketValidity,
 					creationDateTime:
 						getCurrentDateInTimezone(experienceTimeZone),
 				}),
 			),
-		[ticketValidity, experienceTimeZone],
+		[ticketValidity, experienceTimeZone, intl],
 	);
 
 	const { servicePoints, showMeetingPointDescriptor } = useVariantDescriptors(
@@ -171,10 +172,9 @@ export const ItinerarySelectionDetails = ({
 						/>
 						<Text>
 							{isOpenDated && !isAddOnFlow ? (
-								`${
-									strings.BOOK_NOW_GO_LATER_BANNER.DESCRIPTION
-										.TRAVEL_BEFORE
-								} ${getTicketValidityForOpenDated()}`
+								`${intl.t(
+									'BOOK_NOW_GO_LATER_BANNER.DESCRIPTION.TRAVEL_BEFORE',
+								)} ${getTicketValidityForOpenDated()}`
 							) : (
 								<span data-qa-marker='it-tour-date'>
 									{date}
@@ -195,7 +195,10 @@ export const ItinerarySelectionDetails = ({
 							data-qa-marker='ot-tour-date'
 						>
 							{isMultiPartShow
-								? getShowPartTimeString(booking?.selectedTime)
+								? getShowPartTimeString(
+										booking?.selectedTime,
+										intl.t,
+								  )
 								: time}
 						</Text>
 					</RowLayout>
@@ -214,6 +217,7 @@ export const ItinerarySelectionDetails = ({
 			viewOnSwipesheet,
 			isMultiPartShow,
 			time,
+			intl,
 		],
 	)();
 
@@ -234,8 +238,8 @@ export const ItinerarySelectionDetails = ({
 							positionalConditions={[booking?.groupSize, true]}
 						>
 							<>
-								{strings.formatString(
-									strings.GROUP_OF,
+								{intl.formatMessage(
+									'GROUP_OF',
 									guestCount ?? 0,
 								)}
 							</>
@@ -245,7 +249,7 @@ export const ItinerarySelectionDetails = ({
 				</RowLayout>
 			</Conditional>
 		),
-		[booking.groupSize, paxDescription, guestCount, viewOnSwipesheet],
+		[booking.groupSize, paxDescription, guestCount, viewOnSwipesheet, intl],
 	)();
 
 	const tourFiltersOrGuidedTourSection = useCallback(
@@ -313,7 +317,7 @@ export const ItinerarySelectionDetails = ({
 									color: 'semantic.text.grey.2',
 								})}
 							>
-								{strings.MEET_AT}
+								{intl.t('MEET_AT')}
 							</span>
 						}{' '}
 						{getAddressLine(servicePoints?.[0] as TServicePoint)}
@@ -346,7 +350,7 @@ export const ItinerarySelectionDetails = ({
 				</RowLayout>
 			</Conditional>
 		),
-		[servicePoints],
+		[servicePoints, intl],
 	)();
 
 	const selectionDetailsSection = useCallback(

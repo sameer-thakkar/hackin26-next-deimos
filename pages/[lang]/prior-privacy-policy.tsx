@@ -1,22 +1,34 @@
+import { useMemo } from 'react';
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
+
 import type { PrivacyPolicySection } from 'Components/common/privacyPolicy';
 import PrivacyPolicyComponent from 'Components/common/privacyPolicy';
 
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
-
-import { changePage } from 'Actions/page';
-
-import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const PRIVACY_POLICY_PAGE_URL = '/privacy-policy/';
 const CURRENT_PAGE_TITLE = 'Prior Privacy Policy';
 const CANONICAL_URL = `${getBaseUrl()}/prior-privacy-policy/`;
-const LAST_UPDATED_LABEL = 'Last updated';
+
+type TPriorPrivacyPolicyContent = {
+	lastUpdated: string;
+	title: string;
+	sections: PrivacyPolicySection[];
+	linkText: string;
+};
 
 const PriorPrivacyPolicy = () => {
-	const { lastUpdated, title, sections, linkText } =
-		strings.PRIOR_PRIVACY_POLICY_CONTENT;
+	const intl = useIntlAdapter();
+	const { lastUpdated, title, sections, linkText } = useMemo(
+		() =>
+			intl.getMessage<TPriorPrivacyPolicyContent>(
+				'PRIOR_PRIVACY_POLICY_CONTENT',
+			),
+		[intl],
+	);
+	const lastUpdatedLabel = intl.t('LAST_UPDATED');
 
 	return (
 		<>
@@ -28,9 +40,9 @@ const PriorPrivacyPolicy = () => {
 			/>
 			<PrivacyPolicyComponent
 				lastUpdated={lastUpdated}
-				lastUpdatedLabel={LAST_UPDATED_LABEL}
+				lastUpdatedLabel={lastUpdatedLabel}
 				title={title}
-				sections={sections as PrivacyPolicySection[]}
+				sections={sections}
 				linkText={linkText}
 				linkUrl={PRIVACY_POLICY_PAGE_URL}
 			/>
@@ -38,9 +50,8 @@ const PriorPrivacyPolicy = () => {
 	);
 };
 
-PriorPrivacyPolicy.getInitialProps = async ({ store }: any) => {
-	await store.dispatch(changePage(PAGE_TYPE.PRIOR_PRIVACY_POLICY));
-	return {};
-};
+export const getServerSideProps = createLegalPolicyGetServerSideProps({
+	includeOptionalNamespaces: ['PRIOR_PRIVACY_POLICY_CONTENT'],
+});
 
 export default PriorPrivacyPolicy;

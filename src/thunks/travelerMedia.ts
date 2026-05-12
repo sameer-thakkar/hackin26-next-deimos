@@ -26,9 +26,7 @@ export const fetchTravelerMediaByTgid =
 	(dispatch: (arg0: any) => void, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
-		const url = `${getApiCDNBaseUrlV2({
-			state,
-		})}/api/v6/tour-groups/${tgId}/review-medias?language=${lang.toUpperCase()}&limit=${limit}&offset=${offset}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/${tgId}/review-medias?language=${lang.toUpperCase()}&limit=${limit}&offset=${offset}`;
 
 		dispatch(requestTravelerMedia({ tgId: tgId.toString() }));
 

@@ -13,13 +13,13 @@ import {
 	getWhitelistedCanonicalQueryParams,
 	replaceTestingEnvURLwithProductionURL,
 } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	HEADOUT_DOMAIN,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const HelmetUtilities = (props: any) => {
 	const {
@@ -46,6 +46,8 @@ const HelmetUtilities = (props: any) => {
 		heroImagePreloadUrls = [],
 	} = props;
 
+	const intl = useIntlAdapter();
+
 	const isNotHOMainDomain = host !== HEADOUT_DOMAIN;
 
 	const canonicalUrl = React.useMemo(() => {
@@ -61,13 +63,10 @@ const HelmetUtilities = (props: any) => {
 	}, [pageSortingParams, canonicalUrlFromServer]);
 
 	const title = pageNo
-		? `${tempTitle}${strings.formatString(strings.PAGE_NO_META, pageNo)}`
+		? `${tempTitle}${intl.formatMessage('PAGE_NO_META', pageNo)}`
 		: tempTitle;
 	const metaDescription = pageNo
-		? `${tempMetaDescription}${strings.formatString(
-				strings.PAGE_NO_META,
-				pageNo,
-		  )}`
+		? `${tempMetaDescription}${intl.formatMessage('PAGE_NO_META', pageNo)}`
 		: tempMetaDescription;
 
 	const getMetaRobotsContent = () => {

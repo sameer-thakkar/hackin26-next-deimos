@@ -6,8 +6,7 @@ import CustomHeader from 'Components/mobile/customHeader';
 
 import { getCurrentBookingStage } from 'Utils/bookingFlowUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 export const Navbar = ({
 	isTransparent,
@@ -18,6 +17,7 @@ export const Navbar = ({
 	title?: string;
 	id: string;
 }) => {
+	const intl = useIntlAdapter();
 	const { back, query, pathname, asPath } = useRouter();
 	const { booking, host, product } = useBookingState({ id });
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -30,7 +30,7 @@ export const Navbar = ({
 			isCheckoutPageExperiment={!!title}
 		>
 			<BookingFlowHeader
-				title={title || strings.CPCB_CONFIRM_N_PAY}
+				title={title || intl.t('CPCB_CONFIRM_N_PAY')}
 				stage={stage}
 				booking={booking}
 				host={host}

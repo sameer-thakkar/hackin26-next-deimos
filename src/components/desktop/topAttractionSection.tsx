@@ -24,9 +24,9 @@ import {
 	getSimilarCollectionCards,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -68,6 +68,7 @@ type TopAttractionSectionProps = {
 	attractionsCountLimit?: number;
 	useSimilarCollections?: boolean;
 	ariaListLabel?: string;
+	showPrice?: boolean;
 	onScrollIntoView?: (ref: any) => void;
 };
 
@@ -84,8 +85,10 @@ const TopAttractionSection = ({
 	attractionsCountLimit,
 	useSimilarCollections = false,
 	ariaListLabel,
+	showPrice,
 	onScrollIntoView,
 }: TopAttractionSectionProps) => {
+	const intl = useIntlAdapter();
 	const attractionsCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const updatedCollectionIds = (collectionIds || []).filter(
@@ -94,21 +97,21 @@ const TopAttractionSection = ({
 	const getPageHeading = () => {
 		switch (true) {
 			case isGlobalHomePage || !cityCode:
-				return strings.TOP_ATTRACTION.GLOBAL;
+				return intl.t('TOP_ATTRACTION.GLOBAL');
 			case useSimilarCollections:
-				return strings.formatString(
-					strings.TOP_ATTRACTION.SIMILAR_COLLECTION,
+				return intl.formatMessage(
+					'TOP_ATTRACTION.SIMILAR_COLLECTION',
 					// @ts-ignore-next-line. To be fixed by the code owner
 					cityName,
 				);
 			case showCityNameInHeading:
-				return strings.formatString(
-					strings.TOP_ATTRACTION.CITY,
+				return intl.formatMessage(
+					'TOP_ATTRACTION.CITY',
 					// @ts-ignore-next-line. To be fixed by the code owner
 					cityName,
 				);
 			default:
-				return strings.TOP_ATTRACTION.NO_CITY;
+				return intl.t('TOP_ATTRACTION.NO_CITY');
 		}
 	};
 	const pageHeading = getPageHeading();
@@ -172,7 +175,7 @@ const TopAttractionSection = ({
 														lang,
 												  })
 										}
-										text={strings.CMN_SEE_ALL}
+										text={intl.t('CMN_SEE_ALL')}
 										onClick={handleSeeAllClick}
 									/>
 								</Conditional>
@@ -198,6 +201,7 @@ const TopAttractionSection = ({
 						useSimilarCollections={useSimilarCollections}
 						pageHeading={pageHeading}
 						ariaListLabel={ariaListLabel}
+						showPrice={showPrice}
 					/>
 				</TopAttractionSectionContainer>
 			</TopAttractionSectionWrapper>

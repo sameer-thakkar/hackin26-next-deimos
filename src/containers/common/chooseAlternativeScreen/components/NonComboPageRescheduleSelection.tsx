@@ -16,8 +16,7 @@ import DateList from 'Components/common/dateListWrapper';
 
 import PlatformUtils from 'Utils/platformUtils';
 import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -41,6 +40,7 @@ export const NonComboPageRescheduleSelection = memo(
 		originalTime,
 		id,
 	}: any) => {
+		const intl = useIntlAdapter();
 		useHandleBNPLReschedule({ booking, inventoryData, id });
 
 		const { selectedTourId: tourId } = booking;
@@ -64,9 +64,10 @@ export const NonComboPageRescheduleSelection = memo(
 						{isMobile ? (
 							<Text textStyle='heading.small'>
 								{isSingleTime && isSingleDate
-									? strings.VP_TITLE_DATE
-									: strings.RESCHEDULE_PAGE
-											.SELECT_REVISED_DATE}
+									? intl.t('VP_TITLE_DATE')
+									: intl.t(
+											'RESCHEDULE_PAGE.SELECT_REVISED_DATE',
+									  )}
 							</Text>
 						) : (
 							<TextBlock
@@ -76,9 +77,10 @@ export const NonComboPageRescheduleSelection = memo(
 								typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
 							>
 								{isSingleTime && isSingleDate
-									? strings.VP_TITLE_DATE
-									: strings.RESCHEDULE_PAGE
-											.SELECT_REVISED_DATE}
+									? intl.t('VP_TITLE_DATE')
+									: intl.t(
+											'RESCHEDULE_PAGE.SELECT_REVISED_DATE',
+									  )}
 							</TextBlock>
 						)}
 						<DateList
@@ -103,8 +105,9 @@ export const NonComboPageRescheduleSelection = memo(
 							<SingleTourTimeList>
 								<Text textStyle='heading.small'>
 									{!isSingleTime && !isSingleDate
-										? strings.RESCHEDULE_PAGE
-												.SELECT_REVISED_TIME
+										? intl.t(
+												'RESCHEDULE_PAGE.SELECT_REVISED_TIME',
+										  )
 										: null}
 								</Text>
 								<MobileTimeList
@@ -129,10 +132,9 @@ export const NonComboPageRescheduleSelection = memo(
 									tourId={tourId}
 									isMultiVariantSingleAvailability={false}
 									disableScroll
-									customLabel={
-										strings.RESCHEDULE_PAGE
-											.SELECT_REVISED_TIME
-									}
+									customLabel={intl.t(
+										'RESCHEDULE_PAGE.SELECT_REVISED_TIME',
+									)}
 									trackTimeChangeFunc={(
 										args: TrackTimeChangeDesktopFuncProps,
 									) =>

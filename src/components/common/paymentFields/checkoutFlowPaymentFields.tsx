@@ -21,12 +21,12 @@ import {
 	getPaymentSessionApiError,
 	getPaymentSessionApiLoading,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setCardBin } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAYMENT_GATEWAY_TYPE, PAYMENT_METHOD } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { fontFaceList } from '../font';
 
@@ -79,6 +79,7 @@ const CheckoutFlowPaymentFields = ({
 	checkoutStartedLoadTime,
 	isPayNowPaymentPage = false,
 }: CheckoutProps) => {
+	const intl = useIntlAdapter();
 	const [cardComponent, setCardComponent] = useState<any>(null); // Store card component for tokenization
 	const [checkoutInstance, setCheckoutInstance] = useState<any>(null);
 	const [isFlowReady, setIsFlowReady] = useState(false);
@@ -363,16 +364,21 @@ const CheckoutFlowPaymentFields = ({
 				},
 				translations: {
 					[localizedContentLanguageCode]: {
-						'card.card_holder_name': strings.PMP_HOLDER_NAME.title,
-						'card.card_number': strings.PMP_CARD_NUMBER.title,
-						'card.expiry_date': strings.PMP_CARD_EXPIRY.title,
-						'card.security_code': strings.PMP_CARD_CVV.title,
-						'card.card_number.invalid':
-							strings.CPUD_ENTER_VALID_CARD,
-						'card.expiry_date.invalid':
-							strings.CPUD_EXPIRED_CARD_ERROR,
-						'card.security_code.invalid':
-							strings.CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE,
+						'card.card_holder_name': intl.t(
+							'PMP_HOLDER_NAME.title',
+						),
+						'card.card_number': intl.t('PMP_CARD_NUMBER.title'),
+						'card.expiry_date': intl.t('PMP_CARD_EXPIRY.title'),
+						'card.security_code': intl.t('PMP_CARD_CVV.title'),
+						'card.card_number.invalid': intl.t(
+							'CPUD_ENTER_VALID_CARD',
+						),
+						'card.expiry_date.invalid': intl.t(
+							'CPUD_EXPIRED_CARD_ERROR',
+						),
+						'card.security_code.invalid': intl.t(
+							'CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE',
+						),
 					},
 				},
 				locale: localizedContentLanguageCode,
@@ -402,7 +408,7 @@ const CheckoutFlowPaymentFields = ({
 		} catch (err) {
 			setFlowError('Failed to initialize payment form');
 		}
-	}, [paymentSessionData]);
+	}, [paymentSessionData, intl, localizedContentLanguageCode]);
 
 	// Load Checkout Web Components script
 	useEffect(() => {

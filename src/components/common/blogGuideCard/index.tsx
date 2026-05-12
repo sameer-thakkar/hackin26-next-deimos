@@ -20,6 +20,7 @@ import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getBlogDetails } from 'Utils/blogUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -30,7 +31,6 @@ import {
 	BLOG_PAGE_TYPE,
 	CDN_IMGIX_BASE_SERVER,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const featuresList: Array<{
 	icon: {
@@ -81,6 +81,7 @@ const BlogGuideCard = ({
 	rank,
 	variant = 'dark',
 }: BlogGuideCardProps) => {
+	const intl = useIntlAdapter();
 	const blogGuideCardRef = useRef(null);
 	const [imageWidth, setImageWidth] = useState(
 		BLOG_GUIDE_CARD_IMAGE_WIDTH.desk.default,
@@ -96,12 +97,14 @@ const BlogGuideCard = ({
 		isHeading: true,
 		city,
 		post,
+		intl,
 	});
 	const description = getBlogDetails({
 		blogPageType,
 		isHeading: false,
 		city,
 		post,
+		intl,
 	});
 	const { imageUrl, url, title: postTitle } = post;
 	const [isVisibilityTracked, setIsVisibilityTracked] = useState(false);
@@ -203,7 +206,7 @@ const BlogGuideCard = ({
 							overrideStyles={{
 								root: getInspiredButtonStyles,
 							}}
-							primaryText={strings.GET_INSPIRED}
+							primaryText={intl.t('GET_INSPIRED')}
 							data-qa-marker={'get-inspired-button'}
 							data-qa-id={'get-inspired-button'}
 						/>

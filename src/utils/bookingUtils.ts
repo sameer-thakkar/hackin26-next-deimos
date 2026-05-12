@@ -73,6 +73,7 @@ import {
 } from 'Utils/seatmapUtils';
 import { read } from 'Utils/sessionStoreUtil';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import { type TItineraryDetails } from 'Thunks/itinerary';
 import type { PaxTypes } from 'ReduxTypes/paxStore';
@@ -87,13 +88,11 @@ import {
 	COOKIE,
 	COUNTRY_CODES,
 	DAY_MONTH_DATE_YEAR_FORMAT,
-	DE_TIME_SUFFIX,
 	FIELD_ERROR,
 	FIELD_LEVEL,
 	FIELD_NAME,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	INVENTORY_TYPE,
-	NL_TIME_SUFFIX,
 	PAGE_TYPE,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
@@ -105,7 +104,6 @@ import {
 	VALIDITY_TYPES,
 } from 'Constants/constants';
 import type { ICurrency } from 'Constants/currency';
-import { strings } from 'Constants/strings';
 
 import { sendCoralogixLog } from './coralogix/log';
 import { generatePotentialPropertyValuesMap } from './sharedAirportTransfer/stateTransformationUtils';
@@ -115,6 +113,7 @@ import {
 } from './calendarUtils';
 import { getClarityUrl } from './clarityUtils';
 import { getSmartLookUrl } from './smartLookUtils';
+import { getTrailingText } from './timeLocaleSuffix';
 import {
 	getCouponCodeFromUrl,
 	getDateFromUrl,
@@ -161,9 +160,7 @@ export const getGuestList = ({
 					(guestList: any, paxList: any) => guestList.concat(paxList),
 					[],
 				)
-		: Array.from({ length: groupSize }, (_x, i) =>
-				strings.formatString(strings.GUEST_NUMBER, i + 1),
-		  );
+		: Array.from({ length: groupSize }, (_x, i) => i + 1);
 
 /**
  * @param name the user field or just the name of the user field as an object
@@ -191,22 +188,27 @@ export const getUserFieldSubText = ({
 	name,
 	userCountryCode,
 	description,
+	intl,
 }: any) => {
 	switch (name) {
 		case FIELD_NAME.NAME:
-			return strings.CPUD_NAME_HELPER_TEXT;
+			return intl.t('CPUD_NAME_HELPER_TEXT');
 		case FIELD_NAME.EMAIL:
-			return strings.CPUD_EMAIL_HELPER_TEXT;
+			return intl.t('CPUD_EMAIL_HELPER_TEXT');
 		case FIELD_NAME.PHONE:
 			return userCountryCode !== COUNTRY_CODES.US.ISO2
-				? strings.PHONE_HELPER_TEXT.WHATSAPP
-				: strings.PHONE_HELPER_TEXT.DEFAULT;
+				? intl.getMessage('PHONE_HELPER_TEXT.WHATSAPP')
+				: intl.getMessage('PHONE_HELPER_TEXT.DEFAULT');
 		default:
 			return description ?? '';
 	}
 };
 
-export const getScheduleInfo = (booking: any, pricing: any) => {
+export const getScheduleInfo = (
+	booking: any,
+	pricing: any,
+	intl: TIntlAdapter,
+) => {
 	let scheduleInfo = '';
 
 	const { selectedDate, selectedTime, selectedTourId } = booking;
@@ -223,10 +225,10 @@ export const getScheduleInfo = (booking: any, pricing: any) => {
 	const { inventoryType } = tour;
 	const startTime = formatTime(inventory?.startTime);
 	const endTime = formatTime(inventory?.endTime);
-	const duration = formatDurationToHoursMinutes(tour?.duration);
+	const duration = formatDurationToHoursMinutes(tour?.duration, intl);
 
 	if (inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION) {
-		scheduleInfo = strings.formatString(strings.DBPOC_OPEN_UNTIL, endTime);
+		scheduleInfo = intl.formatMessage('DBPOC_OPEN_UNTIL', endTime);
 	} else if (inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION) {
 		scheduleInfo = `Open between ${startTime} - ${endTime}. Your ticket is for ${duration}.`;
 	} else if (
@@ -244,7 +246,7 @@ export const getBookingId = (bookingResponse: any, tourId?: any) =>
 		  )?.id
 		: bookingResponse.bookings[0].id;
 
-const getScheduleInfoList = (pricing: any, date: any) => {
+const getScheduleInfoList = (pricing: any, date: any, intl: TIntlAdapter) => {
 	const { tours } = pricing;
 	return tours
 		.map((tour: any) => tour?.id)
@@ -260,7 +262,7 @@ const getScheduleInfoList = (pricing: any, date: any) => {
 				selectedTime: time,
 			};
 		})
-		.map((booking: any) => getScheduleInfo(booking, pricing));
+		.map((booking: any) => getScheduleInfo(booking, pricing, intl));
 };
 
 export const getSelectSlotDateTimeString = (
@@ -277,16 +279,6 @@ export const getSelectSlotDateTimeString = (
 	});
 
 	return time && displayTime ? `${date}, ${time}` : `${date}`;
-};
-
-export const getTrailingText = (lang: string) => {
-	if (lang === 'de') {
-		return ` ${DE_TIME_SUFFIX}`;
-	}
-	if (lang === 'nl') {
-		return ` ${NL_TIME_SUFFIX}`;
-	}
-	return '';
 };
 
 export const getComboTourTime = ({

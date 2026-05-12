@@ -24,8 +24,7 @@ import {
 	setIsMapViewUtil,
 	shouldNotRenderMapUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const SearchContainer = ({
 	isMobile = false,
@@ -35,6 +34,7 @@ const SearchContainer = ({
 	showPickupAvailable,
 	setShowPickupAvailable,
 }: TSearchContainerProps) => {
+	const intl = useIntlAdapter();
 	const {
 		isMapView,
 		setIsMapView,
@@ -172,10 +172,9 @@ const SearchContainer = ({
 											width={16}
 										/>
 									}
-									text={
-										strings.PICKUP_FIELD_CHECKOUT
-											.LOCATE_ON_MAP
-									}
+									text={intl.t(
+										'PICKUP_FIELD_CHECKOUT.LOCATE_ON_MAP',
+									)}
 									{...(selectedLocation?.invalidLocation
 										? { linkType: 'grey1' }
 										: {})}
@@ -189,9 +188,8 @@ const SearchContainer = ({
 								textStyle='ui.label.regular'
 								color='core.grey800'
 							>
-								{strings.formatString(
-									strings.PICKUP_FIELD_CHECKOUT
-										.SEARCH_CONTAINER.PREDEFINED_LOCATIONS,
+								{intl.formatMessage(
+									'PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER.PREDEFINED_LOCATIONS',
 									pickupLocationField?.locationConfig
 										?.predefinedLocations?.length ?? 0,
 								)}

@@ -141,9 +141,7 @@ export const batchFetchPOIInfo =
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state).toUpperCase();
-		const urlBase = `${getApiCDNBaseUrlV2({
-			state,
-		})}/api/v1/pois`;
+		const urlBase = `${getApiCDNBaseUrlV2()}/api/v1/pois`;
 		const url = addQueryParamsToUrl(urlBase, {
 			'ids[]': poiIds,
 			content,

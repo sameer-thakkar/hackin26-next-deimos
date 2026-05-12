@@ -26,10 +26,10 @@ import { formatPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrenciesMap } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { COLLECTION_CARD_RANK_FONTS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -182,6 +182,7 @@ const MustDoThingsCollectionCard = ({
 }) => {
 	const cardRef = useRef<HTMLDivElement | null>(null);
 	const router = useRouter();
+	const intl = useIntlAdapter();
 	const isOnScreen = useOnScreen({
 		ref: cardRef,
 		options: {
@@ -276,7 +277,7 @@ const MustDoThingsCollectionCard = ({
 		collectionStartingPrice = formatPrice(listingPrice, currencyObj);
 	}
 
-	const priceLabel = `${strings.FROM} ${collectionStartingPrice}`;
+	const priceLabel = `${intl.t('FROM')} ${collectionStartingPrice}`;
 
 	return (
 		<StyledCard onClick={handleClick} ref={cardRef}>
@@ -314,7 +315,11 @@ const MustDoThingsCollectionCard = ({
 						/>
 					</StyledCollectionCardRating>
 				</Conditional>
-				<Link href={collectionUrlAsPath} aria-label={displayName}>
+				<Link
+					prefetch={false}
+					href={collectionUrlAsPath}
+					aria-label={displayName}
+				>
 					<CollectionHeader
 						onClick={handleClick}
 						className='collection-name'
@@ -333,7 +338,7 @@ const MustDoThingsCollectionCard = ({
 							linkType='candy'
 							as='link'
 							href={collectionUrlAsPath}
-							text={strings.SEE_TICKETS}
+							text={intl.t('SEE_TICKETS')}
 							heavy
 							underline={false}
 							size='regular'

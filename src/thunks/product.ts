@@ -44,9 +44,7 @@ export const fetchProductCards =
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableTours = '&include-unavailable=true';
-		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v6/tour-groups/?ids[]=${productIds.join(
+		const url = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/?ids[]=${productIds.join(
 			',',
 		)}${langParam}${currencyParam}${unavailableTours}`;
 		const requestOptions = req
@@ -97,9 +95,7 @@ export const fetchVariants =
 		];
 		const queryString = queryParams.filter(query => !!query).join('&');
 
-		const url = `${getApiCDNBaseUrlV2({
-			state,
-		})}/api/v7/tour-groups/variants?${queryString}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v7/tour-groups/variants?${queryString}`;
 
 		const requestOptions = req
 			? { headers: { cookie: req.headers.cookie } }
@@ -142,9 +138,7 @@ export const fetchProduct =
 		const queryParams = [langParam, currencyParam, secondaryCityParam];
 
 		const queryString = queryParams.filter(query => !!query).join('&');
-		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v6/tour-groups/${id}?${queryString}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/${id}?${queryString}`;
 
 		if (!id) {
 			sendCoralogixLog({
@@ -265,9 +259,7 @@ export const bulkFetchProductExtendedMedia =
 			'resource-entity-ids': uniqueProductIds.join(','),
 		});
 
-		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v1/media/?${queryParams}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v1/media/?${queryParams}`;
 
 		const options = getBaseRequestOptions(getState());
 

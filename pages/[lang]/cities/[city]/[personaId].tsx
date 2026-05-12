@@ -1,9 +1,22 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import {
+	getAppCommonPageProps,
+	getCommonProps,
+	initServerContext,
+	loadCommonData,
+} from 'Lib/commonServerContext';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
+import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
 import { css } from '@headout/pixie/css';
 
 import withPageError from 'HOC/withPageError';
@@ -23,23 +36,52 @@ import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
+import { removeCategoryDefaultParamsKeys } from 'Utils/categoryUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from 'Utils/cityUtils';
+import { getSanitizedCityName } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getInitialProps } from 'Utils/persona';
+import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
+import { getBannerImage, getListPageScriptMeta } from 'Utils/metaTagUtils';
+import { getLangAlternateTags, isNoIndex } from 'Utils/seoUtils';
 import {
-	getCurrentCity,
-	getCurrentCityCode,
 	getPersonaByCityAndId,
 	getPersonaReviews,
+	getProductListByPersona,
 } from 'Utils/stateUtils';
+import {
+	addFilterAndSortingKeys,
+	getApiString,
+	getCurrentUrl,
+	getLocationObjectFromRouter,
+	getStringifiedQueryFromObject,
+	normalizeUrl,
+} from 'Utils/urlUtils';
+import { getZState } from 'Utils/zustandUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
+import { wrapper } from 'Store/configureStore';
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchCollections } from 'Thunks/collections';
+import { fetchCategoriesByPersona, fetchPersonasByCity } from 'Thunks/persona';
+import { fetchProductListByPersonaId } from 'Thunks/productList';
+import { fetchReviewsByPersona } from 'Thunks/review';
+import { changePage } from 'Actions/page';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	PERSONA_PAGE,
 } from 'Constants/analytics';
-import { CURRENT_PAGE_URL } from 'Constants/constants';
-import { strings } from 'Constants/strings';
+import {
+	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
+	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
+	CURRENT_PAGE_URL,
+	DEVICE_TYPE,
+	FILTER_VIEW_PAGE_TYPE,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	PAGE_TYPE,
+	PERSONA_PAGE_SECTIONS,
+} from 'Constants/constants';
 
 const ReviewSection = dynamic(
 	() =>
@@ -99,43 +141,44 @@ const PersonaPage = ({
 	lang,
 	helmetFunctions,
 	nearByCityCodes,
-	citiesMap,
+	citiesMap: cities,
 	personaId,
 	location,
 	paginationParams,
 }: TPersonaPageProps) => {
-	const {
-		currentCityName,
-		currentPersonaName,
-		cityUrlSlugs,
-		shouldShowReviewSection,
-		currentPersonaType,
-	} = useSelector(state => {
-		const currentCityName = getCurrentCity(state)?.displayName;
-		const cityUrlSlugs = getCurrentCity(state)?.urlSlugs;
-		const currentCityCode = getCurrentCityCode(state);
-		const { displayName: currentPersonaName, name: currentPersonaType } =
-			getPersonaByCityAndId(state, currentCityCode, personaId) ?? {
+	const intl = useIntlAdapter();
+	const currentCity = useZStore(getZCurrentCity);
+	const currentCityCode = useZStore(getZCurrentCityCode);
+	const { currentPersonaName, shouldShowReviewSection, currentPersonaType } =
+		useSelector(state => {
+			const {
+				displayName: currentPersonaName,
+				name: currentPersonaType,
+			} = getPersonaByCityAndId(
+				state,
+				currentCityCode || '',
+				personaId,
+			) ?? {
 				displayName: '',
 				name: '',
 			};
 
-		const shouldShowReviewSection =
-			(getPersonaReviews(state, currentCityCode!, personaId)?.reviews
-				.length ?? 0) >= 4;
+			const shouldShowReviewSection =
+				(getPersonaReviews(state, currentCityCode!, personaId)?.reviews
+					.length ?? 0) >= 4;
 
-		return {
-			currentCityName,
-			currentPersonaType,
-			currentPersonaName,
-			cityUrlSlugs,
-			shouldShowReviewSection,
-		};
-	});
+			return {
+				currentPersonaType,
+				currentPersonaName,
+				shouldShowReviewSection,
+			};
+		});
+	const currentCityName = currentCity?.displayName ?? '';
+	const cityUrlSlugs = currentCity?.urlSlugs;
 
 	const linkTexts = [
-		strings.BREADCRUMB_HOME,
-		strings.formatString(strings.THINGS_TO_DO_IN_CITY, currentCityName),
+		intl.t('BREADCRUMB_HOME'),
+		intl.formatMessage('THINGS_TO_DO_IN_CITY', currentCityName),
 		currentPersonaName,
 	];
 	const linkUrls = [
@@ -220,7 +263,7 @@ const PersonaPage = ({
 						>
 							<Heading className='feed-elements-heading core-section-header-container'>
 								<FeedSectionHeader
-									title={strings.NEARBY_CITIES_TO_EXPLORE}
+									title={intl.t('NEARBY_CITIES_TO_EXPLORE')}
 									headingType='h2'
 								/>
 							</Heading>
@@ -228,7 +271,7 @@ const PersonaPage = ({
 						<HorizontalCityCardList
 							paramLang={lang}
 							cityCodes={nearByCityCodes}
-							citiesMap={citiesMap}
+							citiesMap={cities}
 							// @ts-expect-error TS(2322): Type '{ paramLang: any; cityCodes: any; citiesMap:... Remove this comment to see the full error message
 							imageInView={4}
 							showViewAll={true}
@@ -255,6 +298,266 @@ const PersonaPage = ({
 	);
 };
 
-PersonaPage.getInitialProps = getInitialProps;
+const getPaginationParams = ({ query, id, type }: any) => {
+	const { limit, offset, categories, subCategories } = query;
+	return getStringifiedQueryFromObject({
+		limit,
+		offset,
+		categories,
+		subCategories,
+		personaAffinityId: id,
+		type,
+	});
+};
+
+const getOGImage = (
+	store: any,
+	isDesktop: boolean,
+	persona: number,
+	cityCode: string,
+) => {
+	const state = store.getState();
+
+	const imageUrl =
+		getPersonaByCityAndId(state, cityCode, persona)?.image?.url ??
+		(isDesktop
+			? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP[0]
+			: BANNER_IMAGE_URLS_CITY_PAGE_MOBILE[0]);
+
+	return getBannerImage({
+		imageUrl,
+		width: 768,
+		desktopImageHeight: 319,
+		mobileImageHeight: 895,
+	});
+};
+
+const getOGImageParams = ({
+	store,
+	url,
+	isDesktop,
+	persona,
+	title,
+	cityCode,
+}: any) => {
+	const imageData = getOGImage(store, isDesktop, persona, cityCode);
+	const params: any = { title, url };
+	if (imageData?.imageUrl) {
+		params.imageData = imageData;
+	}
+	return params;
+};
+
+export const getServerSideProps = wrapper.getServerSideProps(
+	store => async (ctx: any) => {
+		const context = initServerContext(ctx, store);
+		const { zStore } = context;
+		const { query, req } = ctx;
+		const { city, personaId, categories, subCategories, offset, limit } =
+			query;
+		const lang = context.lang;
+		const asPath = context.asPath;
+		const pathname = context.pathname;
+
+		const location = getLocationObjectFromRouter(query, pathname, asPath);
+		const { href } = location;
+		const currentUrlPath = asPath.split('?')[0];
+		const currentUrl = req ? getCurrentUrl(req) : '';
+		const apiLang = getApiString(lang) || getApiString(DEFAULT_LANGUAGE);
+		const currentCityCode = getSanitizedCityName(city);
+		const cityCode = getApiString(query.city);
+
+		const isBot = context.isUABot;
+		const categoryList =
+			categories?.split(',').map((c: string) => Number(c)) ?? [];
+		const decodedSubCategories = decodeURIComponent(subCategories);
+		const subCategoryList =
+			decodedSubCategories
+				?.split(',')
+				.map((c: string) => Number(c))
+				.filter((c: number) => !isNaN(c)) || [];
+		const newLimit = limit
+			? limit
+			: isBot
+			? 2 * NEXT_NEW_PRODUCTS_PAGINATION
+			: NEXT_NEW_PRODUCTS_PAGINATION;
+
+		let zustandState = getZState(zStore);
+		await loadCommonData(context, store, {
+			skipCookieCityHydration: true,
+		});
+
+		const pagePromises = [
+			store.dispatch(fetchPersonasByCity({ city: currentCityCode })),
+			store.dispatch(changePage(PAGE_TYPE.PERSONA)),
+			Promise.resolve(
+				zustandState?.changeCity?.({
+					cityCode: currentCityCode,
+					language: lang,
+					context: ctx,
+				}),
+			),
+			store.dispatch(
+				fetchProductListByPersonaId({
+					city: currentCityCode,
+					personaAffinityId: Number(personaId),
+					categories: categoryList,
+					subCategories: subCategoryList,
+					offset,
+					limit: newLimit,
+				}),
+			),
+			store.dispatch(
+				fetchCategoriesByPersona({
+					personaAffinityId: personaId,
+					city: currentCityCode,
+				}),
+			),
+			store.dispatch(
+				fetchCategoriesByCityCode({
+					cityCode: currentCityCode,
+					lang,
+				}),
+			),
+			store.dispatch(
+				fetchCollections({
+					cityCode: currentCityCode,
+					personaAffinityId: Number(personaId),
+					lang,
+					limit: 10,
+				}),
+			),
+			Promise.resolve(
+				zustandState?.loadNearByCitiesByCity?.({
+					cityCode: currentCityCode,
+					language: lang,
+				}),
+			),
+			store.dispatch(
+				fetchReviewsByPersona({
+					city: currentCityCode,
+					personaAffinityId: Number(personaId),
+					limit: 8,
+				}),
+			),
+		];
+
+		await Promise.all(pagePromises);
+
+		const common = getCommonProps(context);
+
+		// City check after loadCommonData — the cities map is now fully populated
+		const initialCitiesMap = getZCitiesMap(zustandState);
+		const personaDetailLoaded = zustandState?.cityDetailLoaded?.[cityCode];
+		if (!initialCitiesMap?.[cityCode] || !personaDetailLoaded) {
+			await zustandState?.loadCityDetail?.({
+				cityCode,
+				language: lang,
+			});
+		}
+		zustandState = getZState(zStore);
+		const citiesMap = getZCitiesMap(zustandState);
+		if (!citiesMap?.[cityCode]) {
+			return { notFound: true as const };
+		}
+		const { noIndex: isCurrentCityNoIndex } = citiesMap[cityCode] || {};
+
+		const state = store.getState();
+		const persona = getPersonaByCityAndId(
+			state,
+			currentCityCode,
+			Number(personaId),
+		);
+		if (!persona) return { notFound: true as const };
+		const { urlSlugs, noIndex, metaTitle, metaDescription } = persona;
+		const deviceType = context.deviceType;
+		const correctLangUrl = urlSlugs[apiLang];
+
+		if (correctLangUrl && currentUrlPath !== correctLangUrl) {
+			const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+			const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+
+			if (normalizedCurrentPath !== normalizedCorrectUrl) {
+				return {
+					redirect: {
+						destination: `${correctLangUrl}${location.search}`,
+						permanent: true,
+					},
+				};
+			}
+		}
+
+		const paginationParams = getPaginationParams({
+			query,
+			id: personaId,
+			type: PERSONA_PAGE_SECTIONS.PRODUCT_CARDS,
+		});
+
+		const minimumNumberOfProducts =
+			getProductListByPersona(
+				store.getState(),
+				currentCityCode,
+				Number(personaId),
+			)?.productIdList?.length ?? 0;
+
+		const isDesktop = deviceType === DEVICE_TYPE.DESKTOP;
+
+		const pageSortingParams = getStringifiedQueryFromObject(
+			addFilterAndSortingKeys(query),
+		);
+
+		return {
+			props: {
+				...getAppCommonPageProps(common),
+				params: query,
+				paginationParams,
+				location,
+				cityCode,
+				personaId: Number(personaId),
+				lang,
+				isDesktop,
+				citiesMap,
+				nearByCityCodes:
+					zStore?.getState?.()?.nearByCities?.[currentCityCode] || [],
+				helmetFunctions: {
+					title: metaTitle,
+					canonicalUrl: getLocalizedSelfCanonicalUrl(lang, href),
+					metaDescription,
+					openGraphImageParamters: getOGImageParams({
+						store,
+						title: metaTitle,
+						url: currentUrl,
+						isDesktop,
+						persona: Number(personaId),
+						cityCode: currentCityCode,
+					}),
+					metaTags: getLangAlternateTags({
+						urlSlugs,
+						lang,
+						queryParamsString: getStringifiedQueryFromObject(
+							removeCategoryDefaultParamsKeys(query),
+						),
+					}),
+					currentUrl,
+					isNoIndex: isNoIndex({
+						isCityNoIndex: isCurrentCityNoIndex,
+						noIndexTag: noIndex || minimumNumberOfProducts === 0,
+					}),
+					scripts: [
+						getListPageScriptMeta({
+							store,
+							zState: zStore?.getState?.(),
+							params: query,
+							pageType: FILTER_VIEW_PAGE_TYPE.PERSONA,
+							messages: common.messages,
+							listPageInfo: persona,
+						}),
+					],
+					pageSortingParams,
+				},
+			},
+		};
+	},
+);
 
 export default withPageError(PersonaPage);

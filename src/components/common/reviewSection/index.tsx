@@ -24,10 +24,11 @@ import {
 	getCollectionReviews,
 	getPersonaReviews,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
+import { getLegacyReviewsSectionStrings } from './intlAdapter';
 import type { TReviewSectionProps } from './types';
 
 const ReviewSection = ({
@@ -42,6 +43,7 @@ const ReviewSection = ({
 	overrideStyles,
 	onScrollIntoView,
 }: TReviewSectionProps) => {
+	const intl = useIntlAdapter();
 	const { reviewsData } = useSelector(state => {
 		let reviewsData;
 		if (collectionId) {
@@ -69,44 +71,8 @@ const ReviewSection = ({
 	);
 
 	const reviewSectionStrings = useMemo(
-		() => ({
-			REVIEWS_SECTION: strings.REVIEWS_SECTION,
-			REVIEW_LOC: strings.REVIEW_LOC,
-			// @ts-ignore-next-line. To be fixed by the code owner
-			ALL_PHOTOS: strings.REVIEWS_SECTION.ALL_PHOTOS,
-			formatString: strings.formatString,
-			X_MORE: strings.ITINERARY.MORE,
-			REVIEW_CARD: {
-				MODAL_TITLE: strings.REVIEWS_SECTION.REVIEW_CARD_MODAL_TITLE,
-				VERIFIED_PARTNER_REVIEW:
-					strings.REVIEWS_SECTION.VERIFIED_REVIEW,
-				VERIFIED_BOOKING: strings.REVIEWS_SECTION.TRUST_VB_TAG,
-				PARTNER_VERIFIED_TOOLTIP_TITLE:
-					strings.REVIEWS_SECTION.PARTNER_VERIFIED_TOOLTIP_TITLE,
-				PARTNER_VERIFIED_TOOLTIP_CONTENT:
-					strings.REVIEWS_SECTION.PARTNER_VERIFIED_TOOLTIP_CONTENT,
-				X_MORE: strings.PARTNER_INFO.X_MORE,
-				READ_MORE: strings.READ_MORE,
-				READ_LESS: strings.SEE_LESS,
-				REVIEW_LOC: {
-					VIEW_ORIGINAL: strings.REVIEW_LOC.VIEW_ORIGINAL,
-					VIEW_ORIGINAL_NO_LANG:
-						strings.REVIEW_LOC.VIEW_ORIGINAL_NO_LANG,
-					TRANSLATE: strings.REVIEW_LOC.TRANSLATE,
-					LANGUAGES: {
-						EN: strings.REVIEW_LOC.LANGUAGES.EN,
-						ES: strings.REVIEW_LOC.LANGUAGES.ES,
-						FR: strings.REVIEW_LOC.LANGUAGES.FR,
-						IT: strings.REVIEW_LOC.LANGUAGES.IT,
-						DE: strings.REVIEW_LOC.LANGUAGES.DE,
-						PT: strings.REVIEW_LOC.LANGUAGES.PT,
-						NL: strings.REVIEW_LOC.LANGUAGES.NL,
-					},
-				},
-			},
-		}),
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-		[lang],
+		() => getLegacyReviewsSectionStrings(intl),
+		[intl],
 	);
 
 	const sectionTitle = useMemo(
@@ -123,13 +89,17 @@ const ReviewSection = ({
 					color='semantic.text.grey.2'
 					className={styles.heading}
 				>
-					{strings.REVIEWS_SECTION.SECTION_HEADING}
+					{reviewSectionStrings.REVIEWS_SECTION.SECTION_HEADING}
 				</Text>
 				<HeartBlimp />
 			</Box>
 		),
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-		[isMobile],
+		[
+			isMobile,
+			reviewSectionStrings.REVIEWS_SECTION.SECTION_HEADING,
+			styles.heading,
+			styles.headingContainer,
+		],
 	);
 
 	if (isLoading) {

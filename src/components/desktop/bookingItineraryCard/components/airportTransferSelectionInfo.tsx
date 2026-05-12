@@ -25,10 +25,10 @@ import {
 	getDateDayAndMonth,
 	localDateTimetoJSDate,
 } from 'Utils/dateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
-
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -36,6 +36,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { useBookingState } from '../hooks/useBookingState';
 
 export const AirportTransferSelectionInfo = () => {
+	const intl = useIntlAdapter();
 	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
 		state => state.airportTransfersBookingDataStore,
 	);
@@ -51,6 +52,7 @@ export const AirportTransferSelectionInfo = () => {
 	} = state;
 
 	const { from, to, paxSelectionText } = formatData({
+		intl,
 		date: pickupDate,
 		time: pickupTime,
 		airportData,
@@ -243,6 +245,7 @@ const EditLink = styled.button`
 `;
 
 export function formatData(data: {
+	intl: TIntlAdapter;
 	date: string;
 	time: string;
 	airportData: Record<string, any>;
@@ -251,6 +254,7 @@ export function formatData(data: {
 	transferType: TAirportTransfersSearchFormState['transferType'];
 }) {
 	const {
+		intl,
 		date,
 		time,
 		airportData,
@@ -260,7 +264,7 @@ export function formatData(data: {
 	} = data;
 
 	const formattedDate = dayjs(`${date} ${time}`).format(
-		`ddd, D MMM [${strings.AT}] h:mma`,
+		`ddd, D MMM [${intl.t('AT')}] h:mma`,
 	);
 
 	const airportName = airportData ? airportData.airportName : '';
@@ -272,8 +276,8 @@ export function formatData(data: {
 		to: transferType === 'AIRPORT_DROPOFF' ? airportName : addressText,
 		paxSelectionText: `${PASSENGERS} ${
 			PASSENGERS > 1
-				? strings.PRIVATE_AIRPORT_TRANSFER.GUESTS
-				: strings.PRIVATE_AIRPORT_TRANSFER.GUEST
+				? intl.t('PRIVATE_AIRPORT_TRANSFER.GUESTS')
+				: intl.t('PRIVATE_AIRPORT_TRANSFER.GUEST')
 		} `,
 	};
 }

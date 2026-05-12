@@ -7,6 +7,7 @@ import { SavedCardHeader } from '../savedCardHeader';
 
 jest.mock('next/router', () => ({
 	back: jest.fn(),
+	useRouter: jest.fn(() => ({ asPath: '/' })),
 }));
 
 describe('SavedCardHeader', () => {

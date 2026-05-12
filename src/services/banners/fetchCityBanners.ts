@@ -7,7 +7,7 @@ export const fetchCityBanners = async (
 	cityCode: string,
 	platform: BANNERS_PLATFORM,
 ) => {
-	const baseUrl = `${getApiCDNBaseUrlV2({})}/api/v2/banners/`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v2/banners/`;
 	const url = addQueryParamsToUrl(baseUrl, {
 		city: cityCode,
 		'resource-type': 'HO_CITY_BANNER',

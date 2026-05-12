@@ -1,3 +1,5 @@
+import type { TIntlAdapter } from 'I18n/types';
+
 import {
 	BANNER_IMAGE_SIZE,
 	BANNER_PLATFORM,
@@ -7,7 +9,6 @@ import {
 	PRODUCT_BANNER_SIZE,
 	UNIT_ABBREVIATIONS,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 export const truncateWithEllipsis = ({ text = '', limit = 54 }) => {
 	if (text?.length < limit) {
@@ -21,17 +22,21 @@ export const truncateWithEllipsis = ({ text = '', limit = 54 }) => {
 	return `${text?.substring(0, limit - 4)?.trim()}...`;
 };
 
-export const getProfileText = (ageFrom: any, ageTo: any) => {
+export const getProfileText = (
+	ageFrom: any,
+	ageTo: any,
+	intl: TIntlAdapter,
+) => {
 	if (ageFrom) {
 		if (ageTo) {
-			return strings.formatString(strings.CP_X_TO_Y_YEAR, ageFrom, ageTo);
+			return intl.formatMessage('CP_X_TO_Y_YEAR', ageFrom, ageTo);
 		}
-		return strings.formatString(strings.CP_ABOVE_X_YEAR, ageFrom);
+		return intl.formatMessage('CP_ABOVE_X_YEAR', ageFrom);
 	}
 	if (ageTo) {
-		return strings.formatString(strings.CP_UNDER_X_YEAR, ageTo);
+		return intl.formatMessage('CP_UNDER_X_YEAR', ageTo);
 	}
-	return strings.CP_ANY_AGE;
+	return intl.t('CP_ANY_AGE');
 };
 
 export const floorPrice = (price: any) => {
@@ -545,4 +550,57 @@ export const checkIframeEmbedValid = (headers: any, origin: any) => {
 	}
 
 	return true;
+};
+
+/**
+ * Base slug for product page `.accordion-content` element ids.
+ * Keep in sync with `Containers/common/productPage` `generateNavigationSections`
+ * (before duplicate heading suffixes like `-1`, `-2`).
+ */
+export const getBaseSlugForProductPageSectionHeading = (
+	heading: string,
+	accordionNodeIndex: number,
+): string =>
+	heading
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '') || `section-${accordionNodeIndex}`;
+
+export type TProductPageNavSectionRef = {
+	readonly sectionId: string;
+	readonly label: string;
+};
+
+/**
+ * Resolves scroll targets for `?scrollTo=` when URLs use labels or mixed case
+ * but DOM ids are slugified.
+ */
+export const resolveProductPageScrollSectionElement = (
+	sectionId: string,
+	navigatorSections?: readonly TProductPageNavSectionRef[],
+): HTMLElement | null => {
+	const byId = document.getElementById(sectionId);
+	if (byId) {
+		return byId;
+	}
+
+	const byLabel = navigatorSections?.find(
+		s => s.label === sectionId,
+	)?.sectionId;
+	if (byLabel) {
+		const byLabelEl = document.getElementById(byLabel);
+		if (byLabelEl) {
+			return byLabelEl;
+		}
+	}
+
+	const slug = getBaseSlugForProductPageSectionHeading(sectionId, 0);
+	if (slug !== sectionId) {
+		const bySlug = document.getElementById(slug);
+		if (bySlug) {
+			return bySlug;
+		}
+	}
+
+	return null;
 };

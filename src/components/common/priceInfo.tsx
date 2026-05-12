@@ -3,8 +3,7 @@ import React from 'react';
 import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
 import { formatPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import LeftRightContent from '../mobile/leftRightContent';
 
@@ -26,6 +25,7 @@ const PriceInfo = ({
 	isCrossSell = false,
 	showOriginalPriceAsPrimary = false,
 }: Props) => {
+	const intl = useIntlAdapter();
 	if (!priceTag) {
 		return null;
 	}
@@ -37,7 +37,7 @@ const PriceInfo = ({
 		<div className='from-price-wrapper'>
 			<Conditional if={!hasSingleVariant && showFrom}>
 				<div className='from-text'>
-					<LSpan>{strings.FROM}</LSpan>
+					<LSpan>{intl.t('FROM')}</LSpan>
 				</div>
 			</Conditional>
 			<LeftRightContent
@@ -82,12 +82,12 @@ const PriceInfo = ({
 				<div>
 					<LSpan className='discount'>
 						{PlatformUtils.isDesktop()
-							? strings.formatString(
-									strings.VPPI_DISCOUNT,
+							? intl.formatMessage(
+									'VPPI_DISCOUNT',
 									discountInPercent.toFixed(),
 							  )
-							: strings.formatString(
-									strings.OFF_PERCENT,
+							: intl.formatMessage(
+									'OFF_PERCENT',
 									discountInPercent.toFixed(),
 							  )}
 					</LSpan>

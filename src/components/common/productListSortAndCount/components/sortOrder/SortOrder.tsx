@@ -8,10 +8,10 @@ import {
 	getStringifiedQueryFromObject,
 	replacePageQuery,
 } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { SORT_FILTER_KEYS, SORT_ORDER_KEY } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { AVAILABLE_SORT_MODES } from './constants';
 import type { TSortMode, TSortOrderProps } from './types';
@@ -59,6 +59,7 @@ export const SortOrder: FC<TSortOrderProps> = ({
 	defaultSortMode = 'POPULARITY',
 	isAutomatedProductRankings = true,
 }) => {
+	const intl = useIntlAdapter();
 	// Filter available modes based on showRecommended prop, then adjust POPULARITY
 	// order based on isAutomatedProductRankings (ASC when true, DESC when false)
 	const availableModes = useMemo(() => {
@@ -216,14 +217,24 @@ export const SortOrder: FC<TSortOrderProps> = ({
 
 	const trackModeChange = useCallback(
 		(sortLabel: string) => {
+			const sortModeLabelKeys = [
+				'CP_PICKED_FOR_YOU',
+				'CP_SORT_POPULARITY',
+				'CP_PRICE_LOW_HIGH',
+				'CP_PRICE_HIGH_LOW',
+			] as const;
+			const sortType = sortModeLabelKeys.includes(
+				sortLabel as (typeof sortModeLabelKeys)[number],
+			)
+				? intl.t(sortLabel as (typeof sortModeLabelKeys)[number])
+				: sortLabel;
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.CATEGORY_SORTED,
-				sortType:
-					strings[sortLabel as keyof typeof strings] || sortLabel,
+				sortType,
 				productList: productIds,
 			});
 		},
-		[productIds],
+		[intl, productIds],
 	);
 
 	// Don't render if there's only one item or less
@@ -240,8 +251,8 @@ export const SortOrder: FC<TSortOrderProps> = ({
 				sortModesList={sortModesList}
 				selectedMode={selectedMode}
 				onModeClick={handleModeClick}
-				title={strings.CPF_SORT_BY}
-				triggerLabel={strings.CPF_SORT_BY}
+				title={intl.t('CPF_SORT_BY')}
+				triggerLabel={intl.t('CPF_SORT_BY')}
 			/>
 		);
 	}
@@ -251,7 +262,7 @@ export const SortOrder: FC<TSortOrderProps> = ({
 			sortModesList={sortModesList}
 			selectedMode={selectedMode}
 			onModeClick={handleModeClick}
-			triggerLabel={strings.CPF_SORT_BY}
+			triggerLabel={intl.t('CPF_SORT_BY')}
 			isMobile={isMobile}
 		/>
 	);

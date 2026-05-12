@@ -11,8 +11,7 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -66,6 +65,7 @@ const ExperienceCategoryRating = ({
 	trackWidgetClick,
 	onRatingsClick,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const { reviewsCount, ratingsCount, averageRating, showRatings } =
 		reviewsDetails;
 
@@ -101,7 +101,7 @@ const ExperienceCategoryRating = ({
 					multipleStars={false}
 					lang={lang}
 					showNewLabel={!showRatings}
-					ratingLabelText={strings.CMN_NEW}
+					ratingLabelText={intl.t('CMN_NEW')}
 				/>
 			</ProductRating>
 

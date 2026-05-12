@@ -24,10 +24,10 @@ import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
 import { getDurationInHours, getHumanReadableDate } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { INVENTORY_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const DetailsRow = ({
 	icon,
@@ -118,6 +118,7 @@ const MeetingPointRow = ({
 	servicePoints: TServicePoint[];
 	isPickupEnabled: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const firstPoint = servicePoints?.[0] ?? null;
 	const hasMultiplePoints = servicePoints?.length > 1;
 	const addressText = getAddressLine(firstPoint);
@@ -171,7 +172,7 @@ const MeetingPointRow = ({
 						color='semantic.text.grey.2'
 						data-qa-marker='pickup-descriptor-modal-heading'
 					>
-						{strings?.PICKUP_AVAILABLE}
+						{intl.t('PICKUP_AVAILABLE')}
 					</Text>
 					<Text
 						as='span'
@@ -179,7 +180,7 @@ const MeetingPointRow = ({
 						color='semantic.text.grey.3'
 						data-qa-marker='pickup-descriptor-modal-description'
 					>
-						{strings?.PICKUP_DESCRIPTION}
+						{intl.t('PICKUP_DESCRIPTION')}
 					</Text>
 				</Box>
 				<Box
@@ -196,7 +197,7 @@ const MeetingPointRow = ({
 						color='semantic.text.grey.2'
 						data-qa-marker='meeting-point-descriptor-modal-heading'
 					>
-						{strings?.MEETING_POINT}
+						{intl.t('MEETING_POINT')}
 					</Text>
 					<Text
 						as='span'
@@ -204,7 +205,7 @@ const MeetingPointRow = ({
 						color='semantic.text.grey.3'
 						data-qa-marker='meeting-point-descriptor-modal-description'
 					>
-						{strings?.MEETING_POINT_DETAILS}
+						{intl.t('MEETING_POINT_DETAILS')}
 					</Text>
 				</Box>
 				<Box
@@ -221,7 +222,7 @@ const MeetingPointRow = ({
 						textStyle='ui.label.medium.heavy'
 						color='semantic.text.grey.2'
 					>
-						{strings?.MEETING_POINT}
+						{intl.t('MEETING_POINT')}
 					</Text>
 					<Link
 						href={firstPoint?.googleMapLink as string}
@@ -339,6 +340,7 @@ const Content = ({
 }: {
 	tourId: string | number | null | undefined;
 }) => {
+	const intl = useIntlAdapter();
 	const router = useRouter();
 	const { lang = 'en' } =
 		(router.query as { id: string; lang: string }) ?? {};
@@ -370,8 +372,8 @@ const Content = ({
 		if (!inventoryType || !durationValue) return {};
 		if (inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION) {
 			return {
-				durationLabel: strings?.NEW_SELECT_PAGE?.VISIT_ANYTIME,
-				durationDescriptor: `${strings?.BETWEEN}: ${durationValue}`,
+				durationLabel: intl.t('NEW_SELECT_PAGE.VISIT_ANYTIME'),
+				durationDescriptor: `${intl.t('BETWEEN')}: ${durationValue}`,
 				isDescriptionPrimary: false,
 			};
 		} else if (
@@ -379,7 +381,7 @@ const Content = ({
 			inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION
 		) {
 			return {
-				durationLabel: strings?.DURATION,
+				durationLabel: intl.t('DURATION'),
 				durationDescriptor: durationValue,
 				isDescriptionPrimary: false,
 			};
@@ -387,27 +389,29 @@ const Content = ({
 			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
 		) {
 			return {
-				durationLabel: strings?.VOUCHER?.GRID?.CLOSING_TIME,
-				durationDescriptor: `${strings?.STAY_UNTIL_CLOSING} ${durationValue}`,
+				durationLabel: intl.t('VOUCHER.GRID.CLOSING_TIME'),
+				durationDescriptor: `${intl.t(
+					'STAY_UNTIL_CLOSING',
+				)} ${durationValue}`,
 				isDescriptionPrimary: false,
 			};
 		}
 		return {};
-	}, [inventoryType, durationValue]);
+	}, [inventoryType, durationValue, intl]);
 
 	const cancelableDescriptor = useMemo(() => {
 		if (!cancellable) return null;
 		if (cancellableUpToHours === 0) {
-			return strings?.CANCEL_FREE_TILL_START;
+			return intl.t('CANCEL_FREE_TILL_START');
 		}
 		if (cancellableUpToMinDate)
-			return `${strings?.CANCEL_FREE_UNTIL} ${getHumanReadableDate(
+			return `${intl.t('CANCEL_FREE_UNTIL')} ${getHumanReadableDate(
 				cancellableUpToMinDate,
 				lang,
 				'MMM DD, YYYY',
 			)}`;
 		return null;
-	}, [cancellable, cancellableUpToHours, cancellableUpToMinDate, lang]);
+	}, [cancellable, cancellableUpToHours, cancellableUpToMinDate, lang, intl]);
 
 	return (
 		<Box
@@ -428,7 +432,7 @@ const Content = ({
 				<Conditional if={Boolean(cancellable)}>
 					<DetailsRow
 						icon={SvgShieldTickFilled}
-						label={strings?.PPD_FREE_CANCEL}
+						label={intl.t('PPD_FREE_CANCEL')}
 						iconColor='semantic.surface.dark.success.1'
 						iconBackgroundColor='semantic.surface.light.success.1'
 						description={cancelableDescriptor}
@@ -440,11 +444,11 @@ const Content = ({
 					<DetailsRow
 						icon={WalletLarge}
 						iconBackgroundColor='semantic.surface.light.oceanblue'
-						label={
-							strings?.RESERVE_NOW_PAY_LATER?.BOOK_NOW_PAY_LATER
-						}
-						description={strings?.formatString(
-							strings?.BNPL_DESCRIPTION,
+						label={intl.t(
+							'RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER',
+						)}
+						description={intl.formatMessage(
+							'BNPL_DESCRIPTION',
 							cancellableUpToHours ?? 0,
 						)}
 						descriptorType='rnpl'

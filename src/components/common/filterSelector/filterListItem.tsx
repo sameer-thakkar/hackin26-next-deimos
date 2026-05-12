@@ -25,10 +25,9 @@ import {
 	getHost,
 	getProduct,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
-
-import { strings } from 'Constants/strings';
 
 export const FilterListItem = ({
 	id,
@@ -43,6 +42,7 @@ export const FilterListItem = ({
 	filterValue,
 	isDesktop,
 }: FilterListItemProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 
 	const {
@@ -85,7 +85,12 @@ export const FilterListItem = ({
 	});
 	const isSoldOut = !listingPrice;
 	const savings = listingPrice ? savingsPercentage : 0;
-	const savingsString = getSavingsString(savings, null, strings.OFF_PERCENT);
+	const savingsString = getSavingsString(
+		savings,
+		null,
+		intl.t('OFF_PERCENT'),
+		intl,
+	);
 	const scratchPriceAvailable = originalPrice > finalPrice;
 	const showClosestAvailable =
 		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;
@@ -190,8 +195,8 @@ export const FilterListItem = ({
 						size='small'
 						text={`${
 							closestAvailable?.isFutureDate
-								? strings.NEXT_AVAILABLE
-								: strings.PREV_AVAILABLE
+								? intl.t('NEXT_AVAILABLE')
+								: intl.t('PREV_AVAILABLE')
 						} ${dayjs(
 							closestAvailable?.closestAvailableStrDate,
 						).format('MMMM DD')}`}
@@ -209,7 +214,7 @@ export const FilterListItem = ({
 							className='scratch-price'
 							data-qa-marker='language-scratch-price'
 						>
-							{hasOtherPrices && strings.FROM + ' '}
+							{hasOtherPrices && intl.t('FROM') + ' '}
 							<Conditional if={scratchPriceAvailable}>
 								<Price
 									currencyCode={currencyCode}
@@ -242,7 +247,7 @@ export const FilterListItem = ({
 						className='sold-out'
 						data-qa-marker='language-sold-out'
 					>
-						{strings.SOLD_OUT}
+						{intl.t('SOLD_OUT')}
 					</div>
 				</Conditional>
 			</div>

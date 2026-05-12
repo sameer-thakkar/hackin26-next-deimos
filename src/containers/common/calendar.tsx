@@ -45,6 +45,7 @@ import {
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setBookingFilterValue } from 'Actions/booking';
 
@@ -55,20 +56,41 @@ import {
 	getTgidForDate,
 	shouldRedirectForDate,
 } from 'Constants/linkedTgids';
-import { strings } from 'Constants/strings';
 
 const RegularCalendar = dynamic(
-	() => import('Containers/desktop/regularCalendar'),
+	() =>
+		import(
+			/* webpackChunkName: "RegularCalendar" */
+			'Containers/desktop/regularCalendar'
+		),
 );
 const SevenDaysCalendar = dynamic(
-	() => import('Containers/desktop/sevenDaysCalendar'),
+	() =>
+		import(
+			/* webpackChunkName: "SevenDaysCalendar" */
+			'Containers/desktop/sevenDaysCalendar'
+		),
 );
 const DateListCalendar = dynamic(
-	() => import('Containers/desktop/dateListCalendar'),
+	() =>
+		import(
+			/* webpackChunkName: "DateListCalendar" */
+			'Containers/desktop/dateListCalendar'
+		),
 );
-const MobileCalendar = dynamic(() => import('Containers/mobile/calendar'));
+const MobileCalendar = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "MobileCalendar" */
+			'Containers/mobile/calendar'
+		),
+);
 const CalendarLoader = dynamic(
-	() => import('Components/common/calendarLoader'),
+	() =>
+		import(
+			/* webpackChunkName: "CalendarLoader" */
+			'Components/common/calendarLoader'
+		),
 );
 const RegularCalendarForBroadway = dynamic(
 	() =>
@@ -138,6 +160,7 @@ const Calendar = ({
 	showRawCalendar = false,
 	skipTimeSlotAnimation = false,
 }: any) => {
+	const intl = useIntlAdapter();
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
 	const CALENDAR_CLOSE_TIME = isDesktop ? 300 : 350;
@@ -179,7 +202,7 @@ const Calendar = ({
 
 		if (!closeOnOverlayClicked) {
 			notify.show({
-				text: strings.PLEASE_SELECT_DATE,
+				text: intl.t('PLEASE_SELECT_DATE'),
 				type: 'error',
 				timeout: 4000,
 			});
@@ -207,6 +230,7 @@ const Calendar = ({
 		if (node !== null) setNode(node);
 	}, []);
 
+	/* eslint-disable react-hooks/exhaustive-deps -- legacy calendar: intentional narrow hook deps for overlay/scroll/analytics */
 	const sendCalendarOpenedEvent = useCallback(
 		(id: string, type: string) => {
 			if (shouldNotFireCalendarOpenEvents) return;
@@ -686,6 +710,8 @@ const Calendar = ({
 			setTrackVisibility(true);
 		}
 	}, [minInventoryMap]);
+
+	/* eslint-enable react-hooks/exhaustive-deps */
 
 	if (!minInventoryMap)
 		return isSeatmap || !showLoader ? null : (

@@ -18,10 +18,10 @@ import {
 	getCollectionCardById,
 	getCollectionCardIdsByCityCode,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { MUST_DO_THINGS_CARDS_COUNT } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const SectionContainer = styled.div`
 	min-width: 62.5rem;
@@ -80,6 +80,7 @@ const MustDoThingsSection = ({
 	onScrollIntoView,
 	cityCategoryRank,
 }: PropTypes) => {
+	const intl = useIntlAdapter();
 	const [shownCardsCount, setShownCardsCount] = React.useState<number>(
 		MUST_DO_THINGS_CARDS_COUNT.MIN,
 	);
@@ -92,8 +93,8 @@ const MustDoThingsSection = ({
 	const filteredCollections = collectionsArray.filter(
 		collection => !!collection.subtext,
 	);
-	const sectionHeading = strings.formatString(
-		strings.MUST_DO_THINGS_IN_CITY,
+	const sectionHeading = intl.formatMessage(
+		'MUST_DO_THINGS_IN_CITY',
 		cityName,
 	);
 
@@ -147,7 +148,7 @@ const MustDoThingsSection = ({
 								state={'default'}
 								btnType={'black'}
 								variant={'secondary'}
-								primaryText={strings.SHOW_MORE}
+								primaryText={intl.t('SHOW_MORE')}
 								onClick={showMaxCards}
 								data-qa-marker={'show-more-must-do-things'}
 								data-qa-id={'show-more-must-do-things'}
@@ -161,7 +162,7 @@ const MustDoThingsSection = ({
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { cityCode } = ownProps;
-	const collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
+	const collectionIds = getCollectionCardIdsByCityCode(state, cityCode) ?? [];
 	const collectionsArray = collectionIds.map((collectionId: any) =>
 		getCollectionCardById(state, collectionId),
 	);

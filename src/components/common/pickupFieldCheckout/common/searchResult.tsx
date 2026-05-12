@@ -29,8 +29,7 @@ import {
 	parseDistanceToMeters,
 	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import PickupSearchResultItemSkeletonLoader from './searchResultItemSkeletonLoader';
 
@@ -45,6 +44,7 @@ const PickupSearchResult = ({
 	isHeaderVisible = false,
 	setSearchQuery,
 }: TPickupSearchResultProps) => {
+	const intl = useIntlAdapter();
 	const {
 		pickupLocationField,
 		showPredictions,
@@ -186,9 +186,8 @@ const PickupSearchResult = ({
 									: parseDistanceToMeters(distanceText);
 
 							if (distanceText) {
-								distanceText = strings.formatString(
-									strings.PICKUP_FIELD_CHECKOUT
-										.PICKUP_SEARCH_RESULT.DISTANCE_TEXT,
+								distanceText = intl.formatMessage(
+									'PICKUP_FIELD_CHECKOUT.PICKUP_SEARCH_RESULT.DISTANCE_TEXT',
 									distanceText,
 								);
 							}
@@ -209,7 +208,7 @@ const PickupSearchResult = ({
 				return;
 			}
 		},
-		[locationDetails],
+		[intl, locationDetails],
 	);
 
 	const handleSearchResultClick = async (

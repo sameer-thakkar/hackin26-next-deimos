@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import type { TCity } from 'Zustand/entityTypes/city';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -9,11 +10,7 @@ import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 
 import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
-import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
-
-import type { TCity } from 'ReduxTypes/city';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -73,6 +70,7 @@ export const CityVerticalCard = ({
 	onCitySelected,
 	showDiscoverableOnly = true,
 }: TCityVerticalCardProps) => {
+	const intl = useIntlAdapter();
 	if (!cityDetails || (showDiscoverableOnly && !cityDetails?.discoverable))
 		return null;
 	const {
@@ -84,6 +82,7 @@ export const CityVerticalCard = ({
 
 	return (
 		<Link
+			prefetch={false}
 			key={cityCode}
 			as={getCityUrl({ city: cityDetails, paramLang })}
 			href={getCityPageHref({ city: cityDetails, paramLang })}
@@ -102,8 +101,8 @@ export const CityVerticalCard = ({
 				/>
 				<div className='city-description'>
 					<h3 className='city-name'>
-						{strings.formatString(
-							strings.THINGS_TO_DO_IN_CITY,
+						{intl.formatMessage(
+							'THINGS_TO_DO_IN_CITY',
 							displayName,
 						)}
 					</h3>
@@ -121,13 +120,14 @@ const renderVerticalCityCard = ({
 	onCitySelected,
 }: any) =>
 	cityCodes &&
-	cityCodes.map((code: any) => {
+	cityCodes.map((code: any) => (
 		<CityVerticalCard
+			key={code}
 			cityDetails={citiesMap?.[code] as TCity}
 			paramLang={paramLang}
 			onCitySelected={onCitySelected}
-		/>;
-	});
+		/>
+	));
 
 type TCityCardVerticalListProps = {
 	heading?: string;
@@ -164,9 +164,3 @@ const CityCardVerticalList = ({
 		</CardListWrapper>
 	</Conditional>
 );
-
-const mapStateToProps = (state: any, ownProps: TCityCardVerticalListProps) => ({
-	paramLang: ownProps.paramLang,
-	cityCodes: getDiscoverableCityCodes(state),
-	citiesMap: getCitiesMap(state),
-});

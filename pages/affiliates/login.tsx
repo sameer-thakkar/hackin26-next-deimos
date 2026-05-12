@@ -1,4 +1,5 @@
 import React from 'react';
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
 
 import AffiliatesLoginPage from 'Containers/common/affiliatesLogin';
 
@@ -15,5 +16,7 @@ const AffiliatesLogin = () => (
 		<AffiliatesLoginPage />
 	</>
 );
+
+export const getServerSideProps = createLegalPolicyGetServerSideProps();
 
 export default AffiliatesLogin;

@@ -6,6 +6,7 @@ import type { TPopularCollectionsCarouselProps } from 'Components/common/popular
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCollectionCardById } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TCollection } from 'ReduxTypes/collection';
 
@@ -14,7 +15,6 @@ import {
 	ANALYTICS_PROPERTIES,
 	CATEGORY_SUBCATEGORY_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import ExpandableCarousel from '../expandableCardCarousel';
 
@@ -33,6 +33,7 @@ const PopularCollectionsSection = ({
 	collectionsIds,
 }: TPopularCollectionsCarouselProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
+	const intl = useIntlAdapter();
 
 	const topCollections = useSelector(state => {
 		const ids = getTopCollectionIds(state, {
@@ -90,7 +91,7 @@ const PopularCollectionsSection = ({
 
 	return (
 		<ExpandableCarousel
-			heading={strings.POPULAR_THINGS_TO_DO}
+			heading={intl.t('POPULAR_THINGS_TO_DO')}
 			trackCarouselMovement={trackCarouselMovement}
 			carouselGap={CAROUSEL_GAP_DESK}
 		>

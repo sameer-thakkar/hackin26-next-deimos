@@ -21,7 +21,6 @@ const LinkWrapper = ({
 	children,
 	className,
 	linkProps,
-	prefetch = false,
 	openExternalLinkInNewTab = true,
 	forceReload = false,
 }: Props) => {
@@ -49,10 +48,10 @@ const LinkWrapper = ({
 		default:
 			return (
 				<Link
-					prefetch={prefetch}
 					href={url}
 					className={className}
 					{...linkProps}
+					prefetch={false}
 				>
 					{children}
 				</Link>

@@ -18,9 +18,9 @@ import GlobalReviewSwiperGradient from 'Assets/svg/globalReviewSwiperGradient';
 
 import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimation';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { GLOBAL_REVIEWS_SKELETON_COUNT, HEART_URL } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import Conditional from '../conditional';
 import RenderOneOf from '../renderOneOf';
@@ -41,6 +41,7 @@ const GlobalReviewSection = ({
 	onScrollIntoView,
 	isMobile = false,
 }: TGlobalReviewSectionProps) => {
+	const intl = useIntlAdapter();
 	const { lang, reviews, reviewsWithMedia, isLoadingReviews, reviewStrings } =
 		useGlobalReviews();
 
@@ -54,7 +55,9 @@ const GlobalReviewSection = ({
 		[isMobile],
 	);
 
-	const heading = strings.REVIEWS_SECTION.GLOBAL_SECTION_HEADING;
+	const globalSectionHeading = intl.t(
+		'REVIEWS_SECTION.GLOBAL_SECTION_HEADING',
+	);
 
 	const slider = useRef<TSwiperRefActions>(null);
 	const lottieContainerRef = useRef<HTMLDivElement | null>(null);
@@ -115,13 +118,13 @@ const GlobalReviewSection = ({
 					<RenderOneOf positionalConditions={[isMobile, !isMobile]}>
 						<GlobalReviewHeading
 							isMobile={isMobile}
-							heading={heading}
+							heading={globalSectionHeading}
 							lottieContainerRef={lottieContainerRef}
 						/>
 						<Box className={styles.leftCol}>
 							<GlobalReviewHeading
 								isMobile={isMobile}
-								heading={heading}
+								heading={globalSectionHeading}
 								lottieContainerRef={lottieContainerRef}
 							/>
 							<NavigationButtons

@@ -41,6 +41,7 @@ export interface VideoTypeProps {
 	preventVideoClickEventPropagation?: boolean;
 	imageDensity?: number;
 	priortizeImage?: boolean;
+	deferVideoLoad?: boolean;
 }
 
 let isDesktop = PlatformUtils.isDesktop();
@@ -64,11 +65,13 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 	preventVideoClickEventPropagation = true,
 	imageDensity = DEFAULT_IMAGE_DENSITY,
 	priortizeImage = false,
+	deferVideoLoad = false,
 }) => {
 	const videoRef = useRef<HTMLVideoElement | null>(null);
 	const [isAutoplayDisabled, setIsAutoplayDisabled] = useState(false);
 	const [isPaused, setIsPaused] = useState(true);
 	const [videoLoaded, setVideoLoaded] = useState(false);
+	const [shouldLoadVideo, setShouldLoadVideo] = useState(!deferVideoLoad);
 	const isOnScreen = useOnScreen({
 		ref: videoRef,
 		options: { threshold: 0.5 },
@@ -80,12 +83,9 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 
 	useEffect(() => {
 		if (videoLoaded) return;
+		if (!shouldLoadVideo) return;
 		if (!videoRef.current) return;
 		const videoElement = videoRef.current;
-		const videoSource = videoElement.children[0] as HTMLSourceElement;
-		// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-		videoSource.src = videoSource.dataset.src;
-		videoElement.load();
 
 		const trackAutoPlay = () => {
 			if (autoPlayTracked && !isAutoplayDisabled) return;
@@ -123,10 +123,28 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 			}
 		};
 
+		const loadVideo = () => {
+			const videoSource = videoElement.children[0] as HTMLSourceElement;
+			if (videoSource.src) return;
+
+			// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
+			videoSource.src = videoSource.dataset.src;
+			videoElement.load();
+		};
+
 		videoElement.addEventListener('loadeddata', startVideoAutoPlay);
-		return () =>
+		loadVideo();
+
+		return () => {
 			videoElement.removeEventListener('loadeddata', startVideoAutoPlay);
-	}, [currentlyPlaying, eventTracking, isAutoplayDisabled, videoLoaded]);
+		};
+	}, [
+		currentlyPlaying,
+		eventTracking,
+		isAutoplayDisabled,
+		shouldLoadVideo,
+		videoLoaded,
+	]);
 
 	useEffect(() => {
 		if (!videoLoaded || !videoRef.current) return;
@@ -183,6 +201,9 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 
 	const { url: fallbackImageUrl, altText: imageAltText } =
 		fallbackImage ?? {};
+	const handleFallbackImageLoad = () => {
+		if (deferVideoLoad) setShouldLoadVideo(true);
+	};
 
 	return (
 		// @ts-expect-error TS(2769): No overload matches this call.
@@ -202,6 +223,7 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 					height={height}
 					alt={imageAltText || ''}
 					onClick={handleVideoClick}
+					onLoad={handleFallbackImageLoad}
 					layout={responsive ? undefined : 'responsive'}
 					priority={priortizeImage}
 					density={imageDensity}

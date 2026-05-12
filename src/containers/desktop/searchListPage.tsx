@@ -3,6 +3,11 @@ import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -19,8 +24,8 @@ import {
 	mapStateToProps,
 	sendAnalyticsSearchEvents,
 } from 'Utils/searchListPage';
-
-import { strings } from 'Constants/strings';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -55,13 +60,21 @@ type Props = {
 	onAddWorldWideProduct?: (...args: any[]) => any;
 	onUrlChange?: (...args: any[]) => any;
 	citiesMap?: any;
+	cities?: any;
 	isFetchingCityBasedResults?: boolean;
 	isFetchingWorldWideResults?: boolean;
 };
 
+type SearchListPageInnerProps = Props & {
+	intl: TIntlAdapter;
+};
+
 type State = any;
 
-class SearchListPageElements extends React.Component<Props, State> {
+class SearchListPageElementsInner extends React.Component<
+	SearchListPageInnerProps,
+	State
+> {
 	state = {
 		resultFound: false,
 	};
@@ -135,8 +148,9 @@ class SearchListPageElements extends React.Component<Props, State> {
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
 			cityCode,
-			citiesMap,
+			cities,
 			showMorePressed,
+			intl,
 			// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
 			helmetFunctions,
 			query,
@@ -144,8 +158,9 @@ class SearchListPageElements extends React.Component<Props, State> {
 			params: { lang = 'en' },
 		} = this.props;
 		const { resultFound } = this.state;
+		const cityMap = cities ?? {};
 
-		const isFetchingCity = cityCode && !citiesMap[cityCode];
+		const isFetchingCity = cityCode && !cityMap[cityCode];
 
 		const isFetching =
 			(!resultFound || isFetchingCity) &&
@@ -163,7 +178,7 @@ class SearchListPageElements extends React.Component<Props, State> {
 				<Conditional if={query}>
 					<SearchedQueryHeading>
 						<LH2>
-							{strings.SEARCH_LIST_PAGE.SHOWING_RESULTS}{' '}
+							{intl.t('SEARCH_LIST_PAGE.SHOWING_RESULTS')}{' '}
 							<span className='bold-text'>{query}</span>{' '}
 						</LH2>
 					</SearchedQueryHeading>
@@ -179,7 +194,7 @@ class SearchListPageElements extends React.Component<Props, State> {
 						showMorePressed={showMorePressed}
 						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 						query={query}
-						citiesMap={citiesMap}
+						citiesMap={cityMap}
 						lang={lang}
 						// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
 						isFetching={isFetchingCityBasedResults}
@@ -196,7 +211,7 @@ class SearchListPageElements extends React.Component<Props, State> {
 						showMorePressed={showMorePressed}
 						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 						query={query}
-						citiesMap={citiesMap}
+						citiesMap={cityMap}
 						lang={lang}
 						// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
 						isFetching={isFetchingWorldWideResults}
@@ -207,8 +222,22 @@ class SearchListPageElements extends React.Component<Props, State> {
 	}
 }
 
+const SearchListPageElements = (props: Props) => {
+	const intl = useIntlAdapter();
+	return <SearchListPageElementsInner {...props} intl={intl} />;
+};
+
 const connectSearchListPage = connect(mapStateToProps, mapDispatchToProps);
 
-const SearchListPage = connectSearchListPage(SearchListPageElements);
+const SearchListPage = withZustandStore(
+	connectSearchListPage(SearchListPageElements),
+	{
+		selector: state => ({
+			currentCityCode: getZCurrentCityCode(state),
+			cities: getZCitiesMap(state),
+			loadCityDetail: state.loadCityDetail,
+		}),
+	},
+);
 
 export default SearchListPage;

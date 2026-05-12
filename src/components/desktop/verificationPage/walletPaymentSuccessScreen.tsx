@@ -6,8 +6,7 @@ import { Box } from '@headout/eevee';
 import { useAnimationLoaderTimer } from 'Hooks/payment/verification/useAnimationLoaderTimer';
 import { usePlayAudio } from 'Hooks/usePlayAudio';
 import { AUDIO_ASSETS } from 'Utils/audio';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { ColorCombination } from './components/animatedCanvasBackground';
 import { AnimatedCanvasBackground } from './components/animatedCanvasBackground';
@@ -29,6 +28,7 @@ const WalletPaymentSuccessScreenComponent = ({
 	amount,
 	tgid = '',
 }: AnimationComponentProps) => {
+	const intl = useIntlAdapter();
 	const containerRef = useRef(null);
 	const [colorCombination, setColorCombination] =
 		useState<ColorCombination>('success');
@@ -60,7 +60,7 @@ const WalletPaymentSuccessScreenComponent = ({
 	return (
 		<>
 			<Head>
-				<title>{strings.CONFIRMATION_PAGE_TITLE}</title>
+				<title>{intl.t('CONFIRMATION_PAGE_TITLE')}</title>
 			</Head>
 			<Box
 				as='div'

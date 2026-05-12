@@ -49,7 +49,12 @@ const PersonaImage = ({
 			)}
 			<Conditional if={displayName}>
 				<RenderOneOf positionalConditions={[useAsLink, !useAsLink]}>
-					<Link href={url!} aria-label={displayName} target='_blank'>
+					<Link
+						href={url!}
+						aria-label={displayName}
+						prefetch={false}
+						target='_blank'
+					>
 						<PersonaTitle onClick={e => e.stopPropagation()}>
 							{displayName}
 						</PersonaTitle>

@@ -7,11 +7,12 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import EmailLoginBox from 'Containers/common/emailLoginBox';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import {
 	MANAGE_BOOKING_VIEW_CREDITS,
 	SIGNED_OUT_USER_IMG_SRC,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -146,6 +147,7 @@ const ContentWrapper = styled.div<{ $isDesktop: boolean }>`
 export const NonLoggedInContent: React.FC<
 	React.PropsWithChildren<INonLoggedInContent>
 > = props => {
+	const intl = useIntlAdapter();
 	const { queryParams, isDesktop } = props;
 	const { emailId = '', source = '' } = queryParams ?? {};
 	const [hideEmailButton, setHideEmailButton] = useState<boolean>(true);
@@ -188,21 +190,22 @@ export const NonLoggedInContent: React.FC<
 				</div>
 				<div className='content-container'>
 					<LH2 className='login-modal-title'>
-						{strings.CREDITS_PAGE_LOGIN_SECTION.ACCESS_CREDITS}
+						{intl.t('CREDITS_PAGE_LOGIN_SECTION.ACCESS_CREDITS')}
 					</LH2>
 					{isManageBookingRedirection ? (
 						<LP className='login-modal-subtitle'>
 							<span>
-								{
-									strings.CREDITS_PAGE_LOGIN_SECTION
-										.CREDITS_SECURE_WITH_EMAIL
-								}
+								{intl.t(
+									'CREDITS_PAGE_LOGIN_SECTION.CREDITS_SECURE_WITH_EMAIL',
+								)}
 							</span>
 							<span className='bold-email'>{emailId}</span>
 						</LP>
 					) : (
 						<LP className='login-modal-subtitle'>
-							{strings.CREDITS_PAGE_LOGIN_SECTION.CREDITS_SECURE}
+							{intl.t(
+								'CREDITS_PAGE_LOGIN_SECTION.CREDITS_SECURE',
+							)}
 						</LP>
 					)}
 					<LoginWrapper

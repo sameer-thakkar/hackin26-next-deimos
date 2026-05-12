@@ -58,10 +58,10 @@ import {
 } from 'Utils/dateUtils';
 import { getOperatingHoursInfo } from 'Utils/productUtils';
 import { getDeviceType, getProduct } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEVICE_TYPE, SKIP_FLEXI_DESCRIPTOR_LIST } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { FlexibleCancellationInfo } from '../flexibleCancellation/flexibleCancellationInfo';
 import { infoPopupStyles } from '../flexibleCancellation/flexibleCancellationInfo/style';
@@ -129,6 +129,7 @@ const LongDescriptors = ({
 	poiInfo,
 	excludedDescriptors,
 }: TLongDescriptorsProps) => {
+	const intl = useIntlAdapter();
 	const {
 		descriptors,
 		cancellationPolicyV2: cancellationPolicy,
@@ -184,13 +185,10 @@ const LongDescriptors = ({
 		setShowFlexibleCancellationInfo(false);
 	};
 
-	const cancellationText =
-		getCancellationDescriptorSubtext(cancellationPolicy);
-
 	const LONG_DESCRIPTORS_MAP: Record<string, TLongDescriptorData> = {
 		FLEXIBLE_CANCELLATION: {
 			icon: <Icon svg={ShieldTickStroke} />,
-			label: strings.FLEXIBLE_CANCELLATION.TITLE,
+			label: intl.t('FLEXIBLE_CANCELLATION.TITLE'),
 			subtext: (
 				<>
 					<span
@@ -201,8 +199,8 @@ const LongDescriptors = ({
 							'descriptor-text',
 						)}
 					>
-						{strings.formatString(
-							strings.FLEXIBLE_CANCELLATION.DESCRIPTOR_SUBTEXT,
+						{intl.formatMessage(
+							'FLEXIBLE_CANCELLATION.DESCRIPTOR_SUBTEXT',
 							insuranceConfig?.cancellationDeadlineMinutes >= 4320
 								? getDurationInDays(
 										insuranceConfig?.cancellationDeadlineMinutes,
@@ -219,26 +217,23 @@ const LongDescriptors = ({
 						})}
 						onClick={handleKnowMoreOpen}
 					>
-						{strings.FLEXIBLE_CANCELLATION.KNOW_MORE}
+						{intl.t('FLEXIBLE_CANCELLATION.KNOW_MORE')}
 					</button>
 				</>
 			),
 		},
 		FREE_CANCELLATION: {
 			icon: <Icon svg={ShieldTickStroke} />,
-			label: strings.PPD_FREE_CANCEL,
-			subtext: strings.formatString(
-				cancellationText,
-				cancellationPolicy?.cancellableUpTo >= 4320
-					? getDurationInDays(cancellationPolicy.cancellableUpTo)
-					: getDurationInHours(cancellationPolicy.cancellableUpTo),
-			),
+			label: intl.t('PPD_FREE_CANCEL'),
+			subtext: cancellationPolicy
+				? getCancellationDescriptorSubtext(cancellationPolicy, intl)
+				: '',
 		},
 		EXTENDED_VALIDITY: {
 			icon: <Icon svg={CalendarPlusStroke} />,
-			label: strings.PPD_VALIDITY,
-			subtext: strings.formatString(
-				strings.PPD_EXTENDED_VALIDITY,
+			label: intl.t('PPD_VALIDITY'),
+			subtext: intl.formatMessage(
+				'PPD_EXTENDED_VALIDITY',
 				ticketValidityUntilDate
 					? dayjs(ticketValidityUntilDate).format('D MMM, YYYY')
 					: dayjs()
@@ -249,51 +244,52 @@ const LongDescriptors = ({
 		},
 		FLEXIBLE_DURATION: {
 			icon: <Icon svg={ClockStroke} />,
-			label: strings.PPD_FLEXIBLE_DURATION,
-			subtext: strings.PPD_FLEXIBLE_DURATION_SUBTEXT,
+			label: intl.t('PPD_FLEXIBLE_DURATION'),
+			subtext: intl.t('PPD_FLEXIBLE_DURATION_SUBTEXT'),
 		},
 		DURATION: {
 			icon: <Icon svg={ClockStroke} />,
-			label: strings.DURATION,
+			label: intl.t('DURATION'),
 			boldSubtext: true,
 			subtext:
 				maxDuration && minDuration && maxDuration !== minDuration
 					? `${formatDurationToHoursMinutes(
 							minDuration,
-					  )} - ${formatDurationToHoursMinutes(maxDuration)}`
+							intl,
+					  )} - ${formatDurationToHoursMinutes(maxDuration, intl)}`
 					: maxDuration
-					? formatDurationToHoursMinutes(maxDuration)
+					? formatDurationToHoursMinutes(maxDuration, intl)
 					: minDuration
-					? formatDurationToHoursMinutes(minDuration)
+					? formatDurationToHoursMinutes(minDuration, intl)
 					: '',
 		},
 		OPERATING_HOURS: {
 			icon: <Icon svg={CalendarCrossStroke} />,
-			label: strings.CLOSED,
-			actionLabel: strings.PPD_VIEW_TIMINGS,
+			label: intl.t('CLOSED'),
+			actionLabel: intl.t('PPD_VIEW_TIMINGS'),
 			action: showOperatingHours,
 		},
 		AUDIO_GUIDE: {
 			icon: <Icon svg={AudioStroke} />,
-			label: strings.PPD_AUDIO_GUIDE,
-			subtext: strings.PPD_AUDIO_GUIDE_SUBTEXT,
+			label: intl.t('PPD_AUDIO_GUIDE'),
+			subtext: intl.t('PPD_AUDIO_GUIDE_SUBTEXT'),
 		},
 		MEALS_INCLUDED: {
 			icon: <Icon svg={Meal2Stroke} />,
-			label: strings.PPD_MEALS_INCLUDED,
-			subtext: strings.PPD_MEALS_INCLUDED_SUBTEXT,
+			label: intl.t('PPD_MEALS_INCLUDED'),
+			subtext: intl.t('PPD_MEALS_INCLUDED_SUBTEXT'),
 		},
 		TRANSFERS: {
 			icon: <Icon svg={CarStroke} />,
-			label: strings.PPD_RETURN_TRANSFERS,
+			label: intl.t('PPD_RETURN_TRANSFERS'),
 		},
 		HOTEL_PICKUP: {
 			icon: <Icon svg={HotelPickupsStroke} />,
-			label: strings.PPD_HOTEL_PICKUP,
+			label: intl.t('PPD_HOTEL_PICKUP'),
 		},
 		GUIDED_TOUR: {
 			icon: <Icon svg={GuidedTourStroke} />,
-			label: strings.PPD_GUIDED_TOUR,
+			label: intl.t('PPD_GUIDED_TOUR'),
 		},
 		BOOK_NOW_PAY_LATER: {
 			icon: <Icon svg={BookNowPayLaterStroke} />,
@@ -303,31 +299,32 @@ const LongDescriptors = ({
 						descriptor.code ===
 						ProductDescriptor.BOOK_NOW_PAY_LATER,
 				)?.displayName ||
-				strings.RESERVE_NOW_PAY_LATER?.BOOK_NOW_PAY_LATER,
+				intl.t('RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER'),
 			subtext:
 				descriptors.find(
 					(descriptor: TProductDescriptor) =>
 						descriptor.code ===
 						ProductDescriptor.BOOK_NOW_PAY_LATER,
 				)?.description ||
-				strings.RESERVE_NOW_PAY_LATER
-					.BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT,
+				intl.t(
+					'RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT',
+				),
 		},
 		DEX_AUDIO_GUIDE: {
 			icon: <Icon svg={DexAudio} />,
-			label: strings.DEX_AUDIOGUIDE.DESCRIPTOR.TITLE,
-			subtext: strings.DEX_AUDIOGUIDE.DESCRIPTOR.DESCRIPTION,
+			label: intl.t('DEX_AUDIOGUIDE.DESCRIPTOR.TITLE'),
+			subtext: intl.t('DEX_AUDIOGUIDE.DESCRIPTOR.DESCRIPTION'),
 		},
 	};
 
-	const holidaysByPoi = poiInfo.reduce((acc, poiData) => {
+	const holidaysByPoi = poiInfo?.reduce((acc, poiData) => {
 		if (poiData.holidays) {
 			acc[poiData.name] = poiData.holidays;
 		}
 		return acc;
 	}, {} as Record<string, string[]>);
 
-	const freeEntryDaysByPoi = poiInfo.reduce((acc, poiData) => {
+	const freeEntryDaysByPoi = poiInfo?.reduce((acc, poiData) => {
 		if (poiData.freeEntryDays) {
 			acc[poiData.name] = poiData.freeEntryDays;
 		}
@@ -343,12 +340,13 @@ const LongDescriptors = ({
 			!!product.operatingScheduleInfo;
 
 		if (hasOperatingHours) {
-			const operatingHoursInfo: OperatingHoursInfo[] = poiInfo.map(
+			const operatingHoursInfo: OperatingHoursInfo[] = poiInfo?.map(
 				({ name, operatingSchedules }: TPoiData) =>
 					getOperatingHoursInfo(
 						name,
 						operatingSchedules,
 						experienceTimezone,
+						intl,
 					),
 			);
 
@@ -416,6 +414,7 @@ const LongDescriptors = ({
 			const operatingHourDescriptorData = getOperatingHoursDescriptorData(
 				product.operatingScheduleInfo,
 				lang,
+				intl,
 			);
 
 			LONG_DESCRIPTORS_MAP.OPERATING_HOURS = {
@@ -453,10 +452,11 @@ const LongDescriptors = ({
 
 	const experienceDescriptors = getDescriptorsData();
 	const ohModalTitle = useMemo(() => {
+		const operatingHoursLabel = intl.t('OPERATING_HOURS');
 		return operatingHoursTableInfo?.isCombo
-			? strings.OPERATING_HOURS
-			: `${poiInfo?.[0]?.name}: ${strings.OPERATING_HOURS}`;
-	}, [operatingHoursTableInfo, poiInfo]);
+			? operatingHoursLabel
+			: `${poiInfo?.[0]?.name}: ${operatingHoursLabel}`;
+	}, [intl, operatingHoursTableInfo, poiInfo]);
 
 	return (
 		<LongDescriptorsWrapper>

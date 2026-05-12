@@ -1,7 +1,6 @@
 'use client';
 
 import { createContext, type ReactNode, useContext, useRef } from 'react';
-import { useRouter } from 'next/router';
 import { shallow } from 'zustand/shallow';
 import { useStoreWithEqualityFn as useZustandStore } from 'zustand/traditional';
 
@@ -16,21 +15,19 @@ const ZustandStoreContext = createContext<TZustandStoreContext | undefined>(
 
 type TZustandProviderProps = {
 	children: ReactNode;
-	initState?: TStoreState;
+	initState?: Partial<TStoreState>;
 };
 
 export const ZustandProvider = ({
 	children,
 	initState,
 }: TZustandProviderProps) => {
-	const router = useRouter();
 	const storeRef = useRef<TZustandStoreContext | null>(null);
-	const routeRef = useRef<string>('');
+	const seedRef = useRef<Partial<TStoreState> | undefined>(undefined);
 
-	const currentRoute = router.asPath;
-	if (storeRef.current === null || routeRef.current !== currentRoute) {
+	if (storeRef.current === null || seedRef.current !== initState) {
 		storeRef.current = createZStore(initState);
-		routeRef.current = currentRoute;
+		seedRef.current = initState;
 	}
 
 	return (
@@ -58,14 +55,13 @@ export const useZStore = <T,>(
 	);
 };
 
-// Hook to get the store instance (non-reactive)
-const useZStoreInstance = (): TZustandStoreContext => {
+// Hook to access the store API (getState/setState/subscribe) without subscribing.
+// Use when you need imperative reads or writes that should NOT cause re-renders.
+export const useZStoreApi = (): TZustandStoreContext => {
 	const zustandStoreContext = useContext(ZustandStoreContext);
 
 	if (!zustandStoreContext) {
-		throw new Error(
-			`useZStoreInstance must be used within ZustandProvider`,
-		);
+		throw new Error(`useZStoreApi must be used within ZustandProvider`);
 	}
 
 	return zustandStoreContext;

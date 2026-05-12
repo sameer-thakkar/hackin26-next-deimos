@@ -1,6 +1,8 @@
-import { connect } from 'react-redux';
+import { useMemo } from 'react';
+import { useSelector } from 'react-redux';
 import Link from 'next/link';
-import { withRouter } from 'next/router';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -23,13 +25,30 @@ import {
 	getCollectionCardById,
 	getCollectionCardByIdV2,
 	getCurrenciesMap,
-	getCurrentCityCode,
+	getCurrentLanguageCode,
 } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
-const CollectionCard = ({
+type TCollectionCardViewProps = {
+	collectionCardInfo: any;
+	lang: string;
+	id: any;
+	currentCityCode: any;
+	currenciesMap: any;
+	collectionNamePrefix?: any;
+	showPrice?: boolean;
+	isSearch?: boolean;
+	onCardClick?: () => void;
+	appendCityCode?: boolean;
+	index?: number;
+	parentIdentifier?: string;
+	useV2CollectionFormat?: boolean;
+};
+
+const CollectionCardView = ({
 	collectionCardInfo,
 	lang,
 	id,
@@ -37,19 +56,21 @@ const CollectionCard = ({
 	currenciesMap,
 	collectionNamePrefix,
 	showPrice = true,
-	isSearch,
+	isSearch = false,
 	onCardClick,
 	appendCityCode = true,
 	index,
 	parentIdentifier,
 	useV2CollectionFormat = false,
-}: any) => {
+}: TCollectionCardViewProps) => {
+	const intl = useIntlAdapter();
 	const { collectionUrlAsPath, subHeading, imageURL } = (
 		useV2CollectionFormat
 			? getCollectionCardDetailsV2
 			: getCollectionCardDetails
 	)({
 		collectionDetails: collectionCardInfo,
+		intl,
 		lang,
 		currentCityCode,
 		appendCityCode,
@@ -107,6 +128,7 @@ const CollectionCard = ({
 				</Conditional>
 				<CollectionName>
 					<Link
+						prefetch={false}
 						href={collectionUrlAsPath}
 						aria-label={displayName}
 						target='_blank'
@@ -127,41 +149,86 @@ const CollectionCard = ({
 	);
 };
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const {
-		id,
-		router: {
-			query: { lang = 'en' },
-		},
-		useV2CollectionFormat = false,
-	} = ownProps;
-	return {
-		collectionCardInfo: useV2CollectionFormat
+type TCollectionCardDataProps = Omit<
+	TCollectionCardViewProps,
+	'collectionCardInfo' | 'lang' | 'currentCityCode' | 'currenciesMap'
+> & {
+	id: any;
+	lang?: string;
+	useV2CollectionFormat?: boolean;
+};
+
+const CollectionCard = ({
+	lang: pageLang,
+	id,
+	useV2CollectionFormat = false,
+	...rest
+}: TCollectionCardDataProps) => {
+	const currentCityCode = useZStore(getCurrentCityCode);
+	const currenciesMap = useSelector(getCurrenciesMap);
+	const storeLang = useSelector(getCurrentLanguageCode);
+	const lang = useMemo(
+		() =>
+			String(
+				(typeof pageLang === 'string' && pageLang.length > 0
+					? pageLang
+					: storeLang) || 'en',
+			).toLowerCase(),
+		[pageLang, storeLang],
+	);
+	const collectionCardInfo = useSelector((state: any) =>
+		useV2CollectionFormat
 			? getCollectionCardByIdV2(state, id)
 			: getCollectionCardById(state, id),
-		currentCityCode: getCurrentCityCode(state),
-		currenciesMap: getCurrenciesMap(state),
-		lang,
-	};
+	);
+
+	return (
+		<CollectionCardView
+			{...rest}
+			id={id}
+			useV2CollectionFormat={useV2CollectionFormat}
+			collectionCardInfo={collectionCardInfo}
+			currentCityCode={currentCityCode}
+			currenciesMap={currenciesMap}
+			lang={lang}
+		/>
+	);
 };
 
-const mapSearchStateToProps = (state: any, ownProps: any) => {
-	const {
-		router: {
-			query: { lang = 'en' },
-		},
-	} = ownProps;
+export default CollectionCard;
 
-	return {
-		currentCityCode: getCurrentCityCode(state),
-		currenciesMap: getCurrenciesMap(state),
-		lang,
-	};
+type TSearchCollectionCardProps = Omit<
+	TCollectionCardViewProps,
+	'lang' | 'currentCityCode' | 'currenciesMap'
+> & {
+	lang?: string;
 };
 
-export default withRouter(connect(mapStateToProps)(CollectionCard));
+const SearchCollectionCard = ({
+	lang: pageLang,
+	...rest
+}: TSearchCollectionCardProps) => {
+	const currentCityCode = useZStore(getCurrentCityCode);
+	const currenciesMap = useSelector(getCurrenciesMap);
+	const storeLang = useSelector(getCurrentLanguageCode);
+	const lang = useMemo(
+		() =>
+			String(
+				(typeof pageLang === 'string' && pageLang.length > 0
+					? pageLang
+					: storeLang) || 'en',
+			).toLowerCase(),
+		[pageLang, storeLang],
+	);
 
-const SearchCollectionCard = withRouter(
-	connect(mapSearchStateToProps)(CollectionCard),
-);
+	return (
+		<CollectionCardView
+			{...rest}
+			currentCityCode={currentCityCode}
+			currenciesMap={currenciesMap}
+			lang={lang}
+		/>
+	);
+};
+
 export { SearchCollectionCard };

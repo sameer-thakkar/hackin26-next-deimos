@@ -1,9 +1,18 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import {
+	getAppCommonPageProps,
+	getCommonProps,
+	initServerContext,
+	loadCommonData,
+} from 'Lib/commonServerContext';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+} from 'Zustand/slices/cities/utils';
 import type { TCitySection } from 'Zustand/slices/citySections/types';
-
-import { renderError } from 'Server/errors';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import withPageError from 'HOC/withPageError';
 
@@ -22,6 +31,7 @@ import {
 	getTitle,
 } from 'Utils/citiesFeedPage';
 import { processSectionDataLoading } from 'Utils/cityPageUtils';
+import { validateCitySlug } from 'Utils/cityUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import { getSanitizedCityName } from 'Utils/gen';
@@ -29,29 +39,22 @@ import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { redirectTo } from 'Utils/redirectUtils';
 import {
-	getCitiesMap,
-	getCurrentCity,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 	getDeviceType,
 	getHost,
 } from 'Utils/stateUtils';
-import {
-	getApiString,
-	getCurrentUrl,
-	getLocationObjectFromRouter,
-	normalizeUrl,
-} from 'Utils/urlUtils';
+import { getApiString, getCurrentUrl } from 'Utils/urlUtils';
+import { getZState } from 'Utils/zustandUtils';
 
+import { wrapper } from 'Store/configureStore';
 import { fetchCityBanners } from 'Thunks/banner';
 import { fetchBlogPosts } from 'Thunks/blogs';
 import {
 	fetchCategoriesByCityCode,
 	fetchCategoryFeed,
 } from 'Thunks/categories';
-import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
 import { fetchPersonasByCity } from 'Thunks/persona';
 import {
@@ -59,7 +62,6 @@ import {
 	fetchProductList,
 } from 'Thunks/productList';
 import { fetchReviewsByCity } from 'Thunks/review';
-import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
@@ -74,7 +76,6 @@ import {
 	SORT_MODE_KEY,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const CitiesFeedPageDesktop = dynamic(
 	() => import('Containers/desktop/citiesFeedPage'),
@@ -89,10 +90,8 @@ const CityPageMobile = dynamic(() => import('Containers/mobile/cityPage'), {
 const CityPage = (props: any) => {
 	const { payloadLongFormUID } = props;
 	const { serverPayloadLongFormContent, ...pagePropsWithoutLFC } = props;
-	const { currentCity, lang } = useSelector(state => ({
-		currentCity: getCurrentCity(state),
-		lang: getCurrentLanguageCode(state),
-	}));
+	const currentCity = useZStore(getZCurrentCity);
+	const lang = useSelector(getCurrentLanguageCode);
 
 	const payloadLongFormContent = useCSRLongform(
 		payloadLongFormUID,
@@ -132,66 +131,51 @@ const CityPage = (props: any) => {
 	);
 };
 
-CityPage.getInitialProps = async (ctx: any) => {
-	const { store } = ctx;
-	const deviceType = getDeviceType(store.getState());
-	if (deviceType === DEVICE_TYPE.DESKTOP) {
-		return loadForDesktop(ctx);
-	}
-	return loadForMobile(ctx);
-};
-
-const loadForDesktop = async (ctx: any) => {
-	const {
-		store,
-		query,
-		req,
-		res,
-		asPath,
-		pathname,
-		localizedStrings,
-		isBot,
-	} = ctx;
-	/* PrePush Server Functions */
-	const citiesMap = getCitiesMap(store.getState());
+const loadForDesktop = async ({
+	store,
+	zStore,
+	query,
+	req,
+	res,
+	asPath,
+	pathname,
+	isBot,
+	lang,
+}: any) => {
 	const cityCode = getApiString(query.city);
-	const isServer = !!req;
+	let zustandState = getZState(zStore);
+	const hydratedCitiesMap = getZCitiesMap(zustandState);
 
-	if (!citiesMap?.[cityCode]) {
-		return renderError(res, 404);
+	if (!hydratedCitiesMap?.[cityCode]) {
+		return { notFound: true as const };
 	}
 
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { city, lang, bypassCache = '' } = query;
-	const currentUrlPath = asPath.split('?')[0];
-	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const apiLang = getApiString(lang);
-	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
-	const { noIndex } = citiesMap?.[cityCode] || {};
+	const { city } = query;
+	const currentUrl = getCurrentUrl(req);
+	const { noIndex } = hydratedCitiesMap?.[cityCode] || {};
 	const deviceType = getDeviceType(store.getState());
 	const host = getHost(store.getState());
 
-	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
-		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
-
-		if (normalizedCurrentPath !== normalizedCorrectUrl) {
-			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
-		}
-	}
-
-	/* PreRender Server Functions */
-	if (localizedStrings) {
-		strings.setContent({
-			default: localizedStrings,
-		});
-	}
+	const slugRedirect = validateCitySlug({
+		cityCode,
+		citiesMap: hydratedCitiesMap,
+		asPath,
+		lang,
+	});
+	if (slugRedirect) return slugRedirect;
 
 	const currentCityCode = getSanitizedCityName(city);
-	store.dispatch(changePage(PAGE_TYPE.CITY));
-	store.dispatch(changeCity({ cityCode: currentCityCode, context: ctx }));
-
+	const { changeCity, loadNearByCitiesByCity } = zustandState ?? {};
 	const pagePromisesList = [
+		Promise.resolve(
+			changeCity?.({
+				cityCode: currentCityCode,
+				context: { query, req, res, asPath, pathname },
+				language: lang,
+				loadDetail: false,
+			}),
+		),
+		store.dispatch(changePage(PAGE_TYPE.CITY)),
 		store.dispatch(
 			fetchCategoryFeed({
 				cityCode: currentCityCode,
@@ -208,9 +192,10 @@ const loadForDesktop = async (ctx: any) => {
 		store.dispatch(
 			fetchCategoriesByCityCode({ cityCode: currentCityCode, lang }),
 		),
-		store.dispatch(
-			fetchNearByCities({
+		Promise.resolve(
+			loadNearByCitiesByCity?.({
 				cityCode: currentCityCode,
+				language: lang,
 			}),
 		),
 		store.dispatch(
@@ -241,7 +226,7 @@ const loadForDesktop = async (ctx: any) => {
 	];
 
 	const payloadLongFormUID = `city-${cityCode}`;
-	if (isServer && isBot) {
+	if (isBot) {
 		pagePromisesList.push(
 			getPayloadLongFormContent({
 				uid: payloadLongFormUID,
@@ -280,101 +265,110 @@ const loadForDesktop = async (ctx: any) => {
 	});
 
 	return {
-		params: query,
-		cityCode,
-		serverPayloadLongFormContent,
-		payloadLongFormUID,
-		helmetFunctions: {
-			title: getTitle({ store, lang, host }),
-			canonicalUrl: getCanonicalUrl({ store, lang }),
-			metaDescription: getMetaDescription({ store, lang, host }),
-			openGraphImageParamters: getOGImageParams({
-				store,
-				lang,
-				url: currentUrl,
-				host,
-			}),
-			metaTags: getMetaTags({ store }),
-			currentUrl,
-			isNoIndex: noIndex,
-			scripts: [
-				...(faqBlocks?.length
-					? [getFaqSlicesScriptMeta(faqBlocks)]
-					: []),
-			],
+		props: {
+			params: query,
+			cityCode,
+			serverPayloadLongFormContent,
+			payloadLongFormUID,
+			helmetFunctions: {
+				title: getTitle({ zStore, lang, host }),
+				canonicalUrl: getCanonicalUrl({ zStore, lang }),
+				metaDescription: getMetaDescription({ zStore, lang, host }),
+				openGraphImageParamters: getOGImageParams({
+					zStore,
+					lang,
+					url: currentUrl,
+					host,
+				}),
+				metaTags: getMetaTags({ zStore }),
+				currentUrl,
+				isNoIndex: noIndex,
+				scripts: [
+					...(faqBlocks?.length
+						? [getFaqSlicesScriptMeta(faqBlocks)]
+						: []),
+				],
+			},
 		},
 	};
 };
 
-const loadForMobile = async (ctx: any) => {
-	const {
-		store,
-		query,
-		req,
-		res,
-		asPath,
-		pathname,
-		localizedStrings,
-		isBot,
-		zStore,
-	} = ctx;
-	/* PrePush Server Functions */
-	const citiesMap = getCitiesMap(store.getState());
+const loadForMobile = async ({
+	store,
+	query,
+	req,
+	res,
+	asPath,
+	pathname,
+	isBot,
+	zStore,
+	lang,
+}: any) => {
 	const cityCode = getApiString(query.city);
-	const isServer = !!req;
 	const currency = getCurrentCurrency(store.getState());
 	const currencyParam = getApiCurrencyParameter(store.getState(), currency);
+	let zustandState = getZState(zStore);
+	const hydratedCitiesMap = getZCitiesMap(zustandState);
 
-	if (!citiesMap?.[cityCode]) {
-		return renderError(res, 404);
+	if (!hydratedCitiesMap?.[cityCode]) {
+		return { notFound: true as const };
 	}
 
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { city, lang, bypassCache = '' } = query;
-	const currentUrlPath = asPath.split('?')[0];
-	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const apiLang = getApiString(lang);
-	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
-	const { noIndex } = citiesMap?.[cityCode] || {};
+	const { city } = query;
+	const currentUrl = getCurrentUrl(req);
+	const { noIndex } = hydratedCitiesMap?.[cityCode] || {};
 
-	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
-		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
-
-		if (normalizedCurrentPath !== normalizedCorrectUrl) {
-			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
-		}
-	}
-
-	/* PreRender Server Functions */
-	if (localizedStrings) {
-		strings.setContent({
-			default: localizedStrings,
-		});
-	}
+	const slugRedirect = validateCitySlug({
+		cityCode,
+		citiesMap: hydratedCitiesMap,
+		asPath,
+		lang,
+	});
+	if (slugRedirect) return slugRedirect;
 
 	const currentCityCode = getSanitizedCityName(city);
-
-	store.dispatch(changePage(PAGE_TYPE.CITY));
-	store.dispatch(changeCity({ cityCode: currentCityCode, context: ctx }));
+	const { changeCity, loadCitySections } = zustandState ?? {};
 
 	// === LOAD CITY SECTIONS ===
 	try {
-		await zStore
-			.getState()
-			.loadCitySections(
-				currentCityCode,
+		await Promise.all([
+			store.dispatch(changePage(PAGE_TYPE.CITY)),
+			Promise.resolve(
+				changeCity?.({
+					cityCode: currentCityCode,
+					context: { query, req, res, asPath, pathname },
+					language: lang,
+					loadDetail: false,
+				}),
+			),
+			Promise.resolve(
+				loadCitySections?.(
+					currentCityCode,
+					lang,
+					'MOBILE_WEB',
+					currencyParam,
+				),
+			),
+		]);
+	} catch (e: any) {
+		sendCoralogixLog({
+			title: '[CityPage] loadForMobile city sections fetch failed',
+			severity: LOG_LEVELS.ERROR as any,
+			methodName: 'loadForMobile',
+			metaData: {
+				cityCode: currentCityCode,
 				lang,
-				'MOBILE_WEB',
-				currencyParam,
-			);
-	} catch (e) {
-		return renderError(res, 500);
+				error: e?.message || e,
+			},
+			category: LOG_CATEGORIES.API_ERROR,
+		});
+		throw e;
 	}
 
-	const sections = zStore.getState().citySections[currentCityCode] || [];
+	zustandState = getZState(zStore);
+	const sections = zustandState?.citySections[currentCityCode] || [];
 	if (!sections?.length) {
-		return renderError(res, 404);
+		return { notFound: true as const };
 	}
 
 	// === PROCESS SECTIONS DATA LOADING ===
@@ -411,21 +405,21 @@ const loadForMobile = async (ctx: any) => {
 	// === LOAD PAYLOAD LONGFORM CONTENT ===
 	let serverPayloadLongFormContent: any = {};
 	const payloadLongFormUID = `city-${cityCode}`;
-	if (isServer && isBot) {
+	if (isBot) {
 		pagePromisesList.push(
 			getPayloadLongFormContent({
 				uid: payloadLongFormUID,
 				draft: false,
 				lang,
 			})
-				.then(res => {
-					serverPayloadLongFormContent = res;
+				.then(result => {
+					serverPayloadLongFormContent = result;
 				})
 				.catch(e => {
 					sendCoralogixLog({
 						title: `[City Page] Error fetching Payload Slices`,
 						severity: LOG_LEVELS.ERROR as any,
-						methodName: 'CityPage.getInitialProps',
+						methodName: 'CityPage.getServerSideProps',
 						metaData: e,
 						category: LOG_CATEGORIES.API_ERROR,
 					});
@@ -447,29 +441,120 @@ const loadForMobile = async (ctx: any) => {
 
 	// === RETURN PAGE PROPS ===
 	return {
-		params: query,
-		cityCode,
-		serverPayloadLongFormContent,
-		payloadLongFormUID,
-		helmetFunctions: {
-			title: getTitle({ store, lang }),
-			canonicalUrl: getCanonicalUrl({ store, lang }),
-			metaDescription: getMetaDescription({ store, lang }),
-			openGraphImageParamters: getOGImageParams({
-				store,
-				lang,
-				url: currentUrl,
-			}),
-			metaTags: getMetaTags({ store }),
-			currentUrl,
-			isNoIndex: noIndex,
-			scripts: [
-				...(faqBlocks?.length
-					? [getFaqSlicesScriptMeta(faqBlocks)]
-					: []),
-			],
+		props: {
+			params: query,
+			cityCode,
+			serverPayloadLongFormContent,
+			payloadLongFormUID,
+			helmetFunctions: {
+				title: getTitle({ zStore, lang }),
+				canonicalUrl: getCanonicalUrl({ zStore, lang }),
+				metaDescription: getMetaDescription({ zStore, lang }),
+				openGraphImageParamters: getOGImageParams({
+					zStore,
+					lang,
+					url: currentUrl,
+				}),
+				metaTags: getMetaTags({ zStore }),
+				currentUrl,
+				isNoIndex: noIndex,
+				scripts: [
+					...(faqBlocks?.length
+						? [getFaqSlicesScriptMeta(faqBlocks)]
+						: []),
+				],
+			},
 		},
 	};
 };
+
+export const getServerSideProps = wrapper.getServerSideProps(
+	store => async (ctx: any) => {
+		const context = initServerContext(ctx, store);
+		const commonDataPromise = loadCommonData(context, store, {
+			skipCookieCityHydration: true,
+		});
+		const { query, req, res } = ctx;
+		const asPath = context.asPath;
+		const pathname = context.pathname;
+		const contextZStore = context.zStore;
+		const cityCodeFromPath = getApiString(query.city);
+		// context.lang resolves query.lang → cookieLang → 'en', so downstream
+		// dispatches never receive an undefined language.
+		const lang = context.lang;
+
+		// City detail is independent of common bootstrap; start it early to reduce
+		// wall-clock before the desktop/mobile loader's first city-map check.
+		const preloadedCityDetailPromise = cityCodeFromPath
+			? Promise.resolve(
+					contextZStore.getState().loadCityDetail?.({
+						cityCode: cityCodeFromPath,
+						language: lang,
+					}),
+			  )
+			: Promise.resolve();
+
+		await Promise.all([commonDataPromise, preloadedCityDetailPromise]);
+		const common = getCommonProps(context);
+		const zStore = common.zStore;
+		const isBot = common.isBot;
+
+		const deviceType = common.deviceType;
+		let result;
+		try {
+			if (deviceType === DEVICE_TYPE.DESKTOP) {
+				result = await loadForDesktop({
+					store,
+					zStore,
+					query,
+					req,
+					res,
+					asPath,
+					pathname,
+					isBot,
+					lang,
+				});
+			} else {
+				result = await loadForMobile({
+					store,
+					zStore,
+					query,
+					req,
+					res,
+					asPath,
+					pathname,
+					isBot,
+					lang,
+				});
+			}
+		} catch (error: any) {
+			sendCoralogixLog({
+				title: '[CityPage] loadForDesktop/loadForMobile failed',
+				severity: LOG_LEVELS.ERROR as any,
+				methodName: 'getServerSideProps',
+				metaData: {
+					city: query.city,
+					deviceType,
+					error: error?.message || error,
+					status: error?.status || error?.statusCode || 500,
+				},
+				category: LOG_CATEGORIES.API_ERROR,
+			});
+			ctx.res.statusCode = error?.status || error?.statusCode || 500;
+			return {
+				props: {
+					...getAppCommonPageProps(common),
+					statusCode: ctx.res.statusCode,
+				},
+			};
+		}
+		if (result && 'props' in result) {
+			return {
+				props: { ...result.props, ...getAppCommonPageProps(common) },
+			};
+		}
+		return result;
+	},
+);
 
 export default withPageError(CityPage);

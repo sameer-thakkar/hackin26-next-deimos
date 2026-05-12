@@ -46,29 +46,28 @@ class PlatformUtils {
 		);
 
 	static cdnDetectDevice(req: any) {
-		if (
-			req &&
-			req.headers &&
-			req.headers['cloudfront-is-mobile-viewer'] === 'true'
-		) {
+		const headers = req?.headers;
+
+		if (headers && headers['cloudfront-is-mobile-viewer'] === 'true') {
 			PlatformUtils.ua =
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1';
 			return DEVICE_TYPE.MOBILE;
 		}
 
-		if (
-			req &&
-			req.headers &&
-			req.headers['cloudfront-is-desktop-viewer'] === 'true'
-		) {
+		if (headers && headers['cloudfront-is-desktop-viewer'] === 'true') {
 			PlatformUtils.ua =
 				'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36';
 			return DEVICE_TYPE.DESKTOP;
 		}
 
-		return PlatformUtils.detectDevice(
-			req ? req.headers['user-agent'] : navigator.userAgent,
-		);
+		if (req) {
+			const userAgent = headers?.['user-agent'];
+			return userAgent
+				? PlatformUtils.detectDevice(userAgent)
+				: DEVICE_TYPE.DESKTOP;
+		}
+
+		return PlatformUtils.detectDevice();
 	}
 
 	static detectDevice(userAgent?: string) {

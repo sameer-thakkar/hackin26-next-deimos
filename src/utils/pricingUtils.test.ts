@@ -1,4 +1,8 @@
-import { strings } from 'Constants/strings';
+import { createIntlAdapter } from 'I18n/createIntlAdapter';
+import type { TIntlMessages } from 'I18n/types';
+import type { TIntlAdapter } from 'I18n/types';
+
+import enMessages from '../i18n/messages/en.json';
 
 import {
 	getRemainingAvailabilityForPersonType,
@@ -6,6 +10,10 @@ import {
 	getSharedRemainingAvailability,
 	getSharedRemainingAvailabilityText,
 } from './pricingUtils';
+
+const enIntl = createIntlAdapter(
+	enMessages as unknown as TIntlMessages,
+) as TIntlAdapter<string, string>;
 
 describe('test > pricingUtils', () => {
 	it('utility > getSharedRemainingAvailability', () => {
@@ -26,21 +34,35 @@ describe('test > pricingUtils', () => {
 				paxTypes: ['ADULT', 'CHILD'],
 			},
 		];
-		let remainingText = getSharedRemainingAvailabilityText(paxAvailability);
-		expect(remainingText).toEqual(strings.CVRB.SELL_OUT_SOON);
+		let remainingText = getSharedRemainingAvailabilityText(
+			paxAvailability,
+			enIntl,
+		);
+		expect(remainingText).toEqual(
+			enIntl.getMessage<string>('CVRB.SELL_OUT_SOON'),
+		);
 
 		paxAvailability[0].remaining = 1;
-		remainingText = getSharedRemainingAvailabilityText(paxAvailability);
-		expect(remainingText).toEqual(strings.VPVI_TICKET_LEFT);
+		remainingText = getSharedRemainingAvailabilityText(
+			paxAvailability,
+			enIntl,
+		);
+		expect(remainingText).toEqual(enIntl.t('VPVI_TICKET_LEFT'));
 
 		paxAvailability[0].remaining = 12;
-		remainingText = getSharedRemainingAvailabilityText(paxAvailability);
+		remainingText = getSharedRemainingAvailabilityText(
+			paxAvailability,
+			enIntl,
+		);
 		expect(remainingText).toEqual(
-			strings.formatString(strings.VPVI_TICKETS_LEFT, 12),
+			enIntl.formatMessage('VPVI_TICKETS_LEFT', 12),
 		);
 
 		paxAvailability[0].availability = 'UNLIMITED';
-		remainingText = getSharedRemainingAvailabilityText(paxAvailability);
+		remainingText = getSharedRemainingAvailabilityText(
+			paxAvailability,
+			enIntl,
+		);
 		expect(remainingText).toEqual(null);
 	});
 	it('utility > getRemainingAvailabilityForPersonType', () => {
@@ -93,23 +115,28 @@ describe('test > pricingUtils', () => {
 		let remainingText = getRemainingForPersonTypeText({
 			paxAvailability,
 			personType: 'ADULT',
+			intl: enIntl,
 		});
-		expect(remainingText).toEqual(strings.CVRB.SELL_OUT_SOON);
+		expect(remainingText).toEqual(
+			enIntl.getMessage<string>('CVRB.SELL_OUT_SOON'),
+		);
 
 		paxAvailability[0].remaining = 1;
 		remainingText = getRemainingForPersonTypeText({
 			paxAvailability,
 			personType: 'ADULT',
+			intl: enIntl,
 		});
-		expect(remainingText).toEqual(strings.VPVI_TICKET_LEFT);
+		expect(remainingText).toEqual(enIntl.t('VPVI_TICKET_LEFT'));
 
 		paxAvailability[0].remaining = 12;
 		remainingText = getRemainingForPersonTypeText({
 			paxAvailability,
 			personType: 'ADULT',
+			intl: enIntl,
 		});
 		expect(remainingText).toEqual(
-			strings.formatString(strings.VPVI_TICKETS_LEFT, 12),
+			enIntl.formatMessage('VPVI_TICKETS_LEFT', 12),
 		);
 	});
 });

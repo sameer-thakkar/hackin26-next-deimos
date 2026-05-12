@@ -1,6 +1,7 @@
 import type { TStateCreator } from 'Zustand/type';
 
 import { citiesStoreActions } from './actions';
+import { citiesStoreLoaders } from './loaders';
 import { citiesStoreState } from './state';
 import type { TCitiesSlice } from './types';
 
@@ -11,4 +12,5 @@ import type { TCitiesSlice } from './types';
 export const citiesSlice: TStateCreator<TCitiesSlice> = (set, get, store) => ({
 	...citiesStoreState(set, get, store),
 	...citiesStoreActions(set, get, store),
+	...citiesStoreLoaders(set, get, store),
 });

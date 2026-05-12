@@ -6,9 +6,7 @@ export const fetchCityBlogs = async (
 	lang: string,
 	platform: 'MOBILE_WEB' | 'DESKTOP_WEB',
 ) => {
-	const urlBase = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v3/cities/${cityCode}/blogs/`;
+	const urlBase = `${getApiCDNBaseUrlV2()}/api/v3/cities/${cityCode}/blogs/`;
 
 	const url = addQueryParamsToUrl(urlBase, {
 		language: lang,

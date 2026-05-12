@@ -1,12 +1,12 @@
 // @ts-nocheck
 import React from 'react';
-import { connect } from 'react-redux';
+import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { getCitiesMap as getZCitiesMap } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-
-import { mapStateToProps } from 'Containers/common/cityCollectionsPage';
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
@@ -19,10 +19,11 @@ import CollectionCard from 'Components/desktop/collectionCard';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from 'Utils/cityUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { CURRENT_PAGE_URL } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -74,36 +75,34 @@ const BreadCrumbContainer = styled.div`
 `;
 
 interface Props {
-	helmetFunctions: object;
+	helmFunctions: object;
 	cityCode: string;
-	cityDisplayName: string;
-	collectionIds: Array<string>;
-	city: object;
+	query: {
+		lang?: string;
+	};
 }
 
-const CityCollectionsPage = (props: Props) => {
-	const {
-		helmetFunctions,
-		collectionIds,
-		cityDisplayName,
-		query,
-		city,
-		languageCode,
-	} = props;
-	const { lang } = query;
-	const urlSlugs = city.urlSlugs;
+const CityCollectionsPage = ({ cityCode, helmetFunctions, query }: Props) => {
+	const intl = useIntlAdapter();
+	const lang = query?.lang;
+	const collectionIds = useSelector(state =>
+		getCollectionCardIdsByCityCode(state, cityCode),
+	);
+	const city = useZStore(state => getZCitiesMap(state)[cityCode]);
+	const cityDisplayName = city?.displayName ?? '';
+	const urlSlugs = city?.urlSlugs;
 	const linkTexts = [
-		strings.BREADCRUMB_HOME,
-		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
-		strings.formatString(strings.PLACES_TO_VISIT.TITLE, cityDisplayName),
+		intl.t('BREADCRUMB_HOME'),
+		intl.formatMessage('THINGS_TO_DO_IN_CITY', cityDisplayName),
+		intl.formatMessage('PLACES_TO_VISIT.TITLE', cityDisplayName),
 	];
 	const linkUrls = [
 		getGlobalPageUrlAsPath({ lang }),
 		getCityUrlAsPath({ urlSlugs, lang }),
 		CURRENT_PAGE_URL,
 	];
-	const pageHeading = strings.formatString(
-		strings.PLACES_TO_VISIT.TITLE,
+	const pageHeading = intl.formatMessage(
+		'PLACES_TO_VISIT.TITLE',
 		cityDisplayName,
 	);
 
@@ -142,4 +141,4 @@ const CityCollectionsPage = (props: Props) => {
 	);
 };
 
-export default connect(mapStateToProps)(CityCollectionsPage);
+export default CityCollectionsPage;

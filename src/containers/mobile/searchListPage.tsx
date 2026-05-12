@@ -3,6 +3,11 @@ import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -19,8 +24,8 @@ import {
 	sendAnalyticsSearchEvents,
 } from 'Utils/searchListPage';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
-
-import { strings } from 'Constants/strings';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -73,15 +78,23 @@ type Props = {
 	showMorePressed?: any;
 	onUrlChange?: (...args: any[]) => any;
 	citiesMap?: any;
+	cities?: any;
 	isFetchingCityBasedResults?: any;
 	isFetchingWorldWideResults?: any;
 	helmetFunctions?: any;
 	params?: any;
 };
 
+type SearchListPageInnerProps = Props & {
+	intl: TIntlAdapter;
+};
+
 type State = any;
 
-class SearchListPageElements extends React.Component<Props, State> {
+class SearchListPageElementsInner extends React.Component<
+	SearchListPageInnerProps,
+	State
+> {
 	state = {
 		resultFound: false,
 	};
@@ -157,12 +170,14 @@ class SearchListPageElements extends React.Component<Props, State> {
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
 			cityCode,
-			citiesMap,
+			cities,
 			showMorePressed,
+			intl,
 			helmetFunctions,
 			params: { lang = 'en' },
 		} = this.props;
 		const { resultFound } = this.state;
+		const cityMap = cities ?? {};
 
 		const isFetching =
 			!resultFound &&
@@ -188,7 +203,7 @@ class SearchListPageElements extends React.Component<Props, State> {
 				<HelmetUtilities {...helmetFunctions} />
 				<SearchedQueryContainer>
 					<SearchedQueryTranslated>
-						{strings.SEARCH_LIST_PAGE.SHOWING_RESULTS}{' '}
+						{intl.t('SEARCH_LIST_PAGE.SHOWING_RESULTS')}{' '}
 					</SearchedQueryTranslated>
 					<SearchedQuery>{query}</SearchedQuery>
 				</SearchedQueryContainer>
@@ -199,7 +214,7 @@ class SearchListPageElements extends React.Component<Props, State> {
 						query={query}
 						cityCode={cityCode}
 						showMorePressed={showMorePressed}
-						citiesMap={citiesMap}
+						citiesMap={cityMap}
 						lang={lang}
 						isFetching={isFetchingCityBasedResults}
 					/>
@@ -212,7 +227,7 @@ class SearchListPageElements extends React.Component<Props, State> {
 						cityCode={cityCode}
 						showMorePressed={showMorePressed}
 						query={query}
-						citiesMap={citiesMap}
+						citiesMap={cityMap}
 						lang={lang}
 						isFetching={isFetchingWorldWideResults}
 					/>
@@ -222,8 +237,22 @@ class SearchListPageElements extends React.Component<Props, State> {
 	}
 }
 
+const SearchListPageElements = (props: Props) => {
+	const intl = useIntlAdapter();
+	return <SearchListPageElementsInner {...props} intl={intl} />;
+};
+
 const connectSearchListPage = connect(mapStateToProps, mapDispatchToProps);
 
-const SearchListPage = connectSearchListPage(SearchListPageElements);
+const SearchListPage = withZustandStore(
+	connectSearchListPage(SearchListPageElements),
+	{
+		selector: state => ({
+			currentCityCode: getZCurrentCityCode(state),
+			cities: getZCitiesMap(state),
+			loadCityDetail: state.loadCityDetail,
+		}),
+	},
+);
 
 export default SearchListPage;

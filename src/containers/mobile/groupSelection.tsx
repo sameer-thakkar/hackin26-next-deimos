@@ -3,6 +3,12 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -19,13 +25,14 @@ import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { getPricing, getProduct } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	BOOKING_FLOW_TYPE,
 	PAX_TYPES,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -108,6 +115,7 @@ type GroupSelectionElementsProps = {
 	isCrossSell?: boolean;
 	hideDiscountEntities?: boolean;
 	trackOnPeopleChange?: (count?: any, type?: any) => void;
+	intl: TIntlAdapter;
 };
 
 type GroupSelectionElementsState = any;
@@ -201,7 +209,12 @@ class GroupSelectionElements extends React.Component<
 	};
 
 	render() {
-		const { currency, booking, hideDiscountEntities = false } = this.props;
+		const {
+			currency,
+			booking,
+			hideDiscountEntities = false,
+			intl,
+		} = this.props;
 		const { groupSize } = booking;
 		const validProfileGroups = this.getValidProfileGroups();
 
@@ -232,7 +245,9 @@ class GroupSelectionElements extends React.Component<
 									groupSize === people ? 'highlighted' : ''
 								}`}
 							></div>
-							<p className='label'>Group of {people}</p>
+							<p className='label'>
+								{intl.formatMessage('GROUP_OF', people)}
+							</p>
 							<div className='price-tag'>
 								<Conditional if={showOriginalPrice}>
 									<p className='original-price'>
@@ -247,7 +262,7 @@ class GroupSelectionElements extends React.Component<
 					);
 				})}
 				<p className='group-selection-info mt-2'>
-					* {strings.GROUP_PRICE_DISPLAYED}
+					* {intl.t('GROUP_PRICE_DISPLAYED')}
 				</p>
 			</MobileGroupSelection>
 		);
@@ -262,7 +277,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		ownProps.router.pathname,
 		ownProps.router.asPath,
 	);
-	const currentCityCode = state?.city?.currentCityCode;
+	const zState = ownProps?.zState ?? {};
+	const currentCityCode = getZCurrentCityCode(zState as any);
 	const product = getProduct(state, String(id));
 	const booking = getBooking(state, String(id), isCrossSell);
 	const pricing = getPricing(state, String(id));
@@ -275,7 +291,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	return {
 		id,
 		location,
-		currentCity: state?.city?.citiesMap?.[currentCityCode],
+		currentCity: getZCurrentCity(zState as any),
 		currentCityCode,
 		product,
 		pricing,
@@ -292,10 +308,27 @@ const mapDispatchToProps = {
 	onPeopleChange: setBookingPeople,
 };
 
+const GroupSelectionWithIntl = (
+	props: Omit<GroupSelectionElementsProps, 'intl'>,
+) => {
+	const intl = useIntlAdapter();
+	return <GroupSelectionElements {...props} intl={intl} />;
+};
+
 const GroupSelection = withRouter(
-	// @ts-expect-error TS(2345): Argument of type 'typeof (Anonymous class)' is not... Remove this comment to see the full error message
 	withCookies(
-		connect(mapStateToProps, mapDispatchToProps)(GroupSelectionElements),
+		withZustandStore(
+			connect(
+				mapStateToProps,
+				mapDispatchToProps,
+			)(GroupSelectionWithIntl),
+			{
+				selector: state => ({
+					currentCityCode: getZCurrentCityCode(state),
+					cities: getZCitiesMap(state),
+				}),
+			},
+		),
 	),
 );
 

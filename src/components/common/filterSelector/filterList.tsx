@@ -26,12 +26,12 @@ import {
 	getSelectedTourId,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setBookingDate } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { TIME } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { notify } from '../notify';
 
@@ -48,6 +48,7 @@ export const FilterList = ({
 	isDropdownOpen,
 	isDesktop,
 }: commonProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const currentLanguageCode = useSelector(state =>
 		getCurrentLanguageCode(state),
@@ -109,7 +110,7 @@ export const FilterList = ({
 	const handleNonAvailableTour = useCallback(
 		(closestAvailableStrDate: string, lang: string) => {
 			notify.show({
-				text: `${strings.VP_DATE_CHANGED} ${getHumanReadableDate(
+				text: `${intl.t('VP_DATE_CHANGED')} ${getHumanReadableDate(
 					closestAvailableStrDate,
 					currentLanguageCode,
 					'MMMM DD',
@@ -136,7 +137,14 @@ export const FilterList = ({
 				date: closestAvailableStrDate,
 			});
 		},
-		[id, selectedDate, setClosestAvailableDate, currentLanguageCode],
+		[
+			id,
+			selectedDate,
+			setClosestAvailableDate,
+			currentLanguageCode,
+			intl,
+			onClosestAvailableClick,
+		],
 	);
 
 	useEffect(() => {
@@ -223,7 +231,7 @@ export const FilterList = ({
 					className='label'
 					data-qa-marker='single-language-banner-label'
 				>
-					{strings.AVAILABLE_ONLY_IN_LANGUAGE}
+					{intl.t('AVAILABLE_ONLY_IN_LANGUAGE')}
 				</div>
 				<div
 					className='filter-name'

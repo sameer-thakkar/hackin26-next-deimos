@@ -11,10 +11,9 @@ import { EmailBoxSvg } from 'Assets/svg/alert/EmailBoxSvg';
 import { RightTickGreenSvg } from 'Assets/svg/alert/RightTickGreenSvg';
 
 import { checkEmail } from 'Utils/validationUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { updateUserAttributes } from 'Actions/user';
-
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -183,6 +182,7 @@ const SideBarAlert = ({
 	currentCityCode,
 	user,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const [email, setEmail] = React.useState('');
 	const [hasShake, setHasShake] = React.useState(false);
 	const [transitioning, setTransistioning] = React.useState(false);
@@ -262,8 +262,12 @@ const SideBarAlert = ({
 				<div className='success-svg'>
 					<RightTickGreenSvg />
 				</div>
-				<LSpan className='success-heading'>{strings.CMN_AWESOME}</LSpan>
-				<LSpan className='success-text'>{strings.CMN_NOTIFY_YOU}</LSpan>
+				<LSpan className='success-heading'>
+					{intl.t('CMN_AWESOME')}
+				</LSpan>
+				<LSpan className='success-text'>
+					{intl.t('CMN_NOTIFY_YOU')}
+				</LSpan>
 			</SuccessContainer>
 		</Wrapper>
 	);

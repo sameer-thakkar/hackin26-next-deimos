@@ -28,12 +28,14 @@ import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
+	getBookingTgids,
 	getCheckoutMetadataById,
 	getHost,
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
 import { removePageQuery } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 
@@ -44,7 +46,6 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
@@ -89,6 +90,7 @@ const ComboSelectScreen = ({
 	onFetchCheckoutMetadata,
 	checkoutMetadata,
 }: ComboSelectScreenProps) => {
+	const intl = useIntlAdapter();
 	const [pageLoadTracked, setPageLoaded] = useState(false);
 	const [currentStep, jumpToStep] = useState(startingStep || 1);
 	const [currentSubstep, jumpToSubstep] = useState(
@@ -201,7 +203,7 @@ const ComboSelectScreen = ({
 			<ComboSelectScreenWrapper>
 				<Conditional if={showPromoBanner}>
 					<PromoBanner
-						bannerNotification={strings.CPCD_PROMO_CODE_APPLIED}
+						bannerNotification={intl.t('CPCD_PROMO_CODE_APPLIED')}
 						isComboSelectScreen={true}
 						onClickCloseBanner={closePromoBanner}
 					/>
@@ -260,7 +262,8 @@ const mapDispatchToProps = {
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id } = ownProps.router.query;
+	const { id: routeId } = ownProps.router.query;
+	const id = ownProps.id ?? routeId ?? getBookingTgids(state)?.[0];
 
 	return {
 		pricing: getPricing(state, id),

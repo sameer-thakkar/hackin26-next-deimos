@@ -100,7 +100,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			if (offset === null) return;
 			this.setState({ isFetching: true });
 
-			const { currentLanguage, product } = this.props;
+			const { currentLanguage, product, reduxState } = this.props;
 			const { id } = product;
 
 			const reviewsData = await fetchFilteredReviews({
@@ -110,7 +110,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 				reviewRatingFilter,
 				reviewSortType,
 				hasMediaFilter,
-				state: this.props.reduxState,
+				state: reduxState,
 			});
 
 			this.setState({ isFetching: false });

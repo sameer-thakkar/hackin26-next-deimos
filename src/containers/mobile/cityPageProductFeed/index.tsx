@@ -9,6 +9,10 @@ import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import type { TProduct } from 'Zustand/entityTypes/product';
 import { shallow } from 'zustand/shallow';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import type { TFilterItem } from '@headout/espeon/components/common/Filters';
@@ -26,22 +30,22 @@ import TravelGuidesBlog from 'Containers/mobile/travelGuidesBlog';
 import type { TMultiSelectionFilterOptionItem } from 'Components/common/multiSelectionFilter/interface';
 import { TMultiSelectionFilterPosition } from 'Components/common/multiSelectionFilter/interface';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { getLegacyReviewsSectionStrings } from 'Components/common/reviewSection/intlAdapter';
 
 import { trackEvent } from 'Utils/analytics';
 import { generateLimitOffsetByPageNumber } from 'Utils/cityUtils';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
-import { pickByKeys } from 'Utils/object';
+import { getIntlProductCardLabels } from 'Utils/productCardIntlUtils';
 import {
 	getProductCardClickUrlV2,
 	getProductFeedSortKey,
 } from 'Utils/productUtils';
 import {
-	getCitiesMap,
 	getCurrenciesMap,
-	getCurrentCityCode,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
@@ -54,7 +58,6 @@ import {
 	PRODUCT_CARD_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { ProductFeedLoader } from './components/ProductFeedLoader';
 import { ReviewSectionHeader } from './components/ReviewSectionHeader';
@@ -87,16 +90,25 @@ const CityPageProductFeed = ({
 	onScrollIntoView,
 	sectionTitle,
 }: TProps) => {
-	const cityCode = useSelector(getCurrentCityCode);
-	const cityDisplayName = useSelector(
-		state => getCitiesMap(state)?.[cityCode]?.displayName,
+	const intl = useIntlAdapter();
+	const cityCode = useZStore(getZCurrentCityCode) || '';
+	const cityDisplayName = useZStore(
+		state => getZCitiesMap(state)[cityCode]?.displayName,
 	);
 	const router = useRouter();
 	const filterContainerRef = useRef<HTMLDivElement>(null);
 	const filterTopRef = useRef<HTMLDivElement>(null);
-	const subCatIdArray = useZStore(state => state.subCategoryList[cityCode]);
+	const subCatIdArray = useZStore(
+		state => state.subCategoryList[cityCode] ?? [],
+		shallow,
+	);
 	const subCatArray = useZStore(
-		state => subCatIdArray.map(id => state.subCategories[id]),
+		state =>
+			subCatIdArray.flatMap(id => {
+				const subCategory = state.subCategories[id];
+
+				return subCategory ? [subCategory] : [];
+			}),
 		shallow,
 	);
 	const currentLang = useSelector(state => getCurrentLanguageCode(state));
@@ -196,7 +208,9 @@ const CityPageProductFeed = ({
 				stickyElement.style.boxShadow = 'none';
 			}
 		};
-		window.addEventListener('scroll', onScrollIntoView);
+		window.addEventListener('scroll', onScrollIntoView, {
+			passive: true,
+		});
 
 		return () => {
 			window.removeEventListener('scroll', onScrollIntoView);
@@ -205,6 +219,8 @@ const CityPageProductFeed = ({
 
 	const fetchProducts = useCallback(
 		async ({ pageNumber }: { pageNumber?: number }) => {
+			if (!cityCode) return;
+
 			if (pageNumber) {
 				pageNumberRef.current[paramKey] = pageNumber;
 			} else {
@@ -244,7 +260,7 @@ const CityPageProductFeed = ({
 			paramKey,
 		],
 	);
-	const scrollToFilterTabs = () => {
+	const scrollToFilterTabs = useCallback(() => {
 		if (!filterTopRef.current) return;
 		const headerOffset = HEADER_HEIGHT;
 		const elementPosition =
@@ -254,7 +270,7 @@ const CityPageProductFeed = ({
 			top: offsetPosition,
 			behavior: elementPosition > headerOffset ? 'smooth' : undefined,
 		});
-	};
+	}, []);
 
 	useEffect(() => {
 		if (productCardsData.length === 0) {
@@ -276,23 +292,26 @@ const CityPageProductFeed = ({
 		}, 400);
 	};
 
-	const onSelectClick = (
-		category: TMultiSelectionFilterOptionItem,
-		_: TMultiSelectionFilterPosition,
-		isSelected = false,
-	) => {
-		scrollToFilterTabs();
+	const onSelectClick = useCallback(
+		(
+			category: TMultiSelectionFilterOptionItem,
+			_: TMultiSelectionFilterPosition,
+			isSelected = false,
+		) => {
+			scrollToFilterTabs();
 
-		const { id, displayName } = category;
-		const categoryId = id ?? null;
-		const categoryName = displayName ?? null;
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.PERSONA.CATEGORY_FILTER_CLICKED,
-			[ANALYTICS_PROPERTIES.IS_SELECTED]: isSelected,
-			[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: categoryId,
-			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: categoryName,
-		});
-	};
+			const { id, displayName } = category;
+			const categoryId = id ?? null;
+			const categoryName = displayName ?? null;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.PERSONA.CATEGORY_FILTER_CLICKED,
+				[ANALYTICS_PROPERTIES.IS_SELECTED]: isSelected,
+				[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: categoryId,
+				[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: categoryName,
+			});
+		},
+		[scrollToFilterTabs],
+	);
 
 	const onFiltersSelectionChange = useCallback(
 		(
@@ -325,7 +344,7 @@ const CityPageProductFeed = ({
 				return options;
 			});
 		},
-		[subCatOptions],
+		[onSelectClick, subCatOptions],
 	);
 
 	const trackDropdownClick = (isOpen: boolean) => {
@@ -360,24 +379,37 @@ const CityPageProductFeed = ({
 		fetchProducts({});
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.CITY_PAGE.CTA_CLICKED,
-			[ANALYTICS_PROPERTIES.LABEL]: strings.SEE_MORE,
+			[ANALYTICS_PROPERTIES.LABEL]: intl.t('SEE_MORE'),
 			[ANALYTICS_PROPERTIES.SECTION]:
 				CITY_PAGE.CITY_VERTICAL_PRODUCT_FEED,
 			[ANALYTICS_PROPERTIES.CTA_TYPE]: CTA_TYPE.SEE_MORE,
 		});
-	}, [fetchProducts]);
+	}, [fetchProducts, intl]);
 
-	const reviewsTrackingContext = {
-		onReviewSectionView: () => {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.REVIEW_SECTION_VIEWED,
-				Ranking: REVIEWS_SECTION_INDEX,
-				[ANALYTICS_PROPERTIES.INSERT_TYPE]: 'Reviews',
-			});
-		},
-	};
+	const reviewsTrackingContext = useMemo(
+		() => ({
+			onReviewSectionView: () => {
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.REVIEW_SECTION_VIEWED,
+					Ranking: REVIEWS_SECTION_INDEX,
+					[ANALYTICS_PROPERTIES.INSERT_TYPE]: 'Reviews',
+				});
+			},
+		}),
+		[],
+	);
 
-	const espeonReviews = useMemo(() => reviews.map(toEspeonReview), [reviews]);
+	const reviewSectionStrings = useMemo(
+		() => getLegacyReviewsSectionStrings(intl),
+		[intl],
+	);
+	const productCardLabels = useMemo(
+		() =>
+			getIntlProductCardLabels(intl, {
+				includeSeeMore: true,
+			}),
+		[intl],
+	);
 
 	const interleavedSections = useMemo(() => {
 		const sections = [];
@@ -405,46 +437,8 @@ const CityPageProductFeed = ({
 						: TRAVEL_GUIDES_SECTION_INDEX,
 				component: (
 					<ReviewsSection
-						reviews={espeonReviews}
-						strings={{
-							...pickByKeys(strings, ['REVIEWS_SECTION']),
-							REVIEW_CARD: {
-								MODAL_TITLE:
-									strings.REVIEWS_SECTION
-										.REVIEW_CARD_MODAL_TITLE,
-								VERIFIED_PARTNER_REVIEW:
-									strings.REVIEWS_SECTION.VERIFIED_REVIEW,
-								VERIFIED_BOOKING:
-									strings.REVIEWS_SECTION.TRUST_VB_TAG,
-								PARTNER_VERIFIED_TOOLTIP_TITLE:
-									strings.REVIEWS_SECTION
-										.PARTNER_VERIFIED_TOOLTIP_TITLE,
-								PARTNER_VERIFIED_TOOLTIP_CONTENT:
-									strings.REVIEWS_SECTION
-										.PARTNER_VERIFIED_TOOLTIP_CONTENT,
-								X_MORE: strings.PARTNER_INFO.X_MORE,
-								READ_MORE: strings.READ_MORE,
-								READ_LESS: strings.SEE_LESS,
-								REVIEW_LOC: {
-									VIEW_ORIGINAL:
-										strings.REVIEW_LOC.VIEW_ORIGINAL,
-									VIEW_ORIGINAL_NO_LANG:
-										strings.REVIEW_LOC
-											.VIEW_ORIGINAL_NO_LANG,
-									TRANSLATE: strings.REVIEW_LOC.TRANSLATE,
-									LANGUAGES: {
-										EN: strings.REVIEW_LOC.LANGUAGES.EN,
-										ES: strings.REVIEW_LOC.LANGUAGES.ES,
-										FR: strings.REVIEW_LOC.LANGUAGES.FR,
-										IT: strings.REVIEW_LOC.LANGUAGES.IT,
-										DE: strings.REVIEW_LOC.LANGUAGES.DE,
-										PT: strings.REVIEW_LOC.LANGUAGES.PT,
-										NL: strings.REVIEW_LOC.LANGUAGES.NL,
-									},
-								},
-							},
-							formatString: strings.formatString,
-						}}
+						reviews={reviews.map(toEspeonReview)}
+						strings={reviewSectionStrings}
 						overrideStyles={reviewSectionOverrideStyles}
 						isMobile={true}
 						trackingContext={reviewsTrackingContext}
@@ -460,8 +454,9 @@ const CityPageProductFeed = ({
 	}, [
 		blogs,
 		productCardsData.length,
-		espeonReviews,
+		reviews,
 		reviewsTrackingContext,
+		reviewSectionStrings,
 		currentLang,
 	]);
 
@@ -487,7 +482,7 @@ const CityPageProductFeed = ({
 				[ANALYTICS_PROPERTIES.CARD_TYPE]: PRODUCT_CARD_TYPE.STANDARD,
 			});
 		},
-		[],
+		[cityCode],
 	);
 
 	const productCardTrackingContext = useMemo(
@@ -503,7 +498,7 @@ const CityPageProductFeed = ({
 			overrideStyles={pageSectionOverrideStyles}
 			title={
 				!showFilterSkeleton
-					? strings.formatString(
+					? intl.formatString(
 							sectionTitle,
 							totals.current[paramKey] ?? '',
 							cityDisplayName,
@@ -530,14 +525,14 @@ const CityPageProductFeed = ({
 							isDesktop={false}
 							sortOnSelection={true}
 							items={filterItems}
-							title={strings.CATEGORIES}
+							title={intl.t('CATEGORIES')}
 							onSelectionChange={onFiltersSelectionChange}
 							showCounter
 							qaidPrefix={'city-feed'}
 							enableTwoStepApplicationOnBottomSheet
 							ctaLabels={{
-								apply: strings.APPLY,
-								reset: strings.RESET,
+								apply: intl.t('APPLY'),
+								reset: intl.t('RESET'),
 							}}
 							overrideStyles={{
 								container: containerStyles,
@@ -558,11 +553,8 @@ const CityPageProductFeed = ({
 						hideInterleavedSections={selectedSubcatList?.length > 0}
 						lang={currentLang}
 						labels={{
-							new: strings.CMN_NEW,
-							from: strings.FROM,
-							offPercentage: strings.OFF_PERCENT,
-							cashbackText: strings.PRODUCT_CARD.CASHBACK,
-							seeMore: strings.SEE_MORE,
+							...productCardLabels,
+							seeMore: intl.t('SEE_MORE'),
 						}}
 						currencyList={
 							currenciesMap ? Object.values(currenciesMap) : []

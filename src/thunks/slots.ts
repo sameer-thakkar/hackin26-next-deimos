@@ -24,9 +24,7 @@ export const fetchSlots =
 				getState(),
 				currencyCode,
 			);
-			const url = `${getApiCDNBaseUrlV2({
-				state: getState(),
-			})}/api/v6/tour-groups/slots/get/${productId}?for-days=${forDays}${currencyParam}`;
+			const url = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/slots/get/${productId}?for-days=${forDays}${currencyParam}`;
 			const options = getBaseRequestOptions(getState());
 
 			return fetch(url, options)

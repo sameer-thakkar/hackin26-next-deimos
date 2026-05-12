@@ -34,12 +34,12 @@ import {
 	getSandboxID,
 } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setTourTime } from 'Actions/booking';
 
 import { BOOKING_FLOW_TYPE, FLEXIBLE_START_TIME } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { strings } from 'Constants/strings';
 
 import {
 	dropdownContentStyles,
@@ -86,6 +86,7 @@ const TimeListDropdown = ({
 	isUserTriggered,
 	setIsTimeDropdownOpen,
 }: TProps) => {
+	const intl = useIntlAdapter();
 	const { selectedTourId, selectedDate, comboSelections } = booking;
 	const { selectedTourTime, selectedTourDate } =
 		comboSelections?.[tourId as string] ?? {};
@@ -183,6 +184,7 @@ const TimeListDropdown = ({
 				pricing,
 				booking,
 				tourId,
+				intl,
 		  })
 		: getTimeSlotsList({
 				id,
@@ -190,6 +192,7 @@ const TimeListDropdown = ({
 				pricing,
 				booking,
 				timeInventoryMap,
+				intl,
 		  });
 
 	useEffect(() => {
@@ -199,6 +202,7 @@ const TimeListDropdown = ({
 				pricing,
 				booking,
 				tourId,
+				intl,
 			});
 
 			if (!comboTimeList?.length) return;
@@ -418,7 +422,7 @@ const TimeListDropdown = ({
 							/>
 						) : (
 							<div className='select-time-slot'>
-								{strings.VP_TITLE_SELECT_TIME_SLOT}
+								{intl.t('VP_TITLE_SELECT_TIME_SLOT')}
 							</div>
 						)}
 						<div className='core-arrow-wrapper'>
@@ -556,6 +560,7 @@ const getComboTimeSlotsList = ({
 	pricing,
 	tourId,
 	booking,
+	intl,
 }: any) => {
 	if (!booking?.comboSelections?.[tourId]) return [];
 
@@ -569,7 +574,7 @@ const getComboTimeSlotsList = ({
 
 	return invSlots
 		?.map((timeSlot: any, index: number) => {
-			const { duration, endTime } = getSchedule(tour, timeSlot);
+			const { duration, endTime } = getSchedule(tour, timeSlot, intl);
 
 			const { startTime } = timeSlot;
 
@@ -590,6 +595,7 @@ const getComboTimeSlotsList = ({
 					startTime,
 					endTime,
 					inventoryType,
+					intl,
 				),
 			};
 		})
@@ -658,6 +664,7 @@ export const getTimeSlotsList = ({
 	pricing,
 	booking,
 	timeInventoryMap,
+	intl,
 }: any) => {
 	const { currency, tourMap, tours, availabilities } = pricing;
 	const { selectedTime, selectedDate, selectedTourId } = booking;
@@ -682,12 +689,14 @@ export const getTimeSlotsList = ({
 			const { startTime, endTime, duration } = getSchedule(
 				tourObject,
 				slot?.[0],
+				intl,
 			);
 			const inventoryType = getInventoryType(tourObject);
 			const openCloseTime = getOpenCloseTime(
 				startTime,
 				endTime,
 				inventoryType,
+				intl,
 			);
 			return {
 				id,
@@ -710,7 +719,11 @@ export const getTimeSlotsList = ({
 		const inventory = availabilities.find(
 			(x: any) => x?.startDate === selectedDate,
 		);
-		const { startTime, endTime, duration } = getSchedule(tour, inventory);
+		const { startTime, endTime, duration } = getSchedule(
+			tour,
+			inventory,
+			intl,
+		);
 		const inventoryType = getInventoryType(tour);
 		const isActive = selectedTime === FLEXIBLE_START_TIME;
 		flexiStartTimeHTML = {
@@ -719,7 +732,12 @@ export const getTimeSlotsList = ({
 			hasSingleVariant,
 			isActive,
 			selectedTime,
-			openCloseTime: getOpenCloseTime(startTime, endTime, inventoryType),
+			openCloseTime: getOpenCloseTime(
+				startTime,
+				endTime,
+				inventoryType,
+				intl,
+			),
 			inventory,
 			inventoryType,
 			tour,

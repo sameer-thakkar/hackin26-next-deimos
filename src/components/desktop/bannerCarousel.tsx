@@ -40,11 +40,16 @@ const FeedPageBanner = styled.div<{
 
 type Props = {
 	cityDisplayName: string;
+	cityCode?: string;
 };
 
-const BannerCarousel = ({ cityDisplayName }: Props) => {
+const BannerCarousel = ({ cityDisplayName, cityCode }: Props) => {
 	const { banners } = useSelector(state => ({
-		banners: getBanners({ state, platform: BANNERS_PLATFORM.DESKTOP }),
+		banners: getBanners({
+			state,
+			platform: BANNERS_PLATFORM.DESKTOP,
+			cityCode,
+		}),
 	}));
 
 	const [currentIndex, setCurrentIndex] = useState(0);

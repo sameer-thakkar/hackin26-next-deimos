@@ -28,7 +28,9 @@
 			"Tests/*": ["tests/*"],
 			"Models/*": ["src/models/*"],
 			"Services/*": ["src/services/*"],
-			"Zustand/*": ["src/zustand/*"]
+			"Lib/*": ["src/lib/*"],
+			"Zustand/*": ["src/zustand/*"],
+			"I18n/*": ["src/i18n/*"]
 		},
 		"skipLibCheck": true,
 		"strict": true,

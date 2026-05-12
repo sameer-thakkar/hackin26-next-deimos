@@ -5,7 +5,7 @@ import { Pill } from '@headout/espeon/components/common/Pill';
 
 import SkeletonLoader from 'Components/common/skeletonLoader';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TDateFiltersProps } from './types';
 
@@ -15,20 +15,21 @@ export const DateFilters = ({
 	isLoading = false,
 	onFilterChange,
 }: TDateFiltersProps) => {
+	const intl = useIntlAdapter();
 	const dateFilterOptions = [
 		{
-			text: strings.ALL_DATES,
+			text: intl.t('ALL_DATES'),
 			value: 'all' as const,
 			showIcon: true,
 			icon: 'CALENDAR',
 		},
 		{
-			text: strings.TODAY,
+			text: intl.t('TODAY'),
 			value: 'today' as const,
 			showIcon: false,
 		},
 		{
-			text: strings.TOMORROW,
+			text: intl.t('TOMORROW'),
 			value: 'tomorrow' as const,
 			showIcon: false,
 		},

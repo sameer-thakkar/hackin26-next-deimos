@@ -12,8 +12,14 @@ import {
 import { cleanupVariantInfo } from 'Utils/bookingFlowUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getFirstAvailableTour } from 'Utils/productUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getBookingTgids,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 import { isFreeGuidedTour } from 'Utils/tourUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	setBookingPeople,
@@ -24,7 +30,6 @@ import {
 } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { ReactMarkdownRenderer } from '../reactMarkdownRenderer';
 import { VariantLevelBooster } from '../scarcityBoosters/VariantLevelBooster';
@@ -32,18 +37,24 @@ import { VariantLevelBooster } from '../scarcityBoosters/VariantLevelBooster';
 import { styles } from './styles';
 
 const SingleTimeSingleVariantCard = () => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const { query } = useRouter();
-	const tgId = String(query.id);
+	const routeTgId = Array.isArray(query.id) ? query.id[0] : query.id;
 
-	const { booking, product, pricing } = useSelector(state => ({
-		booking: getBooking(state, tgId),
-		product: getProduct(state, tgId),
-		pricing: getPricing(state, tgId),
-	}));
+	const { booking, product, pricing, tgId } = useSelector(state => {
+		const tgId = routeTgId || getBookingTgids(state)?.[0] || '';
+
+		return {
+			booking: getBooking(state, tgId),
+			product: getProduct(state, tgId),
+			pricing: getPricing(state, tgId),
+			tgId,
+		};
+	});
 
 	useEffect(() => {
-		if (!pricing || !booking?.selectedDate) return;
+		if (!tgId || !pricing || !booking?.selectedDate) return;
 		const firstTour = getFirstAvailableTour({
 			pricing,
 			selectedDate: booking.selectedDate,
@@ -76,6 +87,8 @@ const SingleTimeSingleVariantCard = () => {
 	]);
 
 	useEffect(() => {
+		if (!tgId) return;
+
 		if (!booking?.selectedTime) {
 			dispatch(
 				setBookingPeople({
@@ -117,6 +130,8 @@ const SingleTimeSingleVariantCard = () => {
 	]);
 
 	useEffect(() => {
+		if (!tgId) return;
+
 		if (!booking?.selectedTime && time) {
 			dispatch(
 				setBookingTime({ id: tgId, time, defaultSelection: true }),
@@ -169,7 +184,7 @@ const SingleTimeSingleVariantCard = () => {
 					/>
 				</div>
 				<TextBlock className={styles.availabilityText}>
-					{strings.singleTimeSingleVariantCard.availability}
+					{intl.t('singleTimeSingleVariantCard.availability')}
 				</TextBlock>
 				<div className={styles.timeText}>{formattedTime || '—'}</div>
 			</div>

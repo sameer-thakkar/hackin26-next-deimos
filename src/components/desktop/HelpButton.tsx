@@ -14,9 +14,9 @@ import {
 	getScreenName,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { SUPPORT_EVENT_SOURCE } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 const helpIconStylesOverride = css({
 	'& svg': {
@@ -29,6 +29,7 @@ const HelpButton = ({
 }: {
 	transparentBar?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const router = useRouter();
 	const { host, paramLang } = useSelector(state => ({
 		host: getHost(state),
@@ -78,7 +79,7 @@ const HelpButton = ({
 			rel='noreferrer'
 			data-qa-marker='help-button'
 			onClick={onHelpClick}
-			primaryText={strings.CMN_CONTACT.help}
+			primaryText={intl.t('CMN_CONTACT.help')}
 			icon={
 				<Icon
 					svg={Help}

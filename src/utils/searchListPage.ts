@@ -1,6 +1,6 @@
 import Router from 'next/router';
+import { getCitiesMap, getCurrentCityCode } from 'Zustand/slices/cities/utils';
 
-import { fetchCityByCode } from 'Thunks/city';
 import { fetchSearchResults } from 'Thunks/search';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -9,12 +9,12 @@ import { trackEvent } from './analytics';
 import PlatformUtils from './platformUtils';
 import { getSearchSessionId } from './searchSession';
 import {
-	getCitiesMap,
 	getFetchingStatusFromSearchResults,
-	getFetchingStatusOfCityByCode,
 	getSearchResults,
 } from './stateUtils';
 import { getApiString } from './urlUtils';
+
+const getOwnPropsZState = (ownProps: any) => ownProps?.zState ?? {};
 
 const backClick = () => {
 	Router.back();
@@ -172,10 +172,12 @@ const haveSearchResultsLoaded = ({
 const mapStateToProps = (state: any, ownProps: any) => {
 	const queryParams = ownProps.params;
 	const query = queryParams.q || '';
+	const zState = getOwnPropsZState(ownProps);
+	const currentCityCode = getCurrentCityCode(zState);
 	const selectedCityCode =
 		queryParams.c === 'worldwide'
 			? ''
-			: queryParams.c || state?.city?.currentCityCode || '';
+			: queryParams.c || currentCityCode || '';
 
 	const cityCode = getApiString(selectedCityCode);
 
@@ -196,7 +198,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 				false,
 				cityCode,
 			)) ||
-		getFetchingStatusOfCityByCode(state) ||
 		false;
 	const isFetchingWorldWideResults =
 		// @ts-expect-error TS(2554): Expected 4 arguments, but got 3.
@@ -209,7 +210,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		query,
 		cityCode,
 		cityBasedSearchResults,
-		citiesMap: getCitiesMap(state),
+		citiesMap: getCitiesMap(zState),
 		isFetchingCityBasedResults,
 		worldWideSearchResults,
 		isFetchingWorldWideResults,
@@ -221,7 +222,10 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onMountDispatch({ query, cityCode }) {
 		if (query) {
 			if (cityCode) {
-				dispatch(fetchCityByCode({ cityCode }));
+				getOwnPropsZState(ownProps).loadCityDetail?.({
+					cityCode,
+					language: ownProps.params.lang,
+				});
 			}
 			dispatch(
 				// @ts-expect-error TS(2345): Argument of type '{ query: any; cityCode: any; lan... Remove this comment to see the full error message

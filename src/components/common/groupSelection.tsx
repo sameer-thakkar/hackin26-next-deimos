@@ -15,9 +15,9 @@ import { InfoIconSvg } from 'Assets/svg/checkout';
 
 import { formatPrice } from 'Utils/currencyUtils';
 import { getMinMaxPaxForPaxType } from 'Utils/pricingUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { PAX_TYPES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -139,6 +139,7 @@ const GroupSelection = ({
 	tour,
 	showOriginalPriceAsPrimary,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const { minPax: minNumber, maxPax: maxNumber } = getMinMaxPaxForPaxType({
 		paxValidation,
 		paxAvailability,
@@ -179,7 +180,7 @@ const GroupSelection = ({
 						<RadioButtonUnselected />
 					)}
 					<LSpan className='group-number'>
-						{strings.formatString(strings.GROUP_OF, size)}
+						{intl.formatMessage('GROUP_OF', size)}
 					</LSpan>
 				</div>
 				<div className='price-info'>
@@ -200,7 +201,7 @@ const GroupSelection = ({
 		<GroupSelectionWrapper>
 			<div className='group-price-info'>
 				<InfoIconSvg />
-				<LSpan>{strings.GROUP_PRICE_DISPLAYED}</LSpan>
+				<LSpan>{intl.t('GROUP_PRICE_DISPLAYED')}</LSpan>
 			</div>
 			<div className='group-options-wrapper'>{getGroupOptions()}</div>
 		</GroupSelectionWrapper>

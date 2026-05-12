@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Router from 'next/router';
+import { getCurrentCityTimeZone } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import Button from '@headout/aer/src/atoms/Button';
 
@@ -29,10 +31,10 @@ import {
 import {
 	getBooking,
 	getCheckoutMetadataById,
-	getCurrentCityTimeZone,
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	setBookingTime,
@@ -47,7 +49,6 @@ import {
 	MWEB_DRAWER_TYPES,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { ButtonWrapper, StyledBottomBar } from './styles';
 
@@ -70,6 +71,7 @@ const BottomBar = ({
 	isInBottomsheet,
 	onTrackNextClicked,
 }: any) => {
+	const intl = useIntlAdapter();
 	const {
 		isLiveInventoryCheckInProgress,
 		requestLiveInventoryCheckByProduct,
@@ -91,9 +93,7 @@ const BottomBar = ({
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile?.priceProfileType;
 
-	const experienceTimeZone = useSelector(state =>
-		getCurrentCityTimeZone(state),
-	);
+	const experienceTimeZone = useZStore(getCurrentCityTimeZone);
 
 	const checkoutMetadata = useSelector(state =>
 		getCheckoutMetadataById({ state, id }),
@@ -116,8 +116,8 @@ const BottomBar = ({
 		const label =
 			bookingStage === BOOKING_STAGES.PAX_SELECTION &&
 			hideSelectionDetails
-				? strings.COMBO_UPSELL.PROCEED_TO_CHECKOUT
-				: strings.NEXT;
+				? intl.t('COMBO_UPSELL.PROCEED_TO_CHECKOUT')
+				: intl.t('NEXT');
 
 		trackEvent({
 			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
@@ -258,6 +258,7 @@ const BottomBar = ({
 				checkoutMetadata,
 				experienceTimeZone,
 				selectedTourId,
+				intl,
 			});
 		}
 		if (!selectedDate || !selectedTourId) {
@@ -367,7 +368,7 @@ const BottomBar = ({
 					color='purps'
 					variant='primary'
 					onClick={onClick}
-					text={strings.NEXT}
+					text={intl.t('NEXT')}
 					disabled={false}
 					isLoading={isLiveInventoryCheckInProgress}
 					data-qa-marker='bottombar-next-button'

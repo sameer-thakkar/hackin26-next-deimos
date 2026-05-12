@@ -38,6 +38,8 @@ import {
 	getLocationObjectFromRouter,
 	getTimeFromUrl,
 } from 'Utils/urlUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setBookingTime } from 'Actions/booking';
 
@@ -46,11 +48,14 @@ import {
 	BOOKING_FLOW_STAGE,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { BroadwayTimeDropdown } from './broadwayTimeDropdown';
 
-class FilterTimeComponent extends Component<FilterTimeProps> {
+type FilterTimeComponentProps = FilterTimeProps & {
+	intl: TIntlAdapter;
+};
+
+class FilterTimeComponent extends Component<FilterTimeComponentProps> {
 	state = {
 		isHovered: false,
 		showLoader: false,
@@ -236,6 +241,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 	);
 
 	getNextButton = (time: string) => {
+		const { intl } = this.props;
 		return (
 			<NextButtonWrapper
 				isMwebBroadwayTimeSlot={
@@ -247,7 +253,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 					as={'button'}
 					state={this.state.isLoading ? 'loading' : 'default'}
 					primaryText={capitalizeFirstLetter(
-						strings.CMN_NEXT.toLowerCase(),
+						intl.t('NEXT').toLowerCase(),
 					)}
 					onClick={() => {
 						this.setState({ isLoading: true });
@@ -263,6 +269,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 	getFilterTimes = (timeSlots: any) => {
 		// Harry Potter hardcoded data begins
 		const {
+			intl,
 			product: { id, currency },
 			showContinueButton,
 			isInCalendar,
@@ -286,9 +293,9 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 				const time2 = partTwoTime
 					? new Date(`1970-01-01T${partTwoTime}Z`)
 					: null;
-				let interval = `${2}${strings.BOOKING_PAGE_TIME.HOUR} ${20}${
-					strings.BOOKING_PAGE_TIME.MINUTE
-				}`;
+				let interval = `${2}${intl.t(
+					'BOOKING_PAGE_TIME.HOUR',
+				)} ${20}${intl.t('BOOKING_PAGE_TIME.MINUTE')}`;
 				if (time2 && time1) {
 					const diffInMilliseconds =
 						Number(time2) -
@@ -300,7 +307,9 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 					const minutes = Math.floor(
 						(diffInMilliseconds % (1000 * 60 * 60)) / (1000 * 60),
 					);
-					interval = `${hours}${strings.BOOKING_PAGE_TIME.HOUR} ${minutes}${strings.BOOKING_PAGE_TIME.MINUTE}`;
+					interval = `${hours}${intl.t(
+						'BOOKING_PAGE_TIME.HOUR',
+					)} ${minutes}${intl.t('BOOKING_PAGE_TIME.MINUTE')}`;
 				}
 				return (
 					<>
@@ -320,15 +329,19 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 									<div className='duration'>
 										<Sandclock />
 										<p>
-											{strings.DURATION}:{' '}
-											{`2${strings.BOOKING_PAGE_TIME.HOUR} 40${strings.BOOKING_PAGE_TIME.MINUTE}`}
+											{intl.t('DURATION')}:{' '}
+											{`2${intl.t(
+												'BOOKING_PAGE_TIME.HOUR',
+											)} 40${intl.t(
+												'BOOKING_PAGE_TIME.MINUTE',
+											)}`}
 										</p>
 									</div>
 								</div>
 							</div>
 							<div className='gap'>
 								<div className='spacer' />
-								{strings.LTT.INTERVAL}: {interval}
+								{intl.t('LTT.INTERVAL')}: {interval}
 							</div>
 							<div className='time'>
 								<div className='time-index'>2</div>
@@ -341,8 +354,12 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 									<div className='duration'>
 										<Sandclock />
 										<p>
-											{strings.DURATION}:{' '}
-											{`2${strings.BOOKING_PAGE_TIME.HOUR} 35${strings.BOOKING_PAGE_TIME.MINUTE}`}
+											{intl.t('DURATION')}:{' '}
+											{`2${intl.t(
+												'BOOKING_PAGE_TIME.HOUR',
+											)} 35${intl.t(
+												'BOOKING_PAGE_TIME.MINUTE',
+											)}`}
 										</p>
 									</div>
 								</div>
@@ -366,7 +383,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 						data-qa-marker='single-time-slot'
 					>
 						<div className='sub-heading'>
-							{strings.LTT.EXPERIENCE_AVAILABLE_ONLY_AT}
+							{intl.t('LTT.EXPERIENCE_AVAILABLE_ONLY_AT')}
 						</div>
 						<div className='time'>
 							{getHumanReadableTime(
@@ -436,7 +453,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 						<Conditional if={hasSellingOutFastBooster}>
 							<div className='selling-fast-booster'>
 								<span className='fire-icon'>🔥</span>{' '}
-								{strings.BOOSTERS.SELLING_OUT_FAST}
+								{intl.t('BOOSTERS.SELLING_OUT_FAST')}
 							</div>
 						</Conditional>
 					</div>
@@ -455,8 +472,8 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 								</div>
 								<Conditional if={finalDiscount === 0}>
 									<div className='save-value-time-slot'>
-										{strings.formatString(
-											strings.OFF_PERCENT,
+										{intl.formatMessage(
+											'OFF_PERCENT',
 											finalDiscount,
 										)}
 									</div>
@@ -567,8 +584,14 @@ const mapDispatchToProps = {
 	onTimeChange: setBookingTime,
 };
 
-const FilterTime = withRouter(
+const ConnectedFilterTime = withRouter(
 	connect(mapStateToProps, mapDispatchToProps)(FilterTimeComponent),
 );
+
+const FilterTime = (props: FilterTimeProps) => {
+	const intl = useIntlAdapter();
+
+	return <ConnectedFilterTime {...props} intl={intl} />;
+};
 
 export default FilterTime;

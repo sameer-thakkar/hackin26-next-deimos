@@ -15,9 +15,9 @@ import { formatPrice } from 'Utils/currencyUtils';
 import { getTour } from 'Utils/pricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { ICurrency } from 'Constants/currency';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -118,6 +118,7 @@ export const ComboAdditionalFees = ({
 		closeTooltip: () => void;
 	} | null>;
 }) => {
+	const intl = useIntlAdapter();
 	const isDesktop = !isMobile;
 	const Wrapper = showTooltipOnClick ? CustomStyledRow : Row;
 
@@ -128,8 +129,8 @@ export const ComboAdditionalFees = ({
 			if (feeTypes.includes(tourFee.extraCharges.name)) return;
 			feeTypes.push(tourFee.extraCharges.name);
 		});
-		return feeTypes.map(feeType => getFeeLabel(feeType));
-	}, [tourFeesList]);
+		return feeTypes.map(feeType => getFeeLabel(intl, feeType));
+	}, [intl, tourFeesList]);
 
 	const tooltipContent = (
 		<>
@@ -154,7 +155,7 @@ export const ComboAdditionalFees = ({
 						},
 					} = breakupItem;
 					const tour = getTour(pricing, tourId);
-					const feeLabel = getFeeLabel(feeName);
+					const feeLabel = getFeeLabel(intl, feeName);
 
 					return (
 						<Conditional if={extraChargesValue !== 0} key={tourId}>
@@ -180,7 +181,7 @@ export const ComboAdditionalFees = ({
 			</Layout>
 			<ProcessingChargeWrapper $showTooltipOnClick={showTooltipOnClick}>
 				<Message $showTooltipOnClick={showTooltipOnClick}>
-					{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
+					{intl.t('EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT')}
 				</Message>
 			</ProcessingChargeWrapper>
 		</>

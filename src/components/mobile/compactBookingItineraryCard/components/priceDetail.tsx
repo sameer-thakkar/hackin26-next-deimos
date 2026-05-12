@@ -7,8 +7,7 @@ import { ChevronUp } from 'Assets/svg/checkout/chevron';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { useDelay } from 'Hooks/useDelay';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -50,6 +49,7 @@ export const PriceDetailWithTransition = ({
 	onClick: (position: string) => void;
 	isReserveNowPayLaterSelected?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const animate = useDelay(50);
 	const { pricePayableToday } = useRnpl();
 
@@ -62,7 +62,7 @@ export const PriceDetailWithTransition = ({
 			</div>
 			<button onClick={() => onClick('Bottom CTA')}>
 				<div data-qa-marker='view-details'>
-					{strings.CMN_DETAILS.view}
+					{intl.t('CMN_DETAILS.view')}
 				</div>
 				<ChevronUp />
 			</button>

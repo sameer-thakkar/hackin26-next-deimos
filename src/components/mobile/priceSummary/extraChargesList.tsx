@@ -13,8 +13,7 @@ import {
 	getFeeLabel,
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/currencyUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -29,6 +28,7 @@ const Message = styled.div<{ $showTooltipOnClick?: boolean }>`
 `;
 
 const ExtraChargesList = (props: any) => {
+	const intl = useIntlAdapter();
 	const { breakup, isSelectScreenExperiment } = props;
 	const currency = getCurrency(breakup);
 	const extraChargesList = getExtraChargesList(breakup);
@@ -74,10 +74,9 @@ const ExtraChargesList = (props: any) => {
 									onKeyUp={e => e.stopPropagation()}
 								>
 									<Message $showTooltipOnClick={true}>
-										{
-											strings.EXTRA_CHARGES.SERVICE_FEE
-												.TOOLTIP_TEXT
-										}
+										{intl.t(
+											'EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT',
+										)}
 									</Message>
 								</div>
 							}
@@ -87,7 +86,7 @@ const ExtraChargesList = (props: any) => {
 							skipHidingBottomBar={true}
 						>
 							<FeeText $isDesktop={false}>
-								{getFeeLabel(name)}
+								{getFeeLabel(intl, name)}
 							</FeeText>
 						</PriceBreakupItemTooltip>
 						<BreakupValue className='block value'>

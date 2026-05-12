@@ -18,9 +18,7 @@ export const fetchPoiInfoByCollection = async ({
 	operatingSchedules = false,
 	language,
 }: TParams): Promise<{ pois: TPoi[]; collectionId: number }> => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v1/collection/${collectionId}/pois`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v1/collection/${collectionId}/pois`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		content,

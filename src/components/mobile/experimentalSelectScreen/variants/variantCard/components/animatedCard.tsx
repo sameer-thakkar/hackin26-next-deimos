@@ -14,8 +14,9 @@ import Conditional from 'Components/common/conditional';
 import { Contract } from 'Assets/svg/contract';
 import { Expand } from 'Assets/svg/expand';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import { BOOKING_STAGES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { ReadMoreButton } from '../styles';
 
@@ -163,6 +164,7 @@ const ToggleReadMoreButton = ({
 	expandedText,
 	collapsedText,
 }: any) => {
+	const intl = useIntlAdapter();
 	return (
 		<ReadMoreButton
 			$overrideMargin={overrideMargin}
@@ -170,8 +172,8 @@ const ToggleReadMoreButton = ({
 			onClick={onClick}
 		>
 			{isExpanded
-				? expandedText ?? strings.NEW_SELECT_PAGE.READ_LESS
-				: collapsedText ?? strings.NEW_SELECT_PAGE.READ_MORE}
+				? expandedText ?? intl.t('NEW_SELECT_PAGE.READ_LESS')
+				: collapsedText ?? intl.t('NEW_SELECT_PAGE.READ_MORE')}
 			<div>{!isExpanded ? <Expand /> : <Contract />}</div>
 		</ReadMoreButton>
 	);

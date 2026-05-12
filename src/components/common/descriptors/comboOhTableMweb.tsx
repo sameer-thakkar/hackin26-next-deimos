@@ -11,8 +11,7 @@ import OhMwebTable from 'Components/mobile/operatingHoursTable/table';
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { truncateWithEllipsis } from 'Utils/gen';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 type TComboOhTableMwebProps = {
 	daySchedules: TComboDaySchedule[];
@@ -31,6 +30,7 @@ const ComboOhTableMweb = ({
 	holidays = {},
 	freeEntryDays = {},
 }: TComboOhTableMwebProps) => {
+	const intl = useIntlAdapter();
 	const [selectedIndex, setSelectedIndex] = useState(0);
 	const tabRefs = useRef<HTMLButtonElement[]>([]);
 	const currentOh = useMemo(
@@ -51,7 +51,7 @@ const ComboOhTableMweb = ({
 			<div className='drawer-header'>
 				<div>
 					<LSpan className='block oh-name'>
-						{strings.OPERATING_HOURS}
+						{intl.t('OPERATING_HOURS')}
 					</LSpan>
 				</div>
 

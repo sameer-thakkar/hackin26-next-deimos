@@ -2,14 +2,25 @@ import { renderWithEnv } from 'Tests/helper';
 
 import { getSelectedInventory } from 'Utils/bookingUtils';
 import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
+import { createIntlAdapter } from 'I18n/createIntlAdapter';
+import type { TIntlMessages } from 'I18n/types';
+
+import enMessages from '../../i18n/messages/en.json';
 
 import {
 	initialStateForGroupedPax,
 	initialStateForSelectMultiDate,
 } from 'Constants/mocks/booking';
-import { strings } from 'Constants/strings';
 
 import SelectPaxPage from './selectPaxScreen';
+
+jest.mock('I18n/useIntlAdapter', () => {
+	const { createIntlAdapter } = require('I18n/createIntlAdapter');
+	return {
+		useIntlAdapter: () =>
+			createIntlAdapter(require('../../i18n/messages/en.json')),
+	};
+});
 
 describe('mobile >> PaxList', () => {
 	const productId = '9379';
@@ -70,6 +81,7 @@ describe('mobile >> PaxList', () => {
 		const { paxAvailability } = inventory || {};
 		const remainingText = getSharedRemainingAvailabilityText(
 			paxAvailability,
+			createIntlAdapter(enMessages as unknown as TIntlMessages),
 		) as string;
 
 		expect(container).toHaveTextContent(remainingText);
@@ -96,7 +108,13 @@ describe('mobile >> PaxList', () => {
 			},
 		});
 		expect(container).toBeInTheDocument();
-		expect(container).toHaveTextContent(strings.CP_SELECT_NUMBER_OF_TIX);
+		expect(container).toHaveTextContent(
+			(createIntlAdapter(
+				enMessages as unknown as TIntlMessages,
+			).t as (key: string) => string)(
+				'CP_SELECT_NUMBER_OF_TIX',
+			),
+		);
 	});
 
 	it('should remove bottombar when disableBottomBar is true', async () => {

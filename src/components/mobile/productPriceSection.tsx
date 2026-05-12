@@ -8,8 +8,8 @@ import DiscountTag from 'Components/common/discountTag';
 import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
 
 import { formatPrice } from 'Utils/currencyUtils';
-
-import { strings } from 'Constants/strings';
+import { getProductDiscountString } from 'Utils/productUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 // Wrapper for "from" text and strikethrough price (horizontal layout when discounted)
 const fromPriceRowStyles = css({
@@ -35,6 +35,7 @@ type Props = {
 };
 
 const ProductPriceSection = ({ currency, listingPrice }: Props) => {
+	const intl = useIntlAdapter();
 	if (!listingPrice) return null;
 
 	const {
@@ -45,6 +46,7 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 		type: paxProfileType,
 	} = listingPrice;
 	const isDiscounted = originalPrice > finalPrice;
+	const discountString = getProductDiscountString(bestDiscount, intl);
 
 	return (
 		<div className='product-price-section'>
@@ -56,7 +58,7 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 						textStyle='ui.label.small'
 						color='core.grey.600'
 					>
-						{strings.FROM}
+						{intl.t('FROM')}
 					</Text>
 					<Conditional if={isDiscounted}>
 						<Text
@@ -85,12 +87,7 @@ const ProductPriceSection = ({ currency, listingPrice }: Props) => {
 
 				{/* Show discount badge only if discount is >= 3% */}
 				<Conditional if={bestDiscount && bestDiscount >= 3}>
-					<DiscountTag
-						discount={strings.formatString(
-							strings.OFF_PERCENT,
-							bestDiscount,
-						)}
-					/>
+					<DiscountTag discount={discountString} />
 				</Conditional>
 			</div>
 

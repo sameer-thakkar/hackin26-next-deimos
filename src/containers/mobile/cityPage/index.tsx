@@ -1,7 +1,9 @@
 import { useEffect, useMemo } from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import { shallow } from 'zustand/shallow';
+import { getCitiesMap, getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { ProductCardGroupProvider } from '@headout/espeon/components/ProductCard';
@@ -22,13 +24,9 @@ import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { trackPageView, trackSectionViews } from 'Utils/analytics';
 import { getGlobalPageUrlAsPath } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	getCitiesMap,
-	getCurrentCityCode,
-	getCurrentLanguageCode,
-} from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
-import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
 
@@ -38,7 +36,6 @@ import {
 	CURRENT_PAGE_URL,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { CITY_PAGE_PRE_LOAD_SECTION_COUNT } from './constants';
 import { breadCrumbContainerStyles, cityPageWrapper } from './styles';
@@ -66,20 +63,20 @@ const recentlyViewedSectionTracking = trackSectionViews(
 );
 
 const CitiesPageElements = ({
+	cityCode: pageCityCode,
 	helmetFunctions,
 	payloadLongFormContent,
 	onMountDispatch,
 	onCityChange,
 }: any) => {
 	const dispatch = useDispatch();
+	const intl = useIntlAdapter();
 
-	const cityCode = useSelector(getCurrentCityCode) || '';
+	const currentCityCode = useZStore(getCurrentCityCode);
+	const cityCode = currentCityCode || pageCityCode || '';
 	const paramLang = useSelector(getCurrentLanguageCode) || 'en';
-	const citiesMap = useSelector(getCitiesMap);
-
-	const cityDisplayName = useSelector(
-		(state: any) => state?.city?.citiesMap?.[cityCode]?.displayName,
-	);
+	const citiesMap = useZStore(getCitiesMap);
+	const cityDisplayName = citiesMap?.[cityCode]?.displayName || '';
 
 	const sectionList = useZStore(
 		state =>
@@ -109,8 +106,8 @@ const CitiesPageElements = ({
 	}, [cityCode]);
 
 	const linkTexts = [
-		strings.BREADCRUMB_HOME,
-		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
+		intl.t('BREADCRUMB_HOME'),
+		intl.formatMessage('THINGS_TO_DO_IN_CITY', cityDisplayName),
 	];
 	const linkUrls = [
 		getGlobalPageUrlAsPath({ lang: paramLang }),
@@ -224,20 +221,29 @@ const CitiesPageElements = ({
 	);
 };
 
-const mapDispatchToProps = (dispatch: any) => ({
-	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
-	onMountDispatch({ cityCode, lang }) {
-		dispatch(changeCity({ cityCode }));
+const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
+	onMountDispatch({ cityCode, lang }: { cityCode: string; lang: string }) {
+		if (cityCode) {
+			ownProps?.zState?.changeCity?.({ cityCode, language: lang });
+		}
 		dispatch(changePage(PAGE_TYPE.CITY));
 	},
-	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
-	onCityChange({ cityCode, lang }) {
-		dispatch(changeCity({ cityCode }));
+	onCityChange({ cityCode, lang }: { cityCode: string; lang: string }) {
+		if (cityCode) {
+			ownProps?.zState?.changeCity?.({ cityCode, language: lang });
+		}
 	},
 });
 
 const connectCitiesPage = connect(null, mapDispatchToProps);
 
-const CitiesPage = connectCitiesPage(withCookies(CitiesPageElements));
+const CitiesPage = withZustandStore(
+	connectCitiesPage(withCookies(CitiesPageElements)),
+	{
+		selector: state => ({
+			changeCity: state.changeCity,
+		}),
+	},
+);
 
 export default CitiesPage;

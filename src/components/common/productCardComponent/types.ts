@@ -43,3 +43,12 @@ export type Props = {
 	customHandleClick?: () => void;
 	isVisibleInCarousel?: boolean;
 };
+
+export type TResolvedProductCardProps = Props & {
+	productCard: any;
+	productCityCode?: string;
+	pageType: string;
+	currentLang: string;
+	currenciesMap: Record<string, any>;
+	productCity?: any;
+};

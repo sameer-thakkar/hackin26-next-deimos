@@ -3,14 +3,12 @@ import React from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button, Text } from '@headout/eevee';
-import { token } from '@headout/pixie/tokens';
+import { Button } from '@headout/eevee';
 
 import { TickSvg } from 'Assets/svg/productPage';
 
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -27,13 +25,10 @@ const VariantCardWrapper = styled.div<{
 	grid-template-rows: repeat(3, max-content) auto;
 	grid-template-columns: 1fr auto;
 	grid-template-areas: 'name name' 'price price' 'select select' 'desc desc';
-	width: ${props => props.desktopCardWidth || 15.5}rem;
+	width: ${props => props.desktopCardWidth || 16.25}rem;
 	background: ${colors.WHITE};
-	border: none;
-	border-radius: ${token('radii.radius.12')};
-	box-shadow: rgb(226, 226, 226) 0px 0px 0px 1px,
-		rgb(226, 226, 226) 0px 2px 6px -2px,
-		rgba(226, 226, 226, 0.5) 0px -4px 0px 0px inset;
+	border: 1px solid ${colors.GREY.E2};
+	border-radius: 7px;
 	cursor: ${({ selected }) => (selected ? 'initial' : 'pointer')};
 
 	@media (max-width: 768px) {
@@ -44,6 +39,10 @@ const VariantCardWrapper = styled.div<{
 const Name = styled.div`
 	grid-area: name;
 	margin: 1rem;
+
+	.name-text {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+	}
 `;
 
 const Price = styled.div`
@@ -72,7 +71,7 @@ const Price = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
 			padding: 0.125rem 0.25rem;
 			border-radius: 0.125rem;
-			background: ${token('colors.core.okaygreen.700')};
+			background: ${colors.GREEN};
 			color: ${colors.WHITE};
 			text-transform: initial;
 		}
@@ -95,7 +94,7 @@ const Description = styled.div`
 	margin-top: 1rem;
 	padding: 1rem;
 	border-top: 1px solid ${colors.GREY.F0};
-	border-radius: 0 0 ${token('radii.radius.12')} ${token('radii.radius.12')};
+	border-radius: 0 0 7px 7px;
 
 	.desc-list {
 		${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
@@ -133,52 +132,55 @@ export const ComboVariantCard = ({
 	cardMargin,
 	listingPrice,
 	index,
-}: VariantCardProps) => (
-	<VariantCardWrapper
-		className='variant-card'
-		desktopCardWidth={desktopCardWidth}
-		cardMargin={cardMargin}
-		onClick={() => handleClick(variantId)}
-		selected={selected}
-		data-qa-marker={`tour-variant-card-${index + 1}`}
-	>
-		<Name>
-			<Text
-				textStyle='heading.regular'
-				color='core.grey.900'
-				data-qa-marker={`tour-variant-name-${index + 1}`}
-			>
-				{name}
-			</Text>
-		</Name>
-		<Price>
-			<PriceBlock listingPrice={listingPrice} showSavings />
-		</Price>
-		<ButtonWrapper>
-			<Button
-				as={'button'}
-				variant={!selected ? 'secondary' : 'tertiary'}
-				size='small'
-				primaryText={capitalizeFirstLetter(
-					selected
-						? strings.SELECTED
-						: strings.CMN_SELECT.toLowerCase(),
-				)}
-				icon={
-					selected ? (
-						<TickSvg
-							className='tick-svg'
-							width={'0.75rem'}
-							height={'0.75rem'}
-						/>
-					) : null
-				}
-				data-qa-marker={`tour-CTA-select-${index + 1}`}
-				aria-disabled={selected}
-			/>
-		</ButtonWrapper>
-		<Description>
-			<ReactMarkdownRenderer markdown={desc} />
-		</Description>
-	</VariantCardWrapper>
-);
+}: VariantCardProps) => {
+	const intl = useIntlAdapter();
+
+	return (
+		<VariantCardWrapper
+			className='variant-card'
+			desktopCardWidth={desktopCardWidth}
+			cardMargin={cardMargin}
+			onClick={() => handleClick(variantId)}
+			selected={selected}
+			data-qa-marker={`tour-variant-card-${index + 1}`}
+		>
+			<Name>
+				<span
+					className='name-text'
+					data-qa-marker={`tour-variant-name-${index + 1}`}
+				>
+					{name}
+				</span>
+			</Name>
+			<Price>
+				<PriceBlock listingPrice={listingPrice} showSavings />
+			</Price>
+			<ButtonWrapper>
+				<Button
+					as={'button'}
+					variant={!selected ? 'secondary' : 'tertiary'}
+					size='small'
+					primaryText={capitalizeFirstLetter(
+						selected
+							? intl.t('SELECTED')
+							: intl.t('CMN_SELECT').toLowerCase(),
+					)}
+					icon={
+						selected ? (
+							<TickSvg
+								className='tick-svg'
+								width={'0.75rem'}
+								height={'0.75rem'}
+							/>
+						) : null
+					}
+					data-qa-marker={`tour-CTA-select-${index + 1}`}
+					aria-disabled={selected}
+				/>
+			</ButtonWrapper>
+			<Description>
+				<ReactMarkdownRenderer markdown={desc} />
+			</Description>
+		</VariantCardWrapper>
+	);
+};

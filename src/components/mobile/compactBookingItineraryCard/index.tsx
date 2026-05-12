@@ -38,9 +38,9 @@ import {
 	getSelectedDate,
 } from 'Utils/stateUtils';
 import { isFreeGuidedTour } from 'Utils/tourUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -155,6 +155,7 @@ export const BookingItineraryCard = ({
 	isReserveNowPayLaterDisabled,
 	isPaymentPage,
 }: BookingItineraryCardPropsType) => {
+	const intl = useIntlAdapter();
 	const {
 		isAddOnFlow,
 		isCrossSellFlow,
@@ -279,7 +280,7 @@ export const BookingItineraryCard = ({
 			<Navbar
 				id={id}
 				isTransparent={!hasScrolled}
-				title={strings.MWEB_CHECKOUT_PAGE.REVIEW_AND_PAY}
+				title={intl.t('MWEB_CHECKOUT_PAGE.REVIEW_AND_PAY')}
 			/>
 			<Wrapper>
 				<ItineraryDetails

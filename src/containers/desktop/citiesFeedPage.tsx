@@ -4,6 +4,12 @@ import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+	getNearByCitiesMap as getZNearByCitiesMap,
+} from 'Zustand/slices/cities/utils';
 
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 import { Masthead } from '@headout/espeon/components/Masthead';
@@ -30,11 +36,7 @@ import {
 	trackPageView,
 	trackSectionViews,
 } from 'Utils/analytics';
-import {
-	getCityDescription,
-	getGlobalPageUrlAsPath,
-	getSectionTabInfos,
-} from 'Utils/cityUtils';
+import { getGlobalPageUrlAsPath, getSectionTabInfos } from 'Utils/cityUtils';
 import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -42,12 +44,9 @@ import {
 	getBanners,
 	getBlogsByCityCode,
 	getCategoryFeedSections,
-	getCitiesMap,
-	getCurrentCountryCode,
 	getCurrentLanguageCode,
 	getCurrentPage,
 	getHost,
-	getNearByCityCodes,
 	getPersonas,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
@@ -57,11 +56,11 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setLazyOverride } from 'Thunks/app';
 import { fetchCategoryFeed } from 'Thunks/categories';
 import { fetchProductList } from 'Thunks/productList';
-import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
 
@@ -79,7 +78,6 @@ import {
 	PAGE_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const BlogsSection = dynamic(
 	() =>
@@ -251,6 +249,7 @@ const CitiesPageElements = ({
 	shouldShowPersonaSection,
 	onOverrideLazyload,
 }: any) => {
+	const intl = useIntlAdapter();
 	const recommendedProductsCarouselRef = useRef<TSwiperRefActions>(null);
 	const recommendedSwiperProps = useSwiperArrows();
 	const { language } = useSelector((state: any) => ({
@@ -258,7 +257,7 @@ const CitiesPageElements = ({
 	}));
 
 	useEffect(() => {
-		onMountDispatch({ cityCode, cookies, lang: language });
+		onMountDispatch({ cityCode, cookies, lang: language || DEFAULT_LANG });
 	}, []);
 
 	useEffect(() => {
@@ -269,6 +268,7 @@ const CitiesPageElements = ({
 	useDidUpdateEffect(() => {
 		onCityChange({
 			cityCode,
+			lang: language || DEFAULT_LANG,
 		});
 	}, [cityCode]);
 
@@ -276,8 +276,8 @@ const CitiesPageElements = ({
 	const payloadBlocks = payloadData?.data?.content?.blocks;
 
 	const linkTexts = [
-		strings.BREADCRUMB_HOME,
-		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
+		intl.t('BREADCRUMB_HOME'),
+		intl.formatMessage('THINGS_TO_DO_IN_CITY', cityDisplayName),
 	];
 	const linkUrls = [getGlobalPageUrlAsPath({ lang }), CURRENT_PAGE_URL];
 
@@ -289,8 +289,8 @@ const CitiesPageElements = ({
 		lang && lang !== 'en' ? `/${lang}` : ''
 	}/tours/${getWebPathString(cityCode)}`;
 
-	const topExperiencesHeading = strings.formatString(
-		strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+	const topExperiencesHeading = intl.formatMessage(
+		'CTP_CFP_TOP_EXP_IN_CITY.title',
 		cityDisplayName,
 	);
 
@@ -341,8 +341,8 @@ const CitiesPageElements = ({
 	}, [topExperiencesHeading]);
 
 	// Determine header display name based on whether there's a video banner
-	const headerDisplayName = strings.formatString(
-		strings.BANNER_CITY.VIDEO_HEADING,
+	const headerDisplayName = intl.formatMessage(
+		'BANNER_CITY.VIDEO_HEADING',
 		cityDisplayName,
 	);
 
@@ -354,8 +354,8 @@ const CitiesPageElements = ({
 					headingText={headerDisplayName as string}
 					descriptionText={
 						cityDescription ||
-						(strings.formatString(
-							strings.THINGS_TO_DO_IN_CITY,
+						(intl.formatMessage(
+							'THINGS_TO_DO_IN_CITY',
 							cityDisplayName,
 						) as string)
 					}
@@ -374,7 +374,7 @@ const CitiesPageElements = ({
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 							HOME_PAGE.RECENTLY_VIEWED,
 						)}
-						title={strings.CONTINUE_BOOKING}
+						title={intl.t('CONTINUE_BOOKING')}
 						lang={lang}
 					/>
 					{availableRecommendedProductIds?.length > 0 ? (
@@ -429,7 +429,9 @@ const CitiesPageElements = ({
 									recommendedSwiperProps.onSlideChanged
 								}
 								parentIdentifier={createSanitisedIdentifer(
-									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+									intl.getTemplate(
+										'CTP_CFP_TOP_EXP_IN_CITY.title',
+									),
 								)}
 							/>
 						</div>
@@ -595,20 +597,29 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const lang = getCurrentLanguageCode(state);
-	const cityCode = getApiString(ownProps.router.query.city);
+	const zState = ownProps?.zState ?? {};
+	const routeCityCode = getApiString(query.city);
+	const zCurrentCityCode = getZCurrentCityCode(zState);
+	const cityCode =
+		routeCityCode || ownProps.cityCode || zCurrentCityCode || '';
+	const currentCityCode = zCurrentCityCode ?? cityCode;
+	const citiesMap = zState?.citiesMap ?? {};
 	const sections = getCategoryFeedSections(state, cityCode) || [];
 	sections.forEach((section: any) => {
 		section.title = section.title ?? '';
 	});
 
-	const citiesMap = getCitiesMap(state);
 	const cityInfo = citiesMap?.[cityCode];
 	const cityDisplayName = cityInfo?.displayName;
-	const cityDescription = getCityDescription(citiesMap, cityCode);
+	const cityDescription = cityInfo?.description;
 	const cityId = cityInfo?.id;
 
 	// Get first banner for header media
-	const banners = getBanners({ state, platform: BANNERS_PLATFORM.DESKTOP });
+	const banners = getBanners({
+		state,
+		platform: BANNERS_PLATFORM.DESKTOP,
+		cityCode,
+	});
 	const firstBanner = banners?.[0];
 	const isVideoBanner = firstBanner?.type === LANDING_PAGE_BANNER_TYPES.VIDEO;
 	const headerVideoUrl = isVideoBanner ? firstBanner?.url : undefined;
@@ -628,7 +639,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		location,
 		lang,
 		query,
-		citiesMap,
 		cityCode,
 		cityDisplayName,
 		headerImageUrl,
@@ -641,8 +651,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 			recommendedProductIds,
 		),
 		host: getHost(state),
-		countryCode: getCurrentCountryCode(state),
-		nearByCityCodes: getNearByCityCodes(state),
+		countryCode: citiesMap?.[currentCityCode]?.country?.code || '',
+		nearByCityCodes: zState?.nearByCities?.[currentCityCode] ?? [],
 		sections,
 		blogPosts,
 		pageType,
@@ -652,50 +662,76 @@ const mapStateToProps = (state: any, ownProps: any) => {
 
 const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
-	onMountDispatch({ cityCode }) {
+	onMountDispatch({ cityCode, lang: dispatchLang }) {
+		const lang =
+			dispatchLang ||
+			ownProps.router.query.lang ||
+			ownProps.lang ||
+			DEFAULT_LANG;
 		dispatch(changePage(PAGE_TYPE.CITY));
-		dispatch(changeCity({ cityCode }));
-		dispatch(
-			fetchCategoryFeed({
-				cityCode,
-				lang: ownProps.router.query.lang || ownProps.lang,
-			}),
-		);
-		dispatch(
-			fetchProductList({
-				cityCode,
-				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
-				lang: ownProps.router.query.lang || ownProps.lang,
-			}),
-		);
+		if (!cityCode) {
+			return Promise.resolve();
+		}
+		return Promise.all([
+			ownProps?.zState?.changeCity?.({ cityCode, language: lang }),
+			dispatch(
+				fetchCategoryFeed({
+					cityCode,
+					lang,
+				}),
+			),
+			dispatch(
+				fetchProductList({
+					cityCode,
+					params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
+					lang,
+				}),
+			),
+		]);
 	},
 	expandCategories(cityCode: any, categories: any) {
+		if (!cityCode) {
+			return;
+		}
 		categories.forEach((category: any) => {
 			dispatch(
 				fetchProductList({
 					cityCode,
 					params: getCategoryParams(category),
-					lang: ownProps.router.query.lang || ownProps.lang,
+					lang:
+						ownProps.router.query.lang ||
+						ownProps.lang ||
+						DEFAULT_LANG,
 				}),
 			);
 		});
 	},
 	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
-	onCityChange({ cityCode }) {
-		dispatch(changeCity({ cityCode }));
-		dispatch(
-			fetchCategoryFeed({
+	onCityChange({ cityCode, lang }) {
+		const resolvedLang =
+			lang || ownProps.router.query.lang || ownProps.lang || DEFAULT_LANG;
+		if (!cityCode) {
+			return Promise.resolve();
+		}
+		return Promise.all([
+			ownProps?.zState?.changeCity?.({
 				cityCode,
-				lang: ownProps.router.query.lang || ownProps.lang,
+				language: resolvedLang,
 			}),
-		);
-		dispatch(
-			fetchProductList({
-				cityCode,
-				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
-				lang: ownProps.router.query.lang || ownProps.lang,
-			}),
-		);
+			dispatch(
+				fetchCategoryFeed({
+					cityCode,
+					lang: resolvedLang,
+				}),
+			),
+			dispatch(
+				fetchProductList({
+					cityCode,
+					params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
+					lang: resolvedLang,
+				}),
+			),
+		]);
 	},
 	sendUserAttributes(attributes: any) {
 		dispatch(updateUserAttributes(attributes));
@@ -707,8 +743,18 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 
 const connectCitiesPage = connect(mapStateToProps, mapDispatchToProps);
 
-const CitiesPage = withRouter(
+const CitiesPageWithZStore = withZustandStore(
 	connectCitiesPage(withCookies(CitiesPageElements)),
+	{
+		selector: state => ({
+			citiesMap: getZCitiesMap(state),
+			currentCityCode: getZCurrentCityCode(state),
+			nearByCities: getZNearByCitiesMap(state),
+			changeCity: state.changeCity,
+		}),
+	},
 );
+
+const CitiesPage = withRouter(CitiesPageWithZStore);
 
 export default CitiesPage;

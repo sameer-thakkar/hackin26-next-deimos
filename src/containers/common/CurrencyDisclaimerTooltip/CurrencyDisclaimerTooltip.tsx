@@ -1,15 +1,11 @@
-import { shallowEqual, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import { getCurrentCity as getZCurrentCity } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { useCurrencyDisclaimerTooltip } from 'Hooks/useCurrencyDisclaimerTooltip';
-import {
-	getCitiesMap,
-	getCurrentCityCode,
-	getCurrentCountryCode,
-	getCurrentCurrency,
-} from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { getCurrentCurrency } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { currencyTooltipStyles, mobileTooltipPointerStyles } from './styles';
 import type { TCurrencyDisclaimerTooltip } from './types';
@@ -28,21 +24,15 @@ const Tooltip = dynamic(
 export const CurrencyDisclaimerTooltip = ({
 	isMobile = false,
 }: TCurrencyDisclaimerTooltip) => {
-	const { currentCountryCode, currency } = useSelector((state: any) => {
-		const currencyCode = getCurrentCurrency(state);
-		const currentCityCode = getCurrentCityCode(state);
-		const citiesMap = getCitiesMap(state);
-		return {
-			currentCountryCode: getCurrentCountryCode(state),
-			currency:
-				currencyCode ||
-				citiesMap?.[currentCityCode]?.country?.currency?.code ||
-				'USD',
-		};
-	}, shallowEqual);
+	const intl = useIntlAdapter();
+	const currencyCode = useSelector(getCurrentCurrency);
+	const currentCity = useZStore(getZCurrentCity);
+	const currentCountryCode = currentCity?.country?.code;
+	const currency =
+		currencyCode || currentCity?.country?.currency?.code || 'USD';
 
 	const { showTooltip, setTooltipShown } = useCurrencyDisclaimerTooltip(
-		currentCountryCode,
+		currentCountryCode || '',
 		currency,
 	);
 
@@ -55,7 +45,7 @@ export const CurrencyDisclaimerTooltip = ({
 	return (
 		<div className={styles}>
 			<Tooltip
-				text={strings.CURRENCY_TOOLTIP}
+				text={intl.t('CURRENCY_TOOLTIP')}
 				isMobile={isMobile}
 				autoShow
 				showOnScroll

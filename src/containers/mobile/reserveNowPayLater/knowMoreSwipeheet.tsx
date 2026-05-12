@@ -6,8 +6,7 @@ import PopUpSlide from 'Components/mobile/popUpSlide';
 import { WalletModalMedium } from 'Assets/svg/rnpl';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const swipesheetLayout = css({
 	//Overrides the zIndex set by bottomBar
@@ -54,6 +53,7 @@ export const KnowMoreSwipeSheet = ({
 	onClose: () => void;
 	cancellationText: number;
 }) => {
+	const intl = useIntlAdapter();
 	const { pricePayableToday } = useRnpl();
 
 	return (
@@ -78,19 +78,17 @@ export const KnowMoreSwipeSheet = ({
 									color='core.oceanblue.900'
 									textStyle='heading.regular'
 								>
-									{
-										strings.RESERVE_NOW_PAY_LATER
-											.BOOK_NOW_PAY_LATER
-									}
+									{intl.t(
+										'RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER',
+									)}
 								</Text>
 								<Text
 									textStyle='ui.label.small.heavy'
 									color='core.oceanblue.900'
 								>
-									{
-										strings.RESERVE_NOW_PAY_LATER
-											.OPTION_AT_CHECKOUT
-									}
+									{intl.t(
+										'RESERVE_NOW_PAY_LATER.OPTION_AT_CHECKOUT',
+									)}
 								</Text>
 							</div>
 							<div>
@@ -104,8 +102,8 @@ export const KnowMoreSwipeSheet = ({
 							})}
 						/>
 						<Text textStyle='para.regular' color='core.grey.800'>
-							{strings.formatString(
-								strings.RESERVE_NOW_PAY_LATER.KNOW_MORE_DETAILS,
+							{intl.formatMessage(
+								'RESERVE_NOW_PAY_LATER.KNOW_MORE_DETAILS',
 								pricePayableToday,
 								cancellationText,
 							)}
@@ -115,9 +113,9 @@ export const KnowMoreSwipeSheet = ({
 						<Button
 							as='button'
 							size='medium'
-							primaryText={
-								strings.RESERVE_NOW_PAY_LATER.SOUNDS_GOOD
-							}
+							primaryText={intl.t(
+								'RESERVE_NOW_PAY_LATER.SOUNDS_GOOD',
+							)}
 							variant='primary'
 							state='default'
 							btnType='black'

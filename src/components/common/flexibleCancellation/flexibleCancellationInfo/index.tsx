@@ -2,7 +2,7 @@ import { Button, Text } from '@headout/eevee';
 
 import Image from 'Components/common/image';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { FLEXI_CANCELLATION_SHIELD_SVG_URL } from '../constants';
 
@@ -23,6 +23,7 @@ export const FlexibleCancellationInfo = ({
 	isMobile,
 	onRequestClose,
 }: TFlexibleCancellationInfoProps) => {
+	const intl = useIntlAdapter();
 	return (
 		<div className={cancellationLayoutStyle}>
 			<Image
@@ -33,7 +34,7 @@ export const FlexibleCancellationInfo = ({
 			/>
 
 			<Text textStyle={'heading.medium'}>
-				{strings.FLEXIBLE_CANCELLATION.TITLE}
+				{intl.t('FLEXIBLE_CANCELLATION.TITLE')}
 			</Text>
 
 			<div className={boostersContainerStyles}>
@@ -43,7 +44,7 @@ export const FlexibleCancellationInfo = ({
 						textStyle={'subheading.small'}
 						color={'semantic.surface.dark.success.2'}
 					>
-						{strings.FLEXIBLE_CANCELLATION.FULL_REFUND}
+						{intl.t('FLEXIBLE_CANCELLATION.FULL_REFUND')}
 					</Text>
 				</span>
 
@@ -53,7 +54,7 @@ export const FlexibleCancellationInfo = ({
 						textStyle={'subheading.small'}
 						color={'semantic.surface.dark.success.2'}
 					>
-						{strings.FLEXIBLE_CANCELLATION.INSTANT}
+						{intl.t('FLEXIBLE_CANCELLATION.INSTANT')}
 					</Text>
 				</span>
 
@@ -63,7 +64,7 @@ export const FlexibleCancellationInfo = ({
 						textStyle={'subheading.small'}
 						color={'semantic.surface.dark.success.2'}
 					>
-						{strings.FLEXIBLE_CANCELLATION.NO_QUESTIONS}
+						{intl.t('FLEXIBLE_CANCELLATION.NO_QUESTIONS')}
 					</Text>
 				</span>
 			</div>
@@ -75,15 +76,15 @@ export const FlexibleCancellationInfo = ({
 				}
 				marginTop={'space.16'}
 			>
-				{strings.FLEXIBLE_CANCELLATION.TNC}
+				{intl.t('FLEXIBLE_CANCELLATION.TNC')}
 			</Text>
 
 			<ul className={cancellationInfoListStyles}>
-				<li>{strings.FLEXIBLE_CANCELLATION.ELIGIBILITY}</li>
-				<li>{strings.FLEXIBLE_CANCELLATION.CANCELLATION_DEADLINE}</li>
-				<li>{strings.FLEXIBLE_CANCELLATION.REFUND_AMOUNT}</li>
-				<li>{strings.FLEXIBLE_CANCELLATION.NON_TRANSFERABLE}</li>
-				<li>{strings.FLEXIBLE_CANCELLATION.GUIDELINES}</li>
+				<li>{intl.t('FLEXIBLE_CANCELLATION.ELIGIBILITY')}</li>
+				<li>{intl.t('FLEXIBLE_CANCELLATION.CANCELLATION_DEADLINE')}</li>
+				<li>{intl.t('FLEXIBLE_CANCELLATION.REFUND_AMOUNT')}</li>
+				<li>{intl.t('FLEXIBLE_CANCELLATION.NON_TRANSFERABLE')}</li>
+				<li>{intl.t('FLEXIBLE_CANCELLATION.GUIDELINES')}</li>
 			</ul>
 
 			<div className={buttonContainerStyles}>
@@ -91,7 +92,7 @@ export const FlexibleCancellationInfo = ({
 					variant='primary'
 					size='medium'
 					as='button'
-					primaryText={strings.OKAY}
+					primaryText={intl.t('OKAY')}
 					btnType='black'
 					onClick={onRequestClose}
 				/>

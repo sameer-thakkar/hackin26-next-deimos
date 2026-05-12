@@ -1,6 +1,8 @@
 import React, { useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import {
 	EOrientation,
@@ -12,15 +14,11 @@ import {
 	getCityParamForProductUrl,
 	getProductCardClickUrlV2,
 } from 'Utils/productUtils';
-import {
-	getCurrenciesMap,
-	getCurrentCityCode,
-	getCurrentLanguageCode,
-} from 'Utils/stateUtils';
+import { getCurrenciesMap, getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import type { TMiniProductCardProps } from './types';
 
@@ -43,7 +41,8 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 	orientation = EOrientation.Horizontal,
 	enableProductCardViewEvent = true,
 }) => {
-	const currentCityCode = useSelector(getCurrentCityCode);
+	const intl = useIntlAdapter();
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
 	const currentLang = useSelector(getCurrentLanguageCode);
 	const currenciesMap = useSelector(getCurrenciesMap);
 	const router = useRouter();
@@ -86,11 +85,11 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 	);
 
 	const labelsProps = {
-		new: strings.CMN_NEW,
-		from: strings.FROM,
-		offPercentage: strings.OFF_PERCENT,
-		cashbackText: strings.PRODUCT_CARD.CASHBACK,
-		priceVariesByGroupSize: strings.PRICE_VARIES_BY_GROUP_SIZE,
+		new: intl.t('CMN_NEW'),
+		from: intl.t('FROM'),
+		offPercentage: intl.t('OFF_PERCENT'),
+		cashbackText: intl.t('PRODUCT_CARD.CASHBACK'),
+		priceVariesByGroupSize: intl.t('PRICE_VARIES_BY_GROUP_SIZE'),
 	};
 
 	const currencyList = useMemo(

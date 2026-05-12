@@ -6,6 +6,8 @@ import type { TStoreState } from 'Zustand/type';
 
 import type { TProductCard } from '@headout/espeon/types';
 
+import type { TIntlAdapter } from 'I18n/types';
+
 export type TBannerImageData =
 	| Record<string, never>
 	| { imageUrl: string; width: number; height: string | number };
@@ -34,6 +36,7 @@ export type TCollectionsPageBaseLoaders = Pick<
 	| 'setCollectionProductCardsRatingsLabelVisibility'
 	| 'loadBlogsByCollection'
 	| 'loadCategoriesByCity'
+	| 'changeCity'
 >;
 
 export type TPOICollectionsPageLoaders = TCollectionsPageBaseLoaders &
@@ -130,6 +133,7 @@ export type TBreadcrumbsParams = {
 	cityDisplayName: string;
 	cityUrlSlugs: any;
 	lang: string;
+	intl: Pick<TIntlAdapter, 'formatMessage'>;
 	parentCollections?: Array<{
 		displayName: string;
 		urlSlugs: any;
@@ -181,7 +185,7 @@ export type TCollectionHelmetDataParams = {
 	deviceType: string;
 	zState: TStoreState;
 	serverPayloadLongFormContent: Record<string, any>;
-	localizedStrings?: any;
+	messages?: Record<string, any>;
 	getOpenGraphImageParamters: (
 		params: TOpenGraphImageParams,
 	) => TOpenGraphImageResult;

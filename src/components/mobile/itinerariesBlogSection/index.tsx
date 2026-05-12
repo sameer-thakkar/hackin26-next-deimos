@@ -1,19 +1,20 @@
 import React, { useCallback } from 'react';
 import { useSelector } from 'react-redux';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
 import { ItineraryBlogCard } from '@headout/espeon/components/ItineraryBlogCard';
 
 import { trackEvent } from 'Utils/analytics';
-import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	CITY_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import {
 	ITINERARY_BLOGS_CARD_STYLES,
@@ -32,10 +33,9 @@ type TProps = {
 };
 
 const ItinerariesBlogSection = ({ onScrollIntoView, sectionTitle }: TProps) => {
-	const { currentCityCode, currentLang } = useSelector(state => ({
-		currentCityCode: getCurrentCityCode(state),
-		currentLang: getCurrentLanguageCode(state),
-	}));
+	const intl = useIntlAdapter();
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
+	const currentLang = useSelector(getCurrentLanguageCode);
 	const cityBlogs = useZStore(state => state.itineraries[currentCityCode]);
 
 	const handleClick = useCallback(
@@ -89,10 +89,10 @@ const ItinerariesBlogSection = ({ onScrollIntoView, sectionTitle }: TProps) => {
 					const dayPlanText = LANGUAGES_WITH_DAY_PLAN.includes(
 						currentLang,
 					)
-						? strings.DAY_PLAN
+						? intl.t('DAY_PLAN')
 						: cardStyles.daysCount === 1
-						? strings.DAY
-						: strings.DAYS;
+						? intl.t('DAY')
+						: intl.t('DAYS');
 					return (
 						<ItineraryBlogCard
 							key={cardStyles.daysCount}

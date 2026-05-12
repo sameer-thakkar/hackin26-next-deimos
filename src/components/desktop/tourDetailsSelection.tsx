@@ -19,8 +19,7 @@ import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
 import { getCalendarInventories, getProduct } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -117,6 +116,7 @@ const TourDetailsSelection = ({
 	displayDateErrorMessage,
 	showOriginalPriceAsPrimary,
 }: any) => {
+	const intl = useIntlAdapter();
 	const { inventoryMapByTourDate, tourMap } = pricing;
 	const [isUserTriggered, setIsUserTriggered] = useState(false);
 	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
@@ -197,7 +197,7 @@ const TourDetailsSelection = ({
 						if={displayDateErrorMessage && tourDateNotSelected}
 					>
 						<ErrorBlock>
-							{strings.SELECT_DATE_TO_PROCEED}
+							{intl.t('SELECT_DATE_TO_PROCEED')}
 						</ErrorBlock>
 					</Conditional>
 				</Box>
@@ -226,7 +226,7 @@ const TourDetailsSelection = ({
 								<TitleLayout>
 									<TitleText>
 										<LSpan className='select-text'>
-											{strings.SELECT_PREFERRED_TIME}
+											{intl.t('SELECT_PREFERRED_TIME')}
 										</LSpan>
 									</TitleText>
 								</TitleLayout>
@@ -268,7 +268,7 @@ const TourDetailsSelection = ({
 										tourIndex + 1
 									}`}
 								>
-									{strings.CP_SELECT_NUMBER_OF_TIX}
+									{intl.t('CP_SELECT_NUMBER_OF_TIX')}
 								</LSpan>
 							</TitleText>
 							<ComboUrgencyBanner tourId={tourId} />

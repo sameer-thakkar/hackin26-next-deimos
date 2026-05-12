@@ -5,9 +5,9 @@ import { Modal } from '@headout/espeon/components/modals/Modal';
 import LinkCTA from 'Components/common/linkCTA';
 
 import { trackEvent } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { DeleteConfirmationContent } from './components/deleteConfirmationContent';
 import { DeleteErrorContainer } from './components/deleteError';
@@ -34,6 +34,7 @@ export enum DELETE_ACCOUNT_MODAL_TYPE {
 }
 
 export const DeleteAccountSection = () => {
+	const intl = useIntlAdapter();
 	const [isOpen, setIsOpen] = useState(false);
 	const [viewState, setViewState] = useState<DELETE_ACCOUNT_MODAL_TYPE>(
 		DELETE_ACCOUNT_MODAL_TYPE.INITIAL,
@@ -74,7 +75,7 @@ export const DeleteAccountSection = () => {
 			<LinkCTA
 				as='button'
 				size='regular'
-				text={strings.DELETE_ACCOUNT}
+				text={intl.t('DELETE_ACCOUNT')}
 				onClick={onDeleteAccount}
 				aria-label={DELETE_ACCOUNT_ARIA_LABEL}
 				className='item-link account-item'

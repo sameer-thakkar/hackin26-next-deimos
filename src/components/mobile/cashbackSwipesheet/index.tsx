@@ -8,7 +8,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import CashbackCoin from 'Assets/svg/cashbackCoin';
 import { InfoIconSvg } from 'Assets/svg/productPage';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 
@@ -49,6 +49,7 @@ type CashbackSwipesheetProps = {
 const CashbackSwipesheet: React.FC<
 	React.PropsWithChildren<CashbackSwipesheetProps>
 > = ({ cashback, trackCashbackDrawerOpened }) => {
+	const intl = useIntlAdapter();
 	const [showInfo, setShowInfo] = useState(false);
 	const handleCashbackClick = () => {
 		setShowInfo(true);
@@ -65,10 +66,7 @@ const CashbackSwipesheet: React.FC<
 				<CashbackCoin />
 
 				<LSpan>
-					{strings.formatString(
-						strings.GET_CASHBACK_HEADER,
-						cashback,
-					)}
+					{intl.formatMessage('GET_CASHBACK_HEADER', cashback)}
 				</LSpan>
 
 				<InfoIconSvg

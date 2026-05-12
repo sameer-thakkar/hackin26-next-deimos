@@ -11,9 +11,9 @@ import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 const BnplTermsModal = ({
 	showBnplTermsInfo,
@@ -74,6 +74,7 @@ const linkStyles = css({
 });
 
 export const BnplTermsLink = () => {
+	const intl = useIntlAdapter();
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
 	const handleCloseModal = useCallback(() => {
@@ -97,7 +98,7 @@ export const BnplTermsLink = () => {
 				onClick={handleOpenModal}
 				size={'regular'}
 				data-qa-marker='rnpl-checkout-know-more-link'
-				text={`${strings.RESERVE_NOW_PAY_LATER.KNOW_MORE}.`}
+				text={`${intl.t('RESERVE_NOW_PAY_LATER.KNOW_MORE')}.`}
 				className={linkStyles}
 			/>
 			<BnplTermsModal

@@ -9,6 +9,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { formatTimeSuffix } from 'Utils/dateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCancellationPolicyString } from 'Utils/productUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
 
@@ -25,12 +26,14 @@ const InformationalBanner = ({
 	ticketValidity,
 	booking,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const { cancellable } = cancellationPolicy ?? {};
 	const bannerContent = getCancellationPolicyString({
 		cancellationPolicy,
 		ticketValidity,
 		booking,
 		isBookingFlow: true,
+		intl,
 	});
 
 	if (!cancellable) return null;

@@ -9,9 +9,9 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import PriceInfo from 'Components/common/priceInfo';
 
 import { getHumanReadableTime } from 'Utils/dateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { INVENTORY_DURATION_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -234,58 +234,64 @@ const TourTimeListItem = ({
 	inventoryType,
 	openCloseTime,
 	showOriginalPriceAsPrimary,
-}: Props) => (
-	<TourTimeList
-		isActive={isActive}
-		className={singleTimeSlotMode ? 'single-time-slot-mode' : ''}
-		// @ts-expect-error TS(2769): No overload matches this call.
-		onClick={
-			onDropDownItemSelect ? () => onDropDownItemSelect(timeSlot) : null
-		}
-	>
-		<div className='time-availability'>
-			<Conditional if={singleTimeSlotMode}>
-				<LP className='single-time-slot'>
-					{strings.AVAILABLE_ONLY_ON_TIME}
-				</LP>
-			</Conditional>
-			<Conditional if={getHumanReadableTime(timeSlot)}>
-				{getHumanReadableTime(timeSlot)}
-			</Conditional>
-		</div>
-		<div className='slot-info'>
-			<Conditional if={openCloseTime}>
-				<SlotInfo>
-					<span className='slot-info-text'>{openCloseTime}</span>
-				</SlotInfo>
-			</Conditional>
+}: Props) => {
+	const intl = useIntlAdapter();
 
-			<Conditional
-				if={
-					duration &&
-					inventoryType?.endsWith(
-						INVENTORY_DURATION_TYPE.FIXED_DURATION,
-					)
-				}
-			>
-				<SlotInfo>
-					<span className='slot-info-text'>
-						{strings.formatString(strings.VPVD_FIXED, duration)}
-					</span>
-				</SlotInfo>
-			</Conditional>
-		</div>
+	return (
+		<TourTimeList
+			isActive={isActive}
+			className={singleTimeSlotMode ? 'single-time-slot-mode' : ''}
+			// @ts-expect-error TS(2769): No overload matches this call.
+			onClick={
+				onDropDownItemSelect
+					? () => onDropDownItemSelect(timeSlot)
+					: null
+			}
+		>
+			<div className='time-availability'>
+				<Conditional if={singleTimeSlotMode}>
+					<LP className='single-time-slot'>
+						{intl.t('AVAILABLE_ONLY_ON_TIME')}
+					</LP>
+				</Conditional>
+				<Conditional if={getHumanReadableTime(timeSlot)}>
+					{getHumanReadableTime(timeSlot)}
+				</Conditional>
+			</div>
+			<div className='slot-info'>
+				<Conditional if={openCloseTime}>
+					<SlotInfo>
+						<span className='slot-info-text'>{openCloseTime}</span>
+					</SlotInfo>
+				</Conditional>
 
-		<Conditional if={!singleTimeSlotMode}>
-			<PriceBlock className={isActive ? `price-block` : ``}>
-				<PriceInfo
-					priceTag={priceTag}
-					hasSingleVariant={hasSingleVariant}
-					showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
-				/>
-			</PriceBlock>
-		</Conditional>
-	</TourTimeList>
-);
+				<Conditional
+					if={
+						duration &&
+						inventoryType?.endsWith(
+							INVENTORY_DURATION_TYPE.FIXED_DURATION,
+						)
+					}
+				>
+					<SlotInfo>
+						<span className='slot-info-text'>
+							{intl.formatMessage('VPVD_FIXED', duration)}
+						</span>
+					</SlotInfo>
+				</Conditional>
+			</div>
+
+			<Conditional if={!singleTimeSlotMode}>
+				<PriceBlock className={isActive ? `price-block` : ``}>
+					<PriceInfo
+						priceTag={priceTag}
+						hasSingleVariant={hasSingleVariant}
+						showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
+					/>
+				</PriceBlock>
+			</Conditional>
+		</TourTimeList>
+	);
+};
 
 export default TourTimeListItem;

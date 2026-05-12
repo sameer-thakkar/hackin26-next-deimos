@@ -19,9 +19,9 @@ import Conditional from 'Components/common/conditional';
 import LinkCTA from 'Components/common/linkCTA';
 
 import { trackEvent } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 const Swiper = dynamic(() =>
 	import(
@@ -44,6 +44,7 @@ const CategoriesAndSubCategories = forwardRef<
 		},
 		ref,
 	) => {
+		const intl = useIntlAdapter();
 		const initialCategory = useMemo(
 			() => Array.from(categoriesAndSubcategories.keys())[0],
 			[categoriesAndSubcategories],
@@ -226,16 +227,12 @@ const CategoriesAndSubCategories = forwardRef<
 							} = entityDetails;
 
 							const viewAllText = city
-								? strings.formatString(
-										strings.BROWSE_BY_THEMES
-											.VIEW_ALL_CATEGORY,
-										// @ts-ignore-next-line. To be fixed by the code owner
+								? intl.formatMessage(
+										'BROWSE_BY_THEMES.VIEW_ALL_CATEGORY', // @ts-ignore-next-line. To be fixed by the code owner
 										heading,
 								  )
-								: strings.formatString(
-										strings.BROWSE_BY_THEMES
-											.VIEW_ALL_CATEGORY,
-										// @ts-ignore-next-line. To be fixed by the code owner
+								: intl.formatMessage(
+										'BROWSE_BY_THEMES.VIEW_ALL_CATEGORY', // @ts-ignore-next-line. To be fixed by the code owner
 										name,
 								  );
 

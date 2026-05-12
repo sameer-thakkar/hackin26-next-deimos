@@ -10,8 +10,7 @@ import { DiscountTail } from 'Assets/svg/checkout/DiscountTail';
 
 import { useDelay } from 'Hooks/useDelay';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -54,6 +53,7 @@ export const DiscountStrip = ({
 	priceSavedAsString: string;
 	itineraryCardContainerRef: MutableRefObject<HTMLDivElement | null>;
 }) => {
+	const intl = useIntlAdapter();
 	const showAnimation = useDelay(400);
 
 	useEffect(() => {
@@ -77,8 +77,8 @@ export const DiscountStrip = ({
 			<DiscountDescription>
 				<DiscountCoupon />
 				<DiscountText>
-					{strings.formatString(
-						strings.WISHLIST_BTN_SAVED,
+					{intl.formatMessage(
+						'WISHLIST_BTN_SAVED',
 						priceSavedAsString ?? '',
 					)}
 				</DiscountText>

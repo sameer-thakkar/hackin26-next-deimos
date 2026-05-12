@@ -3,8 +3,7 @@ import React, { useEffect } from 'react';
 import styled from 'styled-components';
 
 import fetch from 'Utils/fetchWrapper';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const MessageWrapper = styled.div`
 	font-size: 30px;
@@ -36,6 +35,7 @@ const CancelButton = styled.button`
 `;
 
 const CancellationPage = (props: any) => {
+	const intl = useIntlAdapter();
 	const [isConfirmed, setIsConfirmed] = React.useState(false);
 
 	useEffect(() => {
@@ -60,12 +60,12 @@ const CancellationPage = (props: any) => {
 		<MessageWrapper>
 			<MessageText>
 				{isConfirmed
-					? strings.CANCELLATION_CONFIRMED_TEXT
-					: strings.CANCELLATION_CONFIRMATION_TEXT}
+					? intl.t('CANCELLATION_CONFIRMED_TEXT')
+					: intl.t('CANCELLATION_CONFIRMATION_TEXT')}
 			</MessageText>
 			{!isConfirmed && (
 				<CancelButton onClick={handleCancel}>
-					{strings.CANCELLATION_BUTTON_TEXT}
+					{intl.t('CANCELLATION_BUTTON_TEXT')}
 				</CancelButton>
 			)}
 		</MessageWrapper>

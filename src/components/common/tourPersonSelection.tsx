@@ -12,10 +12,9 @@ import { isBroadwayShow as isBroadwayShowfromBookingUtils } from 'Utils/bookingU
 import { formatPrice } from 'Utils/currencyUtils';
 import { getProfileText } from 'Utils/gen';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import type { PaxTypes } from 'ReduxTypes/paxStore';
-
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -390,6 +389,7 @@ type Props = {
 	showOriginalPriceAsPrimary?: boolean;
 	onPersonSelectionChange: (...args: any[]) => any;
 	paxTypes?: PaxTypes;
+	intl: TIntlAdapter;
 };
 
 class TourPersonSelection extends Component<Props> {
@@ -404,6 +404,7 @@ class TourPersonSelection extends Component<Props> {
 
 	// @ts-expect-error TS(7006): Parameter 'profile' implicitly has an 'any' type.
 	renderProfile = (profile, i, data, isOverlay = false) => {
+		const { intl } = this.props;
 		const {
 			currency,
 			selectionMap,
@@ -450,7 +451,7 @@ class TourPersonSelection extends Component<Props> {
 		const orignalPrice =
 			retailPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
 
-		const profileText = description || getProfileText(ageFrom, ageTo);
+		const profileText = description || getProfileText(ageFrom, ageTo, intl);
 		const paxName = paxTypes?.[type]?.displayName || displayName;
 
 		return (
@@ -477,7 +478,7 @@ class TourPersonSelection extends Component<Props> {
 						<p className='list-price'>
 							<span className='original-price'>
 								{formatPrice(showPrice, currency)}{' '}
-								{isOverlay ? strings.EACH : ''}
+								{isOverlay ? intl.t('EACH') : ''}
 							</span>
 						</p>
 

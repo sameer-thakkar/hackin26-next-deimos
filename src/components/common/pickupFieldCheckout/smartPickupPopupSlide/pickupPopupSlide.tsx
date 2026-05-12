@@ -23,14 +23,14 @@ import {
 	isPredefinedLocationPickup,
 	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const PickupPopupSlide = ({
 	isMobile = false,
 	onSetUserDetails,
 	onSetTourUserDetails,
 }: TPickupPopupSlideProps) => {
+	const intl = useIntlAdapter();
 	const {
 		showPickupSlide,
 		isMapView,
@@ -135,10 +135,9 @@ const PickupPopupSlide = ({
 									textStyle='subheading.large'
 									color='core.grey.800'
 								>
-									{
-										strings.PICKUP_FIELD_CHECKOUT
-											.MODAL_POPUP_TITLE
-									}
+									{intl.t(
+										'PICKUP_FIELD_CHECKOUT.MODAL_POPUP_TITLE',
+									)}
 								</Text>
 								<Conditional
 									if={isAreaLocationPickup(
@@ -149,10 +148,9 @@ const PickupPopupSlide = ({
 										textStyle='ui.label.small'
 										color='color.grey.800'
 									>
-										{
-											strings.PICKUP_FIELD_CHECKOUT
-												.PICKUP_AVAILABLE_ANYWHERE
-										}
+										{intl.t(
+											'PICKUP_FIELD_CHECKOUT.PICKUP_AVAILABLE_ANYWHERE',
+										)}
 									</Text>
 								</Conditional>
 							</Box>

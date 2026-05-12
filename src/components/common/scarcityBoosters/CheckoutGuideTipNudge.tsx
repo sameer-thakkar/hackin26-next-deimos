@@ -4,7 +4,7 @@ import { css, cx } from '@headout/pixie/css';
 
 import { CheckoutGuideTipNudgeBackground } from 'Assets/svg/scarcityBoosters';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { checkoutBoosterWrapperStyles } from './CheckoutTicketsLeftBooster';
 
@@ -34,16 +34,20 @@ const guideTipNudgeOverrideStyles = css({
 	},
 });
 
-const CheckoutGuideTipNudge = () => (
-	<div
-		className={cx(
-			checkoutBoosterWrapperStyles,
-			guideTipNudgeOverrideStyles,
-		)}
-	>
-		<CheckoutGuideTipNudgeBackground className='background' />
-		{strings.SCARCITY_BOOSTERS.FREE_GUIDED_TOUR.TIP_GUIDE_LATER}
-	</div>
-);
+const CheckoutGuideTipNudge = () => {
+	const intl = useIntlAdapter();
+
+	return (
+		<div
+			className={cx(
+				checkoutBoosterWrapperStyles,
+				guideTipNudgeOverrideStyles,
+			)}
+		>
+			<CheckoutGuideTipNudgeBackground className='background' />
+			{intl.t('SCARCITY_BOOSTERS.FREE_GUIDED_TOUR.TIP_GUIDE_LATER')}
+		</div>
+	);
+};
 
 export default CheckoutGuideTipNudge;

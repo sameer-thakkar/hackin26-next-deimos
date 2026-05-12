@@ -10,8 +10,7 @@ import { getBillableCurrencyMessageAndDescription } from 'Components/desktop/boo
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
 import { useDelay } from 'Hooks/useDelay';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -69,6 +68,7 @@ export const OverflowTotalPayable = ({
 	id: string;
 	isPaymentPage?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const {
 		billableCurrency,
 		billablePriceAsString,
@@ -94,6 +94,7 @@ export const OverflowTotalPayable = ({
 
 	const { toolTipMessage: billableCurrencyInfo } =
 		getBillableCurrencyMessageAndDescription({
+			intl,
 			showUserBillableCurrency,
 			userBillableCurrency,
 			userBillableCurrencyCode,
@@ -113,7 +114,7 @@ export const OverflowTotalPayable = ({
 			<BlendedBackground />
 			<Layout>
 				<Heading data-qa-marker='ot-total-payable-text'>
-					{strings.CP_TOTAL_PAYABLE}
+					{intl.t('CP_TOTAL_PAYABLE')}
 				</Heading>
 				<PriceBlock>
 					<Heading>{priceAsString}</Heading>

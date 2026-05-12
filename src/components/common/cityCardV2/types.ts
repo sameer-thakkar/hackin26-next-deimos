@@ -9,4 +9,5 @@ export type TCityCardV2Props = {
 	showDiscoverableOnly?: boolean;
 	ranking?: number;
 	sectionName?: string;
+	renderImageInServer?: boolean;
 };

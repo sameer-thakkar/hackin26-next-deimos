@@ -4,15 +4,18 @@ import { css, cx } from '@headout/pixie/css';
 
 import { LabelWithTooltip } from 'Components/labelWithTooltip';
 
-import { strings } from 'Constants/strings';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 export const CvvTooltip = () => {
+	const intl = useIntlAdapter();
+
 	return (
 		<LabelWithTooltip
-			label={<CvvLabel />}
+			label={<CvvLabel intl={intl} />}
 			position='top'
-			tooltipHeader={<TooltipHeading />}
-			tooltipContent={<TooltipContent />}
+			tooltipHeader={<TooltipHeading intl={intl} />}
+			tooltipContent={<TooltipContent intl={intl} />}
 		/>
 	);
 };
@@ -20,16 +23,16 @@ export const CvvTooltip = () => {
 const cvvLabelStyles = css({
 	textStyle: 'ui.label.large.heavy',
 });
-const CvvLabel = () => (
-	<Text className={cvvLabelStyles}>{strings.PMP_CARD_CVV.title}</Text>
+const CvvLabel = ({ intl }: { intl: TIntlAdapter }) => (
+	<Text className={cvvLabelStyles}>{intl.t('PMP_CARD_CVV.title')}</Text>
 );
 
 const tooltipHeadingStyles = css({
 	textStyle: 'subheading.regular',
 });
-const TooltipHeading = () => (
+const TooltipHeading = ({ intl }: { intl: TIntlAdapter }) => (
 	<Text className={tooltipHeadingStyles}>
-		{strings.SAVED_CARDS.CVV_TOOLTIP.HEADER}
+		{intl.t('SAVED_CARDS.CVV_TOOLTIP.HEADER')}
 	</Text>
 );
 
@@ -53,7 +56,7 @@ const styles = {
 	}),
 };
 
-const TooltipContent = () => (
+const TooltipContent = ({ intl }: { intl: TIntlAdapter }) => (
 	<div className={cx(styles.cardInfoRow, styles.topRow)}>
 		<Icon
 			svg={CreditCardSvg}
@@ -62,7 +65,7 @@ const TooltipContent = () => (
 			className={styles.cardInfoIcon}
 		/>
 		<Text className={styles.cardInfoText}>
-			{strings.SAVED_CARDS.CVV_TOOLTIP.CONTENT}
+			{intl.t('SAVED_CARDS.CVV_TOOLTIP.CONTENT')}
 		</Text>
 	</div>
 );

@@ -6,15 +6,13 @@ import {
 	getLocalizedCount,
 } from '@headout/espeon/utils/number';
 
-import { strings } from 'Constants/strings';
-
 import {
 	COMPACT_FORMAT_LANGS,
 	MIN_AVERAGE_RATING_FOR_BADGE,
 	MIN_RATINGS_COUNT_FOR_BADGE,
 	TOP_RANKING_COUNT,
 } from './constants';
-import type { TGetBannerBadgesParams } from './types';
+import type { TGetBannerBadgesParams, TMastheadIntl } from './types';
 
 /**
  * Checks if ratings badge should be shown following Kirby's pattern
@@ -33,7 +31,9 @@ const shouldShowRatingBadge = (ratingsInfo?: {
 
 export const getBannerBadges = ({
 	ratingsInfo,
+	isPartner,
 	lang,
+	intl,
 }: TGetBannerBadgesParams): TBannerBadgeConfig[] => {
 	const badges = [];
 	const formattedRatingCount = ratingsInfo
@@ -44,10 +44,11 @@ export const getBannerBadges = ({
 			  )
 			: getLocalizedCount(ratingsInfo.ratingsCount, getLanguage(lang))
 		: '';
-	const ratingsText = strings.formatString(
-		strings.COLLECTIONS_PAGE.HEADER.RATINGS_LABEL,
+	const ratingsText = intl.formatMessage(
+		'COLLECTIONS_PAGE.HEADER.RATINGS_LABEL',
 		formattedRatingCount,
 	);
+	const authorisedText = intl.t('COLLECTIONS_PAGE.HEADER.AUTHORISED_LABEL');
 	const showRatingsBadge = shouldShowRatingBadge(ratingsInfo);
 
 	if (showRatingsBadge) {
@@ -55,6 +56,14 @@ export const getBannerBadges = ({
 			badgeText: ratingsText,
 			badgeSubtitle: `${ratingsInfo!.averageRating}/5`,
 			type: EBannerBadgeType.Reviews,
+		});
+	}
+
+	if (isPartner) {
+		badges.push({
+			badgeText: authorisedText,
+			badgeSubtitle: '',
+			type: EBannerBadgeType.Authorised,
 		});
 	}
 
@@ -89,11 +98,12 @@ export const hasTopRanking = (
 export const getHeadingText = (
 	collection: { displayName: string } | undefined,
 	isCurated: boolean,
+	intl: TMastheadIntl,
 ) => {
 	if (!collection) return '';
 	return isCurated
-		? strings.formatString(
-				strings.COLLECTIONS_PAGE.HEADER.EXPERIENCE_ONLY_THE_BEST,
+		? intl.formatMessage(
+				'COLLECTIONS_PAGE.HEADER.EXPERIENCE_ONLY_THE_BEST',
 				collection.displayName,
 		  )
 		: collection.displayName;
@@ -103,13 +113,11 @@ export const getDescriptionText = (
 	collection: { content?: { subtext?: string } } | undefined,
 	isCurated: boolean,
 	poiCount: number,
+	intl: TMastheadIntl,
 ) => {
 	if (!collection) return '';
 	return isCurated
-		? strings.formatString(
-				strings.COLLECTIONS_PAGE.HEADER.DESCRIPTION,
-				poiCount,
-		  )
+		? intl.formatMessage('COLLECTIONS_PAGE.HEADER.DESCRIPTION', poiCount)
 		: collection.content?.subtext || '';
 };
 
@@ -117,17 +125,18 @@ export const getRankingText = (
 	cityDisplayName: string | undefined,
 	hasRanking: boolean,
 	collectionRanking: { rank: number; totalCount: number } | undefined,
+	intl: TMastheadIntl,
 ) => {
 	if (!cityDisplayName) return '';
 	return hasRanking && collectionRanking
-		? strings.formatString(
-				strings.COLLECTIONS_PAGE.HEADER.OUT_OF,
+		? intl.formatMessage(
+				'COLLECTIONS_PAGE.HEADER.OUT_OF',
 				collectionRanking.rank,
 				collectionRanking.totalCount,
 				cityDisplayName,
 		  )
-		: strings.formatString(
-				strings.COLLECTIONS_PAGE.HEADER.TOP_RANKING,
+		: intl.formatMessage(
+				'COLLECTIONS_PAGE.HEADER.TOP_RANKING',
 				cityDisplayName,
 		  );
 };

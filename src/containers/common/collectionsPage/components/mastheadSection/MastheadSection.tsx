@@ -10,9 +10,9 @@ import { useMastheadData } from 'Containers/common/collectionsPage/hooks/useMast
 
 import { trackEvent } from 'Utils/analytics';
 import { scheduleIdleTask } from 'Utils/deferUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import type { TMastheadSectionProps } from './types';
 import { getBannerBadges } from './utils';
@@ -22,6 +22,7 @@ export const MastheadSection = ({
 	onReadMoreClick,
 	secondaryCityCode,
 }: TMastheadSectionProps) => {
+	const intl = useIntlAdapter();
 	const {
 		collection,
 		headingText,
@@ -38,7 +39,7 @@ export const MastheadSection = ({
 		language,
 		loading,
 		error,
-	} = useMastheadData({ collectionId, secondaryCityCode });
+	} = useMastheadData({ collectionId, secondaryCityCode, intl });
 
 	const rankingClickTracker = useCallback(() => {
 		scheduleIdleTask(() =>
@@ -63,8 +64,9 @@ export const MastheadSection = ({
 			getBannerBadges({
 				ratingsInfo,
 				lang: language,
+				intl,
 			}),
-		[ratingsInfo, language],
+		[ratingsInfo, language, intl],
 	);
 
 	if (loading || !collection || error) {
@@ -89,7 +91,7 @@ export const MastheadSection = ({
 			}
 			descriptionMaxLength={146}
 			onReadMoreClick={onReadMoreClick}
-			readMoreText={strings.READ_MORE}
+			readMoreText={intl.t('READ_MORE')}
 			overrideStyles={mastheadOverrideStyles}
 			{...(!isMobile && {
 				bannerImageURL: imageUrl ?? '',

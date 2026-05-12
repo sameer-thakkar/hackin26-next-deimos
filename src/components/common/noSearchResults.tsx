@@ -5,8 +5,9 @@ import { Text } from '@headout/eevee';
 import { Image } from '@headout/espeon/components/common/Image';
 import { css } from '@headout/pixie/css';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import { EMPTY_STATE_IMAGS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -30,6 +31,7 @@ const StyledContainer = styled.div`
 `;
 
 const NoSearchResults = () => {
+	const intl = useIntlAdapter();
 	return (
 		<StyledContainer>
 			<Image
@@ -50,10 +52,10 @@ const NoSearchResults = () => {
 				marginTop='space.16'
 				align='center'
 			>
-				{strings.SEARCH_LIST_PAGE.NO_RESULT_TITLE}
+				{intl.t('SEARCH_LIST_PAGE.NO_RESULT_TITLE')}
 			</Text>
 			<Text textStyle='para.small' marginTop='space.2' align='center'>
-				{strings.SEARCH_LIST_PAGE.NO_RESULT_SUBTITLE}
+				{intl.t('SEARCH_LIST_PAGE.NO_RESULT_SUBTITLE')}
 			</Text>
 		</StyledContainer>
 	);

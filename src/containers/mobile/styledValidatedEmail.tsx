@@ -6,8 +6,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Tickets } from 'Assets/svg/checkout/ticket';
 
 import { useDelay } from 'Hooks/useDelay';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -41,14 +40,18 @@ export const StyledValidatedEmail = ({
 }: {
 	emailValue: string;
 }) => {
+	const intl = useIntlAdapter();
 	const animate = useDelay(50);
+	const emailTemplate = intl.getTemplate(
+		'MWEB_CHECKOUT_PAGE.EMAIL_DESTINATION',
+	);
+	const [emailPrefix, emailSuffix = ''] = emailTemplate.split('{0}');
 
 	return (
 		<EmailValueContainer $renderEl={animate}>
-			{strings.formatString(
-				strings.MWEB_CHECKOUT_PAGE.EMAIL_DESTINATION,
-				<span>{emailValue}</span>,
-			)}
+			{emailPrefix}
+			<span>{emailValue}</span>
+			{emailSuffix}
 			<div className='icon-container'>
 				<Tickets />
 			</div>

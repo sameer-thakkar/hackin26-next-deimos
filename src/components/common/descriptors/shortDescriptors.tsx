@@ -6,6 +6,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { getDescriptorObject } from 'Utils/productUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -73,9 +74,10 @@ const SHORT_DESCRIPTORS_CODE: ProductDescriptor[] = [
 ];
 
 const ShortDescriptors = ({ descriptors }: TShortDescriptorsProps) => {
+	const intl = useIntlAdapter();
 	const mappedDescriptors = descriptors
 		.filter(({ code }) => SHORT_DESCRIPTORS_CODE.includes(code))
-		.map(({ code }) => getDescriptorObject(code));
+		.map(({ code }) => getDescriptorObject(code, intl));
 
 	return (
 		<DescriptorsWrapper className='short-descriptors'>

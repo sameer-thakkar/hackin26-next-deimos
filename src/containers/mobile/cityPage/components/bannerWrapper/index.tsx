@@ -1,13 +1,13 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import { getCitiesMap, getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { searchBarOverrideStyles } from 'Containers/mobile/cityPage/styles';
 
 import SearchBox from 'Components/common/searchBox';
 
 import { getCityDescription, getCityImage } from 'Utils/cityUtils';
-import { getCitiesMap, getCurrentCityCode } from 'Utils/stateUtils';
 
 import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 
@@ -18,8 +18,8 @@ const CityBannerMweb = dynamic(() =>
 );
 
 export const BannerWrapper: React.FC = () => {
-	const currentCityCode = useSelector(getCurrentCityCode);
-	const citiesMap = useSelector(getCitiesMap);
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
+	const citiesMap = useZStore(getCitiesMap);
 	const bannerUrl = getCityImage(citiesMap, currentCityCode);
 	const bannerSubtext = getCityDescription(citiesMap, currentCityCode);
 	const cityDisplayName = citiesMap?.[currentCityCode]?.displayName;

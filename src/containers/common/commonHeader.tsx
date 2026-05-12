@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
@@ -10,6 +11,7 @@ import {
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
@@ -64,7 +66,11 @@ const CommonHeader = (props: any) => {
 		currentPage,
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { lang = 'en' } = query;
+	const storeLang = useSelector(getCurrentLanguageCode);
+	const lang = useMemo(
+		() => String(storeLang || 'en').toLowerCase(),
+		[storeLang],
+	);
 
 	const isCityPage = isCityPageUrl(location.pathname);
 	const isGuaranteePage = doesCurrentRouteIncludeString(

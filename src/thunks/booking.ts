@@ -38,6 +38,8 @@ import {
 	getSupportedPaymentMethods,
 } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
+import { intlAdapter } from 'I18n/intlAdapter';
+import { loadMessages } from 'I18n/loadMessages';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
@@ -74,7 +76,6 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 export interface TExternalPaymentSourceInfo {
 	bic: string;
@@ -158,11 +159,14 @@ const handlePostBooking =
 
 export const handleBookingError =
 	({ err, bookingRequest }: { err: any; bookingRequest: TBookingRequest }) =>
-	(dispatch: React.Dispatch<any>, getState: () => any) => {
+	async (dispatch: React.Dispatch<any>, getState: () => any) => {
 		const error = new Error((err && err.message) || 'Unknown error');
 		const { id, paymentMethod } = bookingRequest;
 
 		const state = getState();
+		const lang = getCurrentLanguageCode(state);
+		const messages = await loadMessages({ lang });
+		const intl = intlAdapter({ messages: messages as any });
 
 		enableCheckoutTokenization(bookingRequest);
 		Object.assign(error, err);
@@ -200,7 +204,7 @@ export const handleBookingError =
 			const errorMessage =
 				err.localisedMessage ||
 				err.message ||
-				strings.FAILED_PAYMENT_RETRY;
+				intl.t('FAILED_PAYMENT_RETRY');
 
 			// Handle payment retry flow
 			if (isRedirectFlowType) {

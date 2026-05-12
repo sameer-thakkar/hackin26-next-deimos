@@ -15,6 +15,7 @@ import { HappyCustomersSvg } from 'Assets/svg/trust/HappyCustomersSvg';
 
 import PlatformUtils from 'Utils/platformUtils';
 import {
+	getBookingTgids,
 	getCurrentLanguageCode,
 	getDomainConfig,
 	getGuestCount,
@@ -22,9 +23,9 @@ import {
 	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { FALLBACK_GUEST_COUNT } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -104,8 +105,9 @@ type WhyHeadoutStripProps = {
 };
 
 const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
+	const intl = useIntlAdapter();
 	const router = useRouter();
-	const { id } = router.query || {};
+	const { id: routeId } = router.query || {};
 	const guestCount = useSelector(state => {
 		return getGuestCount(state);
 	});
@@ -114,6 +116,7 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 	});
 	const isDesktop = PlatformUtils.isDesktop();
 	const isNewSelectPage = useSelector(state => {
+		const id = routeId || getBookingTgids(state)?.[0];
 		const { desktop, mweb } = getSelectPageExperimentFlow(state, id) ?? {};
 		return desktop || mweb;
 	});
@@ -121,6 +124,15 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 		guestCount === FALLBACK_GUEST_COUNT
 			? FALLBACK_GUEST_COUNT
 			: Math.floor(guestCount / 1e6);
+
+	const itemsMobile =
+		intl.getMessage<Array<{ title: string; description: string }>>(
+			'GWHS_ITEMS_MOBILE',
+		);
+	const itemsDesktop =
+		intl.getMessage<Array<{ title: string; description: string }>>(
+			'GWHS_ITEMS_DESKTOP',
+		);
 
 	const getSvg = (symbol: any) => {
 		switch (symbol) {
@@ -201,7 +213,7 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 					color: 'semantic.text.grey.2',
 				})}
 			>
-				{strings.formatString(strings.GWHS_TITLE_DESKTOP, totalServed)}
+				{intl.formatMessage('GWHS_TITLE_DESKTOP', totalServed)}
 			</LH2>
 			<div className='content'>
 				<div className='trustpilot-container'>
@@ -213,22 +225,19 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 				</div>
 				{getWhyBlock(
 					'happy-customers',
-					strings.formatString(
-						strings.GWHS_ITEMS_DESKTOP[0].title,
-						totalServed,
-					),
-					strings.GWHS_ITEMS_MOBILE[0].description,
+					intl.formatString(itemsDesktop[0].title, totalServed),
+					itemsMobile[0].description,
 				)}
 
 				{getWhyBlock(
 					'feature-media',
-					strings.GWHS_ITEMS_DESKTOP[2].title,
-					strings.GWHS_ITEMS_DESKTOP[2].description,
+					itemsDesktop[2].title,
+					itemsDesktop[2].description,
 				)}
 				{getWhyBlock(
 					'customer-support-logo',
-					strings.GWHS_ITEMS_DESKTOP[3].title,
-					strings.GWHS_ITEMS_DESKTOP[3].description,
+					itemsDesktop[3].title,
+					itemsDesktop[3].description,
 				)}
 			</div>
 		</StripContainerStyled>

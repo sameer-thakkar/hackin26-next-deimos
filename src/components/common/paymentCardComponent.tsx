@@ -11,12 +11,12 @@ import {
 	isValidCardNo,
 } from 'Utils/paymentUtils';
 import { checkCardDetail } from 'Utils/validationUtils';
-
-import { strings } from 'Constants/strings';
+import type { TIntlAdapter } from 'I18n/types';
 
 import type { TPaymentCard } from './paymentFields/interface';
 
 type Props = {
+	intl: TIntlAdapter<string, string>;
 	booking?: any;
 	pricing?: any;
 	product?: any;
@@ -40,6 +40,10 @@ type Props = {
 };
 
 export default class PaymentCardComponent extends React.Component<Props> {
+	protected getIntl(): TIntlAdapter<string, string> {
+		return this.props.intl;
+	}
+
 	onCardHolderNameChange = (value: any) => {
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		this.props.onCardHolderNameChange(value);
@@ -107,10 +111,11 @@ export default class PaymentCardComponent extends React.Component<Props> {
 				normalizeCardNumber(currentCardNumberText) !==
 				normalizedNewValue
 			) {
+				const intl = this.getIntl();
 				(this as any).cardError = !isCardNumberPotentiallyValid(
 					normalizedNewValue,
 				)
-					? strings.CPUD_ENTER_VALID_CARD
+					? intl.t('CPUD_ENTER_VALID_CARD')
 					: null;
 
 				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
@@ -121,8 +126,9 @@ export default class PaymentCardComponent extends React.Component<Props> {
 			 * Instantly validate on 16 digits
 			 */
 			if (normalizedNewValue.length === 16) {
+				const intl = this.getIntl();
 				(this as any).cardError = !isValidCardNo(normalizedNewValue)
-					? strings.CPUD_ENTER_VALID_CARD
+					? intl.t('CPUD_ENTER_VALID_CARD')
 					: null;
 			}
 			(this as any).setPaymentCardIcon(normalizedNewValue);

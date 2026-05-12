@@ -12,8 +12,7 @@ import type { GalleryType } from 'Components/mobile/productBannerCarousel/interf
 import { ImageSvg } from 'Assets/commonSvgs';
 
 import { getThumbnailFromYTVideoUrl } from 'Utils/productUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 
@@ -168,6 +167,7 @@ const MultiMediaBanner = ({
 	onGalleryChange,
 	onGalleryMediaClick,
 }: MediaBannerProps) => {
+	const intl = useIntlAdapter();
 	const [initialIndex, setInitialIndex] = useState(0);
 	const [galleryMedia, setGalleryMedia] = useState(imageUploads);
 	const [showGallery, setShowGallery] = useState(false);
@@ -277,7 +277,7 @@ const MultiMediaBanner = ({
 						btnType={'white'}
 						variant={'primary'}
 						icon={<ImageSvg width={'16'} height={'16'} />}
-						primaryText={strings.VIEW_ALL_IMAGES}
+						primaryText={intl.t('VIEW_ALL_IMAGES')}
 						onClick={() => handleShowGallery(0)}
 						data-qa-marker={'view-all-images-button'}
 						data-qa-id={'view-all-images-button'}

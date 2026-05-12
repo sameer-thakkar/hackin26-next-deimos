@@ -1,6 +1,7 @@
 import type { Dispatch, SetStateAction } from 'react';
 
 import type { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import type { TIntlMessages } from 'I18n/types';
 
 import type { FILTER_VIEW_PAGE_TYPE } from 'Constants/constants';
 
@@ -13,6 +14,8 @@ export type TCategoryPageProps = {
 	helmetFunctions: any;
 	pageSortingParams: string;
 	lang: string;
+	/** Bundled next-intl messages from `getAppCommonPageProps` — used by SubCategoryCarousel SSR. */
+	messages: TIntlMessages;
 	payloadLongFormContent: Record<string, any>;
 };
 

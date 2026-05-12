@@ -13,6 +13,8 @@ import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { shouldEnableApplePay } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { intlAdapter } from 'I18n/intlAdapter';
+import type { TIntlAdapter, TIntlMessages } from 'I18n/types';
 
 import { handleBookingError } from 'Thunks/booking';
 import { setBookingId, setBookingResponseData } from 'Actions/booking';
@@ -39,7 +41,6 @@ import {
 	PAYPAL_SDK,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { sendException } from './coralogix/log';
 import { getItineraryDetailsFromBooking } from './bookingUtils';
@@ -54,6 +55,31 @@ import {
 	getRedirectResultFromUrl,
 	getSecureIdFromUrl,
 } from './urlUtils';
+
+const getPaymentMethodCatalogLabel = (
+	paymentMethod: string,
+	{
+		lang: _lang,
+		messages,
+	}: {
+		lang?: string;
+		messages?: TIntlMessages;
+	} = {},
+): string | undefined => {
+	const pm = intlAdapter({
+		messages,
+	}).getMessage<Record<string, string>>('PAYMENT_METHOD');
+	if (
+		pm &&
+		typeof pm === 'object' &&
+		!Array.isArray(pm) &&
+		paymentMethod in pm
+	) {
+		const v = (pm as Record<string, string>)[paymentMethod];
+		return typeof v === 'string' ? v : undefined;
+	}
+	return undefined;
+};
 
 export const fetchPaymentToken = (bookingRequest: any) => {
 	const { paymentGatewayType, paymentCard } = bookingRequest;
@@ -179,10 +205,12 @@ export const isPaymentGatewaySupported = ({
 export const getPaymentMethodDisplayName = (
 	supportedPaymentMethods: any,
 	paymentMethod: any,
+	intlOptions?: {
+		lang?: string;
+		messages?: TIntlMessages;
+	},
 ) =>
-	strings.PAYMENT_METHOD[
-		paymentMethod as keyof typeof strings.PAYMENT_METHOD
-	] ||
+	getPaymentMethodCatalogLabel(String(paymentMethod), intlOptions) ||
 	getPaymentMethodInfo({ supportedPaymentMethods, paymentMethod })
 		?.displayName ||
 	capitalizeFirstLetter(String(paymentMethod).split('_').join(' '));
@@ -647,9 +675,10 @@ const onRetryCTAClicked = ({
 	isCheckoutFlowSDKEnabledForCard: boolean;
 	savedCardDetails?: TSavedCardState;
 }) => {
+	const intl = intlAdapter({});
 	if (paymentMethod === undefined) {
 		return notify.show({
-			text: strings.SELECT_PAYMENT_METHOD,
+			text: intl.t('SELECT_PAYMENT_METHOD'),
 			type: 'error',
 			timeout: 3000,
 		});
@@ -726,23 +755,38 @@ export const getPaymentSectionHeading = ({
 	isReserveNowPayLaterSelected,
 	isRetryFlow,
 	isPayNowPage,
+	lang: _lang,
+	messages,
+	intl: providedIntl,
 }: {
 	hasOnlySinglePaymentMethod?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
 	isRetryFlow?: boolean;
 	isPayNowPage?: boolean;
+	lang?: string;
+	messages?: TIntlMessages;
+	intl?: TIntlAdapter;
 }): string => {
+	const intlLocal = providedIntl ?? intlAdapter({ messages });
 	switch (true) {
 		case isPayNowPage:
-			return strings.PAY_NOW.HEADING;
+			return intlLocal.getMessage<string>('PAY_NOW.HEADING');
 		case isReserveNowPayLaterSelected:
-			return strings.RESERVE_NOW_PAY_LATER.PAYMENT_HEADING;
+			return intlLocal.getMessage<string>(
+				'RESERVE_NOW_PAY_LATER.PAYMENT_HEADING',
+			);
 		case hasOnlySinglePaymentMethod:
-			return strings.MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE;
+			return intlLocal.getMessage<string>(
+				'MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE',
+			);
 		case isRetryFlow:
-			return strings.RETRY_PAYMENT.RETRY_PAYEMENT_WITH;
+			return intlLocal.getMessage<string>(
+				'RETRY_PAYMENT.RETRY_PAYEMENT_WITH',
+			);
 		default:
-			return strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION;
+			return intlLocal.getMessage<string>(
+				'CHECKOUT_PAGE.SELECT_PAYMENT_OPTION',
+			);
 	}
 };
 

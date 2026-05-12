@@ -15,8 +15,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { isGuidedTourFlow, isSingleVariantProduct } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 
@@ -78,6 +77,7 @@ export const SwipesheetTitle = ({
 	handleBackButtonClick: (previousStage: 'variant' | 'time' | null) => void;
 	handleCloseButtonClick: () => void;
 }) => {
+	const intl = useIntlAdapter();
 	const [showBackButton, setShowBackButton] = useState(false);
 
 	const {
@@ -130,16 +130,16 @@ export const SwipesheetTitle = ({
 	const getTitle = useCallback(() => {
 		switch (selectionStage) {
 			case 'variant':
-				return strings.SELECT_YOUR_OPTION;
+				return intl.t('SELECT_YOUR_OPTION');
 			case 'time':
-				if (isSingleTime) return strings.SINGLE_TIME;
-				return strings.SELECT_TIME;
+				if (isSingleTime) return intl.t('SINGLE_TIME');
+				return intl.t('SELECT_TIME');
 			case 'pax':
-				return strings.CP_SELECT_NUMBER_OF_TIX;
+				return intl.t('CP_SELECT_NUMBER_OF_TIX');
 			case 'loadingCheckout':
-				return strings.CP_SELECT_NUMBER_OF_TIX;
+				return intl.t('CP_SELECT_NUMBER_OF_TIX');
 		}
-	}, [selectionStage, isSingleTime]);
+	}, [selectionStage, isSingleTime, intl]);
 
 	const getPreviousStage = () => {
 		switch (selectionStage) {

@@ -7,11 +7,11 @@ import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/currencyUtils';
 import { getAvailableInventory } from 'Utils/pricingUtils';
 import { getBreakup } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { getAllPaxTypes } from 'Reducers/paxStore';
 
 import { PROFILE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { PriceDetail } from './PriceDetail';
 
@@ -28,6 +28,7 @@ export const ComboPaxDetails = ({
 	isMobile?: boolean;
 	shouldShowEachPaxPrice?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const { pricing, product } = useBookingState({ id });
 	const { breakup, paxTypes } = useSelector(state => ({
 		breakup: getBreakup(state),
@@ -89,7 +90,9 @@ export const ComboPaxDetails = ({
 								<PriceDetail
 									selection={
 										shouldShowEachPaxPrice
-											? `${paxSelectionText} (${priceForSinglePax} ${strings.EACH})`
+											? `${paxSelectionText} (${priceForSinglePax} ${intl.t(
+													'EACH',
+											  )})`
 											: paxSelectionText
 									}
 									price={priceText}
@@ -109,8 +112,8 @@ export const ComboPaxDetails = ({
 		<>
 			<Conditional if={Number(tourGroupSize) > 0 && groupPrice}>
 				<PriceDetail
-					selection={strings.formatString(
-						strings.PPD_GROUP_SIZE,
+					selection={intl.formatMessage(
+						'PPD_GROUP_SIZE',
 						tourGroupSize || 0,
 					)}
 					price={formatPrice(groupPrice, product.currency)}

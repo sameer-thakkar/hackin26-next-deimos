@@ -4,6 +4,11 @@ import { connect } from 'react-redux';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCityByCode,
+} from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -18,10 +23,10 @@ import { trackSectionViews } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -92,6 +97,7 @@ interface Props {
 }
 
 const CategoriesPage = (props: Props) => {
+	const intl = useIntlAdapter();
 	const {
 		helmetFunctions,
 		cityDisplayName,
@@ -109,8 +115,8 @@ const CategoriesPage = (props: Props) => {
 						return (
 							isCategory && (
 								<Link
-									href={href}
-									as={as}
+									prefetch={false}
+									href={as || href}
 									key={id}
 									passHref
 									legacyBehavior
@@ -142,7 +148,13 @@ const CategoriesPage = (props: Props) => {
 				categoryAndSubCategoryInfo;
 			return (
 				isCategory && (
-					<Link href={href} as={as} key={id} passHref legacyBehavior>
+					<Link
+						prefetch={false}
+						href={as || href}
+						key={id}
+						passHref
+						legacyBehavior
+					>
 						<CategoryBlock
 							className={'category-block'}
 							as={'a'}
@@ -183,8 +195,8 @@ const CategoriesPage = (props: Props) => {
 			<Conditional if={cityCode}>
 				<HeadingSection>
 					<LH2 className={'name'}>
-						{strings.formatString(
-							strings.CATEGORY_PAGE.CATEGORIES_CITY,
+						{intl.formatMessage(
+							'CATEGORY_PAGE.CATEGORIES_CITY',
 							cityDisplayName,
 						)}
 					</LH2>
@@ -196,8 +208,8 @@ const CategoriesPage = (props: Props) => {
 			<HeadingSection>
 				<LH2 className={'name'}>
 					{cityCode
-						? strings.CATEGORY_PAGE.CATEGORIES_GLOBAL
-						: strings.CATEGORIES}
+						? intl.t('CATEGORY_PAGE.CATEGORIES_GLOBAL')
+						: intl.t('CATEGORIES')}
 				</LH2>
 			</HeadingSection>
 			<CategoriesGridSection>
@@ -219,13 +231,17 @@ const CategoriesPage = (props: Props) => {
 
 const mapStateToProps = (state, ownProps) => {
 	const { cityCode, lang } = ownProps;
+	const zState = ownProps?.zState ?? {};
 	const cityDisplayName = cityCode
-		? state?.city?.citiesMap?.[cityCode]?.displayName
+		? getCityByCode(zState, cityCode)?.displayName
 		: '';
 	const categoriesAndSubCategoriesInfoByCityCode =
 		getCategoriesAndSubCategoriesInfo(state, ownProps);
 	const categoriesAndSubCategoriesInfoWorldWide =
-		getCategoriesAndSubCategoriesInfo(state, { lang });
+		getCategoriesAndSubCategoriesInfo(state, {
+			lang,
+			messages: ownProps.messages,
+		});
 	return {
 		categoriesAndSubCategoriesInfoByCityCode,
 		categoriesAndSubCategoriesInfoWorldWide,
@@ -234,4 +250,10 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-export default connect(mapStateToProps)(CategoriesPage);
+const ConnectedCategoriesPage = connect(mapStateToProps)(CategoriesPage);
+
+export default withZustandStore(ConnectedCategoriesPage, {
+	selector: state => ({
+		cities: getZCitiesMap(state),
+	}),
+});

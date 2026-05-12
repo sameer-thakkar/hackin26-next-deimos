@@ -1,5 +1,7 @@
 import type { MutableRefObject } from 'react';
 
+import type { TIntlAdapter } from 'I18n/types';
+
 /**
  * Configuration for a below-fold section
  */
@@ -36,12 +38,15 @@ export type TBelowFoldSectionConfig = {
 	overrideStyles?: Record<string, unknown>;
 };
 
+export type TBelowFoldSectionIntl = Pick<TIntlAdapter, 't'>;
+
 export type TGetDesktopSectionsParams = {
 	similarCollectionsHeading: string;
 	cityCode: string | undefined;
 	isDayTripCollection: boolean;
 	shouldShowBlogSection: boolean;
 	secondaryCityCode?: string;
+	intl: TBelowFoldSectionIntl;
 };
 
 export type TGetMobileSectionsParams = {
@@ -50,12 +55,14 @@ export type TGetMobileSectionsParams = {
 	isDayTripCollection: boolean;
 	shouldShowBlogSection: boolean;
 	secondaryCityCode?: string;
+	intl: TBelowFoldSectionIntl;
 };
 
 export type TGetEntertainmentSectionsParams = {
 	similarCollectionsHeading: string;
 	cityCode: string | undefined;
 	isMobile: boolean;
+	intl: TBelowFoldSectionIntl;
 };
 
 /**

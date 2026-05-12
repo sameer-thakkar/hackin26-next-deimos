@@ -2,8 +2,7 @@ import dateFormat from 'dateformat';
 import type { Dayjs } from 'dayjs';
 
 import dayjs from 'Utils/dayjsUtil';
-
-import { strings } from 'Constants/strings';
+import type { TIntlAdapter } from 'I18n/types';
 
 /**
  * Converts the given date to format provided
@@ -31,7 +30,10 @@ export const formatTime = (
 	return format(jsDate, formatAsString);
 };
 
-export const formatDurationToHoursMinutes = (durationInMillis: number) => {
+export const formatDurationToHoursMinutes = (
+	durationInMillis: number,
+	intl: TIntlAdapter,
+) => {
 	const duration = dayjs.duration(durationInMillis);
 	const days = duration.days();
 	let hours = duration.hours();
@@ -46,16 +48,16 @@ export const formatDurationToHoursMinutes = (durationInMillis: number) => {
 	if (hours > 0) {
 		res = `${res} ${hours}${
 			hours > 1
-				? strings.BOOKING_PAGE_TIME.HOURS
-				: strings.BOOKING_PAGE_TIME.HOUR
+				? intl.getMessage<string>('BOOKING_PAGE_TIME.HOURS')
+				: intl.getMessage<string>('BOOKING_PAGE_TIME.HOUR')
 		}`;
 	}
 
 	if (minutes > 0) {
 		res = `${res} ${minutes}${
 			minutes > 1
-				? strings.BOOKING_PAGE_TIME.MINUTES
-				: strings.BOOKING_PAGE_TIME.MINUTE
+				? intl.getMessage<string>('BOOKING_PAGE_TIME.MINUTES')
+				: intl.getMessage<string>('BOOKING_PAGE_TIME.MINUTE')
 		}`;
 	}
 
@@ -320,14 +322,14 @@ export const formatToDay = (dayJSDate: any) =>
 
 /* If the first available date is today or tomorrow, replace day with it
  * */
-export const getDayName = (dayJSDate: any) => {
+export const getDayName = (dayJSDate: any, intl: TIntlAdapter) => {
 	const today = dayjs().startOf('day');
 	const tomorrow = today.clone().add(1, 'days').startOf('day');
 	if (dayJSDate.isSame(today, 'd')) {
-		return strings.VPDB_TODAY;
+		return intl.t('VPDB_TODAY');
 	}
 	if (dayJSDate.isSame(tomorrow, 'd')) {
-		return strings.VPDB_TOM;
+		return intl.t('VPDB_TOM');
 	}
 	return formatToDay(dayJSDate);
 };
@@ -462,7 +464,7 @@ const getNextTwoDates = (date: string) => {
 	return [date, tomorrow, dayAfter];
 };
 
-function formatDate(date: string, timeZone: string) {
+function formatDate(date: string, timeZone: string, intl: TIntlAdapter) {
 	if (!date) return;
 
 	const currentDate = getCurrentDateInTimezone(timeZone);
@@ -471,9 +473,13 @@ function formatDate(date: string, timeZone: string) {
 	const tomorrow = dayjs(addDay(today, 1)).format('YYYY-MM-DD');
 
 	if (date === today) {
-		return `${strings.VPDB_TODAY}, ${dayjs(today).format('DD MMM, YYYY')}`;
+		return `${intl.t('VPDB_TODAY')}, ${dayjs(today).format(
+			'DD MMM, YYYY',
+		)}`;
 	} else if (date === tomorrow) {
-		return `${strings.VPDB_TOM}, ${dayjs(tomorrow).format('DD MMM, YYYY')}`;
+		return `${intl.t('VPDB_TOM')}, ${dayjs(tomorrow).format(
+			'DD MMM, YYYY',
+		)}`;
 	} else {
 		return dayjs(date).format('DD MMM, YYYY');
 	}
@@ -601,11 +607,13 @@ const formatPartsToDuration = (arr: Array<Intl.RelativeTimeFormatPart>) => {
 const getOperatingHoursString = ({
 	startTime,
 	endTime,
+	intl,
 }: {
 	startTime: string;
 	endTime: string;
+	intl: TIntlAdapter;
 }) => {
-	return strings.formatString(
+	return intl.formatString(
 		'{0} - {1}',
 		// @ts-ignore-next-line to be fixed by code owners
 		getHumanReadableTime(startTime),
@@ -668,7 +676,7 @@ export const getDateDayAndMonth = (date: string) => {
 	};
 };
 
-export const formatDuration = (ms: number) => {
+export const formatDuration = (ms: number, intl: TIntlAdapter) => {
 	const dur = dayjs.duration(ms);
 	const hours = dur.hours();
 	const minutes = dur.minutes();
@@ -678,16 +686,16 @@ export const formatDuration = (ms: number) => {
 		parts.push(
 			`${hours}${
 				hours === 1
-					? strings.BOOKING_PAGE_TIME.HOUR
-					: strings.BOOKING_PAGE_TIME.HOURS
+					? intl.t('BOOKING_PAGE_TIME.HOUR')
+					: intl.t('BOOKING_PAGE_TIME.HOURS')
 			}`,
 		);
 	if (minutes || parts.length === 0)
 		parts.push(
 			`${minutes}${
 				minutes === 1
-					? strings.BOOKING_PAGE_TIME.MINUTE
-					: strings.BOOKING_PAGE_TIME.MINUTES
+					? intl.t('BOOKING_PAGE_TIME.MINUTE')
+					: intl.t('BOOKING_PAGE_TIME.MINUTES')
 			}`,
 		);
 

@@ -6,8 +6,7 @@ import ListItem from 'Components/common/poiOHAdditionalInfoBanner/components/Lis
 
 import { getHumanReadableDate } from 'Utils/dateUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { poiOHAdditionalInfoBannerStylesRecipe } from './styles';
 import type { TPoiHolidayBannerProps } from './types';
@@ -16,6 +15,7 @@ const PoiOHAdditionalInfoBanner = ({
 	holidays = [],
 	freeEntryDays = [],
 }: TPoiHolidayBannerProps) => {
+	const intl = useIntlAdapter();
 	const lang = useSelector(state => getCurrentLanguageCode(state));
 	const bannerStyles = poiOHAdditionalInfoBannerStylesRecipe();
 
@@ -30,10 +30,10 @@ const PoiOHAdditionalInfoBanner = ({
 
 		return `${formattedHolidays
 			.slice(0, formattedHolidays.length - 1)
-			.join(', ')} ${strings.AND} ${
+			.join(', ')} ${intl.t('AND')} ${
 			formattedHolidays[formattedHolidays.length - 1]
 		}`;
-	}, [holidays, lang]);
+	}, [holidays, lang, intl]);
 
 	const formattedFreeEntryDaysString = useMemo(() => {
 		const formattedFreeEntryDays = freeEntryDays.map(freeEntryDay =>
@@ -46,23 +46,27 @@ const PoiOHAdditionalInfoBanner = ({
 
 		return `${formattedFreeEntryDays
 			.slice(0, formattedFreeEntryDays.length - 1)
-			.join(', ')} ${strings.AND} ${
+			.join(', ')} ${intl.t('AND')} ${
 			formattedFreeEntryDays[formattedFreeEntryDays.length - 1]
 		}`;
-	}, [freeEntryDays, lang]);
+	}, [freeEntryDays, lang, intl]);
 
 	return (
 		<div className={bannerStyles.root}>
 			<ul className={bannerStyles.list}>
-				<ListItem text={strings.TIMEZONE_INFO} />
+				<ListItem text={intl.t('TIMEZONE_INFO')} />
 				<Conditional if={!!holidays.length}>
 					<ListItem
-						text={`${strings.CLOSED_ON} ${formattedHolidaysString}.`}
+						text={`${intl.t(
+							'CLOSED_ON',
+						)} ${formattedHolidaysString}.`}
 					/>
 				</Conditional>
 				<Conditional if={!!freeEntryDays.length}>
 					<ListItem
-						text={`${strings.FREE_ENTRY_ON} ${formattedFreeEntryDaysString}.`}
+						text={`${intl.t(
+							'FREE_ENTRY_ON',
+						)} ${formattedFreeEntryDaysString}.`}
 					/>
 				</Conditional>
 			</ul>

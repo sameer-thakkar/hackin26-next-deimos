@@ -27,6 +27,8 @@ import {
 	getUser,
 } from 'Utils/stateUtils';
 import { getWebPathString } from 'Utils/urlUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchCurrencies } from 'Thunks/currency';
 import { fetchProductList } from 'Thunks/productList';
@@ -45,7 +47,6 @@ import {
 	PROFILE_PAGE_TAB,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -202,6 +203,7 @@ type ProfilePageElementsProps = {
 	resetPassword?: any;
 	params?: any;
 	languageCode: string;
+	intl: TIntlAdapter;
 };
 
 class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
@@ -229,7 +231,7 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 	}
 
 	getActiveTab = () =>
-		this.props.params.profileTypePage || PROFILE_PAGE_TAB.RESET_PASSWORD;
+		this.props.params?.profileTypePage || PROFILE_PAGE_TAB.RESET_PASSWORD;
 
 	getMiddleContentSection = () => {
 		const { user, resetPassword, onResetAffiliatePassword } = this.props;
@@ -260,12 +262,13 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 			},
 			// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 			host,
+			intl,
 		} = this.props;
 		if (getWhitelistedCategoryIds({ host })) return null;
 		return (
 			<div className='profile-right-section'>
 				<div className='section-title'>
-					<div className='title'>{strings.PP_TRENDING}</div>
+					<div className='title'>{intl.t('PP_TRENDING')}</div>
 					<div className='view-all-link'>
 						<Link
 							href={`${
@@ -279,7 +282,7 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 							className='view-all-link'
 							rel='noopener noreferrer'
 						>
-							<LSpan>{strings.CMN_SEE_ALL}</LSpan>
+							<LSpan>{intl.t('CMN_SEE_ALL')}</LSpan>
 						</Link>
 					</div>
 				</div>
@@ -420,6 +423,11 @@ const mapDispatchToProps = (dispatch: any) => ({
 
 const connectProfilePage = connect(mapStateToProps, mapDispatchToProps);
 
-const ProfilePage = connectProfilePage(ProfilePageElements);
+const ProfilePageWithIntl = (props: Omit<ProfilePageElementsProps, 'intl'>) => {
+	const intl = useIntlAdapter();
+	return <ProfilePageElements {...props} intl={intl} />;
+};
+
+const ProfilePage = connectProfilePage(ProfilePageWithIntl);
 
 export default withCookies(ProfilePage);

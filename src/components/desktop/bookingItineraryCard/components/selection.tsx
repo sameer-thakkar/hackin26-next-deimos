@@ -40,6 +40,7 @@ import {
 } from 'Utils/productUtils';
 import { getHost } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -48,7 +49,6 @@ import {
 	VALIDITY_TYPES,
 } from 'Constants/constants';
 import { QA_MARKERS } from 'Constants/qaMarkers';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -146,6 +146,7 @@ const OpenDatedLayout = ({
 	children: ReactElement;
 	qaMarker?: string;
 }) => {
+	const intl = useIntlAdapter();
 	const descriptionText = getTicketValidityForOpenDated?.() ?? null;
 
 	return (
@@ -155,19 +156,17 @@ const OpenDatedLayout = ({
 				{descriptionText ? (
 					<div>
 						<TextBlock>
-							{
-								strings.BOOK_NOW_GO_LATER_BANNER.DESCRIPTION
-									.TRAVEL_BEFORE
-							}
+							{intl.t(
+								'BOOK_NOW_GO_LATER_BANNER.DESCRIPTION.TRAVEL_BEFORE',
+							)}
 						</TextBlock>{' '}
 						<TextBlockBold>{descriptionText}</TextBlockBold>
 					</div>
 				) : (
 					<TextBlock>
-						{
-							strings.BOOK_NOW_GO_LATER_BANNER.DESCRIPTION
-								.WITHOUT_VALIDITY
-						}
+						{intl.t(
+							'BOOK_NOW_GO_LATER_BANNER.DESCRIPTION.WITHOUT_VALIDITY',
+						)}
 					</TextBlock>
 				)}
 			</div>
@@ -206,6 +205,7 @@ const SelectionLayout = ({
 	ariaLabel?: string;
 	lineClamp?: number;
 }) => {
+	const intl = useIntlAdapter();
 	const { back } = useRouter();
 	const getTruncatedDesription = () => capitalizeOnlyFirstLetter(description);
 
@@ -277,7 +277,7 @@ const SelectionLayout = ({
 												color: 'semantic.text.grey.2',
 											})}
 										>
-											{strings.MEET_AT}
+											{intl.t('MEET_AT')}
 										</span>{' '}
 									</Conditional>
 									{getTruncatedDesription()}
@@ -285,6 +285,7 @@ const SelectionLayout = ({
 								<TextBlock>
 									{getShowPartTimeString(
 										booking?.selectedTime,
+										intl.t,
 									)}
 								</TextBlock>
 							</RenderOneOf>
@@ -347,6 +348,7 @@ export const Selection = ({
 	isOnSelectPage?: boolean;
 	isPayNowPage?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const {
 		booking,
 		pricing,
@@ -377,7 +379,7 @@ export const Selection = ({
 		time &&
 		product?.id !== Number(HARRY_POTTER_CURSED_CHILD_TGID) &&
 		selectedTime
-			? `${date} ${strings.AT} ${time}`
+			? `${date} ${intl.t('AT')} ${time}`
 			: date;
 
 	slotDescription =
@@ -444,8 +446,8 @@ export const Selection = ({
 	const { ticketValidityType: validityType } = ticketValidity;
 
 	const getTicketValidityDescription = () =>
-		strings.formatString(
-			strings.VALIDITY.VALID_UNTIL,
+		intl.formatMessage(
+			'VALIDITY.VALID_UNTIL',
 			getFormattedValidUntilDate({
 				ticketValidity,
 				creationDateTime: getCurrentDateInTimezone(experienceTimeZone),

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { getCityByCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { StarRating } from '@headout/espeon/components/StarRating';
 import { getLanguage } from '@headout/espeon/constants/localisation';
@@ -41,7 +43,6 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCategoriesInfoById,
-	getCity,
 	getCollectionCardIdsBySubcategoryId,
 	getSubCategoriesInfoById,
 	isBot as isBotFromStateUtils,
@@ -50,6 +51,7 @@ import {
 	getPageNumberFromPageSortingParams,
 	hasUrlSortingParams,
 } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -57,7 +59,6 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const PopularCollectionsSection = dynamic(
 	() =>
@@ -75,6 +76,7 @@ const CitySubCategoryPage = ({
 	pageType,
 	categoryId,
 	location,
+	messages,
 	payloadLongFormContent,
 }: TSubCategoryPageProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
@@ -98,13 +100,13 @@ const CitySubCategoryPage = ({
 		: isDesktop
 		? 8
 		: 4;
+	const intl = useIntlAdapter();
 
-	const {
-		cityCode: currentCityCode,
-		displayName: cityDisplayName,
-		id: cityId,
-		urlSlugs: cityUrlSlugs,
-	} = useSelector(state => getCity(state, cityCode));
+	const currentCity = useZStore(state => getCityByCode(state, cityCode));
+	const currentCityCode = currentCity?.cityCode || cityCode;
+	const cityDisplayName = currentCity?.displayName || '';
+	const cityId = currentCity?.id;
+	const cityUrlSlugs = currentCity?.urlSlugs;
 
 	const inferredPageNo = getPageNumberFromPageSortingParams(
 		pageSortingParams,
@@ -138,6 +140,7 @@ const CitySubCategoryPage = ({
 	const { linkTexts, linkUrls } = getBreadCrumbsForFilterViewPage({
 		pageType,
 		lang,
+		intl,
 		cityDisplayName,
 		cityUrlSlugs,
 		categoryId,
@@ -212,6 +215,7 @@ const CitySubCategoryPage = ({
 				</Conditional>
 				<Conditional if={!isDesktop && isTicketCategory}>
 					<Link
+						prefetch={false}
 						href={categoryUrl!}
 						passHref
 						className='category-link-tag'
@@ -239,6 +243,7 @@ const CitySubCategoryPage = ({
 			<SubCategoryCarousel
 				lang={lang}
 				cityCode={cityCode}
+				messages={messages}
 				selectedCategoryId={Number(categoryId)}
 				subCategoryId={Number(subCategoryId)}
 				subCategoryCarousel
@@ -298,6 +303,7 @@ const SubCategoryRatings = ({
 	isTicketCategory,
 	lang,
 }: TSubCategoryRatingsProps) => {
+	const intl = useIntlAdapter();
 	const { averageRating, ratingsCount } = ratingsInfo;
 	return (
 		<StyledSubCategoryRatingsContainer $isTicketCategory={isTicketCategory}>
@@ -307,7 +313,7 @@ const SubCategoryRatings = ({
 				size='large'
 				multipleStars={false}
 				lang={getLanguage(lang)}
-				ratingLabelText={strings.CMN_NEW}
+				ratingLabelText={intl.t('CMN_NEW')}
 			/>
 		</StyledSubCategoryRatingsContainer>
 	);

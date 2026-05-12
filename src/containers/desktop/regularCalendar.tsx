@@ -2,17 +2,23 @@ import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button, Text } from '@headout/eevee';
-import { Modal } from '@headout/espeon/components/modals/Modal';
 import { css } from '@headout/pixie/css';
 
 import DateBig from 'Containers/common/dateBig';
 
-import { calendarModalContentStyles } from 'Components/common/calendarModalStyles';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+/* Components, Containers */
+import Modal from 'Components/common/modalRevamped';
 import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
 import SingleTypePaxSelector from 'Components/common/singleTypePaxSelector';
 import DummyCalendar from 'Components/desktop/dummyCalendar';
@@ -28,12 +34,8 @@ import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getDistinctTimes } from 'Utils/pricingUtils';
-import {
-	getCitiesMap,
-	getCurrenciesMap,
-	getCurrentCityCode,
-	getCurrentCurrency,
-} from 'Utils/stateUtils';
+import { getCurrenciesMap, getCurrentCurrency } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setBookingPeople } from 'Actions/booking';
 
@@ -41,16 +43,36 @@ import {
 	CALENDAR_CONSTS,
 	SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME,
 } from 'Constants/constants';
-/* colors, typographies, constants */
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const { MONTHS_FIRST_INDEX, MONTHS_LAST_INDEX } = CALENDAR_CONSTS;
 
-const CalendarWrapper = styled.div`
+const ModalWrapper = styled.div``;
+
+const CalendarWrapper = styled.div<{
+	animateOpening?: boolean;
+	animateClosing?: boolean;
+	close?: boolean;
+}>`
 	align-items: stretch;
+	@keyframes openAnimation {
+		from {
+			scale: 0.9;
+		}
+		to {
+			scale: 1;
+		}
+	}
+	@keyframes closeAnimation {
+		from {
+			scale: 1;
+		}
+		to {
+			scale: 0.9;
+		}
+	}
 	background: ${colors.WHITE};
 	border-radius: 0.5rem;
 	box-shadow: 0 0 0.0625rem rgba(0, 0, 0, 0.1),
@@ -58,6 +80,12 @@ const CalendarWrapper = styled.div`
 	border: 1px solid ${colors.GREY['EB']};
 	display: flex;
 	overflow: hidden;
+	animation: ${({ animateOpening, animateClosing, close }) => {
+		if (close && animateClosing)
+			return `closeAnimation 150ms cubic-bezier(0.7, 0, 1, 1) forwards`;
+		if (animateOpening)
+			return `openAnimation 200ms cubic-bezier(0, 0, 0.3, 1) forwards`;
+	}};
 `;
 
 const CalendarContainer = styled.div`
@@ -308,8 +336,7 @@ const RegularCalendar = ({
 	sendCalendarOpenedEvent,
 	currencyCode,
 	currenciesMap,
-	currentCityCode,
-	citiesMap,
+	currentCity,
 	sendNextClickedEvent,
 	inventoryMap,
 	showDiscountStars,
@@ -319,10 +346,10 @@ const RegularCalendar = ({
 	afterDateChange,
 	onFetchPricing,
 	lang,
-	isCalendarClosing: _isCalendarClosing,
+	isCalendarClosing,
 	onClose,
-	animateOpening: _animateOpening = true,
-	animateClosing: _animateClosing = true,
+	animateOpening = true,
+	animateClosing = true,
 	routeToBookingFlow = true,
 	highlightSelectedDate = true,
 	showOriginalPriceAsPrimary = false,
@@ -330,33 +357,11 @@ const RegularCalendar = ({
 	onPeopleChange,
 	skipTimeSlotAnimation = false,
 }: any) => {
-	const [currVisibleMonth, setCurrVisibleMonth] = useState(() => {
-		const months = [...inventoryListsMap.keys()];
-		if (!months.length) return null;
-		if (selectedDate) {
-			const currSelectedMonth = formatInMonthTitleFormat(selectedDate);
-			const idx = months.indexOf(currSelectedMonth);
-			return months[idx >= 0 ? idx : 0];
-		}
-		return months[0];
-	});
-	const [nextVisibleMonth, setNextVisibleMonth] = useState(() => {
-		const months = [...inventoryListsMap.keys()];
-		if (months.length <= 1) return null;
-		if (selectedDate) {
-			const currSelectedMonth = formatInMonthTitleFormat(selectedDate);
-			const idx = months.indexOf(currSelectedMonth);
-			const currMonthIndex = idx >= 0 ? idx : 0;
-			return currMonthIndex >= months.length - 1
-				? months[currMonthIndex - 1 >= 0 ? currMonthIndex - 1 : 0]
-				: months[currMonthIndex + 1];
-		}
-		return months[1];
-	});
+	const intl = useIntlAdapter();
+	const [currVisibleMonth, setCurrVisibleMonth] = useState(null);
+	const [nextVisibleMonth, setNextVisibleMonth] = useState(null);
 	const [timeSlotsVisible, setTimeSlotsVisible] = useState(false);
-	const [isSingleMonthCalendar, setIsSingleMonthCalendar] = useState(
-		() => [...inventoryListsMap.keys()].length === 1,
-	);
+	const [isSingleMonthCalendar, setIsSingleMonthCalendar] = useState(false);
 	const MonthScrollDir = timeSlotsVisible
 		? { LEFT: -1, RIGHT: +1 }
 		: { LEFT: -2, RIGHT: +2 };
@@ -526,9 +531,7 @@ const RegularCalendar = ({
 
 	const getFootNote = () => {
 		const currencyName =
-			currencyCode ||
-			citiesMap?.[currentCityCode]?.country?.currency?.code ||
-			'USD';
+			currencyCode || currentCity?.country?.currency?.code || 'USD';
 		const symbol = currenciesMap?.[currencyName]?.localSymbol || '$';
 
 		let showDiscountsLegend =
@@ -551,7 +554,7 @@ const RegularCalendar = ({
 									fontWeight: '400',
 								})}
 							>
-								{strings.DISCOUNTED_SEATS_AVAILABLE}
+								{intl.t('DISCOUNTED_SEATS_AVAILABLE')}
 							</Text>
 						</span>
 					)}
@@ -561,8 +564,8 @@ const RegularCalendar = ({
 						})}
 					>
 						<InfoIcon />
-						{strings.formatString(
-							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+						{intl.formatMessage(
+							'HORIZONTAL_DATE_LIST.FOOTNOTE',
 							`${currencyName} (${symbol})`,
 						)}
 					</span>
@@ -579,8 +582,7 @@ const RegularCalendar = ({
 		const monthsShortList = dayjs.months();
 		let prevIndex,
 			nextIndex,
-			rangeStr = '',
-			localizedStr = '';
+			rangeStr = '';
 
 		const getMonthInLowerCase = (monthTitle: any) =>
 			monthTitle?.split(' ')[0].toLowerCase();
@@ -637,10 +639,6 @@ const RegularCalendar = ({
 					: null;
 			rangeStr =
 				diff > 1 ? `${firstMonth}-${secondMonth}` : `${firstMonth}`;
-			localizedStr =
-				diff > 1
-					? strings.UPCOMING_MONTHS_STRIP
-					: strings.UPCOMING_MONTHS_STRIP_SINGLE_MONTH;
 		}
 		return (
 			<UpcomingMonthStrip
@@ -651,7 +649,12 @@ const RegularCalendar = ({
 				{isUpcoming ? (
 					<LSpan className='upcoming-month-strip-content'>
 						<CalendarNewSvg />
-						{strings.formatString(localizedStr, rangeStr)}
+						{intl.formatMessage(
+							diff > 1
+								? 'UPCOMING_MONTHS_STRIP'
+								: 'UPCOMING_MONTHS_STRIP_SINGLE_MONTH',
+							rangeStr,
+						)}
 					</LSpan>
 				) : (
 					''
@@ -761,121 +764,142 @@ const RegularCalendar = ({
 		);
 
 	return (
-		<Modal
-			open={!_isCalendarClosing}
-			onOpenChange={() => {}}
-			hideHeader
-			closeOnOverlayClick={false}
-			contentClassName={calendarModalContentStyles}
-		>
-			<CalendarWrapper ref={selfRef} className={wrapperClass}>
-				<div>
-					{getCalendarHTML()}
-					{getFootNote()}
-				</div>
-				<Conditional if={timeSlotsVisible}>
-					<TimeSlotWrapper
-						skipAnimation={skipTimeSlotAnimation}
-						delayAnimation={dateSelectedInSecondMonth}
-						isMultiTimeSlot={showTimeHeading}
-						isBroadwayTimeSlot={isBroadwayTimeSlot}
-					>
-						<TimeSlotAvailableTimeWrapper>
-							<Conditional if={selectedDate}>
-								<div
-									data-qa-marker='calendar-date-heading'
-									className='date'
-								>
-									{dayjs(selectedDate).format('MMM DD, YYYY')}
-								</div>
-							</Conditional>
-
-							<div
-								data-qa-marker='calendar-time-heading'
-								className='heading'
-							>
-								{showTimeHeading
-									? strings.LTT.SELECT_TIME
-									: strings.LTT.AVAILABLE_TIME}
-							</div>
-							<FilterTime
-								pricing={pricing}
-								autoSelect={
-									!isBroadwayTimeSlot
-										? true
-										: allTimes?.length === 1
-								}
-								date={selectedDate}
-								filteredTime={selectedTime}
-								fetchPricing={onFetchPricing}
-								lang={lang}
-								showContinueButton
-								routeToBookingFlow={
-									!isBroadwayTimeSlot
-										? routeToBookingFlow
-										: false
-								}
-								isInCalendar
-								highlightSelectedTimeSlot={isBroadwayTimeSlot}
-								onConfirm={
-									!isBroadwayTimeSlot ? onClose : undefined
-								}
-								isBroadwayTimeSlot={isBroadwayTimeSlot}
-							/>
-
-							<Conditional
-								if={isBroadwayTimeSlot && selectedTime}
-							>
-								<PaxSelectorWrapper>
-									<div
-										data-qa-marker='calendar-pax-selector-heading'
-										className='heading'
-									>
-										{strings.CP_SELECT_NUMBER_OF_TIX}
-									</div>
-									<SingleTypePaxSelector
-										id={id}
-										isInCalendar={true}
-										pricing={pricing}
-										booking={booking}
-										onPeopleChange={onPeopleChange}
-										maxPax={6}
-										broadwayClick={null}
-										isDesktop={true}
-									/>
-								</PaxSelectorWrapper>
-							</Conditional>
-						</TimeSlotAvailableTimeWrapper>
-						<Conditional
-							if={isBroadwayTimeSlot && selectedTime && paxCount}
+		<ModalWrapper>
+			<Modal
+				open={true}
+				containerClassName={'calendar-modal-container'}
+				contentClassName={'calendar-content-wrapper'}
+				animateOpening={animateOpening}
+				animateClosing={animateClosing}
+				close={isCalendarClosing}
+			>
+				<CalendarWrapper
+					ref={selfRef}
+					className={wrapperClass}
+					animateOpening={animateOpening}
+					animateClosing={animateClosing}
+					close={isCalendarClosing}
+				>
+					<div>
+						{getCalendarHTML()}
+						{getFootNote()}
+					</div>
+					<Conditional if={timeSlotsVisible}>
+						<TimeSlotWrapper
+							skipAnimation={skipTimeSlotAnimation}
+							delayAnimation={dateSelectedInSecondMonth}
+							isMultiTimeSlot={showTimeHeading}
+							isBroadwayTimeSlot={isBroadwayTimeSlot}
 						>
-							<ButtonWrapper>
-								<Button
-									as='button'
-									onClick={onClose}
-									primaryText={strings.NEXT}
-									size='medium'
-									state='default'
-									btnType='primary'
-									variant='primary'
-									data-qa-marker={'cta-proceed-to-payment'}
-									data-qa-id={'cta-proceed-to-payment'}
+							<TimeSlotAvailableTimeWrapper>
+								<Conditional if={selectedDate}>
+									<div
+										data-qa-marker='calendar-date-heading'
+										className='date'
+									>
+										{dayjs(selectedDate).format(
+											'MMM DD, YYYY',
+										)}
+									</div>
+								</Conditional>
+
+								<div
+									data-qa-marker='calendar-time-heading'
+									className='heading'
+								>
+									{showTimeHeading
+										? intl.t('LTT.SELECT_TIME')
+										: intl.t('LTT.AVAILABLE_TIME')}
+								</div>
+								<FilterTime
+									pricing={pricing}
+									autoSelect={
+										!isBroadwayTimeSlot
+											? true
+											: allTimes?.length === 1
+									}
+									date={selectedDate}
+									filteredTime={selectedTime}
+									fetchPricing={onFetchPricing}
+									lang={lang}
+									showContinueButton
+									routeToBookingFlow={
+										!isBroadwayTimeSlot
+											? routeToBookingFlow
+											: false
+									}
+									isInCalendar
+									highlightSelectedTimeSlot={
+										isBroadwayTimeSlot
+									}
+									onConfirm={
+										!isBroadwayTimeSlot
+											? onClose
+											: undefined
+									}
+									isBroadwayTimeSlot={isBroadwayTimeSlot}
 								/>
-							</ButtonWrapper>
-						</Conditional>
-					</TimeSlotWrapper>
-				</Conditional>
-			</CalendarWrapper>
-		</Modal>
+
+								<Conditional
+									if={isBroadwayTimeSlot && selectedTime}
+								>
+									<PaxSelectorWrapper>
+										<div
+											data-qa-marker='calendar-pax-selector-heading'
+											className='heading'
+										>
+											{intl.t('CP_SELECT_NUMBER_OF_TIX')}
+										</div>
+										<SingleTypePaxSelector
+											id={id}
+											isInCalendar={true}
+											pricing={pricing}
+											booking={booking}
+											onPeopleChange={onPeopleChange}
+											maxPax={6}
+											broadwayClick={null}
+											isDesktop={true}
+										/>
+									</PaxSelectorWrapper>
+								</Conditional>
+							</TimeSlotAvailableTimeWrapper>
+							<Conditional
+								if={
+									isBroadwayTimeSlot &&
+									selectedTime &&
+									paxCount
+								}
+							>
+								<ButtonWrapper>
+									<Button
+										as='button'
+										onClick={onClose}
+										primaryText={intl.t('NEXT')}
+										size='medium'
+										state='default'
+										btnType='primary'
+										variant='primary'
+										data-qa-marker={
+											'cta-proceed-to-payment'
+										}
+										data-qa-id={'cta-proceed-to-payment'}
+									/>
+								</ButtonWrapper>
+							</Conditional>
+						</TimeSlotWrapper>
+					</Conditional>
+				</CalendarWrapper>
+			</Modal>
+		</ModalWrapper>
 	);
 };
 
-const mapStateToProps = (state: any) => {
+const mapStateToProps = (state: any, ownProps: any) => {
+	const zState = ownProps?.zState ?? {};
 	return {
 		currenciesMap: getCurrenciesMap(state),
 		currencyCode: getCurrentCurrency(state),
-		currentCityCode: getCurrentCityCode(state),
-		citiesMap: getCitiesMap(state),
+		currentCity: getZCurrentCity(zState),
 	};
 };
 
@@ -887,4 +911,14 @@ const mapDispatchToProps = (dispatch: any) => {
 	};
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(RegularCalendar);
+const ConnectedRegularCalendar = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(RegularCalendar);
+
+export default withZustandStore(ConnectedRegularCalendar, {
+	selector: state => ({
+		currentCityCode: getZCurrentCityCode(state),
+		cities: getZCitiesMap(state),
+	}),
+});

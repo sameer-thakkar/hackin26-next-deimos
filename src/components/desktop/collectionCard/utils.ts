@@ -1,14 +1,15 @@
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import type { TCollection, TCollectionCardV2 } from 'ReduxTypes/collection';
 import type { TCurrency } from 'ReduxTypes/generics';
 
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 export const getCollectionCardDetails = ({
 	collectionDetails,
+	intl,
 	lang,
 	currentCityCode,
 	appendCityCode,
@@ -16,6 +17,7 @@ export const getCollectionCardDetails = ({
 	isSearch,
 }: {
 	collectionDetails: TCollection;
+	intl: TIntlAdapter;
 	lang: string;
 	currentCityCode: string;
 	appendCityCode: boolean;
@@ -70,12 +72,12 @@ export const getCollectionCardDetails = ({
 		currentCityCode &&
 		currentCityCode !== GLOBAL_CITY_CODE &&
 		collectionStartingPrice
-			? `${strings.FROM} ${collectionStartingPrice}`
+			? `${intl.t('FROM')} ${collectionStartingPrice}`
 			: cityDisplayName;
 
 	if (isSearch)
 		subHeading = collectionStartingPrice
-			? `${strings.FROM} ${collectionStartingPrice}`
+			? `${intl.t('FROM')} ${collectionStartingPrice}`
 			: cityDisplayName;
 
 	return {
@@ -90,12 +92,15 @@ export const getCollectionCardDetails = ({
 
 export const getCollectionCardDetailsV2 = ({
 	collectionDetails,
+	intl,
 	lang,
 	currentCityCode,
+	appendCityCode: _appendCityCode,
 	currenciesMap,
 	isSearch,
 }: {
 	collectionDetails: TCollectionCardV2;
+	intl: TIntlAdapter;
 	lang: string;
 	currentCityCode: string;
 	appendCityCode: boolean;
@@ -119,12 +124,12 @@ export const getCollectionCardDetailsV2 = ({
 		currentCityCode &&
 		currentCityCode !== GLOBAL_CITY_CODE &&
 		collectionStartingPrice
-			? `${strings.FROM} ${collectionStartingPrice}`
+			? `${intl.t('FROM')} ${collectionStartingPrice}`
 			: primaryCity.displayName;
 
 	if (isSearch) {
 		subHeading = collectionStartingPrice
-			? `${strings.FROM} ${collectionStartingPrice}`
+			? `${intl.t('FROM')} ${collectionStartingPrice}`
 			: primaryCity.displayName;
 	}
 

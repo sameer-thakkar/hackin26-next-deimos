@@ -1,6 +1,5 @@
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import type { TStoreState } from 'Zustand/type';
-
-import { getCurrentCityCode } from 'Utils/stateUtils';
 
 export const ItinerariesDataStoreHelper = {
 	storeLoadedData: (data: any, props?: any) => {
@@ -9,16 +8,13 @@ export const ItinerariesDataStoreHelper = {
 		const { currentCityCode, addItineraries } = props ?? {};
 		addItineraries(currentCityCode, itineraries);
 	},
-	rStoreLoadedDataPropsSelector: (state: any) => {
-		const currentCityCode = getCurrentCityCode(state);
-		return {
-			currentCityCode,
-		};
-	},
+	rStoreLoadedDataPropsSelector: () => ({}),
 	zStoreLoadedDataPropsSelector: (state: TStoreState) => {
 		const { addItineraries } = state;
+		const currentCityCode = getCurrentCityCode(state);
 		return {
 			addItineraries,
+			currentCityCode,
 		};
 	},
 };

@@ -8,6 +8,7 @@ import { render as rtlRender } from '@testing-library/react';
 // We need up upgrade the @testing-library/react to get hooks functionality in the same package but the support is only for React > 17
 import { renderHook as rtlRenderHook } from '@testing-library/react-hooks';
 import type { Store } from 'redux';
+import { ZustandProvider } from 'Zustand/ZustandProvider';
 
 import { queryClient } from 'Utils/queryClient';
 
@@ -38,7 +39,9 @@ export function renderWithEnv(
 
 	const Wrapper = ({ children }: PropsWithChildren<{}>): JSX.Element => (
 		<QueryClientProvider client={queryClient}>
-			<Provider store={store}>{children}</Provider>
+			<Provider store={store}>
+				<ZustandProvider>{children}</ZustandProvider>
+			</Provider>
 		</QueryClientProvider>
 	);
 
@@ -67,7 +70,9 @@ export function renderHookWithEnv<S>(
 
 	const Wrapper = ({ children }: PropsWithChildren<{}>): JSX.Element => (
 		<QueryClientProvider client={queryClient}>
-			<Provider store={store}>{children}</Provider>
+			<Provider store={store}>
+				<ZustandProvider>{children}</ZustandProvider>
+			</Provider>
 		</QueryClientProvider>
 	);
 

@@ -19,9 +19,7 @@ export const fetchNearbyCollectionsByCityAndSubcategory = async ({
 	limit = 10,
 	platform,
 }: TParams) => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v3/cities/${cityCode}/subcategories/${subCategoryId}/collection-cards`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v3/cities/${cityCode}/subcategories/${subCategoryId}/collection-cards`;
 
 	const platformValue =
 		platform || (PlatformUtils.isDesktop() ? 'DESKTOP' : 'WEB');

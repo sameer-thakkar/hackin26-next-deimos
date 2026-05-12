@@ -4,8 +4,7 @@ import { css } from '@headout/pixie/css';
 
 import type { TSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import PlatformUtils from 'Utils/platformUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const layoutStyle = css({
 	display: 'flex',
@@ -74,20 +73,23 @@ export const VendorDetailCard = ({
 }: {
 	vendor: TSupplyPartnersLegalInfo;
 }) => {
+	const intl = useIntlAdapter();
 	const isDeskop = PlatformUtils.isDesktop();
 
 	const vendorLabelMap: Record<string, string> = useMemo(
 		() => ({
-			registeredBusinessAddress: strings.PARTNER_INFO.REGISTERED_ADDRESS,
-			companyRegistrationNumber: strings.PARTNER_INFO.COMPANY_NUMBER,
+			registeredBusinessAddress: intl.t(
+				'PARTNER_INFO.REGISTERED_ADDRESS',
+			),
+			companyRegistrationNumber: intl.t('PARTNER_INFO.COMPANY_NUMBER'),
 			taxIdentifierNumber:
 				vendor?.taxIdentifierType === 'VAT'
-					? strings.PARTNER_INFO.VAT_NUMBER
-					: strings.PARTNER_INFO.EIN_NUMBER,
-			email: strings.PARTNER_INFO.EMAIL_ADDRESS,
-			phoneNumber: strings.PARTNER_INFO.PHONE_NUMBER,
+					? intl.t('PARTNER_INFO.VAT_NUMBER')
+					: intl.t('PARTNER_INFO.EIN_NUMBER'),
+			email: intl.t('PARTNER_INFO.EMAIL_ADDRESS'),
+			phoneNumber: intl.t('PARTNER_INFO.PHONE_NUMBER'),
 		}),
-		[],
+		[intl, vendor?.taxIdentifierType],
 	);
 
 	return (

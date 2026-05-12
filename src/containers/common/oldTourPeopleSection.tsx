@@ -15,6 +15,7 @@ import {
 	getTourGroupSize,
 	getTourSelectionMap,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setTourPeople } from 'Actions/booking';
 import { getAllPaxTypes } from 'Reducers/paxStore';
@@ -45,6 +46,7 @@ const TourPeopleSection = ({
 	product,
 	changeTourPeople,
 }: TourPeopleSectionProps) => {
+	const intl = useIntlAdapter();
 	const { inventoryMapByTourDate } = pricing;
 	const tour = getTour(pricing, tourId);
 	// @ts-expect-error TS(2339): Property 'currency' does not exist on type 'String... Remove this comment to see the full error message
@@ -126,6 +128,7 @@ const TourPeopleSection = ({
 				onPersonSelectionChange={onPersonSelectionChange}
 				trackOnPersonChange={trackOnPersonChange}
 				paxTypes={paxTypes}
+				intl={intl}
 			/>
 		);
 	}

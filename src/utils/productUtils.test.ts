@@ -1,3 +1,9 @@
+import { createIntlAdapter } from 'I18n/createIntlAdapter';
+import type { TIntlAdapter } from 'I18n/types';
+import type { TIntlMessages } from 'I18n/types';
+
+import enMessages from '../i18n/messages/en.json';
+
 import { initialStateForSelect } from 'Constants/mocks/booking';
 import { comboBookingStore } from 'Constants/mocks/comboBookingStore';
 
@@ -11,6 +17,9 @@ import {
 } from './productUtils';
 
 describe('test > productUtlils', () => {
+	const intl = createIntlAdapter(
+		enMessages as unknown as TIntlMessages,
+	) as unknown as TIntlAdapter;
 	const singleVariantComboProduct =
 		comboBookingStore.productStore.byId['18020'];
 	const nonComboMultiVariantProduct =
@@ -84,24 +93,24 @@ describe('test > productUtlils', () => {
 
 	it('utility > getProductMetaDescription', () => {
 		const product = initialStateForSelect.productStore.byId['9379'];
-		expect(getProductMetaDescription(product)).toEqual(
+		expect(getProductMetaDescription(product, intl)).toEqual(
 			product.metaDescription,
 		);
 		product.metaDescription = '';
-		expect(getProductMetaDescription(product)).toEqual(
+		expect(getProductMetaDescription(product, intl)).toEqual(
 			'Book your Guided Tour of Vatican Museums & Sistine Chapel Rome tickets now! Best prices and deals for Guided Tour of Vatican Museums & Sistine Chapel. Find more information, timings, reviews and photos here.',
 		);
 	});
 
 	it('utility > getProductPageTitle', () => {
 		const product = initialStateForSelect.productStore.byId['9379'];
-		expect(getProductPageTitle(product)).toEqual(product.metaTitle);
+		expect(getProductPageTitle(product, intl)).toEqual(product.metaTitle);
 		product.metaTitle = '';
-		expect(getProductPageTitle(product)).toEqual(
+		expect(getProductPageTitle(product, intl)).toEqual(
 			'Guided Tour of Vatican Museums & Sistine Chapel Rome | Headout',
 		);
 		product.name = 'Small name';
-		expect(getProductPageTitle(product)).toEqual(
+		expect(getProductPageTitle(product, intl)).toEqual(
 			'Small name Rome | Tickets, Tours & Deals | Headout',
 		);
 	});

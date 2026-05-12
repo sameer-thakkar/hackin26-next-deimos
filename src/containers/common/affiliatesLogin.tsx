@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
+import { useDispatch } from 'react-redux';
 
 import withCookies from 'HOC/withCookies';
 
@@ -8,13 +7,13 @@ import Logo from 'Containers/common/logo';
 
 import Button from 'Components/common/button';
 
-import { getCitiesMap } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { authenticateAffiliate } from 'Thunks/user';
 
-import { strings } from 'Constants/strings';
-
-const AffiliatesLogin = ({ authenticate, cookies }: any) => {
+const AffiliatesLogin = ({ cookies }: any) => {
+	const intl = useIntlAdapter();
+	const dispatch = useDispatch();
 	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
 	const [attemptingAuth, setAuthAttemptLock] = useState(false);
@@ -29,10 +28,7 @@ const AffiliatesLogin = ({ authenticate, cookies }: any) => {
 			email,
 			password,
 		};
-		await authenticate({
-			creds,
-			cookies,
-		});
+		await dispatch(authenticateAffiliate({ creds, cookies }) as any);
 		setAuthAttemptLock(false);
 	};
 
@@ -44,14 +40,14 @@ const AffiliatesLogin = ({ authenticate, cookies }: any) => {
 					<Logo clickUrl='/' />
 
 					<h3 className='text-muted affiliates-login-title'>
-						{strings.FT_AFFILIATES_PORTAL}
+						{intl.t('FT_AFFILIATES_PORTAL')}
 					</h3>
 				</div>
 
 				<form className='card-body' onSubmit={tryAuth}>
 					<label htmlFor='affiliates-email' className='m-y-1 d-block'>
 						{/* @ts-ignore-next-line. To be fixed by the code owner */}
-						{strings.CMN_CONTACT.EMAIL} <br />
+						{intl.t('CMN_CONTACT.EMAIL')} <br />
 						<input
 							id='affiliates-email'
 							type='email'
@@ -78,7 +74,7 @@ const AffiliatesLogin = ({ authenticate, cookies }: any) => {
 						type='submit'
 						disabled={attemptingAuth}
 					>
-						{strings.CMN_SIGN_IN}
+						{intl.t('CMN_SIGN_IN')}
 					</Button>
 					<hr className='card-sep' />
 					<p className='text-muted text-center'>
@@ -90,17 +86,7 @@ const AffiliatesLogin = ({ authenticate, cookies }: any) => {
 	);
 };
 
-const mapStateToProps = (state: any, ownProps: any) => ({
-	paramLang: ownProps.router.query.lang,
-	citiesMap: getCitiesMap(state),
-});
-
-const mapDispatchToProps = {
-	authenticate: authenticateAffiliate,
-};
-
-const createAffiliatePage = (comp: any) =>
-	withCookies(withRouter(connect(mapStateToProps, mapDispatchToProps)(comp)));
+const createAffiliatePage = (comp: any) => withCookies(comp);
 
 const AffiliatePage = createAffiliatePage(AffiliatesLogin);
 

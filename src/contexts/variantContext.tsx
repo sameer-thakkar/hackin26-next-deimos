@@ -28,6 +28,7 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 import { getSanitizedPaxQuery } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setBookingPeople, setBookingTime } from 'Actions/booking';
 
@@ -36,7 +37,6 @@ import {
 	BOOKING_FLOW_SUBSTAGE,
 	MWEB_DRAWER_TYPES,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const BottomBar = dynamic(
 	() =>
@@ -132,6 +132,7 @@ const VariantCardProvider: React.FC<IVariantCardProvider> = ({
 	const product = useSelector(state => getProduct(state, id));
 	const pricing = useSelector(state => getPricing(state, id));
 	const lang = useSelector(state => getCurrentLanguageCode(state));
+	const intl = useIntlAdapter();
 	const groupSize = useSelector(state => getGroupSize(state, id));
 	const isPriceFetchInProgress = useSelector(state =>
 		getPriceFetchingStatus(state, id),
@@ -203,7 +204,7 @@ const VariantCardProvider: React.FC<IVariantCardProvider> = ({
 
 	let paxError = '';
 	if (getCustomerCount({ selectionMap, groupSize }) < 1) {
-		paxError = strings.CP_VALIDATION_TEXT.SINGULAR;
+		paxError = intl.getMessage<string>('CP_VALIDATION_TEXT.SINGULAR');
 	}
 
 	const dispatch = useDispatch();

@@ -25,11 +25,12 @@ import {
 	getCurrentCurrency,
 	getGeolocationCurrency,
 } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { changeCurrency } from 'Actions/currency';
 
 import { TOP_CURRENCIES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -59,6 +60,7 @@ type CurrencySelectorElementsProps = {
 	deactivateModal?: (...args: any[]) => any;
 	currencyCode?: string;
 	cookies?: any;
+	intl: TIntlAdapter;
 };
 
 class CurrencySelectorElements extends React.Component<CurrencySelectorElementsProps> {
@@ -69,13 +71,14 @@ class CurrencySelectorElements extends React.Component<CurrencySelectorElementsP
 			cookies,
 			// @ts-expect-error TS(2339): Property 'isHeader' does not exist on type 'Readon... Remove this comment to see the full error message
 			isHeader,
+			intl,
 		} = this.props;
 		if (currentCurrencyCode !== currencyCode) {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onCurrencySelected({ currencyCode, cookies });
 			notify.showConfirmation({
-				text: strings.formatString(
-					strings.SELECTOR_MODAL.CURRENCY_CHANGE,
+				text: intl.formatMessage(
+					'SELECTOR_MODAL.CURRENCY_CHANGE',
 					currencyCode,
 				),
 				timeout: 3000,
@@ -100,6 +103,7 @@ class CurrencySelectorElements extends React.Component<CurrencySelectorElementsP
 			currenciesMap,
 			//@ts-ignore
 			geolocationCurrency,
+			intl,
 		} = this.props;
 		let currencyCodesList = Array.from(
 			new Set([
@@ -123,7 +127,7 @@ class CurrencySelectorElements extends React.Component<CurrencySelectorElementsP
 			<CurrencySelectorStyled>
 				<div className='selector-header'>
 					<LSpan className='select-currency'>
-						{strings.SELECT_CURRENCY}
+						{intl.t('SELECT_CURRENCY')}
 					</LSpan>
 					<CloseIcon
 						className='close-icon'
@@ -140,8 +144,8 @@ class CurrencySelectorElements extends React.Component<CurrencySelectorElementsP
 					onSelectionChange={this.changeCurrency}
 					filterPredicateFactory={filterPredicateFactory}
 					deactivateModal={deactivateModal}
-					primaryListHeading={strings.POPULAR_CURRENCIES}
-					secondaryListHeading={strings.MORE_CURRENCIES}
+					primaryListHeading={intl.t('POPULAR_CURRENCIES')}
+					secondaryListHeading={intl.t('MORE_CURRENCIES')}
 				/>
 			</CurrencySelectorStyled>
 		);
@@ -177,8 +181,18 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-const CurrencySelector = withCookies(
-	connect(mapStateToProps, mapDispatchToProps)(CurrencySelectorElements),
-);
+const CurrencySelectorWithIntl = (
+	props: Omit<CurrencySelectorElementsProps, 'intl'>,
+) => {
+	const intl = useIntlAdapter();
+	return <CurrencySelectorElements {...props} intl={intl} />;
+};
+
+const ConnectedCurrencySelector = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(CurrencySelectorWithIntl);
+
+const CurrencySelector = withCookies(ConnectedCurrencySelector);
 
 export default CurrencySelector;

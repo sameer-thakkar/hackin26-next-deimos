@@ -9,9 +9,9 @@ import Cookie from 'Assets/svg/cookie';
 import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { getDeviceType, getUserCountryCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { DEVICE_TYPE, GDPR_COUNTRY_CODES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import {
 	CloseButton,
@@ -24,6 +24,7 @@ import type { TProps } from './types';
 export const HIDE_COOKIE_BANNER_KEY = 'cookie-banner-closed';
 
 const CookieBanner = ({ hideCookieBanner }: TProps) => {
+	const intl = useIntlAdapter();
 	const [isHidden, setIsHidden] = useState(false);
 	const router = useRouter();
 	const path = useRef<any>();
@@ -65,16 +66,21 @@ const CookieBanner = ({ hideCookieBanner }: TProps) => {
 			<TextContainer>
 				<LSpan>
 					{isDesktop
-						? strings.COOKIE_BANNER.DESKTOP
-						: strings.COOKIE_BANNER.MOBILE}{' '}
+						? intl.t('COOKIE_BANNER.DESKTOP')
+						: intl.t('COOKIE_BANNER.MOBILE')}{' '}
 				</LSpan>
-				<Link href={'/privacy-policy/'} passHref legacyBehavior>
+				<Link
+					prefetch={false}
+					href={'/privacy-policy/'}
+					passHref
+					legacyBehavior
+				>
 					<StyledLink
 						onClick={hide}
 						id='cookie-privacy-policy-link'
 						target='_blank'
 					>
-						{strings.COOKIE_BANNER.LEARN_MORE}
+						{intl.t('COOKIE_BANNER.LEARN_MORE')}
 					</StyledLink>
 				</Link>
 			</TextContainer>

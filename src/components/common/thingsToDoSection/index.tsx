@@ -12,9 +12,9 @@ import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
 import { getStarredCategoriesInfoByCityCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import type {
 	IThingsToDoSectionProps,
@@ -38,6 +38,7 @@ const ThingsToDoSection = ({
 	mwebPagePadding = '16px',
 	overrideStyles = {},
 }: IThingsToDoSectionProps) => {
+	const intl = useIntlAdapter();
 	const ref = useRef<HTMLDivElement>(null);
 	const wrapperRef = useRef<HTMLHeadingElement>(null);
 	const isOnScreen = useOnScreen({ ref });
@@ -180,7 +181,7 @@ const ThingsToDoSection = ({
 					overrideStyles.heading,
 				)}
 			>
-				{strings.THINGS_TO_DO.CITY}
+				{intl.t('THINGS_TO_DO.CITY')}
 			</Text>
 			<RenderOneOf
 				positionalConditions={[

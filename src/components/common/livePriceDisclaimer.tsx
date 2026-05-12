@@ -6,8 +6,7 @@ import { LivePriceIcon } from 'Assets/svg/desktop/checkoutPage';
 
 import usePreviousProps from 'Hooks/usePreviousProps';
 import { hasUnitPricePerPaxChanged } from 'Utils/breakupUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const LivePriceDisclaimer = ({
 	breakup,
@@ -16,6 +15,7 @@ const LivePriceDisclaimer = ({
 	breakup: any;
 	onLivePricingChange?: (arg: boolean) => void;
 }) => {
+	const intl = useIntlAdapter();
 	const prevBreakup = usePreviousProps(breakup);
 	const [showDisclaimer, setDisclaimer] = useState(false);
 
@@ -32,7 +32,7 @@ const LivePriceDisclaimer = ({
 
 	return (
 		<IconTextStrip
-			description={strings.LIVE_PRICE.DISCLAIMER.DESCRIPTION}
+			description={intl.t('LIVE_PRICE.DISCLAIMER.DESCRIPTION')}
 			icon={LivePriceIcon}
 		/>
 	);

@@ -4,8 +4,6 @@ import { LongformBlockCardGrid } from '@headout/espeon/components/LongformBlocks
 import Blocks from 'Components/common/longformBlocks';
 import { generateCardGridTrackingContext } from 'Components/common/longformBlocks/CardGrid/utils';
 
-import { strings } from 'Constants/strings';
-
 import type { TExtendedProps } from '../types';
 
 const CardGrid = ({
@@ -43,7 +41,7 @@ const CardGrid = ({
 			Blocks={Blocks}
 			isMobile={isMobile}
 			trackingContext={trackingContext}
-			strings={strings}
+			strings={{}}
 		/>
 	);
 };

@@ -19,14 +19,15 @@ import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
 import { isHeadoutHost } from 'Utils/hostUtils';
 import {
+	getBookingTgids,
 	getHost,
 	getProduct,
 	getSelectedTourId,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { SELECT_PAGE } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 const bottomCtaAdditionalStyles: Record<string, string | number> = {
 	position: 'fixed',
@@ -50,18 +51,23 @@ const BottomCta = ({
 	onProceedClicked: () => void;
 	isSingleVariant: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const { query } = useRouter();
-	const { id } = query;
+	const { id: routeId } = query;
 
 	const scrollOffset = 100;
 
 	const { product, selectedVariantId, selectedTourId, host } = useSelector(
-		state => ({
-			product: getProduct(state, id),
-			selectedVariantId: getSelectedVariantId(state, id),
-			selectedTourId: getSelectedTourId(state, id),
-			host: getHost(state),
-		}),
+		state => {
+			const id = routeId || getBookingTgids(state)?.[0];
+
+			return {
+				product: getProduct(state, id),
+				selectedVariantId: getSelectedVariantId(state, id),
+				selectedTourId: getSelectedTourId(state, id),
+				host: getHost(state),
+			};
+		},
 	);
 	const [slideInCta, setSlideInCta] = useState(false);
 	const [slideInVariantStrip, setSlideInVariantStrip] = useState(false);
@@ -216,10 +222,10 @@ const BottomCta = ({
 						variant='primary'
 						text={
 							selectedVariantId && !isSingleVariant
-								? strings.NEXT
+								? intl.t('NEXT')
 								: isSingleVariant
-								? strings.SELECT_TIME
-								: strings.SELECT_OPTION
+								? intl.t('SELECT_TIME')
+								: intl.t('SELECT_OPTION')
 						}
 						aria-label='Proceed button'
 						className={`proceed-button ${

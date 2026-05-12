@@ -22,10 +22,9 @@ import { format } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { isLttCollectionId } from 'Utils/productUtils';
 import { getCurrenciesMap, getProduct } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { BOOKING_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
-/* colors, typographies, constants */
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -350,6 +349,7 @@ const Calendar = ({
 	currenciesMap,
 	showRawCalendar = false,
 }: any) => {
+	const intl = useIntlAdapter();
 	const [truncatedInvListsMap, setTruncatedInvListsMap] = useState(new Map());
 	const inventoryMonths = truncatedInvListsMap.keys();
 	const trimRule = usePricingTrimingRule(
@@ -393,7 +393,7 @@ const Calendar = ({
 	const getLimitedDatesStrip = () => (
 		<LimitedDatesStrip>
 			<LSpan className='limited-dates-text'>
-				{strings.LIMITED_DATES_AVAILABLE}
+				{intl.t('LIMITED_DATES_AVAILABLE')}
 			</LSpan>
 		</LimitedDatesStrip>
 	);
@@ -422,7 +422,7 @@ const Calendar = ({
 									fontWeight: '400',
 								})}
 							>
-								{strings.DISCOUNTED_SEATS_AVAILABLE}
+								{intl.t('DISCOUNTED_SEATS_AVAILABLE')}
 							</Text>
 						</span>
 					)}
@@ -443,8 +443,8 @@ const Calendar = ({
 							textStyle='ui.label.small'
 							color='semantic.text.grey.3'
 						>
-							{strings.formatString(
-								strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+							{intl.formatMessage(
+								'HORIZONTAL_DATE_LIST.FOOTNOTE',
 								`${currencyName} (${symbol})`,
 							)}
 						</Text>
@@ -462,8 +462,7 @@ const Calendar = ({
 		const monthsShortList = dayjs.monthsShort();
 		let prevIndex,
 			nextIndex,
-			rangeStr = '',
-			localizedStr = '';
+			rangeStr = '';
 
 		const getMonthInLowerCase = (monthTitle: any) =>
 			monthTitle.split(' ')[0].toLowerCase();
@@ -505,10 +504,6 @@ const Calendar = ({
 					: null;
 			rangeStr =
 				diff > 1 ? `${firstMonth}-${secondMonth}` : `${firstMonth}`;
-			localizedStr =
-				diff > 1
-					? strings.UPCOMING_MONTHS_STRIP
-					: strings.UPCOMING_MONTHS_STRIP_SINGLE_MONTH;
 		}
 
 		return (
@@ -517,7 +512,12 @@ const Calendar = ({
 					<NoEarlyDatesStrip>
 						<CalendarNewSvg />
 						<LSpan className='no-earlier-dates'>
-							{strings.formatString(localizedStr, rangeStr)}
+							{intl.formatMessage(
+								diff > 1
+									? 'UPCOMING_MONTHS_STRIP'
+									: 'UPCOMING_MONTHS_STRIP_SINGLE_MONTH',
+								rangeStr,
+							)}
 						</LSpan>
 					</NoEarlyDatesStrip>
 				)}

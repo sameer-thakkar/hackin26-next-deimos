@@ -1,5 +1,9 @@
 import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
+import {
+	getCurrentCity,
+	getCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
@@ -10,14 +14,12 @@ import { ThingsToDoSectionSkeletonWrapper } from 'Containers/common/collectionsP
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { trackSectionViews } from 'Utils/analytics';
 import {
-	getCurrentCity,
-	getCurrentCityCode,
 	getCurrentLanguageCode,
 	isBot as isBotSelector,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { useCategoriesData } from './hooks/useCategoriesData';
 import { useThingsToDoTracking } from './hooks/useThingsToDoTracking';
@@ -29,10 +31,11 @@ export const ThingsToDoSection = ({
 	isMobile = false,
 	heading,
 }: TThingsToDoSectionProps) => {
-	const cityDisplayName = useSelector(
-		state => getCurrentCity(state).displayName,
+	const intl = useIntlAdapter();
+	const cityDisplayName = useZStore(
+		state => getCurrentCity(state)?.displayName || '',
 	);
-	const currentCityCode = useSelector(getCurrentCityCode);
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
 	const lang = useSelector(getCurrentLanguageCode);
 	const isBot = useSelector(isBotSelector);
 	const { loadCategoriesByCity, categoryListExists, dataLoaded } = useZStore(
@@ -106,7 +109,7 @@ export const ThingsToDoSection = ({
 				isMobile={isMobile}
 				trackingContext={trackingContext}
 				labels={{
-					viewAll: strings.BROWSE_BY_THEMES.VIEW_ALL_CATEGORY,
+					viewAll: intl.t('BROWSE_BY_THEMES.VIEW_ALL_CATEGORY'),
 				}}
 				mwebPagePadding='16px'
 				isBot={isBot}

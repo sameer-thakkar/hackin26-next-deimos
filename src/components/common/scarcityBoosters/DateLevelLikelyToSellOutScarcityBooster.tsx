@@ -2,7 +2,7 @@ import { css } from '@headout/pixie/css';
 
 import { LikelyToSellOutIcon } from 'Assets/svg/scarcityBoosters';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const wrapperStyles = css({
 	display: 'flex',
@@ -36,10 +36,11 @@ const wrapperStyles = css({
 });
 
 export const DateLevelLikelyToSellOutScarcityBooster = () => {
+	const intl = useIntlAdapter();
 	return (
 		<div className={wrapperStyles}>
 			<LikelyToSellOutIcon />
-			{strings.SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT.DATE_LEVEL}
+			{intl.t('SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT.DATE_LEVEL')}
 		</div>
 	);
 };

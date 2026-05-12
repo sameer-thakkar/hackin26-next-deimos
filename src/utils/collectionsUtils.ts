@@ -11,6 +11,7 @@ import {
 	getCollectionCardIdsByCityCode,
 } from 'Utils/stateUtils';
 import { getApiString, getStringifiedQueryFromObject } from 'Utils/urlUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import {
 	COLLECTIONS_LIMIT,
@@ -18,7 +19,6 @@ import {
 	GLOBAL_CITY_CODE,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 export const getCollectionUrlAsPath = ({
 	urlSlugs,
@@ -69,20 +69,20 @@ export const getBreadcrumbsForCollectionPage = ({
 	collection,
 	city,
 	lang,
-	localizedStrings: serverStrings,
-}: any) => {
+	intl,
+}: {
+	collection: any;
+	city: any;
+	lang: any;
+	intl: TIntlAdapter;
+}) => {
 	const { displayName } = city;
 	const urlSlugs = city.urlSlugs;
 	const { displayName: collectionDisplayName, parentCollections } =
 		collection;
-	if (serverStrings) {
-		strings.setContent({
-			default: serverStrings,
-		});
-	}
 	let linkTexts = [
-			strings.BREADCRUMB_HOME,
-			strings.formatString(strings.THINGS_TO_DO_IN_CITY, displayName),
+			intl.t('BREADCRUMB_HOME'),
+			intl.formatMessage('THINGS_TO_DO_IN_CITY', displayName),
 		],
 		linkUrls = [
 			getGlobalPageUrlAsPath({ lang }),

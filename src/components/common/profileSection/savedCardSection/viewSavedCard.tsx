@@ -5,9 +5,9 @@ import ChevronDownSvg from '@headout/onix/web/ui/chevron/stroke/ChevronDown';
 import { css, cva } from '@headout/pixie/css';
 
 import { trackEvent } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -65,6 +65,7 @@ const savedCardContainerRecipe = cva({
 });
 
 export const ViewSavedCard = () => {
+	const intl = useIntlAdapter();
 	const [openDropdown, setOpenDropdown] = useState(false);
 
 	const toggleDropdown = () => {
@@ -86,7 +87,7 @@ export const ViewSavedCard = () => {
 				type='button'
 			>
 				<Text className={styles.headerText}>
-					{strings.SAVED_CARDS.TITLE}
+					{intl.t('SAVED_CARDS.TITLE')}
 				</Text>
 				<div className={styles.ctaContainer}>
 					<SavedCardCount />

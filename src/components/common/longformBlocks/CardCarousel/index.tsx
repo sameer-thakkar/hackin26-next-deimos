@@ -4,8 +4,6 @@ import { LongformBlockCardCarousel } from '@headout/espeon/components/LongformBl
 
 import { generateCardCarouselTrackingContext } from 'Components/common/longformBlocks/CardCarousel/utils';
 
-import { strings } from 'Constants/strings';
-
 import type { TExtendedProps } from '../types';
 
 const CardCarousel = ({
@@ -37,8 +35,8 @@ const CardCarousel = ({
 			{...block}
 			blockData={blockData}
 			isMobile={isMobile}
-			strings={strings}
 			trackingContext={trackingContext}
+			strings={{}}
 		/>
 	);
 };

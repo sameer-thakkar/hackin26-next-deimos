@@ -1,4 +1,5 @@
 import React from 'react';
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
 
 import withPageError from 'HOC/withPageError';
 
@@ -23,5 +24,7 @@ const CancellationPolicyElements = () => {
 		</React.Fragment>
 	);
 };
+
+export const getServerSideProps = createLegalPolicyGetServerSideProps();
 
 export default withPageError(CancellationPolicyElements);

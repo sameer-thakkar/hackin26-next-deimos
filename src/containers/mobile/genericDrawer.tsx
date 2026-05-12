@@ -8,7 +8,7 @@ import styled from 'styled-components';
 import { PayableWrapper } from 'Components/common/broadwayItineraryCard/style';
 import Conditional from 'Components/common/conditional';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 
@@ -105,6 +105,7 @@ const GenericDrawer = ({
 	timer?: React.ReactNode | null;
 	variantPrice?: any;
 }) => {
+	const intl = useIntlAdapter();
 	const [visible, setVisible] = useState(isVisible ?? true);
 
 	useEffect(() => {
@@ -145,7 +146,7 @@ const GenericDrawer = ({
 						<CTAWrapper $hasVariantPrice={Boolean(variantPrice)}>
 							<Conditional if={variantPrice}>
 								<PayableWrapper $disableTopBorder={true}>
-									<div>{strings.CP_TOTAL_PAYABLE}</div>
+									<div>{intl.t('CP_TOTAL_PAYABLE')}</div>
 									<div>{variantPrice}</div>
 								</PayableWrapper>
 							</Conditional>

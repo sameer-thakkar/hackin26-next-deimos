@@ -27,7 +27,8 @@ const useCSRLongform = (
 	useEffect(() => {
 		if (
 			!currentLFCUID ||
-			serverLFC?.payloadData?.data?.uid === currentLFCUID
+			serverLFC?.payloadData?.data?.uid === currentLFCUID ||
+			(serverLFC?.error && !payloadPreview)
 		)
 			return;
 

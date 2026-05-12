@@ -1,5 +1,3 @@
-import defaultsDeep from 'lodash/defaultsDeep';
-
 import dayjs from 'Utils/dayjsUtil';
 import { getBaseUrl } from 'Utils/urlUtils';
 
@@ -12,7 +10,6 @@ import {
 } from 'Constants/constants';
 
 import { localizedMetaDataLabels } from 'Static/json/localisedMetaData';
-import { EN } from 'Static/labels/english';
 
 import 'dayjs/locale/fr';
 import 'dayjs/locale/es';
@@ -57,67 +54,6 @@ export const initGlobalLocale = ({
 	dayjs.locale(localeCode);
 };
 
-const langExportNameMap = {
-	en: 'EN',
-	fr: 'FR',
-	it: 'IT',
-	es: 'ES',
-	de: 'DE',
-	pt: 'PT',
-	nl: 'NL',
-	ja: 'JA',
-	ko: 'KO',
-	'zh-hans': 'ZH_HANS',
-	'zh-hant': 'ZH_HANT',
-	ar: 'AR',
-	pl: 'PL',
-	id: 'ID',
-	ru: 'RU',
-	da: 'DA',
-	no: 'NO',
-	ro: 'RO',
-	tr: 'TR',
-	sv: 'SV',
-};
-
-const langStrings = {
-	en: EN,
-	fr: () => import(`Static/labels/français`),
-	it: () => import(`Static/labels/italiano`),
-	es: () => import(`Static/labels/español`),
-	de: () => import(`Static/labels/deutsch`),
-	pt: () => import(`Static/labels/português`),
-	nl: () => import(`Static/labels/nederlands`),
-	ja: () => import(`Static/labels/japanese`),
-	ko: () => import(`Static/labels/korean`),
-	'zh-hans': () => import(`Static/labels/simplifiedChinese`),
-	'zh-hant': () => import(`Static/labels/traditionalChinese`),
-	ar: () => import(`Static/labels/arabic`),
-	pl: () => import(`Static/labels/polish`),
-	id: () => import(`Static/labels/indonesian`),
-	ru: () => import('Static/labels/russian'),
-	da: () => import('Static/labels/danish'),
-	no: () => import('Static/labels/norwegian'),
-	ro: () => import('Static/labels/romanian'),
-	tr: () => import('Static/labels/turkish'),
-	sv: () => import('Static/labels/swedish'),
-};
-
-export const getLocalizationLabels = async ({ lang }: { lang: string }) => {
-	let localeStrings;
-	if (lang === 'en' || !(lang in langStrings)) {
-		localeStrings = EN;
-	} else {
-		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-		localeStrings = (await langStrings[lang]())[
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-			langExportNameMap[lang]
-		];
-	}
-
-	return defaultsDeep(localeStrings, EN);
-};
-
 export const getLocalizedMetaTags = (lang: string, labelKey: string) => {
 	const metaDataLabels = localizedMetaDataLabels;
 
@@ -158,6 +94,41 @@ export const getFirstValidLocale = (localeCodesArray: string[] = []) =>
 	localeCodesArray.filter(locale =>
 		ACTIVE_LANGUAGE_CODES.includes(locale),
 	)[0];
+
+/**
+ * Returns the leading locale segment from a URL pathname when it matches an
+ * active language (e.g. `/es/foo/` → `es`). Also handles Next.js client data
+ * URLs: `/_next/data/{buildId}/pl/...json` → `pl`.
+ */
+export const getActiveLanguageCodeFromPathname = (
+	pathname: string,
+): string | undefined => {
+	if (!pathname) {
+		return undefined;
+	}
+
+	const pathOnly = pathname.split('?')[0] ?? '';
+	const segments = pathOnly.split('/').filter(Boolean);
+
+	if (
+		segments[0] === '_next' &&
+		segments[1] === 'data' &&
+		segments.length >= 4
+	) {
+		const candidate = segments[3].replace(/\.json$/i, '').toLowerCase();
+		if (candidate && ACTIVE_LANGUAGE_CODES.includes(candidate)) {
+			return candidate;
+		}
+	}
+
+	const firstSegment = segments[0]?.toLowerCase();
+
+	if (!firstSegment || !ACTIVE_LANGUAGE_CODES.includes(firstSegment)) {
+		return undefined;
+	}
+
+	return firstSegment;
+};
 
 const getMicrosoftLCID = (langCode: string): number | undefined => {
 	return MICROSOFT_LCID_MAP[langCode];

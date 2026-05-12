@@ -1,63 +1,54 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 /* eslint-disable-next-line no-restricted-imports */
-import styled, { css as styledCss } from 'styled-components';
+import styled, { css } from 'styled-components';
 import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 import type { TProductMeetingPointDetailsSliceState } from 'Zustand/slices/productMeetingPointDetails/type';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Box, Text } from '@headout/eevee';
 import type { IItinerary } from '@headout/espeon/components/ItineraryV2';
 import {
+	DEFAULT_LANGUAGE,
 	getLanguage,
 	getSupportedLanguage,
 } from '@headout/espeon/constants/localisation';
 import type { EReviewRatingFilter } from '@headout/espeon/types';
 import { EReviewSortType } from '@headout/espeon/types';
 import { getLocalizedCount } from '@headout/espeon/utils/number';
-import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
-import Calendar from 'Containers/common/calendar';
 import ProductPageBase, {
 	connectProductPage,
+	wrapProductPageWithIntl,
 } from 'Containers/common/productPage';
+import { ProductPinnedReviewsSection } from 'Containers/common/productPage/components/ProductPinnedReviewsSection';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import { BrandLoader } from 'Components/common/brandLoader';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
-import DangerousHTML from 'Components/common/dangerousHTML';
-import DownloadAppSection from 'Components/common/downloadAppSection';
-import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 // used static import to prevent layout shift during autoscroll
 import HtmlSection from 'Components/common/htmlSection';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+import LazyComponent from 'Components/common/lazyComponent';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
-import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
 import ProductBannerContent from 'Components/mobile/productBannerContent';
-import ProductOverview from 'Components/mobile/productOverview';
-import ReviewSection from 'Components/mobile/reviewSection';
-import SimpleHeader from 'Components/mobile/simpleHeader';
-import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
-import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 import { Chevron } from 'Assets/commonSvgs';
 import { LocationSvg, MapsIconSvg } from 'Assets/svg/product';
-import { ChevronRight } from 'Assets/svg/productCard';
 
 import {
 	getExperiencePageEventCommonProperties,
-	getPinnedReviewsCardTrackingContext,
-	getPinnedReviewsTrackingContext,
 	sendVariableToDataLayer,
 	trackEvent,
 } from 'Utils/analytics';
@@ -66,16 +57,18 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getTotalGuestCount } from 'Utils/bookingUtils';
-import { getAllPlacesToVisitURL } from 'Utils/categoryUtils';
 import { getCityCountryCode, getCityCountryName } from 'Utils/cityUtils';
-import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
+import { scheduleIdleTask } from 'Utils/deferUtils';
+import {
+	getAccordionIndex,
+	resolveProductPageScrollSectionElement,
+} from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { isExternalWhitelabel } from 'Utils/hostUtils';
 import {
 	isCruisesItinerary as checkIfCruisesItinerary,
 	isHOHOItinerary as checkIfHOHOItinerary,
 } from 'Utils/itineraryUtils';
-import { pickByKeys } from 'Utils/object';
 import {
 	checkIfMultiVariantComboProduct,
 	getAddressAsString,
@@ -120,7 +113,6 @@ import {
 	REVIEW_SECTION_HASH,
 	REVIEWS_PAGINATION_LIMIT,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -129,21 +121,77 @@ import TYPE_LABELS from 'Static/typography/labels';
 const Alert = dynamic(
 	() => import(/* webpackChunkName: 'Alert' */ 'Components/common/alert'),
 );
-
+const DownloadAppSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'mobileProductDownloadAppSection' */ 'Components/common/downloadAppSection'
+		),
+	{ ssr: false },
+);
+const HowHOWorksCarouselSlice = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'mobileProductHowHowWorksCarouselSlice' */ 'Components/common/howHOWorksCarouselSlice'
+		),
+	{ ssr: false },
+);
+const ProductOverview = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'productOverview' */ 'Components/mobile/productOverview'
+		),
+);
+const SimpleHeader = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'simpleHeader' */ 'Components/mobile/simpleHeader'
+		),
+);
+const Calendar = dynamic(
+	() =>
+		import(/* webpackChunkName: 'Calendar' */ 'Containers/common/calendar'),
+	{ ssr: false },
+);
+const DangerousHTML = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'DangerousHTML' */ 'Components/common/dangerousHTML'
+		),
+);
+const ReviewSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'reviewSection' */ 'Components/mobile/reviewSection'
+		),
+);
 const ProductPageContentSkeleton = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: 'ProductPageContentSkeleton' */ 'Components/common/productPageContentSkeleton'
 		),
 );
+const SimilarProductsSection = dynamic(() =>
+	import(
+		/* webpackChunkName: 'SimilarProductsSection' */ 'Containers/common/productPage/components/SimilarProductsSection'
+	).then(mod => mod.SimilarProductsSection),
+);
+const ProductTopAttractionsSection = dynamic(() =>
+	import(
+		/* webpackChunkName: 'ProductTopAttractionsSection' */ 'Containers/common/productPage/components/ProductTopAttractionsSection'
+	).then(mod => mod.ProductTopAttractionsSection),
+);
+const ProductThingsToDoSection = dynamic(() =>
+	import(
+		/* webpackChunkName: 'ProductThingsToDoSection' */ 'Containers/common/productPage/components/ProductThingsToDoSection'
+	).then(mod => mod.ProductThingsToDoSection),
+);
+const ProductNearbyCitiesSection = dynamic(() =>
+	import(
+		/* webpackChunkName: 'ProductNearbyCitiesSection' */ 'Containers/common/productPage/components/ProductNearbyCitiesSection'
+	).then(mod => mod.ProductNearbyCitiesSection),
+);
 const Summary = dynamic(
 	() => import(/* webpackChunkName: 'Summary' */ 'Components/common/summary'),
-);
-const ThingsToDoSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'thingsToDoSection' */ 'Components/common/thingsToDoSection'
-		),
 );
 const ComboVariantCardList = dynamic(
 	() =>
@@ -163,46 +211,63 @@ const CustomHeader = dynamic(
 			/* webpackChunkName: 'customHeader' */ 'Components/mobile/customHeader'
 		),
 );
-const ProductPageCardGrid = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'ProductPageCardGrid' */ 'Components/mobile/productPageCardGrid'
-		),
-);
 const SeatmapDateTimeSelectionDrawer = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: 'SeatmapDateTimeSelectionDrawer' */ 'Components/mobile/seatmapDateTimeSelectionDrawer'
 		),
+	{ ssr: false },
 );
 
 const OperatingHoursTable = dynamic(
-	() => import('Components/mobile/operatingHoursTable'),
-	{ ssr: true },
+	() =>
+		import(
+			/* webpackChunkName: 'mobile-operatingHoursTable' */ 'Components/mobile/operatingHoursTable'
+		),
+	{ ssr: false },
 );
 
 const BroadwayDateTimeSelectionDrawer = dynamic(
-	() => import('Components/mobile/seatmapDateTimeSelectionDrawer/broadway'),
+	() =>
+		import(
+			/* webpackChunkName: 'broadwayDateTimeSelectionDrawer' */ 'Components/mobile/seatmapDateTimeSelectionDrawer/broadway'
+		),
+	{ ssr: false },
 );
 
 const ProductPriceSection = dynamic(
-	() => import('Components/mobile/productPriceSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'productPriceSection' */ 'Components/mobile/productPriceSection'
+		),
 );
 
 const CashbackSwipesheet = dynamic(
-	() => import('Components/mobile/cashbackSwipesheet'),
+	() =>
+		import(
+			/* webpackChunkName: 'cashbackSwipesheet' */ 'Components/mobile/cashbackSwipesheet'
+		),
 	{ ssr: false },
 );
 const CalloutBanner = dynamic(
-	import(
-		/* webpackChunkName: 'CalloutBanner' */ 'Components/common/callout/calloutBanner'
-	),
+	() =>
+		import(
+			/* webpackChunkName: 'CalloutBanner' */ 'Components/common/callout/calloutBanner'
+		),
 );
 
 const SectionNavigator = dynamic(
-	import(
-		/* webpackChunkName: 'SectionNavigator' */ 'Components/mobile/sectionNavigator'
-	),
+	() =>
+		import(
+			/* webpackChunkName: 'SectionNavigator' */ 'Components/mobile/sectionNavigator'
+		),
+	{ ssr: false },
+);
+const WhyHeadoutStrip = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'WhyHeadoutStrip' */ 'Components/mobile/whyHeadoutStrip'
+		),
 );
 
 const LeafletMap = dynamic(
@@ -221,11 +286,6 @@ const ItineraryV2 = dynamic(() =>
 	).then(m => m.ItineraryV2),
 );
 
-const PinnedReviewsSection = dynamic(() =>
-	import(
-		/* webpackChunkName: 'PinnedReviewsSection' */ '@headout/espeon/components/ReviewsSection'
-	).then(m => m.PinnedReviewsSection),
-);
 const ProductMeetingPointMap = dynamic(
 	() =>
 		import(
@@ -233,8 +293,6 @@ const ProductMeetingPointMap = dynamic(
 		).then(mod => mod.ProductMeetingPointMap),
 	{ ssr: false },
 );
-
-const whitelabelBreadCrumbStyle = css({ mb: '[6rem]' });
 
 const ProductPageWrapper = styled.div<{
 	$hasMachineTranslatedContent?: boolean;
@@ -253,7 +311,7 @@ const ProductPageWrapper = styled.div<{
 		padding-bottom: 1.5rem;
 		${({ $hasMachineTranslatedContent }) =>
 			!$hasMachineTranslatedContent &&
-			styledCss`
+			css`
 				border-bottom: 1px solid ${colors.GREY.E2};
 			`}
 	}
@@ -411,52 +469,6 @@ const ReviewOverlayWrapper = styled.div`
 	background-color: white;
 `;
 
-const FeedSectionContainer = styled.div`
-	display: ${({
-		// @ts-expect-error TS(2339): Property 'isInWebviewMode' does not exist on type ... Remove this comment to see the full error message
-		isInWebviewMode,
-	}) => (isInWebviewMode ? 'none' : 'block')};
-	margin-top: 3rem;
-	position: relative;
-`;
-
-const FeedSectionHeader = styled.div`
-	margin-bottom: 0.75rem;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-
-	.view-all-link-container {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-
-		.view-all-link-text {
-			color: ${colors.GREY['44']};
-			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
-		}
-
-		svg {
-			margin-left: 0.25rem;
-			width: 0.75rem;
-			height: 0.75rem;
-		}
-
-		@media (max-width: 768px) {
-			min-width: 3.75rem;
-		}
-	}
-`;
-
-const FeedSectionTitle = styled.h2`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-
-	@media (min-width: 768px) {
-		max-width: calc(100vw - 8.25rem);
-	}
-`;
-
 const getBookMapCTALangMap = () => {
 	const langMap = ['fr', 'de', 'it', 'nl', 'pt']
 		.map((lang, index, arr) => {
@@ -607,9 +619,15 @@ const MapsIconSvgWrapper = styled.div`
 `;
 
 const VariantListHeading = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 	margin-bottom: 1.5rem;
 	margin-top: 1.75rem;
 	scroll-margin-top: 5rem;
+`;
+
+const BreadCrumbWrapper = styled.div<{ $isExternalWhitelabelHost?: boolean }>`
+	margin-bottom: ${({ $isExternalWhitelabelHost }) =>
+		$isExternalWhitelabelHost ? '6rem' : 0};
 `;
 
 class ProductPageElements extends ProductPageBase {
@@ -630,6 +648,8 @@ class ProductPageElements extends ProductPageBase {
 	floatingSectionNavigatorObserver: IntersectionObserver | null = null;
 	cancellationInsuranceABTestingVariant: string | null = null;
 	pinnedReviewsExperimentVariant: string | null = null;
+	deferredTaskCancels: Array<() => void> = [];
+	sectionExpanders = new Map<string, () => void>();
 
 	state = {
 		overlayVisible: false,
@@ -669,17 +689,25 @@ class ProductPageElements extends ProductPageBase {
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 
-		const userReviews = getReviewsWithImageUrls(this.props.reviews);
-
-		this.setState({ userReviews }, () => {
-			if (router.asPath.includes(REVIEW_SECTION_HASH)) {
+		const shouldOpenReviewsOverlay =
+			router.asPath.includes(REVIEW_SECTION_HASH);
+		if (shouldOpenReviewsOverlay) {
+			const userReviews = getReviewsWithImageUrls(this.props.reviews);
+			this.setState({ userReviews }, () => {
 				// render reviews drawer if reviews hash is present in the url
 				this.renderOverlay('reviews');
-			}
-		});
+			});
+		} else {
+			this.scheduleDeferredTask(() => {
+				const userReviews = getReviewsWithImageUrls(this.props.reviews);
+				this.setState({ userReviews });
+			});
+		}
 
-		this.setMachineTranslateCalloutBannerVisibility();
-		this.sendAnalyticsEvents();
+		this.scheduleDeferredTask(() => {
+			this.setMachineTranslateCalloutBannerVisibility();
+			this.sendAnalyticsEvents();
+		});
 	}
 
 	componentDidUpdate(prevProps: any) {
@@ -726,9 +754,7 @@ class ProductPageElements extends ProductPageBase {
 		}
 
 		if (lang !== prevLang && this.state.isSectionNavigatorInitialized) {
-			// Regenerate navigation sections when language changes
-			// Use requestAnimationFrame to ensure DOM has updated with new translations
-			requestAnimationFrame(() => {
+			this.scheduleDeferredTask(() => {
 				const navigatorSections = this.generateNavigationSections();
 				this.setState({ navigatorSections });
 			});
@@ -742,20 +768,29 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentWillUnmount() {
+		this.deferredTaskCancels.forEach(cancel => cancel());
+		this.deferredTaskCancels = [];
 		removeBodyScroll(false);
 		this.setLoaderView(false);
 	}
+
+	scheduleDeferredTask = (callback: () => void) => {
+		const cancel = scheduleIdleTask(callback);
+		this.deferredTaskCancels.push(cancel);
+	};
 
 	initialiseSectionNavigator = () => {
 		const { isSectionNavigatorInitialized } = this.state;
 
 		if (!isSectionNavigatorInitialized) {
-			const navigatorSections = this.generateNavigationSections();
 			this.setState((prevState: any) => ({
 				...prevState,
 				isSectionNavigatorInitialized: true,
-				navigatorSections,
 			}));
+			this.scheduleDeferredTask(() => {
+				const navigatorSections = this.generateNavigationSections();
+				this.setState({ navigatorSections });
+			});
 		}
 	};
 
@@ -823,7 +858,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	handleAutoScrollToSection = () => {
-		const { location } = this.props;
+		const { location, intl } = this.props;
 		const { hasScrolled } = this.state;
 		const { search } = location;
 
@@ -833,9 +868,11 @@ class ProductPageElements extends ProductPageBase {
 			if (!sectionId) return;
 
 			// Special handling for highlights section to show both pinned reviews and highlights
-			if (sectionId === strings.PP_HEADING_HIGHLIGHTS) {
+			if (
+				sectionId === intl.getMessage<string>('PP_HEADING_HIGHLIGHTS')
+			) {
 				const pinnedReviewsElement = document.getElementById(
-					strings.PP_PINNED_REVIEWS_SECTION,
+					intl.getMessage<string>('PP_PINNED_REVIEWS_SECTION'),
 				);
 
 				if (pinnedReviewsElement) {
@@ -843,7 +880,10 @@ class ProductPageElements extends ProductPageBase {
 					return;
 				}
 			}
-			const scrollElement = document.getElementById(sectionId);
+			const scrollElement = resolveProductPageScrollSectionElement(
+				sectionId,
+				this.state.navigatorSections,
+			);
 			if (scrollElement) {
 				this.scrollToSection(scrollElement);
 			}
@@ -880,7 +920,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	renderMapOverlay = () => {
-		const { product } = this.props;
+		const { product, intl } = this.props;
 		// product might not exist on navigation from one product to another
 		if (!product) {
 			return;
@@ -890,7 +930,7 @@ class ProductPageElements extends ProductPageBase {
 		const header = (
 			<SimpleHeader
 				className='header-title'
-				text={strings.PP_HEADING_WHERE}
+				text={intl.getMessage<string>('PP_HEADING_WHERE')}
 			/>
 		);
 		const address = getAddressAsString(product);
@@ -936,7 +976,9 @@ class ProductPageElements extends ProductPageBase {
 							<MapsIconSvgWrapper>
 								<MapsIconSvg />
 							</MapsIconSvgWrapper>
-							<span>{strings.PP_LABEL_VIEW_GMAP}</span>
+							<span>
+								{intl.getMessage<string>('PP_LABEL_VIEW_GMAP')}
+							</span>
 						</ViewInMapsWrapper>
 					</MapDetailsContent>
 				</MapSectionWrapper>
@@ -949,7 +991,7 @@ class ProductPageElements extends ProductPageBase {
 	renderReviewsOverlay = () => {
 		// TODO: This is the only reason why I have to stick with review api still being fetched in common
 		// for every page (desktop, amp and mobile). This needs to be transitioned to a async fetch when overlay is opened.
-		const { product, lang } = this.props;
+		const { product, lang, intl } = this.props;
 		this.trackShowMoreReviewsClicks();
 		// product might not exist on navigation from one product to another
 		if (!product) {
@@ -971,8 +1013,9 @@ class ProductPageElements extends ProductPageBase {
 		const header = (
 			<SimpleHeader
 				className='header-title'
-				text={strings.formatString(
-					strings.REVIEWS.plural + ` (${kFormattedRatingsCount})`,
+				text={intl.formatString(
+					intl.getMessage<string>('REVIEWS.plural') +
+						` (${kFormattedRatingsCount})`,
 				)}
 			/>
 		);
@@ -1005,7 +1048,7 @@ class ProductPageElements extends ProductPageBase {
 					reviewCountries={reviewCountries}
 					trackShowMoreReviewsClicks={this.trackShowMoreReviewsClicks}
 					showSortOption={true}
-					sortType={strings.MOST_RELEVANT}
+					sortType={intl.getMessage<string>('MOST_RELEVANT')}
 					product={product}
 					currentLanguage={this.props.lang}
 					paginationStep={REVIEWS_PAGINATION_LIMIT}
@@ -1040,7 +1083,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	showAddress = () => {
-		const { product, zState } = this.props;
+		const { product, zState, intl } = this.props;
 		if (!product) return;
 
 		const productMeetingPointDetails =
@@ -1049,7 +1092,7 @@ class ProductPageElements extends ProductPageBase {
 		return (
 			<AccordionContentSection
 				containerDataQAMarker='qaid-product-page-where-section'
-				heading={strings.PP_HEADING_MEETING_POINT}
+				heading={intl.getMessage<string>('PP_HEADING_MEETING_POINT')}
 				sectionLabel={PRODUCT_PAGE.PP_HEADING_MEETING_POINT}
 				trackSectionViews={this.trackSectionViews}
 				trackSectionClick={this.trackSectionInteraction}
@@ -1058,22 +1101,31 @@ class ProductPageElements extends ProductPageBase {
 				isAccordionPanelOpen
 			>
 				<Conditional if={!!productMeetingPointDetails}>
-					<ProductMeetingPointMap
-						coordinates={
-							productMeetingPointDetails?.location?.coordinates
-						}
-						address={productMeetingPointDetails?.location?.address}
-						radius={productMeetingPointDetails?.location?.radius}
-						displayConfig={
-							productMeetingPointDetails?.displayConfig
-						}
-						text={productMeetingPointDetails?.localisedCopy}
-						isMobile={true}
-						placeId={productMeetingPointDetails?.location?.placeId}
-						mapInteractionBlockingOverlayText={
-							strings.MAP_INTERACTION_BLOCKING_OVERLAY_TEXT
-						}
-					/>
+					<LazyComponent target='USER'>
+						<ProductMeetingPointMap
+							coordinates={
+								productMeetingPointDetails?.location
+									?.coordinates
+							}
+							address={
+								productMeetingPointDetails?.location?.address
+							}
+							radius={
+								productMeetingPointDetails?.location?.radius
+							}
+							displayConfig={
+								productMeetingPointDetails?.displayConfig
+							}
+							text={productMeetingPointDetails?.localisedCopy}
+							isMobile={true}
+							placeId={
+								productMeetingPointDetails?.location?.placeId
+							}
+							mapInteractionBlockingOverlayText={intl.getMessage<string>(
+								'MAP_INTERACTION_BLOCKING_OVERLAY_TEXT',
+							)}
+						/>
+					</LazyComponent>
 				</Conditional>
 			</AccordionContentSection>
 		);
@@ -1276,6 +1328,22 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	handleRegisterSectionExpand = (heading: string, expandFn: () => void) => {
+		this.sectionExpanders.set(heading, expandFn);
+	};
+
+	handleDeregisterSectionExpand = (heading: string) => {
+		this.sectionExpanders.delete(heading);
+	};
+
+	handleExpandSection = (sectionId: string) => {
+		const heading = this.state.navigatorSections.find(
+			s => s.sectionId === sectionId,
+		)?.label;
+		const expanderKey = heading ?? sectionId;
+		this.sectionExpanders.get(expanderKey)?.();
+	};
+
 	isInWebviewMode = () => {
 		const { location } = this.props;
 		const isInWebviewMode = getSourceFromUrl(location) === 'app';
@@ -1303,10 +1371,10 @@ class ProductPageElements extends ProductPageBase {
 		const {
 			product,
 			lang,
+			intl,
 			reviews,
 			// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
 			helmetFunctions,
-			similarProductIds,
 			// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
 			cookies,
 			setBookingVariantId,
@@ -1315,32 +1383,25 @@ class ProductPageElements extends ProductPageBase {
 			currentPage,
 			query,
 			location,
-			// @ts-expect-error TS(2339): Property 'collectionIds' does not exist on type 'R... Remove this comment to see the full error message
-			collectionIds,
 			currentCity,
-			// @ts-expect-error TS(2339): Property 'nearByCityCodes' does not exist on type ... Remove this comment to see the full error message
-			nearByCityCodes,
-			citiesMap,
 			// @ts-expect-error TS(2339): Property 'categoriesAndSubCategoriesInfo' does not... Remove this comment to see the full error message
 			categoriesAndSubCategoriesInfo,
 			booking,
 			inventoryData,
+			isBot,
 			langDisplayName,
 			poiInfo,
 			itineraryData,
-			isBot,
-			pinnedReviews,
-			pinnedReviewsConfig,
-			zState: { productMeetingPointDetails },
+			zState: { productMeetingPointDetails, cities },
 		} = this.props;
 
 		const productMeetingPointDetailsData =
 			productMeetingPointDetails[String(product?.id)] ?? null;
 		const hideHeadoutCarousel = this.props.hideHeadoutCarousel ?? false;
+		const hideDownloadSection = this.props.hideDownloadSection ?? false;
 		const isExternalWhitelabelHost = isExternalWhitelabel({
 			host: this.props.host,
 		});
-		const hideDownloadSection = this.props.hideDownloadSection ?? false;
 		const {
 			overlayVisible,
 			overlayHeaderClass,
@@ -1354,7 +1415,7 @@ class ProductPageElements extends ProductPageBase {
 			navigatorSections,
 			isItinerarySwipeSheetOpen,
 		} = this.state;
-		if (!product || !reviews || showLoaderView) {
+		if (!product || !currentCity || !reviews || showLoaderView) {
 			return <BrandLoader isLoading />;
 		}
 		const {
@@ -1405,11 +1466,15 @@ class ProductPageElements extends ProductPageBase {
 			cancellationPolicy,
 			reschedulePolicy,
 			ticketValidity,
+			lang,
+			intl,
 		});
 		const hideCancellationPolicy =
 			HIDE_CANCELLABLE_DESCRIPTOR_TGIDS.includes(String(id));
 		const ticketValidityContent = getTicketValidityContent({
 			ticketValidity,
+			lang,
+			intl,
 		});
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		const primaryCategoryId = getPrimaryCategoryId(product);
@@ -1417,15 +1482,9 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionName = getPrimaryCollectionName(product);
 		const primaryCategoryName = getPrimaryCategoryName(product);
 		const primarySubCategoryName = getPrimarySubCategoryName(product);
-		const country = getCityCountryName(citiesMap, currentCity?.cityCode);
-		const countryCode = getCityCountryCode(
-			citiesMap,
-			currentCity?.cityCode,
-		);
+		const country = getCityCountryName(cities, currentCity?.cityCode);
+		const countryCode = getCityCountryCode(cities, currentCity?.cityCode);
 		const { cityCode, displayName: cityDisplayName } = currentCity;
-		const showTopAttractions = collectionIds?.filter(
-			(id: number) => id !== primaryCollectionId,
-		).length;
 		const showOpSchedule =
 			poiInfo?.length &&
 			poiInfo.some((poiData: any) => poiData.operatingSchedules?.length);
@@ -1436,11 +1495,6 @@ class ProductPageElements extends ProductPageBase {
 			product,
 			categoriesAndSubCategoriesInfo,
 		});
-
-		const topThingsToDoHeading = strings.formatString(
-			strings.TOP_ATTRACTION.CITY,
-			cityDisplayName,
-		);
 
 		const showItinerarySection = this.shouldShowItinerarySection();
 		const isHOHOItinerary = itineraryData?.length
@@ -1456,7 +1510,7 @@ class ProductPageElements extends ProductPageBase {
 		const showMeetingPointSection =
 			productMeetingPointDetailsData?.displayConfig?.showSection || false;
 		const itineraryPortalContainer =
-			typeof window !== 'undefined'
+			showItinerarySection && typeof window !== 'undefined'
 				? (document.getElementById(
 						'itinerary-swipesheet',
 				  ) as HTMLElement)
@@ -1470,44 +1524,6 @@ class ProductPageElements extends ProductPageBase {
 							variant?.id === booking?.selectedVariantId,
 				  )?.listingPrice
 				: null;
-		const { exposeLoadMore = false, exposePinnedReviews = false } =
-			pinnedReviewsConfig ?? {};
-
-		const shouldShowPinnedReviews = pinnedReviews && exposePinnedReviews;
-
-		const pinnedReviewsLabels = {
-			...pickByKeys(strings, ['REVIEWS_SECTION']),
-			REVIEW_CARD: {
-				MODAL_TITLE: strings.REVIEWS_SECTION.REVIEW_CARD_MODAL_TITLE,
-				VERIFIED_PARTNER_REVIEW:
-					strings.REVIEWS_SECTION.VERIFIED_REVIEW,
-				VERIFIED_BOOKING: strings.REVIEWS_SECTION.TRUST_VB_TAG,
-				PARTNER_VERIFIED_TOOLTIP_TITLE:
-					strings.REVIEWS_SECTION.PARTNER_VERIFIED_TOOLTIP_TITLE,
-				PARTNER_VERIFIED_TOOLTIP_CONTENT:
-					strings.REVIEWS_SECTION.PARTNER_VERIFIED_TOOLTIP_CONTENT,
-				X_MORE: strings.PARTNER_INFO.X_MORE,
-				READ_MORE: strings.READ_MORE,
-				READ_LESS: strings.SEE_LESS,
-				REVIEW_LOC: {
-					VIEW_ORIGINAL: strings.REVIEW_LOC.VIEW_ORIGINAL,
-					VIEW_ORIGINAL_NO_LANG:
-						strings.REVIEW_LOC.VIEW_ORIGINAL_NO_LANG,
-					TRANSLATE: strings.REVIEW_LOC.TRANSLATE,
-					LANGUAGES: {
-						EN: strings.REVIEW_LOC.LANGUAGES.EN,
-						ES: strings.REVIEW_LOC.LANGUAGES.ES,
-						FR: strings.REVIEW_LOC.LANGUAGES.FR,
-						IT: strings.REVIEW_LOC.LANGUAGES.IT,
-						DE: strings.REVIEW_LOC.LANGUAGES.DE,
-						PT: strings.REVIEW_LOC.LANGUAGES.PT,
-						NL: strings.REVIEW_LOC.LANGUAGES.NL,
-					},
-				},
-			},
-			formatString: strings.formatString,
-		};
-
 		const shouldNavigate = [
 			BOOKING_FLOW_TYPE.COMBO,
 			BOOKING_FLOW_TYPE.OPEN_DATED,
@@ -1538,6 +1554,7 @@ class ProductPageElements extends ProductPageBase {
 			((!nextStepCTAClicked || isSeatmapFlow || showCalendar) &&
 				!isItinerarySwipeSheetOpen) ||
 			isReservationFlow;
+		const isInWebviewMode = this.isInWebviewMode();
 
 		return (
 			<ProductPageWrapper
@@ -1604,7 +1621,6 @@ class ProductPageElements extends ProductPageBase {
 
 				<ProductWrapper>
 					<ProductOverview
-						// @ts-expect-error TS(2769): No overload matches this call.
 						product={product}
 						cookies={cookies}
 						poiInfo={poiInfo}
@@ -1630,14 +1646,11 @@ class ProductPageElements extends ProductPageBase {
 								// @ts-expect-error TS(2769): No overload matches this call.
 								ref={this.variantSection}
 								className='variant-selection-heading'
-								id={strings.PP_HEADING_VARIANT_SECTION}
+								id={intl.getMessage<string>(
+									'PP_HEADING_VARIANT_SECTION',
+								)}
 							>
-								<Text
-									textStyle='heading.regular'
-									color='core.grey.800'
-								>
-									{strings.SELECT_YOUR_OPTION}
-								</Text>
+								{intl.getMessage<string>('SELECT_OPTION')}
 							</VariantListHeading>
 							<ComboVariantCardList
 								variants={variants}
@@ -1683,36 +1696,26 @@ class ProductPageElements extends ProductPageBase {
 								}
 							/>
 						</Conditional>
-						<Conditional if={shouldShowPinnedReviews}>
-							<>
-								<Box height='24px' />
-								<div id={strings.PP_PINNED_REVIEWS_SECTION}>
-									<PinnedReviewsSection
-										reviews={pinnedReviews || []}
-										isMobile={true}
-										strings={pinnedReviewsLabels}
-										shouldFocusProductCardOnCTAClick={true}
-										lang={getSupportedLanguage(lang)}
-										onCTAClick={() => {}}
-										trackingContext={getPinnedReviewsTrackingContext(
-											{ product },
-										)}
-										rating={averageRating}
-										ratingsCount={reviewsCount}
-										{...(exposeLoadMore && {
-											onSeeMoreClick: () => {
-												this.showRatingReviewOverlay();
-											},
-										})}
-										reviewCardTrackingContext={getPinnedReviewsCardTrackingContext()}
-									/>
-								</div>
-							</>
-						</Conditional>
+						<ProductPinnedReviewsSection
+							id={String(id)}
+							isMobile
+							lang={lang ?? DEFAULT_LANGUAGE}
+							product={product}
+							rating={averageRating}
+							ratingsCount={reviewsCount}
+							sectionId={intl.getMessage<string>(
+								'PP_PINNED_REVIEWS_SECTION',
+							)}
+							onSeeMoreClick={() => {
+								this.showRatingReviewOverlay();
+							}}
+						/>
 						<Conditional if={highlights}>
 							<AccordionContentSection
 								containerDataQAMarker='qaid-product-page-highlights-section'
-								heading={strings.PP_HEADING_HIGHLIGHTS}
+								heading={intl.getMessage<string>(
+									'PP_HEADING_HIGHLIGHTS',
+								)}
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_HIGHLIGHTS
 								}
@@ -1734,7 +1737,9 @@ class ProductPageElements extends ProductPageBase {
 							<AccordionContentSection
 								containerDataQAMarker='qaid-product-page-inclusions-section'
 								containerClass='inclusions'
-								heading={strings.PP_HEADING_INCLUSIONS}
+								heading={intl.getMessage<string>(
+									'PP_HEADING_INCLUSIONS',
+								)}
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_INCLUSIONS
 								}
@@ -1756,7 +1761,9 @@ class ProductPageElements extends ProductPageBase {
 							<AccordionContentSection
 								containerDataQAMarker='qaid-product-page-exclusions-section'
 								containerClass='exclusions'
-								heading={strings.PP_HEADING_EXCLUSIONS}
+								heading={intl.getMessage<string>(
+									'PP_HEADING_EXCLUSIONS',
+								)}
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_EXCLUSIONS
 								}
@@ -1808,47 +1815,70 @@ class ProductPageElements extends ProductPageBase {
 								overflow='visible'
 							>
 								<div className='itinerary-section'>
-									<ItineraryV2
-										isMobile={true}
-										itineraryData={
-											itineraryData as unknown as IItinerary[]
-										}
-										lang={getSupportedLanguage(lang)}
-										trackEventFn={trackEvent}
-										isBot={isBot}
-										isHohoItinerary={isHOHOItinerary}
-										isCruisesItinerary={isCruisesItinerary}
-										showTitle={false}
-										portalContainer={
-											itineraryPortalContainer!
-										}
-										strings={{
-											ITINERARY: strings.ITINERARY,
-											PREVIOUS: strings.PREVIOUS,
-											NEXT: strings.NEXT,
-											SEE_ALL: strings.CMN_SEE_ALL,
-										}}
-										isPreviewMode={isItineraryInPreviewMode}
-										itineraryPreviewId={itineraryPreviewId}
-										additionalTrackingProperties={{
-											city: currentCity.cityCode,
-											categoryId: primaryCategoryId,
-											subCategoryId: primarySubCategoryId,
-											categoryName: primaryCategoryName,
-											subCategoryName:
-												primarySubCategoryName,
-											collectionId: primaryCollectionId,
-											collectionName:
-												primaryCollectionName,
-											country,
-											currency: currency.currency,
-											experienceName: product.name,
-											tgid: product.id,
-											pageType: isHOHOItinerary
-												? 'Hop-On Hop-Off'
-												: 'Day-Trips',
-										}}
-									/>
+									<LazyComponent target='USER'>
+										<ItineraryV2
+											isMobile={true}
+											itineraryData={
+												itineraryData as unknown as IItinerary[]
+											}
+											lang={getSupportedLanguage(lang)}
+											trackEventFn={trackEvent}
+											isBot={isBot}
+											isHohoItinerary={isHOHOItinerary}
+											isCruisesItinerary={
+												isCruisesItinerary
+											}
+											showTitle={false}
+											portalContainer={
+												itineraryPortalContainer!
+											}
+											strings={{
+												ITINERARY: intl.getMessage(
+													'ITINERARY',
+												) as React.ComponentProps<
+													typeof ItineraryV2
+												>['strings']['ITINERARY'],
+												PREVIOUS:
+													intl.getMessage<string>(
+														'PREVIOUS',
+													),
+												NEXT: intl.getMessage<string>(
+													'NEXT',
+												),
+												SEE_ALL:
+													intl.getMessage<string>(
+														'CMN_SEE_ALL',
+													),
+											}}
+											isPreviewMode={
+												isItineraryInPreviewMode
+											}
+											itineraryPreviewId={
+												itineraryPreviewId
+											}
+											additionalTrackingProperties={{
+												city: currentCity.cityCode,
+												categoryId: primaryCategoryId,
+												subCategoryId:
+													primarySubCategoryId,
+												categoryName:
+													primaryCategoryName,
+												subCategoryName:
+													primarySubCategoryName,
+												collectionId:
+													primaryCollectionId,
+												collectionName:
+													primaryCollectionName,
+												country,
+												currency: currency.currency,
+												experienceName: product.name,
+												tgid: product.id,
+												pageType: isHOHOItinerary
+													? 'Hop-On Hop-Off'
+													: 'Day-Trips',
+											}}
+										/>
+									</LazyComponent>
 								</div>
 							</AccordionContentSection>
 						</Conditional>
@@ -1861,6 +1891,9 @@ class ProductPageElements extends ProductPageBase {
 						>
 							<AccordionContentSection
 								containerDataQAMarker='qaid-product-page-cancellation-policy-section'
+								heading={intl.getMessage<string>(
+									'CANCELLATION_POLICY_HEADING',
+								)}
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
 								}
@@ -1886,8 +1919,9 @@ class ProductPageElements extends ProductPageBase {
 								<AccordionContentSection
 									containerDataQAMarker='qaid-product-page-reviews-section'
 									heading={
-										strings.REVIEWS.plural +
-										` (${kFormattedRatingsCount})`
+										intl.getMessage<string>(
+											'REVIEWS.plural',
+										) + ` (${kFormattedRatingsCount})`
 									}
 									sectionLabel={
 										PRODUCT_PAGE.PPRS_RATINGS_AND_REVIEWS
@@ -1904,34 +1938,36 @@ class ProductPageElements extends ProductPageBase {
 									}
 									isAccordionPanelOpen
 								>
-									<ReviewSection
-										onShowMoreClick={
-											this
-												.handleShowMoreClickFromVerticalReviews
-										}
-										userReviews={topUserReviews}
-										averageRating={averageRating}
-										collapsed={true}
-										compactHeader
-										reviewsCount={reviewsCount}
-										ratingsCount={ratingsCount}
-										ratingsSplit={ratingsSplit}
-										reviewCountries={reviewCountries}
-										product={product}
-										trackShowMoreReviewsClicks={
-											this.trackShowMoreReviewsClicks
-										}
-										currentLanguage={this.props.lang}
-										onReviewFilterChange={
-											this.handleReviewFilterChange
-										}
-										onReviewSortChange={
-											this.handleReviewSortChange
-										}
-										onMediaFilterChange={
-											this.handleMediaFilterChange
-										}
-									/>
+									<LazyComponent target='USER'>
+										<ReviewSection
+											onShowMoreClick={
+												this
+													.handleShowMoreClickFromVerticalReviews
+											}
+											userReviews={topUserReviews}
+											averageRating={averageRating}
+											collapsed={true}
+											compactHeader
+											reviewsCount={reviewsCount}
+											ratingsCount={ratingsCount}
+											ratingsSplit={ratingsSplit}
+											reviewCountries={reviewCountries}
+											product={product}
+											trackShowMoreReviewsClicks={
+												this.trackShowMoreReviewsClicks
+											}
+											currentLanguage={this.props.lang}
+											onReviewFilterChange={
+												this.handleReviewFilterChange
+											}
+											onReviewSortChange={
+												this.handleReviewSortChange
+											}
+											onMediaFilterChange={
+												this.handleMediaFilterChange
+											}
+										/>
+									</LazyComponent>
 								</AccordionContentSection>
 							</div>
 						</Conditional>
@@ -1977,7 +2013,9 @@ class ProductPageElements extends ProductPageBase {
 							<AccordionContentSection
 								containerDataQAMarker='qaid-product-page-operating-hours-section'
 								sectionLabel={PRODUCT_PAGE.PP_OPERATING_HOURS}
-								heading={strings.OPERATING_HOURS}
+								heading={intl.getMessage<string>(
+									'OPERATING_HOURS',
+								)}
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
@@ -1988,17 +2026,19 @@ class ProductPageElements extends ProductPageBase {
 									this.handleDeregisterSectionExpand
 								}
 							>
-								{poiInfo?.map(
-									(poiData: any, index: number) =>
-										!!poiData.operatingSchedules
-											?.length && (
-											<OperatingHoursTable
-												data={poiData}
-												key={poiData.id + index}
-												lang={lang}
-											/>
-										),
-								)}
+								<LazyComponent target='USER'>
+									{poiInfo?.map(
+										(poiData: any, index: number) =>
+											!!poiData.operatingSchedules
+												?.length && (
+												<OperatingHoursTable
+													data={poiData}
+													key={poiData.id + index}
+													lang={lang}
+												/>
+											),
+									)}
+								</LazyComponent>
 							</AccordionContentSection>
 						</Conditional>
 
@@ -2022,7 +2062,9 @@ class ProductPageElements extends ProductPageBase {
 						<Conditional if={ticketInfo}>
 							<AccordionContentSection
 								containerDataQAMarker='qaid-product-page-my-tickets-section'
-								heading={strings.PP_HEADING_MY_TICKETS}
+								heading={intl.getMessage<string>(
+									'PP_HEADING_MY_TICKETS',
+								)}
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_MY_TICKETS
 								}
@@ -2046,7 +2088,9 @@ class ProductPageElements extends ProductPageBase {
 						<Conditional if={additionalInfo}>
 							<AccordionContentSection
 								containerDataQAMarker='qaid-product-page-additional-info-section'
-								heading={strings.PP_HEADING_ADD_INFO}
+								heading={intl.getMessage<string>(
+									'PP_HEADING_ADD_INFO',
+								)}
 								sectionLabel={PRODUCT_PAGE.PP_HEADING_ADD_INFO}
 								htmlContent={additionalInfo}
 								disableTranslate={disableTranslate}
@@ -2077,139 +2121,85 @@ class ProductPageElements extends ProductPageBase {
 							/>
 						</Conditional>
 
-						<Conditional if={similarProductIds?.length > 0}>
-							<FeedSectionContainer
-								// @ts-expect-error TS(2769): No overload matches this call.
-								isInWebviewMode={this.isInWebviewMode()}
-							>
-								<FeedSectionHeader>
-									<FeedSectionTitle>
-										{strings.SIMILAR_EXPERIENCES}
-									</FeedSectionTitle>
-								</FeedSectionHeader>
-								<ProductPageCardGrid
-									// @ts-expect-error TS(2769): No overload matches this call.
-									productIds={similarProductIds}
-									showCityName={false}
-									showMoreText=''
-									showMoreLink=''
-									shoeMoreLinkHref=''
-									horizontal={true}
-									parentIdenfitier={createSanitisedIdentifer(
-										strings.SIMILAR_EXPERIENCES,
-									)}
-								/>
-							</FeedSectionContainer>
-						</Conditional>
+						<LazyComponent target='USER'>
+							<SimilarProductsSection
+								id={String(id)}
+								lang={this.props.lang ?? DEFAULT_LANGUAGE}
+								isMobile
+								isInWebviewMode={isInWebviewMode}
+							/>
 
-						<Conditional if={showTopAttractions}>
-							<FeedSectionContainer
-								// @ts-expect-error TS(2769): No overload matches this call.
-								isInWebviewMode={this.isInWebviewMode()}
-							>
-								<FeedSectionHeader>
-									<FeedSectionTitle>
-										{topThingsToDoHeading}
-									</FeedSectionTitle>
-									<Link
-										href={getAllPlacesToVisitURL({
-											lang,
-											cityCode,
-										})}
-										passHref
-										className='view-all-link'
-										rel='noopener noreferrer'
-									>
-										<div className='view-all-link-container'>
-											<LSpan className='view-all-link-text'>
-												{strings.CMN_SEE_ALL}
-											</LSpan>
-											<ChevronRight />
-										</div>
-									</Link>
-								</FeedSectionHeader>
-								<TopAttractionCarousel
+							<Conditional if={!isInWebviewMode}>
+								<ProductTopAttractionsSection
+									cityName={cityDisplayName}
 									lang={lang}
 									cityCode={cityCode}
 									currentCollectionId={primaryCollectionId}
-									showPrice={false}
-									parentIdentifier={createSanitisedIdentifer(
-										topThingsToDoHeading,
-									)}
-								/>
-							</FeedSectionContainer>
-						</Conditional>
-
-						<Conditional if={!this.isInWebviewMode()}>
-							<Conditional
-								if={categoriesAndSubCategoriesInfo?.length}
-							>
-								<ThingsToDoSection
-									cityDisplayName={cityDisplayName}
-									cityCode={cityCode}
-									lang={lang}
-									primaryCategory={primaryCategoryId}
-									showStarredCategories
+									hasTransparentBackground
 									isMobile
-									mwebPagePadding='16px'
+									showPrice={false}
 								/>
 							</Conditional>
-						</Conditional>
-						<FeedSectionContainer
-							// @ts-expect-error TS(2769): No overload matches this call.
-							isInWebviewMode={this.isInWebviewMode()}
-						>
-							<FeedSectionHeader>
-								<FeedSectionTitle>
-									{strings.NEARBY_CITIES_TO_EXPLORE}
-								</FeedSectionTitle>
-							</FeedSectionHeader>
-							<HorizontalCityCardList
-								paramLang={lang}
-								cityCodes={nearByCityCodes}
-								citiesMap={citiesMap}
-								isNearbyCities
-								showViewAll
-								showChevron
-								gridSpace='small'
-							/>
-						</FeedSectionContainer>
+
+							<Conditional if={!isInWebviewMode}>
+								<LazyComponent>
+									<ProductThingsToDoSection
+										cityDisplayName={cityDisplayName}
+										cityCode={cityCode}
+										lang={lang}
+										primaryCategory={primaryCategoryId}
+										showStarredCategories
+										isMobile
+										mwebPagePadding='16px'
+									/>
+								</LazyComponent>
+							</Conditional>
+							<Conditional if={!isInWebviewMode}>
+								<LazyComponent>
+									<ProductNearbyCitiesSection
+										cityCode={cityCode}
+										lang={lang}
+										isMobile
+									/>
+								</LazyComponent>
+							</Conditional>
+						</LazyComponent>
 					</Conditional>
 				</ProductWrapper>
 
-				<Conditional if={!this.isInWebviewMode()}>
-					<Conditional
-						if={this.props.lang === 'en' && !hideHeadoutCarousel}
-					>
-						<SpaceBlock space={1} />
-						<HowHOWorksCarouselSlice
-							isMobile
-							sectionViewedEvent={
-								ANALYTICS_EVENTS.PRODUCT_PAGE.SECTION_VIEWED
+				<Conditional if={!isInWebviewMode}>
+					<LazyComponent target='USER'>
+						<Conditional
+							if={
+								this.props.lang === 'en' && !hideHeadoutCarousel
 							}
-						/>
-						<SpaceBlock space={3} />
-					</Conditional>
+						>
+							<SpaceBlock space={1} />
+							<HowHOWorksCarouselSlice
+								isMobile
+								sectionViewedEvent={
+									ANALYTICS_EVENTS.PRODUCT_PAGE.SECTION_VIEWED
+								}
+							/>
+							<SpaceBlock space={3} />
+						</Conditional>
 
-					<div
-						className={
-							isExternalWhitelabelHost
-								? whitelabelBreadCrumbStyle
-								: undefined
-						}
-					>
-						<BreadCrumbs
-							params={query}
-							location={location}
-							currentPage={currentPage}
-							shouldShowEntities={shouldShowEntities}
-							pagePadding='16px'
-						/>
-					</div>
-					<Conditional if={!hideDownloadSection}>
-						<DownloadAppSection />
-					</Conditional>
-					<WhyHeadoutStrip />
+						<BreadCrumbWrapper
+							$isExternalWhitelabelHost={isExternalWhitelabelHost}
+						>
+							<BreadCrumbs
+								params={query}
+								location={location}
+								currentPage={currentPage}
+								shouldShowEntities={shouldShowEntities}
+								pagePadding='16px'
+							/>
+						</BreadCrumbWrapper>
+						<Conditional if={!hideDownloadSection}>
+							<DownloadAppSection />
+						</Conditional>
+						<WhyHeadoutStrip />
+					</LazyComponent>
 				</Conditional>
 
 				<Conditional if={shouldShowBookNowCTA}>
@@ -2223,6 +2213,10 @@ class ProductPageElements extends ProductPageBase {
 							/>
 
 							<ContentBookButton
+								id={id}
+								product={product}
+								params={query}
+								inventoryData={inventoryData}
 								showLoader={showCalendar}
 								handleNextStepModalClick={
 									!shouldNavigate &&
@@ -2331,7 +2325,12 @@ class ProductPageElements extends ProductPageBase {
 						</ContentOverlayWrapper>
 					</ContentOverlay>
 				</Conditional>
-				<Conditional if={!isItinerarySwipeSheetOpen}>
+				<Conditional
+					if={
+						!isItinerarySwipeSheetOpen &&
+						navigatorSections.length > 0
+					}
+				>
 					<SectionNavigator
 						sections={navigatorSections}
 						topOffset={96}
@@ -2350,12 +2349,17 @@ class ProductPageElements extends ProductPageBase {
 
 const ProductPage = withZustandStore<
 	React.ComponentProps<typeof ProductPageElements>,
-	TProductMeetingPointDetailsSliceState
->(connectProductPage(ProductPageElements), {
+	TProductMeetingPointDetailsSliceState & {
+		cities: Record<string, any>;
+		currentCityCode: string | null;
+	}
+>(connectProductPage(wrapProductPageWithIntl(ProductPageElements)), {
 	selector: state => ({
 		productMeetingPointDetails: state.productMeetingPointDetails,
+		cities: getZCitiesMap(state),
+		currentCityCode: getZCurrentCityCode(state),
+		nearByCities: state.nearByCities,
 	}),
 });
 
-// @ts-expect-error TS(2345): Argument of type 'typeof (Anonymous class)' is not... Remove this comment to see the full error message
 export default withRouter(withCookies(ProductPage));

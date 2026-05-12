@@ -9,7 +9,7 @@ import {
 	shineOverlayStyles,
 } from 'Components/desktop/verificationPage/styles';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 type PaymentProcessingLoaderProps = {
 	isVisible?: boolean;
@@ -20,6 +20,7 @@ export const PaymentProcessingLoader = ({
 	isVisible = true,
 	pageType = 'verification',
 }: PaymentProcessingLoaderProps) => {
+	const intl = useIntlAdapter();
 	if (!isVisible) return null;
 
 	return (
@@ -28,7 +29,7 @@ export const PaymentProcessingLoader = ({
 				as='p'
 				className={cx(commonTextStyles, paymentTextContainerStyles)}
 			>
-				{strings.PROCESSING_YOUR_PAYMENT}
+				{intl.t('PROCESSING_YOUR_PAYMENT')}
 				<Box as='span' className={shineOverlayStyles} />
 			</Text>
 			<DotLoader

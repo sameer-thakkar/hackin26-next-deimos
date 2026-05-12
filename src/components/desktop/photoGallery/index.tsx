@@ -17,8 +17,7 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { TAB_STATES, usePhotoGallery } from 'Hooks/usePhotoGallery';
 import { getFirstName } from 'Utils/stringUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	CaptionContainer,
@@ -90,6 +89,7 @@ const PhotoGallery = ({
 	slidesWrapperOverrideStyles = {},
 	slideOverrideStyles = {},
 }: PhotoGalleryProps) => {
+	const intl = useIntlAdapter();
 	const modalRef = useRef<HTMLDivElement | null>(null);
 	const {
 		ref,
@@ -212,7 +212,9 @@ const PhotoGallery = ({
 										handleTabClick(TAB_STATES.GALLERY);
 									}}
 								>
-									{strings.SELECT_PAGE_REVAMP.HEADOUT_GALLERY}
+									{intl.t(
+										'SELECT_PAGE_REVAMP.HEADOUT_GALLERY',
+									)}
 								</button>
 
 								<button
@@ -222,7 +224,9 @@ const PhotoGallery = ({
 										handleTabClick(TAB_STATES.REVIEWS);
 									}}
 								>
-									{strings.SELECT_PAGE_REVAMP.GUEST_SNAPSHOTS}
+									{intl.t(
+										'SELECT_PAGE_REVAMP.GUEST_SNAPSHOTS',
+									)}
 								</button>
 							</PhotoGalleryTabs>
 						</Conditional>

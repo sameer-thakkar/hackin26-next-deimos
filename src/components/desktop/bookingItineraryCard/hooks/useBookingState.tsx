@@ -1,6 +1,8 @@
 import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
+import { getCurrentCityTimeZone } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getCurrency } from 'Utils/breakupUtils';
@@ -9,7 +11,6 @@ import {
 	getBreakup,
 	getBreakupFetchingStatus,
 	getCheckoutMetadataById,
-	getCurrentCityTimeZone,
 	getDomainConfig,
 	getHost,
 	getPricing,
@@ -26,10 +27,12 @@ const mappedProps = ({
 	state,
 	id,
 	lang,
+	experienceTimeZone,
 }: {
 	state: Record<string, any>;
 	id: string;
 	lang?: string;
+	experienceTimeZone?: string;
 }) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
@@ -43,7 +46,6 @@ const mappedProps = ({
 	const fetchingStatus = getBreakupFetchingStatus(state);
 	const host = getHost(state);
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
-	const experienceTimeZone = getCurrentCityTimeZone(state);
 	const domain = getDomainConfig(state);
 	const currency = getCurrency(breakup);
 	const isOpenDated = isTourGroupOpenDated(product);
@@ -83,11 +85,13 @@ export const useBookingState = ({ id }: { id?: string } = {}) => {
 		query: { id: idFromQuery, lang = 'en' },
 	} = useRouter() as unknown as { query: { id: string; lang?: string } };
 
+	const experienceTimeZone = useZStore(getCurrentCityTimeZone);
 	return useSelector(state =>
 		mappedProps({
 			state,
 			id: id ?? idFromQuery ?? getTourGroupIdFromState(state),
 			lang,
+			experienceTimeZone,
 		}),
 	);
 };

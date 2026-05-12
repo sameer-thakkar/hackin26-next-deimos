@@ -15,10 +15,9 @@ import { RightNoTailArrow } from 'Assets/svg/profilePage';
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { signOut } from 'Thunks/user';
-
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -42,6 +41,7 @@ const Loader = styled.div`
 	}
 `;
 const AccountSettings = () => {
+	const intl = useIntlAdapter();
 	const [modalVisibleName, setModalVisibleName] = useState<string | null>(
 		null,
 	);
@@ -102,36 +102,41 @@ const AccountSettings = () => {
 								className={legalTextHeadingWithMargin}
 								data-qa-marker='delete-account-title'
 							>
-								{strings.THINK_TWICE}
+								{intl.t('THINK_TWICE')}
 							</h2>
 							<div className={cx(legalText, legalTextMargin)}>
-								{strings.ACCOUNT_DELETE_TEXT_1}
+								{intl.t('ACCOUNT_DELETE_TEXT_1')}
 							</div>
 							<div className={legalText}>
-								{strings.ACCOUNT_DELETE_TEXT_2.split(
-									strings.FT_SUPPORT_MAIL,
-								).map(
-									(
-										part: string,
-										index: number,
-										array: string[],
-									) => (
-										<>
-											{part}
-											{index < array.length - 1 && (
-												<a
-													className={linkText}
-													href={`mailto:${strings.FT_SUPPORT_MAIL}`}
-												>
-													{strings.FT_SUPPORT_MAIL}
-												</a>
-											)}
-										</>
-									),
-								)}
+								{intl
+									.t('ACCOUNT_DELETE_TEXT_2')
+									.split(intl.t('FT_SUPPORT_MAIL'))
+									.map(
+										(
+											part: string,
+											index: number,
+											array: string[],
+										) => (
+											<>
+												{part}
+												{index < array.length - 1 && (
+													<a
+														className={linkText}
+														href={`mailto:${intl.t(
+															'FT_SUPPORT_MAIL',
+														)}`}
+													>
+														{intl.t(
+															'FT_SUPPORT_MAIL',
+														)}
+													</a>
+												)}
+											</>
+										),
+									)}
 							</div>
 							<div className={legalText}>
-								{strings.ACCOUNT_DELETE_TEXT_3}
+								{intl.t('ACCOUNT_DELETE_TEXT_3')}
 							</div>
 						</div>
 						<div className={deleteButtonContainer}>
@@ -141,7 +146,7 @@ const AccountSettings = () => {
 								variant='tertiary'
 								state={'default'}
 								btnType='black'
-								primaryText={strings.CANCEL}
+								primaryText={intl.t('CANCEL')}
 								onClick={() => setModalVisibleName(null)}
 							/>
 							<Button
@@ -150,7 +155,7 @@ const AccountSettings = () => {
 								size='medium'
 								variant='primary'
 								state={'default'}
-								primaryText={strings.DELETE}
+								primaryText={intl.t('DELETE')}
 								onClick={postDeleteAccount}
 							/>
 						</div>
@@ -163,10 +168,10 @@ const AccountSettings = () => {
 							<Loader />
 						</div>
 						<div className={processingTextHeading}>
-							{strings.PROCESSING_DELETION}
+							{intl.t('PROCESSING_DELETION')}
 						</div>
 						<div className={doNotCloseText}>
-							{strings.PLEASE_PAGE_DO_CLOSE}
+							{intl.t('PLEASE_PAGE_DO_CLOSE')}
 						</div>
 					</div>
 				);
@@ -174,17 +179,17 @@ const AccountSettings = () => {
 				return (
 					<div className={errorModalContainer}>
 						<div className={failedHeadingText}>
-							{strings.REQUEST_FAILED}
+							{intl.t('REQUEST_FAILED')}
 						</div>
 						<div className={failedSubText}>
-							{strings.WERE_DELETION_INITIATE_REQUEST}
+							{intl.t('WERE_DELETION_INITIATE_REQUEST')}
 						</div>
 						<Button
 							as={'button'}
 							size='large'
 							variant='primary'
 							state={'default'}
-							primaryText={strings.OKAY}
+							primaryText={intl.t('OKAY')}
 							btnType='black'
 							onClick={() => setModalVisibleName(null)}
 							className={okayCTA}
@@ -209,7 +214,7 @@ const AccountSettings = () => {
 				tabIndex={0}
 				role='button'
 			>
-				<span>{strings.DELETE_ACCOUNT}</span>
+				<span>{intl.t('DELETE_ACCOUNT')}</span>
 				<RightNoTailArrow className='down-arrow' />
 			</div>
 			<Conditional if={modalVisibleName !== null}>

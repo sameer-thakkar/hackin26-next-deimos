@@ -6,17 +6,19 @@ import { Button } from '@headout/eevee';
 import { EmailIconSvg } from 'Assets/svg/signIn';
 
 import { trackEvent } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { openLoginModal } from 'Actions/user';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 type Props = {
 	openModal?: (...args: any[]) => any;
 };
 
 const EmailLoginButtonElements = ({ openModal }: Props) => {
+	const intl = useIntlAdapter();
+
 	const onClick = () => {
 		openModal?.();
 		trackEvent({
@@ -27,10 +29,10 @@ const EmailLoginButtonElements = ({ openModal }: Props) => {
 		<Button
 			as={'button'}
 			btnType='white'
-			primaryText={strings.CNF_CONTINUE.TITLE.EMAIL}
+			primaryText={intl.t('CNF_CONTINUE.TITLE.EMAIL')}
 			icon={<EmailIconSvg />}
 			onClick={onClick}
-			aria-label={strings.CNF_CONTINUE.TITLE.EMAIL}
+			aria-label={intl.t('CNF_CONTINUE.TITLE.EMAIL')}
 			data-qa-marker='email-login-button'
 			data-qa-id='email-login-button'
 		/>

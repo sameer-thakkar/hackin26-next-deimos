@@ -2,36 +2,37 @@ import { Fragment, useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Box } from '@headout/eevee';
-import { Modal } from '@headout/espeon/components/modals/Modal';
 
 import DateBig from 'Containers/common/dateBig';
 
-import { calendarModalContentStyles } from 'Components/common/calendarModalStyles';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+/* Components, Assets */
+import Modal from 'Components/common/modalRevamped';
 import DummyCalendar from 'Components/desktop/dummyCalendar';
 
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
-import {
-	getCitiesMap,
-	getCurrenciesMap,
-	getCurrentCityCode,
-	getCurrentCurrency,
-} from 'Utils/stateUtils';
+import { getCurrenciesMap, getCurrentCurrency } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { CALENDAR_CONSTS } from 'Constants/constants';
-/* colors, typographies, constants */
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const { SEVEN_DAY_CAL } = CALENDAR_CONSTS;
 const { MAX_MONTHS_IN_A_COL, MAX_MONTHS_AT_A_TIME } = SEVEN_DAY_CAL;
+
+const ModalWrapper = styled.div``;
 
 const LimitedDatesStrip = styled.div`
 	position: sticky;
@@ -145,11 +146,11 @@ const SevenDaysCalendar = ({
 	type,
 	currencyCode,
 	currenciesMap,
-	currentCityCode,
-	citiesMap,
+	currentCity,
 	sendNextClickedEvent,
 	showOriginalPriceAsPrimary = false,
 }: any) => {
+	const intl = useIntlAdapter();
 	const [firstColIndexs, setFirstColIndexs] = useState();
 	const [secondColIndexs, setSecondColIndexs] = useState();
 
@@ -285,17 +286,15 @@ const SevenDaysCalendar = ({
 
 	const getFootNote = () => {
 		const currencyName =
-			currencyCode ||
-			citiesMap?.[currentCityCode]?.country?.currency?.code ||
-			'USD';
+			currencyCode || currentCity?.country?.currency?.code || 'USD';
 		const symbol = currenciesMap?.[currencyName]?.localSymbol || '$';
 
 		return (
 			<StyledFootNote>
 				<span className='calendar-footnote'>
 					*{' '}
-					{strings.formatString(
-						strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+					{intl.formatMessage(
+						'HORIZONTAL_DATE_LIST.FOOTNOTE',
 						`${currencyName} (${symbol})`,
 					)}
 				</span>
@@ -368,52 +367,65 @@ const SevenDaysCalendar = ({
 
 	const monthsLength = [...inventoryListsMap.keys()].length;
 	return (
-		<Modal
-			open={true}
-			onOpenChange={() => {}}
-			hideHeader
-			closeOnOverlayClick={false}
-			contentClassName={calendarModalContentStyles}
-		>
-			<CalendarWrapper className={wrapperClass} ref={selfRef}>
-				{monthsLength > MAX_MONTHS_AT_A_TIME &&
-					firstColIndexs[0] !== 0 && (
-						<StyledStrip
-							// @ts-expect-error TS(2769): No overload matches this call.
-							isLeft
-							onClick={() => onMonthChange(MonthScrollDir.LEFT)}
-						>
-							<RightArrowSvgThicker />
-						</StyledStrip>
-					)}
-				<Box>
-					<LimitedDatesStrip>
-						<LSpan className='limited-dates-text'>
-							{strings.LIMITED_DATES_AVAILABLE}
-						</LSpan>
-					</LimitedDatesStrip>
-					{getCalendarHTML()}
-					{getFootNote()}
-				</Box>
-				{monthsLength > MAX_MONTHS_AT_A_TIME &&
-					// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-					secondColIndexs[1] !== monthsLength && (
-						<StyledStrip
-							onClick={() => onMonthChange(MonthScrollDir.RIGHT)}
-						>
-							<RightArrowSvgThicker />
-						</StyledStrip>
-					)}
-			</CalendarWrapper>
-		</Modal>
+		<ModalWrapper>
+			<Modal
+				open={true}
+				containerClassName={'calendar-modal-container'}
+				contentClassName={'calendar-content-wrapper'}
+			>
+				<CalendarWrapper className={wrapperClass} ref={selfRef}>
+					{monthsLength > MAX_MONTHS_AT_A_TIME &&
+						firstColIndexs[0] !== 0 && (
+							<StyledStrip
+								// @ts-expect-error TS(2769): No overload matches this call.
+								isLeft
+								onClick={() =>
+									onMonthChange(MonthScrollDir.LEFT)
+								}
+							>
+								<RightArrowSvgThicker />
+							</StyledStrip>
+						)}
+					<div>
+						<LimitedDatesStrip>
+							<LSpan className='limited-dates-text'>
+								{intl.t('LIMITED_DATES_AVAILABLE')}
+							</LSpan>
+						</LimitedDatesStrip>
+						{getCalendarHTML()}
+						{getFootNote()}
+					</div>
+					{monthsLength > MAX_MONTHS_AT_A_TIME &&
+						// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+						secondColIndexs[1] !== monthsLength && (
+							<StyledStrip
+								onClick={() =>
+									onMonthChange(MonthScrollDir.RIGHT)
+								}
+							>
+								<RightArrowSvgThicker />
+							</StyledStrip>
+						)}
+				</CalendarWrapper>
+			</Modal>
+		</ModalWrapper>
 	);
 };
 
-const mapStateToProps = (state: any) => ({
-	currenciesMap: getCurrenciesMap(state),
-	currencyCode: getCurrentCurrency(state),
-	currentCityCode: getCurrentCityCode(state),
-	citiesMap: getCitiesMap(state),
-});
+const mapStateToProps = (state: any, ownProps: any) => {
+	const zState = ownProps?.zState ?? {};
+	return {
+		currenciesMap: getCurrenciesMap(state),
+		currencyCode: getCurrentCurrency(state),
+		currentCity: getZCurrentCity(zState),
+	};
+};
 
-export default connect(mapStateToProps)(SevenDaysCalendar);
+const ConnectedSevenDaysCalendar = connect(mapStateToProps)(SevenDaysCalendar);
+
+export default withZustandStore(ConnectedSevenDaysCalendar, {
+	selector: state => ({
+		currentCityCode: getZCurrentCityCode(state),
+		cities: getZCitiesMap(state),
+	}),
+});

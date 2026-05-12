@@ -11,6 +11,7 @@ import {
 	getRequiredCvvLength,
 	validateRequiredCvvForSavedCard,
 } from 'Utils/validationUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
 
@@ -56,6 +57,7 @@ export const CvvInputBox = ({
 	isMobile,
 	cardScheme,
 }: CvvInputBoxProps) => {
+	const intl = useIntlAdapter();
 	const [localError, setLocalError] = useState<string | null>(null);
 	const [isActive, setIsActive] = useState(false);
 
@@ -64,6 +66,7 @@ export const CvvInputBox = ({
 		const { error: validationError } = validateRequiredCvvForSavedCard(
 			cvvValue,
 			cardScheme,
+			intl,
 		);
 		setLocalError(validationError);
 	};

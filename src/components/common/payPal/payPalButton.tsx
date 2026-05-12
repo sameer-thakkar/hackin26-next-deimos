@@ -8,7 +8,6 @@ import { embedPaypalSDKScript } from 'Utils/paymentUtils';
 import { getSupportedPaymentMethods } from 'Utils/stateUtils';
 
 import { PAYMENT_METHOD, PAYPAL_SDK } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 type PaypalButtonPropsType = {
 	paypalSDKOnClick: (...arg: any) => Promise<any> | undefined;
@@ -17,11 +16,6 @@ type PaypalButtonPropsType = {
 	onPaymentCapture: () => void;
 	shouldRedirectToRetryPage?: boolean;
 	resetBookingResponseOnError?: boolean;
-};
-
-export const failureMessage = {
-	message: strings.FAILED_PAYMENT_RETRY,
-	code: 8000,
 };
 
 const PayPalButton = ({

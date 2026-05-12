@@ -1,4 +1,10 @@
 import Head from 'next/head';
+import {
+	getAppCommonPageProps,
+	getCommonProps,
+	initServerContext,
+	loadCommonData,
+} from 'Lib/commonServerContext';
 
 import { CreatorsCampaign } from 'Containers/common/creatorsCampaign';
 import {
@@ -11,6 +17,7 @@ import { sendCoralogixLog } from 'Utils/coralogix/log';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
+import { wrapper } from 'Store/configureStore';
 import { fetchProductListByTag } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 
@@ -53,60 +60,71 @@ const CreatorsCampaignPage = ({
 	</>
 );
 
-CreatorsCampaignPage.getInitialProps = async (ctx: any) => {
-	const { store, query } = ctx;
+export const getServerSideProps = wrapper.getServerSideProps(
+	store => async (ctx: any) => {
+		const context = initServerContext(ctx, store);
+		const commonDataPromise = loadCommonData(context, store);
+		const { campaignId } = ctx.query ?? {};
+		const campaignIdValue =
+			typeof campaignId === 'string'
+				? campaignId
+				: Array.isArray(campaignId)
+				? campaignId[0]
+				: undefined;
 
-	await Promise.all([
-		store.dispatch(changePage(PAGE_TYPE.CREATORS_CAMPAIGN)),
-		store.dispatch(
-			fetchProductListByTag({
-				cityCode: GLOBAL_CITY_CODE,
-				params: `${QUERY_PARAM.SORT_TYPE}=${GLOBAL_HEADOUT_PICKS_TAG}`,
-				tag: GLOBAL_HEADOUT_PICKS_TAG,
-				limit: COLLECTIONS_LIMIT.GLOBAL_HOMEPAGE,
-			}),
-		),
-	]);
+		const pageDataPromise = Promise.all([
+			store.dispatch(changePage(PAGE_TYPE.CREATORS_CAMPAIGN)),
+			store.dispatch(
+				fetchProductListByTag({
+					cityCode: GLOBAL_CITY_CODE,
+					params: `${QUERY_PARAM.SORT_TYPE}=${GLOBAL_HEADOUT_PICKS_TAG}`,
+					tag: GLOBAL_HEADOUT_PICKS_TAG,
+					limit: COLLECTIONS_LIMIT.GLOBAL_HOMEPAGE,
+					lang: context.lang,
+					req: ctx.req,
+				}),
+			),
+		]);
 
-	const { campaignId } = query ?? {};
+		let isSlotAvailable = true;
+		let deepLink: string | undefined;
 
-	let isSlotAvailable = true;
-	let deepLink: string | undefined;
-	const campaignIdValue =
-		typeof campaignId === 'string'
-			? campaignId
-			: Array.isArray(campaignId)
-			? campaignId[0]
-			: undefined;
-
-	if (campaignIdValue) {
-		try {
-			const res = await fetch(
-				`${getApiBaseUrl()}${CREATORS_CAMPAIGN_API_PATH}/${encodeURIComponent(
-					campaignIdValue,
-				)}`,
-			);
-			if (res.ok) {
-				const data = await res.json();
-				isSlotAvailable = data.status === 'ACTIVE';
-				deepLink = data.deepLink ?? undefined;
+		if (campaignIdValue) {
+			try {
+				const res = await fetch(
+					`${getApiBaseUrl()}${CREATORS_CAMPAIGN_API_PATH}/${encodeURIComponent(
+						campaignIdValue,
+					)}`,
+				);
+				if (res.ok) {
+					const data = await res.json();
+					isSlotAvailable = data.status === 'ACTIVE';
+					deepLink = data.deepLink ?? undefined;
+				}
+			} catch (error) {
+				sendCoralogixLog({
+					title: `[Creators Campaign] Error fetching campaign status for campaignId: ${campaignIdValue}`,
+					severity: 'ERROR',
+					methodName: 'CreatorsCampaignPage.getServerSideProps',
+					metaData: error,
+					category: 'CREATORS_CAMPAIGN',
+				});
 			}
-		} catch (error) {
-			sendCoralogixLog({
-				title: `[Creators Campaign] Error fetching campaign status for campaignId: ${campaignIdValue}`,
-				severity: 'ERROR',
-				methodName: 'CreatorsCampaignPage.getInitialProps',
-				metaData: error,
-				category: 'CREATORS_CAMPAIGN',
-			});
 		}
-	}
 
-	return {
-		campaignId: campaignIdValue,
-		isSlotAvailable,
-		deepLink,
-	};
-};
+		await Promise.all([commonDataPromise, pageDataPromise]);
+
+		const common = getCommonProps(context);
+
+		return {
+			props: {
+				...getAppCommonPageProps(common),
+				campaignId: campaignIdValue,
+				isSlotAvailable,
+				deepLink,
+			},
+		};
+	},
+);
 
 export default CreatorsCampaignPage;

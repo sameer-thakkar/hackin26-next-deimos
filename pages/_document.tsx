@@ -2,6 +2,7 @@ import React from 'react';
 import { AppRegistry } from 'react-native';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
 import Script from 'next/script';
+import cookie from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import { ServerStyleSheet } from 'styled-components';
 
@@ -20,6 +21,7 @@ import {
 	getGTMKey,
 	getGTMPreview,
 } from 'Utils/keyUtils';
+import { getFirstValidLocale } from 'Utils/localizationUtils';
 import { getSchemaMetaData } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getHost } from 'Utils/stateUtils';
@@ -31,6 +33,8 @@ import {
 
 import {
 	APP_DEEP_LINKS,
+	COOKIE,
+	DEFAULT_LANG,
 	DEVICE_TYPE,
 	RTL_LANGUAGE_CODES,
 } from 'Constants/constants';
@@ -57,11 +61,40 @@ process.on('uncaughtException', uncaughtException => {
 	});
 });
 
+type ResourceHintProps = {
+	href?: string;
+	crossOrigin?: React.LinkHTMLAttributes<HTMLLinkElement>['crossOrigin'];
+};
+
+const ResourceHint: React.FC<ResourceHintProps> = ({ href, crossOrigin }) => {
+	if (!href) return null;
+
+	return (
+		<link
+			rel='preconnect dns-prefetch'
+			href={href}
+			{...(crossOrigin ? { crossOrigin } : {})}
+		/>
+	);
+};
+
 class MyDocument extends Document {
 	static async getInitialProps(ctx: any) {
 		const { store, req, query, pathname } = ctx;
 		const { lang, enableReactGrab } = query;
 		const isServer = !!req;
+		const queryLang = Array.isArray(lang) ? lang[0] : lang;
+		const cookieLang = req ? cookie.get(ctx)?.[COOKIE.CONTENT_LANG] : '';
+		const resolvedLang =
+			getFirstValidLocale(
+				[queryLang, cookieLang, 'en'].map(locale =>
+					typeof locale === 'string' ? locale.toLowerCase() : '',
+				),
+			) || DEFAULT_LANG;
+		const requestHostHeader = req?.headers?.host;
+		const requestHost = Array.isArray(requestHostHeader)
+			? requestHostHeader[0]
+			: requestHostHeader;
 		// Only import dd-trace on server-side to avoid client bundle bloat
 		const tracer = isServer ? require('dd-trace') : null;
 		// Get the active span (automatic HTTP request trace) to attach our custom spans to it
@@ -93,8 +126,13 @@ class MyDocument extends Document {
 					enhanceApp: (App: any) => (props: any) =>
 						sheet.collectStyles(<App {...props} />),
 				});
-			const deviceType = PlatformUtils.cdnDetectDevice(req);
-			const host = getHost(store.getState());
+			// During SSG (static prerender), req and store are not available in ctx.
+			// Fall back to safe defaults so the build doesn't crash.
+			const deviceType = req
+				? PlatformUtils.cdnDetectDevice(req)
+				: DEVICE_TYPE.DESKTOP;
+			const host =
+				(store ? getHost(store.getState()) : '') || requestHost || '';
 			const favicon = getWhiteLabelFaviconUrl(48); // Default favicon for whitelabels/MBs
 			const initialProps = await Document.getInitialProps(ctx);
 			renderPageSpan?.finish();
@@ -118,7 +156,7 @@ class MyDocument extends Document {
 				host,
 				favicon,
 				deviceType,
-				lang: lang || 'en',
+				lang: resolvedLang,
 				styles: stylesElement,
 				pathname,
 				enableReactGrab: enableReactGrab === 'true',
@@ -157,41 +195,21 @@ class MyDocument extends Document {
 					)}
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
-					<link
-						rel='preconnect'
+					<ResourceHint
 						href='https://use.typekit.net'
 						crossOrigin='anonymous'
 					/>
-					<link
-						rel='preconnect dns-prefetch'
-						href='//cdn-imgix.headout.com'
-					/>
-					<link
-						rel='preconnect dns-prefetch'
-						href='//cdn-imgix-open.headout.com'
-					/>
+					<ResourceHint href='//cdn-imgix.headout.com' />
+					<ResourceHint href='//cdn-imgix-open.headout.com' />
 					<PreloadFontLinks />
 					<InlineFontFace />
-					<link
-						rel='preconnect dns-prefetch'
+					<ResourceHint
 						href={process.env.NEXT_PUBLIC_ASSETS_CDN_BASE_URL}
 					/>
-					<link
-						rel='preconnect dns-prefetch'
-						href='//cdn-s3.headout.com'
-					/>
-					<link
-						rel='preconnect dns-prefetch'
-						href='//api.headout.com'
-					/>
-					<link
-						rel='preconnect dns-prefetch'
-						href='//api-ho.headout.com'
-					/>
-					<link
-						rel='preconnect dns-prefetch'
-						href='//search.headout.com'
-					/>
+					<ResourceHint href='//cdn-s3.headout.com' />
+					<ResourceHint href='//api.headout.com' />
+					<ResourceHint href='//api-ho.headout.com' />
+					<ResourceHint href='//search.headout.com' />
 					{isWhitelabelHost && (
 						<>
 							<link

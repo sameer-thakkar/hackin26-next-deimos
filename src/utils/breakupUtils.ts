@@ -3,8 +3,9 @@ import type { BreakupResponse } from 'src/types/breakup';
 
 import type { UserBillablePriceV2 } from 'Components/desktop/bookingItineraryCard/types';
 
+import type { TIntlAdapter } from 'I18n/types';
+
 import { FEE_LABELS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { getTourSelectionState } from './bookingUtils';
 
@@ -387,39 +388,46 @@ export const getPricesBreakupBySeatId = (breakup: any) => {
 	return null;
 };
 
-export const getFeeLabel = (feeType: string) => {
+export const getFeeLabel = (
+	intl: TIntlAdapter,
+	feeType: string,
+) => {
 	const feeString = feeType.toLowerCase();
 	switch (feeString) {
 		case FEE_LABELS.CANCELLATION_INSURANCE:
-			return strings.FLEXIBLE_CANCELLATION.FLEXIBLE_CANCELLATION_FEE;
+			return intl.getMessage<string>(
+				'FLEXIBLE_CANCELLATION.FLEXIBLE_CANCELLATION_FEE',
+			);
 		case FEE_LABELS.CANCELLATION_INSURANCE_FEE:
-			return strings.FEE_TYPES.CANCELLATION_INSURANCE_FEE;
+			return intl.getMessage<string>(
+				'FEE_TYPES.CANCELLATION_INSURANCE_FEE',
+			);
 		case FEE_LABELS.CONVENIENCE_FEE:
-			return strings.FEE_TYPES.CONVENIENCE_FEE;
+			return intl.getMessage<string>('FEE_TYPES.CONVENIENCE_FEE');
 		case FEE_LABELS.HELIPORT_FEE:
-			return strings.FEE_TYPES.HELIPORT_FEE;
+			return intl.getMessage<string>('FEE_TYPES.HELIPORT_FEE');
 		case FEE_LABELS.PRIORITY_BOARDING:
-			return strings.FEE_TYPES.PRIORITY_BOARDING;
+			return intl.getMessage<string>('FEE_TYPES.PRIORITY_BOARDING');
 		case FEE_LABELS.SERVICE_CHARGE:
-			return strings.FEE_TYPES.SERVICE_CHARGE;
+			return intl.getMessage<string>('FEE_TYPES.SERVICE_CHARGE');
 		case FEE_LABELS.SERVICE_TAX:
-			return strings.FEE_TYPES.SERVICE_TAX;
+			return intl.getMessage<string>('FEE_TYPES.SERVICE_TAX');
 		case FEE_LABELS.TAX:
-			return strings.FEE_TYPES.TAX;
+			return intl.getMessage<string>('FEE_TYPES.TAX');
 		case FEE_LABELS.VAT:
-			return strings.FEE_TYPES.VAT;
+			return intl.getMessage<string>('FEE_TYPES.VAT');
 		case FEE_LABELS.VENDOR_SERVICE_FEE:
-			return strings.FEE_TYPES.VENDOR_SERVICE_FEE;
+			return intl.getMessage<string>('FEE_TYPES.VENDOR_SERVICE_FEE');
 		case FEE_LABELS.INTREPID_MEUSEUM:
-			return strings.FEE_TYPES.INTREPID_MEUSEUM;
+			return intl.getMessage<string>('FEE_TYPES.INTREPID_MEUSEUM');
 		case FEE_LABELS.SEAT_RESERVATION_FEE:
-			return strings.FEE_TYPES.SEAT_RESERVATION_FEE;
+			return intl.getMessage<string>('FEE_TYPES.SEAT_RESERVATION_FEE');
 		case FEE_LABELS.AUDIO_GUIDE_FEE:
-			return strings.FEE_TYPES.AUDIO_GUIDE_FEE;
+			return intl.getMessage<string>('FEE_TYPES.AUDIO_GUIDE_FEE');
 		case FEE_LABELS.GUIDEBOOK:
-			return strings.FEE_TYPES.GUIDEBOOK;
+			return intl.getMessage<string>('FEE_TYPES.GUIDEBOOK');
 		default:
-			return strings.FEE_TYPES.FEE;
+			return intl.getMessage<string>('FEE_TYPES.FEE');
 	}
 };
 

@@ -1,6 +1,6 @@
 import { css } from '@headout/pixie/css';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { BoosterType } from './interface';
 
@@ -30,6 +30,7 @@ export const TimeSlotLevelBooster = ({
 	ticketCount,
 	isActive = false,
 }: BoosterType & { isActive?: boolean }) => {
+	const intl = useIntlAdapter();
 	return (
 		<div
 			className={css({
@@ -67,11 +68,11 @@ export const TimeSlotLevelBooster = ({
 				}
 			>
 				{boosterType === 'likelyToSellOut'
-					? strings.SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT
-							.SELLING_OUT_FAST
-					: strings.formatString(
-							strings.SCARCITY_BOOSTERS.TICKETS_LEFT
-								.X_TICKETS_LEFT,
+					? intl.t(
+							'SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT.SELLING_OUT_FAST',
+					  )
+					: intl.formatMessage(
+							'SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT',
 							// @ts-ignore-next-line. To be fixed by the code owner
 							ticketCount,
 					  )}

@@ -6,6 +6,7 @@ import type { TLanguages } from '@headout/espeon/constants/localisation';
 import { trackEvent } from 'Utils/analytics';
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { getProductBoosterPresentation } from 'Utils/productBoostersUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
@@ -22,6 +23,7 @@ import type { UseProductCardTrackingProps } from './types';
 export const useProductCardTracking = ({
 	lang,
 }: UseProductCardTrackingProps) => {
+	const intl = useIntlAdapter();
 	const carouselTrackingRefs = useRef<Map<number, boolean[]>>(new Map());
 
 	const handleCardView = useCallback(
@@ -29,6 +31,7 @@ export const useProductCardTracking = ({
 			scheduleIdleTask(() => {
 				const { hasBooster, boosterVolume } =
 					getProductBoosterPresentation(
+						intl,
 						product.guestCount,
 						lang as TLanguages,
 					);
@@ -49,7 +52,7 @@ export const useProductCardTracking = ({
 				});
 			});
 		},
-		[lang],
+		[intl, lang],
 	);
 
 	const handleCardClick = useCallback(

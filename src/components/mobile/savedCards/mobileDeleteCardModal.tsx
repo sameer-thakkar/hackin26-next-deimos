@@ -3,7 +3,7 @@ import { css } from '@headout/pixie/css';
 
 import Image from 'Components/common/image';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const layoutStyles = {
 	container: css({
@@ -64,6 +64,7 @@ const MobileDeleteCardModal = ({
 	isDeleting: boolean;
 	lastFourDigits?: number;
 }) => {
+	const intl = useIntlAdapter();
 	return (
 		<div
 			className={layoutStyles.container}
@@ -78,12 +79,12 @@ const MobileDeleteCardModal = ({
 						height={62}
 					/>
 					<Text className={textStyles.heading}>
-						{strings.SAVED_CARDS.DELETE_SAVED_CARD.MODAL_TITLE}
+						{intl.t('SAVED_CARDS.DELETE_SAVED_CARD.MODAL_TITLE')}
 					</Text>
 				</div>
 				<Text className={textStyles.paragraph}>
-					{strings.formatString(
-						strings.SAVED_CARDS.DELETE_SAVED_CARD.MODAL_SUBTITLE,
+					{intl.formatMessage(
+						'SAVED_CARDS.DELETE_SAVED_CARD.MODAL_SUBTITLE',
 						lastFourDigits ?? '',
 					)}
 				</Text>
@@ -92,7 +93,7 @@ const MobileDeleteCardModal = ({
 				<Button
 					as='button'
 					size='medium'
-					primaryText={strings.SAVED_CARDS.DELETE_SAVED_CARD.CANCEL}
+					primaryText={intl.t('SAVED_CARDS.DELETE_SAVED_CARD.CANCEL')}
 					variant='tertiary'
 					className={buttonStyles.cancel}
 					state={isDeleting ? 'disabled' : 'default'}
@@ -103,7 +104,7 @@ const MobileDeleteCardModal = ({
 				<Button
 					as='button'
 					size='medium'
-					primaryText={strings.SAVED_CARDS.DELETE_SAVED_CARD.REMOVE}
+					primaryText={intl.t('SAVED_CARDS.DELETE_SAVED_CARD.REMOVE')}
 					className={buttonStyles.remove}
 					onClick={onDeleteCard}
 					state={isDeleting ? 'loading' : 'default'}

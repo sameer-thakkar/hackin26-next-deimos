@@ -8,10 +8,12 @@ export const collectionBasicInfoStoreLoaders: TStateCreator<
 > = (_, get) => ({
 	loadCollectionBasicInfo: async ({
 		collectionId,
+		options,
 	}: {
 		collectionId: string;
+		options?: RequestInit;
 	}) => {
-		const data = await fetchCollectionBasicInfo({ collectionId });
+		const data = await fetchCollectionBasicInfo({ collectionId, options });
 		const { addCollectionBasicInfo } = get();
 		addCollectionBasicInfo(collectionId, data);
 		return data;

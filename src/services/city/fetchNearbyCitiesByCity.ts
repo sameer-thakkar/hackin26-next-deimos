@@ -16,9 +16,7 @@ export const fetchNearbyCitiesByCity = async ({
 	language,
 	limit = NEARBY_CITIES_DEFAULT_LIMIT,
 }: TParams): Promise<{ cities: TCity[] }> => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v2/city/${cityCode}/nearby-cities`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v2/city/${cityCode}/nearby-cities`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		limit: String(limit),

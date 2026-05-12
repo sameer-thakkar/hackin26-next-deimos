@@ -16,11 +16,11 @@ import {
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getWebPathString } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchProductCardsByCityCode } from 'Thunks/productList';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { ELEMENTS_TO_SHOW, PRODUCT_CARD_WIDTH } from './constants';
 import {
@@ -43,6 +43,7 @@ const ExperiencesSection = ({
 	dataQaMarker,
 	limit,
 }: TExperiencesSectionProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const hasFetchedRef = useRef(false);
 
@@ -166,7 +167,7 @@ const ExperiencesSection = ({
 					}
 					onSeeAllClick={handleSeeAllClick}
 					labels={{
-						seeAll: strings.CMN_SEE_ALL,
+						seeAll: intl.t('CMN_SEE_ALL'),
 					}}
 					trackingContext={{
 						onArrowClick: handleArrowClick,

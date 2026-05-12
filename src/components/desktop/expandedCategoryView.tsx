@@ -1,5 +1,4 @@
 import React, { useCallback, useMemo, useRef } from 'react';
-import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -14,7 +13,6 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
-import { getCityIdByCityCode } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getUrlSlugByLang } from 'Utils/urlUtils';
 
@@ -26,14 +24,16 @@ const HeaderLeftContainer = styled.div`
 	align-items: center;
 `;
 
-const ExpandedCategoryViewElements = ({
-	lang,
+const ExpandedCategoryView = ({
+	location,
+	cityCode: _cityCode,
 	section,
 	onScrollIntoView,
 	sectionIndex,
 }: any) => {
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const productCarouselRef = useRef<TSwiperRefActions>(null);
+	const lang = location?.query?.lang;
 
 	const { title, urlSlugs, tourGroups, heading } = section || {};
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
@@ -123,23 +123,5 @@ const ExpandedCategoryViewElements = ({
 		</div>
 	);
 };
-
-const mapStateToProps = (state: any, ownProps: any) => {
-	const {
-		location: {
-			query: { lang },
-		},
-		cityCode,
-	} = ownProps;
-	const cityId = getCityIdByCityCode(state, cityCode);
-	return {
-		lang,
-		cityId,
-	};
-};
-
-const ExpandedCategoryView = connect(mapStateToProps)(
-	ExpandedCategoryViewElements,
-);
 
 export default ExpandedCategoryView;

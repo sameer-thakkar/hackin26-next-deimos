@@ -11,9 +11,9 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { LANG_ICON_ID_MAP, POI_ICON_MAP } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -60,6 +60,7 @@ const AmenitiesCard = ({
 	isActive,
 	isPopupItem,
 }: TAmenitiesCardProps) => {
+	const intl = useIntlAdapter();
 	const [isOverflowing, setIsOverflowing] = useState(false);
 	const cardRef = useRef<HTMLDivElement | null>(null);
 	useEffect(() => {
@@ -97,7 +98,7 @@ const AmenitiesCard = ({
 									<div className='content-fade' />
 									<LinkCTA
 										as='button'
-										text={strings.SEE_MORE}
+										text={intl.t('SEE_MORE')}
 										onClick={() => onClickMore?.()}
 										trailingIcon={<EeveeIcon svg={Plus} />}
 										size='medium'
@@ -113,7 +114,7 @@ const AmenitiesCard = ({
 					<Conditional if={description && isMobile}>
 						<LinkCTA
 							as='button'
-							text={strings.SEE_MORE}
+							text={intl.t('SEE_MORE')}
 							onClick={() => onClickMore?.()}
 							trailingIcon={<EeveeIcon svg={Plus} />}
 							size='medium'

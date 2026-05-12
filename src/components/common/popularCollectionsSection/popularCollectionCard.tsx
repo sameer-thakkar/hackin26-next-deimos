@@ -7,10 +7,9 @@ import Link from 'next/link';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrenciesMap, getPoiInfoById } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TCollection } from 'ReduxTypes/collection';
-
-import { strings } from 'Constants/strings';
 
 import Conditional from '../conditional';
 import LH3 from '../localizedTags/localizedHeading3';
@@ -55,7 +54,7 @@ const PopularCollectionContentBodyWithRef = (
 					</LSpan>
 				</div>
 			</Conditional>
-			<Link href={urlSlug} aria-label={displayName}>
+			<Link prefetch={false} href={urlSlug} aria-label={displayName}>
 				<LH3 className='card-content-heading'>{displayName}</LH3>
 			</Link>
 			<Conditional
@@ -93,12 +92,13 @@ export const PopularCollectionCardPrice = ({
 	currency: string;
 	language: string;
 }) => {
+	const intl = useIntlAdapter();
 	const currencyObj = useSelector(
 		state => getCurrenciesMap(state)?.[currency],
 	);
 	return (
 		<StyledCurrencyTag className='block'>
-			{strings.FROM}{' '}
+			{intl.t('FROM')}{' '}
 			{getLocalisedPrice(listingPrice, currencyObj, language)}
 		</StyledCurrencyTag>
 	);

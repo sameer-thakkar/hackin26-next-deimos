@@ -14,10 +14,11 @@ import { convertibleFormatPrice } from 'Utils/currencyUtils';
 import { isWhitelabel as isWhitelabelledHost } from 'Utils/hostUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
 import { getDomainConfig, getHost } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { PAGE_TYPE, UserProfileTypes } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -230,6 +231,7 @@ type HeaderUserBoxProps = {
 	host?: string;
 	loginConfig?: any;
 	router: any;
+	intl: TIntlAdapter;
 };
 
 type HeaderUserBoxState = any;
@@ -289,11 +291,12 @@ class HeaderUserBox extends React.Component<
 
 	getUserCreditsSection = () => {
 		const formattedWalletAmount = convertibleFormatPrice(this.props.user);
+		const { intl } = this.props;
 
 		return (
 			<>
 				<div className='label'>
-					<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
+					<LSpan>{intl.t('UPP_TABS.CREDITS')}</LSpan>
 				</div>
 				<div className='wallet-amount'>
 					<span>{formattedWalletAmount}</span>
@@ -305,6 +308,7 @@ class HeaderUserBox extends React.Component<
 	render() {
 		const {
 			user,
+			intl,
 			loginConfig: { showWrapper },
 			router: {
 				query: { lang },
@@ -356,7 +360,9 @@ class HeaderUserBox extends React.Component<
 									>
 										<div className='label'>
 											<LSpan>
-												{strings.UPP_TABS.RESERVATIONS}
+												{intl.t(
+													'UPP_TABS.RESERVATIONS',
+												)}
 											</LSpan>
 										</div>
 									</a>
@@ -397,7 +403,7 @@ class HeaderUserBox extends React.Component<
 								<LinkCTA
 									as='button'
 									size='regular'
-									text={strings.UPP_TABS.SIGN_OUT}
+									text={intl.t('UPP_TABS.SIGN_OUT')}
 									onClick={this.onSignOut}
 									aria-label='Sign out'
 									className='account-item sign-out-wrapper'
@@ -423,6 +429,14 @@ const mapStateToProps = (state: any) => ({
 	},
 });
 
+const HeaderUserBoxWithIntl = (props: Omit<HeaderUserBoxProps, 'intl'>) => {
+	const intl = useIntlAdapter();
+	return <HeaderUserBox {...props} intl={intl} />;
+};
+
 export default withRouter(
-	connect(mapStateToProps, null)(enhanceWithClickOutside(HeaderUserBox)),
+	connect(
+		mapStateToProps,
+		null,
+	)(enhanceWithClickOutside(HeaderUserBoxWithIntl)),
 );

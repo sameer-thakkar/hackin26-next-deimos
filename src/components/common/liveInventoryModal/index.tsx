@@ -13,9 +13,9 @@ import SlimModal, {
 } from 'Components/desktop/genericSlimModal';
 
 import { trackEvent } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { EMPTY_STATE_IMAGS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -82,6 +82,7 @@ export const LiveInventoryModal = ({
 	onClick: () => void;
 	onClose?: () => void;
 }) => {
+	const intl = useIntlAdapter();
 	const Modal = isMobile ? GenericDrawer : SlimModal;
 
 	const clickHandler = () => {
@@ -109,10 +110,10 @@ export const LiveInventoryModal = ({
 					/>
 					<TextLayout>
 						<Heading $isMobile={isMobile}>
-							{strings.LIVE_INVENTORY.SLOT_UNAVAILABLE}
+							{intl.t('LIVE_INVENTORY.SLOT_UNAVAILABLE')}
 						</Heading>
 						<Details>
-							{strings.LIVE_INVENTORY.DIFFERENT_SLOT}
+							{intl.t('LIVE_INVENTORY.DIFFERENT_SLOT')}
 						</Details>
 					</TextLayout>
 				</ContentContainer>
@@ -120,7 +121,7 @@ export const LiveInventoryModal = ({
 					size='medium'
 					color='purps'
 					variant='primary'
-					text={strings.LIVE_INVENTORY.CTA}
+					text={intl.t('LIVE_INVENTORY.CTA')}
 					onClick={clickHandler}
 				/>
 			</Modal>

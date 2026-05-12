@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { shallow } from 'zustand/shallow';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { getProductListParamKey } from 'Containers/mobile/cityPage/utils';
@@ -8,26 +9,24 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import ExperiencesSection from 'Components/mobile/experiencesSection';
 import { ExperiencesSectionLoader } from 'Components/mobile/experiencesSection/components/ExperiencesSectionLoader';
 
-import { getCityDisplayName } from 'Utils/cityUtils';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
-import {
-	getCitiesMap,
-	getCurrentCityCode,
-	getCurrentCurrency,
-	getCurrentLanguageCode,
-} from 'Utils/stateUtils';
+import { getCurrentCurrency, getCurrentLanguageCode } from 'Utils/stateUtils';
+import { selectCurrentCityContext } from 'Utils/zustandUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ENTITY_TYPE } from 'Constants/analytics';
 import { SORT_MODE_KEY } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { MIN_EXPERIENCES_TO_DISPLAY_TOP_EXPERIENCES } from './constants';
 
 export const TopExperiencesSection = () => {
-	const cityCode = useSelector(getCurrentCityCode);
-	const cityDisplayName = useSelector(state =>
-		getCityDisplayName(getCitiesMap(state), cityCode),
+	const intl = useIntlAdapter();
+	const { currentCityCode, currentCity } = useZStore(
+		selectCurrentCityContext,
+		shallow,
 	);
+	const cityCode = currentCityCode ?? '';
+	const cityDisplayName = currentCity?.displayName ?? '';
 	const currency = useSelector(getCurrentCurrency);
 	const currencyParam = useSelector(state =>
 		getApiCurrencyParameter(state, currency),
@@ -54,7 +53,14 @@ export const TopExperiencesSection = () => {
 			cityCode: cityCode,
 			sortType: SORT_MODE_KEY.RECOMMENDED,
 		});
-	}, [cityCode, lang, currency, paramKey, productCardIds]);
+	}, [
+		cityCode,
+		currencyParam,
+		lang,
+		loadRecommendedProductsByCity,
+		paramKey,
+		productCardIds,
+	]);
 
 	if (productCardIds?.length < MIN_EXPERIENCES_TO_DISPLAY_TOP_EXPERIENCES) {
 		return null;
@@ -63,8 +69,8 @@ export const TopExperiencesSection = () => {
 	return (
 		<RenderOneOf positionalConditions={[!!productCardIds, !productCardIds]}>
 			<ExperiencesSection
-				sectionTitle={strings.formatString(
-					strings.TOP_EXPERIENCES_IN_CITY,
+				sectionTitle={intl.formatMessage(
+					'TOP_EXPERIENCES_IN_CITY',
 					cityDisplayName,
 				)}
 				entityType={ENTITY_TYPE.CITY}

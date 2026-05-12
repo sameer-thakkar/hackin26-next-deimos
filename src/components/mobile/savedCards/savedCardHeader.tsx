@@ -9,7 +9,7 @@ import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import CustomHeader from '../customHeader';
 
@@ -23,10 +23,11 @@ const styles = {
 };
 
 export const SavedCardHeader = () => {
+	const intl = useIntlAdapter();
 	return (
 		<MobileViewHeader showHelpLink={true}>
 			<Text className={styles.headerText}>
-				{strings.SAVED_CARDS.TITLE}
+				{intl.t('SAVED_CARDS.TITLE')}
 			</Text>
 		</MobileViewHeader>
 	);

@@ -22,9 +22,9 @@ import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import { onEnterKeyPress } from 'Utils/gen';
 import { getImgixImageUrlFixed, sanitiseImageUrl } from 'Utils/imageUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import type {
 	TCarouselItemProps,
@@ -117,6 +117,7 @@ const TravelerMedia = ({
 	slidesToShow = 4,
 	slidesToScrollBy = 4,
 }: TProps) => {
+	const intl = useIntlAdapter();
 	const [reviewMedias, setReviewMedias] = useState<
 		TReviewMediaMappedToReview[]
 	>([]);
@@ -348,7 +349,7 @@ const TravelerMedia = ({
 								: '',
 						)}
 					>
-						{strings.TRAVELER_MEDIA}
+						{intl.t('TRAVELER_MEDIA')}
 					</Text>
 				</Conditional>
 

@@ -6,15 +6,14 @@ export const fetchCityPageSections = async (
 	lang: string,
 	platform: 'MOBILE_WEB' | 'DESKTOP_WEB',
 	currencyParam?: string,
+	options: RequestInit = {},
 ) => {
-	const urlBase = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v3/cities/${cityCode}/sections/`;
+	const urlBase = `${getApiCDNBaseUrlV2()}/api/v3/cities/${cityCode}/sections/`;
 
 	const url = `${addQueryParamsToUrl(urlBase, {
 		language: lang,
 		platform,
-	})}${currencyParam}`;
+	})}${currencyParam ?? ''}`;
 
-	return fetch(url).then(response => response.json());
+	return fetch(url, options).then(response => response.json());
 };

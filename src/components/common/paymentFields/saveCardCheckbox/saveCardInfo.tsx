@@ -15,7 +15,7 @@ import {
 } from 'Components/common/flexibleCancellation/flexibleCancellationInfo/style';
 import Image from 'Components/common/image';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 type TSaveCardDetailsInfoProps = {
 	isMobile: boolean;
@@ -26,6 +26,7 @@ export const SaveCardDetailsInfo = ({
 	isMobile,
 	onRequestClose,
 }: TSaveCardDetailsInfoProps) => {
+	const intl = useIntlAdapter();
 	return (
 		<div className={cancellationLayoutStyle}>
 			<Image
@@ -36,7 +37,7 @@ export const SaveCardDetailsInfo = ({
 			/>
 
 			<Text textStyle='heading.medium'>
-				{strings.SAVED_CARDS.INFO.TEXT}
+				{intl.t('SAVED_CARDS.INFO.TEXT')}
 			</Text>
 
 			<div className={boostersContainerStyles}>
@@ -46,7 +47,7 @@ export const SaveCardDetailsInfo = ({
 						textStyle='subheading.small'
 						color='semantic.surface.dark.success.2'
 					>
-						{strings.SAVED_CARDS.INFO.SAFE_AND_TRUSTED}
+						{intl.t('SAVED_CARDS.INFO.SAFE_AND_TRUSTED')}
 					</Text>
 				</span>
 				<span>
@@ -55,7 +56,7 @@ export const SaveCardDetailsInfo = ({
 						textStyle='subheading.small'
 						color='semantic.surface.dark.success.2'
 					>
-						{strings.SAVED_CARDS.INFO.FASTER_CHECKOUT}
+						{intl.t('SAVED_CARDS.INFO.FASTER_CHECKOUT')}
 					</Text>
 				</span>
 			</div>
@@ -66,13 +67,13 @@ export const SaveCardDetailsInfo = ({
 					color='semantic.text.grey.2'
 					marginTop='space.16'
 				>
-					{strings.SAVED_CARDS.CHECKBOX.KNOW_MORE}
+					{intl.t('SAVED_CARDS.CHECKBOX.KNOW_MORE')}
 				</Text>
 			</Conditional>
 
 			<ul className={cancellationInfoListStyles}>
-				<li>{strings.SAVED_CARDS.INFO.SUBTEXT1}</li>
-				<li>{strings.SAVED_CARDS.INFO.SUBTEXT2}</li>
+				<li>{intl.t('SAVED_CARDS.INFO.SUBTEXT1')}</li>
+				<li>{intl.t('SAVED_CARDS.INFO.SUBTEXT2')}</li>
 			</ul>
 
 			<div className={classNames(buttonContainerStyles, buttonStyles)}>
@@ -80,7 +81,7 @@ export const SaveCardDetailsInfo = ({
 					variant='primary'
 					size='medium'
 					as='button'
-					primaryText={strings.OKAY}
+					primaryText={intl.t('OKAY')}
 					btnType='black'
 					onClick={onRequestClose}
 				/>

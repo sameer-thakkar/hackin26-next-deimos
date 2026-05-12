@@ -7,13 +7,14 @@ import type { TCollectionRatingProps } from 'Components/common/collectionRating/
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const CollectionRating = ({
 	showCollectionRating,
 	ratingsInfo,
 	lang = 'en',
 }: TCollectionRatingProps) => {
+	const intl = useIntlAdapter();
 	if (!showCollectionRating || !ratingsInfo) return null;
 
 	const { averageRating, ratingsCount } = ratingsInfo;
@@ -41,7 +42,7 @@ const CollectionRating = ({
 				</Text>
 				<Text as='span' className={'sr-only'} aria-hidden='true'>
 					Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
-					{ratingsCount} {strings.RATINGS.plural}.
+					{ratingsCount} {intl.t('RATINGS.plural')}.
 				</Text>
 			</div>
 		</div>

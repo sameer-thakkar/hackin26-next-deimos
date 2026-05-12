@@ -11,8 +11,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { GreenTickSvg } from 'Assets/svg/productPage';
 
 import { getDomainConfig } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -84,40 +83,44 @@ type HeadoutPitchProps = {
 	isSwitchedToOriginalLang?: boolean;
 };
 
-const HeadoutPitch = ({ showHeadoutPitch }: HeadoutPitchProps) => (
-	<Conditional if={showHeadoutPitch}>
-		<Wrapper data-qa-marker='headout-pitch'>
-			<Header>
-				<Title>
-					<LH2 className='why-headout-title'>
-						{strings.GMHS_WHY_HEADOUT}
-					</LH2>
-				</Title>
-			</Header>
-			<ContentWrapper>
-				{[
-					strings.PPHP_PITCH_1,
-					strings.PPHP_PITCH_2,
-					strings.PPHP_PITCH_3,
-					strings.PPHP_PITCH_4,
-					strings.CMN_LIVE_CHAT,
-				].map((content, i) => (
-					<RowWrapper key={i}>
-						<GreenTickSvg
-							className='green-tick'
-							aria-hidden='true'
-						/>
-						<Content>
-							<LSpan className='pitch-content-heading'>
-								{content}
-							</LSpan>
-						</Content>
-					</RowWrapper>
-				))}
-			</ContentWrapper>
-		</Wrapper>
-	</Conditional>
-);
+const HeadoutPitch = ({ showHeadoutPitch }: HeadoutPitchProps) => {
+	const intl = useIntlAdapter();
+
+	return (
+		<Conditional if={showHeadoutPitch}>
+			<Wrapper data-qa-marker='headout-pitch'>
+				<Header>
+					<Title>
+						<LH2 className='why-headout-title'>
+							{intl.t('GMHS_WHY_HEADOUT')}
+						</LH2>
+					</Title>
+				</Header>
+				<ContentWrapper>
+					{[
+						intl.t('PPHP_PITCH_1'),
+						intl.t('PPHP_PITCH_2'),
+						intl.t('PPHP_PITCH_3'),
+						intl.t('PPHP_PITCH_4'),
+						intl.t('CMN_LIVE_CHAT'),
+					].map((content, i) => (
+						<RowWrapper key={i}>
+							<GreenTickSvg
+								className='green-tick'
+								aria-hidden='true'
+							/>
+							<Content>
+								<LSpan className='pitch-content-heading'>
+									{content}
+								</LSpan>
+							</Content>
+						</RowWrapper>
+					))}
+				</ContentWrapper>
+			</Wrapper>
+		</Conditional>
+	);
+};
 
 const mapStateToProps = (state: any, ownProps: any) => ({
 	showHeadoutPitch: getDomainConfig(state)?.['showHeadoutPitch'],

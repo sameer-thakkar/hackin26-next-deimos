@@ -3,7 +3,7 @@ import { LongformBlockAccordion } from '@headout/espeon/components/LongformBlock
 
 import { generateAccordionTrackingContext } from 'Components/common/longformBlocks/Accordion/utils';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TExtendedProps } from '../types';
 
@@ -13,6 +13,7 @@ const Accordion = ({
 	currentPage,
 	...block
 }: TExtendedProps<TAccordion>) => {
+	const intl = useIntlAdapter();
 	const trackingContext = generateAccordionTrackingContext({
 		pageType: currentPage,
 	});
@@ -31,7 +32,7 @@ const Accordion = ({
 			isMobile={isMobile}
 			trackingContext={trackingContext}
 			strings={{
-				FREQUENTLY_ASKED_QUESTIONS: strings.GUARANTEE_PAGE.FAQ.TITLE,
+				FREQUENTLY_ASKED_QUESTIONS: intl.t('GUARANTEE_PAGE.FAQ.TITLE'),
 			}}
 		/>
 	);

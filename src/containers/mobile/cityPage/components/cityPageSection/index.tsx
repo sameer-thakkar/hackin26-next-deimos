@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { shallow } from 'zustand/shallow';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { ComponentRegistry } from 'Containers/mobile/cityPage/componentRegistry';
@@ -8,7 +9,6 @@ import { ComponentRegistry } from 'Containers/mobile/cityPage/componentRegistry'
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import {
-	getCurrentCityCode,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 	isBot as isBotSelector,
@@ -23,7 +23,7 @@ export const CityPageSection: React.FC<TCityPageSectionProps> = ({
 	pageProps,
 }) => {
 	const section = ComponentRegistry[sectionType];
-	const currentCityCode = useSelector(getCurrentCityCode);
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
 	const lang = useSelector(getCurrentLanguageCode);
 	const currentCurrency = useSelector(getCurrentCurrency);
 	const currencyParam = useSelector(state =>

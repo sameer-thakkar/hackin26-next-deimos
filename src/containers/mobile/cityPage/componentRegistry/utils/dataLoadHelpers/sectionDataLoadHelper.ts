@@ -9,7 +9,7 @@ export const sectionDataLoader = async (props: {
 }) => {
 	const { section, storeLoadedData } = props;
 	const { endpoint } = section;
-	const url = `${getApiCDNBaseUrlV2({})}${endpoint}`;
+	const url = `${getApiCDNBaseUrlV2()}${endpoint}`;
 	return fetch(url)
 		.then(res => res.json())
 		.then(json => {

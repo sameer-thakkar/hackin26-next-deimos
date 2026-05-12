@@ -56,7 +56,7 @@ const transformSubCategoryToEntity = (
  * Processes categories and subcategories into a flat list of entities
  */
 export const processCategoriesToEntities = (
-	categoryList: string[],
+	categoryList: string[] = [],
 	categories: Record<string, CategoryInfo>,
 	subCategories: Record<string, SubCategoryInfo>,
 	lang: string,

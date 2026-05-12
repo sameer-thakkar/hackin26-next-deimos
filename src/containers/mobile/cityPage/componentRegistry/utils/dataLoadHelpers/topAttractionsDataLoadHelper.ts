@@ -7,7 +7,7 @@ import type { TCitySection } from 'Zustand/slices/citySections/types';
 import { MIN_COLLECTIONS_TO_DISPLAY_TOP_ATTRACTIONS } from 'Components/mobile/topAttractionSectionV2/constants';
 
 import fetch from 'Utils/fetchWrapper';
-import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { SORT_MODE_KEY } from 'Constants/constants';
 
@@ -22,7 +22,10 @@ export const topAttractionsDataLoader = async (props: {
 	const { section, storeLoadedData, isBot, currencyParam, lang, cityCode } =
 		props;
 	const { endpoint } = section;
-	const url = `${getApiCDNBaseUrlV2({})}${endpoint}`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}${endpoint}`;
+	const url = lang
+		? addQueryParamsToUrl(baseUrl, { language: lang.toUpperCase() })
+		: baseUrl;
 	const response = await fetch(url);
 	const collectionData = await response.json();
 	const { result } = collectionData;

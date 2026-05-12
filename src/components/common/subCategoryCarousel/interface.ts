@@ -2,9 +2,13 @@ import type { Dispatch, SetStateAction } from 'react';
 
 import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
 
+import type { TIntlMessages } from 'I18n/types';
+
 export type TSubCategoryCarouselElementProps = {
 	lang: string;
 	cityCode: string;
+	/** Bundled locale JSON from page props; required for SSR labels in connect(). */
+	messages?: TIntlMessages;
 	selectedCategoryId: number;
 	subCategoryCarousel?: boolean;
 	isSubCategoryPage?: boolean;

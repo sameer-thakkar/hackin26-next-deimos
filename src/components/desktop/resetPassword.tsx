@@ -2,8 +2,8 @@ import React from 'react';
 import Router from 'next/router';
 
 import { isEmptyString } from 'Utils/gen';
-
-import { strings } from 'Constants/strings';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import InputFieldValidated from '../common/inputFieldValidated';
 import { notify } from '../common/notify';
@@ -12,11 +12,16 @@ type Props = {
 	user?: any;
 	resetAffiliatePassword?: (...args: any[]) => any;
 	resetPassword?: any;
+	intl: TIntlAdapter<string, string>;
 };
 
 type State = any;
 
 class ResetPassword extends React.PureComponent<Props, State> {
+	getIntl(): TIntlAdapter<string, string> {
+		return this.props.intl;
+	}
+
 	state = {
 		oldPasswordValue: '',
 		newPasswordValue: '',
@@ -42,53 +47,62 @@ class ResetPassword extends React.PureComponent<Props, State> {
 		});
 	};
 
-	getOldPasswordField = () => (
-		<div className='reset-password-input-field'>
-			<InputFieldValidated
-				className={'oldPassword'}
-				label={strings.RESET_PASSWORD.OLD_PASSWORD}
-				value={this.state.oldPasswordValue}
-				onChange={value => this.onChange(value, 'oldPasswordValue')}
-				autoFocus={false}
-				validationFunc={isEmptyString}
-				type={'password'}
-			/>
-			<div className='prompt'>Enter your old password</div>
-		</div>
-	);
+	getOldPasswordField = () => {
+		const intl = this.getIntl();
+		return (
+			<div className='reset-password-input-field'>
+				<InputFieldValidated
+					className={'oldPassword'}
+					label={intl.t('RESET_PASSWORD.OLD_PASSWORD')}
+					value={this.state.oldPasswordValue}
+					onChange={value => this.onChange(value, 'oldPasswordValue')}
+					autoFocus={false}
+					validationFunc={isEmptyString}
+					type={'password'}
+				/>
+				<div className='prompt'>Enter your old password</div>
+			</div>
+		);
+	};
 
-	getNewPasswordField = () => (
-		<div className='reset-password-input-field'>
-			<InputFieldValidated
-				className={'newPassword'}
-				label={strings.RESET_PASSWORD.NEW_PASSWORD}
-				value={this.state.newPasswordValue}
-				onChange={value => this.onChange(value, 'newPasswordValue')}
-				autoFocus={false}
-				validationFunc={isEmptyString}
-				type={'password'}
-			/>
-			<div className='prompt'>Enter your new password</div>
-		</div>
-	);
+	getNewPasswordField = () => {
+		const intl = this.getIntl();
+		return (
+			<div className='reset-password-input-field'>
+				<InputFieldValidated
+					className={'newPassword'}
+					label={intl.t('RESET_PASSWORD.NEW_PASSWORD')}
+					value={this.state.newPasswordValue}
+					onChange={value => this.onChange(value, 'newPasswordValue')}
+					autoFocus={false}
+					validationFunc={isEmptyString}
+					type={'password'}
+				/>
+				<div className='prompt'>Enter your new password</div>
+			</div>
+		);
+	};
 
-	getNewPasswordConfirmField = () => (
-		<div className='reset-password-input-field'>
-			<InputFieldValidated
-				className={'newPassword_confirm'}
-				label={strings.RESET_PASSWORD.CONFIRM_NEW_PASSWORD}
-				value={this.state.newPasswordConfirmValue}
-				onChange={value =>
-					this.onChange(value, 'newPasswordConfirmValue')
-				}
-				autoFocus={false}
-				errorText={strings.RESET_PASSWORD.ERROR_TEXT}
-				validationFunc={this.validateNewPassword}
-				type={'password'}
-			/>
-			<div className='prompt'>Please confirm your new password</div>
-		</div>
-	);
+	getNewPasswordConfirmField = () => {
+		const intl = this.getIntl();
+		return (
+			<div className='reset-password-input-field'>
+				<InputFieldValidated
+					className={'newPassword_confirm'}
+					label={intl.t('RESET_PASSWORD.CONFIRM_NEW_PASSWORD')}
+					value={this.state.newPasswordConfirmValue}
+					onChange={value =>
+						this.onChange(value, 'newPasswordConfirmValue')
+					}
+					autoFocus={false}
+					errorText={intl.t('RESET_PASSWORD.ERROR_TEXT')}
+					validationFunc={this.validateNewPassword}
+					type={'password'}
+				/>
+				<div className='prompt'>Please confirm your new password</div>
+			</div>
+		);
+	};
 
 	checkForEmptyFields = () => {
 		const { oldPasswordValue, newPasswordValue } = this.state;
@@ -151,4 +165,7 @@ class ResetPassword extends React.PureComponent<Props, State> {
 	}
 }
 
-export default ResetPassword;
+export default function ResetPasswordWrapper(props: Omit<Props, 'intl'>) {
+	const intl = useIntlAdapter() as TIntlAdapter<string, string>;
+	return <ResetPassword {...props} intl={intl} />;
+}

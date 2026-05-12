@@ -7,6 +7,7 @@ import { css } from '@headout/pixie/css';
 
 import { trackEvent } from 'Utils/analytics';
 import { getUser } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setSaveCardCheckboxState } from 'Actions/booking';
 import {
@@ -16,7 +17,6 @@ import {
 } from 'Actions/user';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -61,6 +61,7 @@ export const SaveCardCheckbox: FC<SaveCardCheckboxProps> = ({
 	isMobile = false,
 	isCardNumberValid = false,
 }) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 
 	const [openSaveCardInfo, setOpenSaveCardInfo] = useState(false);
@@ -135,12 +136,12 @@ export const SaveCardCheckbox: FC<SaveCardCheckboxProps> = ({
 					onCheckedChange={handleSaveCardChange}
 				/>
 				<Text color={colors.GREY['22']} className={labelTextStyles}>
-					{strings.SAVED_CARDS.CHECKBOX.LABEL}{' '}
+					{intl.t('SAVED_CARDS.CHECKBOX.LABEL')}{' '}
 					<Link
 						as='button'
 						onClick={handleOpenSaveCardInfo}
 						size={isMobile ? 'small' : 'regular'}
-						text={strings.SAVED_CARDS.CHECKBOX.KNOW_MORE}
+						text={intl.t('SAVED_CARDS.CHECKBOX.KNOW_MORE')}
 						linkType='oceanblue'
 						className={linkStyles}
 					/>

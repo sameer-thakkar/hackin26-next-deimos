@@ -1,7 +1,6 @@
 import type { TCity } from 'Zustand/entityTypes/city';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import type { TStoreState } from 'Zustand/type';
-
-import { getCurrentCityCode } from 'Utils/stateUtils';
 
 export const NearbyCitiesDataStoreHelper = {
 	storeLoadedData: (data: any, props?: any) => {
@@ -12,16 +11,13 @@ export const NearbyCitiesDataStoreHelper = {
 		);
 		addNearByCities(cityCode, nearbyCityCodes);
 	},
-	rStoreLoadedDataPropsSelector: (state: any) => {
-		const currentCityCode = getCurrentCityCode(state);
-		return {
-			cityCode: currentCityCode,
-		};
-	},
+	rStoreLoadedDataPropsSelector: () => ({}),
 	zStoreLoadedDataPropsSelector: (state: TStoreState) => {
 		const { addNearByCities } = state;
+		const currentCityCode = getCurrentCityCode(state);
 		return {
 			addNearByCities,
+			cityCode: currentCityCode,
 		};
 	},
 };

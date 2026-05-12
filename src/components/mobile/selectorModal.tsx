@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -9,8 +9,10 @@ import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { CloseSVGIcon, SearchIconMobileSvg } from 'Assets/svg/feedPage';
 
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import { SEARCHABLE_MODAL_MIN_ITEMS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -162,7 +164,7 @@ const StyledListHeading = styled.span`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 	color: ${colors.GREY_DS.G2};
 `;
-type SelectorModalProps = {
+type TSelectorModalOwnProps = {
 	className?: string;
 	selection?: string;
 	selectionList?: any[];
@@ -175,9 +177,13 @@ type SelectorModalProps = {
 	deactivateModal?: (...args: any[]) => any;
 };
 
+type SelectorModalProps = TSelectorModalOwnProps & {
+	intl: TIntlAdapter;
+};
+
 type SelectorModalState = any;
 
-class SelectorModal extends React.Component<
+class SelectorModalInner extends Component<
 	SelectorModalProps,
 	SelectorModalState
 > {
@@ -205,6 +211,7 @@ class SelectorModal extends React.Component<
 		const {
 			className,
 			deactivateModal,
+			intl,
 			selectionList = [],
 			secondarySelectionList = [],
 			primaryListHeading,
@@ -244,12 +251,12 @@ class SelectorModal extends React.Component<
 								<input
 									id='currency-search-box'
 									type='text'
-									placeholder={
-										strings.STICKY_FOOTER.HEADING.SEARCH
-									}
-									aria-label={
-										strings.STICKY_FOOTER.HEADING.SEARCH
-									}
+									placeholder={intl.t(
+										'STICKY_FOOTER.HEADING.SEARCH',
+									)}
+									aria-label={intl.t(
+										'STICKY_FOOTER.HEADING.SEARCH',
+									)}
 									onChange={this.onSearchInputChange}
 								/>
 
@@ -346,6 +353,7 @@ class SelectorModal extends React.Component<
 }
 
 const SelectorList = (props: any) => {
+	const intl = useIntlAdapter();
 	const {
 		selection,
 		selectionList,
@@ -361,7 +369,7 @@ const SelectorList = (props: any) => {
 		if (!filteredList.length && !filteredList.length) {
 			return (
 				<LP className='not-found-text'>
-					{strings.SEARCH_LIST_PAGE.NO_RESULT_FOUND}
+					{intl.t('SEARCH_LIST_PAGE.NO_RESULT_FOUND')}
 				</LP>
 			);
 		}
@@ -406,4 +414,9 @@ const SelectorList = (props: any) => {
 	});
 };
 
-export default SelectorModal;
+const SelectorModalWithIntl = (props: TSelectorModalOwnProps) => {
+	const intl = useIntlAdapter();
+	return <SelectorModalInner {...props} intl={intl} />;
+};
+
+export default SelectorModalWithIntl;

@@ -50,6 +50,7 @@ function LinkCTA<Tag extends TLinkElementTypes>({
 			}}
 			text={text}
 			{...restProps}
+			prefetch={false}
 		/>
 	);
 }

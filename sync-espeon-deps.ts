@@ -1,7 +1,6 @@
 /* eslint-disable no-console */
 
 import { execSync } from 'child_process';
-import { compareVersions, satisfies, validate } from 'compare-versions';
 import fs from 'fs';
 import path from 'path';
 
@@ -14,6 +13,62 @@ interface IPackageJson {
 interface IEspeonPackageJson {
 	peerDependencies?: TDeps;
 }
+
+const firstCoreSemver = (version: string): string | null => {
+	const match = version.match(/(\d+)\.(\d+)\.(\d+)/);
+	return match ? match[0] : null;
+};
+
+const validate = (version: string) => /^\d+\.\d+\.\d+$/.test(version);
+
+const compareVersions = (left: string, right: string) => {
+	const leftParts = left.split('.').map(Number);
+	const rightParts = right.split('.').map(Number);
+
+	for (let index = 0; index < 3; index += 1) {
+		const delta = (leftParts[index] ?? 0) - (rightParts[index] ?? 0);
+		if (delta !== 0) return delta > 0 ? 1 : -1;
+	}
+
+	return 0;
+};
+
+const satisfies = (current: string, range: string) => {
+	const currentCore = firstCoreSemver(current);
+	const rangeCore = firstCoreSemver(range);
+
+	if (
+		!currentCore ||
+		!rangeCore ||
+		!validate(currentCore) ||
+		!validate(rangeCore)
+	) {
+		return false;
+	}
+
+	if (range.startsWith('^')) {
+		return (
+			currentCore.split('.')[0] === rangeCore.split('.')[0] &&
+			compareVersions(currentCore, rangeCore) >= 0
+		);
+	}
+
+	if (range.startsWith('~')) {
+		const [currentMajor, currentMinor] = currentCore.split('.');
+		const [rangeMajor, rangeMinor] = rangeCore.split('.');
+		return (
+			currentMajor === rangeMajor &&
+			currentMinor === rangeMinor &&
+			compareVersions(currentCore, rangeCore) >= 0
+		);
+	}
+
+	if (range.startsWith('>=')) {
+		return compareVersions(currentCore, rangeCore) >= 0;
+	}
+
+	return currentCore === rangeCore;
+};
 
 // 0. If already done, exit
 if (process.env.SYNC_ESPEON_DEPS_RUNNING === '1') {
@@ -84,12 +139,6 @@ const isPandacssDevOk =
 	currentPandacssDev &&
 	pandacssDev &&
 	satisfies(currentPandacssDev, pandacssDev);
-
-/** First x.y.z in a version string (handles prefixes like ^, ~, alpha). */
-const firstCoreSemver = (v: string): string | null => {
-	const m = v.match(/(\d+\.\d+\.\d+)/);
-	return m ? m[1] : null;
-};
 
 /** True when the root package pins a *newer* core semver than espeon's peer (never downgrade). */
 const wouldDowngrade = (

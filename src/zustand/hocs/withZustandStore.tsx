@@ -1,4 +1,6 @@
 import React from 'react';
+import hoistNonReactStatics from 'hoist-non-react-statics';
+import { shallow } from 'zustand/shallow';
 import type { TStoreState } from 'Zustand/type';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -7,19 +9,8 @@ export type TWithZustandStoreProps<TSelected = TStoreState> = {
 };
 
 type TWithZustandStoreOptions<TSelected> = {
-	/**
-	 * Single selector function to pick specific state slices.
-	 * If not provided, passes the entire state.
-	 *
-	 * @example
-	 * // Subscribe to multiple state slices
-	 * selector: (state) => ({
-	 *   productMeetingPointDetails: state.productMeetingPointDetails,
-	 *   products: state.products,
-	 *   user: state.user,
-	 * })
-	 */
-	selector?: (state: TStoreState) => TSelected;
+	/** Single selector function to pick the Zustand slices the component needs. */
+	selector: (state: TStoreState) => TSelected;
 };
 
 /**
@@ -28,15 +19,15 @@ type TWithZustandStoreOptions<TSelected> = {
  * Provides one prop to the wrapped component:
  * - `zState`: The selected state that triggers re-renders on changes (reactive)
  *
- * To access the store instance for calling actions, use `useZStoreInstance()` hook directly
- * in functional components or create a helper that accesses the store instance.
+ * To call actions, select them through `useZStore` in a functional wrapper and
+ * pass them to the class component as props.
  *
  * @template P - The component's original props
  * @template TSelected - The shape of the selected state (defaults to entire TStoreState)
  *
  * @param Component - The React component to wrap
- * @param options - Optional configuration object
- * @param options.selector - Function to select specific state slices. If omitted, provides entire state.
+ * @param options - Configuration object
+ * @param options.selector - Function to select the state slices the component needs.
  *
  * @returns A new component with Zustand state injected as props
  *
@@ -70,20 +61,15 @@ type TWithZustandStoreOptions<TSelected> = {
  *   // Access reactive state (triggers re-renders on change)
  *   const { productMeetingPointDetails, products } = zState;
  *
- *   // To call actions, use useZStoreInstance() in a functional wrapper
- *   // or access the store instance through a helper function
+ *   // To call actions, pass selected action functions from a functional wrapper
  * }
  */
 export const withZustandStore = <P extends object, TSelected = TStoreState>(
 	Component: React.ComponentType<P & TWithZustandStoreProps<TSelected>>,
-	options?: TWithZustandStoreOptions<TSelected>,
+	options: TWithZustandStoreOptions<TSelected>,
 ) => {
 	const WrappedComponent = (props: P) => {
-		// Use selector if provided, otherwise use entire state
-		// The selector can return multiple state slices in a single object
-		const zState = useZStore(
-			options?.selector || (state => state as TSelected),
-		);
+		const zState = useZStore(options.selector, shallow);
 
 		return <Component {...props} zState={zState} />;
 	};
@@ -92,5 +78,5 @@ export const withZustandStore = <P extends object, TSelected = TStoreState>(
 		Component.displayName || Component.name || 'Component'
 	})`;
 
-	return WrappedComponent;
+	return hoistNonReactStatics(WrappedComponent, Component);
 };

@@ -1,22 +1,26 @@
 import { getFlexiTours } from 'Utils/bookingFlowUtils';
 import { takeOutKeys } from 'Utils/gen';
+import type { TIntlAdapter } from 'I18n/types';
 
 import { FLEXIBLE_START_TIME, INVENTORY_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
-export const getDuration = (duration: any, inventoryType: any) => {
+export const getDuration = (
+	duration: any,
+	inventoryType: any,
+	intl: TIntlAdapter,
+) => {
 	if (inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION) {
-		return strings.formatString(strings.VPVD_FIXED, duration);
+		return intl.formatMessage('VPVD_FIXED', duration);
 	} else if (inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION) {
 		// should be null for desktop, handled outside
-		return strings.VPVD_FIX_FLEXI;
+		return intl.t('VPVD_FIX_FLEXI');
 	} else if (
 		inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION
 	) {
 		// should be null for desktop, handled outside.
-		return strings.VPVD_FLEXI_FLEXI;
+		return intl.t('VPVD_FLEXI_FLEXI');
 	} else if (inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION) {
-		return strings.formatString(strings.VPVD_FIXED, duration);
+		return intl.formatMessage('VPVD_FIXED', duration);
 	}
 	return null;
 };
@@ -25,27 +29,26 @@ export const getOpenCloseTime = (
 	startTime: any,
 	endTime: any,
 	inventoryType: any,
+	intl: TIntlAdapter,
 ) => {
 	if (inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION) {
 		return null;
 	} else if (inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION) {
-		return endTime
-			? strings.formatString(strings.VPVS_CLOSES_AT, endTime)
-			: null;
+		return endTime ? intl.formatMessage('VPVS_CLOSES_AT', endTime) : null;
 	} else if (
 		inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION ||
 		inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION
 	) {
 		if (startTime && endTime) {
-			return strings.formatString(
-				strings.VPVS_OPERATING_HOURS,
+			return intl.formatMessage(
+				'VPVS_OPERATING_HOURS',
 				startTime,
 				endTime,
 			);
 		} else if (startTime) {
-			return strings.formatString(strings.OPENS_AT, startTime);
+			return intl.formatMessage('OPENS_AT', startTime);
 		} else if (endTime) {
-			return strings.formatString(strings.VPVS_CLOSES_AT, endTime);
+			return intl.formatMessage('VPVS_CLOSES_AT', endTime);
 		}
 	}
 	return null;

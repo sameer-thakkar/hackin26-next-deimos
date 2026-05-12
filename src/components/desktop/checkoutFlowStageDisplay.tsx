@@ -18,13 +18,13 @@ import {
 	getLocationObjectFromRouter,
 	getQueryObjectFromUrl,
 } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const STAGES = {
 	PRODUCT: {
@@ -70,6 +70,7 @@ const CheckoutFlowStageDisplay = ({
 	flowType,
 	queryObject,
 }: CheckoutFlowStageDisplayProps) => {
+	const intl = useIntlAdapter();
 	const { lang = 'en' } = query;
 
 	const getStage = () => {
@@ -170,7 +171,7 @@ const CheckoutFlowStageDisplay = ({
 				/>
 				<Breadcrumb.Item
 					text={`2. ${
-						isSeatmap ? strings.SEAT_SELECTION : strings.TICKETS
+						isSeatmap ? intl.t('SEAT_SELECTION') : intl.t('TICKETS')
 					}`}
 					href={isCombo ? calculatedComboRoute : selectPageUrl}
 					selected={getCurrentStage() === STAGES.TICKETS}
@@ -178,7 +179,7 @@ const CheckoutFlowStageDisplay = ({
 					onClick={handleSelectPageClick}
 				/>
 				<Breadcrumb.Item
-					text={`3. ${strings.CPCB_CONFIRM_N_PAY}`}
+					text={`3. ${intl.t('CPCB_CONFIRM_N_PAY')}`}
 					href={'#'}
 					selected={true}
 					textVariant={

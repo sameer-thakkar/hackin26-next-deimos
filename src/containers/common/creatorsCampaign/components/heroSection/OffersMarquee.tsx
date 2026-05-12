@@ -6,12 +6,12 @@ import { Text } from '@headout/eevee';
 import StarIcon from 'Assets/svg/starIcon';
 
 import useOnScreen from 'Hooks/useOnScreen';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { styles } from './styles';
 
 export const OffersMarquee = () => {
+	const intl = useIntlAdapter();
 	const wrapperRef = useRef<HTMLDivElement | null>(null);
 	const isOnScreen = useOnScreen({
 		ref: wrapperRef,
@@ -19,7 +19,7 @@ export const OffersMarquee = () => {
 		disconnectAfterOneIntersection: true,
 	});
 
-	const label = strings.CREATORS_CAMPAIGN.HERO.MARQUEE_LABEL;
+	const label = intl.t('CREATORS_CAMPAIGN.HERO.MARQUEE_LABEL');
 
 	return (
 		<div ref={wrapperRef} className={styles.marqueeContainer}>

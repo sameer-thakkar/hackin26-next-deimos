@@ -18,6 +18,7 @@ import {
 	getCityName,
 	getCityUrl,
 } from 'Utils/cityUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
@@ -30,7 +31,6 @@ import {
 	NEAR_BY_CITIES_COUNT,
 	TOP_DESTINATIONS_COUNT,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import MobileCarousel from './mobileCarousel';
 
@@ -64,6 +64,7 @@ const HorizontalCityCardList = ({
 	onScrollIntoView,
 	gridSpace = 'medium',
 }: Props) => {
+	const intl = useIntlAdapter();
 	const trackCardClick = useCallback(
 		(cityCode: string, index: number) => {
 			trackEvent({
@@ -101,7 +102,7 @@ const HorizontalCityCardList = ({
 						>
 							<a>
 								<LSpan className={'view-all-text'}>
-									{strings.CMN_SEE_ALL}
+									{intl.t('CMN_SEE_ALL')}
 								</LSpan>
 								<Conditional if={showChevron}>
 									<ChevronRight />
@@ -124,8 +125,8 @@ const HorizontalCityCardList = ({
 							return;
 						return (
 							<HorizontalCard
-								title={strings.formatString(
-									strings.THINGS_TO_DO_IN_CITY,
+								title={intl.formatMessage(
+									'THINGS_TO_DO_IN_CITY',
 									getCityDisplayName(citiesMap, cityCode),
 								)}
 								countryName={getCityCountryName(

@@ -6,7 +6,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 /* Colors, Typography */
 import colors from 'Static/typography/colors';
@@ -67,6 +67,7 @@ const Loader = styled.div`
 
 // @ts-expect-error TS(7031): Binding element 'wrapperClass' implicitly has an '... Remove this comment to see the full error message
 const CalendarLoader = ({ wrapperClass, isSvg, selfRef, ...props }) => {
+	const intl = useIntlAdapter();
 	return (
 		<CalendarLoaderView
 			ref={selfRef}
@@ -74,7 +75,7 @@ const CalendarLoader = ({ wrapperClass, isSvg, selfRef, ...props }) => {
 			className={wrapperClass}
 			{...props}
 		>
-			<LSpan className='loading-text'>{strings.LOADING}</LSpan>
+			<LSpan className='loading-text'>{intl.t('LOADING')}</LSpan>
 			<Loader />
 		</CalendarLoaderView>
 	);

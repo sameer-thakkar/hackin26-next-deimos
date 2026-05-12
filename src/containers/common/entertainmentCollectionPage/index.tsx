@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import dynamic from 'next/dynamic';
+import { shallow } from 'zustand/shallow';
+import { getCurrentCity } from 'Zustand/slices/cities/utils';
 import { getSectionMetadataByName } from 'Zustand/slices/collectionSectionsMetadata/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -20,7 +22,7 @@ import { trackPageView } from 'Utils/analytics';
 import { getSectionContainerId } from 'Utils/cityUtils';
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCity } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setLazyOverride } from 'Thunks/app';
 
@@ -74,6 +76,7 @@ const EntertainmentCollectionPage = (
 	props: TEntertainmentCollectionPageProps,
 ) => {
 	const dispatch = useDispatch<any>();
+	const intl = useIntlAdapter();
 	const isDesktop = PlatformUtils.isDesktop();
 	const collectionWrapperRef = useRef<HTMLDivElement>(null);
 	const collectionsInfo = useZStore(
@@ -101,21 +104,22 @@ const EntertainmentCollectionPage = (
 	} = collectionsInfo ?? {};
 
 	// Get only required city fields for breadcrumbs
-	const city = useSelector((state: any) => {
+	const city = useZStore(state => {
 		const c = getCurrentCity(state);
 		return { displayName: c?.displayName, urlSlugs: c?.urlSlugs };
-	}, shallowEqual);
+	}, shallow);
 
 	// Generate breadcrumbs
 	const { linkTexts, linkUrls } = useMemo(
 		() =>
 			getBreadcrumbsForCollection({
 				collection: collectionsInfo as any,
-				cityDisplayName: city.displayName,
+				cityDisplayName: city.displayName || '',
 				cityUrlSlugs: city.urlSlugs || [],
 				lang,
+				intl,
 			}),
-		[collectionsInfo, city.displayName, city.urlSlugs, lang],
+		[collectionsInfo, city.displayName, city.urlSlugs, lang, intl],
 	);
 
 	const { showDescription, setShowDescription } = usePopupTracking({

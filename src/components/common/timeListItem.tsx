@@ -31,6 +31,7 @@ import {
 	getSelectedDate,
 	getSelectedTourId,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	AVAILABILITY_TYPE,
@@ -42,7 +43,6 @@ import {
 	SCARCITY_BOOSTER_TYPE,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -712,6 +712,7 @@ const TimeListItem = memo(
 		preventMarginBottom = false,
 		isCombo = false,
 	}: Props) => {
+		const intlAdapter = useIntlAdapter();
 		const timeItemRef = useRef(null) as any;
 
 		const {
@@ -802,9 +803,9 @@ const TimeListItem = memo(
 								<LightningSvg height='14' width='14' />
 							</span>
 							{remaining === 1
-								? strings.VPVI_TICKET_LEFT
-								: strings.formatString(
-										strings.VPVI_TICKETS_LEFT,
+								? intlAdapter.t('VPVI_TICKET_LEFT')
+								: intlAdapter.formatString(
+										intlAdapter.t('VPVI_TICKETS_LEFT'),
 										remaining,
 								  )}
 						</Booster>
@@ -817,7 +818,10 @@ const TimeListItem = memo(
 		const durationText =
 			duration &&
 			inventoryType?.endsWith(INVENTORY_DURATION_TYPE.FIXED_DURATION)
-				? strings.formatString(strings.VPVD_FIXED, duration)
+				? intlAdapter.formatString(
+						intlAdapter.t('VPVD_FIXED'),
+						duration,
+				  )
 				: null;
 
 		const isSharedAirportTransferFlow = useSelector(
@@ -860,12 +864,13 @@ const TimeListItem = memo(
 						<div className='single-time-slot operating-hours'>
 							{isSharedAirportTransferFlow ||
 							isPointToPointTransferFlow
-								? strings.SHARED_AIRPORT_TRANSFER
-										.TRAVEL_ANY_TIME
-								: strings.VPTLI_ENTER_INFO}
+								? intlAdapter.t(
+										'SHARED_AIRPORT_TRANSFER.TRAVEL_ANY_TIME',
+								  )
+								: intlAdapter.t('VPTLI_ENTER_INFO')}
 							{': '}
 							<Time>
-								{strings.formatString(
+								{intlAdapter.formatString(
 									'{0} - {1}',
 									// @ts-ignore-next-line to be fixed by code owners
 									getHumanReadableTime(startTime),
@@ -909,14 +914,15 @@ const TimeListItem = memo(
 						<div className='single-time-slot'>
 							<div className='header'>
 								{isSharedAirportTransferFlow
-									? strings.SHARED_AIRPORT_TRANSFER
-											.TRAVEL_ANY_TIME
-									: strings.VPTLI_ENTER_INFO}
+									? intlAdapter.t(
+											'SHARED_AIRPORT_TRANSFER.TRAVEL_ANY_TIME',
+									  )
+									: intlAdapter.t('VPTLI_ENTER_INFO')}
 							</div>
 							<div className='descriptor operating-hours'>
 								<ClockMin className='descriptor-icon min-clock' />
 								<span className='descriptor-text'>
-									{strings.formatString(
+									{intlAdapter.formatString(
 										'{0} - {1}',
 										// @ts-ignore-next-line to be fixed by code owners
 										getHumanReadableTime(startTime),
@@ -977,9 +983,9 @@ const TimeListItem = memo(
 							{inventoryType !==
 							INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
 								? openCloseTime
-									? strings.VPTLI_ENTER_INFO
-									: strings.AVAILABLE_ONLY_ON_TIME
-								: strings.AVAILABLE_ONLY_ON_TIME}
+									? intlAdapter.t('VPTLI_ENTER_INFO')
+									: intlAdapter.t('AVAILABLE_ONLY_ON_TIME')
+								: intlAdapter.t('AVAILABLE_ONLY_ON_TIME')}
 						</LP>
 					</Conditional>
 

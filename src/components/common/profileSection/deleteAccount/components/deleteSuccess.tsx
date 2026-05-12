@@ -4,9 +4,9 @@ import { useDispatch } from 'react-redux';
 import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
-import { signOut } from 'Thunks/user';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
-import { strings } from 'Constants/strings';
+import { signOut } from 'Thunks/user';
 
 interface IDeleteSuccessContainerProps {
 	onClose: () => void;
@@ -15,6 +15,7 @@ interface IDeleteSuccessContainerProps {
 export const DeleteSuccessContainer = ({
 	onClose,
 }: IDeleteSuccessContainerProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 
 	const handleCloseModal = useCallback(() => {
@@ -31,20 +32,20 @@ export const DeleteSuccessContainer = ({
 				className={successfulHeadingText}
 				data-qa-marker='delete-account-success-title'
 			>
-				{strings.REQUEST_SUCCESSFUL}
+				{intl.t('REQUEST_SUCCESSFUL')}
 			</div>
 			<div
 				className={thankYouText}
 				data-qa-marker='delete-account-success-message'
 			>
-				{strings.ACCOUNT_BE_DAYS_DELETED}
+				{intl.t('ACCOUNT_BE_DAYS_DELETED')}
 			</div>
 			<Button
 				as={'button'}
 				size='medium'
 				variant='primary'
 				state={'default'}
-				primaryText={strings.GOT_IT}
+				primaryText={intl.t('GOT_IT')}
 				btnType='black'
 				onClick={handleCloseModal}
 				data-qa-marker='delete-account-success-button'

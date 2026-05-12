@@ -27,9 +27,7 @@ export const fetchItineraryData =
 			language: lang,
 			bypassCache: bypassCache.toString(),
 		}).toString();
-		const url = `${getApiCDNBaseUrlV2({
-			state,
-		})}/api/v6/tour-groups/${id}/experience-itineraries/?${queryParams}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/${id}/experience-itineraries/?${queryParams}`;
 
 		dispatch(requestItinerary({ id }));
 

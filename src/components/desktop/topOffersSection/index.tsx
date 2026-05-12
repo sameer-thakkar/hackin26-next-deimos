@@ -12,10 +12,10 @@ import {
 	getProductCardV2,
 	getProductListDataByCityCode,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { CITY_PAGE } from 'Constants/analytics';
 import { CITY_FILTER_TYPE, SORT_MODE_KEY } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { MIN_TOP_OFFERS_TO_DISPLAY, TOP_OFFERS_LIMIT } from './constants';
 import {
@@ -28,6 +28,7 @@ import {
 import type { TTopOffersSectionProps } from './types';
 
 const TopOffersSection = ({ cityCode, lang }: TTopOffersSectionProps) => {
+	const intl = useIntlAdapter();
 	const paramKey = getProductFeedSortKey({
 		sortType: SORT_MODE_KEY.POPULARITY,
 		ids: [CITY_FILTER_TYPE.CITY_TOP_OFFERS],
@@ -70,7 +71,7 @@ const TopOffersSection = ({ cityCode, lang }: TTopOffersSectionProps) => {
 						lang={lang}
 						filterType={CITY_FILTER_TYPE.CITY_TOP_OFFERS}
 						sortType={SORT_MODE_KEY.POPULARITY}
-						sectionTitle={strings.DEAL_OR_NO_DEAL}
+						sectionTitle={intl.t('DEAL_OR_NO_DEAL')}
 						sectionAnalyticsKey={CITY_PAGE.TOP_OFFERS}
 						minProductsToDisplay={MIN_TOP_OFFERS_TO_DISPLAY}
 						limit={TOP_OFFERS_LIMIT}

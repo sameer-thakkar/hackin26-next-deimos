@@ -5,6 +5,26 @@ import { jestPreviewConfigure } from 'jest-preview';
 import 'jest-styled-components';
 import 'isomorphic-fetch';
 
+const mockEnMessages = require('../src/i18n/messages/en.json');
+
+/**
+ * Avoid loading ESM `next-intl` / `use-intl` / `@formatjs/*` in Jest (parse errors).
+ * Mirror production behavior with English JSON + `createIntlAdapter` so `useIntlAdapter`
+ * returns real `intl.t` copy. Per-test `jest.mock('I18n/useIntlAdapter')` still overrides.
+ */
+jest.mock('next-intl', () => {
+	const { createIntlAdapter } = require('I18n/createIntlAdapter');
+	const intl = createIntlAdapter(mockEnMessages);
+	return {
+		NextIntlClientProvider: ({ children }: { children?: unknown }) =>
+			children,
+		useMessages: () => mockEnMessages,
+		useTranslations:
+			() => (key: string, values?: Record<string, unknown>) =>
+				intl.t(key as never, values as never),
+	};
+});
+
 const { TextDecoder, TextEncoder } = require('node:util');
 
 jest.mock('@coralogix/browser', () => Promise.resolve({}));
@@ -98,6 +118,24 @@ beforeAll(() => {
 		unobserve() {}
 		disconnect() {}
 	};
+
+	Object.defineProperties(HTMLMediaElement.prototype, {
+		load: {
+			configurable: true,
+			writable: true,
+			value: jest.fn(),
+		},
+		play: {
+			configurable: true,
+			writable: true,
+			value: jest.fn().mockResolvedValue(undefined),
+		},
+		pause: {
+			configurable: true,
+			writable: true,
+			value: jest.fn(),
+		},
+	});
 });
 
 // Radix UI generates element IDs with colons (e.g., `radix-:r5`) which are valid HTML

@@ -1,8 +1,9 @@
 import { css } from '@headout/pixie/css';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 export const DeleteLoadingContainer = () => {
+	const intl = useIntlAdapter();
 	return (
 		<div
 			className={container}
@@ -19,14 +20,14 @@ export const DeleteLoadingContainer = () => {
 				data-qa-marker='delete-account-loading-title'
 			>
 				{/* @ts-ignore-next-line. To be fixed by the code owner */}
-				{strings.PROCESSING}
+				{intl.t('PROCESSING')}
 			</div>
 			<div
 				className={doNotCloseText}
 				data-qa-marker='delete-account-loading-message'
 			>
 				{/* @ts-ignore-next-line. To be fixed by the code owner */}
-				{strings.DO_NOT_CLOSE}
+				{intl.t('DO_NOT_CLOSE')}
 			</div>
 		</div>
 	);

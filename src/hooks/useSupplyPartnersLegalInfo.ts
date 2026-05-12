@@ -6,8 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import fetch from 'Utils/fetchWrapper';
 import { QUERY_KEYS } from 'Utils/queryClient';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 export type TSupplyPartnersLegalInfo = {
 	legalEntityName: string;
@@ -31,6 +30,7 @@ export const useSupplyPartnersLegalInfo = ({
 	vendorIds: string[];
 	shouldFetchPartnerDetails?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const filteredVendorIds = vendorIds.filter(
 		id => id && (typeof id === 'string' ? id.trim() !== '' : true),
 	);
@@ -56,17 +56,17 @@ export const useSupplyPartnersLegalInfo = ({
 				firstPartner?.legalEntityName?.split(EMPTY)?.pop() === PERIOD;
 
 			return hasMoreThanOneVendor
-				? `${firstPartner?.legalEntityName} ${
-						strings.PARTNER_INFO.DELI
-				  } ${strings.formatString(
-						strings.PARTNER_INFO.X_MORE,
+				? `${firstPartner?.legalEntityName} ${intl.t(
+						'PARTNER_INFO.DELI',
+				  )} ${intl.formatMessage(
+						'PARTNER_INFO.X_MORE',
 						rest?.length,
 				  )}${period}`
 				: `${firstPartner?.legalEntityName}${
 						doesFirstVendorHasPeriodIncluded ? EMPTY : period
 				  }`;
 		},
-		[lang],
+		[lang, intl],
 	);
 
 	const formatDataWithValidVendorInfo = (

@@ -15,7 +15,7 @@ import { TranslateIcon } from 'Assets/svg/desktop/productPage';
 import { InfoIcon } from 'Assets/svg/infoIcon';
 import WarningIcon from 'Assets/svg/warningIcon';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const CalloutBanner = ({
 	type,
@@ -27,20 +27,19 @@ const CalloutBanner = ({
 	onPrimaryCtaClick,
 	isSwitchedToOriginalLang,
 }: CalloutBannerProps) => {
+	const intl = useIntlAdapter();
 	const handleMachineTranslatedPrimaryCTAClick = () => {
 		onPrimaryCtaClick?.();
 	};
 
 	const getCTAText = () => {
 		if (isSwitchedToOriginalLang) {
-			return strings.formatString(
-				strings.PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED,
-				// @ts-ignore-next-line to be fixed by code owners
-				currentLangDisplayName,
+			return intl.formatMessage(
+				'PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED',
+				currentLangDisplayName ?? '',
 			);
-		} else {
-			return strings.PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL;
 		}
+		return intl.t('PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL');
 	};
 
 	switch (type) {
@@ -48,7 +47,7 @@ const CalloutBanner = ({
 			return (
 				<DummyCallout>
 					<WarningIcon />
-					<LP>{strings.VOUCHER.DUMMY_CALLOUT_COPY}</LP>
+					<LP>{intl.t('VOUCHER.DUMMY_CALLOUT_COPY')}</LP>
 				</DummyCallout>
 			);
 		case CalloutBannerTypes.isEscortedEntry:
@@ -57,11 +56,11 @@ const CalloutBanner = ({
 					<div className='icon-container'>
 						<InfoIcon />
 						<LH3 className='callout-heading'>
-							{strings.VOUCHER.ESCORTED_ENTRY_CALLOUT.TITLE}
+							{intl.t('VOUCHER.ESCORTED_ENTRY_CALLOUT.TITLE')}
 						</LH3>
 					</div>
 					<LP className='callout-message'>
-						{strings.VOUCHER.ESCORTED_ENTRY_CALLOUT.PARAGRAPH}
+						{intl.t('VOUCHER.ESCORTED_ENTRY_CALLOUT.PARAGRAPH')}
 					</LP>
 				</VoucherCallout>
 			);
@@ -71,11 +70,11 @@ const CalloutBanner = ({
 					<div className='icon-container'>
 						<InfoIcon />
 						<LH3 className='callout-heading'>
-							{strings.VOUCHER.ESCORTED_ENTRY_CALLOUT.TITLE}
+							{intl.t('VOUCHER.ESCORTED_ENTRY_CALLOUT.TITLE')}
 						</LH3>
 					</div>
 					<LP className='callout-message'>
-						{strings.VOUCHER.EXCHANGE_TICKET_NOTE}
+						{intl.t('VOUCHER.EXCHANGE_TICKET_NOTE')}
 					</LP>
 				</VoucherCallout>
 			);
@@ -85,7 +84,7 @@ const CalloutBanner = ({
 					<div className='icon-container'>
 						<InfoIcon />
 						<LH3 className='callout-heading'>
-							{strings.VOUCHER.PSEUDO_OPEN_DATED.HEADING}
+							{intl.t('VOUCHER.PSEUDO_OPEN_DATED.HEADING')}
 						</LH3>
 					</div>
 					{availableSlotsLink ? (
@@ -99,14 +98,14 @@ const CalloutBanner = ({
 										rel='noopener noreferrer'
 									>
 										<LSpan>
-											{
-												strings.VOUCHER
-													.PSEUDO_OPEN_DATED
-													.CLICK_HERE
-											}
+											{intl.t(
+												'VOUCHER.PSEUDO_OPEN_DATED.CLICK_HERE',
+											)}
 										</LSpan>
 									</a>
-									{` ${strings.VOUCHER.PSEUDO_OPEN_DATED.CHECK_SLOT_MESSAGE}`}
+									{` ${intl.t(
+										'VOUCHER.PSEUDO_OPEN_DATED.CHECK_SLOT_MESSAGE',
+									)}`}
 								</>
 							</LP>
 							<LP className='callout-message'>
@@ -118,18 +117,22 @@ const CalloutBanner = ({
 										rel='noopener noreferrer'
 									>
 										<LSpan>
-											{
-												strings.VOUCHER
-													.PSEUDO_OPEN_DATED
-													.CLICK_HERE
-											}
+											{intl.t(
+												'VOUCHER.PSEUDO_OPEN_DATED.CLICK_HERE',
+											)}
 										</LSpan>
 									</a>
-									{` ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.FIRST_HALF}`}
+									{` ${intl.t(
+										'VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.FIRST_HALF',
+									)}`}
 									<LSpan className='highlight'>
-										{` ${bookingAdvanceHour} ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.HOURS_BEFORE}`}
+										{` ${bookingAdvanceHour} ${intl.t(
+											'VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.HOURS_BEFORE',
+										)}`}
 									</LSpan>
-									{` ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.SECOND_HALF}`}
+									{` ${intl.t(
+										'VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.SECOND_HALF',
+									)}`}
 								</>
 							</LP>
 						</div>
@@ -142,17 +145,22 @@ const CalloutBanner = ({
 									rel='noopener noreferrer'
 								>
 									<LSpan>
-										{
-											strings.VOUCHER.PSEUDO_OPEN_DATED
-												.CLICK_HERE
-										}
+										{intl.t(
+											'VOUCHER.PSEUDO_OPEN_DATED.CLICK_HERE',
+										)}
 									</LSpan>
 								</a>
-								{` ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.FIRST_HALF}`}
+								{` ${intl.t(
+									'VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.FIRST_HALF',
+								)}`}
 								<LSpan className='highlight'>
-									{` ${bookingAdvanceHour} ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.HOURS_BEFORE}`}
+									{` ${bookingAdvanceHour} ${intl.t(
+										'VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.HOURS_BEFORE',
+									)}`}
 								</LSpan>
-								{` ${strings.VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.SECOND_HALF}`}
+								{` ${intl.t(
+									'VOUCHER.PSEUDO_OPEN_DATED.RESERVE_MESSAGE.SECOND_HALF',
+								)}`}
 							</>
 						</LP>
 					)}
@@ -165,8 +173,12 @@ const CalloutBanner = ({
 					<div className='text-container'>
 						<LP className='text'>
 							{isSwitchedToOriginalLang
-								? strings.PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL
-								: strings.PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED}
+								? intl.t(
+										'PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL',
+								  )
+								: intl.t(
+										'PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED',
+								  )}
 						</LP>
 						<LP
 							className='cta'
@@ -183,7 +195,7 @@ const CalloutBanner = ({
 					<div className='icon-container'>
 						<InfoIcon />
 						<LH3 className='callout-heading'>
-							{strings.VOUCHER.ESCORTED_ENTRY_CALLOUT.TITLE}
+							{intl.t('VOUCHER.ESCORTED_ENTRY_CALLOUT.TITLE')}
 						</LH3>
 					</div>
 					<RedemptionInstruction data={htmlContent} />

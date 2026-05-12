@@ -35,14 +35,14 @@ import {
 	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
 import { getProduct } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const SlideCommonContent = ({
 	isMobile = false,
 	onSetUserDetails,
 	onSetTourUserDetails,
 }: TPickupCommonContentProps) => {
+	const intl = useIntlAdapter();
 	const {
 		selectedLocation,
 		isMapView,
@@ -237,12 +237,12 @@ const SlideCommonContent = ({
 								color='core.warningred.600'
 							>
 								{isAreaLocationPickup(pickupLocationField)
-									? strings.PICKUP_FIELD_CHECKOUT
-											.PICKUP_CONFIRM_LOCATION_POPUP
-											.BANNER_TEXT.INVALID_LOCATION_AREA
-									: strings.PICKUP_FIELD_CHECKOUT
-											.PICKUP_CONFIRM_LOCATION_POPUP
-											.BANNER_TEXT.INVALID_LOCATION}
+									? intl.t(
+											'PICKUP_FIELD_CHECKOUT.PICKUP_CONFIRM_LOCATION_POPUP.BANNER_TEXT.INVALID_LOCATION_AREA',
+									  )
+									: intl.t(
+											'PICKUP_FIELD_CHECKOUT.PICKUP_CONFIRM_LOCATION_POPUP.BANNER_TEXT.INVALID_LOCATION',
+									  )}
 							</Text>
 						}
 						size='small'
@@ -292,7 +292,7 @@ const SlideCommonContent = ({
 							iconLeft={
 								<Icon svg={MenuIcon} height={16} width={16} />
 							}
-							text={strings.PICKUP_FIELD_CHECKOUT.VIEW_LIST}
+							text={intl.t('PICKUP_FIELD_CHECKOUT.VIEW_LIST')}
 						/>
 						<Conditional
 							if={isPredefinedLocationPickup(pickupLocationField)}
@@ -301,9 +301,8 @@ const SlideCommonContent = ({
 								textStyle='ui.label.regular'
 								color='core.grey800'
 							>
-								{strings.formatString(
-									strings.PICKUP_FIELD_CHECKOUT
-										.SEARCH_CONTAINER.PREDEFINED_LOCATIONS,
+								{intl.formatMessage(
+									'PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER.PREDEFINED_LOCATIONS',
 									pickupLocationField?.locationConfig
 										?.predefinedLocations?.length ?? 0,
 								)}

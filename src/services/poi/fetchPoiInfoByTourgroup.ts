@@ -18,9 +18,7 @@ export const fetchPoiInfoByTourgroup = async ({
 	operatingSchedules = false,
 	language,
 }: TParams): Promise<{ pois: TPoi[] }> => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v6/tour-groups/${tourgroupId}/pois`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/${tourgroupId}/pois`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		content,

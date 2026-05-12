@@ -3,6 +3,8 @@ import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
@@ -11,9 +13,8 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
-import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const NavigationButtons = dynamic(
 	() => import('Components/desktop/navigationButtons'),
@@ -35,16 +36,15 @@ const PopularAttractionSection = ({
 	const collectionsCarouselRef = useRef<TSwiperRefActions>(null);
 	const collectionsSwiperProps = useSwiperArrows();
 
-	const { lang, cityCode } = useSelector(state => ({
-		lang: getCurrentLanguageCode(state),
-		cityCode: getCurrentCityCode(state),
-	}));
+	const lang = useSelector(getCurrentLanguageCode);
+	const cityCode = useZStore(getCurrentCityCode);
+	const intl = useIntlAdapter();
 
 	return (
 		<TopAttractionsWrapper>
 			<FeedSectionHeader
 				headingType='h2'
-				title={strings.POPULAR_THINGS_TO_DO}
+				title={intl.t('POPULAR_THINGS_TO_DO')}
 			>
 				<Conditional if={collectionIds?.length > 6}>
 					<NavigationButtons

@@ -63,6 +63,18 @@ module.exports = async () => ({
 		'<rootDir>/.next/',
 		'<rootDir>/node_modules/',
 		'<rootDir>/.yalc/',
+		'<rootDir>/.claude/',
+		'<rootDir>/.claude.backup.*/',
+		'<rootDir>/.codex/',
+		'<rootDir>/.cursor/',
+		'<rootDir>/.agents/',
+	],
+	modulePathIgnorePatterns: [
+		'<rootDir>/.claude/',
+		'<rootDir>/.claude.backup.*/',
+		'<rootDir>/.codex/',
+		'<rootDir>/.cursor/',
+		'<rootDir>/.agents/',
 	],
 	setupFilesAfterEnv: [
 		'@testing-library/jest-dom/extend-expect',
@@ -71,6 +83,7 @@ module.exports = async () => ({
 		'<rootDir>/tests/setupTranslation.ts',
 	],
 	moduleNameMapper: {
+		'^src/(.*)$': '<rootDir>/src/$1',
 		'\\.(scss|sass|css)$': 'identity-obj-proxy',
 		'\\.svg$': '<rootDir>/tests/svg.ts',
 		'\\.wasm$': 'identity-obj-proxy',

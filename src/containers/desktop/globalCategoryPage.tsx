@@ -4,6 +4,16 @@ import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCityByCode as getZCityByCode,
+	getCurrentCityCode as getZCurrentCityCode,
+	getCurrentCountryCode as getZCurrentCountryCode,
+	getNearByCitiesMap as getZNearByCitiesMap,
+	getNearByCityCodes as getZNearByCityCodes,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { Text } from '@headout/eevee';
 import { cva } from '@headout/pixie/css';
@@ -13,7 +23,6 @@ import withCookies from 'HOC/withCookies';
 import type { TBlogPostType } from 'Components/common/blogsSection/interface';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
-import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 
@@ -29,11 +38,8 @@ import {
 	getBlogsByCategoryId,
 	getBlogsBySubCategoryId,
 	getCategoriesInfoById,
-	getCity,
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsBySubcategoryId,
-	getCountryFromCurrentCity,
-	getNearByCityCodes,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
 	isBot as isBotFromStateUtils,
@@ -44,6 +50,8 @@ import {
 	getPageNumberFromPageSortingParams,
 	hasUrlSortingParams,
 } from 'Utils/urlUtils';
+import type { TIntlMessages } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	fetchProductList,
@@ -63,7 +71,6 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const PopularAttractionSection = dynamic(
 	() =>
@@ -108,6 +115,12 @@ const DownloadAppSection = dynamic(
 			/* webpackChunkName: "downloadAppSection" */ 'Components/common/downloadAppSection'
 		),
 );
+const HowHOWorksCarouselSlice = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "desktopGlobalCategoryHowHowWorksCarouselSlice" */ 'Components/common/howHOWorksCarouselSlice'
+		),
+);
 const NearByCitiesCarousel = dynamic(
 	() =>
 		import(
@@ -139,6 +152,8 @@ export type TGlobalCategoryPageProps = {
 	categoriesAndSubCategoriesInfoWorldWide: ReturnType<
 		typeof getCategoriesAndSubCategoriesInfo
 	>;
+	/** Bundled next-intl messages from `getAppCommonPageProps` — used by SubCategoryCarousel SSR. */
+	messages: TIntlMessages;
 	categoryDetails?: any;
 	citiesMap: any;
 	offset: number;
@@ -242,13 +257,18 @@ const GlobalCategoryPageElements = ({
 	pageSortingParams: pageSortingParamsProp,
 	blogPosts,
 	nearByCityCodes,
+	messages,
 }: TGlobalCategoryPageProps) => {
+	const intl = useIntlAdapter();
 	const [pageSortingParams, setPageSortingParams] = useState(
 		pageSortingParamsProp,
 	);
 	const isBot = useSelector(state => isBotFromStateUtils(state));
-	const country = useSelector(state => getCountryFromCurrentCity(state));
-	const { code: countryCode } = country || {};
+	const countryCode = useZStore(getZCurrentCountryCode);
+
+	useEffect(() => {
+		setPageSortingParams(pageSortingParamsProp);
+	}, [pageSortingParamsProp]);
 
 	const sendPageViewEvent = () => {
 		trackPageView({
@@ -281,6 +301,8 @@ const GlobalCategoryPageElements = ({
 		name: nameFromEntityInfo,
 		heading,
 	} = entityDetails;
+	const entityNameForBreadcrumb =
+		name ?? nameFromEntityInfo ?? intl.t('CATEGORY_PAGE.ALL_CATEGORIES');
 	let categoryUrlSlugs;
 	let categoryDisplayName, categoryHeading;
 	if (categoryDetails) {
@@ -311,6 +333,7 @@ const GlobalCategoryPageElements = ({
 	const { linkTexts, linkUrls } = getBreadCrumbsForFilterViewPage({
 		pageType,
 		lang,
+		intl,
 		cityDisplayName,
 		cityUrlSlugs,
 		categoryId,
@@ -318,7 +341,7 @@ const GlobalCategoryPageElements = ({
 		categoryUrlSlugs,
 		categoryDisplayName,
 		cityCode,
-		name: name || nameFromEntityInfo,
+		name: entityNameForBreadcrumb,
 	});
 	const { payloadData } = payloadLongFormContent || {};
 	const wrapperClassNames = `tourlist-wrapper ${
@@ -359,8 +382,8 @@ const GlobalCategoryPageElements = ({
 						<CategoryNameContainer>
 							<Text as='h1' className={categoryNameClass}>
 								{heading ??
-									strings.formatString(
-										strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+									intl.formatMessage(
+										'CTP_CFP_TOP_EXP_IN_CITY.title',
 										cityDisplayName,
 									)}
 							</Text>
@@ -370,6 +393,7 @@ const GlobalCategoryPageElements = ({
 							<SubCategoryCarousel
 								lang={lang}
 								cityCode={cityCode}
+								messages={messages}
 								selectedCategoryId={Number(categoryId)}
 								subCategoryCarousel
 								isSubCategoryPage={isSubCategoryPage}
@@ -392,12 +416,13 @@ const GlobalCategoryPageElements = ({
 								className={'top-experiences-heading'}
 							>
 								{cityDisplayName
-									? strings.formatString(
-											strings.CTP_CFP_TOP_EXP_IN_CITY
-												.title,
+									? intl.formatMessage(
+											'CTP_CFP_TOP_EXP_IN_CITY.title',
 											cityDisplayName,
 									  )
-									: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+									: intl.t(
+											'COLLECTIONS_PAGE.TOP_EXPERIENCES',
+									  )}
 							</Text>
 						</Conditional>
 						<ProductListSortAndCount
@@ -439,7 +464,9 @@ const GlobalCategoryPageElements = ({
 									setPageSortingParams={setPageSortingParams}
 									totalItems={totalItems}
 									parentIdentifier={createSanitisedIdentifer(
-										`${strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}-${name}`,
+										`${intl.t(
+											'COLLECTIONS_PAGE.TOP_EXPERIENCES',
+										)}-${entityNameForBreadcrumb}`,
 									)}
 									cardsToLoad={PRODUCT_LIST_LIMIT}
 								/>
@@ -497,9 +524,21 @@ const GlobalCategoryPageElements = ({
 };
 
 export const mapStateToProps = (state: any, ownProps: any) => {
-	const { location, cityCode, query, categoryId, subCategoryId, pageType } =
-		ownProps;
-	const { offset, limit, lang } = query;
+	const {
+		location,
+		cityCode,
+		query,
+		categoryId,
+		subCategoryId,
+		pageType,
+		lang: pageLang,
+	} = ownProps;
+	// Prefer locale from page props (SSR / client navigation JSON). `query.lang`
+	// is often missing on the client for dynamic `[lang]` routes, which would
+	// otherwise clear `lang` and make link slugs fall back to English.
+	const { offset, limit, lang: queryLang } = query;
+	const lang = pageLang ?? queryLang;
+	const zState = ownProps?.zState ?? {};
 	let entityDetails, collectionIds, blogPosts;
 	const categoryDetails = categoryId
 		? getCategoriesInfoById(state, categoryId, cityCode)
@@ -532,7 +571,7 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 			break;
 		default:
 			entityDetails = {
-				displayName: strings.CATEGORY_PAGE.ALL_CATEGORIES,
+				displayName: null,
 			};
 			blogPosts = [];
 			break;
@@ -540,10 +579,14 @@ export const mapStateToProps = (state: any, ownProps: any) => {
 	const filters = getFilters(location);
 	const city =
 		cityCode && cityCode !== GLOBAL_CITY_CODE
-			? getCity(state, cityCode)
+			? getZCityByCode(zState, cityCode)
 			: null;
 	const productListInfo = getProductListByCityCode(state, cityCode);
-	const nearByCityCodes = getNearByCityCodes(state);
+	const effectiveCurrentCityCode = getZCurrentCityCode(zState) ?? cityCode;
+	const nearByCityCodes = getZNearByCityCodes(
+		zState,
+		effectiveCurrentCityCode,
+	);
 
 	return {
 		productListInfo,
@@ -599,7 +642,15 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 const connectGlobalCategoryPage = connect(mapStateToProps, mapDispatchToProps);
 
 const GlobalCategoryPage = withRouter(
-	connectGlobalCategoryPage(withCookies(GlobalCategoryPageElements)),
+	withZustandStore(
+		connectGlobalCategoryPage(withCookies(GlobalCategoryPageElements)),
+		{
+			selector: state => ({
+				cities: getZCitiesMap(state),
+				nearByCities: getZNearByCitiesMap(state),
+			}),
+		},
+	),
 );
 
 export default GlobalCategoryPage;

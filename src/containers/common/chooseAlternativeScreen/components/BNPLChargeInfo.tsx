@@ -9,8 +9,7 @@ import { SlideInContainer } from 'Components/mobile/compactBookingItineraryCard/
 
 import { formatPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const container = css({
 	paddingX: '1rem',
@@ -50,6 +49,7 @@ export const BNPLChargeInfo = ({
 	chargeCancellationDeadlineHours,
 	selectedTime,
 }: BNPLChargeInfoProps) => {
+	const intl = useIntlAdapter();
 	const isMobile = !PlatformUtils.isDesktop();
 
 	const chargeDate = dayjs(`${selectedDate}T${selectedTime}`)
@@ -82,8 +82,8 @@ export const BNPLChargeInfo = ({
 
 	const getBnplChargeInfoText = () => {
 		if (bnplInfo.isScheduledChargeInProgress) {
-			return strings.formatString(
-				strings.RESERVE_NOW_PAY_LATER.BNPL_CHARGE_SCHEDULED,
+			return intl.formatMessage(
+				'RESERVE_NOW_PAY_LATER.BNPL_CHARGE_SCHEDULED',
 				bnplChargeInfo?.chargeDate,
 				bnplChargeInfo?.chargeTime,
 				dayjs(bnplInfo.chargeDeadline.timestampLocal.timestamp).format(
@@ -92,8 +92,8 @@ export const BNPLChargeInfo = ({
 			);
 		}
 
-		return strings.formatString(
-			strings.RESERVE_NOW_PAY_LATER.RESERVE_NOW_DESC,
+		return intl.formatMessage(
+			'RESERVE_NOW_PAY_LATER.RESERVE_NOW_DESC',
 			bnplChargeInfo?.chargeAmount,
 			bnplChargeInfo?.chargeDate,
 			bnplChargeInfo?.chargeTime,

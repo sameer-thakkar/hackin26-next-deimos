@@ -86,6 +86,9 @@ jobs:
                   echo 'Installing All Dependencies'
                   pnpm install --frozen-lockfile
 
+            - name: Check i18n message catalog parity
+              run: pnpm i18n:check-parity
+
             - name: Restore NEXT Build Cache for Production Environment
               id: next-cache-prod
               uses: actions/cache/restore@v4

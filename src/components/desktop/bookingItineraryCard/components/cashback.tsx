@@ -13,8 +13,7 @@ import { CashbackCoin } from 'Assets/svg/checkout/CashbackCoin';
 import { useCookies } from 'Hooks/useCookies';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { isNormalUser } from 'Utils/userUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -75,6 +74,7 @@ export const Cashback = ({
 	isMobile?: boolean;
 	id: string;
 }) => {
+	const intl = useIntlAdapter();
 	const cookies = useCookies();
 	const { cashbackAmount, cashbackAsString } = useBreakupContext({ id });
 	const { pricesWithSelections } = usePaxDetailContext({ seatNumbers, id });
@@ -86,8 +86,8 @@ export const Cashback = ({
 	const mobilePromptSection = (
 		<div className='product-page-tooltip'>
 			<LSpan className='block'>
-				{strings.formatString(
-					strings.BBC_CASHBACK_INFO,
+				{intl.formatMessage(
+					'BBC_CASHBACK_INFO',
 					cashbackAsString || '',
 				)}
 			</LSpan>
@@ -97,9 +97,9 @@ export const Cashback = ({
 	const desktopPromptSection = (
 		<div>
 			<LSpan className='block'>
-				{strings.formatString(
-					strings.BBC_CASHBACK_INFO,
-					<b>{cashbackAsString || ''}</b>,
+				{intl.formatMessage(
+					'BBC_CASHBACK_INFO',
+					cashbackAsString || '',
 				)}
 			</LSpan>
 		</div>
@@ -123,19 +123,17 @@ export const Cashback = ({
 						>
 							<PromoHeading>
 								<DangerousHTML
-									html={strings.formatString(
-										strings.CP_BREAKUP_SECTION_TYPES
-											.CASHBACK_UNDERLINED.LOGGED_IN,
+									html={intl.formatMessage(
+										'CP_BREAKUP_SECTION_TYPES.CASHBACK_UNDERLINED.LOGGED_IN',
 										cashbackAsString,
 									)}
 								/>
 							</PromoHeading>
 						</BreakupItemTooltip>
 						<PromoSubHeading>
-							{
-								strings.CP_BREAKUP_SECTION_TYPES
-									.CASHBACK_BLOCK_SUBHEADING
-							}
+							{intl.t(
+								'CP_BREAKUP_SECTION_TYPES.CASHBACK_BLOCK_SUBHEADING',
+							)}
 						</PromoSubHeading>
 					</Amount>
 				</Container>

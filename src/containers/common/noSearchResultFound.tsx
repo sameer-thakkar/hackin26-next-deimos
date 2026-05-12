@@ -8,9 +8,9 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { DINO_LOTTIE_URL } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -96,6 +96,7 @@ const SearchPageWrapper = styled.div<{ $isMobile: boolean }>`
 const isDesktop = PlatformUtils.isDesktop();
 
 const NoSearchResultFound = ({ helmetFunctions }: any) => {
+	const intl = useIntlAdapter();
 	const lottieContainerRef = useRef(null);
 
 	useEffect(() => {
@@ -132,14 +133,14 @@ const NoSearchResultFound = ({ helmetFunctions }: any) => {
 					<LottieContainer ref={lottieContainerRef} />
 					<div>
 						<NotFoundHeading>
-							{strings.SEARCH_LIST_PAGE.NO_RESULT_FOUND}
+							{intl.t('SEARCH_LIST_PAGE.NO_RESULT_FOUND')}
 						</NotFoundHeading>
 						<NotFoundText>
-							{strings.SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT}
+							{intl.t('SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT')}
 						</NotFoundText>
-						<Link prefetch={true} href={'/'}>
+						<Link prefetch={false} href={'/'}>
 							<GoHomeButton>
-								{strings.SEARCH_LIST_PAGE.GO_HOME}
+								{intl.t('SEARCH_LIST_PAGE.GO_HOME')}
 							</GoHomeButton>
 						</Link>
 					</div>

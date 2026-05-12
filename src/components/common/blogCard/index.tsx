@@ -107,7 +107,7 @@ const BlogCard = ({ post, rank, variant }: TBlogCardPropTypes): JSX.Element => {
 					density={2.1}
 				/>
 			</BlogImage>
-			<Link href={url} legacyBehavior>
+			<Link prefetch={false} href={url} legacyBehavior>
 				<BlogContentWrapper target='_blank'>
 					<BlogName
 						variant={variant}

@@ -17,8 +17,7 @@ import {
 	getProductDiscountString,
 	getSavingsPercent,
 } from 'Utils/productUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -92,7 +91,9 @@ const StyledUnavailableTag = styled.div`
 `;
 
 const UnavailableTag = () => (
-	<StyledUnavailableTag>{strings.CMN_UNAVAILABLE}</StyledUnavailableTag>
+	<StyledUnavailableTag>
+		{useIntlAdapter().t('CMN_UNAVAILABLE')}
+	</StyledUnavailableTag>
 );
 
 const fitContentStyle = css({ width: 'fit-content' });
@@ -118,6 +119,7 @@ const PriceBlock = ({
 	isPinnedCard = false,
 	showBestDiscount = false,
 }: PriceBlockProps) => {
+	const intl = useIntlAdapter();
 	if (!listingPrice)
 		return noPriceFallback ? <>{noPriceFallback}</> : <UnavailableTag />;
 
@@ -135,7 +137,7 @@ const PriceBlock = ({
 		: getSavingsPercent({ originalPrice, finalPrice });
 
 	const savings = listingPrice && showSavings ? savingsPercentage : 0;
-	const savingsString = getProductDiscountString(savings);
+	const savingsString = getProductDiscountString(savings, intl);
 	const scratchPriceAvailable = originalPrice > finalPrice;
 	const getStyledPriceBlockInternalMarkup = () => (
 		<>
@@ -144,7 +146,7 @@ const PriceBlock = ({
 					data-qa-marker='qaid-product-card-scratch-price'
 					className='tour-scratch-price'
 				>
-					{prefix && otherPricesExist ? strings.FROM + ' ' : ''}
+					{prefix && otherPricesExist ? intl.t('FROM') + ' ' : ''}
 
 					<Conditional if={showScratchPrice && scratchPriceAvailable}>
 						<Price

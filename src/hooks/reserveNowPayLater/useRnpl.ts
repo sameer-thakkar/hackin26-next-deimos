@@ -6,7 +6,6 @@ import { useRouter } from 'next/router';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import { trackEvent } from 'Utils/analytics';
-import { getTrailingText } from 'Utils/bookingUtils';
 import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
@@ -27,6 +26,8 @@ import {
 	getCheckoutMetadataById,
 	getCurrentLanguageCode,
 } from 'Utils/stateUtils';
+import { getTrailingText } from 'Utils/timeLocaleSuffix';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setReserveNowPayLater } from 'Actions/booking';
 
@@ -54,6 +55,7 @@ export type TCancellationPolicy = {
 };
 
 export const useRnpl = (shouldTrack = false) => {
+	const intl = useIntlAdapter();
 	const isDesktop = PlatformUtils.isDesktop();
 	const dispatch = useDispatch();
 	const {
@@ -192,6 +194,7 @@ export const useRnpl = (shouldTrack = false) => {
 			booking,
 			isBookingFlow: true,
 			returnValuesInsteadOfString: true,
+			intl,
 		} as any);
 
 		return {

@@ -2,7 +2,7 @@ import { css } from '@headout/pixie/css';
 
 import { LikelyToSellOutIconBoosterBackground } from 'Assets/svg/scarcityBoosters';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const wrapperStyles = css({
 	display: 'flex',
@@ -45,13 +45,13 @@ const wrapperStyles = css({
 });
 
 export const CheckoutLikelyToSellBooster = () => {
+	const intl = useIntlAdapter();
 	return (
 		<div className={wrapperStyles}>
 			<LikelyToSellOutIconBoosterBackground />
-			{
-				strings.SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT
-					.THESE_TICKETS_ARE_SELLING_OUT_FAST
-			}
+			{intl.t(
+				'SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT.THESE_TICKETS_ARE_SELLING_OUT_FAST',
+			)}
 		</div>
 	);
 };

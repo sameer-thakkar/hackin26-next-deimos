@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { getCityByCode, getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import PersonaImage from 'Containers/common/personaAffinity/image';
 
@@ -14,8 +16,6 @@ import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getCountryFlagUrl, getPersonaIconById } from 'Utils/imageUtils';
 import {
-	getCity,
-	getCurrentCityCode,
 	getCurrentLanguageCode,
 	getDeviceType,
 	getPersonaByCityAndId,
@@ -80,21 +80,12 @@ const Header = ({ currentPersonaId }: TProps) => {
 		)(ref);
 		setIsTracked(true);
 	}, [isVisible, isTracked]);
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
+	const currentCity = useZStore(state =>
+		getCityByCode(state, currentCityCode),
+	);
 
-	const {
-		personas: { isFetching, personaAffinities },
-		currentCityCode,
-		currentCityName,
-		currentPersona,
-		country,
-		isDesktop,
-		lang,
-	} = useSelector(state => {
-		const currentCityCode = getCurrentCityCode(state);
-		const { displayName: currentCityName, country } = getCity(
-			state,
-			currentCityCode,
-		);
+	const { personas, currentPersona, isDesktop, lang } = useSelector(state => {
 		const currentPersona = getPersonaByCityAndId(
 			state,
 			currentCityCode,
@@ -105,14 +96,15 @@ const Header = ({ currentPersonaId }: TProps) => {
 		const personas = getPersonas(state, currentCityCode);
 		return {
 			personas,
-			currentCityCode,
 			currentPersona,
-			currentCityName,
-			country,
 			isDesktop,
 			lang,
 		};
 	}, shallowEqual);
+	const isFetching = personas?.isFetching;
+	const personaAffinities = personas?.personaAffinities;
+	const currentCityName = currentCity?.displayName || '';
+	const country = currentCity?.country;
 
 	const scrollIntoView = useCallback(
 		(element: Element) => {
@@ -141,6 +133,7 @@ const Header = ({ currentPersonaId }: TProps) => {
 		({ displayName, id, urlSlugs, name }, index) => (
 			<Link
 				href={urlSlugs[lang.toUpperCase()]}
+				prefetch={false}
 				passHref
 				key={index}
 				legacyBehavior
@@ -197,15 +190,15 @@ const Header = ({ currentPersonaId }: TProps) => {
 						<PersonaInfoInnerContainer>
 							<CountryInfoContainer>
 								<Image
-									src={getCountryFlagUrl(country.code)}
-									alt={country.displayName ?? 'country flag'}
+									src={getCountryFlagUrl(country?.code || '')}
+									alt={country?.displayName ?? 'country flag'}
 									height={24}
 									width={24}
 									className='country-flag'
 									density={2.1}
 								/>
 								<LSpan>
-									{currentCityName}, {country.displayName}
+									{currentCityName}, {country?.displayName}
 								</LSpan>
 							</CountryInfoContainer>
 							<Heading>{currentPersona?.heading}</Heading>

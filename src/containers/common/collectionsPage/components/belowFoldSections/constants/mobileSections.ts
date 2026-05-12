@@ -19,7 +19,6 @@ import type {
 } from 'Containers/common/collectionsPage/components/belowFoldSections/types';
 
 import { SUB_CATEGORY_ID_DAY_TRIPS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 /**
  * Returns below-fold section configurations for Mobile Collections Page
@@ -33,6 +32,7 @@ export const getMobileSections = ({
 	isDayTripCollection,
 	shouldShowBlogSection,
 	secondaryCityCode,
+	intl,
 }: TGetMobileSectionsParams): TBelowFoldSectionConfig[] => [
 	{
 		id: 'nearByDestinations',
@@ -47,7 +47,7 @@ export const getMobileSections = ({
 	{
 		id: 'proTips',
 		Component: ProTipsSectionMobile,
-		sectionHeading: strings.PRO_TIPS_TO_PICK,
+		sectionHeading: intl.t('PRO_TIPS_TO_PICK'),
 		usesSharedFetchRef: true,
 	},
 	{
@@ -67,7 +67,7 @@ export const getMobileSections = ({
 	{
 		id: 'funFacts',
 		Component: FunFactsSectionMobile,
-		sectionHeading: strings.DID_YOU_KNOW,
+		sectionHeading: intl.t('DID_YOU_KNOW'),
 		usesSharedFetchRef: true,
 	},
 	{
@@ -78,26 +78,26 @@ export const getMobileSections = ({
 	{
 		id: 'highlights',
 		Component: HighlightsSectionMobile,
-		sectionHeading: strings.HIGHLIGHTS,
+		sectionHeading: intl.t('HIGHLIGHTS'),
 		usesSharedFetchRef: true,
 	},
 	{
 		id: 'planYourVisit',
 		Component: PlanYourVisitSectionMobile,
-		sectionHeading: strings.PLAN_YOUR_VISIT,
+		sectionHeading: intl.t('PLAN_YOUR_VISIT'),
 		usesSharedFetchRef: true,
 	},
 	{
 		id: 'blogs',
 		Component: BlogsSectionMobile,
-		sectionHeading: strings.BLOG.SECTION_HEADING,
+		sectionHeading: intl.t('BLOG.SECTION_HEADING'),
 		condition: shouldShowBlogSection,
 		placeholderHeight: '600px',
 	},
 	{
 		id: 'thingsToDo',
 		Component: ThingsToDoSectionMobile,
-		sectionHeading: strings.THINGS_TO_DO.CITY,
+		sectionHeading: intl.t('THINGS_TO_DO.CITY'),
 	},
 	{
 		id: 'reviews',
@@ -106,7 +106,7 @@ export const getMobileSections = ({
 	{
 		id: 'nearbyCities',
 		Component: NearbyCitiesSectionMobile,
-		sectionHeading: strings.NEARBY_CITIES_TO_EXPLORE,
+		sectionHeading: intl.t('NEARBY_CITIES_TO_EXPLORE'),
 		componentProps: {
 			cityCode,
 		},

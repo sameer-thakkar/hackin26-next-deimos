@@ -1,5 +1,6 @@
 import type { StateCreator } from 'zustand';
 
+import type { TCitiesMap, TCity } from './entityTypes/city';
 import type { TBlogsSlice } from './slices/blogs';
 import type { TCategoriesSlice } from './slices/categories';
 import type { TCategoryListSlice } from './slices/categoryList';
@@ -72,4 +73,18 @@ export type TZustandStore = {
 		listener: (state: TStoreState, prevState: TStoreState) => void,
 	) => () => void;
 	destroy: () => void;
+};
+
+export type TCityContext = {
+	currentCityCode: string | null;
+	cities: TCitiesMap;
+};
+
+export type TCurrentCityContext = TCityContext & {
+	currentCity: TCity | undefined;
+};
+
+export type TCityLookupContext = {
+	cities: TCitiesMap;
+	cityCodes: string[];
 };

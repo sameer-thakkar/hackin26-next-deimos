@@ -9,13 +9,11 @@ import {
 // Thunk
 export const fetchPaxTypes =
 	(languageCode: string = 'en') =>
-	async (dispatch: any, getState: any) => {
+	async (dispatch: any, _getState: any) => {
 		dispatch(fetchPaxTypesRequest());
 		try {
 			const response = await fetch(
-				`${getApiCDNBaseUrlV2({
-					state: getState(),
-				})}/api/v2/pax-types?language=${languageCode}`,
+				`${getApiCDNBaseUrlV2()}/api/v2/pax-types?language=${languageCode}`,
 			);
 			if (!response.ok) {
 				throw new Error('Failed to fetch pax types');

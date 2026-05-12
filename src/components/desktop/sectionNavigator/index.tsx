@@ -21,9 +21,9 @@ import {
 } from 'Components/desktop/sectionNavigator/styles';
 
 import { trackEvent } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 let isAutoScrolled = false;
 const SectionNavigator = ({
@@ -34,6 +34,7 @@ const SectionNavigator = ({
 	onTabSelection,
 	resetElementRef,
 }: SectionNavigatorProps) => {
+	const intl = useIntlAdapter();
 	const observerRef = useRef<IntersectionObserver>();
 	const resetElementObserverRef = useRef<IntersectionObserver>();
 	const [activeTab, setActiveTab] = useState<string | null>(null);
@@ -262,7 +263,7 @@ const SectionNavigator = ({
 									textStyle='ui.label.extraSmall'
 									color='core.primary.white'
 								>
-									{strings.CMN_NEW}
+									{intl.t('CMN_NEW')}
 								</Text>
 							</div>
 						)}

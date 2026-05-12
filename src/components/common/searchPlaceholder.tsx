@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { css, cva } from '@headout/pixie/css';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -74,15 +74,16 @@ const getTransformOffset = (itemFontLabel: string) => {
 };
 
 const SearchPlaceholder = ({ itemFontLabel }: SearchPlaceholderProps) => {
+	const intl = useIntlAdapter();
 	const SEARCH_PLACEHOLDER_ITEMS = [
-		strings.SEARCHBAR_TEXTS.EXPERIENCES_AND_CITIES,
-		strings.SEARCHBAR_TEXTS.BURJ_KHALIFA,
-		strings.SEARCHBAR_TEXTS.DUBAI,
-		strings.SEARCHBAR_TEXTS.VATICAN_MUSEUMS,
-		strings.SEARCHBAR_TEXTS.ROME,
-		strings.SEARCHBAR_TEXTS.EIFFEl_TOWER,
-		strings.SEARCHBAR_TEXTS.PARIS,
-		strings.SEARCHBAR_TEXTS.EXPERIENCES_AND_CITIES,
+		intl.t('SEARCHBAR_TEXTS.EXPERIENCES_AND_CITIES'),
+		intl.t('SEARCHBAR_TEXTS.BURJ_KHALIFA'),
+		intl.t('SEARCHBAR_TEXTS.DUBAI'),
+		intl.t('SEARCHBAR_TEXTS.VATICAN_MUSEUMS'),
+		intl.t('SEARCHBAR_TEXTS.ROME'),
+		intl.t('SEARCHBAR_TEXTS.EIFFEl_TOWER'),
+		intl.t('SEARCHBAR_TEXTS.PARIS'),
+		intl.t('SEARCHBAR_TEXTS.EXPERIENCES_AND_CITIES'),
 	];
 
 	const scrollingContainerRef = useRef<HTMLDivElement>(null);
@@ -149,7 +150,7 @@ const SearchPlaceholder = ({ itemFontLabel }: SearchPlaceholderProps) => {
 				role={'presentation'}
 				aria-hidden={'true'}
 			>
-				{strings.SEARCHBAR_TEXTS.SEARCH_FOR}{' '}
+				{intl.t('SEARCHBAR_TEXTS.SEARCH_FOR')}{' '}
 			</span>
 			<div
 				className={scrollingContainer}

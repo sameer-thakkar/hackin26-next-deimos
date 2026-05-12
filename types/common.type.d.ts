@@ -1,11 +1,12 @@
-import type { LocalizedStringsMethods } from 'react-localization';
 import type { NextPageContext } from 'next';
 import type { Store } from 'redux';
 import type { TZustandStore } from 'Zustand/type';
 
-import type { EN } from 'Static/labels/english';
+import type { TReferenceIntlMessages } from 'I18n/messageKeyTypes';
 
-type TStaticStringLabels = typeof EN & LocalizedStringsMethods;
+/** GSSP/API localized copy; not merged into a global react-localization singleton (Phase 4+). */
+type TStaticStringLabels = Partial<TReferenceIntlMessages> &
+	Record<string, unknown>;
 
 // Context object passed to page getInitialProps across the app
 // Includes only fields we actually use in pages and utils

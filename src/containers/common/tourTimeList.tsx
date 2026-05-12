@@ -2,6 +2,8 @@ import { Component } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import { getCitiesMap as getZCitiesMap } from 'Zustand/slices/cities/utils';
 
 import TabularDropdown from '@headout/aer/src/atoms/DropdownList';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -38,19 +40,19 @@ import {
 } from 'Utils/productUtils';
 import {
 	getBooking,
-	getCitiesMap,
 	getPricing,
 	getProduct,
 	getSelectedTourDate,
 	getSelectedTourTime,
 } from 'Utils/stateUtils';
 import { getOpenCloseTime, isFreeGuidedTour } from 'Utils/tourUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setTourTime } from 'Actions/booking';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -400,6 +402,8 @@ type TourTimeListProps = {
 	modalView?: boolean;
 	showOriginalPriceAsPrimary?: boolean;
 	customLabel?: string;
+	cities?: any;
+	intl: TIntlAdapter;
 };
 
 type TourTimeListState = any;
@@ -436,9 +440,8 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 
 	// @ts-expect-error TS(7031): Binding element 'time' implicitly has an 'any' typ... Remove this comment to see the full error message
 	trackTimeSelected = ({ time, id, tourId, tourIds, defaultSelection }) => {
-		// @ts-expect-error TS(2339): Property 'citiesMap' does not exist on type 'Reado... Remove this comment to see the full error message
-		const { pricing, selectedTourDate, citiesMap, product } = this.props;
-		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+		const { pricing, selectedTourDate, cities, product } = this.props;
+		const timeZone = cities?.[getTourCityCode(product)]?.timeZone;
 		const discount = getSelectedInventoryDiscount({
 			pricing,
 			tourId,
@@ -528,6 +531,7 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 			product,
 			tourId,
 			showOriginalPriceAsPrimary,
+			intl,
 		} = this.props;
 		const { inventoryMapByTourDate, currency } = pricing;
 		const hasSingleVariant = !hasMultipleAvailableVariants(product);
@@ -538,12 +542,13 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 			?.map((slot: any) => {
 				const { startTime } = slot;
 				const isActive = startTime === selectedTourTime;
-				const { endTime, duration } = getSchedule(tour, slot);
+				const { endTime, duration } = getSchedule(tour, slot, intl);
 				const inventoryType = getInventoryType(tour);
 				const openCloseTime = getOpenCloseTime(
 					startTime,
 					endTime,
 					inventoryType,
+					intl,
 				);
 
 				return (
@@ -578,16 +583,17 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 			selectedTourDate,
 			modalView,
 			customLabel,
+			intl,
 		} = this.props;
 		const { isDropdownOpen } = this.state;
 		const isDesktop = PlatformUtils.isDesktop();
 		const tour = getTour(pricing, tourId);
 		const hasFlexibleStartTime = isFlexiStart(tour);
 		const title = modalView
-			? strings.WHAT_TIME
+			? intl.t('WHAT_TIME')
 			: customLabel
 			? customLabel
-			: strings.SELECT_PREFERRED_TIME;
+			: intl.t('SELECT_PREFERRED_TIME');
 
 		if (
 			selectedTourTime === FLEXIBLE_START_TIME ||
@@ -716,7 +722,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	pricing: getPricing(state, ownProps.id),
 	booking: getBooking(state, ownProps.id),
 	product: getProduct(state, ownProps.id),
-	citiesMap: getCitiesMap(state),
+	cities: getZCitiesMap(ownProps?.zState),
 	selectedTourDate: getSelectedTourDate(state, ownProps.id, ownProps.tourId),
 	selectedTourTime: getSelectedTourTime(state, ownProps.id, ownProps.tourId),
 });
@@ -725,9 +731,18 @@ const mapDispatchToProps = {
 	changeTourTime: setTourTime,
 };
 
-const TourTimeListWrapper = connect(
+const TourTimeListWithIntl = (props: Omit<TourTimeListProps, 'intl'>) => {
+	const intl = useIntlAdapter();
+	return <TourTimeList {...props} intl={intl} />;
+};
+
+const ConnectedTourTimeListWrapper = connect(
 	mapStateToProps,
 	mapDispatchToProps,
-)(TourTimeList);
+)(TourTimeListWithIntl);
 
-export default TourTimeListWrapper;
+export default withZustandStore(ConnectedTourTimeListWrapper, {
+	selector: state => ({
+		cities: getZCitiesMap(state),
+	}),
+});

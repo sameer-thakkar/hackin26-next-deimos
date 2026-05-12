@@ -1,20 +1,20 @@
-import { connect } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { getPageDataFromLocation } from 'Utils/appUtils';
-import { checkIfSitemapPage, checkIfStudentDiscountPage } from 'Utils/gen';
-import { getLocalizationLabels } from 'Utils/localizationUtils';
+import { checkIfStudentDiscountPage } from 'Utils/gen';
 import { getHost } from 'Utils/stateUtils';
 import { getApiString } from 'Utils/urlUtils';
+import { selectCityLookupContext } from 'Utils/zustandUtils';
 
 import { changeLanguage } from 'Actions/language';
 
 import { LANGUAGE_SORT_ORDER } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 import { BLOCKED_QUERY_PARAMS } from 'Constants/url';
 
 import colors from 'Static/typography/colors';
@@ -47,42 +47,60 @@ const StyledAnchor = styled.a<{ $isActive: boolean }>`
 
 const LanguageList = (props: any) => {
 	const router = useRouter();
-	const {
-		urlSlugsLanguageMap,
-		supportedLanguages,
-		languageMap,
-		paramLang,
-		currentPage,
-		onChangeLanguage,
-		languageCode,
+	const dispatch = useDispatch();
+	const { cities, cityCodes } = useZStore(selectCityLookupContext);
+	const { paramLang, languageCode, location, onAfterLanguageSelect } = props;
+	const languageMap = useSelector(
+		(state: any) => state?.languageStore?.languages ?? [],
+	);
+	const currentPage = useSelector((state: any) => state?.page?.currentPage);
+	const host = useSelector(getHost);
+	const categoriesStore = useSelector((state: any) => state?.categoriesStore);
+	const collectionsStore = useSelector(
+		(state: any) => state?.collectionsStore,
+	);
+	const productStore = useSelector((state: any) => state?.productStore);
+	const pageData = getPageDataFromLocation(
+		{
+			categoriesStore,
+			collectionsStore,
+			productStore,
+			languageStore: { languages: languageMap },
+		},
 		location,
-		onAfterLanguageSelect,
-		host,
-	} = props;
+		{
+			cities,
+			cityCodes,
+		},
+	);
+	const urlSlugsLanguageMap = pageData?.urlSlugs;
+	const supportedLanguages = pageData?.supportedLanguages;
 
 	const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
-	const isSitemapPage = checkIfSitemapPage(currentPage);
 
-	const onLanguageItemClick = async ({
-		isFallback,
-		languageCode,
-		url,
-	}: any) => {
-		const localizedStrings = await getLocalizationLabels({
-			lang: languageCode,
-		});
-
-		strings.setContent({
-			default: localizedStrings,
-		});
-
+	const onLanguageItemClick = ({ isFallback, languageCode, url }: any) => {
 		onAfterLanguageSelect?.();
 
-		onChangeLanguage({
-			code: languageCode,
-		});
+		dispatch(
+			changeLanguage({
+				code: languageCode,
+			}),
+		);
 
 		if (isFallback) router.push(url);
+	};
+
+	const replaceLanguagePrefix = (
+		pathWithSearch: string,
+		from: string,
+		to = '',
+	) => {
+		const updatedPath = pathWithSearch.replace(
+			new RegExp(`^/${from}(?=/|$)`),
+			to,
+		);
+
+		return updatedPath || '/';
 	};
 
 	// @ts-expect-error TS(7006): Parameter 'code' implicitly has an 'any' type.
@@ -90,38 +108,54 @@ const LanguageList = (props: any) => {
 		const url = new URL('https://' + host + location?.asPath);
 
 		BLOCKED_QUERY_PARAMS.forEach(q => url.searchParams.delete(q));
+		url.searchParams.delete('lang');
 
-		// If we have URl slug map, return URL Slug for particular language.
-		// This is computed on backend
 		if (urlSlugsLanguageMap) {
 			const urlSlug = urlSlugsLanguageMap?.[getApiString(code)];
-			return urlSlug + url.search;
+			if (urlSlug) {
+				return urlSlug + url.search;
+			}
 		}
 
+		const pathWithSearch = url.pathname + url.search;
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
-		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
-			return `/${code}${url.pathname + url.search}`;
+		if (code === 'en') {
+			if (paramLang !== 'en') {
+				return replaceLanguagePrefix(pathWithSearch, paramLang);
+			}
+
+			if (pathHasEnglishLangToken) {
+				return replaceLanguagePrefix(pathWithSearch, 'en');
+			}
+
+			return pathWithSearch;
 		}
 
-		return `${url.pathname + url.search}`.replace(
-			`/${paramLang}/`,
-			`/${code}/`,
-		);
+		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
+			return `/${code}${pathWithSearch}`;
+		}
+
+		return replaceLanguagePrefix(pathWithSearch, paramLang, `/${code}`);
 	};
 
-	languageMap.sort(
+	const sortedLanguageMap = [...languageMap].sort(
 		(aL: any, bL: any) =>
 			LANGUAGE_SORT_ORDER.indexOf(aL.code) -
 			LANGUAGE_SORT_ORDER.indexOf(bL.code),
 	);
 
-	const filteredLanguageMap = languageMap.filter((language: any) =>
+	const filteredLanguageMap = sortedLanguageMap.filter((language: any) =>
 		LANGUAGE_SORT_ORDER.includes(language.code),
 	);
 
 	return filteredLanguageMap.map((language: any) => {
 		const { code, displayName } = language;
-		const isFallback = !(isStudentDiscountPage || isSitemapPage)
+		// When `supportedLanguages` is missing (e.g. collections/cities sitemap),
+		// `?.includes` is undefined → treat as fallback so we `router.push` after
+		// closing the dropdown. Anchors alone can fail once the picker unmounts.
+		// Collections/cities sitemap used to match `checkIfSitemapPage` and forced
+		// `isFallback` false, which broke language changes on those routes.
+		const isFallback = !isStudentDiscountPage
 			? !supportedLanguages?.includes(code?.toUpperCase?.())
 			: false;
 		const url = getLanguageUrl(paramLang, code);
@@ -151,31 +185,4 @@ const LanguageList = (props: any) => {
 	});
 };
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const { location } = ownProps;
-	const languageMap = state?.languageStore?.languages;
-	const pageData = getPageDataFromLocation(state, location);
-	const currentPage = state?.page?.currentPage;
-	const urlSlugsLanguageMap = pageData?.urlSlugs;
-	const host = getHost(state);
-
-	return {
-		urlSlugsLanguageMap,
-		supportedLanguages: pageData?.supportedLanguages,
-		languageMap,
-		paramLang: ownProps.paramLang,
-		currentPage,
-		host,
-	};
-};
-
-const mapDispatchToProps = {
-	onChangeLanguage: changeLanguage,
-};
-
-const LanguageSelectorList = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(LanguageList);
-
-export default LanguageSelectorList;
+export default LanguageList;

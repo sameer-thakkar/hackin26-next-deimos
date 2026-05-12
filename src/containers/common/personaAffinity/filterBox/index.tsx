@@ -1,6 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import {
+	getCurrentCity,
+	getCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import {
 	Container,
@@ -20,12 +25,11 @@ import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 import {
 	getCategoriesByPersonaId,
-	getCurrentCity,
-	getCurrentCityCode,
 	getDeviceType,
 	getProductListByPersona,
 	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchProductListByPersonaId } from 'Thunks/productList';
 import type { TCategory } from 'ReduxTypes/persona';
@@ -36,7 +40,6 @@ import {
 	PERSONA_PAGE,
 } from 'Constants/analytics';
 import { DEVICE_TYPE, NEXT_NEW_PRODUCTS_PAGINATION } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const MultiSelectionFilter = dynamic(
 	() => import('Components/common/multiSelectionFilter'),
@@ -49,6 +52,9 @@ const FilterBox = ({
 	location,
 	paginationParams,
 }: TProps) => {
+	const intl = useIntlAdapter();
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
+	const cityName = useZStore(state => getCurrentCity(state)?.displayName);
 	const [isTracked, setIsTracked] = useState(false);
 	const ref = useRef(null);
 	const isVisible = useOnScreen({
@@ -67,42 +73,41 @@ const FilterBox = ({
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
 
-	const { categories, currentCityCode, isDesktop, isBot, cityName } =
-		useSelector(state => {
-			const currentCityCode = getCurrentCityCode(state);
-			const cityName = getCurrentCity(state)?.displayName;
-			const categories = getCategoriesByPersonaId(
-				state,
-				currentCityCode,
-				currentPersonaId,
-			);
-			const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
-			const isBot = isBotFromStateUtils(state);
-			return {
-				categories,
-				currentCityCode,
-				isDesktop,
-				cityName,
-				isBot,
-			};
-		}, shallowEqual);
+	const { categories, isDesktop, isBot } = useSelector(state => {
+		const categories = getCategoriesByPersonaId(
+			state,
+			currentCityCode,
+			currentPersonaId,
+		);
+		const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
+		const isBot = isBotFromStateUtils(state);
+		return {
+			categories,
+			isDesktop,
+			isBot,
+		};
+	}, shallowEqual);
 
 	const [selectedCategories, setSelectedCategories] = useState<boolean[]>(
 		categories.map(() => false),
 	);
 
-	const { productCardsInfo } = useSelector(state => {
-		const productCardsInfo = getProductListByPersona(
+	const selectedCategoryIds = useMemo(
+		() =>
+			categories
+				?.filter(({ rank }) => selectedCategories[rank - 1])
+				.map(({ id }) => id) ?? [],
+		[categories, selectedCategories],
+	);
+
+	const productCardsInfo = useSelector(state =>
+		getProductListByPersona(
 			state,
 			currentCityCode,
 			currentPersonaId,
-			categories
-				?.filter(({ rank }) => selectedCategories[rank - 1])
-				.map(({ id }) => id),
-		);
-
-		return { productCardsInfo };
-	});
+			selectedCategoryIds,
+		),
+	);
 
 	const dispatch = useDispatch();
 	const productListLimit = isBot
@@ -249,10 +254,7 @@ const FilterBox = ({
 	return (
 		<Container ref={ref}>
 			<Heading>
-				{strings.formatString(
-					strings.TOP_EXPERIENCES_IN_CITY,
-					cityName,
-				)}
+				{intl.formatMessage('TOP_EXPERIENCES_IN_CITY', cityName || '')}
 			</Heading>
 			{showCategorySelectors && (
 				<MultiSelectionFilter

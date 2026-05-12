@@ -6,8 +6,7 @@ import { css } from '@headout/pixie/css';
 import { MoneyToken } from 'Assets/svg/MoneyToken';
 
 import { getProduct } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const WrapperStyles = ({ showBanner }: { showBanner: boolean }) =>
 	css({
@@ -65,6 +64,7 @@ const ComboDiscountingBanner = ({
 	showBanner: boolean;
 	id: string;
 }) => {
+	const intl = useIntlAdapter();
 	const bestDiscount = useSelector(state => {
 		const product = getProduct(state, id);
 		return product?.listingPrice?.bestDiscount;
@@ -75,10 +75,7 @@ const ComboDiscountingBanner = ({
 			<div className={ContentBlockStyles}>
 				<MoneyToken />
 				<div className={TextMessageStyles}>
-					{strings.formatString(
-						strings.COMBO_DISCOUNT_BANNER,
-						bestDiscount,
-					)}
+					{intl.formatMessage('COMBO_DISCOUNT_BANNER', bestDiscount)}
 				</div>
 			</div>
 		</Box>

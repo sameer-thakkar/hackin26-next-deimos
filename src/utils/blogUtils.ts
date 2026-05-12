@@ -1,9 +1,9 @@
 import type { TBlogPostType } from 'Components/common/blogsSection/interface';
 
 import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import { BLOG_PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const normaliseBlogSummary = (str: string) => {
 	return extractInnerTextFromHTMLString(str).replace('[&helip;]', '...');
@@ -14,11 +14,13 @@ export const getBlogDetails = ({
 	isHeading,
 	city,
 	post,
+	intl,
 }: {
 	blogPageType: string;
 	isHeading: boolean;
 	city?: string;
 	post: TBlogPostType;
+	intl: TIntlAdapter;
 }) => {
 	let content: string | null = '';
 	const { title, summary } = post;
@@ -28,19 +30,18 @@ export const getBlogDetails = ({
 	switch (blogPageType) {
 		case BLOG_PAGE_TYPE.CITY:
 			content = isHeading
-				? // @ts-ignore-next-line. To be fixed by the code owner
-				  strings.formatString(strings.BLOG.CITY_HEADING, city)
-				: strings.BLOG.CITY_DESCRIPTION;
+				? intl.formatMessage('BLOG.CITY_HEADING', city ?? '')
+				: intl.t('BLOG.CITY_DESCRIPTION');
 			break;
 		case BLOG_PAGE_TYPE.BROADWAY:
 			content = isHeading
-				? strings.BLOG.BROADWAY_HEADING
-				: strings.BLOG.BROADWAY_DESCRIPTION;
+				? intl.t('BLOG.BROADWAY_HEADING')
+				: intl.t('BLOG.BROADWAY_DESCRIPTION');
 			break;
 		case BLOG_PAGE_TYPE.LTD:
 			content = isHeading
-				? strings.BLOG.LTD_HEADING
-				: strings.BLOG.LTD_DESCRIPTION;
+				? intl.t('BLOG.LTD_HEADING')
+				: intl.t('BLOG.LTD_DESCRIPTION');
 			break;
 		default:
 			content = isHeading ? extractedTitle : extractedSummary;

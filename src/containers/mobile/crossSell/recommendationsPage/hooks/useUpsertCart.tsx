@@ -29,13 +29,14 @@ import {
 	getSandboxID,
 } from 'Utils/stateUtils';
 import { getApiBaseUrl, getQueryObjectFromUrl } from 'Utils/urlUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { receiveCartBreakup } from 'Actions/breakup';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { COOKIE, PROFILE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { CROSS_SELL_EVENT_PROPERTIES } from '../../providers/Analytics';
 
@@ -51,6 +52,7 @@ import { useCrossSellAnalytics } from './useCrossSellAnalytics';
 const postCartSelectionsData = async (
 	requestObject: ICartUpsertRequestObject,
 	hsid: string,
+	intl: TIntlAdapter,
 ) => {
 	if (!requestObject || !hsid || requestObject.items.length === 0)
 		return null;
@@ -61,6 +63,7 @@ const postCartSelectionsData = async (
 	const apiResponse = await fetchWrapper(fetchUrl, {
 		method: 'POST',
 		hsid,
+		intl,
 		headers: {
 			'Content-Type': 'application/json',
 		},
@@ -70,7 +73,11 @@ const postCartSelectionsData = async (
 	return apiResponse;
 };
 
-export const deleteCart = async (tgid: string, hsid: string) => {
+export const deleteCart = async (
+	tgid: string,
+	hsid: string,
+	intl?: TIntlAdapter,
+) => {
 	try {
 		const fetchUrl = `${getApiBaseUrl()}${
 			ENDPOINTS.CART
@@ -79,6 +86,7 @@ export const deleteCart = async (tgid: string, hsid: string) => {
 		const apiResponse = await fetchWrapper(fetchUrl, {
 			method: 'DELETE',
 			hsid,
+			intl,
 		});
 		return apiResponse;
 	} catch (e) {
@@ -296,6 +304,7 @@ const createUpsertDeleteObject = ({
 };
 
 export const useUpsertCart = () => {
+	const intl = useIntlAdapter();
 	const router = useRouter();
 	const { id: baseTgid, currencyCode } = getQueryObjectFromUrl(
 		router.asPath,
@@ -345,7 +354,13 @@ export const useUpsertCart = () => {
 
 			if (!requestObject) return;
 
-			const response = await postCartSelectionsData(requestObject, hsid);
+			const response = await postCartSelectionsData(
+				requestObject,
+				hsid,
+				intl,
+			);
+			if (!response) return;
+
 			const data = await response.json();
 			const isBaseProductUnavailable =
 				data.unavailableCartItems.findIndex(
@@ -360,7 +375,7 @@ export const useUpsertCart = () => {
 				});
 			return { ...data, isBaseProductUnavailable };
 		},
-		[bookingStore, currentCurrencyCode, hsid, language, pricingStore],
+		[bookingStore, currentCurrencyCode, hsid, intl, language, pricingStore],
 	);
 
 	const onCartUpdateSuccessful = useCallback(
@@ -395,7 +410,9 @@ export const useUpsertCart = () => {
 				mutationVariables.cartSelectionDetails
 			) {
 				notify.show({
-					text: strings.RECOMMENDATIONS_PAGE.COULD_NOT_ADD_EXP,
+					text: intl.getMessage<string>(
+						'RECOMMENDATIONS_PAGE.COULD_NOT_ADD_EXP',
+					),
 					type: 'error',
 					timeout: 3000,
 				});
@@ -407,7 +424,7 @@ export const useUpsertCart = () => {
 				[CROSS_SELL_EVENT_PROPERTIES.ERROR]: `Couldn't add experience`,
 			});
 		},
-		[dispatch, trackErrorViewed],
+		[dispatch, trackErrorViewed, intl],
 	);
 
 	const {

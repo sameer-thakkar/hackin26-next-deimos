@@ -109,10 +109,8 @@ export const fetchProductList =
 		const sanitizedParams = queryParser.stringify(parsedParams);
 
 		const url = nextPageUrl
-			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
-			: `${getApiCDNBaseUrlV2({
-					state: getState(),
-			  })}/api/v6/tour-groups/list-by/city/${cityCode}?${sanitizedParams}`;
+			? `${getApiCDNBaseUrlV2()}${nextPageUrl}`
+			: `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/list-by/city/${cityCode}?${sanitizedParams}`;
 
 		dispatch(requestProductList({ cityCode, params }));
 		const requestOptions = req
@@ -189,7 +187,7 @@ export const fetchProductListByCategoryId =
 	({
 		cityCode = GLOBAL_CITY_CODE,
 		categoryId,
-		params,
+		params = '',
 		nextPageUrl = null,
 		limit = NEXT_NEW_PRODUCTS_PAGINATION,
 		lang = 'en',
@@ -262,10 +260,8 @@ export const fetchProductListByCategoryId =
 			queryParser.stringify(parsedQueryParams);
 
 		const url = nextPageUrl
-			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
-			: `${getApiCDNBaseUrlV2({
-					state: getState(),
-			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${parsedQueryParamsString}`;
+			? `${getApiCDNBaseUrlV2()}${nextPageUrl}`
+			: `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/list-by/category/${categoryId}?${parsedQueryParamsString}`;
 		if (!params.includes('categoryId')) {
 			//adding categoryId here to be used as redux key
 			params = addQueryParamToString(params, { categoryId });
@@ -307,7 +303,7 @@ export const fetchProductListBySubCategoryId =
 	({
 		cityCode = GLOBAL_CITY_CODE,
 		subCategoryId,
-		params,
+		params = '',
 		nextPageUrl = null,
 		limit = NEXT_NEW_PRODUCTS_PAGINATION,
 		lang = 'en',
@@ -377,10 +373,8 @@ export const fetchProductListBySubCategoryId =
 			queryParser.stringify(parsedQueryParams);
 
 		const url = nextPageUrl
-			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
-			: `${getApiCDNBaseUrlV2({
-					state: getState(),
-			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${parsedQueryParamsString}`;
+			? `${getApiCDNBaseUrlV2()}${nextPageUrl}`
+			: `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${parsedQueryParamsString}`;
 
 		if (!params.includes('subCategoryId')) {
 			//adding subCateogryId here to be used as redux key
@@ -460,10 +454,8 @@ export const fetchProductListByTag =
 		const sanitizedParams = queryParser.stringify(parsedParams);
 
 		const url = nextPageUrl
-			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
-			: `${getApiCDNBaseUrlV2({
-					state: getState(),
-			  })}/api/v6/tour-groups/list-by/tag/${tag}?${sanitizedParams}`;
+			? `${getApiCDNBaseUrlV2()}${nextPageUrl}`
+			: `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/list-by/tag/${tag}?${sanitizedParams}`;
 		dispatch(requestProductList({ cityCode, params }));
 		const requestOptions = req
 			? { headers: { cookie: req.headers.cookie } }
@@ -509,9 +501,7 @@ export const fetchProductListByPersonaId =
 		const lang = getCurrentLanguageCode(state).toUpperCase();
 		const currencyCode = getCurrentCurrency(state);
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
-		const urlBase = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v6/tour-groups/list-by/persona-affinity/${personaAffinityId}`;
+		const urlBase = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/list-by/persona-affinity/${personaAffinityId}`;
 
 		const url = `${addQueryParamsToUrl(urlBase, {
 			city,
@@ -581,9 +571,7 @@ const fetchProductListByCollectionId =
 		const lang = getCurrentLanguageCode(state).toUpperCase();
 		const currencyCode = getCurrentCurrency(state);
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
-		const urlBase = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v6/tour-groups/list-by/collection/${collectionId}`;
+		const urlBase = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/list-by/collection/${collectionId}`;
 
 		const url = `${addQueryParamsToUrl(urlBase, {
 			language: lang,
@@ -647,9 +635,7 @@ export const fetchProductCardsByCityCode =
 		const currencyCode = getCurrentCurrency(state);
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 
-		const urlBase = `${getApiCDNBaseUrlV2({
-			state,
-		})}/api/v3/cities/${cityCode}/product-cards/`;
+		const urlBase = `${getApiCDNBaseUrlV2()}/api/v3/cities/${cityCode}/product-cards/`;
 
 		const sanitizedOffset = sanitizePaginationParam(
 			offset,
@@ -727,9 +713,7 @@ export const fetchProductCardsByCollectionId =
 		const currencyCode = getCurrentCurrency(state);
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 
-		const urlBase = `${getApiCDNBaseUrlV2({
-			state,
-		})}/api/v2/collections/${collectionId}/product-cards/`;
+		const urlBase = `${getApiCDNBaseUrlV2()}/api/v2/collections/${collectionId}/product-cards/`;
 
 		const sanitizedOffset = sanitizePaginationParam(
 			offset,

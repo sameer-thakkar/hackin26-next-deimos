@@ -13,9 +13,9 @@ import {
 import { formatPrice } from 'Utils/currencyUtils';
 import { getTour } from 'Utils/pricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { BOOKING_FLOW_TYPE, PROFILE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -73,6 +73,7 @@ export const PaxDetail = ({
 	} | null>;
 	isCustomBreakupCard?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const {
 		pricesWithSelections,
 		booking,
@@ -108,7 +109,7 @@ export const PaxDetail = ({
 	if (pricesWithSelections?.length === 0) {
 		paxDetailComponent = (
 			<PriceDetail
-				selection={strings.PMPCMN_NO_TICKETS_MESSAGE}
+				selection={intl.t('PMPCMN_NO_TICKETS_MESSAGE')}
 				price={formatPrice(0, currency)}
 				isMobile={isMobile}
 			/>
@@ -157,7 +158,9 @@ export const PaxDetail = ({
 						key={index}
 						selection={
 							shouldShowEachPaxPrice
-								? `${paxSelectionText} (${priceForEachPax} ${strings.EACH})`
+								? `${paxSelectionText} (${priceForEachPax} ${intl.t(
+										'EACH',
+								  )})`
 								: paxSelectionText
 						}
 						price={priceText}
@@ -202,7 +205,9 @@ export const PaxDetail = ({
 						<PriceDetail
 							selection={
 								shouldShowEachPaxPrice
-									? `${paxSelectionText} (${priceForEachPaxWithCurrency} ${strings.EACH})`
+									? `${paxSelectionText} (${priceForEachPaxWithCurrency} ${intl.t(
+											'EACH',
+									  )})`
 									: paxSelectionText
 							}
 							price={priceText}
@@ -218,10 +223,7 @@ export const PaxDetail = ({
 	if (!paxDetailComponent && Number(groupPrice) > 0 && groupPrice) {
 		paxDetailComponent = (
 			<PriceDetail
-				selection={strings.formatString(
-					strings.GROUP_OF,
-					booking.groupSize,
-				)}
+				selection={intl.formatMessage('GROUP_OF', booking.groupSize)}
 				price={formatPrice(groupPrice, currency)}
 				isMobile={isMobile}
 			/>

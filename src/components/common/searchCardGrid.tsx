@@ -1,20 +1,19 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { getCitiesMap as getZCitiesMap } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import SearchProductCard from 'Components/common/searchProductCard';
 
 import { getCityDisplayName } from 'Utils/cityUtils';
-import { getCitiesMap } from 'Utils/stateUtils';
 
 type SearchCardGridProps = {
 	showCityName: boolean;
 	query: string;
 	className?: string;
 	products: any;
-	citiesMap: any;
 };
 
 const SearchWrapper = styled.div`
@@ -48,12 +47,12 @@ const SearchWrapper = styled.div`
 
 function SearchCardGridElements({
 	products,
-	citiesMap,
 	showCityName,
 	query: searchQuery,
 	className = '',
 }: SearchCardGridProps) {
 	const router = useRouter();
+	const citiesMap = useZStore(getZCitiesMap);
 	const {
 		query: { lang = 'en' },
 	} = router;
@@ -100,11 +99,4 @@ function SearchCardGridElements({
 		</SearchWrapper>
 	);
 }
-
-const mapStateToProps = (state: any) => ({
-	citiesMap: getCitiesMap(state),
-});
-
-const SearchCardGrid = connect(mapStateToProps)(SearchCardGridElements);
-
-export default SearchCardGrid;
+export default SearchCardGridElements;

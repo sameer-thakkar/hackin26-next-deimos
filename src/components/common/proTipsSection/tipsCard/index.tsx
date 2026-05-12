@@ -8,14 +8,15 @@ import LinkCTA from 'Components/common/linkCTA';
 import { LightningIcon, TipsNotch } from 'Assets/svg/tipsNotch';
 
 import { trackEvent } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { plusIconStyles, StyledTipsCard } from './styles';
 import type { TipsCardProps } from './types';
 
 const TipsCard = ({ content, onClickSeeMore, rank, index }: TipsCardProps) => {
+	const intl = useIntlAdapter();
 	const [isOverflowing, setIsOverflowing] = useState(false);
 	const cardRef = useRef<HTMLDivElement | null>(null);
 
@@ -56,7 +57,7 @@ const TipsCard = ({ content, onClickSeeMore, rank, index }: TipsCardProps) => {
 							<div className='content-fade' />
 							<LinkCTA
 								as='button'
-								text={strings.SEE_MORE}
+								text={intl.t('SEE_MORE')}
 								trailingIcon={<Icon svg={Plus} />}
 								size='medium'
 								heavy={true}

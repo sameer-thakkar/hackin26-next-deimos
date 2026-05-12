@@ -5,8 +5,9 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import { WHY_HEADOUT_LIST_DATA } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -111,6 +112,7 @@ const StyledBgBlob = styled.div<{ $color: String }>`
 `;
 const rootMargin = '0px 0px -50% 0px';
 const WhyHeadoutSection = () => {
+	const intl = useIntlAdapter();
 	const lottieWebAnimations = useRef([] as AnimationItem[]);
 	const lottieContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -161,20 +163,20 @@ const WhyHeadoutSection = () => {
 
 	const globalPerks: { title: string; text: string }[] = [
 		{
-			title: strings.LESS_IS_MORE_TITLE,
-			text: strings.LESS_IS_MORE_TEXT,
+			title: intl.t('LESS_IS_MORE_TITLE'),
+			text: intl.t('LESS_IS_MORE_TEXT'),
 		},
 		{
-			title: strings.GREED_IS_GOOD_TITLE,
-			text: strings.GREED_IS_GOOD_TEXT,
+			title: intl.t('GREED_IS_GOOD_TITLE'),
+			text: intl.t('GREED_IS_GOOD_TEXT'),
 		},
 		{
-			title: strings.WE_DONT_JUDGE_TITLE,
-			text: strings.WE_DONT_JUDGE_TEXT,
+			title: intl.t('WE_DONT_JUDGE_TITLE'),
+			text: intl.t('WE_DONT_JUDGE_TEXT'),
 		},
 		{
-			title: strings.NO_PAIN_ONLY_GAIN_TITLE,
-			text: strings.NO_PAIN_ONLY_GAIN_TEXT,
+			title: intl.t('NO_PAIN_ONLY_GAIN_TITLE'),
+			text: intl.t('NO_PAIN_ONLY_GAIN_TEXT'),
 		},
 	];
 

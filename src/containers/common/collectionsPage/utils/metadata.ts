@@ -105,17 +105,19 @@ const shouldShowCollectionRating = (ratingsInfo: {
  */
 const getCollectionScripts = ({
 	store,
+	zState,
 	query,
 	collectionInfo,
-	localizedStrings,
+	messages,
 	showCollectionRating,
 	faqBlock,
 	videoData,
 }: {
 	store: any;
+	zState: TStoreState;
 	query: Record<string, any>;
 	collectionInfo: TCollection;
-	localizedStrings?: any;
+	messages?: Record<string, any>;
 	showCollectionRating: boolean;
 	faqBlock: any;
 	videoData: VideoMetaInfo | null;
@@ -123,10 +125,11 @@ const getCollectionScripts = ({
 	const scripts = [
 		getListPageScriptMeta({
 			store,
+			zState,
 			params: query,
 			listPageInfo: collectionInfo,
 			pageType: PAGE_TYPE.COLLECTION,
-			localizedStrings,
+			messages,
 		}),
 	];
 
@@ -245,7 +248,7 @@ export const getCollectionVideoData = (
  *   deviceType: 'DESKTOP',
  *   zStore,
  *   serverPayloadLongFormContent,
- *   localizedStrings,
+ *   messages,
  *   getOpenGraphImageParamters
  * });
  * ```
@@ -267,7 +270,7 @@ export const getCollectionHelmetData = (
 		deviceType,
 		zState,
 		serverPayloadLongFormContent,
-		localizedStrings,
+		messages,
 		getOpenGraphImageParamters,
 		productCardImageUrls,
 		isEntertainment,
@@ -343,9 +346,10 @@ export const getCollectionHelmetData = (
 		currentUrl,
 		scripts: getCollectionScripts({
 			store,
+			zState,
 			query,
 			collectionInfo,
-			localizedStrings,
+			messages,
 			showCollectionRating,
 			faqBlock,
 			videoData,

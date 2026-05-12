@@ -10,8 +10,7 @@ import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks
 
 import { getCurrencyDecisionSource } from 'Utils/breakupUtils';
 import { getBreakup } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { SlideInContainer } from '../SlideInContainer';
 
@@ -30,6 +29,7 @@ type CardCurrencyChangeInfoProps = {
 export const CardCurrencyChangeInfo = ({
 	openSwipeSheet,
 }: CardCurrencyChangeInfoProps) => {
+	const intl = useIntlAdapter();
 	const { currency, currencyDecisionSource, clientCurrency } = useSelector(
 		state => ({
 			currency: getBreakup(state)?.userBillablePriceV2?.currency,
@@ -66,8 +66,8 @@ export const CardCurrencyChangeInfo = ({
 				})}
 				onClick={openSwipeSheet}
 			>
-				{strings.formatString(
-					strings.CP_BILLABLE.YOU_PAY,
+				{intl.formatMessage(
+					'CP_BILLABLE.YOU_PAY',
 					userBillablePriceAsString,
 				)}
 				<Icon svg={SvgInfoCircle} className={infoIconStyles} />

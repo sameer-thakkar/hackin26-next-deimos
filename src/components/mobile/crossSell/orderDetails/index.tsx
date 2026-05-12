@@ -21,9 +21,9 @@ import { ArrowLeft } from 'Assets/svg/header/ArrowLeft';
 import { useIsOverflowing } from 'Hooks/useIsOverflowing';
 import { trackEvent } from 'Utils/analytics';
 import { getBookingTgids } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import {
 	DiscountWrapper,
@@ -98,6 +98,7 @@ const CartOrderDetailsSwipeSheet = memo(
 		isTotalPayableSticky = false,
 		isAddOnFlow = false,
 	}: TSwipeSheetProps) => {
+		const intl = useIntlAdapter();
 		const { bookingTgids } = useSelector(state => ({
 			bookingTgids: [
 				baseTgid,
@@ -225,7 +226,7 @@ const CartOrderDetailsSwipeSheet = memo(
 							<ArrowLeft />
 						</button>
 						<Heading>
-							{strings.MWEB_CHECKOUT_PAGE.ORDER_DETAILS}
+							{intl.t('MWEB_CHECKOUT_PAGE.ORDER_DETAILS')}
 						</Heading>
 						<button
 							id='close-order-details-btn'
@@ -300,7 +301,7 @@ const CartOrderDetailsSwipeSheet = memo(
 										$isStickyBar={false}
 										$isTotalPayableSticky={false}
 									>
-										<div>{strings.CP_TOTAL_PAYABLE}</div>
+										<div>{intl.t('CP_TOTAL_PAYABLE')}</div>
 										<div>{priceAsString}</div>
 									</TotalPayableWrapper>
 								</Conditional>
@@ -324,7 +325,7 @@ const CartOrderDetailsSwipeSheet = memo(
 											enableStickyBottomBar
 										}
 									>
-										<div>{strings.CP_TOTAL_PAYABLE}</div>
+										<div>{intl.t('CP_TOTAL_PAYABLE')}</div>
 										<div>{priceAsString}</div>
 									</TotalPayableWrapper>
 								</Conditional>

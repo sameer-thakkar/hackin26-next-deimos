@@ -8,8 +8,7 @@ import { PaymentVerificationLayoutWithLoader } from 'Components/desktop/verifica
 import { useAnimationLoaderTimer } from 'Hooks/payment/verification/useAnimationLoaderTimer';
 import { usePlayAudio } from 'Hooks/usePlayAudio';
 import { AUDIO_ASSETS } from 'Utils/audio';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { AnimationComponentProps } from './utils';
 
@@ -31,6 +30,7 @@ const StandardPaymentSuccessScreenComponent = ({
 	amount,
 	tgid = '',
 }: AnimationComponentProps) => {
+	const intl = useIntlAdapter();
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [colorCombination, setColorCombination] =
 		useState<ColorCombination>('default');
@@ -62,7 +62,7 @@ const StandardPaymentSuccessScreenComponent = ({
 	return (
 		<div ref={containerRef}>
 			<Head>
-				<title>{strings.CONFIRMATION_PAGE_TITLE}</title>
+				<title>{intl.t('CONFIRMATION_PAGE_TITLE')}</title>
 			</Head>
 			<PaymentVerificationLayoutWithLoader
 				pageType='confirmation'

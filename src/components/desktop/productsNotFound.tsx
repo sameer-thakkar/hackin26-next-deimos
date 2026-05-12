@@ -4,12 +4,16 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 
-import { getCitiesMap, getCurrentCityCode } from 'Utils/stateUtils';
 import {
 	constructCityURL,
 	getFilters,
@@ -17,9 +21,9 @@ import {
 	removeKeysBasedOnConstant,
 	replacePageQuery,
 } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { FILTER_KEYS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -45,21 +49,21 @@ type ProductsNotFoundElementsProps = {
 	city?: string;
 	filters?: any;
 	router?: any;
-	citiesMap?: any;
-	currentCityCode?: any;
 };
 
 const ProductsNotFoundElements = ({
 	router,
 	filters,
 	city,
-	citiesMap,
-	currentCityCode,
 }: ProductsNotFoundElementsProps) => {
+	const intl = useIntlAdapter();
+	const citiesMap = useZStore(getZCitiesMap);
+	const currentCityCode = useZStore(getZCurrentCityCode);
+
 	const onFiltersResetClick = () => {
 		const { query } = router;
 		const newQuery = removeKeysBasedOnConstant(query, FILTER_KEYS);
-		replacePageQuery(newQuery);
+		replacePageQuery(newQuery, false, {});
 	};
 
 	const getMessage = () => {
@@ -69,9 +73,9 @@ const ProductsNotFoundElements = ({
 		if (filters.length > 0) {
 			return (
 				<p>
-					<LSpan>{strings.DPCP_PRODUCT_NOT_FOUND.withFilter}</LSpan>{' '}
+					<LSpan>{intl.t('DPCP_PRODUCT_NOT_FOUND.withFilter')}</LSpan>{' '}
 					<LSpan className='' onClick={onFiltersResetClick}>
-						{strings.CPF_RESET}
+						{intl.t('CPF_RESET')}
 					</LSpan>
 				</p>
 			);
@@ -88,10 +92,10 @@ const ProductsNotFoundElements = ({
 
 		return (
 			<p>
-				<LSpan>{strings.DPCP_PRODUCT_NOT_FOUND.withoutFilter}</LSpan>
+				<LSpan>{intl.t('DPCP_PRODUCT_NOT_FOUND.withoutFilter')}</LSpan>
 				&nbsp;
-				<Link href={cityPageUrl} className=''>
-					<LSpan>&nbsp;{strings.CMN_GO_HOME}</LSpan>
+				<Link prefetch={false} href={cityPageUrl} className=''>
+					<LSpan>&nbsp;{intl.t('CMN_GO_HOME')}</LSpan>
 				</Link>
 				.
 			</p>
@@ -106,7 +110,7 @@ const ProductsNotFoundElements = ({
 	);
 };
 
-const mapStateToProps = (state: any, ownProps: any) => ({
+const mapStateToProps = (_: any, ownProps: any) => ({
 	filters: getFilters(
 		getLocationObjectFromRouter(
 			ownProps.router.query,
@@ -115,8 +119,6 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 		),
 	),
 	city: ownProps.router.query.city,
-	citiesMap: getCitiesMap(state),
-	currentCityCode: getCurrentCityCode(state),
 });
 
 const ProductsNotFound = withRouter(

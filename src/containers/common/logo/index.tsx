@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -11,6 +12,7 @@ import { PoweredByHeadout } from 'Assets/svg/header/PoweredByHeadout';
 import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
+import { isRootLikePublicPath } from 'Utils/urlUtils';
 
 import { PAGE_TYPE } from 'Constants/constants';
 
@@ -27,6 +29,15 @@ const LOGO_DIMENSIONS = {
 		height: 24,
 	},
 };
+const DEFAULT_LOGO_CONFIG = {
+	logoUrl: 'https://cdn-imgix-open.headout.com/logo/svg/Headout_purps.svg',
+	showLogo: true,
+	showPoweredLogo: false,
+	invertLogo: false,
+	redirectUrl: '/',
+};
+
+const isHomeLikeLogoTarget = isRootLikePublicPath;
 
 const LogoSection: React.FC<
 	React.PropsWithChildren<ILogoSection & IMapStateToProps>
@@ -39,7 +50,9 @@ const LogoSection: React.FC<
 	layout = 'fill',
 	forceFullyWhitewash = false,
 	opaqueBgOnWhitewash = false,
+	resetCurrentCityOnClick = false,
 }) => {
+	const changeCity = useZStore(state => state.changeCity);
 	const isWhitelabelHost = isWhitelabel({ host });
 	const {
 		logoUrl,
@@ -47,8 +60,16 @@ const LogoSection: React.FC<
 		redirectUrl,
 		showPoweredLogo,
 		invertLogo,
-	} = logo;
-	const linkUrl = redirectUrl || clickUrl;
+	} = {
+		...DEFAULT_LOGO_CONFIG,
+		...(logo ?? {}),
+	};
+	const configuredLinkUrl = redirectUrl || clickUrl;
+	const linkUrl = resetCurrentCityOnClick
+		? clickUrl || configuredLinkUrl
+		: configuredLinkUrl;
+	const shouldResetCurrentCity =
+		resetCurrentCityOnClick || isHomeLikeLogoTarget(linkUrl);
 
 	if (!showLogo || !logoUrl) return null;
 
@@ -65,15 +86,34 @@ const LogoSection: React.FC<
 			: LOGO_DIMENSIONS.MOBILE
 		: {};
 
-	// Force full page reload when on error page to properly clear error state
+	// Full document navigation: (1) error page must drop stale error state;
+	// (2) logo → home must re-run `pages/index` GSSP like a fresh load — client
+	// `Link` hits `x-nextjs-data` / in-site detection and skips city redirect
+	// + leaves `__NEXT_DATA` out of sync with Redux/Zustand (see pages/index).
 	const isOnErrorPage = currentPage === PAGE_TYPE.ERROR;
+	const shouldForceReload =
+		isOnErrorPage ||
+		(isHomeLikeLogoTarget(linkUrl) && shouldResetCurrentCity);
+	const handleLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+		linkProps?.onClick?.(event);
+		if (event.defaultPrevented) {
+			return;
+		}
+
+		if (shouldResetCurrentCity) {
+			void changeCity({ cityCode: null });
+		}
+	};
 
 	return (
 		<LinkWrapper
 			className='logo-wrapper'
 			url={linkUrl}
-			linkProps={linkProps}
-			forceReload={isOnErrorPage}
+			linkProps={{
+				...linkProps,
+				onClick: handleLogoClick,
+			}}
+			forceReload={shouldForceReload}
 		>
 			<LogoWrapper className='main-logo-wrapper'>
 				<Image

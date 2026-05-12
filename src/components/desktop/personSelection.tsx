@@ -19,11 +19,13 @@ import {
 	getRemainingForPersonTypeText,
 	getSharedRemainingAvailability,
 } from 'Utils/pricingUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { getAllPaxTypes } from 'Reducers/paxStore';
 
 import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import Conditional from '../common/conditional';
 import LSpan from '../common/localizedTags/localizedSpan';
@@ -37,11 +39,18 @@ const NonGroupComponentsContainer = styled.div`
 	gap: 1.5rem;
 `;
 
-class PersonSelection extends PersonSelectionBase {
+type Props = React.ComponentProps<typeof PersonSelectionBase> & {
+	intl: TIntlAdapter<string, string>;
+};
+
+class PersonSelectionElements extends PersonSelectionBase {
+	declare props: Props;
+
 	showErrorFlag = false;
 
 	getNonGroupComponents() {
 		const {
+			intl,
 			finalProfilePersons,
 			selectionMap,
 			currency,
@@ -104,10 +113,11 @@ class PersonSelection extends PersonSelectionBase {
 
 				const hasDiscount = retailPrice > listingPrice;
 				const profileText =
-					description || getProfileText(ageFrom, ageTo);
+					description || getProfileText(ageFrom, ageTo, intl);
 
 				return (
 					<PersonNumberPicker
+						intl={intl}
 						personType={type}
 						displayName={
 							paxTypes?.[type]?.displayName || displayName
@@ -159,6 +169,7 @@ class PersonSelection extends PersonSelectionBase {
 		personType: string;
 		maxPax: number;
 	}) => {
+		const { intl } = this.props;
 		// @ts-expect-error TS(2339): Property 'paxValidation' does not exist on type 'R... Remove this comment to see the full error message
 		const { paxAvailability, selectionMap, paxValidation, tour, paxTypes } =
 			this.props;
@@ -173,6 +184,7 @@ class PersonSelection extends PersonSelectionBase {
 		const remainingText = getRemainingForPersonTypeText({
 			paxAvailability,
 			personType: personType!,
+			intl,
 		});
 
 		const selectedPax = 0;
@@ -184,8 +196,8 @@ class PersonSelection extends PersonSelectionBase {
 
 		if (maxPax && availableTickets > maxPax) {
 			if (totalPaxSum === maxPax && maxPax === tourMaxPax) {
-				const errorMessage = strings.formatString(
-					strings.COMMON_PAX_AVAILABILITY,
+				const errorMessage = intl.formatMessage(
+					'COMMON_PAX_AVAILABILITY',
 					maxPax,
 				);
 				notify.show({
@@ -195,8 +207,8 @@ class PersonSelection extends PersonSelectionBase {
 				});
 			} else {
 				if (maxPax === paxValidation[personType].maxPax) {
-					const errorMessage = strings.formatString(
-						strings.PAX_AVAILABILITY,
+					const errorMessage = intl.formatMessage(
+						'PAX_AVAILABILITY',
 						maxPax,
 						paxTypes?.[personType]?.displayName ??
 							paxValidation[personType]?.displayName,
@@ -209,12 +221,12 @@ class PersonSelection extends PersonSelectionBase {
 				} else {
 					const errorMessage =
 						availableTickets === totalPaxSum
-							? strings.formatString(
-									strings.VPVI_TICKETS_LEFT,
+							? intl.formatMessage(
+									'VPVI_TICKETS_LEFT',
 									availableTickets,
 							  )
-							: strings.formatString(
-									strings.COMMON_PAX_AVAILABILITY,
+							: intl.formatMessage(
+									'COMMON_PAX_AVAILABILITY',
 									totalPaxSum,
 							  );
 
@@ -253,6 +265,7 @@ class PersonSelection extends PersonSelectionBase {
 	};
 
 	render() {
+		const { intl } = this.props;
 		const nonGroupComponents = this.getNonGroupComponents();
 		// @ts-expect-error TS(2339): Property 'tour' does not exist on type 'Readonly<P... Remove this comment to see the full error message
 		const { tour, hideValidationText } = this.props;
@@ -276,11 +289,11 @@ class PersonSelection extends PersonSelectionBase {
 					>
 						<LSpan>
 							{tourMinPax > 1
-								? strings.formatString(
-										strings.CP_VALIDATION_TEXT.PLURAL,
+								? intl.formatMessage(
+										'CP_VALIDATION_TEXT.PLURAL',
 										tourMinPax,
 								  )
-								: strings.CP_VALIDATION_TEXT.SINGULAR}
+								: intl.t('CP_VALIDATION_TEXT.SINGULAR')}
 						</LSpan>
 					</Text>
 				</Conditional>
@@ -294,6 +307,16 @@ class PersonSelection extends PersonSelectionBase {
 
 const mapStateToProps = (state: any) => ({
 	paxTypes: getAllPaxTypes(state),
+	lang: getCurrentLanguageCode(state),
 });
 
-export default connect(mapStateToProps)(PersonSelection);
+const ConnectedPersonSelection = connect(mapStateToProps)(
+	PersonSelectionElements,
+) as React.ComponentType<Omit<Props, 'paxTypes'>>;
+
+const PersonSelection = (props: Omit<Props, 'intl' | 'paxTypes'>) => {
+	const intl = useIntlAdapter() as TIntlAdapter<string, string>;
+	return <ConnectedPersonSelection {...props} intl={intl} />;
+};
+
+export default PersonSelection;

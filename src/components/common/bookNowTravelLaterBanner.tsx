@@ -6,7 +6,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -66,26 +66,31 @@ export const BookNowTravelLaterBanner = ({
 	validity,
 	isCheckoutPage,
 	className,
-}: any) => (
-	<Wrapper isCheckoutPage={isCheckoutPage} className={className}>
-		<div className='logo-wrapper'>😇</div>
-		<div className='content'>
-			<div className='header'>
-				{strings.BOOK_NOW_GO_LATER_BANNER.HEADER}
-			</div>
-			<div className='desc'>
-				<Conditional if={validity}>
-					{strings.BOOK_NOW_GO_LATER_BANNER.DESCRIPTION.WITH_VALIDITY}
-					<span className='validity'> {validity}</span>
-				</Conditional>
+}: any) => {
+	const intl = useIntlAdapter();
 
-				<Conditional if={!validity}>
-					{
-						strings.BOOK_NOW_GO_LATER_BANNER.DESCRIPTION
-							.WITHOUT_VALIDITY
-					}
-				</Conditional>
+	return (
+		<Wrapper isCheckoutPage={isCheckoutPage} className={className}>
+			<div className='logo-wrapper'>😇</div>
+			<div className='content'>
+				<div className='header'>
+					{intl.t('BOOK_NOW_GO_LATER_BANNER.HEADER')}
+				</div>
+				<div className='desc'>
+					<Conditional if={validity}>
+						{intl.t(
+							'BOOK_NOW_GO_LATER_BANNER.DESCRIPTION.WITH_VALIDITY',
+						)}
+						<span className='validity'> {validity}</span>
+					</Conditional>
+
+					<Conditional if={!validity}>
+						{intl.t(
+							'BOOK_NOW_GO_LATER_BANNER.DESCRIPTION.WITHOUT_VALIDITY',
+						)}
+					</Conditional>
+				</div>
 			</div>
-		</div>
-	</Wrapper>
-);
+		</Wrapper>
+	);
+};

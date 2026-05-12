@@ -35,13 +35,13 @@ import {
 	getPaymentSectionHeading,
 } from 'Utils/paymentUtils';
 import { hasCheckoutFlowSDKEnabledForCard } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 import {
 	PAYMENT_METHOD,
 	PAYMENT_METHODS_CONTAINER_ID,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const PaymentLayout = styled(FormFieldsLayout)<{
 	$hasOnlySinglePaymentMethod: boolean;
@@ -179,6 +179,7 @@ const MobileMultiPaymentMethodSelection = ({
 	isPayNowPage?: boolean;
 	showBnplSavedCard?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 
 	const containerRef = useRef<HTMLDivElement | null>(null);
@@ -230,6 +231,7 @@ const MobileMultiPaymentMethodSelection = ({
 							isReserveNowPayLaterSelected,
 							isRetryFlow,
 							isPayNowPage,
+							intl,
 						})}
 					</h3>
 				</Heading>
@@ -240,7 +242,7 @@ const MobileMultiPaymentMethodSelection = ({
 						align='left'
 						data-qa-marker='rnpl-payment-checkout-payment-card-description'
 					>
-						{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
+						{intl.t('RESERVE_NOW_PAY_LATER.PAYMENT_TRUST')}
 					</Text>
 				</Conditional>
 			</div>
@@ -259,7 +261,7 @@ const MobileMultiPaymentMethodSelection = ({
 						selectedSavedCardId={selectedSavedCardId}
 						isMobile={isMobile}
 						isBnplSavedCard
-						title={strings.PAY_NOW.BNPL_SAVED_CARD_TITLE}
+						title={intl.t('PAY_NOW.BNPL_SAVED_CARD_TITLE')}
 					/>
 				</Conditional>
 				<MobileSavedCardSelection
@@ -269,7 +271,7 @@ const MobileMultiPaymentMethodSelection = ({
 					userInputCvv={userInputCvv ?? ''}
 					onEnterCvv={onEnterCvv}
 					isMobile={isMobile}
-					title={strings.SAVED_CARDS.TITLE}
+					title={intl.t('SAVED_CARDS.TITLE')}
 				/>
 
 				<OtherPaymentMethodSelection

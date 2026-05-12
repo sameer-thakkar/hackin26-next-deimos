@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
@@ -10,11 +10,10 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
 
-import useOnScreen from 'Hooks/useOnScreen';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
+import { getProductDiscountString } from 'Utils/productUtils';
 import { getCurrentLanguageCode, getSelectedVariantId } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -90,12 +89,8 @@ const OriginalPriceText = styled.div`
 `;
 
 const TourBasicPriceWrapper = ({ product }: any) => {
+	const intl = useIntlAdapter();
 	const { currency, listingPrice, variants } = product;
-	const discountRef = useRef<HTMLDivElement>(null);
-	const isDiscountInView = useOnScreen({
-		ref: discountRef,
-		disconnectAfterOneIntersection: true,
-	});
 
 	const { language, selectedVariantId } = useSelector(state => ({
 		language: getCurrentLanguageCode(state),
@@ -115,13 +110,14 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 	} = selectedVariantListingPrice || listingPrice;
 	const isDiscounted = originalPrice > finalPrice;
 	const finalPriceClass = isDiscounted ? 'discounted' : 'no-discount';
+	const discountString = getProductDiscountString(bestDiscount, intl);
 
 	return (
 		<BasicPriceWrapper className={finalPriceClass}>
 			{(otherPricesExist || isDiscounted) && (
 				<FromText>
 					<LSpan className='from-text'>
-						{strings.FROM}
+						{intl.t('FROM')}
 						{isDiscounted && (
 							<OriginalPriceText>
 								{getLocalisedPrice(
@@ -134,20 +130,14 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 					</LSpan>
 				</FromText>
 			)}
-			<PriceDiscountWrapper ref={discountRef} className={finalPriceClass}>
+			<PriceDiscountWrapper className={finalPriceClass}>
 				<ListingPrice>
 					<FinalPriceText className={finalPriceClass}>
 						{getLocalisedPrice(finalPrice, currency, language)}
 					</FinalPriceText>
 				</ListingPrice>
 				<Conditional if={bestDiscount >= 3}>
-					<DiscountTag
-						discount={strings.formatString(
-							strings.OFF_PERCENT,
-							bestDiscount,
-						)}
-						isInView={isDiscountInView}
-					/>
+					<DiscountTag discount={discountString} />
 				</Conditional>
 			</PriceDiscountWrapper>
 

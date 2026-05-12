@@ -10,8 +10,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import PlatformUtils from 'Utils/platformUtils';
 import { getSuffixNameFromTag } from 'Utils/productUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { CategoryRatingText, ProductName, ProductRating } from './style';
 
@@ -40,6 +39,7 @@ const ProductBannerContent = ({
 	lang,
 	onShowMoreClick,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const { ratingsCount, averageRating, showRatings } = reviewsDetails;
 	const suffixProductName = getSuffixNameFromTag({
 		allTags,
@@ -88,7 +88,7 @@ const ProductBannerContent = ({
 						lang={getLanguage(lang)}
 						onRatingCountClick={onRatingClick}
 						showNewLabel={!showRatings}
-						ratingLabelText={strings.CMN_NEW}
+						ratingLabelText={intl.t('CMN_NEW')}
 					/>
 				</ProductRating>
 			</CategoryRatingText>

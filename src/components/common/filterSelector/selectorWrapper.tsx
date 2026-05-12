@@ -37,10 +37,9 @@ import {
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setBookingFilterValue } from 'Actions/booking';
-
-import { strings } from 'Constants/strings';
 
 import { useFiltersData } from './useFiltersData';
 
@@ -51,6 +50,7 @@ export const FilterSelectorWrapper = ({
 	toggleAutoScrollTimeEl,
 	isNewSelectPage = false,
 }: commonProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const [isErrorState, toggleErrorState] = useState(false);
 	const [isOpen, toggleDropdown] = useState(false);
@@ -123,8 +123,8 @@ export const FilterSelectorWrapper = ({
 	};
 
 	const defaultFallbackString = isGuidedTourFlow(product)
-		? strings.CHOOSE_LANGUAGE
-		: strings.CHOOSE_OPTION;
+		? intl.t('CHOOSE_LANGUAGE')
+		: intl.t('CHOOSE_OPTION');
 
 	useLayoutEffect(() => {
 		if (filterSelected) toggleErrorState(false);
@@ -223,11 +223,11 @@ export const FilterSelectorWrapper = ({
 				data-qa-markers='select-page-language-selection-label'
 			>
 				{isGuidedTourFlow(product)
-					? strings.SELECT_PREFERRED_LANGUAGE
+					? intl.t('SELECT_PREFERRED_LANGUAGE')
 					: getPropertyTypeLocalisation({
 							product,
 							propertyTypeLabel: priorityFilterType,
-					  }) ?? strings.CHOOSE_OPTION}
+					  }) ?? intl.t('CHOOSE_OPTION')}
 			</div>
 
 			<Dropdown.Root
@@ -253,7 +253,7 @@ export const FilterSelectorWrapper = ({
 						<ErrorState>
 							<InfoCircle width={16} />
 							<Text className='error-text'>
-								{strings.DROPDOWN_EMPTY_STATE_ERROR_MESSAGE}
+								{intl.t('DROPDOWN_EMPTY_STATE_ERROR_MESSAGE')}
 							</Text>
 						</ErrorState>
 					</Conditional>

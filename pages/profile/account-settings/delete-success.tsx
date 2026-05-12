@@ -1,31 +1,35 @@
 import React, { useCallback } from 'react';
 import { useRouter } from 'next/router';
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
 
 import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const DeleteSuccess = () => {
 	const router = useRouter();
+	const intl = useIntlAdapter();
 	const onOkayCtaClicked = useCallback(() => {
 		router.push('/profile');
 	}, [router]);
 	return (
 		<div className={container}>
 			<div className={successfulHeadingText}>
-				{strings.REQUEST_SUCCESSFUL}
+				{intl.t('REQUEST_SUCCESSFUL')}
 			</div>
-			<div className={thankYouText}>{strings.THANK_HEADING_YOU_FOR}</div>
 			<div className={thankYouText}>
-				{strings.ACCOUNT_BE_DAYS_DELETED}
+				{intl.t('THANK_HEADING_YOU_FOR')}
+			</div>
+			<div className={thankYouText}>
+				{intl.t('ACCOUNT_BE_DAYS_DELETED')}
 			</div>
 			<Button
 				as={'button'}
 				size='medium'
 				variant='primary'
 				state={'default'}
-				primaryText={strings.GOT_IT}
+				primaryText={intl.t('GOT_IT')}
 				btnType='black'
 				className={okayCTA}
 				onClick={onOkayCtaClicked}
@@ -33,7 +37,11 @@ const DeleteSuccess = () => {
 		</div>
 	);
 };
+
+export const getServerSideProps = createLegalPolicyGetServerSideProps();
+
 export default DeleteSuccess;
+
 const container = css({
 	paddingLeft: '24px',
 	paddingRight: '24px',

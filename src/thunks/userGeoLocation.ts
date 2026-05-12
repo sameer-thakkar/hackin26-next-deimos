@@ -1,6 +1,8 @@
+import { getCurrentCountryCode as getZCurrentCountryCode } from 'Zustand/slices/cities/utils';
+
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getCurrencyCodesList, getCurrentCountryCode } from 'Utils/stateUtils';
+import { getCurrencyCodesList } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { setGeoLocationCurrency } from 'Actions/currency';
@@ -14,7 +16,7 @@ export const fetchUserGeoLocation =
 		const url = `${getApiBaseUrl()}/api/v2/geolocate/city`;
 
 		dispatch(requestUserCountry());
-		const currentCountryCode = getCurrentCountryCode(getState());
+		const currentCountryCode = getZCurrentCountryCode(getState()) ?? null;
 
 		try {
 			const response = await fetch(url);

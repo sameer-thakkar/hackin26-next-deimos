@@ -55,6 +55,8 @@ import {
 	formatErrorMessage,
 	validateRequiredCvvForSavedCard,
 } from 'Utils/validationUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
@@ -69,7 +71,6 @@ import {
 	PAYMENT_METHOD,
 	PAYMENT_METHODS_CONTAINER_ID,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -287,8 +288,12 @@ export type TAvailablePaymentMethod = {
 
 const getPaymentOptions = (
 	supportedPaymentMethods: any,
-	isReserveNowPayLaterSelected?: boolean,
+	isReserveNowPayLaterSelected: boolean | undefined,
+	intlAdapter: TIntlAdapter,
 ) => {
+	const paymentMethodLabels = intlAdapter.getMessage(
+		'PAYMENT_METHOD',
+	) as Record<string, string>;
 	// Filter for only Card payment method when Reserve Now Pay Later is selected
 	const filteredPaymentMethods = isReserveNowPayLaterSelected
 		? supportedPaymentMethods?.filter(
@@ -309,8 +314,7 @@ const getPaymentOptions = (
 		}) => ({
 			value: paymentMethod,
 			label:
-				// @ts-ignore-next-line. To be fixed by the code owner
-				strings.PAYMENT_METHOD[paymentMethod] ||
+				paymentMethodLabels[paymentMethod] ||
 				displayName ||
 				capitalizeFirstLetter(
 					String(paymentMethod).split('_').join(' '),
@@ -341,6 +345,7 @@ const MultiPaymentMethodSelection = ({
 	isPayNowPage,
 	showBnplSavedCard,
 }: Props) => {
+	const intlAdapter = useIntlAdapter();
 	const [cardKey, setCardKey] = useState<number>(Date.now());
 	const isCheckoutFlowSDKEnabledForCard = useSelector(
 		hasCheckoutFlowSDKEnabledForCard,
@@ -349,6 +354,7 @@ const MultiPaymentMethodSelection = ({
 	const availablePaymentMethods = getPaymentOptions(
 		supportedPaymentMethods,
 		isReserveNowPayLaterSelected,
+		intlAdapter,
 	);
 	const paymentMethodInfo = getPaymentMethodInfo({
 		supportedPaymentMethods,
@@ -504,7 +510,10 @@ const MultiPaymentMethodSelection = ({
 							// @ts-ignore-next-line. To be fixed by the code owner
 							error={
 								showError &&
-								formatErrorMessage(strings.PLEASE_SELECT)
+								formatErrorMessage(
+									intlAdapter,
+									intlAdapter.t('PLEASE_SELECT'),
+								)
 							}
 							optionSelected={!!selectedValue}
 							hasSmallerDropdownMenu
@@ -517,10 +526,9 @@ const MultiPaymentMethodSelection = ({
 									options={options}
 									onFocus={onFocus}
 									onBlur={onBlur}
-									noOptionsText={
-										strings.MWEB_CHECKOUT_PAGE
-											.UNAVAILABLE_OPTION
-									}
+									noOptionsText={intlAdapter.t(
+										'MWEB_CHECKOUT_PAGE.UNAVAILABLE_OPTION',
+									)}
 									chevronStroke={chevronStroke}
 									unStyled
 								/>
@@ -639,7 +647,11 @@ const MultiPaymentMethodSelection = ({
 			cardBin,
 		});
 
-		const { isValid } = validateRequiredCvvForSavedCard(cvv, cardScheme);
+		const { isValid } = validateRequiredCvvForSavedCard(
+			cvv,
+			cardScheme,
+			intlAdapter,
+		);
 
 		if (isValid) {
 			trackPaymentFieldAdded({
@@ -708,8 +720,8 @@ const MultiPaymentMethodSelection = ({
 		modifiedPaymentMethods?.some(
 			(method: any) => method?.value === PAYMENT_METHOD.CARD,
 		)
-			? strings.CHECKOUT_PAGE.OR_USE_ANOTHER_CARD
-			: strings.CHECKOUT_PAGE.OTHER_PAYMENT_OPTIONS;
+			? intlAdapter.t('CHECKOUT_PAGE.OR_USE_ANOTHER_CARD')
+			: intlAdapter.t('CHECKOUT_PAGE.OTHER_PAYMENT_OPTIONS');
 
 	if (isMobile) {
 		return (
@@ -765,6 +777,7 @@ const MultiPaymentMethodSelection = ({
 						isReserveNowPayLaterSelected,
 						isRetryFlow,
 						isPayNowPage,
+						intl: intlAdapter,
 					})}
 				</Text>
 				<Conditional if={isReserveNowPayLaterSelected}>
@@ -774,7 +787,7 @@ const MultiPaymentMethodSelection = ({
 						className='block number-of-methods'
 						data-qa-marker='rnpl-payment-checkout-payment-card-description'
 					>
-						{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
+						{intlAdapter.t('RESERVE_NOW_PAY_LATER.PAYMENT_TRUST')}
 					</Text>
 				</Conditional>
 			</div>
@@ -792,7 +805,7 @@ const MultiPaymentMethodSelection = ({
 						setCardForPayment={onSelectSavedCard}
 						selectedSavedCardId={selectedSavedCardId}
 						isBnplSavedCard
-						title={strings.PAY_NOW.BNPL_SAVED_CARD_TITLE}
+						title={intlAdapter.t('PAY_NOW.BNPL_SAVED_CARD_TITLE')}
 					/>
 				</Conditional>
 				<DesktopSavedCardSelection
@@ -801,7 +814,7 @@ const MultiPaymentMethodSelection = ({
 					selectedSavedCardId={selectedSavedCardId}
 					userInputCvv={userInputCvv ?? ''}
 					onEnterCvv={onEnterCvv}
-					title={strings.SAVED_CARDS.TITLE}
+					title={intlAdapter.t('SAVED_CARDS.TITLE')}
 				/>
 				<div className={otherPaymentMethodStyles.container}>
 					<Conditional if={showLabelForOtherPaymentMethod}>

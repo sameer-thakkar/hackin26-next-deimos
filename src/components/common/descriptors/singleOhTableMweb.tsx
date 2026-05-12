@@ -8,7 +8,7 @@ import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTab
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { SingleMwebDrawerContainer } from './style';
 
@@ -38,6 +38,7 @@ const SingleOhTableMweb = ({
 	holidays,
 	freeEntryDays,
 }: TSingleOhTableProps) => {
+	const intl = useIntlAdapter();
 	const validHolidays = useMemo(
 		() => getValidDates(holidays ?? []),
 		[holidays],
@@ -53,7 +54,7 @@ const SingleOhTableMweb = ({
 				<div>
 					<LSpan className='block poi-name'>{poiName}</LSpan>
 					<LSpan className='block oh-name'>
-						{strings.OPERATING_HOURS}
+						{intl.t('OPERATING_HOURS')}
 					</LSpan>
 				</div>
 

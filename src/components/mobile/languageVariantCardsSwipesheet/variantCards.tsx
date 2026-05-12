@@ -37,6 +37,7 @@ import {
 	getPricing,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 import {
@@ -50,7 +51,6 @@ import {
 
 import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import { CTA_TYPE, MWEB_DRAWER_TYPES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 export const VariantCard = ({
 	tour,
@@ -66,6 +66,7 @@ export const VariantCard = ({
 	variantId,
 	langSelected,
 }: VariantCardProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const variantCardRef = useRef<HTMLDivElement | null>(null);
 
@@ -90,7 +91,12 @@ export const VariantCard = ({
 		finalPrice,
 	});
 	const savings = listingPrice ? savingsPercentage : 0;
-	const savingsString = getSavingsString(savings, null, strings.OFF_PERCENT);
+	const savingsString = getSavingsString(
+		savings,
+		null,
+		intl.t('OFF_PERCENT'),
+		intl,
+	);
 	const scratchPriceAvailable = originalPrice > finalPrice;
 	const showClosestAvailable =
 		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;
@@ -172,7 +178,7 @@ export const VariantCard = ({
 				tourGroupId: tgid,
 			});
 			notify.show({
-				text: `${strings.VP_DATE_CHANGED} ${
+				text: `${intl.t('VP_DATE_CHANGED')} ${
 					selectedDate &&
 					getHumanReadableDate(
 						closestAvailableStrDate,
@@ -189,7 +195,7 @@ export const VariantCard = ({
 				});
 			}
 		},
-		[tgid, selectedDate, setClosestAvailableDate],
+		[tgid, selectedDate, setClosestAvailableDate, intl, lang],
 	);
 
 	useEffect(() => {
@@ -236,7 +242,7 @@ export const VariantCard = ({
 						className='sold-out-label'
 						data-qa-marker='swipe-sheet-variant-sold-out'
 					>
-						{strings.SOLD_OUT}
+						{intl.t('SOLD_OUT')}
 					</span>
 				</Conditional>
 			</div>
@@ -250,7 +256,7 @@ export const VariantCard = ({
 								className='scratch-price'
 								data-qa-marker='swipe-sheet-variant-scratch-price'
 							>
-								{hasOtherPrices && strings.FROM + ' '}
+								{hasOtherPrices && intl.t('FROM') + ' '}
 								<Conditional if={scratchPriceAvailable}>
 									<Price
 										currencyCode={currencyCode}
@@ -291,10 +297,10 @@ export const VariantCard = ({
 						onClick={onTourSelect}
 						text={capitalizeOnlyFirstLetter(
 							showClosestAvailable
-								? strings.NOT_AVAILABLE
+								? intl.t('NOT_AVAILABLE')
 								: isSelected
-								? strings.SELECTED
-								: strings.CMN_SELECT.toLowerCase(),
+								? intl.t('SELECTED')
+								: intl.t('CMN_SELECT').toLowerCase(),
 						)}
 					/>
 				</VariantBody>
@@ -335,8 +341,8 @@ export const VariantCard = ({
 							size='regular'
 							text={`${
 								closestAvailable?.isFutureDate
-									? strings.NEXT_AVAILABLE
-									: strings.PREV_AVAILABLE
+									? intl.t('NEXT_AVAILABLE')
+									: intl.t('PREV_AVAILABLE')
 							} ${dayjs(
 								closestAvailable?.closestAvailableStrDate,
 							).format('MMMM DD')}`}
@@ -367,8 +373,8 @@ export const VariantCard = ({
 				>
 					{capitalizeOnlyFirstLetter(
 						isReadMoreOpen
-							? strings.SHARED_AIRPORT_TRANSFER.READ_LESS
-							: strings.READ_MORE.toLowerCase(),
+							? intl.t('SHARED_AIRPORT_TRANSFER.READ_LESS')
+							: intl.t('READ_MORE').toLowerCase(),
 					)}
 					<Chevron orientation={isReadMoreOpen ? 'up' : 'down'} />
 				</div>

@@ -1,8 +1,11 @@
 import React, { PureComponent } from 'react';
 import { connect } from 'react-redux';
+/* eslint-disable-next-line import/no-named-as-default -- next/router default export */
 import Router from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import { getCitiesMap as getZCitiesMap } from 'Zustand/slices/cities/utils';
 
 import { DateStrip } from '@headout/eevee';
 
@@ -40,12 +43,13 @@ import {
 import {
 	getBooking,
 	getCalendarInventories,
-	getCitiesMap,
 	getCurrenciesMap,
 	getPricing,
 	getProduct,
 	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	setBookingDate,
@@ -69,7 +73,6 @@ import {
 	getTgidForDate,
 	shouldRedirectForDate,
 } from 'Constants/linkedTgids';
-import { strings } from 'Constants/strings';
 
 const DateListWrapper = styled.div<{
 	isSelectPageExperimentFlow?: any;
@@ -195,6 +198,8 @@ type HorizontalDateListProps = {
 	onSeatMapDateChange?: (date: string) => void;
 	isAltFlow?: boolean;
 	selectPageExperimentFlow?: any;
+	cities?: any;
+	intl: TIntlAdapter;
 };
 
 type HorizontalDateListState = any;
@@ -461,8 +466,7 @@ class HorizontalDateList extends PureComponent<
 	sendComparisonTableDateSelectedEvent = (dateStr: any) => {
 		const {
 			id,
-			// @ts-expect-error TS(2339): Property 'citiesMap' does not exist on type 'Reado... Remove this comment to see the full error message
-			citiesMap,
+			cities,
 			// @ts-expect-error TS(2339): Property 'comparisonTableProductInfo' does not exi... Remove this comment to see the full error message
 			comparisonTableProductInfo: { cityCode },
 			booking,
@@ -471,7 +475,7 @@ class HorizontalDateList extends PureComponent<
 		} = this.props;
 		const { selectedTourId, selectedDate } = booking;
 		const flowType = getAnalyticsFlowType(product);
-		const timeZone = citiesMap?.[cityCode]?.timeZone;
+		const timeZone = cities?.[cityCode]?.timeZone;
 		const availableToursCount =
 			flowType === ANALYTICS_FLOW_TYPE.MULTI_TOUR ||
 			flowType === ANALYTICS_FLOW_TYPE.SINGLE_TOUR
@@ -518,6 +522,7 @@ class HorizontalDateList extends PureComponent<
 			onClickMoreDates,
 			currenciesMap,
 			isSeatMap,
+			intl,
 		} = this.props;
 
 		const { livePricingSupported } = product;
@@ -592,8 +597,9 @@ class HorizontalDateList extends PureComponent<
 					? {
 							shouldShowMoreDatesButton: true,
 							onMoreDatesClick: onClickMoreDates,
-							moreDatesLocalisedLabel:
-								strings.HORIZONTAL_DATE_LIST.MORE_DATES,
+							moreDatesLocalisedLabel: intl.t(
+								'HORIZONTAL_DATE_LIST.MORE_DATES',
+							),
 					  }
 					: { shouldShowMoreDatesButton: false })}
 			/>
@@ -786,7 +792,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		id,
 		pricing: getPricing(state, id),
 		inventoryData,
-		citiesMap: getCitiesMap(state),
+		cities: getZCitiesMap(ownProps?.zState),
 		selectedDate:
 			ownProps.selectedDate ?? getBooking(state, id)?.selectedDate,
 		currenciesMap: getCurrenciesMap(state),
@@ -807,9 +813,22 @@ const mapDispatchToProps = {
 	onFilterChange: setBookingFilterValue,
 };
 
-const DateList = connect(
+const HorizontalDateListWithIntl = (
+	props: Omit<HorizontalDateListProps, 'intl'>,
+) => {
+	const intl = useIntlAdapter();
+	return <HorizontalDateList {...props} intl={intl} />;
+};
+
+const ConnectedDateList = connect(
 	mapStateToProps,
 	mapDispatchToProps,
-)(HorizontalDateList);
+)(HorizontalDateListWithIntl);
+
+const DateList = withZustandStore(ConnectedDateList, {
+	selector: state => ({
+		cities: getZCitiesMap(state),
+	}),
+});
 
 export default withCookies(DateList);

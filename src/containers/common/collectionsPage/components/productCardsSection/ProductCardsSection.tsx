@@ -7,6 +7,8 @@ import { productCardSectionStyles } from 'Containers/common/collectionsPage/comp
 
 import LazyComponent from 'Components/common/lazyComponent';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import { ProductCard } from './components/ProductCard';
 import { useProductCardData } from './hooks/useProductCardData';
 import { useProductCardTracking } from './hooks/useProductCardTracking';
@@ -23,6 +25,7 @@ export const ProductCardsSection = ({
 	onAvailableFiltersChange,
 	isBot,
 }: TProductCardsSectionProps) => {
+	const intl = useIntlAdapter();
 	// Get all product data, selectors, and loading states
 	const { currenciesMap, lang, productObjects, isLoading, error } =
 		useProductCardData({
@@ -42,7 +45,7 @@ export const ProductCardsSection = ({
 		lang,
 	});
 
-	const labels = useMemo(() => getProductCardLabels(), [lang]);
+	const labels = useMemo(() => getProductCardLabels(intl), [intl]);
 
 	const styles = useMemo(() => productCardSectionStyles(), []);
 

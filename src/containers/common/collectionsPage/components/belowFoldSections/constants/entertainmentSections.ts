@@ -14,8 +14,6 @@ import type {
 	TGetEntertainmentSectionsParams,
 } from 'Containers/common/collectionsPage/components/belowFoldSections/types';
 
-import { strings } from 'Constants/strings';
-
 /**
  * Returns below-fold section configurations for Entertainment Collection Page
  * Uses shared components where possible
@@ -27,6 +25,7 @@ export const getEntertainmentSections = ({
 	similarCollectionsHeading,
 	cityCode,
 	isMobile,
+	intl,
 }: TGetEntertainmentSectionsParams): TBelowFoldSectionConfig[] => {
 	const BlogsSection = isMobile ? BlogsSectionMobile : BlogsSectionDesktop;
 	const SimilarCollectionsSection = isMobile
@@ -43,7 +42,7 @@ export const getEntertainmentSections = ({
 		{
 			id: 'blogs',
 			Component: BlogsSection,
-			sectionHeading: strings.BLOG.SECTION_HEADING,
+			sectionHeading: intl.t('BLOG.SECTION_HEADING'),
 			placeholderHeight: isMobile ? '1000px' : '574px',
 			wrapperClassName: entertainmentBlogsSectionWrapperStyles,
 		},
@@ -55,12 +54,12 @@ export const getEntertainmentSections = ({
 		{
 			id: 'thingsToDo',
 			Component: ThingsToDoSection,
-			sectionHeading: strings.THINGS_TO_DO.CITY,
+			sectionHeading: intl.t('THINGS_TO_DO.CITY'),
 		},
 		{
 			id: 'nearbyCities',
 			Component: NearbyCitiesSection,
-			sectionHeading: strings.NEARBY_CITIES_TO_EXPLORE,
+			sectionHeading: intl.t('NEARBY_CITIES_TO_EXPLORE'),
 			condition: !!cityCode,
 			componentProps: {
 				cityCode,

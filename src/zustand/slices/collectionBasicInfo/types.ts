@@ -16,6 +16,7 @@ export type TCollectionBasicInfoSliceActions = {
 export type TCollectionBasicInfoSliceLoaders = {
 	loadCollectionBasicInfo: (params: {
 		collectionId: string;
+		options?: RequestInit;
 	}) => Promise<TCollectionBasicInfo>;
 };
 

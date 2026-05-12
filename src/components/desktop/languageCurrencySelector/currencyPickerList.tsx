@@ -17,11 +17,11 @@ import {
 	getCurrencyCodesListFromMap,
 	getGeolocationCurrency,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { changeCurrency } from 'Actions/currency';
 
 import { TOP_CURRENCIES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -100,6 +100,7 @@ const currencyHeadingStyles = css({
 });
 
 const CurrencyPickerList = (props: any) => {
+	const intl = useIntlAdapter();
 	const {
 		currenciesMap,
 		geolocationCurrency,
@@ -142,7 +143,7 @@ const CurrencyPickerList = (props: any) => {
 			<StyledGridRow>
 				<StyledHeadingContainer>
 					<Text as='h3' className={currencyHeadingStyles}>
-						{strings.POPULAR_CURRENCIES}
+						{intl.t('POPULAR_CURRENCIES')}
 					</Text>
 					<span className='horizontal-line' />
 				</StyledHeadingContainer>
@@ -158,7 +159,7 @@ const CurrencyPickerList = (props: any) => {
 			<StyledGridRow>
 				<StyledHeadingContainer>
 					<Text as='h3' className={currencyHeadingStyles}>
-						{strings.MORE_CURRENCIES}
+						{intl.t('MORE_CURRENCIES')}
 					</Text>
 					<span className='horizontal-line' />
 				</StyledHeadingContainer>

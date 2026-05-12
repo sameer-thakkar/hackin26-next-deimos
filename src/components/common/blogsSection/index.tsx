@@ -24,6 +24,7 @@ import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	BLOG_PAGE_TYPE,
@@ -32,7 +33,6 @@ import {
 	LTD_COLLECTION_ID,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const BlogGuideCard = dynamic(
 	() =>
@@ -61,6 +61,12 @@ const BlogsSection = ({
 	tofuVariant = false,
 	onScrollIntoView,
 }: TBlogsSectionProps): JSX.Element => {
+	const intl = useIntlAdapter();
+	const formatBlog = intl.formatMessage as (
+		key: string,
+		...values: (string | number)[]
+	) => string;
+	const tBlog = intl.t as (key: string) => string;
 	const isDesktop = PlatformUtils.isDesktop();
 
 	const blogsCarouselRef = useRef<CarouselRefActions>(null);
@@ -206,20 +212,14 @@ const BlogsSection = ({
 				blogPosts.blogs.push({
 					...unorderedPosts[index],
 					title: isCity
-						? strings.formatString(
-								strings.BLOG.CITY_BLOG_HEADINGS[
-									type as keyof typeof strings.BLOG.CITY_BLOG_HEADINGS
-								],
+						? formatBlog(
+								`BLOG.CITY_BLOG_HEADINGS.${type}`,
 								// @ts-ignore-next-line. To be fixed by the code owner
 								city,
 						  )
 						: isBroadway
-						? strings.BLOG.BROADWAY_BLOG_HEADINGS[
-								type as keyof typeof strings.BLOG.BROADWAY_BLOG_HEADINGS
-						  ]
-						: strings.BLOG.LTD_BLOG_HEADINGS[
-								type as keyof typeof strings.BLOG.LTD_BLOG_HEADINGS
-						  ],
+						? tBlog(`BLOG.BROADWAY_BLOG_HEADINGS.${type}`)
+						: tBlog(`BLOG.LTD_BLOG_HEADINGS.${type}`),
 				});
 		});
 
@@ -277,20 +277,19 @@ const BlogsSection = ({
 	const getSectionHeading = () => {
 		switch (blogPageType) {
 			case BLOG_PAGE_TYPE.CITY:
-				return strings.formatString(
-					tofuVariant
-						? // @ts-ignore-next-line. To be fixed by the code owner
-						  strings.BLOG.TIPS_TRICKS_AND_MORE
-						: strings.BLOG.CITY_SECTION_HEADING,
-					// @ts-ignore-next-line. To be fixed by the code owner
-					city,
-				);
+				return tofuVariant
+					? intl.t('TIPS_TRICKS_AND_MORE')
+					: intl.formatMessage(
+							'BLOG.CITY_SECTION_HEADING',
+							// @ts-ignore-next-line. To be fixed by the code owner
+							city,
+					  );
 			case BLOG_PAGE_TYPE.BROADWAY:
-				return strings.BLOG.BROADWAY_SECTION_HEADING;
+				return intl.t('BLOG.BROADWAY_SECTION_HEADING');
 			case BLOG_PAGE_TYPE.LTD:
-				return strings.BLOG.LTD_SECTION_HEADING;
+				return intl.t('BLOG.LTD_SECTION_HEADING');
 			default:
-				return strings.BLOG.SECTION_HEADING;
+				return intl.t('BLOG.SECTION_HEADING');
 		}
 	};
 

@@ -43,9 +43,7 @@ export const fetchBlogPosts =
 			...(collectionId && { collectionId }),
 		};
 		const url = addQueryParamsToUrl(
-			`${getApiCDNBaseUrlV2({
-				state: getState(),
-			})}/api/v1/blog/posts`,
+			`${getApiCDNBaseUrlV2()}/api/v1/blog/posts`,
 			params,
 		);
 

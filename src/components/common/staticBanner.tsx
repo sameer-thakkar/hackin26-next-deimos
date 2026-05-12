@@ -8,6 +8,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import Video from 'Components/common/video';
 
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	HOME_PAGE_FALLBACK_BANNER_DWEB,
@@ -16,7 +17,6 @@ import {
 	HOME_PAGE_VIDEO_BANNER_MWEB,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -135,6 +135,7 @@ const percentageSeen = (scrollPosY: any, isMobile: any) => {
 };
 
 const StaticBanner = ({ searchBarProps }: Props) => {
+	const intl = useIntlAdapter();
 	const bannerRef = useRef(null);
 	const isMobile = !PlatformUtils.isDesktop();
 
@@ -169,7 +170,7 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 		<StaticBannerStyled ref={bannerRef}>
 			<BannerTextContainer>
 				<BannerHeading>
-					{strings.HOME_PAGE_BANNER_HEADING}
+					{intl.t('HOME_PAGE_BANNER_HEADING')}
 				</BannerHeading>
 				{isMobile ? (
 					<Searchbox
@@ -207,6 +208,7 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 					}}
 					imageDensity={1.2}
 					priortizeImage={true}
+					deferVideoLoad={true}
 				/>
 			</StyledVideoContainer>
 			<StyledOverlay />

@@ -1,3 +1,4 @@
-import CollectionsSitemapPage from '../../index';
+import CollectionsSitemapPage, { getServerSideProps } from '../../index';
 
+export { getServerSideProps };
 export default CollectionsSitemapPage;

@@ -1,7 +1,36 @@
 /**
  * Generic constants used throughout
  */
-import { strings } from './strings';
+import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
+
+import {
+	ACTIVE_LANGUAGE_CODES,
+	BARCELONA_PASS_URL,
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TOP_LEVEL_ROUTES,
+	POST_CHECKOUT_STAGES,
+	SEO_INDEXABLE_LANGUAGE_CODES,
+	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+	TGID_INDEPENDENT_BOOKING_FLOW_STAGES,
+} from './middlewareConstants';
+import {
+	getDescriptorsMap,
+	getFieldDescriptions,
+	getFieldErrors,
+} from './translatedConstants';
+
+export { getDescriptorsMap, getFieldDescriptions, getFieldErrors };
+
+export {
+	ACTIVE_LANGUAGE_CODES,
+	BARCELONA_PASS_URL,
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TOP_LEVEL_ROUTES,
+	POST_CHECKOUT_STAGES,
+	SEO_INDEXABLE_LANGUAGE_CODES,
+	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+	TGID_INDEPENDENT_BOOKING_FLOW_STAGES,
+};
 
 // @NOTE: IMPORTANT. If you are changing the versions.
 // All of our users current store data is cleared. We need to do this ONLY when
@@ -91,47 +120,9 @@ export const BOOKING_FLOW_TYPE = {
 	POINT_TO_POINT_TRANSPORT: 'POINT_TO_POINT_TRANSPORT',
 };
 
-export const BOOKING_FLOW_STAGE = {
-	CONTENT: 'content',
-	SELECT: 'select',
-	CHECKOUT: 'checkout',
-	COMBO_UPSELL: 'upgrade-your-experience',
-	/* SVG FLOW */
-	SVG_SELECT: 'svg-select',
-	SVG_VARIANT: 'svg-variant',
-	/* SEATMAP FLOW */
-	EXTERNAL_SEATMAP_SELECT: 'seatmap-iframe-select',
-	SEATMAP_SELECT: 'seatmap-select',
-	SEATMAP_VARIANT: 'seatmap-variant',
-	SEATMAP_CHECKOUT: 'seatmap-checkout',
-	/* POST-CHECKOUT */
-	CONFIRMATION: 'confirmation',
-	PAYMENT_VERIFICATION: 'payment-verification',
-	/* SEPARATED-ROUTES */
-	RECOMMENDATIONS: 'recommendations',
-	PAYMENT: 'payment',
-	MANAGE_BOOKING: 'manage-booking',
-};
-
-export const POST_CHECKOUT_STAGES = [
-	BOOKING_FLOW_STAGE.CONFIRMATION,
-	BOOKING_FLOW_STAGE.PAYMENT_VERIFICATION,
-];
-
-export const TGID_INDEPENDENT_BOOKING_FLOW_STAGES = [
-	BOOKING_FLOW_STAGE.RECOMMENDATIONS,
-	BOOKING_FLOW_STAGE.CHECKOUT,
-];
-
 export const BOOKING_FLOW_CHECKOUT_STAGES = [
 	BOOKING_FLOW_STAGE.CHECKOUT,
 	BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT,
-];
-
-export const BOOKING_FLOW_TOP_LEVEL_ROUTES = [
-	'book',
-	BOOKING_FLOW_STAGE.PAYMENT,
-	...POST_CHECKOUT_STAGES,
 ];
 
 export const BOOKING_FLOW_SUBSTAGE = {
@@ -285,6 +276,8 @@ export const TIME = {
 	IN_MINUTES: 60 * 1000,
 	IN_SECONDS: 1000,
 };
+
+export const DEFAULT_TIMEZONE = 'UTC';
 
 export const DEVICE_TYPE = {
 	DESKTOP: 'DESKTOP',
@@ -620,17 +613,23 @@ export const PAYMENT_FIELD_NAME = {
 	CVV: 'cvv',
 };
 
-export const FIELD_ERROR = {
-	NAME: strings.CPUD_ERROR_NAME,
-	EMAIL: strings.CPUD_ERROR_EMAIL,
-	PHONE: strings.CPUD_ERROR_PHONE,
-	WEIGHT: strings.CPUD_ERROR_WEIGHT,
-};
+const STATIC_FIELD_ERRORS = {
+	NAME: 'CPUD_ERROR_NAME',
+	EMAIL: 'CPUD_ERROR_EMAIL',
+	PHONE: 'CPUD_ERROR_PHONE',
+	WEIGHT: 'CPUD_ERROR_WEIGHT',
+} as const;
 
-const FIELD_DESCRIPTION = {
-	EMAIL: strings.CPUD_YOUR_TICKETS_SENT_HERE,
-	PHONE: strings.CPUD_MENTION_COUNTRY,
-};
+export const FIELD_ERROR = new Proxy(
+	{} as { NAME: string; EMAIL: string; PHONE: string; WEIGHT: string },
+	{
+		get(_target, prop: string) {
+			return STATIC_FIELD_ERRORS[
+				prop as keyof typeof STATIC_FIELD_ERRORS
+			];
+		},
+	},
+);
 
 export const FIELD_LEVEL = {
 	PRIMARY_CUSTOMER: 'PRIMARY_CUSTOMER',
@@ -776,37 +775,6 @@ export const ERROR_LOG_TAGS = {
 };
 
 export const TOP_CURRENCIES = ['EUR', 'USD', 'AED', 'SGD', 'INR', 'GBP'];
-
-export const SEO_INDEXABLE_LANGUAGE_CODES = [
-	'en',
-	'fr',
-	'de',
-	'it',
-	'es',
-	'pt',
-	'nl',
-	'pl',
-	'ru',
-];
-
-export const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
-	'ja',
-	'ko',
-	'zh-hans',
-	// 'zh-hant',
-	'ar',
-	'id',
-	'da',
-	'no',
-	'ro',
-	'tr',
-	'sv',
-];
-
-export const ACTIVE_LANGUAGE_CODES = [
-	...SEO_INDEXABLE_LANGUAGE_CODES,
-	...SEO_NON_INDEXABLE_LANGUAGE_CODES,
-];
 
 export const LANGUAGE_SORT_ORDER = [
 	'en',
@@ -1056,33 +1024,11 @@ export const TOP_PERFORMING_CITIES = [
 	'BARCELONA',
 ];
 
-export const HEADOUT_DOMAIN = 'www.headout.com';
+export const TOTAL_CITIES_COUNT = 427;
 
-export const getDescriptorsMap = () => ({
-	FREE_CANCELLATION: {
-		icon: 'cancel',
-		label: strings.PPD_FREE_CANCEL,
-	},
-	HOTEL_PICKUP: { icon: 'taxi', label: strings.PPD_HOTEL_PICKUP },
-	SKIP_THE_LINE: { icon: 'skip', label: strings.PPD_SKIP_LINE },
-	AUDIO_GUIDE: {
-		icon: 'headphones',
-		label: strings.PPD_AUDIO_GUIDE,
-	},
-	GUIDED_TOUR: { icon: 'guide', label: strings.PPD_GUIDED_TOUR },
-	EXTENDED_VALIDITY: {
-		icon: 'validity',
-		label: strings.PPD_VALIDITY,
-	},
-	TRANSFERS: {
-		icon: 'transfer',
-		label: strings.PPD_RETURN_TRANSFERS,
-	},
-	MEALS_INCLUDED: {
-		icon: 'food',
-		label: strings.PPD_MEALS_INCLUDED,
-	},
-});
+export const FOOTER_CITIES_COUNT = 7;
+
+export const HEADOUT_DOMAIN = 'www.headout.com';
 
 export const DESCRIPTORS = {
 	INSTANT_CONFIRMATION: 'INSTANT_CONFIRMATION',
@@ -1559,8 +1505,6 @@ const SORT_MODE = {
 		order: SORT_ORDER_KEY.DESC,
 	},
 };
-
-export const BARCELONA_PASS_URL = 'https://www.barcelonapass.com/';
 
 const PRODUCT_CARD_TYPES = {
 	SEARCH_CARD: 'search_card',
@@ -2951,7 +2895,7 @@ const HOME_CURRENCY_COUNTRY_LIST = ['US', 'GB', 'FR', 'DE', 'IT', 'ES', 'PT'];
 
 export const FALLBACK_GUEST_COUNT = 45;
 
-export const DEFAULT_LANG = 'en';
+export const DEFAULT_LANG = DEFAULT_LANGUAGE;
 
 export const GLOBAL_REVIEWS_KEY = 'global-reviews';
 export const GLOBAL_REVIEWS_FETCH_COUNT = 10;

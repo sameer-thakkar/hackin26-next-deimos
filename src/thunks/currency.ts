@@ -1,9 +1,13 @@
+import {
+	fetchCurrencyList,
+	getCurrencyListUrl,
+} from 'Services/currency/fetchCurrencyList';
+import { fetchLocationCurrency } from 'Services/currency/fetchLocationCurrency';
+
 import { notify } from 'Components/common/notify';
 
 import { isServer } from 'Utils/envUtils';
-import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -27,18 +31,16 @@ export const fetchCurrencies =
 		skipLocationBased?: boolean;
 		spanContext?: any;
 	} = {}) =>
-	(dispatch: any, getState: any) => {
+	(dispatch: any, _getState: any) => {
 		dispatch(requestCurrencies());
+		// eslint-disable-next-line @typescript-eslint/no-require-imports -- server-only Datadog tracer
 		const tracer = isServer() ? require('dd-trace') : null;
 		const activeSpan = tracer?.scope()?.active();
 
 		const fetchCurrencyMap = () => {
-			const url = `${getApiCDNBaseUrlV2({
-				state: getState(),
-			})}/api/v1/currency/list`;
+			const url = getCurrencyListUrl();
 
-			return fetch(url)
-				.then(response => response.json())
+			return fetchCurrencyList()
 				.then(json => {
 					const childSpan =
 						spanContext || activeSpan
@@ -55,7 +57,9 @@ export const fetchCurrencies =
 					}
 				})
 				.catch(err => {
-					dispatch(setAPIServerAPIStatus(url, err.status));
+					dispatch(
+						setAPIServerAPIStatus(err?.url ?? url, err.status),
+					);
 					error(err);
 					dispatch(decrementAPICount());
 					notify.showNetworkError(err);
@@ -63,12 +67,7 @@ export const fetchCurrencies =
 		};
 
 		const fetchUserLocationCurrency = () => {
-			// do we want to support this for non Headout.com white labeled sites?
-			const url = `${getApiCDNBaseUrlV2({
-				state: getState(),
-			})}/api/v1/currency?country=${countryCode}`;
-			return fetch(url)
-				.then(response => response.json())
+			return fetchLocationCurrency({ countryCode: countryCode! })
 				.then(json => {
 					const { hasSupportedCurrency, currency } = json;
 					if (!hasSupportedCurrency) return;

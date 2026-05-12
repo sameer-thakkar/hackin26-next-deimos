@@ -13,8 +13,7 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { TAB_STATES, usePhotoGallery } from 'Hooks/usePhotoGallery';
 import { getFirstName } from 'Utils/stringUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 
@@ -84,6 +83,7 @@ const PhotoGallery = ({
 	onTabClick,
 	onImagePreviewClick,
 }: PhotoGalleryProps) => {
+	const intl = useIntlAdapter();
 	const {
 		activeIndex,
 		jumpToIndex,
@@ -127,7 +127,7 @@ const PhotoGallery = ({
 	return (
 		<SlideUpPopup
 			onClose={onClose}
-			heading={strings.SELECT_PAGE_REVAMP.PHOTO_GALLERY}
+			heading={intl.t('SELECT_PAGE_REVAMP.PHOTO_GALLERY')}
 			backgroundZIndex={backgroundZIndex ?? 1000}
 			headerStyles={{
 				background: colors.GREY[22],
@@ -163,7 +163,7 @@ const PhotoGallery = ({
 							}}
 							className={GalleryTabClassnames}
 						>
-							{strings.SELECT_PAGE_REVAMP.HEADOUT_GALLERY}
+							{intl.t('SELECT_PAGE_REVAMP.HEADOUT_GALLERY')}
 						</p>
 						<p
 							onClick={() => {
@@ -172,7 +172,7 @@ const PhotoGallery = ({
 							}}
 							className={ReviewTabClassnames}
 						>
-							{strings.SELECT_PAGE_REVAMP.GUEST_SNAPSHOTS}
+							{intl.t('SELECT_PAGE_REVAMP.GUEST_SNAPSHOTS')}
 						</p>
 					</div>
 				</TabContainer>

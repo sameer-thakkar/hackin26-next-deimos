@@ -2,7 +2,7 @@ import { css } from '@headout/pixie/css';
 
 import { TicketsLeftIcon } from 'Assets/svg/scarcityBoosters';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const wrapperStyles = css({
 	display: 'flex',
@@ -40,6 +40,7 @@ export const PaxLevelBooster = ({
 	ticketCount: number;
 	sharedInventory: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	return (
 		<div
 			className={`${wrapperStyles} variant-level-booster ${
@@ -47,16 +48,20 @@ export const PaxLevelBooster = ({
 			}`}
 		>
 			<TicketsLeftIcon />
-			{strings.formatString(
-				sharedInventory
-					? strings.SCARCITY_BOOSTERS.TICKETS_LEFT
-							.X_TICKETS_LEFT_GET_YOURS
-					: ticketCount > 1
-					? strings.SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT
-					: strings.SCARCITY_BOOSTERS.TICKETS_LEFT
-							.X_TICKETS_LEFT_SINGULAR,
-				ticketCount,
-			)}
+			{sharedInventory
+				? intl.formatMessage(
+						'SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT_GET_YOURS',
+						ticketCount,
+				  )
+				: ticketCount > 1
+				? intl.formatMessage(
+						'SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT',
+						ticketCount,
+				  )
+				: intl.formatMessage(
+						'SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT_SINGULAR',
+						ticketCount,
+				  )}
 		</div>
 	);
 };

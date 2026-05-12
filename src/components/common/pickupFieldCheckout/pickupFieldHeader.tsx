@@ -3,12 +3,13 @@ import Container from '@headout/aer/src/layout/Container';
 
 import type { TPickupFieldHeaderProps } from 'Components/common/pickupFieldCheckout/types';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const PickupFieldHeader = ({ isMobile = false }: TPickupFieldHeaderProps) => {
+	const intl = useIntlAdapter();
 	return (
 		<>
 			<Container direction='col'>
@@ -22,7 +23,7 @@ const PickupFieldHeader = ({ isMobile = false }: TPickupFieldHeaderProps) => {
 							: TYPE_LABELS.HEADING_LARGE
 					}
 				>
-					{strings.PICKUP_FIELD_CHECKOUT.HEADER_TITLE}
+					{intl.t('PICKUP_FIELD_CHECKOUT.HEADER_TITLE')}
 				</TextBlock>
 			</Container>
 		</>

@@ -10,8 +10,7 @@ import { isSameWeekday } from 'Components/desktop/operatingHoursTable';
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
 import { getHumanReadableTime, getWeekdayLocaleMap } from 'Utils/dateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -51,6 +50,7 @@ const Table = ({
 	lang?: string;
 	timezone?: string;
 }) => {
+	const intl = useIntlAdapter();
 	const localeMap = useMemo(
 		() => getWeekdayLocaleMap({ currentLang: lang }),
 		[lang],
@@ -84,12 +84,12 @@ const Table = ({
 							<td>{localeWeekday}</td>
 							<td>
 								{dayObj.closed
-									? strings.CLOSED
+									? intl.t('CLOSED')
 									: operationalHrTime}
 							</td>
 							<td>
 								<Conditional if={dayObj.lastEntryTime}>
-									{strings.LAST_ENTRY}{' '}
+									{intl.t('LAST_ENTRY')}{' '}
 									{getHumanReadableTime(
 										dayObj.lastEntryTime as string,
 									)}

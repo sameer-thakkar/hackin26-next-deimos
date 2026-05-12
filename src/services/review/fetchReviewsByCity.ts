@@ -14,7 +14,7 @@ export const fetchReviewsByCity = async ({
 	offset = 0,
 	lang,
 }: TParams) => {
-	const apiCDNBaseUrl = getApiCDNBaseUrlV2({});
+	const apiCDNBaseUrl = getApiCDNBaseUrlV2();
 	const urlBase = `${apiCDNBaseUrl}/api/v3/cities/${cityCode}/reviews/`;
 	const url = addQueryParamsToUrl(urlBase, {
 		limit,

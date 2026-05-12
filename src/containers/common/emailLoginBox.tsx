@@ -1,4 +1,5 @@
-import React from 'react';
+import type { ComponentProps, ComponentType } from 'react';
+import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -16,11 +17,12 @@ import { trackEvent } from 'Utils/analytics';
 import { getHost } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { checkEmail } from 'Utils/validationUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { requestEmailLoginLink } from 'Thunks/user';
 
 import { LOGIN_OPTION, QUERY_PARAM } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -70,11 +72,12 @@ type EmailLoginBoxSectionProps = {
 	host?: string;
 	router?: any;
 	autoFocus?: boolean;
+	intl: TIntlAdapter;
 };
 
 type EmailLoginBoxSectionState = any;
 
-class EmailLoginBoxSection extends React.Component<
+class EmailLoginBoxSection extends Component<
 	EmailLoginBoxSectionProps,
 	EmailLoginBoxSectionState
 > {
@@ -114,7 +117,7 @@ class EmailLoginBoxSection extends React.Component<
 			});
 		} else {
 			notify.show({
-				text: strings.EMAIL_LOGIN.INPUT_ERROR,
+				text: this.props.intl.t('EMAIL_LOGIN.INPUT_ERROR'),
 				type: 'error',
 				timeout: 3000,
 			});
@@ -138,21 +141,21 @@ class EmailLoginBoxSection extends React.Component<
 
 	render() {
 		const { isSending, email } = this.state;
-		const { autoFocus } = this.props;
+		const { autoFocus, intl } = this.props;
 		return (
 			<EmailLoginBoxWrapper className='email-login-box-wrapper'>
-				<LH3>{strings.CNF_CONTINUE.TITLE.EMAIL}</LH3>
-				<LP>{strings.EMAIL_LOGIN.FIELD_DESC}</LP>
+				<LH3>{intl.t('CNF_CONTINUE.TITLE.EMAIL')}</LH3>
+				<LP>{intl.t('EMAIL_LOGIN.FIELD_DESC')}</LP>
 				<InputFieldValidated
 					className='email-login-input-field'
-					placeholder={strings.EMAIL_LOGIN.PLACEHOLDER}
+					placeholder={intl.t('EMAIL_LOGIN.PLACEHOLDER')}
 					autoComplete='on'
 					// @ts-expect-error TS(2769): No overload matches this call.
 					name='email-login'
 					value={email}
 					onChange={value => this.setEmail(value)}
 					autoFocus={autoFocus ?? true}
-					errorText={strings.EMAIL_LOGIN.INVALID}
+					errorText={intl.t('EMAIL_LOGIN.INVALID')}
 					forceValidate={false}
 					validationFunc={checkEmail}
 					type='email'
@@ -164,8 +167,8 @@ class EmailLoginBoxSection extends React.Component<
 				<Button
 					as={'button'}
 					state={isSending ? 'disabled' : 'default'}
-					aria-label={strings.EMAIL_LOGIN.SEND_LINK}
-					primaryText={strings.EMAIL_LOGIN.SEND_LINK}
+					aria-label={intl.t('EMAIL_LOGIN.SEND_LINK')}
+					primaryText={intl.t('EMAIL_LOGIN.SEND_LINK')}
 					onClick={this.onClickingSend}
 					data-qa-marker='email-login-send-button'
 					data-qa-id='email-login-send-button'
@@ -188,9 +191,14 @@ const ConnectedEmailLoginBox = connect(
 	mapDispatchToProps,
 )(EmailLoginBoxSection);
 
-const EmailLoginBox = withRouter(
-	ConnectedEmailLoginBox,
-) as React.ComponentType<{
+function EmailLoginBoxWithIntl(
+	props: Omit<ComponentProps<typeof ConnectedEmailLoginBox>, 'intl'>,
+) {
+	const intl = useIntlAdapter();
+	return <ConnectedEmailLoginBox {...props} intl={intl} />;
+}
+
+const EmailLoginBox = withRouter(EmailLoginBoxWithIntl) as ComponentType<{
 	onSend?: (email: string) => void;
 	autoFocus?: boolean;
 }>;

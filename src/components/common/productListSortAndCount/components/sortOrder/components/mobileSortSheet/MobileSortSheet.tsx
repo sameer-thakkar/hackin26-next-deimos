@@ -10,8 +10,7 @@ import Multiply from '@headout/onix/web/ui/symbols/stroke/Multiply';
 import { SortTrigger } from 'Components/common/productListSortAndCount/components/sortOrder/components/sortTrigger';
 
 import PlatformUtils from 'Utils/platformUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { DRAG_DOWN_THRESHOLD, SHEET_VARIANT } from './constants';
 import { mobileSortSheetStyles } from './styles';
@@ -26,6 +25,7 @@ export const MobileSortSheet: FC<TMobileSortSheetProps> = ({
 	title = '',
 	triggerLabel = '',
 }) => {
+	const intl = useIntlAdapter();
 	const userAgent =
 		typeof window !== 'undefined' ? window.navigator.userAgent : '';
 	const isSafari = PlatformUtils.isSafari(userAgent);
@@ -56,7 +56,7 @@ export const MobileSortSheet: FC<TMobileSortSheetProps> = ({
 				<SortTrigger
 					isMobile={true}
 					triggerLabel={triggerLabel}
-					selectedText={strings[selectedMode.label]}
+					selectedText={intl.t(selectedMode.label)}
 					chevronSvg={open ? ChevronTop : ChevronDown}
 				/>
 			</Swipesheet.Trigger>
@@ -129,7 +129,7 @@ export const MobileSortSheet: FC<TMobileSortSheetProps> = ({
 											textStyle='ui.label.regular'
 											color='semantic.text.grey.2'
 										>
-											{strings[mode.label]}
+											{intl.t(mode.label)}
 										</Text>
 										<Radio
 											id={`mobile-sort-${mode.value}`}

@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import type { RootStateOrAny } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -7,6 +7,7 @@ import fetch from 'Utils/fetchWrapper';
 import { pollPaymentStatusService } from 'Utils/paymentServices';
 import { handleBookingErrorState } from 'Utils/paymentUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { madeBooking } from 'Actions/booking';
 
@@ -17,7 +18,6 @@ import {
 	LOG_LEVELS,
 	PAYMENT_METHOD,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 type UsePayPalFunctionsProps = {
 	paypalSDKOnClick: (...arg: any) => Promise<any> | undefined;
@@ -29,11 +29,6 @@ type UsePayPalFunctionsProps = {
 	resetBookingResponseOnError?: boolean;
 };
 
-const failureMessage = {
-	message: strings.FAILED_PAYMENT_RETRY,
-	code: 8000,
-};
-
 export const usePayPalFunctions = ({
 	paypalSDKOnClick,
 	validateRequest,
@@ -43,6 +38,14 @@ export const usePayPalFunctions = ({
 	shouldRedirectToRetryPage = true,
 	resetBookingResponseOnError = true,
 }: UsePayPalFunctionsProps) => {
+	const intl = useIntlAdapter();
+	const failureMessage = useMemo(
+		() => ({
+			message: intl.t('FAILED_PAYMENT_RETRY'),
+			code: 8000,
+		}),
+		[intl],
+	);
 	const dispatch = useDispatch();
 	const shouldInvokeErrorFlow = useRef<boolean>(true);
 	const pollingCountRef = useRef<number>(0);
@@ -124,7 +127,7 @@ export const usePayPalFunctions = ({
 					? PAYMENT_METHOD.PAYPAL_PAY_LATER
 					: PAYMENT_METHOD.PAYPAL,
 		});
-	}, [getBookingRequest, onFail, onSuccess, buttonType]);
+	}, [getBookingRequest, onFail, onSuccess, buttonType, failureMessage]);
 
 	const handleVerificationFlow = useCallback(async () => {
 		const bookingRequest = getBookingRequest();
@@ -189,8 +192,14 @@ export const usePayPalFunctions = ({
 		[validateRequest],
 	);
 
-	const onCancel = useCallback(() => onFail(failureMessage), [onFail]);
-	const onError = useCallback(() => onFail(failureMessage), [onFail]);
+	const onCancel = useCallback(
+		() => onFail(failureMessage),
+		[onFail, failureMessage],
+	);
+	const onError = useCallback(
+		() => onFail(failureMessage),
+		[onFail, failureMessage],
+	);
 
 	return {
 		onFail,

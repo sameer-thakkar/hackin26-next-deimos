@@ -1,3 +1,5 @@
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
+
 import { css } from '@headout/pixie/css';
 
 import { SavedCardsContainer } from 'Components/common/profileSection/savedCardSection/savedCardsContainer';
@@ -17,5 +19,7 @@ const SavedCardsOnProfile = () => {
 		</div>
 	);
 };
+
+export const getServerSideProps = createLegalPolicyGetServerSideProps();
 
 export default SavedCardsOnProfile;

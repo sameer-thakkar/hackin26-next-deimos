@@ -22,8 +22,7 @@ import {
 import { formatPrice } from 'Utils/currencyUtils';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { isCouponTypeBOGO } from 'Utils/promoUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import ExtraChargesList from './extraChargesList';
 import {
@@ -36,6 +35,7 @@ import {
 } from './styles';
 
 const BookingPriceBreakup = (props: any) => {
+	const intl = useIntlAdapter();
 	const {
 		breakup,
 		isStickyVariant,
@@ -50,11 +50,11 @@ const BookingPriceBreakup = (props: any) => {
 	const currency = getCurrency(breakup);
 	const inventoryDiscountAsString = formatPrice(inventoryDiscount, currency);
 	const promoCodeLabel = isCouponTypeBOGO(booking)
-		? strings.B1G1
-		: strings.CMN_PROMO_CODE;
+		? intl.t('B1G1')
+		: intl.t('CMN_PROMO_CODE');
 	const discountLabel = isNonHeadoutWhitelabel({ host })
-		? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
-		: strings.CMN_HEADOUT_DISCOUNT;
+		? intl.t('CP_BREAKUP_SECTION_TYPES.DISCOUNT')
+		: intl.t('CMN_HEADOUT_DISCOUNT');
 
 	const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
 	const walletCreditsAsString = formatPrice(walletCreditsUsed, currency);
@@ -88,7 +88,7 @@ const BookingPriceBreakup = (props: any) => {
 				<Separator noMargin dashed />
 			</Conditional>
 			{isCombo ? (
-				<BookingFeeSection />
+				<BookingFeeSection id={booking?.id ?? booking?.productId} />
 			) : (
 				<ExtraChargesList
 					isSelectScreenExperiment={booking?.isExperimentalFlow}
@@ -111,7 +111,7 @@ const BookingPriceBreakup = (props: any) => {
 			<Conditional if={walletCreditsUsed}>
 				<BreakupRow>
 					<BreakupLabel className='block item-name tea-green'>
-						{strings.CMN_HEADOUT_WALLET}
+						{intl.t('CMN_HEADOUT_WALLET')}
 					</BreakupLabel>
 					<BreakupValue className='block lighter value tea-green'>
 						- {walletCreditsAsString}
@@ -138,12 +138,12 @@ const BookingPriceBreakup = (props: any) => {
 
 			<TotalPayableWrapper>
 				<div className='payable-title'>
-					{strings.CP_TOTAL_PAYABLE}
+					{intl.t('CP_TOTAL_PAYABLE')}
 					<Conditional if={isStickyVariant && priceSavedAmount > 0}>
 						<SavedBooster>
 							<SavedMoneySvg className='saved-money' />
 							<LSpan className='block'>
-								{strings.YOU_SAVED} {priceSavedAsString}
+								{intl.t('YOU_SAVED')} {priceSavedAsString}
 							</LSpan>
 						</SavedBooster>
 					</Conditional>

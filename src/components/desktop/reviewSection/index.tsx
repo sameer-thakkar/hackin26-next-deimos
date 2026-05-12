@@ -7,6 +7,7 @@ import { EReviewSortType } from '@headout/espeon/types';
 
 import Conditional from 'Components/common/conditional';
 import RatingBar from 'Components/common/ratingBar';
+import { getReviewsSectionLabels } from 'Components/common/reviewSection/intlAdapter';
 import type { TProps as TTravelerMediaProps } from 'Components/common/travelerMediaTiles/interface';
 import type {
 	TDisplayConfig,
@@ -15,18 +16,15 @@ import type {
 
 import { getRatingFilterLabel, getSortTypeLabel } from 'Utils/reviewUtils';
 import { getTravelerMedia } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
 import { DEFAULT_LANG } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import EspeonContent from './components/EspeonContent';
 import { useEspeonReviews } from './components/EspeonContent/useEspeonReviews';
-import {
-	createReviewsMediaFetcher,
-	getLabels,
-} from './components/EspeonContent/utils';
+import { createReviewsMediaFetcher } from './components/EspeonContent/utils';
 import type { TReviewSectionProps } from './types';
 
 const ReviewSection = ({
@@ -43,6 +41,7 @@ const ReviewSection = ({
 	showInitialReviewProps = true,
 	isPopupOpen,
 }: TReviewSectionProps) => {
+	const intl = useIntlAdapter();
 	const { id } = product;
 	const emptyReduxState = useMemo(() => ({}), []);
 	const [pageReviewFilter, setPageReviewFilter] =
@@ -138,12 +137,22 @@ const ReviewSection = ({
 	});
 
 	const reviewsMediaFetcher = useMemo(
-		() => createReviewsMediaFetcher({ language: lang }),
-		[lang],
+		() => createReviewsMediaFetcher({ language: lang, intl }),
+		[lang, intl],
 	);
 
-	// Create labels for AllReviewsModal
-	const labels = useMemo(() => getLabels(strings), []);
+	const labels = useMemo(() => getReviewsSectionLabels(intl), [intl]);
+
+	const localizedGetRatingFilterLabel = useMemo(
+		() =>
+			(index: number, isLocalized = false) =>
+				getRatingFilterLabel(index, isLocalized, intl),
+		[intl],
+	);
+	const localizedGetSortTypeLabel = useMemo(
+		() => (index: number) => getSortTypeLabel(index, intl),
+		[intl],
+	);
 
 	// Wrap onShowAllClick to track when modal is opened via "show more reviews" CTA
 	const handleShowAllClick = useCallback(() => {
@@ -211,7 +220,7 @@ const ReviewSection = ({
 					}
 					open={modalOpen}
 					onOpenChange={handleModalOpenChange}
-					title={strings.REVIEWS.plural}
+					title={intl.t('REVIEWS.plural')}
 					tgid={String(id)}
 					lang={lang ?? DEFAULT_LANG}
 					isMobile={false}
@@ -221,8 +230,8 @@ const ReviewSection = ({
 					reviewsMediaFetcher={reviewsMediaFetcher}
 					strings={labels}
 					trackingContext={modalTrackingContext}
-					getRatingFilterLabel={getRatingFilterLabel}
-					getSortTypeLabel={getSortTypeLabel}
+					getRatingFilterLabel={localizedGetRatingFilterLabel}
+					getSortTypeLabel={localizedGetSortTypeLabel}
 					exposeSorting={exposeSorting}
 					exposeFiltering={exposeFiltering}
 					showLoadMore={exposeLoadMore}

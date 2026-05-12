@@ -72,6 +72,7 @@ import {
 	getSanitizedPaxQuery,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { setTourUserDetails } from 'Actions/booking';
@@ -107,7 +108,6 @@ import {
 	TIME,
 	TOUR_PROPERTIES,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { findMatchingToursBasedOnSelection } from './sharedAirportTransfer/filteringUtils';
 import type { TTourIdPropertiesMap } from './sharedAirportTransfer/types';
@@ -481,7 +481,11 @@ export const hideMobileStickyFooter = ({ currentPage, location }: any) =>
 	doesCurrentRouteIncludeString(CREATORS_CAMPAIGN_ROUTE, location);
 
 const getTitle = ({ store, params }: any) => {
-	getProductPageTitle(getProduct(store.getState(), params.id));
+	getProductPageTitle(
+		getProduct(store.getState(), params.id),
+		undefined,
+		params.lang,
+	);
 };
 
 const getCanonicalUrl = ({ store, params }: any) => {
@@ -492,7 +496,11 @@ const getCanonicalUrl = ({ store, params }: any) => {
 };
 
 const getMetaDescription = ({ store, params }: any) => {
-	getProductMetaDescription(getProduct(store.getState(), params.id));
+	getProductMetaDescription(
+		getProduct(store.getState(), params.id),
+		undefined,
+		params.lang,
+	);
 };
 
 const getMinPriceOfTour = (tourId: any, pricing: any, selectedDate: any) => {
@@ -628,7 +636,12 @@ const getVariantList = (pricing: any, selectedDate: any) => {
  * @param lang
  * @returns formatted startTime, endTime, duration
  */
-export const getSchedule = (tour: any, inventory: any, lang?: string) => {
+export const getSchedule = (
+	tour: any,
+	inventory: any,
+	intl: TIntlAdapter,
+	lang?: string,
+) => {
 	if (inventory && tour) {
 		const { startTime, endTime } = inventory;
 		const duration =
@@ -642,7 +655,7 @@ export const getSchedule = (tour: any, inventory: any, lang?: string) => {
 		return {
 			startTime: getHumanReadableTime(startTime, lang),
 			endTime: getHumanReadableTime(endTime, lang),
-			duration: formatDurationToHoursMinutes(duration),
+			duration: formatDurationToHoursMinutes(duration, intl),
 		};
 	}
 
@@ -1527,10 +1540,10 @@ export const getSelectedInventoryDiscount = ({
 	return discount > 0 ? discount : null;
 };
 
-const handleCachedDateExpiry = (id: any, date: any) => {
+const handleCachedDateExpiry = (id: any, date: any, intl: TIntlAdapter) => {
 	removeFromCache(id, LSCACHE_PARAM.DATE);
 	notify.show({
-		text: strings.EARLIER_DATE_UNAVAILABLE,
+		text: intl.t('EARLIER_DATE_UNAVAILABLE'),
 		type: 'error',
 		timeout: 4000,
 	});
@@ -1548,6 +1561,7 @@ const getSortedTourSlotsProps = ({
 	showScheduleInfo,
 	highlightedTourId,
 	availableSeatsMap,
+	intl,
 }: any) => {
 	const { availabilities, tours } = pricing;
 	const toursWithSlotsProps = tours.map((tour: any) => {
@@ -1572,6 +1586,7 @@ const getSortedTourSlotsProps = ({
 			scheduleInfo = getScheduleInfo(
 				{ selectedDate, selectedTime, selectedTourId },
 				pricing,
+				intl,
 			);
 		}
 
@@ -1755,7 +1770,10 @@ export const loadRecaptchaSdk = () => {
 	}
 };
 
-export const getEntradasTicketDescription = (booking: any) => {
+export const getEntradasTicketDescription = (
+	booking: any,
+	intl: TIntlAdapter,
+) => {
 	const { seatMapInfo } = booking;
 	const seatsList: Array<string[]> = [];
 	const groupedSeatSelections = groupBy(seatMapInfo, 'seatSection');
@@ -1778,12 +1796,12 @@ export const getEntradasTicketDescription = (booking: any) => {
 
 	if (Object.keys(rowMap)?.length) {
 		Object.keys(rowMap).forEach((item: any) => {
-			seatsList.push([`${strings.ROW} ${item}: `, `${rowMap[item]}`]);
+			seatsList.push([`${intl.t('ROW')} ${item}: `, `${rowMap[item]}`]);
 		});
 	}
 	if (sectionList.length) {
 		if (Object.keys(rowMap)?.length) {
-			seatsList.push([`${strings.SECTION}: `, sectionList.join(', ')]);
+			seatsList.push([`${intl.t('SECTION')}: `, sectionList.join(', ')]);
 		} else return sectionList.join(', ');
 	}
 
@@ -1882,19 +1900,23 @@ export const getPricePayableBreakup: any = (breakup: any, pricing: any) =>
 		};
 	});
 
-export const getTourSlotDetails = (selectionState: any, delimeter?: string) => {
+export const getTourSlotDetails = (
+	selectionState: any,
+	intl: TIntlAdapter,
+	delimeter?: string,
+) => {
 	let editSectionText = '';
 	if (selectionState) {
 		const { selectedTourDate, selectedTourTime } = selectionState;
 		const dayjsDate = dayjs(selectedTourDate);
-		const day = getDayName(dayjsDate);
+		const day = getDayName(dayjsDate, intl);
 		const formattedDate = dayjsDate.format('D MMMM, YYYY');
 
 		if (selectedTourTime === FLEXIBLE_START_TIME) {
 			editSectionText = `${day}, ${formattedDate}`;
 		} else {
 			editSectionText = `${day}, ${formattedDate} ${
-				delimeter || strings.AT
+				delimeter || intl.t('AT')
 			} ${formatTime(selectedTourTime)}`;
 		}
 	}
@@ -2891,13 +2913,14 @@ const getSeatNamesString = (
 		row: string;
 		seatNumbers: string[];
 	}[],
+	intl: TIntlAdapter,
 ) => {
 	return seatsObject
 		?.map(
 			({ row, seatNumbers }) =>
-				`${strings.ROW}: ${row} | ${
-					strings.CARD_BOOKING_TITLE.SEATS
-				}: ${seatNumbers.join(', ')}`,
+				`${intl.t('ROW')}: ${row} | ${intl.getMessage<string>(
+					'CARD_BOOKING_TITLE.SEATS',
+				)}: ${seatNumbers.join(', ')}`,
 		)
 		.join('; ');
 };
@@ -2905,18 +2928,20 @@ const getSeatNamesString = (
 export const getFilterSectionTitle = ({
 	product,
 	priorityFilterType,
+	intl,
 }: {
 	product: any;
 	priorityFilterType: string;
+	intl: TIntlAdapter;
 }) => {
 	if (isFilterPropertiesFlow(product) && priorityFilterType) {
 		const prioFilterDisplayName =
 			getPropertyTypeLocalisation({
 				product,
 				propertyTypeLabel: priorityFilterType,
-			}) ?? strings.CHOOSE_OPTION;
+			}) ?? intl.t('CHOOSE_OPTION');
 		return prioFilterDisplayName;
 	}
 
-	return strings.SELECT_PREFERRED_LANGUAGE; // Guided Tour
+	return intl.t('SELECT_PREFERRED_LANGUAGE');
 };

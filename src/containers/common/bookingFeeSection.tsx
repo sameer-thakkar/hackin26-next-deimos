@@ -16,9 +16,13 @@ import { getBookingPriceBreakupList } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/currencyUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
-import { getBreakup, getPricing, getProduct } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import {
+	getBookingTgids,
+	getBreakup,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -105,6 +109,7 @@ const SeparatorLine = styled.div`
 `;
 
 const BookingFeeSection = ({ breakup, currency, pricing }: any) => {
+	const intl = useIntlAdapter();
 	const [isBreakupActive, toggleBreakup] = React.useState(false);
 
 	const breakupList = getBookingPriceBreakupList(breakup);
@@ -135,7 +140,7 @@ const BookingFeeSection = ({ breakup, currency, pricing }: any) => {
 				<BreakupRow onClick={() => toggleBreakup(!isBreakupActive)}>
 					{/* @ts-expect-error TS(2769): No overload matches this call. */}
 					<TotalFeeBreakup isActive={isBreakupActive}>
-						{strings.FEE_TYPES.FEE}
+						{intl.t('FEE_TYPES.FEE')}
 						<ChevronDownSvg />
 					</TotalFeeBreakup>
 					<BreakupValue>
@@ -178,7 +183,7 @@ const BookingFeeSection = ({ breakup, currency, pricing }: any) => {
 					</DetailedBreakupWrapper>
 					<Disclaimer>
 						<HelpIcon className='helpIcon' />
-						{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
+						{intl.t('EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT')}
 					</Disclaimer>
 				</AnimateHeight>
 			</BreakupContainer>
@@ -191,7 +196,8 @@ const BookingFeeSection = ({ breakup, currency, pricing }: any) => {
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id } = ownProps.router.query;
+	const { id: routeId } = ownProps.router.query;
+	const id = routeId || ownProps.id || getBookingTgids(state)?.[0];
 	const product = getProduct(state, id);
 	const breakup = getBreakup(state);
 	const pricing = getPricing(state, id);

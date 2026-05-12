@@ -22,12 +22,12 @@ import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { getBookingTgids, getProduct } from 'Utils/stateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	BOOKING_FLOW_TYPE,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -279,6 +279,7 @@ interface IMultipleTGIDItinerary {
 }
 
 const MultipleTGIDItinerary = ({ baseTgid }: IMultipleTGIDItinerary) => {
+	const intl = useIntlAdapter();
 	const { products, bookingTgids } = useSelector(state => {
 		const bookingTgids = [
 			baseTgid,
@@ -297,9 +298,9 @@ const MultipleTGIDItinerary = ({ baseTgid }: IMultipleTGIDItinerary) => {
 	>;
 
 	const titleString = isAddOnFlow
-		? strings.RECOMMENDATIONS_PAGE.ORDER_SUMMARY
-		: strings.formatString(
-				strings.CATEGORY_PAGE.NUMBERS_OF_EXPERIENCES,
+		? intl.t('RECOMMENDATIONS_PAGE.ORDER_SUMMARY')
+		: intl.formatMessage(
+				'CATEGORY_PAGE.NUMBERS_OF_EXPERIENCES',
 				bookingTgids.length,
 		  );
 
@@ -335,10 +336,7 @@ const MultipleTGIDItinerary = ({ baseTgid }: IMultipleTGIDItinerary) => {
 			</div>
 			<Conditional if={bookingTgids?.length > 3}>
 				<div className='extra-count'>
-					{strings.formatString(
-						strings.PLUS_MORE,
-						bookingTgids.length - 3,
-					)}
+					{intl.formatMessage('PLUS_MORE', bookingTgids.length - 3)}
 				</div>
 			</Conditional>
 		</MultipleTGIDItinerarySection>
@@ -410,6 +408,7 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 	});
 
 	const { pricePayableToday } = useRnpl();
+	const intl = useIntlAdapter();
 
 	return (
 		<ClickableArea
@@ -456,8 +455,8 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 						<Box>
 							<PayableAs>
 								{showPriceLabel
-									? strings.VOUCHER.PRICE
-									: strings.CP_TOTAL_PAYABLE}
+									? intl.t('VOUCHER.PRICE')
+									: intl.t('CP_TOTAL_PAYABLE')}
 							</PayableAs>
 							<CurrencyChangeInfo
 								id={id}
@@ -505,7 +504,7 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 							data-qa-marker='rnpl-checkout-payable-today'
 							className={rnplTextColor}
 						>
-							{strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY}
+							{intl.t('RESERVE_NOW_PAY_LATER.PAYABLE_TODAY')}
 						</PayableAs>
 						<PricePayableContainer>
 							<PayableAs className={rnplTextColor}>
@@ -537,8 +536,8 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 			<Conditional if={isChildExperience && !isAddOnFlow}>
 				<DiscountBlockWithShimmer
 					priceSavedAsString={discountAmountAsString as string}
-					contentOverride={strings.formatString(
-						strings.CROSS_SELL_DISCOUNT.SUFFIX,
+					contentOverride={intl.formatMessage(
+						'CROSS_SELL_DISCOUNT.SUFFIX',
 						10,
 					)}
 					isLight={true}

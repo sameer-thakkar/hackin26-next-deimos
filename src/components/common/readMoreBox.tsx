@@ -10,9 +10,9 @@ import { ChevronDownSvg, ChevronUpSvg } from 'Assets/svg/productPage';
 import { trackEvent } from 'Utils/analytics';
 import { onEnterKeyPress } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { READ_MORE_BOX_MAX_HEIGHT } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -54,6 +54,7 @@ const ReadMoreBox = ({
 	isInclusions,
 	readMoreHeight,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const [isExpanded, setIsExpanded] = React.useState(false);
 	const isDesktop = PlatformUtils.isDesktop();
 	const readMoreContainerClass = classNames({
@@ -116,10 +117,12 @@ const ReadMoreBox = ({
 						>
 							<span className={'more-inclusions-text'}>
 								{isExpanded
-									? strings.COLLECTIONS_PAGE.COMPARISON_TABLE
-											.LESS_INCLUSIONS
-									: strings.COLLECTIONS_PAGE.COMPARISON_TABLE
-											.MORE_INCLUSIONS}
+									? intl.t(
+											'COLLECTIONS_PAGE.COMPARISON_TABLE.LESS_INCLUSIONS',
+									  )
+									: intl.t(
+											'COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_INCLUSIONS',
+									  )}
 							</span>
 							{isExpanded ? (
 								<ChevronUpSvg
@@ -137,7 +140,7 @@ const ReadMoreBox = ({
 						<span className={'expanded-read-more-text-content'}>
 							<LinkCTA
 								as='button'
-								text={strings.PPRM_READ_MORE}
+								text={intl.t('PPRM_READ_MORE')}
 								underline={false}
 								size='regular'
 								onClick={handleClick}

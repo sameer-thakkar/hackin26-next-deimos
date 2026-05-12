@@ -1,7 +1,8 @@
+import { fetchDomainConfig } from 'Services/domain/fetchDomainConfig';
+import { fetchGuestCountData } from 'Services/domain/fetchGuestCount';
+
 import { notify } from 'Components/common/notify';
 
-import { isDevelopmentEnvironment, isOnDemandEnv } from 'Utils/envUtils';
-import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
@@ -9,35 +10,11 @@ import { setDomainConfig } from 'Actions/domainConfig';
 import { receivedGuestCount, requestGuestCount } from 'Actions/guestCount';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import { CUSTOM_HEADER } from 'Constants/constants';
-
 export const getDomainConfig =
-	(domain: any) => (dispatch: any, getState: any) => {
-		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/domain/`;
-		const customHeaders = new Headers();
-		let finalDomain = null;
-		switch (true) {
-			case isDevelopmentEnvironment():
-				finalDomain = process.env.NEXT_PUBLIC_BASE_URL;
-				break;
-			case isOnDemandEnv():
-				// weirdly formatted to avoid ODE replacements.
-				finalDomain = `https://WWW.test-headout.com`;
-				finalDomain = finalDomain.toLowerCase();
-				break;
-			default:
-				finalDomain = domain;
-		}
+	(domain: any) => (dispatch: any, _getState: any) => {
+		const url = `${getApiCDNBaseUrlV2()}/api/domain/`;
 
-		customHeaders.append(CUSTOM_HEADER.ORIGIN, finalDomain);
-		const requestOptions = {
-			headers: customHeaders,
-		};
-
-		return fetch(url, requestOptions)
-			.then(response => response.json())
+		return fetchDomainConfig({ domain })
 			.then(json => {
 				dispatch(setDomainConfig(json));
 				return json;
@@ -49,13 +26,10 @@ export const getDomainConfig =
 			});
 	};
 
-export const fetchGuestCount = () => (dispatch: any, getState: any) => {
+export const fetchGuestCount = () => (dispatch: any, _getState: any) => {
 	dispatch(requestGuestCount());
-	const url = `${getApiCDNBaseUrlV2({
-		state: getState(),
-	})}/api/v1/guest-count/`;
-	return fetch(url)
-		.then(response => response.json())
+
+	return fetchGuestCountData()
 		.then(data => {
 			dispatch(receivedGuestCount(data));
 		})

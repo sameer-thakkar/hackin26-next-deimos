@@ -12,7 +12,6 @@ import {
 	initialStateHomePage,
 	recentlyViewedEntities,
 } from 'Constants/mocks/homePage';
-import { strings } from 'Constants/strings';
 
 import RecentlyViewedListWrapper from './recentlyViewedListWrapper';
 
@@ -52,7 +51,7 @@ describe('Desktop >> RecentlyViewedListWrapper', () => {
 				lang='en'
 				className='class-name'
 				onScrollIntoView={jest.fn}
-				title={strings.CONTINUE_BOOKING}
+				title='Continue booking'
 			/>,
 			{
 				initialState,
@@ -88,7 +87,7 @@ describe('Desktop >> RecentlyViewedListWrapper', () => {
 				lang='en'
 				className='class-name'
 				onScrollIntoView={jest.fn}
-				title={strings.CONTINUE_BOOKING}
+				title='Continue booking'
 			/>,
 			{
 				initialState,
@@ -119,7 +118,7 @@ describe('Desktop >> RecentlyViewedListWrapper', () => {
 			<RecentlyViewedListWrapper
 				className='class-name'
 				onScrollIntoView={jest.fn}
-				title={strings.CONTINUE_BOOKING}
+				title='Continue booking'
 			/>,
 			{
 				initialState,

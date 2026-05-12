@@ -30,6 +30,7 @@ import { getProductFeatureFlags } from 'Utils/stateUtils';
 
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	BOOKING_FLOW_STAGE,
@@ -66,6 +67,7 @@ export const useBookingCardCheckoutContext = (props: {
 	const { priorityFilterType } = usePriorityFilter({
 		id,
 	});
+	const intl = useIntlAdapter();
 
 	const onFetchBreakup = dispatch(fetchBreakup);
 	const onFetchSeatmapBreakup = dispatch(fetchSeatmapBreakup);
@@ -90,7 +92,7 @@ export const useBookingCardCheckoutContext = (props: {
 
 	const getTicketDescription = (isCheckoutRevampExperiment = false) => {
 		if (isExternalSeatmapProduct(product)) {
-			return getEntradasTicketDescription(booking);
+			return getEntradasTicketDescription(booking, intl);
 		}
 
 		if (flowType === BOOKING_FLOW_TYPE.SEATMAP) {

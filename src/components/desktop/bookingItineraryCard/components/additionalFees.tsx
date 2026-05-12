@@ -13,8 +13,7 @@ import {
 	getFeeLabel,
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/currencyUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -90,6 +89,7 @@ export const AdditionalFees = ({
 		closeTooltip: () => void;
 	} | null>;
 }) => {
+	const intl = useIntlAdapter();
 	const currency = getCurrency(breakup);
 	const extraChargesList = getExtraChargesList(breakup, tourId);
 	const isDesktop = !isMobile;
@@ -121,7 +121,9 @@ export const AdditionalFees = ({
 							}
 						>
 							<Message $showTooltipOnClick={showTooltipOnClick}>
-								{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
+								{intl.t(
+									'EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT',
+								)}
 							</Message>
 						</div>
 					}
@@ -131,12 +133,12 @@ export const AdditionalFees = ({
 					renderDesktopToolTipOnMobile={showTooltipOnClick}
 				>
 					<FeeText $isDesktop={isDesktop}>
-						{getFeeLabel(name)}
+						{getFeeLabel(intl, name)}
 					</FeeText>
 				</PriceBreakupItemTooltip>
 			) : (
 				<FeeText $disableTooltip={true} $isDesktop={isDesktop}>
-					{getFeeLabel(name)}
+					{getFeeLabel(intl, name)}
 				</FeeText>
 			);
 

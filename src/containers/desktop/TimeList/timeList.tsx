@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import { Component, createRef } from 'react';
 import { connect } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
@@ -47,12 +48,13 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setBookingTime } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { BOOKING_FLOW_TYPE, FLEXIBLE_START_TIME } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -124,6 +126,7 @@ type TimeListProps = {
 	filterType?: string;
 	customLabel?: string;
 	trackTimeChangeFunc?: (args: TrackTimeChangeDesktopFuncProps) => void;
+	intl: TIntlAdapter;
 };
 
 type TimeListState = any;
@@ -667,6 +670,7 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 			product,
 			isPriceFetchInProgress,
 			customLabel,
+			intl,
 		} = this.props;
 		const { inventoryMap } = pricing;
 		if (
@@ -709,7 +713,7 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 									letterSpacing: 'ls.8',
 								})}
 							>
-								{customLabel ?? strings.SELECT_PREFERRED_TIME}
+								{customLabel ?? intl.t('SELECT_PREFERRED_TIME')}
 							</Text>
 						</TitleText>
 					</Conditional>
@@ -738,6 +742,16 @@ const mapDispatchToProps = {
 	onTimeChange: setBookingTime,
 };
 
-const TimeListWrapper = connect(mapStateToProps, mapDispatchToProps)(TimeList);
+const ConnectedTimeList = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(TimeList);
 
-export default TimeListWrapper;
+function TimeListWithIntl(
+	props: Omit<ComponentProps<typeof ConnectedTimeList>, 'intl'>,
+) {
+	const intl = useIntlAdapter();
+	return <ConnectedTimeList {...props} intl={intl} />;
+}
+
+export default TimeListWithIntl;

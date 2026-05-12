@@ -1,17 +1,20 @@
 import { BlogCardCarousel } from '@headout/espeon/components/BlogCardCarousel';
 
 import { trackEvent } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	CITY_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import type { TTravelGuidesBlogProps } from './types';
 
 const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
+	const intl = useIntlAdapter();
+	const tipsTricksKey = intl.t('TIPS_TRICKS_AND_MORE');
+
 	const handleSectionViewed = () => {
 		// Track as City Page Section Viewed for Get Inspired section
 		trackEvent({
@@ -38,7 +41,7 @@ const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
 				[ANALYTICS_PROPERTIES.CARD_TITLE]: cardTitle,
 				[ANALYTICS_PROPERTIES.RANKING]: ranking,
 				[ANALYTICS_PROPERTIES.PAGE_URL]: pageUrl,
-				[ANALYTICS_PROPERTIES.SECTION]: strings.TIPS_TRICKS_AND_MORE,
+				[ANALYTICS_PROPERTIES.SECTION]: tipsTricksKey,
 			});
 		},
 	};
@@ -46,7 +49,7 @@ const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
 	return (
 		<BlogCardCarousel
 			items={items}
-			title={strings.TIPS_TRICKS_AND_MORE}
+			title={tipsTricksKey}
 			trackingContext={trackingContext}
 			variant='simple'
 			background='dark'

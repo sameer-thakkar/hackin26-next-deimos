@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
@@ -75,12 +75,6 @@ const PaginatorWrapper = styled.div`
 	padding: 0.25rem 1rem;
 `;
 
-const DOTS_LIMIT = 5;
-const MOBILE_DOT_SIZE = 6;
-const MOBILE_DOT_MARGIN = 3;
-const MOBILE_TAB_SIZE = 24;
-const MOBILE_TAB_MARGIN = 3;
-
 const IMAGE_BANNER_WIDTH = PRODUCT_BANNER_SIZE.MOBILE.WIDTH;
 const IMAGE_BANNER_HEIGHT = PRODUCT_BANNER_SIZE.MOBILE.HEIGHT;
 const TAB_MAP = {
@@ -108,7 +102,6 @@ const ProductBannerCarousel: React.FC<
 	const [activeSlide, setActiveSlide] = useState(0);
 	const [currentPaginationIndex, setCurrentPaginationIndex] = useState(0);
 	const [isGalleryOpen, setGalleryOpen] = useState(false);
-	const [galleryMedias, setGalleryMedias] = useState(imageUploads);
 	const swiperRef = useRef<TSwiperRefActions | null>(null);
 
 	const onSlideChanged = (e: TSwiperSlideChangedCbProps) => {
@@ -126,14 +119,15 @@ const ProductBannerCarousel: React.FC<
 
 	const renderBannerImages = useCallback(
 		(item: ImageUpload, index: number) => {
-			const showPlayButton = !!videoUrl && currentPaginationIndex === 0;
+			const showPlayButton =
+				!!videoUrl && index === 0 && currentPaginationIndex === 0;
 
 			return (
 				<div key={item.alt + index} className='carousel-image'>
 					<Image
 						width={IMAGE_BANNER_WIDTH}
 						height={IMAGE_BANNER_HEIGHT}
-						density={2.1}
+						density={1.5}
 						src={item.url}
 						alt={item.alt}
 						priority={index === 0}
@@ -145,29 +139,26 @@ const ProductBannerCarousel: React.FC<
 		[currentPaginationIndex, onBannerClick, videoUrl],
 	);
 
-	const getBannerComponents = () => imageUploads.map(renderBannerImages);
+	const bannerComponents = useMemo(
+		() => imageUploads.map(renderBannerImages),
+		[imageUploads, renderBannerImages],
+	);
 
-	useEffect(() => {
-		const addVideoToGallery = (youtubeUrl: string) => {
-			const thumbnailUrl = getThumbnailFromYTVideoUrl(youtubeUrl);
+	const galleryMedias = useMemo(() => {
+		if (videoUrl) {
+			const thumbnailUrl = getThumbnailFromYTVideoUrl(videoUrl);
 
 			const video = {
 				url: thumbnailUrl,
 				alt: 'Youtube Video',
-				youtubeUrl,
+				youtubeUrl: videoUrl,
 			};
 
-			setGalleryMedias([video, ...galleryMedias]);
-		};
-
-		if (videoUrl) {
-			addVideoToGallery(videoUrl);
+			return [video, ...imageUploads];
 		}
-	}, [videoUrl]);
 
-	const containerWidthOverride =
-		(DOTS_LIMIT - 1) * (MOBILE_DOT_SIZE + 2 * MOBILE_DOT_MARGIN) +
-		(MOBILE_TAB_SIZE + 2 * MOBILE_TAB_MARGIN);
+		return imageUploads;
+	}, [imageUploads, videoUrl]);
 
 	return (
 		<>
@@ -192,9 +183,9 @@ const ProductBannerCarousel: React.FC<
 						onSlideChanged={onSlideChanged}
 						beforeChangeCallback={setCurrentPaginationIndex}
 						isMobile
-						slideThrottleTimer={0}
+						slideThrottleTimer={100}
 					>
-						{getBannerComponents()}
+						{bannerComponents}
 					</Swiper>
 
 					<Conditional if={imageUploads?.length}>

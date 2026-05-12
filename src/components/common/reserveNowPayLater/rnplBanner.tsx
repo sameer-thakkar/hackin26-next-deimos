@@ -15,8 +15,7 @@ import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
 import { getDurationInHours } from 'Utils/dateUtils';
 import PlatformUtils from 'Utils/platformUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const layoutStyle = (isNewSelectPage?: boolean) =>
 	css({
@@ -69,6 +68,7 @@ export const RnplBanner = ({
 }: {
 	isNewSelectPage?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const { selectedTourId } = useBookingState();
 	const { showRnplDescriptor, cancellableUpToMax } = useVariantDescriptors({
 		tourId: selectedTourId,
@@ -128,7 +128,7 @@ export const RnplBanner = ({
 							color: 'rgba(0, 68, 82, 1)',
 						})}
 					>
-						{strings.RESERVE_NOW_PAY_LATER?.BOOK_NOW_PAY_LATER}
+						{intl.t('RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER')}
 					</div>
 					<div
 						className={css({
@@ -136,8 +136,8 @@ export const RnplBanner = ({
 							color: 'rgba(68, 68, 68, 1)',
 						})}
 					>
-						{strings.formatString(
-							strings.RESERVE_NOW_PAY_LATER.CANCEL_BEFORE,
+						{intl.formatMessage(
+							'RESERVE_NOW_PAY_LATER.CANCEL_BEFORE',
 							cancellableUpToHours,
 						)}
 					</div>
@@ -154,7 +154,7 @@ export const RnplBanner = ({
 							setIsKnowMoreOpen(true);
 						}}
 					>
-						<div>{strings.RESERVE_NOW_PAY_LATER.KNOW_MORE}</div>
+						<div>{intl.t('RESERVE_NOW_PAY_LATER.KNOW_MORE')}</div>
 						<div className='chevron-container'>
 							<RenderOneOf positionalConditions={[!!isMobile]}>
 								<ChevronSmall />

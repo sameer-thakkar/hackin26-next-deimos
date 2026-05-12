@@ -100,7 +100,7 @@ export const PreloadFontLinks: React.FC<
 				as='font'
 				href='https://use.typekit.net/af/165087/00000000000000007735adc0/30/l?primer=f592e0a4b9356877842506ce344308576437e4f677d7c9b78ca2162e6cad991a&fvd=n5&v=3'
 			/>
-			{/* halyard-text variants below */}
+			{/* halyard-text 300 */}
 			<link
 				rel='preload'
 				type='font/woff2'
@@ -108,13 +108,7 @@ export const PreloadFontLinks: React.FC<
 				as='font'
 				href='https://use.typekit.net/af/e40556/00000000000000007735adbc/30/l?primer=f592e0a4b9356877842506ce344308576437e4f677d7c9b78ca2162e6cad991a&fvd=n3&v=3'
 			/>
-			<link
-				rel='preload'
-				type='font/woff2'
-				crossOrigin='anonymous'
-				as='font'
-				href='https://use.typekit.net/af/06aac1/00000000000000007735adbe/30/l?primer=f592e0a4b9356877842506ce344308576437e4f677d7c9b78ca2162e6cad991a&fvd=i3&v=3'
-			/>
+			{/* halyard-text regular body weight */}
 			<link
 				rel='preload'
 				type='font/woff2'
@@ -122,12 +116,21 @@ export const PreloadFontLinks: React.FC<
 				as='font'
 				href='https://use.typekit.net/af/a7393c/00000000000000007735adc2/30/l?primer=f592e0a4b9356877842506ce344308576437e4f677d7c9b78ca2162e6cad991a&fvd=n4&v=3'
 			/>
+			{/* halyard-text 500 */}
 			<link
 				rel='preload'
 				type='font/woff2'
 				crossOrigin='anonymous'
 				as='font'
 				href='https://use.typekit.net/af/7c9acc/00000000000000007735adc8/30/l?primer=f592e0a4b9356877842506ce344308576437e4f677d7c9b78ca2162e6cad991a&fvd=n5&v=3'
+			/>
+			{/* halyard-text 600 */}
+			<link
+				rel='preload'
+				type='font/woff2'
+				crossOrigin='anonymous'
+				as='font'
+				href='https://use.typekit.net/af/2ed20c/00000000000000007735add1/30/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n6&v=3'
 			/>
 		</React.Fragment>
 	);

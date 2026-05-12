@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { Icon, Text } from '@headout/eevee';
@@ -10,8 +11,9 @@ import SvgChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
 import { getProductListParamKey } from 'Containers/mobile/cityPage/utils';
 
 import { trackEvent } from 'Utils/analytics';
-import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getWebPathString } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
@@ -19,7 +21,6 @@ import {
 	ENTITY_TYPE,
 } from 'Constants/analytics';
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { ProductCardWrapper } from './components/ProductCardWrapper';
 import { MIN_EXPERIENCES_REQUIRED_TO_SHOW_SECTION } from './constants';
@@ -48,6 +49,7 @@ const ExperiencesSection = ({
 	enableProductCardViewEvent = true,
 	onScrollIntoView,
 }: TProps) => {
+	const intl = useIntlAdapter();
 	const paramKey = getProductListParamKey({
 		entityType,
 		entityId,
@@ -60,7 +62,7 @@ const ExperiencesSection = ({
 
 	const lang = useSelector(getCurrentLanguageCode);
 
-	const cityCode = useSelector(getCurrentCityCode);
+	const cityCode = useZStore(getCurrentCityCode) || '';
 
 	const trackExperienceCardView = useCallback(
 		({
@@ -213,7 +215,7 @@ const ExperiencesSection = ({
 				href={toursLink}
 				className={viewAllLinkStyles}
 			>
-				<Text as='span'>{strings.CMN_SEE_ALL}</Text>
+				<Text as='span'>{intl.t('CMN_SEE_ALL')}</Text>
 				<Icon
 					svg={SvgChevronRight}
 					className={chevronRightIcon}
@@ -222,7 +224,7 @@ const ExperiencesSection = ({
 				/>
 			</Link>
 		),
-		[toursLink],
+		[toursLink, intl],
 	);
 
 	if (productCardIds.length < MIN_EXPERIENCES_REQUIRED_TO_SHOW_SECTION) {

@@ -1,15 +1,16 @@
 import { useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
+import { getCurrentCity } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
 import { SliceThingsToDoSection } from '@headout/espeon/components/SliceThingsToDoSection';
 
 import { trackEvent } from 'Utils/analytics';
-import { getCurrentCity, isBot as isBotSelector } from 'Utils/stateUtils';
+import { isBot as isBotSelector } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { useCategoriesAndSubCategoryData } from './hooks/useCategoriesAndSubCategoryData';
 import type {
@@ -28,8 +29,9 @@ const ThingsToDoSection = ({
 	overrideStyles = {},
 	sectionTitle,
 }: TThingsToDoSectionProps) => {
-	const cityDisplayName = useSelector(
-		state => getCurrentCity(state).displayName,
+	const intl = useIntlAdapter();
+	const cityDisplayName = useZStore(
+		state => getCurrentCity(state)?.displayName || '',
 	);
 	const wrapperRef = useRef<HTMLHeadingElement>(null);
 	const isBot = useSelector(isBotSelector);
@@ -90,11 +92,7 @@ const ThingsToDoSection = ({
 				};
 			})
 			.filter(Boolean) as TStarredCategoriesAndSubCategoriesList;
-	}, [
-		showStarredCategories,
-		starredCategoriesInfo,
-		categoriesAndSubCategoriesMap,
-	]);
+	}, [starredCategoriesInfo, categoriesAndSubCategoriesMap]);
 
 	const trackingContext: TTrackingContext = useMemo(
 		() => ({
@@ -150,6 +148,12 @@ const ThingsToDoSection = ({
 		showStarredCategories && starredCategoriesAndSubcategoriesList.length;
 	const hasCategoriesAndSubCategories =
 		!showStarredCategories && categoriesAndSubCategoriesInfo.length;
+	const labels = useMemo(
+		() => ({
+			viewAll: intl.t('BROWSE_BY_THEMES.VIEW_ALL_CATEGORY'),
+		}),
+		[intl],
+	);
 
 	if (!(hasStarredCategories || hasCategoriesAndSubCategories)) return null;
 
@@ -176,9 +180,7 @@ const ThingsToDoSection = ({
 				mwebPagePadding={mwebPagePadding}
 				trackingContext={trackingContext}
 				overrideStyles={overrideStyles}
-				labels={{
-					viewAll: strings.BROWSE_BY_THEMES.VIEW_ALL_CATEGORY,
-				}}
+				labels={labels}
 				isBot={isBot}
 			/>
 		</PageSection>

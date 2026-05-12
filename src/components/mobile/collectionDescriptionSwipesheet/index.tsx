@@ -3,7 +3,7 @@ import { DraggableBottomSheet } from '@headout/espeon/components/common/Draggabl
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { collectionDescriptionSwipesheetRecipe } from './styles';
 import type { TCollectionDescriptionSwipesheet } from './types';
@@ -14,6 +14,7 @@ const CollectionDescriptionSwipesheet = ({
 	onClose,
 	onCtaClick,
 }: TCollectionDescriptionSwipesheet) => {
+	const intl = useIntlAdapter();
 	const styles = collectionDescriptionSwipesheetRecipe();
 
 	return (
@@ -60,7 +61,7 @@ const CollectionDescriptionSwipesheet = ({
 							as='button'
 							size='medium'
 							btnType='primary'
-							primaryText={strings.CPEX_VIEW_ALL}
+							primaryText={intl.t('CPEX_VIEW_ALL')}
 							onClick={() => {
 								onClose();
 								onCtaClick();

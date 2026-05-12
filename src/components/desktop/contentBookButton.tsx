@@ -27,13 +27,13 @@ import {
 	getCalendarInventories,
 	getProduct,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_TYPE,
 	DEVICE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const BookNowButtonContainer = styled.div`
 	margin-top: 1rem;
@@ -41,6 +41,7 @@ const BookNowButtonContainer = styled.div`
 `;
 
 type ContentBookButtonProps = {
+	id?: string | number;
 	product?: any;
 	booking: any;
 	inventoryData?: any;
@@ -61,6 +62,7 @@ const ContentBookButton = ({
 	isButtonLoading,
 	setIsButtonLoading,
 }: ContentBookButtonProps) => {
+	const intl = useIntlAdapter();
 	const [isButtonWaitingForInventory, setIsButtonWaitingForInventory] =
 		useState(!!inventoryData);
 
@@ -83,7 +85,7 @@ const ContentBookButton = ({
 		}
 	}, [isButtonWaitingForInventory, inventoryData]);
 
-	if (!booking) return null;
+	if (!booking || !product) return null;
 
 	const { id, listingPrice } = product;
 	const { selectedDate, selectedVariantId } = booking;
@@ -138,15 +140,15 @@ const ContentBookButton = ({
 	const getCTAText = () => {
 		switch (true) {
 			case isOpenDated && !hasComboVariants(product):
-				return strings.CBB_BOOK_NOW;
+				return intl.t('CBB_BOOK_NOW');
 			case !isProductAvailable:
-				return strings.CMN_UNAVAILABLE;
+				return intl.t('CMN_UNAVAILABLE');
 			case isMultiVariantComboProduct && !selectedVariantId:
-				return strings.CBB_CHECK_AVAIL;
+				return intl.t('CBB_CHECK_AVAIL');
 			default:
 				return isMultiVariantComboProduct
-					? strings.NEXT
-					: strings.CBB_CHECK_AVAIL;
+					? intl.t('NEXT')
+					: intl.t('CBB_CHECK_AVAIL');
 		}
 	};
 
@@ -182,7 +184,7 @@ const ContentBookButton = ({
 						if (!url.searchParams.has('scrollTo')) {
 							url.searchParams.set(
 								'scrollTo',
-								strings.PP_HEADING_VARIANT_SECTION,
+								intl.t('PP_HEADING_VARIANT_SECTION'),
 							);
 							window.history.replaceState(
 								null,
@@ -241,11 +243,15 @@ const ContentBookButton = ({
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id, lang } = ownProps.router.query;
+	const { id: routeId, lang: routeLang } = ownProps.router.query;
+	const id = routeId || ownProps.id || ownProps.product?.id;
+	const lang = routeLang || ownProps.lang;
+
 	return {
-		product: getProduct(state, id),
+		product: getProduct(state, id) || ownProps.product,
 		booking: getBooking(state, id),
-		inventoryData: getCalendarInventories(state, id),
+		inventoryData:
+			getCalendarInventories(state, id) || ownProps.inventoryData,
 		location: ownProps.router,
 		lang,
 	};

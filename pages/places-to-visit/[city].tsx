@@ -1,5 +1,14 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
+import {
+	getAppCommonPageProps,
+	getCommonProps,
+	initServerContext,
+	loadCommonData,
+} from 'Lib/commonServerContext';
+import { getCityByCode as getZCityByCode } from 'Zustand/slices/cities/utils';
+
+import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
 
 import withPageError from 'HOC/withPageError';
 
@@ -11,26 +20,30 @@ import { getSanitizedCityName } from 'Utils/gen';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { getPlacesToVisitSlug } from 'Utils/placesToVisit';
 import PlatformUtils from 'Utils/platformUtils';
-import { redirectTo } from 'Utils/redirectUtils';
 import { isNoIndex } from 'Utils/seoUtils';
-import { getCitiesMap, getCurrentLanguageCode } from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
+import { wrapper } from 'Store/configureStore';
 import { fetchCollections } from 'Thunks/collections';
-import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const CityCollectionsPageDesktop = dynamic(
-	() => import('Containers/desktop/cityCollectionsPage'),
+	() =>
+		import(
+			/* webpackChunkName: "desktop-city-collections-page" */ 'Containers/desktop/cityCollectionsPage'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 const CityCollectionsPageMobile = dynamic(
-	() => import('Containers/mobile/cityCollectionsPage'),
+	() =>
+		import(
+			/* webpackChunkName: "mobile-city-collections-page" */ 'Containers/mobile/cityCollectionsPage'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
@@ -44,63 +57,101 @@ const CityCollectionsPage = (props: any) => {
 	);
 };
 
-CityCollectionsPage.getInitialProps = async (ctx: any) => {
-	const { store, query, req, localizedStrings, asPath, res, pathname } = ctx;
-	const { city, lang = 'en' } = query;
-	const { getTitle, getMetaTags, getMetaDescription } = serverFunctions;
-	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const currentCityCode = getSanitizedCityName(city);
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const currentLanguage = getCurrentLanguageCode(store.getState());
-	const citiesMap = getCitiesMap(store.getState());
-	const { noIndex: isCurrentCityNoIndex } =
-		citiesMap?.[currentCityCode] || {};
-
-	if (localizedStrings) {
-		strings.setContent({
-			default: localizedStrings,
+export const getServerSideProps = wrapper.getServerSideProps(
+	store => async (ctx: any) => {
+		const context = initServerContext(ctx, store);
+		const commonDataPromise = loadCommonData(context, store, {
+			skipCookieCityHydration: true,
 		});
-	}
+		const { query, req } = ctx;
+		const { city } = query;
+		// Use context.asPath (original URL captured from `x-original-path`)
+		// rather than ctx.resolvedUrl (the rewritten internal path) so that
+		// slug comparison works for requests routed via rewriteRedirects.js.
+		const asPath = context.asPath;
+		const pathname = context.pathname;
+		const { getTitle, getMetaTags, getMetaDescription } = serverFunctions;
+		const currentUrl = getCurrentUrl(req);
+		const currentCityCode =
+			typeof city === 'string' ? getSanitizedCityName(city) : '';
+		const location = getLocationObjectFromRouter(query, pathname, asPath);
 
-	const placesToVisitPath = asPath.split('?')[0].split('/')[
-		lang !== 'en' ? 2 : 1
-	];
-	const localizedPlacesToVisitPath = `${getPlacesToVisitSlug(
-		lang,
-	)}-pv-${city}`;
+		await commonDataPromise;
+		const common = getCommonProps(context);
+		const lang = common.lang || DEFAULT_LANGUAGE;
+		const currentLanguage = getCurrentLanguageCode(store.getState());
+		const currentCity = common.zStore?.getState
+			? getZCityByCode(common.zStore.getState(), currentCityCode)
+			: undefined;
+		const { noIndex: isCurrentCityNoIndex } = currentCity || {};
 
-	if (
-		lang !== currentLanguage ||
-		placesToVisitPath !== localizedPlacesToVisitPath
-	) {
-		const localizedPath = `/${currentLanguage}/${localizedPlacesToVisitPath}${location.search}`;
-		redirectTo(res, localizedPath, 301);
-	}
+		// When isRWFallbackLang is set, the request came via an internal rewrite
+		// from the canonical slug URL (e.g. /places-to-visit-pv-new-york/) to
+		// this route. We are already at the correct URL, so skip the redirect.
+		const isRWFallbackLang = query.isRWFallbackLang;
 
-	await Promise.all([
-		store.dispatch(changePage(PAGE_TYPE.PLACES_TO_VISIT)),
-		store.dispatch(changeCity({ cityCode: currentCityCode, context: ctx })),
-		store.dispatch(
-			fetchCollections({
+		const placesToVisitPath = asPath.split('?')[0].split('/')[
+			lang !== 'en' ? 2 : 1
+		];
+		const localizedPlacesToVisitPath = `${getPlacesToVisitSlug(
+			lang,
+		)}-pv-${city}`;
+
+		if (
+			!isRWFallbackLang &&
+			(lang !== currentLanguage ||
+				placesToVisitPath !== localizedPlacesToVisitPath)
+		) {
+			const langPrefix =
+				currentLanguage !== 'en' ? `/${currentLanguage}` : '';
+			const localizedPath = `${langPrefix}/${localizedPlacesToVisitPath}${location.search}`;
+			return {
+				redirect: {
+					destination: localizedPath,
+					permanent: true,
+				},
+			};
+		}
+
+		await Promise.all([
+			store.dispatch(changePage(PAGE_TYPE.PLACES_TO_VISIT)),
+			Promise.resolve(
+				common.zStore?.getState?.()?.changeCity?.({
+					cityCode: currentCityCode,
+					context: ctx,
+					language: lang,
+				}),
+			),
+			store.dispatch(
+				fetchCollections({
+					cityCode: currentCityCode,
+					lang,
+					limit: 100,
+				}),
+			),
+		]);
+
+		return {
+			props: {
+				...getAppCommonPageProps(common),
 				cityCode: currentCityCode,
-				lang,
-				limit: 100,
-			}),
-		),
-	]);
-
-	return {
-		cityCode: currentCityCode,
-		query,
-		helmetFunctions: {
-			title: getTitle({ store, lang }),
-			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
-			metaDescription: getMetaDescription({ store, lang }),
-			metaTags: getMetaTags({ params: query }),
-			isNoIndex: isNoIndex({ isCityNoIndex: isCurrentCityNoIndex }),
-			currentUrl,
-		},
-	};
-};
+				query,
+				helmetFunctions: {
+					title: getTitle({ zStore: common.zStore, lang }),
+					canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
+					metaDescription: getMetaDescription({
+						zStore: common.zStore,
+						lang,
+					}),
+					metaTags: getMetaTags({ params: query }),
+					isNoIndex: isNoIndex({
+						isCityNoIndex: isCurrentCityNoIndex,
+					}),
+					currentUrl,
+				},
+			},
+		};
+	},
+);
 
 export default withPageError(CityCollectionsPage);

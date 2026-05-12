@@ -2,9 +2,10 @@ import { ClockIcon } from 'Assets/svg/bookingPage';
 import { Sandclock } from 'Assets/svg/desktop/sandclock';
 
 import { getHumanReadableTime } from 'Utils/dateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import {
 	Separator,
@@ -23,6 +24,7 @@ export const hpPartTwoTime = (startTime: string) =>
 	startTime === '14:00:00' ? '19:00:00' : '18:00:00';
 
 const RenderShowPartDetails = ({ selectedTime }: any) => {
+	const intl = useIntlAdapter();
 	const partOneShowTime = getHumanReadableTime('14:00:00');
 	const partTwoShowTime = partTwoTime(selectedTime);
 	return (
@@ -30,10 +32,10 @@ const RenderShowPartDetails = ({ selectedTime }: any) => {
 			<ClockIcon width={'16'} height={'16'} />
 			<ShowPartDetails>
 				<div>
-					{strings.PART_ONE}: {partOneShowTime}
+					{intl.t('PART_ONE')}: {partOneShowTime}
 				</div>
 				<div>
-					{strings.PART_TWO}: {partTwoShowTime}
+					{intl.t('PART_TWO')}: {partTwoShowTime}
 				</div>
 			</ShowPartDetails>
 		</StyledContainerItem>
@@ -41,6 +43,7 @@ const RenderShowPartDetails = ({ selectedTime }: any) => {
 };
 
 const RenderShowPartDetailsMobile = ({ selectedTime }: any) => {
+	const intl = useIntlAdapter();
 	const partOneShowTime = getHumanReadableTime(selectedTime);
 	const partTwoShowTime = partTwoTime(selectedTime);
 
@@ -49,12 +52,12 @@ const RenderShowPartDetailsMobile = ({ selectedTime }: any) => {
 			<ShowPartOneDetails>
 				<ClockIcon width={'14'} height={'14'} />
 				<ShowPartDetailsMobile $marginLeft={'0.6rem'}>
-					{strings.PART_ONE}: {partOneShowTime}
+					{intl.t('PART_ONE')}: {partOneShowTime}
 				</ShowPartDetailsMobile>
 			</ShowPartOneDetails>
 			<ShowPartDetailsMobile $marginLeft={'2rem'}>
 				<div>
-					{strings.PART_TWO}: {partTwoShowTime}
+					{intl.t('PART_TWO')}: {partTwoShowTime}
 				</div>
 			</ShowPartDetailsMobile>
 		</ShowPartDetailsContainer>
@@ -62,32 +65,33 @@ const RenderShowPartDetailsMobile = ({ selectedTime }: any) => {
 };
 
 export const HpccShowTimingsSection = ({ inventory }: any) => {
+	const intl = useIntlAdapter();
 	const { startTime } = inventory;
 
 	return (
 		<ShowTimingsContainer>
-			<ShowTimingsTitle>{strings.SHOW_TIMINGS}</ShowTimingsTitle>
+			<ShowTimingsTitle>{intl.t('SHOW_TIMINGS')}</ShowTimingsTitle>
 			<ShowTimingContainer>
 				<ShowPartContainer>
 					<div className='show-part-heading'>
-						{strings.PART_ONE}: {getHumanReadableTime(startTime)}
+						{intl.t('PART_ONE')}: {getHumanReadableTime(startTime)}
 					</div>
 					<div className='durationContainer'>
 						<Sandclock className='icon' />
 						<span className='duration'>
-							{strings.DURATION}: 2hr 40min
+							{intl.t('DURATION')}: 2hr 40min
 						</span>
 					</div>
 				</ShowPartContainer>
 				<Separator />
 				<ShowPartContainer>
 					<div className='show-part-heading'>
-						{strings.PART_TWO}: {partTwoTime(startTime)}
+						{intl.t('PART_TWO')}: {partTwoTime(startTime)}
 					</div>
 					<div className='durationContainer'>
 						<Sandclock className='icon' />
 						<span className='duration'>
-							{strings.DURATION}: 2hr 35min
+							{intl.t('DURATION')}: 2hr 35min
 						</span>
 					</div>
 				</ShowPartContainer>
@@ -108,9 +112,14 @@ const getPartTwoStartTime = (selectedTime: string, tgid: string) => {
 		: '';
 };
 
-export const getShowPartTimeString = (selectedTime: string) => {
+export const getShowPartTimeString = (
+	selectedTime: string,
+	t: TIntlAdapter['t'],
+) => {
 	const partOneShowTime = getHumanReadableTime(selectedTime);
 	const partTwoShowTime = partTwoTime(selectedTime);
 
-	return `${strings.PART_ONE}: ${partOneShowTime} & ${strings.PART_TWO}: ${partTwoShowTime}`;
+	return `${t('PART_ONE')}: ${partOneShowTime} & ${t(
+		'PART_TWO',
+	)}: ${partTwoShowTime}`;
 };

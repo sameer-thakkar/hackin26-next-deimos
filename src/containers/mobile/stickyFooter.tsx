@@ -1,9 +1,11 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import Link from 'next/link';
-import Router, { withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import type { TCityContext } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Icon } from '@headout/eevee';
@@ -15,21 +17,25 @@ import Grid from '@headout/onix/web/ui/stroke/Grid';
 import User from '@headout/onix/web/ui/stroke/User';
 
 import Conditional from 'Components/common/conditional';
+import LinkWrapper from 'Components/common/linkWrapper';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
 import {
-	getCitiesMap,
-	getCurrentCityCode,
+	getCurrentLanguageCode,
 	getCurrentPage,
-	getDomainConfig,
 	getHost,
 	getUser,
 } from 'Utils/stateUtils';
-import { getWebPathString } from 'Utils/urlUtils';
-
-import { strings } from 'Constants/strings';
+import {
+	getApiString,
+	getWebPathString,
+	isRootLikePublicPath,
+} from 'Utils/urlUtils';
+import { selectCityContext } from 'Utils/zustandUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -46,6 +52,11 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 	justify-content: space-around;
 	align-items: center;
 	height: 3.75rem;
+
+	a.tile {
+		color: inherit;
+		text-decoration: none;
+	}
 
 	.tile {
 		align-items: center;
@@ -128,13 +139,13 @@ type StickyFooterElementsProps = {
 	location?: any;
 	host?: string;
 	currentPage?: string;
-	citiesMap?: any;
-	currentCityCode?: string;
 	setGTMData?: (...args: any[]) => any;
 	gtm?: any;
 	paramLang: string;
 	user: any;
-	showLoginWrapper?: boolean;
+	intl: TIntlAdapter;
+	zState: TCityContext;
+	changeCity: (args: { cityCode: string | null }) => void | Promise<void>;
 };
 
 type StickyFooterElementsState = any;
@@ -147,46 +158,79 @@ class StickyFooterElements extends React.Component<
 		hideFooter: false,
 	};
 
-	componentDidMount() {
-		this.updateActiveTab();
-		(this as any).initialInnerHeight = window.innerHeight;
-		(this as any).initialInnerWidth = window.innerWidth;
-		window.addEventListener('resize', this.toggleFooterVisiblity);
-	}
+	initialInnerHeight = 0;
 
-	componentDidUpdate() {
-		this.updateActiveTab();
+	initialInnerWidth = 0;
+
+	resizeRafId: number | null = null;
+
+	componentDidMount() {
+		this.initialInnerHeight = window.innerHeight;
+		this.initialInnerWidth = window.innerWidth;
+		window.addEventListener('resize', this.handleResize, { passive: true });
 	}
 
 	componentWillUnmount() {
-		window.removeEventListener('resize', this.toggleFooterVisiblity);
+		window.removeEventListener('resize', this.handleResize);
+		if (this.resizeRafId !== null) {
+			cancelAnimationFrame(this.resizeRafId);
+			this.resizeRafId = null;
+		}
 	}
 
-	toggleFooterVisiblity = () => {
-		const hasOrientationChanged =
-			window.innerHeight === (this as any).initialInnerWidth;
-		const hasKeyboardOpened =
-			window.innerHeight < (this as any).initialInnerHeight;
+	// Coalesce resize bursts (keyboard show/hide fires `resize` 60+ times during
+	// the animation) to one layout-read per frame.
+	handleResize = () => {
+		if (this.resizeRafId !== null) return;
+		this.resizeRafId = requestAnimationFrame(() => {
+			this.resizeRafId = null;
+			this.toggleFooterVisibility();
+		});
+	};
 
-		if (hasKeyboardOpened && !hasOrientationChanged) {
-			this.setState({ hideFooter: true });
-		} else {
-			this.setState({ hideFooter: false });
+	toggleFooterVisibility = () => {
+		const innerHeight = window.innerHeight;
+		const hasOrientationChanged = innerHeight === this.initialInnerWidth;
+		const hasKeyboardOpened = innerHeight < this.initialInnerHeight;
+		const hide = hasKeyboardOpened && !hasOrientationChanged;
+		if (this.state.hideFooter !== hide) {
+			this.setState({ hideFooter: hide });
 		}
 	};
 
-	getClickUrl = (pageType: any) => {
-		const { currentCityCode, paramLang, citiesMap } = this.props;
-		if (currentCityCode && pageType === 'city') {
-			const urlSlugs = citiesMap?.[currentCityCode]?.urlSlugs;
-			return urlSlugs?.[paramLang] || urlSlugs?.['EN'];
+	/** City home slug or global `/` (English) — matches header logo home target. */
+	getExploreUrl = (): string => {
+		const { paramLang, zState } = this.props;
+		const { currentCityCode, cities } = zState;
+		if (currentCityCode) {
+			const urlSlugs = cities?.[currentCityCode]?.urlSlugs;
+			return (
+				urlSlugs?.[getApiString(paramLang)] || urlSlugs?.['EN'] || '/'
+			);
 		}
-		if (pageType === 'categories') {
-			return `${paramLang ? `/${paramLang}` : ''}/${pageType}/${
-				getWebPathString(currentCityCode) || ''
-			}`;
+		return paramLang && paramLang !== 'en' ? `/${paramLang}/` : '/';
+	};
+
+	/**
+	 * Non-localized routes: omit `/en` prefix (middleware strips it); avoids
+	 * client `Router.push` + redirect issues on `/en/categories/:city`.
+	 */
+	getCategoriesUrl = (): string => {
+		const { paramLang, zState } = this.props;
+		const slug =
+			getWebPathString(zState.currentCityCode ?? undefined) || '';
+		const langPrefix =
+			paramLang && paramLang !== 'en' ? `/${paramLang}` : '';
+		return slug
+			? `${langPrefix}/categories/${slug}`
+			: `${langPrefix}/categories`;
+	};
+
+	handleExploreClick = (_event: React.MouseEvent<HTMLAnchorElement>) => {
+		// Mirror logo: clear city when returning to the global home shell.
+		if (isRootLikePublicPath(this.getExploreUrl())) {
+			void this.props.changeCity({ cityCode: null });
 		}
-		return `${paramLang ? `/${paramLang}/${pageType}` : `/${pageType}`}`;
 	};
 
 	getUserImage = () => {
@@ -203,74 +247,32 @@ class StickyFooterElements extends React.Component<
 		);
 	};
 
-	removeActiveTab = () => {
-		const node = this.stickyFooterNode.current;
-		if (node) {
-			const currentActiveTab = (node as any).querySelector(
-				`.${this.activeTabClassName}`,
-			);
-			if (currentActiveTab) {
-				currentActiveTab.classList.remove(this.activeTabClassName);
-			}
-		}
-	};
-
-	switchActiveTab = (e: any) => {
-		this.removeActiveTab();
-		e.currentTarget.classList.add(this.activeTabClassName);
-	};
-
-	activateTab = (className: any) => {
-		const node = this.stickyFooterNode.current;
-		if (node) {
-			const activatedTab = (node as any).querySelector(`.${className}`);
-			if (activatedTab) {
-				activatedTab.classList.add(this.activeTabClassName);
-			}
-		}
-	};
-
-	updateActiveTab = () => {
-		const {
-			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
-			router: { pathname },
-		} = this.props;
-		this.removeActiveTab();
-		switch (true) {
-			case pathname.includes('/categories'):
-				this.activateTab('categories-tab');
-				break;
-			case pathname.includes('/profile'):
-				this.activateTab('account-tab');
-				break;
-			default:
-				this.activateTab('feed-tab');
-				break;
-		}
-	};
-
-	stickyFooterNode = React.createRef();
-
-	activeTabClassName = 'active-tab';
-
 	render() {
 		const {
 			currentPage,
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 			router: location,
 			host,
-			currentCityCode,
+			zState: { currentCityCode },
 			paramLang,
 			user,
-			showLoginWrapper = true,
+			intl,
 		} = this.props;
 		const isUserLoggedIn = Boolean(user);
+		const exploreUrl = this.getExploreUrl();
+		const categoriesUrl = this.getCategoriesUrl();
+		const exploreForceReload =
+			isRootLikePublicPath(exploreUrl) || Boolean(currentCityCode);
+		const categoriesForceReload = Boolean(currentCityCode);
 		const { pathname } = location;
 		const activeTab = pathname.includes('/categories')
 			? 'categories-tab'
 			: pathname.includes('/profile')
 			? 'account-tab'
 			: 'feed-tab';
+
+		const tabClass = (name: string) =>
+			`tile ${name}${activeTab === name ? ' active-tab' : ''}`;
 
 		return (
 			<Conditional
@@ -280,39 +282,34 @@ class StickyFooterElements extends React.Component<
 					className={`sticky-footer ${
 						this.state.hideFooter ? 'hidden' : ''
 					}`}
-					// @ts-expect-error TS(2769): No overload matches this call.
-					ref={this.stickyFooterNode}
 					isUserLoggedIn={isUserLoggedIn}
 				>
-					<Link
-						href={this.getClickUrl(currentCityCode ? 'city' : '')}
-						className={'tile feed-tab'}
-						onClick={this.switchActiveTab}
+					<LinkWrapper
+						className={tabClass('feed-tab')}
+						url={exploreUrl}
+						forceReload={exploreForceReload}
+						linkProps={{ onClick: this.handleExploreClick }}
 					>
-						<>
-							<div className='icon'>
-								<Icon
-									svg={
-										activeTab === 'feed-tab'
-											? CompassFilled
-											: Compass
-									}
-									width={20}
-								/>
-							</div>
-							<div className='footer-element-text'>
-								<LSpan className={'text'}>
-									{strings.STICKY_FOOTER.HEADING.EXPLORE}
-								</LSpan>
-							</div>
-						</>
-					</Link>
-					<button
-						className={'tile categories-tab'}
-						onClick={e => {
-							this.switchActiveTab(e);
-							Router.push(this.getClickUrl('categories'));
-						}}
+						<div className='icon'>
+							<Icon
+								svg={
+									activeTab === 'feed-tab'
+										? CompassFilled
+										: Compass
+								}
+								width={20}
+							/>
+						</div>
+						<div className='footer-element-text'>
+							<LSpan className={'text'}>
+								{intl.t('STICKY_FOOTER.HEADING.EXPLORE')}
+							</LSpan>
+						</div>
+					</LinkWrapper>
+					<LinkWrapper
+						className={tabClass('categories-tab')}
+						url={categoriesUrl}
+						forceReload={categoriesForceReload}
 					>
 						<div className='icon'>
 							<Icon
@@ -326,56 +323,70 @@ class StickyFooterElements extends React.Component<
 						</div>
 						<div className='footer-element-text'>
 							<LSpan className={'text'}>
-								{strings.STICKY_FOOTER.HEADING.CATEGORIES}
+								{intl.t('STICKY_FOOTER.HEADING.CATEGORIES')}
 							</LSpan>
 						</div>
-					</button>
-					<Conditional if={showLoginWrapper}>
-						<Link
-							href={`${paramLang ? '/[lang]' : ''}/profile`}
-							as={`${paramLang ? `/${paramLang}` : ''}/profile`}
-							className={`tile account-tab`}
-							onClick={this.switchActiveTab}
-						>
-							<>
-								{isUserLoggedIn ? (
-									<>{this.getUserImage()}</>
-								) : (
-									<div className='icon'>
-										<Icon
-											svg={
-												activeTab === 'account-tab'
-													? UserFilled
-													: User
-											}
-											width={20}
-										/>
-									</div>
-								)}
-								<div className='footer-element-text'>
-									<LSpan className={'text'}>
-										{strings.STICKY_FOOTER.HEADING.ACCOUNT}
-									</LSpan>
+					</LinkWrapper>
+					<Link
+						prefetch={false}
+						href={`${paramLang ? '/[lang]' : ''}/profile`}
+						as={`${paramLang ? `/${paramLang}` : ''}/profile`}
+						className={tabClass('account-tab')}
+					>
+						<>
+							{isUserLoggedIn ? (
+								<>{this.getUserImage()}</>
+							) : (
+								<div className='icon'>
+									<Icon
+										svg={
+											activeTab === 'account-tab'
+												? UserFilled
+												: User
+										}
+										width={20}
+									/>
 								</div>
-							</>
-						</Link>
-					</Conditional>
+							)}
+							<div className='footer-element-text'>
+								<LSpan className={'text'}>
+									{intl.t('STICKY_FOOTER.HEADING.ACCOUNT')}
+								</LSpan>
+							</div>
+						</>
+					</Link>
 				</StickyFooterWrapper>
 			</Conditional>
 		);
 	}
 }
 
-const mapStateToProps = (state: any, ownProps: any) => ({
+type StickyFooterElementsOuterProps = Omit<
+	StickyFooterElementsProps,
+	'changeCity' | 'intl' | 'zState'
+>;
+
+const StickyFooterWithIntl = (props: StickyFooterElementsOuterProps) => {
+	const intl = useIntlAdapter();
+	const zState = useZStore(selectCityContext);
+	const changeCity = useZStore(state => state.changeCity);
+	return (
+		<StickyFooterElements
+			{...props}
+			changeCity={changeCity}
+			intl={intl}
+			zState={zState}
+		/>
+	);
+};
+
+const mapStateToProps = (state: any) => ({
 	host: getHost(state),
 	currentPage: getCurrentPage(state),
-	citiesMap: getCitiesMap(state),
-	currentCityCode: getCurrentCityCode(state),
-	paramLang: ownProps.router.query.lang,
+	paramLang: getCurrentLanguageCode(state),
 	user: getUser(state) || null,
-	showLoginWrapper: getDomainConfig(state)?.login?.showWrapper ?? true,
 });
 
-const StickyFooter = withRouter(connect(mapStateToProps)(StickyFooterElements));
+const StickyFooter = withRouter(connect(mapStateToProps)(StickyFooterWithIntl));
 
 export default StickyFooter;

@@ -9,8 +9,7 @@ import { DiscountCoupon } from 'Assets/svg/checkout/DiscountCoupon';
 import { DiscountCouponDark } from 'Assets/svg/checkout/DiscountCouponDark';
 
 import { useDelay } from 'Hooks/useDelay';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -110,23 +109,29 @@ export const DiscountBlockWithShimmer = ({
 	isLight?: boolean;
 	isRetryPage?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	return (
 		<SavedAsBlock $isLight={isLight} $isRetryPage={!!isRetryPage}>
 			{isLight ? <DiscountCouponDark /> : <DiscountCoupon />}
 			<SavedAsLabel $isLight={isLight}>
 				<Conditional if={contentOverride}>
 					<span className='price-saved'>
-						{strings.formatString(
-							strings.CROSS_SELL_DISCOUNT.PREFIX,
+						{intl.formatMessage(
+							'CROSS_SELL_DISCOUNT.PREFIX',
 							priceSavedAsString ?? 0,
 						)}
 						{', '}
 					</span>
 				</Conditional>
-				{strings.formatString(
-					contentOverride ?? strings.MWEB_CHECKOUT_PAGE.AMOUNT_SAVED,
-					priceSavedAsString ?? 0,
-				)}
+				{contentOverride
+					? intl.formatString(
+							contentOverride,
+							priceSavedAsString ?? 0,
+					  )
+					: intl.formatMessage(
+							'MWEB_CHECKOUT_PAGE.AMOUNT_SAVED',
+							priceSavedAsString ?? 0,
+					  )}
 			</SavedAsLabel>
 		</SavedAsBlock>
 	);
@@ -137,14 +142,15 @@ export const DiscountBlockWithTransition = ({
 }: {
 	priceSavedAsString: string | null;
 }) => {
+	const intl = useIntlAdapter();
 	const animate = useDelay(50);
 
 	return (
 		<DiscountContainer $renderEl={animate}>
 			<DiscountCoupon />
 			<DiscountLabel>
-				{strings.formatString(
-					strings.MWEB_CHECKOUT_PAGE.AMOUNT_SAVED,
+				{intl.formatMessage(
+					'MWEB_CHECKOUT_PAGE.AMOUNT_SAVED',
 					priceSavedAsString ?? 0,
 				)}
 			</DiscountLabel>

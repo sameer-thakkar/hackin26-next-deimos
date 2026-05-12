@@ -8,8 +8,7 @@ import { useDiscountContext } from 'Components/desktop/bookingItineraryCard/hook
 
 import { useDelay } from 'Hooks/useDelay';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 
@@ -69,6 +68,7 @@ export const Discount = ({
 	isBreakupCard?: boolean;
 	customDiscountAsString?: string;
 }) => {
+	const intl = useIntlAdapter();
 	const {
 		inventoryDiscount,
 		discountLabel,
@@ -114,9 +114,9 @@ export const Discount = ({
 					</Conditional>
 					<Conditional if={showCartDiscount && cartDiscount > 0}>
 						<PriceDetail
-							selection={
-								strings.RECOMMENDATIONS_PAGE.OFFER_DISCOUNT
-							}
+							selection={intl.t(
+								'RECOMMENDATIONS_PAGE.OFFER_DISCOUNT',
+							)}
 							price={`- ${customDiscountAsString}`}
 							customTextColor={colors.GREEN_3}
 							isMobile={isMobile}
@@ -124,7 +124,7 @@ export const Discount = ({
 					</Conditional>
 					<Conditional if={walletCreditsUsed > 0}>
 						<PriceDetail
-							selection={strings.DISCOUNT.CREDITS}
+							selection={intl.t('DISCOUNT.CREDITS')}
 							price={`- ${walletCreditsAsString}`}
 							customTextColor={colors.GREEN_3}
 							isMobile={isMobile}

@@ -170,13 +170,13 @@ export const signInUser =
 		const url = `/api/v2/account/auth/${loginOption}-access-token`;
 
 		fetch(url, request)
-			.then(response => {
-				if (response.headers?.['X-H-AT'] !== null) {
+			.then(async response => {
+				if (response.headers?.get('X-H-AT') !== null) {
 					return response.json();
 				}
 				let {
 					error: { message: errorMsg },
-				} = response.json();
+				} = await response.json();
 				errorMsg = errorMsg || 'Network Error';
 				throw new Error(errorMsg);
 			})

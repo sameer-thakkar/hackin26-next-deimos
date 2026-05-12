@@ -5,11 +5,12 @@ import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import {
 	CREATORS_CAMPAIGN_ROUTE,
 	HOW_IT_WORKS_SECTION_ID,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 type HeaderExperimentLinksProps = {
 	isAtTop: boolean | undefined;
@@ -40,12 +41,14 @@ const howItWorksStyle = css({
 export const HeaderExperimentLinks = ({
 	isAtTop,
 }: HeaderExperimentLinksProps) => {
+	const intl = useIntlAdapter();
 	const { pathname } = useRouter();
 	const isCreatorsCampaignPage = pathname.includes(CREATORS_CAMPAIGN_ROUTE);
 
 	const shouldShowHowItWorks =
 		isCreatorsCampaignPage &&
 		!isAtTop &&
+		typeof document !== 'undefined' &&
 		!!document.getElementById(HOW_IT_WORKS_SECTION_ID);
 
 	return (
@@ -58,7 +61,7 @@ export const HeaderExperimentLinks = ({
 						?.scrollIntoView({ behavior: 'smooth' })
 				}
 			>
-				{strings.CREATORS_CAMPAIGN.HERO.HOW_IT_WORKS}
+				{intl.t('CREATORS_CAMPAIGN.HERO.HOW_IT_WORKS')}
 			</Text>
 		</Conditional>
 	);

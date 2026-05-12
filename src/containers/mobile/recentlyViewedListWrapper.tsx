@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import { getCurrentCityCode as getZCurrentCityCode } from 'Zustand/slices/cities/utils';
 
 import { Text } from '@headout/eevee';
 
@@ -11,18 +13,14 @@ import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import { trackEvent } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
-import {
-	getCurrentCityCode,
-	getProductCard,
-	getRecentlyViewedProductIds,
-} from 'Utils/stateUtils';
+import { getProductCard, getRecentlyViewedProductIds } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchRecentProductIdList } from 'Thunks/productList';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 type Props = {
 	onScrollIntoView: any;
@@ -47,6 +45,7 @@ const RecentlyViewedListWrapper = ({
 	lang = 'en',
 	showUpdatedProductCard = false,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const productListRef = useRef(null);
 
 	useEffect(() => {
@@ -60,7 +59,7 @@ const RecentlyViewedListWrapper = ({
 		'vertical-list': showAsVerticalList,
 	});
 
-	const pageHeading = strings.CONTINUE_BOOKING;
+	const pageHeading = intl.t('CONTINUE_BOOKING');
 	const parentIdentifier = createSanitisedIdentifer(pageHeading);
 	const trackViewExperienceCard = ({
 		id,
@@ -151,12 +150,13 @@ const RecentlyViewedListWrapper = ({
 		</TrackScrollIntoView>
 	);
 };
-const mapStateToProps = (state: any) => {
-	const cityCode = getCurrentCityCode(state);
+const mapStateToProps = (state: any, ownProps: any) => {
+	const zState = ownProps?.zState ?? {};
+	const cityCode = getZCurrentCityCode(zState);
 
 	let productIds = getRecentlyViewedProductIds(
 		state,
-		cityCode || GLOBAL_CITY_CODE,
+		cityCode ?? GLOBAL_CITY_CODE,
 	);
 	productIds =
 		productIds
@@ -165,7 +165,7 @@ const mapStateToProps = (state: any) => {
 
 	return {
 		productIds,
-		currentCityCode: cityCode || GLOBAL_CITY_CODE,
+		currentCityCode: cityCode ?? GLOBAL_CITY_CODE,
 	};
 };
 
@@ -180,7 +180,11 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-export default connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(RecentlyViewedListWrapper);
+export default withZustandStore(
+	connect(mapStateToProps, mapDispatchToProps)(RecentlyViewedListWrapper),
+	{
+		selector: state => ({
+			currentCityCode: getZCurrentCityCode(state),
+		}),
+	},
+);

@@ -1,7 +1,16 @@
+import { createIntlAdapter } from 'I18n/createIntlAdapter';
+import type { TIntlMessages } from 'I18n/types';
+import type { TIntlAdapter } from 'I18n/types';
+
+import enMessages from '../i18n/messages/en.json';
+
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
-import { strings } from 'Constants/strings';
 
 import { validateUniqueFullName } from './validationUtils';
+
+const enIntl = createIntlAdapter(
+	enMessages as unknown as TIntlMessages,
+) as TIntlAdapter<string, string>;
 
 describe('validationUtils', () => {
 	it('util >> validateUniqueFullName', () => {
@@ -30,15 +39,17 @@ describe('validationUtils', () => {
 			validateUniqueFullName({
 				userFields: bookingState.userFields,
 				currentSelectionIndex: 0,
+				intl: enIntl,
 			}),
-		).toEqual(strings.USER_FIELDS_UNQIUE_NAME);
+		).toEqual(enIntl.t('USER_FIELDS_UNQIUE_NAME'));
 
 		expect(
 			validateUniqueFullName({
 				userFields: bookingState.userFields,
 				currentSelectionIndex: 1,
+				intl: enIntl,
 			}),
-		).toEqual(strings.USER_FIELDS_UNQIUE_NAME);
+		).toEqual(enIntl.t('USER_FIELDS_UNQIUE_NAME'));
 
 		bookingState.userFields[0][0].value = 'Manas Kumar 26';
 
@@ -46,6 +57,7 @@ describe('validationUtils', () => {
 			validateUniqueFullName({
 				userFields: bookingState.userFields,
 				currentSelectionIndex: 1,
+				intl: enIntl,
 			}),
 		).toEqual(null);
 
@@ -53,6 +65,7 @@ describe('validationUtils', () => {
 			validateUniqueFullName({
 				userFields: null,
 				currentSelectionIndex: 1,
+				intl: enIntl,
 			}),
 		).toEqual(null);
 
@@ -62,6 +75,7 @@ describe('validationUtils', () => {
 			validateUniqueFullName({
 				userFields: bookingState.userFields,
 				currentSelectionIndex: 0,
+				intl: enIntl,
 			}),
 		).toEqual(null);
 	});

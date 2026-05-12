@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { connect, useDispatch, useSelector } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 // eslint-disable-next-line import/no-named-as-default
 import Router, { withRouter } from 'next/router';
+import { getCurrentCityTimeZone } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { Box, Button, Text } from '@headout/eevee';
 
@@ -23,12 +25,12 @@ import { getDateWeekRange } from 'Utils/pricingUtils';
 import {
 	getBooking,
 	getCalendarInventories,
-	getCurrentCityTimeZone,
 	getItineraryProductId,
 	getPriceFetchingStatus,
 	getPricing,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	confirmAlternateSlot,
@@ -41,7 +43,6 @@ import { removeDateFromInventory } from 'Actions/calendar';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { BNPLChargeInfo } from './components/BNPLChargeInfo';
 import { ComboPageRescheduleSelection } from './components/ComboPageRescheduleSelection';
@@ -66,6 +67,7 @@ const ChooseAlternativePage = ({
 	isPriceFetchInProgress,
 	helmetFunctions,
 }: any) => {
+	const intl = useIntlAdapter();
 	const {
 		lang,
 		piid,
@@ -79,11 +81,7 @@ const ChooseAlternativePage = ({
 	const [slotConfirmed, toggleConfirmationState] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 	const dispatch = useDispatch();
-	const { timeZone } = useSelector(state => {
-		const timeZone = getCurrentCityTimeZone(state);
-
-		return { timeZone };
-	});
+	const timeZone = useZStore(getCurrentCityTimeZone);
 
 	const isBnplBooking = !!booking?.itineraryDetails?.bnpl;
 
@@ -137,12 +135,12 @@ const ChooseAlternativePage = ({
 	useEffect(() => {
 		if (!bookingId || !piid || !token) {
 			notify.show({
-				text: strings.CHOOSE_ALTERNATIVE.INVALID_LINK,
+				text: intl.t('CHOOSE_ALTERNATIVE.INVALID_LINK'),
 				type: 'error',
 				timeout: 16000,
 			});
 		}
-	}, [bookingId, piid, token]);
+	}, [bookingId, intl, piid, token]);
 
 	const redirectToConfirmationPage = useCallback(
 		() =>
@@ -197,7 +195,7 @@ const ChooseAlternativePage = ({
 		}
 
 		if (selectedDate && !isInventoryDataAvailable) {
-			if (isPastDate(selectedDate, timeZone)) {
+			if (isPastDate(selectedDate, timeZone || '')) {
 				const { sortedInventoryDates } = inventoryData;
 				selectedDate = sortedInventoryDates[0];
 			}
@@ -302,7 +300,7 @@ const ChooseAlternativePage = ({
 
 		if (date === originalDate && time === originalTime) {
 			notify.show({
-				text: strings.CHOOSE_ALTERNATIVE.PLEASE_SELECT_VALID_SLOT,
+				text: intl.t('CHOOSE_ALTERNATIVE.PLEASE_SELECT_VALID_SLOT'),
 				type: 'error',
 				timeout: 4000,
 			});
@@ -319,7 +317,7 @@ const ChooseAlternativePage = ({
 		const successCallback = () => {
 			setIsLoading(false);
 			notify.show({
-				text: strings.CHOOSE_ALTERNATIVE.SLOT_UPDATED_SUCCESS,
+				text: intl.t('CHOOSE_ALTERNATIVE.SLOT_UPDATED_SUCCESS'),
 				type: 'success',
 				timeout: 8000,
 			});
@@ -378,7 +376,7 @@ const ChooseAlternativePage = ({
 				}
 				toggleConfirmationState(false);
 				notify.show({
-					text: strings.CHOOSE_ALTERNATIVE.TIME_NOT_AVAILABLE,
+					text: intl.t('CHOOSE_ALTERNATIVE.TIME_NOT_AVAILABLE'),
 					type: 'error',
 					timeout: 4000,
 				});
@@ -411,7 +409,7 @@ const ChooseAlternativePage = ({
 			dispatch(removeDateFromInventory({ id, date }));
 			toggleConfirmationState(false);
 			notify.show({
-				text: strings.CHOOSE_ALTERNATIVE.DATE_NOT_AVAILABLE,
+				text: intl.t('CHOOSE_ALTERNATIVE.DATE_NOT_AVAILABLE'),
 				type: 'error',
 				timeout: 4000,
 			});
@@ -470,6 +468,7 @@ const ChooseAlternativePage = ({
 		inventoryData?.inventoryMap,
 		dispatch,
 		id,
+		intl,
 		isCombo,
 		rescheduleBooking,
 		secureBookingId,
@@ -540,9 +539,9 @@ const ChooseAlternativePage = ({
 								as='button'
 								size='medium'
 								btnType='primary'
-								primaryText={
-									strings.RESCHEDULE_PAGE.CONFIRM_RESCHEDULE
-								}
+								primaryText={intl.t(
+									'RESCHEDULE_PAGE.CONFIRM_RESCHEDULE',
+								)}
 								onClick={handleClick}
 								disabled={slotConfirmed}
 								data-qa-marker='next-button'

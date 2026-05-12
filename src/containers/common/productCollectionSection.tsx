@@ -15,9 +15,9 @@ import {
 	filterSearchResults,
 	getTotalUnavailableResults,
 } from 'Utils/searchListPage';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { SEARCH_RESULT_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const SearchPageWrapper = styled.div`
 	.search-count-display {
@@ -98,6 +98,7 @@ const ProductCollectionSection = ({
 	lang,
 	isFetching,
 }: ProductCollectionSectionProps) => {
+	const intl = useIntlAdapter();
 	const {
 		products: { hits: productHits, tHits: totalResults, nextPageUrl },
 		collections: { hits: collectionHits },
@@ -128,20 +129,20 @@ const ProductCollectionSection = ({
 	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 	const collectionsSearchResultHeading = `<span>${
 		isCityBasedSearch
-			? `${strings.formatString(
-					strings.COLLECTIONS_IN,
+			? `${intl.formatMessage(
+					'COLLECTIONS_IN',
 					'',
 			  )}<b>${cityDisplayName}</b>`
-			: strings.SEARCH_LIST_PAGE.WORLD_COLLECTION
+			: intl.t('SEARCH_LIST_PAGE.WORLD_COLLECTION')
 	}</span>`;
 	const productsSearchResultHeading = `<span>${
 		isCityBasedSearch
-			? strings.formatString(
-					strings.EXPERIENCES_IN,
+			? intl.formatMessage(
+					'EXPERIENCES_IN',
 					'',
 					`<b>${cityDisplayName}</b>`,
 			  )
-			: strings.SEARCH_LIST_PAGE.WORLD_EXPERIENCES
+			: intl.t('SEARCH_LIST_PAGE.WORLD_EXPERIENCES')
 	}</span>`;
 
 	const showMore =
@@ -196,7 +197,7 @@ const ProductCollectionSection = ({
 							btnType='black'
 							variant='secondary'
 							state={isFetching ? 'loading' : 'default'}
-							primaryText={strings.SHOW_MORE}
+							primaryText={intl.t('SHOW_MORE')}
 							onClick={onShowMoreClick}
 							data-qa-marker='product-collection-show-more'
 							data-qa-id='product-collection-show-more'

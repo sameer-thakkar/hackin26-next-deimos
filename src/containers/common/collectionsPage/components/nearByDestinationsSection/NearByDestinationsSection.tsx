@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import type { TCollection } from 'Zustand/entityTypes/collection';
 import { shallow } from 'zustand/shallow';
+import { getCitiesMap } from 'Zustand/slices/cities/utils';
 import { COLLECTION_STORE_KEYS } from 'Zustand/slices/collectionList';
 import { generateNearbyDestinationsStoreKey } from 'Zustand/slices/collectionList/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -18,18 +19,17 @@ import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import {
-	getCitiesMap,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 	isBot,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { nearByDestinationsSectionStyles } from './styles';
 import type { TNearByDestinationsSectionProps } from './types';
@@ -40,23 +40,23 @@ export const NearByDestinationsSection = ({
 	currentCollectionId,
 	isDesktop = true,
 }: TNearByDestinationsSectionProps) => {
+	const intl = useIntlAdapter();
 	const lang = useSelector(getCurrentLanguageCode);
 	const currencyCode = useSelector(getCurrentCurrency);
 	const isBotRequest = useSelector(isBot);
 
-	// Get city display name from Redux store
-	const citiesMap = useSelector(getCitiesMap);
+	const citiesMap = useZStore(getCitiesMap);
 	const cityDisplayName = citiesMap?.[cityCode]?.displayName;
 
 	// Generate heading from city display name
 	const heading = useMemo(() => {
 		return cityDisplayName
-			? strings.formatString(
-					strings.DAY_TRIPS.NEAR_BY_DESTINATIONS_TITLE,
+			? intl.formatMessage(
+					'DAY_TRIPS.NEAR_BY_DESTINATIONS_TITLE',
 					cityDisplayName,
 			  )
 			: '';
-	}, [cityDisplayName]);
+	}, [cityDisplayName, intl]);
 
 	// Generate store key using utility
 	const storeKey = generateNearbyDestinationsStoreKey(
@@ -163,10 +163,8 @@ export const NearByDestinationsSection = ({
 									}
 									isDesktop={isDesktop}
 									strings={{
-										DURATION:
-											strings.ITINERARY.DESCRIPTORS
-												.DURATION,
-										formatString: strings.formatString,
+										DURATION: intl.t('DURATION'),
+										formatString: intl.formatString,
 									}}
 									onClick={() =>
 										trackCardClick(

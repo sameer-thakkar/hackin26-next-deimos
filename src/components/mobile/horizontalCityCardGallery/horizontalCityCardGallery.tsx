@@ -2,6 +2,7 @@ import React, { useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { getCitiesMap, getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { Icon, Text } from '@headout/eevee';
@@ -13,14 +14,14 @@ import Conditional from 'Components/common/conditional';
 
 import { trackEvent } from 'Utils/analytics';
 import { getCityUrl } from 'Utils/cityUtils';
-import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	CITY_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import {
 	carouselOverrideStyles,
@@ -37,24 +38,27 @@ export const HorizontalCityCardGallery = ({
 	sectionTitle,
 	onScrollIntoView,
 }: THorizontalCityCardGallery) => {
-	const currentCityCode = useSelector(getCurrentCityCode);
+	const intl = useIntlAdapter();
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
 	const paramLang = useSelector(getCurrentLanguageCode);
 	const router = useRouter();
 
-	const nearbyCities = useZStore(
-		state =>
+	const nearbyCities = useZStore(state => {
+		const citiesMap = getCitiesMap(state);
+		return (
 			state.nearByCities[currentCityCode]?.map(
-				cityCode => state.cities[cityCode],
-			) ?? [],
-	);
+				cityCode => citiesMap[cityCode],
+			) ?? []
+		);
+	});
 
 	const cityItems = useMemo(
 		() =>
 			nearbyCities?.map((city, index) => {
 				return {
 					id: city.cityCode,
-					title: strings.formatString(
-						strings.THINGS_TO_DO_IN_CITY,
+					title: intl.formatMessage(
+						'THINGS_TO_DO_IN_CITY',
 						city.displayName,
 					),
 					subtitle: city.country.displayName,
@@ -63,7 +67,7 @@ export const HorizontalCityCardGallery = ({
 					renderImageInServer: index < (imagesInView || 0),
 				};
 			}) ?? [],
-		[nearbyCities, paramLang, imagesInView],
+		[nearbyCities, paramLang, imagesInView, intl],
 	);
 
 	const onClick = useCallback(
@@ -99,7 +103,7 @@ export const HorizontalCityCardGallery = ({
 			className={viewAllLinkStyles}
 			onClickCapture={trackSeeAllCitiesClicked}
 		>
-			<Text as='span'>{strings.CMN_SEE_ALL}</Text>
+			<Text as='span'>{intl.t('CMN_SEE_ALL')}</Text>
 			<Conditional if={showChevron}>
 				<Icon
 					svg={SvgChevronRight}

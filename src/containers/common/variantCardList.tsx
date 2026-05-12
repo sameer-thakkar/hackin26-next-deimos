@@ -32,13 +32,13 @@ import {
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
 import { getSelectedDate, getSelectPageExperimentFlow } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	FLEXIBLE_START_TIME,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const StyledWrapper = styled.div`
 	.next-button,
@@ -91,6 +91,7 @@ const VariantCardList = ({
 	pointToPointTransferState,
 	isNewSelectPage = false,
 }: any) => {
+	const intl = useIntlAdapter();
 	const previousSelectedDate = useRef<string | null>(null);
 	const currentSlide = useRef<number>(0);
 	/*
@@ -247,7 +248,7 @@ const VariantCardList = ({
 							}
 							styleClassName='tour-select-button'
 						>
-							{strings.CMN_NEXT}
+							{intl.t('CMN_NEXT')}
 						</Button>
 					</div>
 				) : (
@@ -407,7 +408,7 @@ const VariantCardList = ({
 	}, [selectedDate, selectedVariantId]);
 
 	if (!selectedDate) {
-		return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;
+		return <LSpan>{intl.t('SELECT_DATE_AND_TIME')}</LSpan>;
 	}
 
 	if (!pricing) {

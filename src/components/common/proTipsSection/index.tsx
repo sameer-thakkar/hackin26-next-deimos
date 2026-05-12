@@ -9,13 +9,13 @@ import { LightningIcon } from 'Assets/svg/tipsNotch';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -60,6 +60,7 @@ type TProps = {
 };
 
 const ProTipsSection = ({ tipsList }: TProps) => {
+	const intl = useIntlAdapter();
 	const swiperRef = useRef<TSwiperRefActions | null>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 
@@ -105,7 +106,7 @@ const ProTipsSection = ({ tipsList }: TProps) => {
 			<div className='section-container'>
 				<div className='section-header-container'>
 					<FeedSectionHeader
-						title={strings.PRO_TIPS_TO_PICK}
+						title={intl.t('PRO_TIPS_TO_PICK')}
 						headingType={'h2'}
 						onScrollIntoView={onScrollIntoView}
 					>

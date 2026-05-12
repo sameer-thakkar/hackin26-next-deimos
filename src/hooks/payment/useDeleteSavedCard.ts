@@ -8,10 +8,10 @@ import { sendException } from 'Utils/coralogix/log';
 import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getApiBaseUrl } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { LOG_CATEGORIES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 interface UseDeleteSavedCardProps {
 	onSuccess?: () => void;
@@ -20,6 +20,7 @@ interface UseDeleteSavedCardProps {
 export const useDeleteSavedCard = ({
 	onSuccess,
 }: UseDeleteSavedCardProps = {}) => {
+	const intl = useIntlAdapter();
 	const {
 		query: { lang = 'en' },
 	} = useRouter();
@@ -47,8 +48,9 @@ export const useDeleteSavedCard = ({
 			const errorMessage =
 				error instanceof Error && error.message
 					? error.message
-					: strings.SAVED_CARDS.DELETE_SAVED_CARD
-							.FAILED_TOAST_MESSAGE;
+					: intl.t(
+							'SAVED_CARDS.DELETE_SAVED_CARD.FAILED_TOAST_MESSAGE',
+					  );
 
 			setError(errorMessage);
 			notify.show({

@@ -8,6 +8,7 @@ export interface ILogoSection {
 	forceFullyWhitewash?: boolean;
 	opaqueBgOnWhitewash?: boolean;
 	confirmationPageLogo?: boolean;
+	resetCurrentCityOnClick?: boolean;
 }
 
 export interface IMapStateToProps {

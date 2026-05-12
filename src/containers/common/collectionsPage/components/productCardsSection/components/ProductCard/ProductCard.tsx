@@ -27,8 +27,7 @@ import {
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { checkIsDexTGID } from 'Utils/dex/dexUtils';
 import { getProductBoosterPresentation } from 'Utils/productBoostersUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TProductCardEvents, TProductCardProps } from './types';
 
@@ -60,6 +59,7 @@ export const ProductCard = memo(
 		isMultiVariantComboProduct,
 		isBot,
 	}: TProductCardProps) => {
+		const intl = useIntlAdapter();
 		const router = useRouter();
 		const position = index + 1;
 		const clickUrl = getProductCardClickUrl({
@@ -69,10 +69,11 @@ export const ProductCard = memo(
 		const { boosterLabel, hasBooster, boosterVolume } = useMemo(
 			() =>
 				getProductBoosterPresentation(
+					intl,
 					product.guestCount,
 					lang as TLanguages,
 				),
-			[product.guestCount, lang],
+			[product.guestCount, intl, lang],
 		);
 
 		const handleMoreInfo: React.MouseEventHandler<HTMLButtonElement> =
@@ -130,7 +131,7 @@ export const ProductCard = memo(
 
 				router.push({
 					pathname: clickUrl,
-					query: { scrollTo: strings.PP_HEADING_HIGHLIGHTS },
+					query: { scrollTo: intl.t('PP_HEADING_HIGHLIGHTS') },
 				});
 				trackCardContentClicked(DATA_SECTION_MAP.details);
 			};
@@ -141,12 +142,12 @@ export const ProductCard = memo(
 					variant='tertiary'
 					size='medium'
 					onClick={onClick}
-					primaryText={
-						strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS
-					}
+					primaryText={intl.t(
+						'COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS',
+					)}
 				/>
 			);
-		}, [clickUrl, router, trackCardContentClicked]);
+		}, [clickUrl, intl, router, trackCardContentClicked]);
 
 		const mwebCheckAvailabilityCTA = useMemo(() => {
 			const onClick: React.MouseEventHandler<
@@ -158,7 +159,9 @@ export const ProductCard = memo(
 				if (isMultiVariantComboProduct) {
 					router.push({
 						pathname: clickUrl,
-						query: { scrollTo: strings.PP_HEADING_VARIANT_SECTION },
+						query: {
+							scrollTo: intl.t('PP_HEADING_VARIANT_SECTION'),
+						},
 					});
 				} else {
 					const bookingFlowUrl = generateBookingFlowUrl();
@@ -171,13 +174,14 @@ export const ProductCard = memo(
 			return (
 				<Button
 					as='button'
-					primaryText={strings.CBB_CHECK_AVAIL}
+					primaryText={intl.t('CBB_CHECK_AVAIL')}
 					onClick={onClick}
 				/>
 			);
 		}, [
 			clickUrl,
 			generateBookingFlowUrl,
+			intl,
 			isMultiVariantComboProduct,
 			router,
 			trackCardContentClicked,
@@ -206,7 +210,9 @@ export const ProductCard = memo(
 				let finalUrl;
 
 				if (isMultiVariantComboProduct) {
-					finalUrl = `${clickUrl}?scrollTo=${strings.PP_HEADING_VARIANT_SECTION}`;
+					finalUrl = `${clickUrl}?scrollTo=${intl.t(
+						'PP_HEADING_VARIANT_SECTION',
+					)}`;
 				} else {
 					finalUrl = generateBookingFlowUrl();
 				}
@@ -216,6 +222,7 @@ export const ProductCard = memo(
 			[
 				clickUrl,
 				generateBookingFlowUrl,
+				intl,
 				isMultiVariantComboProduct,
 				trackCardContentClicked,
 			],
@@ -223,12 +230,14 @@ export const ProductCard = memo(
 
 		const handleHighlightsClick = useCallback(() => {
 			// Navigate to product page and scroll to highlights section
-			const urlWithScroll = `${clickUrl}?scrollTo=${strings.PP_HEADING_HIGHLIGHTS}`;
+			const urlWithScroll = `${clickUrl}?scrollTo=${intl.t(
+				'PP_HEADING_HIGHLIGHTS',
+			)}`;
 			window.open(urlWithScroll, '_blank');
 
 			// Track as MORE_DETAILS event
 			trackCardContentClicked(DATA_SECTION_MAP.details);
-		}, [clickUrl, trackCardContentClicked]);
+		}, [clickUrl, intl, trackCardContentClicked]);
 
 		const productWithPosition = useMemo(
 			() => ({ ...product, position }),
@@ -282,7 +291,7 @@ export const ProductCard = memo(
 				labels,
 				trackingContext,
 				aiGuideBoosterText: checkIsDexTGID(product.id)
-					? strings.DEX_AUDIOGUIDE.AI_GUIDE_BOOSTER_TEXT
+					? intl.t('DEX_AUDIOGUIDE.AI_GUIDE_BOOSTER_TEXT')
 					: null,
 				isPinnedCard:
 					highlightedProductId && product.id === highlightedProductId,
@@ -305,6 +314,7 @@ export const ProductCard = memo(
 				onInfoClick,
 				handleMoreInfo,
 				isBot,
+				intl,
 			],
 		);
 

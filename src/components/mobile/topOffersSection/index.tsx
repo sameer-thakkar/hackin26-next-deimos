@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import type { MediaType, TMedia } from 'Zustand/entityTypes/generics';
 import type { TProduct } from 'Zustand/entityTypes/product';
 import { shallow } from 'zustand/shallow';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { Text } from '@headout/eevee';
@@ -17,13 +18,10 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import StarIcon from 'Assets/svg/starIcon';
 
 import useOnScreen from 'Hooks/useOnScreen';
-import {
-	getCurrentCityCode,
-	getProductListDataByCityCode,
-} from 'Utils/stateUtils';
+import { getProductListDataByCityCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
-import { PRODUCT_CARD_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
+import { GLOBAL_CITY_CODE, PRODUCT_CARD_TYPE } from 'Constants/constants';
 
 import MiniVerticalCard from '../miniProductCard/verticalCard';
 
@@ -43,13 +41,14 @@ const TopOffers = ({
 	filterType,
 	sectionTitle,
 }: TTopOffersProps) => {
+	const intl = useIntlAdapter();
 	const offerLabels = [
-		strings.SAVE_AT_LEAST_10,
-		strings.TOP_OFFERS,
-		strings.GUARANTEED_SAVINGS,
+		intl.t('SAVE_AT_LEAST_10'),
+		intl.t('TOP_OFFERS'),
+		intl.t('GUARANTEED_SAVINGS'),
 	];
 	const styles = sectionStyles();
-	const cityCode = useSelector(state => getCurrentCityCode(state));
+	const cityCode = useZStore(getCurrentCityCode) || GLOBAL_CITY_CODE;
 	const paramKey = getProductListParamKey({
 		entityType: entityType ?? '',
 		entityId: entityId ?? '',

@@ -11,10 +11,25 @@ import { css } from '@headout/pixie/css';
 import { trackEvent } from 'Utils/analytics';
 import { isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { intlAdapter } from 'I18n/intlAdapter';
+import { loadMessages, normalizeBundledLangKey } from 'I18n/loadMessages';
 
-import { strings } from 'Constants/strings';
+import { DEFAULT_LANG } from 'Constants/constants';
 
 const defaultTimeout = 8000; // ms
+
+/** Resolves intl for generic client-side toast errors outside React. */
+const getClientIntlForUnknownError = async () => {
+	if (typeof document === 'undefined') {
+		const messages = await loadMessages({ lang: DEFAULT_LANG });
+		return intlAdapter({ messages: messages as any });
+	}
+
+	const messages = await loadMessages({
+		lang: normalizeBundledLangKey(document.documentElement.lang),
+	});
+	return intlAdapter({ messages: messages as any });
+};
 
 export type TToastType =
 	| 'error'
@@ -108,8 +123,14 @@ const showNetworkError = (err: any) => {
 	sendAnalyticsEvent(err); // Send Analytics Events in case of API Failure
 	if (err?.status && (err.localisedMessage || err.message))
 		show({ text: err.localisedMessage || err.message, type: 'error' });
-	if (!(err.message || err.localisedMessage))
-		show({ text: strings.UNKNOWN_ERROR, type: 'error' });
+	if (!(err.message || err.localisedMessage)) {
+		void getClientIntlForUnknownError().then(intl =>
+			show({
+				text: intl.t('UNKNOWN_ERROR'),
+				type: 'error',
+			}),
+		);
+	}
 };
 
 const showConfirmation = ({

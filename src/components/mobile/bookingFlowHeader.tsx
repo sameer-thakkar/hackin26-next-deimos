@@ -16,9 +16,9 @@ import { HelpIconLight } from 'Assets/svg/header/HelpIconLight';
 import { trackEvent } from 'Utils/analytics';
 import { isExternalSeatmapProduct } from 'Utils/bookingFlowUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -107,11 +107,12 @@ const BookingFlowHeader = ({
 	isExperimentalSelectPage,
 	useCustomTitle = false,
 }: BookingFlowHeaderProps) => {
+	const intl = useIntlAdapter();
 	const getTitle = () =>
 		stage === BOOKING_FLOW_STAGE.CHECKOUT && !useCustomTitle
-			? strings.CPCB_CONFIRM_N_PAY
+			? intl.t('CPCB_CONFIRM_N_PAY')
 			: isExperimentalSelectPage && !useCustomTitle
-			? strings.NEW_SELECT_PAGE.SELECT_OPTIONS
+			? intl.t('NEW_SELECT_PAGE.SELECT_OPTIONS')
 			: title;
 
 	return (

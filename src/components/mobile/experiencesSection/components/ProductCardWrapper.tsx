@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import type { TProductInfo } from '@headout/espeon/components/ProductCard';
@@ -9,6 +10,7 @@ import Spark from '@headout/onix/web/ui/stroke/Spark';
 
 import type { TProductCardWrapperProps } from 'Components/mobile/experiencesSection/types';
 
+import { getIntlProductCardLabels } from 'Utils/productCardIntlUtils';
 import {
 	getCityParamForProductUrl,
 	getDescriptorByType,
@@ -17,13 +19,12 @@ import {
 } from 'Utils/productUtils';
 import {
 	getCurrenciesMap,
-	getCurrentCityCode,
 	getCurrentLanguageCode,
 	getCurrentPage,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { DESCRIPTORS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 export const ProductCardWrapper: React.FC<TProductCardWrapperProps> = ({
 	id,
@@ -33,8 +34,9 @@ export const ProductCardWrapper: React.FC<TProductCardWrapperProps> = ({
 	onCardView,
 	trackCardClick,
 }) => {
+	const intl = useIntlAdapter();
 	const productData = useZStore(state => state.products[id]);
-	const currentCityCode = useSelector(state => getCurrentCityCode(state));
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
 	const paramCity = getCityParamForProductUrl({
 		currentCityCode,
 		primaryCityCode: productData?.primaryCity?.code,
@@ -100,13 +102,23 @@ export const ProductCardWrapper: React.FC<TProductCardWrapperProps> = ({
 		() =>
 			showBooster
 				? getProductBoosters({
+						intl,
 						productCard: productData,
 						productCityDisplayName: primaryCity?.displayName ?? '',
 						pageType,
 				  })
 				: { l1Booster: undefined, l2Booster: undefined },
-		[showBooster, productData, primaryCity?.displayName, pageType],
+		[showBooster, intl, productData, primaryCity?.displayName, pageType],
 	);
+	const labels = useMemo(
+		() =>
+			getIntlProductCardLabels(intl, {
+				includePriceVariesByGroupSize: true,
+			}),
+		[intl],
+	);
+	const descriptorLabel = intl.t('PPD_INSTANT_CONFIRMATION');
+	const freeCancellationLabel = intl.t('PPD_FREE_CANCEL');
 
 	const handleOnClick = useCallback(
 		(product: TProductInfo) => {
@@ -164,24 +176,17 @@ export const ProductCardWrapper: React.FC<TProductCardWrapperProps> = ({
 			productCardPosition={productCardPosition}
 			product={cardData}
 			lang={currentLang}
-			labels={{
-				new: strings.CMN_NEW,
-				from: strings.FROM,
-				offPercentage: strings.OFF_PERCENT,
-				cashbackText: strings.PRODUCT_CARD.CASHBACK,
-				priceVariesByGroupSize: strings.PRICE_VARIES_BY_GROUP_SIZE,
-			}}
+			labels={labels}
 			currencyList={currenciesMap ? Object.values(currenciesMap) : []}
 			l1Booster={
-				l1Booster ?? hasFreeCancellationBooster
-					? strings.PPD_FREE_CANCEL
-					: undefined
+				l1Booster ??
+				(hasFreeCancellationBooster ? freeCancellationLabel : undefined)
 			}
 			l2Booster={l2Booster}
 			descriptor={
 				hasDescriptors
 					? {
-							label: strings.PPD_INSTANT_CONFIRMATION,
+							label: descriptorLabel,
 							icon: Spark,
 					  }
 					: undefined

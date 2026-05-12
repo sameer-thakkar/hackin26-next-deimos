@@ -279,7 +279,7 @@ export const productListStoreLoaders: TStateCreator<TProductListLoaders> = (
 	}) => {
 		try {
 			// Get base URL using getApiCDNBaseUrlV2
-			const baseUrl = getApiCDNBaseUrlV2({});
+			const baseUrl = getApiCDNBaseUrlV2();
 
 			// Parse existing endpoint URL
 			const url = new URL(endpoint, baseUrl);

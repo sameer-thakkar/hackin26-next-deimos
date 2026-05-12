@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react';
 import { useSelector } from 'react-redux';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { EOrientation } from '@headout/espeon/components/MiniProductCard';
 
@@ -10,11 +12,7 @@ import {
 	getCityParamForProductUrl,
 	getProductCardClickUrl,
 } from 'Utils/productUtils';
-import {
-	getCurrentCityCode,
-	getCurrentLanguageCode,
-	getProductCard,
-} from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getProductCard } from 'Utils/stateUtils';
 
 import type { TMedia } from 'ReduxTypes/generics';
 import { MediaSourceType, MediaType } from 'ReduxTypes/generics';
@@ -38,7 +36,7 @@ export const MiniVerticalCardFromId = ({
 	const productCardData: MCrossSellRecommendations.IProduct = useSelector(
 		state => getProductCard(state, id),
 	);
-	const currentCityCode = useSelector(state => getCurrentCityCode(state));
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
 	const {
 		media,
 		name,

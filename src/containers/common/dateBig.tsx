@@ -10,7 +10,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { PromoIcon } from 'Assets/svg/promoIcon';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 /* Colors, Labels, Constants */
 import colors from 'Static/typography/colors';
@@ -242,22 +242,30 @@ interface DateBigProps {
 	highlightSelectedDate?: boolean;
 }
 
-class DateBig extends React.Component<DateBigProps, {}> {
-	onClick = () => {
-		const { onClick } = this.props;
+const DateBig = ({
+	dateAsString,
+	cutPrice,
+	price,
+	isAvailable,
+	isEmpty,
+	isMinPrice,
+	onClick,
+	// @ts-expect-error TS(2339): Property 'isSvgOrSeatmap' does not exist on type '... Remove this comment to see the full error message
+	isSvgOrSeatmap,
+	fullDate,
+	selectedDate,
+	hidePrice,
+	// @ts-expect-error TS(2339): Property 'hasDiscount' does not exist on type 'Rea... Remove this comment to see the full error message
+	hasDiscount,
+	highlightSelectedDate = true,
+}: DateBigProps) => {
+	const intl = useIntlAdapter();
+
+	const handleClick = () => {
 		if (onClick) onClick();
 	};
 
-	getPriceDiv = () => {
-		const {
-			price,
-			cutPrice,
-			isAvailable,
-			isMinPrice,
-			// @ts-expect-error TS(2339): Property 'isSvgOrSeatmap' does not exist on type '... Remove this comment to see the full error message
-			isSvgOrSeatmap,
-		} = this.props;
-
+	const getPriceDiv = () => {
 		const cutPriceDiv = cutPrice ? (
 			<div className='cut-price-wrapper'>
 				<span className='cut-price'>{cutPrice}</span>
@@ -283,60 +291,44 @@ class DateBig extends React.Component<DateBigProps, {}> {
 			// @ts-expect-error TS(2769): No overload matches this call.
 			<PriceWrapper unavailable={!isAvailable}>
 				<span className='sold-out'>
-					{strings.CMN_SOLD_OUT.toLowerCase()}
+					{intl.t('CMN_SOLD_OUT').toLowerCase()}
 				</span>
 			</PriceWrapper>
 		);
 	};
 
-	render() {
-		const {
-			dateAsString,
-			isEmpty,
-			isAvailable,
-			selectedDate,
-			fullDate,
-			hidePrice,
-			// @ts-expect-error TS(2339): Property 'isSvgOrSeatmap' does not exist on type '... Remove this comment to see the full error message
-			isSvgOrSeatmap,
-			// @ts-expect-error TS(2339): Property 'hasDiscount' does not exist on type 'Rea... Remove this comment to see the full error message
-			hasDiscount,
-			highlightSelectedDate = true,
-		} = this.props;
+	const selected = fullDate === selectedDate;
+	return isEmpty ? (
+		<DateBigWrapper
+			// @ts-expect-error TS(2769): No overload matches this call.
+			isSvgOrSeatmap={isSvgOrSeatmap}
+			className={`empty`}
+		/>
+	) : (
+		<DateBigWrapper
+			// @ts-expect-error TS(2769): No overload matches this call.
+			isSvgOrSeatmap={isSvgOrSeatmap}
+			className={classNames({
+				unavailable: !isAvailable,
+				'selected-date': highlightSelectedDate && selected,
+			})}
+			aria-label={dateAsString}
+			role='button'
+			aria-hidden={!isAvailable}
+			onClick={handleClick}
+		>
+			<div className='date-label'>
+				<Conditional if={hasDiscount && isAvailable}>
+					<span className='promo-icon'>
+						<PromoIcon />
+					</span>
+				</Conditional>
+				<LSpan>{dateAsString}</LSpan>
+			</div>
 
-		const selected = fullDate === selectedDate;
-		return isEmpty ? (
-			<DateBigWrapper
-				// @ts-expect-error TS(2769): No overload matches this call.
-				isSvgOrSeatmap={isSvgOrSeatmap}
-				className={`empty`}
-			/>
-		) : (
-			<DateBigWrapper
-				// @ts-expect-error TS(2769): No overload matches this call.
-				isSvgOrSeatmap={isSvgOrSeatmap}
-				className={classNames({
-					unavailable: !isAvailable,
-					'selected-date': highlightSelectedDate && selected,
-				})}
-				aria-label={dateAsString}
-				role='button'
-				aria-hidden={!isAvailable}
-				onClick={this.onClick}
-			>
-				<div className='date-label'>
-					<Conditional if={hasDiscount && isAvailable}>
-						<span className='promo-icon'>
-							<PromoIcon />
-						</span>
-					</Conditional>
-					<LSpan>{dateAsString}</LSpan>
-				</div>
-
-				<Conditional if={!hidePrice}>{this.getPriceDiv()}</Conditional>
-			</DateBigWrapper>
-		);
-	}
-}
+			<Conditional if={!hidePrice}>{getPriceDiv()}</Conditional>
+		</DateBigWrapper>
+	);
+};
 
 export default DateBig;

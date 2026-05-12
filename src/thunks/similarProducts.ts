@@ -28,9 +28,7 @@ const commonFetchSimilarProducts =
 				currencyCode,
 			);
 			const langParam = getApiLanguageParameter(lang);
-			const url = `${getApiCDNBaseUrlV2({
-				state: getState(),
-			})}/api/v6/tour-groups/${id}/similar-products?limit=${count}${langParam}${currencyParam}`;
+			const url = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/${id}/similar-products?limit=${count}${langParam}${currencyParam}`;
 			const requestOptions = req
 				? { headers: { cookie: req.headers.cookie } }
 				: {};

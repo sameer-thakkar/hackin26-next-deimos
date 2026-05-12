@@ -6,8 +6,9 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import { CASHBACK_LOTTIE_URL } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -61,6 +62,7 @@ const InfoDrawer: React.FC<React.PropsWithChildren<InfoDrawerProps>> = ({
 	setIsVisible,
 	cashback,
 }) => {
+	const intl = useIntlAdapter();
 	const lottieContainerRef = useRef<HTMLDivElement | null>(null);
 
 	useEffect(() => {
@@ -102,14 +104,11 @@ const InfoDrawer: React.FC<React.PropsWithChildren<InfoDrawerProps>> = ({
 
 			<CashbackCopy>
 				<StyledTitle>
-					{strings.formatString(
-						strings.GET_CASHBACK_HEADER,
-						cashback,
-					)}
+					{intl.formatMessage('GET_CASHBACK_HEADER', cashback)}
 				</StyledTitle>
 
 				<StyledText>
-					{strings.formatString(strings.BBC_CASHBACK_INFO, cashback)}
+					{intl.formatMessage('BBC_CASHBACK_INFO', cashback)}
 				</StyledText>
 			</CashbackCopy>
 		</PopUpSlide>

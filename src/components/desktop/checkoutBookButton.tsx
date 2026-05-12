@@ -8,10 +8,10 @@ import PayPalButton from 'Components/common/payPal/payPalButton';
 import { PayPalPayLaterButton } from 'Components/common/payPal/payPalPayLaterButton';
 
 import { useGetButtonState } from 'Hooks/useGetCheckoutButtonState';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TPaymentMethod } from 'Constants/constants';
 import { PAYMENT_METHOD } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import lock from 'Static/svg/desktop/lock.svg';
 
@@ -55,7 +55,8 @@ const CheckoutBookButton = ({
 	position = 'Checkout Form',
 	shouldRedirectToRetryPage = true,
 }: TCheckoutBookButton) => {
-	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
+	const intl = useIntlAdapter();
+	let bookingButtonText = bookButtonText || intl.t('CPCB_CONFIRM_N_PAY');
 	const { isButtonDisabled, isButtonLoading } = useGetButtonState();
 
 	switch (paymentMethod) {

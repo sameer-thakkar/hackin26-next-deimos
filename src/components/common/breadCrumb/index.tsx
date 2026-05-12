@@ -1,11 +1,19 @@
 import React, { useCallback, useMemo } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 import { Breadcrumb } from '@headout/eevee';
 
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 
 import type { IBreadCrumbProps } from './interface';
+
+type BreadcrumbLinkProps = React.ComponentProps<typeof Link>;
+
+const BreadcrumbLink = ({
+	prefetch: _prefetch,
+	...props
+}: BreadcrumbLinkProps) => <Link {...props} prefetch={false} />;
 
 const BreadCrumb = ({
 	linkTexts,
@@ -17,6 +25,7 @@ const BreadCrumb = ({
 	target = '_self',
 	isMobile,
 }: IBreadCrumbProps) => {
+	const router = useRouter();
 	useBreadcrumbValidationLogger(linkTexts, linkUrls, linkTypes);
 
 	const handleClick = useCallback(
@@ -28,19 +37,24 @@ const BreadCrumb = ({
 		[linkTypes, trackNavigationBreadcrumbsClick],
 	);
 
+	const getHref = useCallback(
+		(index: number) => linkUrls[index] || router.asPath || '/',
+		[linkUrls, router.asPath],
+	);
+
 	return (
 		<Breadcrumb.Root
 			size={isMobile ? 'sm' : 'lg'}
 			bgTheme={bgTheme}
 			scrollable={scrollable || isMobile}
 			target={target}
-			itemAs={Link}
+			itemAs={BreadcrumbLink}
 		>
 			{linkTexts.map((text, index) => (
 				<Breadcrumb.Item
 					key={`${index}-${text}`}
 					text={text}
-					href={linkUrls[index]}
+					href={getHref(index)}
 					selected={index === linkTexts.length - 1}
 					{...(trackNavigationBreadcrumbsClick && {
 						onClick: handleClick(index),

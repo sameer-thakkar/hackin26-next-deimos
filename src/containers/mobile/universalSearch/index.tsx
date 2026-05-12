@@ -3,7 +3,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import Router from 'next/router';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import {
 	RECENTLY_SEARCHED,
@@ -35,12 +39,11 @@ import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
 import {
 	getActiveModal,
 	getAllCollectionIds,
-	getCitiesMap,
 	getCollectionsMap,
-	getCurrentCity,
 	getCurrentLanguageCode,
 	getCurrentPage,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchCollections } from 'Thunks/collections';
 
@@ -52,7 +55,6 @@ import {
 	SEARCH_LOCATION,
 	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -74,22 +76,23 @@ const NoSearchResults = dynamic(
 const UNIVERSAL_SEARCH_RESULTS_WRAPPER = 'universal-search-results-wrapper';
 
 const UniversalSearch = ({ visible, onClose }: TProps) => {
+	const intl = useIntlAdapter();
+	const currentCity = useZStore(getZCurrentCity);
+	const citiesMap = useZStore(getZCitiesMap);
+	const currentCityCode = currentCity?.cityCode;
+
 	const {
-		currentCity,
 		lang,
 		collectionsMap,
 		collectionIds,
 		activeModal,
 		currentPage,
-		citiesMap,
 	}: TReduxStateProps = useSelector(state => ({
-		currentCity: getCurrentCity(state),
 		lang: getCurrentLanguageCode(state),
 		collectionsMap: getCollectionsMap(state),
 		collectionIds: getAllCollectionIds(state) || [],
 		activeModal: getActiveModal(state),
 		currentPage: getCurrentPage(state),
-		citiesMap: getCitiesMap(state),
 	}));
 	const dispatch = useDispatch();
 
@@ -107,9 +110,6 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
-		topCategorySearchCodeResults,
-		topSubCategorySearchCodeResults,
-		rawSearchResults,
 		experimentationInfoByType,
 		suggestionsRequestId,
 	} = useSearchResults(universalInputValue, lang);
@@ -177,7 +177,6 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 
 		handleSearchBarDropdownEvent({
 			initialState,
-			query: universalInputValue,
 		});
 		if (!recentCitySearches?.length) setShouldFetchClosebyCities(true);
 		setIsUniversalSearchInputFocused(true);
@@ -191,28 +190,11 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		inputRef.current?.focus();
 	};
 
-	const handleSearchSubmitOnKeyboard = () => {
-		const hasInputValue = universalInputValue.trim();
-		const hasSearchResultsAndUrl =
-			combinedSearchResults.length && searchPageUrl;
-
-		if (!hasInputValue || !hasSearchResultsAndUrl) {
-			inputRef.current?.blur();
-			return;
-		}
-
-		handleResultsClick({
-			searchType: ANALYTICS_PROPERTIES.ENTER_KEY,
-		});
-		Router.push(searchPageUrl);
-	};
-
 	const handleKeyDown = (event: React.KeyboardEvent) => {
 		const { key } = event;
 
 		if (key === 'Enter') {
-			event.preventDefault();
-			handleSearchSubmitOnKeyboard();
+			inputRef.current.blur();
 		}
 	};
 
@@ -221,7 +203,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 			case isUniversalSearchInputFocused:
 				return '';
 			default:
-				return strings.CITY_SEARCH_PAGE.HEADING_MOBILE;
+				return intl.t('CITY_SEARCH_PAGE.HEADING_MOBILE');
 		}
 	};
 
@@ -291,20 +273,15 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 	}, []);
 
 	const combinedSearchResults = getCombinedSearchResults({
-		rawSearchResults,
 		topCitySearchCodeResults,
 		topProductSearchCodeResults,
 		topCollectionsSearchCodeResults,
-		topCategorySearchCodeResults,
-		topSubCategorySearchCodeResults,
 		universalInputValue,
 	});
 	const doesUniversalSearchResultExists = !!(
 		topCitySearchCodeResults?.length > 0 ||
 		topProductSearchCodeResults?.length > 0 ||
-		topCollectionsSearchCodeResults?.length > 0 ||
-		topCategorySearchCodeResults?.length > 0 ||
-		topSubCategorySearchCodeResults?.length > 0
+		topCollectionsSearchCodeResults?.length > 0
 	);
 	const noResultsFound =
 		universalInputValue &&
@@ -344,7 +321,9 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 							onBlur={handleSearchBlur}
 							onKeyDown={handleKeyDown}
 							ref={inputRef}
-							aria-label={strings.CITY_SEARCH_PAGE.HEADING_MOBILE}
+							aria-label={intl.t(
+								'CITY_SEARCH_PAGE.HEADING_MOBILE',
+							)}
 						/>
 					</SearchInputContainer>
 
@@ -369,14 +348,14 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 					>
 						<Conditional if={showCloseByCities}>
 							<SearchResults
-								title={strings.CITY_SEARCH_PAGE.CLOSE_CITIES}
+								title={intl.t('CITY_SEARCH_PAGE.CLOSE_CITIES')}
 								results={closeByCities}
 								numberOfResults={3}
 								isNearBy
 								handleResultsClick={handleResultsClick}
 							/>
 							<SearchResults
-								title={strings.TOP_THINGS_TO_DO_WORLDWIDE}
+								title={intl.t('TOP_THINGS_TO_DO_WORLDWIDE')}
 								results={detailedCollectionData}
 								numberOfResults={5}
 								isRecentSearches
@@ -388,7 +367,9 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 
 						<Conditional if={showRecentSearches}>
 							<SearchResults
-								title={strings.CITY_SEARCH_PAGE.RECENT_SEARCHES}
+								title={intl.t(
+									'CITY_SEARCH_PAGE.RECENT_SEARCHES',
+								)}
 								results={recentCitySearches}
 								numberOfResults={5}
 								isRecentSearches={true}
@@ -404,7 +385,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 						id={UNIVERSAL_SEARCH_RESULTS_WRAPPER}
 					>
 						<SearchResults
-							title={strings.SEARCH_RESULTS}
+							title={intl.t('SEARCH_RESULTS')}
 							results={combinedSearchResults}
 							numberOfResults={MAX_RESULTS_SEARCH_DROPDOWN}
 							isSearchResults
@@ -412,7 +393,12 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 						/>
 
 						<Conditional if={combinedSearchResults.length}>
-							<Link href={searchPageUrl} passHref legacyBehavior>
+							<Link
+								prefetch={false}
+								href={searchPageUrl}
+								passHref
+								legacyBehavior
+							>
 								<SearchResultLinks
 									className='result-link'
 									onClick={handleSearchPageLinkClick}
@@ -424,7 +410,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 									</div>
 									<div className={'search-item-container'}>
 										<LSpan className='search-text '>
-											{strings.SEE_MORE_RESULTS_FOR}
+											{intl.t('SEE_MORE_RESULTS_FOR')}
 										</LSpan>
 										<p className='query-text'>
 											{universalInputValue}

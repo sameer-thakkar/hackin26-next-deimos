@@ -18,7 +18,7 @@ export const fetchPoiInfoById = async ({
 	operatingSchedules = false,
 	language,
 }: TParams): Promise<{ poi: TPoi }> => {
-	const baseUrl = `${getApiCDNBaseUrlV2({})}/api/v1/pois/${poiId}`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v1/pois/${poiId}`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		content,

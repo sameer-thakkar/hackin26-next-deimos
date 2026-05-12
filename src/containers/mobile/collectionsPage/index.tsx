@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { shallowEqual, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { shallow } from 'zustand/shallow';
+import { getCityByCode, getCurrentCity } from 'Zustand/slices/cities/utils';
 import { getCollectionBasicInfoById } from 'Zustand/slices/collectionBasicInfo';
 import { getProductById } from 'Zustand/slices/product';
 import type { TStoreState } from 'Zustand/type';
@@ -36,12 +37,8 @@ import {
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
 import { isExternalWhitelabel } from 'Utils/hostUtils';
-import {
-	getCity,
-	getCurrentCity,
-	getHost,
-	isBot as isBotSelector,
-} from 'Utils/stateUtils';
+import { getHost, isBot as isBotSelector } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ECollectionType } from 'ReduxTypes/collection';
 
@@ -51,7 +48,6 @@ import {
 	PLATFORM_NAME,
 } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { collectionsPageRecipe, whitelabelBreadCrumbStyle } from './styles';
 import type { TCollectionsPageProps, TIdleWindow } from './types';
@@ -119,6 +115,7 @@ const CollectionsPage = ({
 	query,
 	hideHeadoutCarousel = false,
 }: TCollectionsPageProps) => {
+	const intl = useIntlAdapter();
 	const [productFilter, setProductFilter] = useState<ECollectionCardFilter>(
 		ECollectionCardFilter.ALL,
 	);
@@ -202,15 +199,15 @@ const CollectionsPage = ({
 
 	const isDayTripCollection = collectionType === ECollectionType.DAY_TRIP;
 
-	const { cityDisplayName, cityUrlSlugs } = useSelector(state => {
+	const { cityDisplayName, cityUrlSlugs } = useZStore(state => {
 		const city = validSecondaryCityCode
-			? getCity(state, validSecondaryCityCode)
+			? getCityByCode(state, validSecondaryCityCode)
 			: getCurrentCity(state);
 		return {
 			cityDisplayName: city?.displayName ?? '',
 			cityUrlSlugs: city?.urlSlugs,
 		};
-	}, shallowEqual);
+	}, shallow);
 	const isBot = useSelector(isBotSelector);
 	const host = useSelector(getHost);
 	const isExternalWhitelabelHost = isExternalWhitelabel({ host });
@@ -247,8 +244,9 @@ const CollectionsPage = ({
 					urlSlugs: cityUrlSlugs,
 				},
 				lang,
+				intl,
 			}),
-		[collectionsInfo, cityDisplayName, cityUrlSlugs, lang],
+		[collectionsInfo, cityDisplayName, cityUrlSlugs, intl, lang],
 	);
 	const shouldShowBlogSection = isBlogSupportedLang(lang);
 
@@ -323,12 +321,12 @@ const CollectionsPage = ({
 	const similarCollectionsHeading = useMemo(
 		() =>
 			String(
-				strings.formatString(
-					strings.TOP_ATTRACTION.SIMILAR_COLLECTION,
+				intl.formatMessage(
+					'TOP_ATTRACTION.SIMILAR_COLLECTION',
 					cityDisplayName,
 				),
 			),
-		[cityDisplayName, lang],
+		[cityDisplayName, intl],
 	);
 
 	const belowFoldSections = useMemo(
@@ -339,6 +337,7 @@ const CollectionsPage = ({
 				isDayTripCollection,
 				shouldShowBlogSection,
 				secondaryCityCode: validSecondaryCityCode,
+				intl,
 			}),
 		[
 			similarCollectionsHeading,
@@ -346,6 +345,7 @@ const CollectionsPage = ({
 			isDayTripCollection,
 			shouldShowBlogSection,
 			validSecondaryCityCode,
+			intl,
 		],
 	);
 
@@ -355,7 +355,7 @@ const CollectionsPage = ({
 		<Box className={styles.root}>
 			<FloatingActionButton
 				isVisible={showFloatingActionButton}
-				buttonText={strings.CPEX_VIEW_ALL}
+				buttonText={intl.t('CPEX_VIEW_ALL')}
 				targetSectionRef={experiencesSectionRef}
 				onTrackCTA={trackViewAllExperiencesCTA}
 				size='small'

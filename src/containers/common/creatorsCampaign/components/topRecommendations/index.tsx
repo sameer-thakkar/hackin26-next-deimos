@@ -10,13 +10,13 @@ import NavigationButtons from 'Components/desktop/navigationButtons';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { getProductIdListFromTag } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	GLOBAL_HEADOUT_PICKS_TAG,
 	HEADOUT_PICKS_EXPERIENCES,
 	TOP_RECOMMENDATIONS_QA_MARKER,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { styles } from './styles';
 
@@ -24,6 +24,7 @@ const TOP_RECOMMENDATIONS_ARIA_LABEL =
 	"Headout's top recommendations carousel. Use left and right arrow keys to navigate through recommendations.";
 
 export const TopRecommendations = () => {
+	const intl = useIntlAdapter();
 	const carouselRef = useRef<TSwiperRefActions | null>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 
@@ -40,7 +41,7 @@ export const TopRecommendations = () => {
 		<Box className={styles.container}>
 			<FeedSectionHeader
 				onScrollIntoView={() => {}}
-				title={strings.CTP_CFP_HEADOUT_PICKS.title}
+				title={intl.t('CTP_CFP_HEADOUT_PICKS.title')}
 			>
 				<NavigationButtons
 					showLeftArrow={showLeftArrow}

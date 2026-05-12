@@ -1,13 +1,22 @@
 import { useCallback, useMemo, useState } from 'react';
 import { connect } from 'react-redux';
 import { useRouter } from 'next/router';
+import { CITY_SORT_TYPE } from 'Services/city/fetchCitiesByParams';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { createGlobalStyle } from 'styled-components';
+import {
+	getCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+	getFooterCitiesCount,
+	getRankedCitiesByKey,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 // eslint-disable-next-line import/no-unresolved
 import tokens from '@headout/aer/src/tokens/index';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Icon } from '@headout/eevee';
+import Chatbox from '@headout/onix/web/ui/stroke/Chatbox';
 import Help from '@headout/onix/web/ui/stroke/Help';
 import Mail from '@headout/onix/web/ui/stroke/Mail';
 import Phone from '@headout/onix/web/ui/stroke/Phone';
@@ -34,11 +43,8 @@ import {
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getCurrentCityCode,
 	getCurrentLanguageCode,
 	getCurrentPage,
-	getDiscoverableCitiesCount,
-	getDiscoverableCityCodes,
 	getDomainConfig,
 	getDomainLogoConfig,
 	getHost,
@@ -51,6 +57,7 @@ import {
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
 import { openZendeskChatWidget } from 'Utils/zenchatUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { SUPPORT_EVENT_SOURCE } from 'Constants/analytics';
 import {
@@ -61,9 +68,7 @@ import {
 	HEADOUT_STUDIO_LINK,
 	INFLUENCER_PROGRAM_LINK,
 	JOIN_HEADOUT_LINK,
-	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -327,16 +332,13 @@ const footerBottomLinksStyles = css({
 });
 
 type FooterElementsProps = {
-	city?: any;
 	host?: string;
 	currentPage?: string;
 	landingUrl?: string;
-	currentCityCode?: string;
 	languageCode?: string;
 	logo?: any;
 	showFooter?: boolean;
 	showCitiesList?: boolean;
-	discoverableCitiesCount?: number;
 };
 
 type FooterLink = {
@@ -364,15 +366,15 @@ const GlobalStyle = createGlobalStyle`
 `;
 
 const FooterElements = (props: FooterElementsProps) => {
-	const {
-		currentCityCode,
-		landingUrl,
-		city: { citiesMap },
-		host,
-		languageCode,
-		showCitiesList,
-		discoverableCitiesCount,
-	} = props;
+	const intl = useIntlAdapter();
+	const { landingUrl, host, languageCode, showCitiesList } = props;
+	const shouldShowCitiesList = showCitiesList !== false;
+	const footerCityCodes = useZStore(state =>
+		getRankedCitiesByKey(state, CITY_SORT_TYPE.FOOTER_CITIES),
+	);
+	const citiesMap = useZStore(getCitiesMap);
+	const footerCitiesCount = useZStore(getFooterCitiesCount);
+	const currentCityCode = useZStore(getZCurrentCityCode);
 	const [showCallUsOverlay, setShowCallUsOverlay] = useState(false);
 	const { query, pathname, asPath } = useRouter();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -385,6 +387,10 @@ const FooterElements = (props: FooterElementsProps) => {
 	);
 	const hideFooterLists = !isAppTicketsPage;
 	const isMobile = !PlatformUtils.isDesktop();
+	const remainingFooterCitiesCount = Math.max(
+		footerCitiesCount - footerCityCodes.length,
+		0,
+	);
 
 	const copyrightText = useMemo(() => {
 		return `© 2014-${new Date().getFullYear()} Headout, 82 Nassau
@@ -405,15 +411,13 @@ const FooterElements = (props: FooterElementsProps) => {
 	};
 
 	const getShowMoreText = () => {
-		return strings.formatString(
-			strings.PLUS_MORE,
-			discoverableCitiesCount! - 7,
-		);
+		return intl.formatMessage('PLUS_MORE', remainingFooterCitiesCount);
 	};
 
 	const shouldHideFooter = () => {
 		const { host, showFooter } = props;
 		const isMobile = !PlatformUtils.isDesktop();
+		const isFooterDisabled = showFooter === false;
 
 		const isMobileProfilePage =
 			isMobile && doesCurrentRouteIncludeString('profile', location);
@@ -435,7 +439,7 @@ const FooterElements = (props: FooterElementsProps) => {
 		);
 
 		return (
-			!showFooter ||
+			isFooterDisabled ||
 			host?.startsWith('book.') ||
 			isMobileBookingPage ||
 			isMobileProfilePage ||
@@ -472,7 +476,7 @@ const FooterElements = (props: FooterElementsProps) => {
 
 	const contactLinks: FooterLink[] = [
 		{
-			label: strings.FT_HELP_CENTER,
+			label: intl.t('FT_HELP_CENTER'),
 			href: `${
 				languageCode && languageCode !== 'en' ? `/${languageCode}` : ''
 			}/help/`,
@@ -480,22 +484,22 @@ const FooterElements = (props: FooterElementsProps) => {
 			icon: <Icon svg={Help} height={12} width={12} />,
 			onClick: onInitiateHelp,
 		},
-		// {
-		// 	label: strings.FT_CHAT,
-		// 	href: '',
-		// 	rel: 'noreferrer noopener',
-		// 	icon: <Icon svg={Chatbox} height={12} width={12} />,
-		// 	onClick: onInitiateChat,
-		// },
 		{
-			label: strings.FT_CALL,
+			label: intl.t('FT_CHAT'),
+			href: '',
+			rel: 'noreferrer noopener',
+			icon: <Icon svg={Chatbox} height={12} width={12} />,
+			onClick: onInitiateChat,
+		},
+		{
+			label: intl.t('FT_CALL'),
 			href: '',
 			rel: 'noreferrer noopener',
 			icon: <Icon svg={Phone} height={12} width={12} />,
 			onClick: openCallUsOverlay,
 		},
 		{
-			label: strings.FT_SUPPORT_MAIL,
+			label: intl.t('FT_SUPPORT_MAIL'),
 			href: 'mailto:support@headout.com',
 			rel: 'noreferrer noopener',
 			icon: (
@@ -512,35 +516,35 @@ const FooterElements = (props: FooterElementsProps) => {
 
 	let headoutLinks: FooterLink[] = [
 		{
-			label: strings.FT_OUR_STORY,
+			label: intl.t('FT_OUR_STORY'),
 			href: '/about-us/',
 			prefetch: false,
 			rel: 'noreferrer noopener',
 		},
 		{
-			label: strings.FT_CAREERS,
+			label: intl.t('FT_CAREERS'),
 			href: '/careers/',
 			prefetch: false,
 		},
 		{
-			label: strings.FT_NEWSROOM,
+			label: intl.t('FT_NEWSROOM'),
 			href: '/newsroom/',
 			rel: 'noreferrer noopener',
 		},
 		{
-			label: strings.FT_COMPANY_BLOG,
+			label: intl.t('FT_COMPANY_BLOG'),
 			href: HEADOUT_STUDIO_LINK,
 			prefetch: false,
 			rel: 'noreferrer noopener',
 		},
 		{
-			label: strings.FT_TRAVEL_BLOG,
+			label: intl.t('FT_TRAVEL_BLOG'),
 			href: BLOG_LINK,
 			prefetch: false,
 			rel: 'noreferrer noopener',
 		},
 		{
-			label: strings.REVIEWS.plural,
+			label: intl.t('REVIEWS.plural'),
 			href: '/headout-reviews/',
 			prefetch: false,
 			rel: 'noreferrer noopener',
@@ -549,15 +553,15 @@ const FooterElements = (props: FooterElementsProps) => {
 
 	const partnerLinks: FooterLink[] = [
 		{
-			label: strings.FT_EXP_PROVIDERS,
+			label: intl.t('FT_EXP_PROVIDERS'),
 			href: JOIN_HEADOUT_LINK,
 		},
 		{
-			label: strings.FT_AFFILIATES_PORTAL,
+			label: intl.t('FT_AFFILIATES_PORTAL'),
 			href: AFFILIATES_PORTAL_LINK,
 		},
 		{
-			label: strings.CREATORS_AND_INFLUENCERS,
+			label: intl.t('CREATORS_AND_INFLUENCERS'),
 			href: INFLUENCER_PROGRAM_LINK,
 		},
 	];
@@ -586,7 +590,7 @@ const FooterElements = (props: FooterElementsProps) => {
 					<FooterBlock className='help-1'>
 						<FooterHeading>
 							<LSpan>
-								{strings.STICKY_FOOTER.HEADING.GETHELP}
+								{intl.t('STICKY_FOOTER.HEADING.GETHELP')}
 							</LSpan>
 						</FooterHeading>
 						<ul>
@@ -627,73 +631,68 @@ const FooterElements = (props: FooterElementsProps) => {
 								src={DOWNLOAD_APP_QR}
 								width={DOWNLOAD_APP_QR_DIM}
 								height={DOWNLOAD_APP_QR_DIM}
-								// @ts-ignore-next-line. To be fixed by the code owner
-								alt={strings.SCAN_CODES}
+								alt={''}
 							/>{' '}
-							<LSpan>{strings.CMN_DOWNLOAD_HEADOUT}</LSpan>
+							<LSpan>{intl.t('CMN_DOWNLOAD_HEADOUT')}</LSpan>
 						</StoreLinks>
 					</FooterBlock>
 
-					<Conditional if={showCitiesList}>
+					<Conditional if={shouldShowCitiesList}>
 						<FooterBlock className='cities-2'>
 							<FooterHeading>
 								<LSpan>
-									{strings.STICKY_FOOTER.HEADING.CITIES}
+									{intl.t('STICKY_FOOTER.HEADING.CITIES')}
 								</LSpan>
 							</FooterHeading>
 							<ul>
-								{TOP_PERFORMING_CITIES.map((item, index) => {
+								{footerCityCodes.map((cityCode, index) => {
 									const currentLang = languageCode
 										? languageCode
 												?.toUpperCase()
 												?.replace(/-/g, '_')
 										: 'EN';
-									const url =
-										citiesMap?.[item]?.urlSlugs?.[
-											currentLang
-										];
-
-									// TODO: DO WE NEED THIS?
-									const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
-										item
-									]?.cityCode.toLowerCase()}&lang=${currentLang.toLowerCase()}`;
+									const city = citiesMap?.[cityCode];
+									const url = city?.urlSlugs?.[currentLang];
 
 									return (
 										<FooterListItem key={index}>
 											<LinkCTA
 												as='anchor'
 												href={url}
-												text={
-													citiesMap?.[item]
-														?.displayName
-												}
+												text={city?.displayName}
 												rel='noreferrer noopener'
 												target='_blank'
 												underline={false}
-												data-qa-marker={`city-${item}`}
+												data-qa-marker={`city-${cityCode}`}
 											/>
 										</FooterListItem>
 									);
 								})}
-								<FooterListItem>
-									<LinkCTA
-										as='anchor'
-										href={`${
-											!isEnglish ? `/${languageCode}` : ''
-										}/cities`}
-										text={getShowMoreText()}
-										rel='noreferrer noopener'
-										target='_blank'
-										underline={false}
-									/>
-								</FooterListItem>
+								<Conditional
+									if={remainingFooterCitiesCount > 0}
+								>
+									<FooterListItem>
+										<LinkCTA
+											as='anchor'
+											href={`${
+												!isEnglish
+													? `/${languageCode}`
+													: ''
+											}/cities`}
+											text={getShowMoreText()}
+											rel='noreferrer noopener'
+											target='_blank'
+											underline={false}
+										/>
+									</FooterListItem>
+								</Conditional>
 							</ul>
 						</FooterBlock>
 					</Conditional>
 
 					<FooterBlock className='company-3'>
 						<FooterHeading>
-							<LSpan>{strings.CMN_HEADOUT}</LSpan>
+							<LSpan>{intl.t('CMN_HEADOUT')}</LSpan>
 						</FooterHeading>
 						<ul>
 							{headoutLinks.map((link, index) => (
@@ -715,7 +714,7 @@ const FooterElements = (props: FooterElementsProps) => {
 
 					<FooterBlock className='partner-4'>
 						<FooterHeading>
-							<LSpan>{strings.CMN_PARTNERS}</LSpan>
+							<LSpan>{intl.t('CMN_PARTNERS')}</LSpan>
 						</FooterHeading>
 						<ul>
 							{partnerLinks.map((link, index) => (
@@ -738,10 +737,9 @@ const FooterElements = (props: FooterElementsProps) => {
 					<FooterBlock className='payments-8'>
 						<FooterHeading>
 							<LSpan>
-								{
-									strings.STICKY_FOOTER.HEADING
-										.ACCEPTED_PAYMENTS
-								}
+								{intl.t(
+									'STICKY_FOOTER.HEADING.ACCEPTED_PAYMENTS',
+								)}
 							</LSpan>
 						</FooterHeading>
 						<AcceptedMethods />
@@ -759,7 +757,7 @@ const FooterElements = (props: FooterElementsProps) => {
 								as='anchor'
 								href={'/terms-of-use'}
 								prefetch={false}
-								text={strings.FT_TERMS_USE}
+								text={intl.t('FT_TERMS_USE')}
 								rel='noreferrer noopener'
 								target='_blank'
 								underline={false}
@@ -773,7 +771,7 @@ const FooterElements = (props: FooterElementsProps) => {
 							<LinkCTA
 								as='anchor'
 								href={'/privacy-policy'}
-								text={strings.FT_PRIVACY_POLICY}
+								text={intl.t('FT_PRIVACY_POLICY')}
 								rel='noreferrer noopener'
 								target='_blank'
 								underline={false}
@@ -788,7 +786,7 @@ const FooterElements = (props: FooterElementsProps) => {
 								as='anchor'
 								href={'/company-details'}
 								prefetch={false}
-								text={strings.COMPANY_DETAILS_CONTENT.title}
+								text={intl.t('COMPANY_DETAILS_CONTENT.title')}
 								rel='noreferrer noopener'
 								target='_blank'
 								underline={false}
@@ -800,7 +798,7 @@ const FooterElements = (props: FooterElementsProps) => {
 				</FooterBottomLinks>
 				<SocialMedia
 					isDarkBg={isAppTicketsPage && !isDropsPromotionPage}
-					currentCityCode={currentCityCode}
+					currentCityCode={currentCityCode ?? undefined}
 					containerStylesOverride={
 						isMobile ? footerSocialMediaContainerStylesOverride : {}
 					}
@@ -812,17 +810,13 @@ const FooterElements = (props: FooterElementsProps) => {
 };
 
 const mapStateToProps = (state: any) => ({
-	city: state?.city,
 	host: getHost(state),
 	landingUrl: getUserLandingUrl(state),
-	cityCodes: getDiscoverableCityCodes(state),
 	currentPage: getCurrentPage(state),
-	currentCityCode: getCurrentCityCode(state),
 	languageCode: getCurrentLanguageCode(state),
 	logo: getDomainLogoConfig(state),
 	showCitiesList: getDomainConfig(state)?.['showCitiesList'],
 	showFooter: getDomainConfig(state)?.['showFooter'],
-	discoverableCitiesCount: getDiscoverableCitiesCount(state),
 });
 
 const Footer = connect(mapStateToProps, null)(FooterElements);

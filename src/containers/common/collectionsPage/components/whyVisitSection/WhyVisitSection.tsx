@@ -11,9 +11,9 @@ import { usePoisByCollectionId } from 'Containers/common/collectionsPage/hooks/u
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import { trackSectionViews } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import type { TWhyVisitSectionProps } from './types';
 
@@ -22,6 +22,7 @@ export const WhyVisitSection = ({
 	isMobile = false,
 	fetchRef,
 }: TWhyVisitSectionProps) => {
+	const intl = useIntlAdapter();
 	const { pois, loading } = usePoisByCollectionId({
 		collectionId,
 		content: true,
@@ -62,9 +63,9 @@ export const WhyVisitSection = ({
 	const heading = useMemo(() => {
 		const poiName = pois[0]?.name;
 		return poiName
-			? strings.formatString(strings.WHY_VISIT_POI_NAME, poiName)
+			? intl.formatMessage('WHY_VISIT_POI_NAME', poiName)
 			: undefined;
-	}, [pois]);
+	}, [intl, pois]);
 
 	if (loading) {
 		return <WhyVisitSectionSkeleton isMobile={isMobile} cardCount={3} />;

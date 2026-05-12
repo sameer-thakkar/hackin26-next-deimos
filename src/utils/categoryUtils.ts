@@ -1,3 +1,9 @@
+import {
+	getCitiesMap as getZCitiesMap,
+	getCityByCode as getZCityByCode,
+	getCityIdByCode as getZCityIdByCode,
+} from 'Zustand/slices/cities/utils';
+
 import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
 
 import {
@@ -12,7 +18,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCategoriesInfoByCityCode,
 	getCategoriesInfoById,
-	getCitiesMap,
 	getCityIdByCityCode,
 	getCollectionCardById,
 	getCollectionCardIdsByCityCode,
@@ -27,6 +32,8 @@ import {
 	getSEOLanguageLabel,
 	getUrlSlugByLang,
 } from 'Utils/urlUtils';
+import { intlAdapter } from 'I18n/intlAdapter';
+import type { TIntlMessages } from 'I18n/types';
 
 import type { TCategory } from 'ReduxTypes/categories';
 
@@ -38,10 +45,20 @@ import {
 	GLOBAL_CITY_CODE,
 	TICKET_CATEGORY_ID,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { isServer } from './envUtils';
 import { getWhitelistedCategoryIds } from './hostUtils';
+
+const getOwnPropsZState = (ownProps: OwnPropsType) => ownProps?.zState ?? {};
+
+const getCategoryDropdownCitiesMap = (ownProps: OwnPropsType) => {
+	const citiesMap = getZCitiesMap(getOwnPropsZState(ownProps));
+	if (Object.keys(citiesMap).length > 0) {
+		return citiesMap;
+	}
+
+	return ownProps?.citiesMap ?? citiesMap;
+};
 
 const getParams = (category: any) => {
 	if (!category) return ``;
@@ -144,6 +161,8 @@ export const getProductListCatSubcatId = (
 	subCategoryId: string,
 	categoryId: string,
 ) => {
+	pageSortingParams = pageSortingParams ?? '';
+
 	if (subCategoryId) {
 		if (!pageSortingParams.includes('subCategoryId')) {
 			pageSortingParams = addQueryParamToString(pageSortingParams, {
@@ -204,18 +223,18 @@ export const checkIfTicketCategory = (categoryDetails: Partial<TCategory>) => {
 };
 
 export const getCatSubCatOGImageParams = ({
-	store,
+	zState,
 	url,
 	title,
 	cityCode,
 }: {
-	store: any;
+	zState?: any;
 	url: string;
 	title: string;
 	cityCode: string;
 }) => {
-	const state = store.getState();
-	const imageUrl = state?.city?.citiesMap?.[cityCode]?.imageURL;
+	const resolvedZState = zState ?? {};
+	const imageUrl = getZCityByCode(resolvedZState, cityCode)?.imageURL;
 	const isDesktop = PlatformUtils.isDesktop();
 	const height = isDesktop ? 319 : 895;
 	const width = 768;
@@ -241,6 +260,7 @@ export const getCatSubCatOGImageParams = ({
 type OwnPropsType = {
 	id?: string;
 	cityCode?: string;
+	citiesMap?: Record<string, any>;
 	isHeaderDropdown?: boolean;
 	isFilters?: boolean;
 	subCategoryCarousel?: boolean;
@@ -250,6 +270,10 @@ type OwnPropsType = {
 	isOnTicketedSubCategoryPage?: boolean;
 	primaryCategory?: string | number;
 	parentSpan?: any;
+	messages?: TIntlMessages;
+	zState?: {
+		cities?: Record<string, any>;
+	};
 };
 
 // @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
@@ -266,8 +290,8 @@ const getTourListPageAsPath = ({ lang, cityCode }: any) =>
 		lang && lang !== 'en' ? `/${lang}` : ''
 	}/tours/${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}/`;
 
-const getTourListPageHref = ({ lang }: any) =>
-	`${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]/`;
+const getTourListPageHref = ({ lang, cityCode }: any) =>
+	getTourListPageAsPath({ lang, cityCode });
 
 export const getAllPlacesToVisitURL = ({ lang, cityCode }: any) =>
 	cityCode &&
@@ -296,7 +320,7 @@ export const categoryDropdownProps = (
 		),
 		// @ts-expect-error TS(7005): Variable 'collectionInfoByCardIds' implicitly has ... Remove this comment to see the full error message
 		collectionInfoByCardIds,
-		citiesMap: getCitiesMap(state),
+		citiesMap: getCategoryDropdownCitiesMap(ownProps),
 		currenciesMap: getCurrenciesMap(state),
 	};
 };
@@ -313,7 +337,10 @@ export const getCategoriesAndSubCategoriesInfo = (
 		lang,
 		isOnTicketedSubCategoryPage,
 		parentSpan,
+		messages,
 	} = ownProps;
+	const zState = getOwnPropsZState(ownProps);
+	// eslint-disable-next-line @typescript-eslint/no-require-imports -- server-only Datadog tracer
 	const tracer = isServer() ? require('dd-trace') : null;
 	const activeSpan = tracer?.scope()?.active();
 	const getCategoriesAndSubCategoriesInfoSpan = tracer?.startSpan(
@@ -323,19 +350,29 @@ export const getCategoriesAndSubCategoriesInfo = (
 		},
 	);
 	try {
+		const intlLocal = intlAdapter({ messages });
 		let categoriesByCityCode = getCategoriesInfoByCityCode(state, cityCode);
-		const cityId = getCityIdByCityCode(state, cityCode);
+		const cityId =
+			getZCityIdByCode(zState, cityCode) ||
+			getCityIdByCityCode(state, cityCode);
 		let categoriesAndSubCategoriesInfo = [];
+		const currentCityDisplayName = getZCityByCode(
+			zState,
+			cityCode,
+		)?.displayName;
+		const topAttractionsTitle =
+			cityCode === GLOBAL_CITY_CODE
+				? intlLocal.t('TOP_ATTRACTION.GLOBAL')
+				: currentCityDisplayName
+				? intlLocal.formatMessage(
+						'TOP_ATTRACTION.CITY',
+						currentCityDisplayName,
+				  )
+				: intlLocal.t('TOP_ATTRACTION.NO_CITY');
 
 		if (isHeaderDropdown) {
 			categoriesAndSubCategoriesInfo.push({
-				name:
-					cityCode === GLOBAL_CITY_CODE
-						? strings?.TOP_ATTRACTION.GLOBAL
-						: strings?.formatString(
-								strings?.TOP_ATTRACTION.CITY,
-								state?.city?.citiesMap?.[cityCode]?.displayName,
-						  ),
+				name: topAttractionsTitle,
 				id: ALL_COLLECTIONS,
 				isCategory: true,
 				as: getAllPlacesToVisitURL({ lang, cityCode }),
@@ -345,90 +382,69 @@ export const getCategoriesAndSubCategoriesInfo = (
 
 		if (isFilters && cityCode && cityCode !== GLOBAL_CITY_CODE) {
 			categoriesAndSubCategoriesInfo.push({
-				name: strings.CATEGORY_PAGE.ALL,
+				name: intlLocal.t('CATEGORY_PAGE.ALL'),
 				id: ALL_COLLECTIONS,
 				isCategory: true,
-				href: getTourListPageHref({ lang }),
+				href: getTourListPageHref({ lang, cityCode }),
 				as: getTourListPageAsPath({ lang, cityCode }),
 				actualName: '',
 			});
 		}
 
-		categoriesByCityCode &&
-			categoriesByCityCode.map((id: any) => {
-				const categoryInfoById = getCategoriesInfoById(
+		categoriesByCityCode?.forEach((id: any) => {
+			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
+			const { name, subCategories, urlSlugs, displayName, heading } =
+				categoryInfoById || {};
+			const categoryUrlAsPath = getUrlSlugByLang({ urlSlugs, lang });
+			const categoryUrlHref = getCategoryUrlHref({ id, lang, cityId });
+
+			categoriesAndSubCategoriesInfo.push({
+				actualName: name,
+				name: displayName || name,
+				id,
+				isCategory: true,
+				href: categoryUrlHref,
+				as: categoryUrlAsPath,
+				subCategories,
+				heading,
+			});
+
+			if (subCategoryCarousel && !isOnTicketedSubCategoryPage) {
+				categoriesAndSubCategoriesInfo.push({
+					name: intlLocal.t('CATEGORY_PAGE.ALL'),
+					id: ALL_SUB_CATEGORIES,
+					isCategory: false,
+					href: categoryUrlHref,
+					as: categoryUrlAsPath,
+					categoryId: id,
+					actualName: '',
+				});
+			}
+
+			subCategories?.forEach((subCategory: any) => {
+				const subCategoryInfoById = getSubCategoriesInfoById(
 					state,
-					id,
+					subCategory,
 					cityCode,
 				);
-				const { name, subCategories, urlSlugs, displayName, heading } =
-					categoryInfoById || {};
-				const categoryUrlAsPath = getUrlSlugByLang({
-					urlSlugs,
-					lang,
-				});
-				const categoryUrlHref = getCategoryUrlHref({
-					id,
-					lang,
-					cityId,
-				});
+				const { name, urlSlugs, displayName, heading } =
+					subCategoryInfoById || {};
 				categoriesAndSubCategoriesInfo.push({
 					actualName: name,
 					name: displayName || name,
-					id,
-					isCategory: true,
-					href: categoryUrlHref,
-					as: categoryUrlAsPath,
-					subCategories,
-					heading,
-				});
-				if (subCategoryCarousel) {
-					categoriesAndSubCategoriesInfo.push({
-						name: strings.CATEGORY_PAGE.ALL,
-						id: ALL_SUB_CATEGORIES,
-						isCategory: false,
-						href: categoryUrlHref,
-						as: categoryUrlAsPath,
-						categoryId: id,
-						actualName: '',
-					});
-				}
-				subCategories?.forEach((subCategory: any) => {
-					const subCategoryInfoById = getSubCategoriesInfoById(
-						state,
-						subCategory,
-						cityCode,
-					);
-					const { name, urlSlugs, displayName, heading } =
-						subCategoryInfoById || {};
-					const subCategoryUrlAsPath = getUrlSlugByLang({
-						urlSlugs,
-						lang,
-					});
-					const subCategoryUrlHref = getSubCategoryUrlHref({
+					id: subCategory,
+					isCategory: false,
+					href: getSubCategoryUrlHref({
 						id: subCategory,
 						lang,
 						cityId,
-					});
-					categoriesAndSubCategoriesInfo.push({
-						actualName: name,
-						name: displayName || name,
-						id: subCategory,
-						isCategory: false,
-						href: subCategoryUrlHref,
-						as: subCategoryUrlAsPath,
-						categoryId: id,
-						heading,
-					});
+					}),
+					as: getUrlSlugByLang({ urlSlugs, lang }),
+					categoryId: id,
+					heading,
 				});
 			});
-
-		if (isOnTicketedSubCategoryPage) {
-			categoriesAndSubCategoriesInfo =
-				categoriesAndSubCategoriesInfo.filter(
-					({ id }) => id !== ALL_SUB_CATEGORIES,
-				);
-		}
+		});
 
 		return categoriesAndSubCategoriesInfo;
 	} finally {
@@ -459,20 +475,17 @@ export const getBreadCrumbsForFilterViewPage = ({
 	categoryDisplayName,
 	cityCode,
 	name,
-	localizedStrings: serverStrings,
 	subCategoryDisplayName,
+	messages,
+	intl,
 }: any) => {
+	const intlLocal = intl ?? intlAdapter({ messages });
 	// @ts-expect-error TS(7034): Variable 'linkTexts' implicitly has type 'any[]' i... Remove this comment to see the full error message
 	let linkTexts;
 	// @ts-expect-error TS(7034): Variable 'linkHrefs' implicitly has type 'any[]' i... Remove this comment to see the full error message
 	let linkHrefs;
 	// @ts-expect-error TS(7034): Variable 'linkUrls' implicitly has type 'any[]' in... Remove this comment to see the full error message
 	let linkUrls;
-	if (serverStrings) {
-		strings.setContent({
-			default: serverStrings,
-		});
-	}
 
 	const globalPageHref = getGlobalPageUrlHref({ lang });
 	const globalPageAsPath = getGlobalPageUrlAsPath({ lang });
@@ -503,14 +516,14 @@ export const getBreadCrumbsForFilterViewPage = ({
 		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
 			linkTexts = cityDisplayName
 				? [
-						strings.BREADCRUMB_HOME,
-						strings.formatString(
-							strings.THINGS_TO_DO_IN_CITY,
+						intlLocal.t('BREADCRUMB_HOME'),
+						intlLocal.formatMessage(
+							'THINGS_TO_DO_IN_CITY',
 							cityDisplayName,
 						),
 						categoryDisplayName,
 				  ]
-				: [strings.BREADCRUMB_HOME, name];
+				: [intlLocal.t('BREADCRUMB_HOME'), name];
 			linkHrefs = cityDisplayName
 				? [globalPageHref, cityUrlHref, '']
 				: [globalPageHref, ''];
@@ -521,15 +534,15 @@ export const getBreadCrumbsForFilterViewPage = ({
 		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
 			linkTexts = cityDisplayName
 				? [
-						strings.BREADCRUMB_HOME,
-						strings.formatString(
-							strings.THINGS_TO_DO_IN_CITY,
+						intlLocal.t('BREADCRUMB_HOME'),
+						intlLocal.formatMessage(
+							'THINGS_TO_DO_IN_CITY',
 							cityDisplayName,
 						),
 						categoryDisplayName,
 						subCategoryDisplayName,
 				  ]
-				: [strings.BREADCRUMB_HOME, categoryDisplayName, name];
+				: [intlLocal.t('BREADCRUMB_HOME'), categoryDisplayName, name];
 			linkHrefs = cityDisplayName
 				? [globalPageHref, cityUrlHref, categoryUrlHref, '']
 				: [globalPageHref, categoryUrlHref, ''];
@@ -540,17 +553,17 @@ export const getBreadCrumbsForFilterViewPage = ({
 		case FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE:
 			linkTexts = cityDisplayName
 				? [
-						strings.BREADCRUMB_HOME,
-						strings.formatString(
-							strings.THINGS_TO_DO_IN_CITY,
+						intlLocal.t('BREADCRUMB_HOME'),
+						intlLocal.formatMessage(
+							'THINGS_TO_DO_IN_CITY',
 							cityDisplayName,
 						),
-						strings.formatString(
-							strings.TOP_EXPERIENCES_IN_CITY,
+						intlLocal.formatMessage(
+							'TOP_EXPERIENCES_IN_CITY',
 							cityDisplayName,
 						),
 				  ]
-				: [strings.BREADCRUMB_HOME, ''];
+				: [intlLocal.t('BREADCRUMB_HOME'), ''];
 			linkHrefs = cityDisplayName
 				? [globalPageHref, cityUrlHref, '']
 				: [globalPageHref, ''];

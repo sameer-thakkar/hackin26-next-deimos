@@ -7,6 +7,12 @@ import { withRouter } from 'next/router';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
@@ -48,10 +54,7 @@ import { error } from 'Utils/logUtils';
 import { removeBodyScroll } from 'Utils/scrollUtils';
 import {
 	getCategoriesInfoByCityCode,
-	getCitiesMap,
 	getCurrenciesMap,
-	getCurrentCity,
-	getCurrentCityCode,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 	getCurrentPage,
@@ -70,10 +73,11 @@ import {
 	isExperiencePageUrl,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchCollections } from 'Thunks/collections';
-import { changeCity } from 'Actions/city';
 import { changeCurrency } from 'Actions/currency';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -89,7 +93,6 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { USD_CURRENCY_CODE } from 'Constants/currency';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -610,6 +613,7 @@ type HeaderElementsProps = {
 	paramLang?: string;
 	currentPage?: string;
 	currentCityCode?: string;
+	currentCity?: any;
 	currencyCode?: string;
 	languageCode?: string;
 	landingUrl?: string;
@@ -622,10 +626,11 @@ type HeaderElementsProps = {
 	onCityChange?: (...args: any[]) => any;
 	changeCurrency: typeof changeCurrency;
 	categoriesByCityCode?: any[];
+	topCollectionsInfoByCityCode?: any[];
 	location?: any;
 	superCategories?: any;
 	languageMap?: any[];
-	citiesMap?: any;
+	cities?: any;
 	host?: string;
 	showDownloadHeadoutApp?: boolean;
 	showSearch?: boolean;
@@ -636,11 +641,12 @@ type HeaderElementsProps = {
 	isBot?: boolean;
 	router: NextRouter;
 	hideHeader?: boolean;
+	intl: TIntlAdapter;
 };
 
 type HeaderElementsState = any;
 
-class HeaderElements extends React.Component<
+class HeaderElementsInner extends React.Component<
 	HeaderElementsProps,
 	HeaderElementsState
 > {
@@ -656,9 +662,33 @@ class HeaderElements extends React.Component<
 	};
 	collectionHeaderListRef = createRef<HTMLDivElement>();
 
-	componentDidMount() {
+	shouldFetchHeaderCategories = (cityCode?: string) => {
+		const { categoriesByCityCode } = this.props;
+
+		if (!cityCode && cityCode !== GLOBAL_CITY_CODE) {
+			return true;
+		}
+
+		return (
+			!Array.isArray(categoriesByCityCode) ||
+			categoriesByCityCode.length === 0
+		);
+	};
+
+	shouldFetchHeaderCollections = () => {
+		const { topCollectionsInfoByCityCode } = this.props;
+
+		return (
+			!Array.isArray(topCollectionsInfoByCityCode) ||
+			topCollectionsInfoByCityCode.length === 0
+		);
+	};
+
+	fetchHeaderData = (
+		cityCode?: string,
+		options?: { forceCollections?: boolean },
+	) => {
 		const {
-			currentCityCode,
 			// @ts-expect-error TS(2339): Property 'onFetchCategoriesByCityCode' does not ex... Remove this comment to see the full error message
 			onFetchCategoriesByCityCode,
 			// @ts-expect-error TS(2339): Property 'onFetchCollections' does not exist on ty... Remove this comment to see the full error message
@@ -666,15 +696,27 @@ class HeaderElements extends React.Component<
 			paramLang,
 			currentPage,
 		} = this.props;
-		onFetchCategoriesByCityCode({
-			cityCode: currentCityCode || GLOBAL_CITY_CODE,
-			lang: paramLang,
-		});
-		onFetchCollections({
-			cityCode: currentCityCode || GLOBAL_CITY_CODE,
-			lang: paramLang,
-			limit: getCollectionLimit(currentPage!),
-		});
+		const resolvedCityCode = cityCode || GLOBAL_CITY_CODE;
+
+		if (this.shouldFetchHeaderCategories(resolvedCityCode)) {
+			onFetchCategoriesByCityCode({
+				cityCode: resolvedCityCode,
+				lang: paramLang,
+			});
+		}
+
+		if (options?.forceCollections || this.shouldFetchHeaderCollections()) {
+			onFetchCollections({
+				cityCode: resolvedCityCode,
+				lang: paramLang,
+				limit: getCollectionLimit(currentPage!),
+			});
+		}
+	};
+
+	componentDidMount() {
+		const { currentCityCode } = this.props;
+		this.fetchHeaderData(currentCityCode);
 		const elem = this.selfRef.current;
 
 		if (!isServer()) {
@@ -722,8 +764,7 @@ class HeaderElements extends React.Component<
 		if (this.props?.currentCityCode) {
 			const currencyCode =
 				this.props?.currencyCode ||
-				this.props?.citiesMap?.[this.props.currentCityCode]?.country
-					?.currency?.code ||
+				this.props?.currentCity?.country?.currency?.code ||
 				USD_CURRENCY_CODE;
 			this.props.changeCurrency({ currencyCode });
 		}
@@ -736,28 +777,16 @@ class HeaderElements extends React.Component<
 	) {
 		// @ts-expect-error TS(2339): Property 'additionalPopupNodeLoaded' does not exis... Remove this comment to see the full error message
 		const { additionalPopupNodeLoaded } = this.state;
-		const {
-			// @ts-expect-error TS(2339): Property 'onFetchCategoriesByCityCode' does not ex... Remove this comment to see the full error message
-			onFetchCategoriesByCityCode,
-			currentCityCode,
-			// @ts-expect-error TS(2339): Property 'onFetchCollections' does not exist on ty... Remove this comment to see the full error message
-			onFetchCollections,
-			paramLang,
-			currentPage,
-		} = this.props;
+		const { currentCityCode, paramLang } = this.props;
 		if (
 			typeof prevProps.currentCityCode === 'undefined' &&
 			currentCityCode
 		) {
-			onFetchCategoriesByCityCode({
-				cityCode: currentCityCode,
-				lang: paramLang,
-			});
-			onFetchCollections({
-				cityCode: currentCityCode,
-				lang: paramLang,
-				limit: getCollectionLimit(currentPage!),
-			});
+			this.fetchHeaderData(currentCityCode);
+		} else if (prevProps.paramLang !== paramLang) {
+			// Language changed during SPA navigation — force re-fetch so the
+			// header collections reflect the new locale even if stale data exists.
+			this.fetchHeaderData(currentCityCode, { forceCollections: true });
 		}
 		if (
 			prevState.additionalPopupNodeLoaded !== additionalPopupNodeLoaded &&
@@ -850,7 +879,6 @@ class HeaderElements extends React.Component<
 
 	getTopCollectionsLink = () => {
 		const {
-			// @ts-expect-error TS(2339): Property 'topCollectionsInfoByCityCode' does not e... Remove this comment to see the full error message
 			topCollectionsInfoByCityCode,
 			paramLang: lang,
 			isBot,
@@ -915,7 +943,7 @@ class HeaderElements extends React.Component<
 						eventName:
 							ANALYTICS_EVENTS.HEADER.TOP_COLLECTION_CLICKED,
 						[ANALYTICS_PROPERTIES.HEADER.OPTION_TEXT]:
-							strings.HD_BEST_SELLERS,
+							this.props.intl.t('HD_BEST_SELLERS'),
 					});
 					router.push(productClickUrl);
 				}}
@@ -925,7 +953,7 @@ class HeaderElements extends React.Component<
 				className={`header-element-wrapper ${
 					currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
 				}`}
-				text={strings.HD_BEST_SELLERS}
+				text={this.props.intl.t('HD_BEST_SELLERS')}
 			/>
 		);
 		const topThreeCollections = this.getTopCollectionsLink();
@@ -937,7 +965,7 @@ class HeaderElements extends React.Component<
 	};
 
 	getAllCategoriesTab = () => {
-		const { currentCityCode, currentPage, paramLang } = this.props;
+		const { currentCityCode, currentPage, paramLang, cities } = this.props;
 		const { selectedCategoryId, isHeaderCollectionsScrolled } = this.state;
 
 		const changeCategory = (category: any) => {
@@ -949,7 +977,7 @@ class HeaderElements extends React.Component<
 				<div className='categories-dropdown-large-text'>
 					<HamburgerIcon className={'menu-icon'} />
 					<StyledSpan className={'header-element-text'}>
-						{strings.ALL_CATEGORIES}
+						{this.props.intl.t('ALL_CATEGORIES')}
 					</StyledSpan>
 				</div>
 			</div>
@@ -986,6 +1014,7 @@ class HeaderElements extends React.Component<
 					// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 					lang={paramLang}
 					cityCode={currentCityCode || GLOBAL_CITY_CODE}
+					citiesMap={cities}
 					selectedCategoryId={selectedCategoryId}
 					setSelectedCategoryId={changeCategory}
 					isHeaderDropdown
@@ -1098,17 +1127,15 @@ class HeaderElements extends React.Component<
 			isHeaderCollectionScrollable,
 		} = this.state;
 		const {
-			landingUrl,
 			location,
 			paramLang,
 			fetchingStatus,
 			host,
-			currentCityCode,
+			currentCity,
 			showDownloadHeadoutApp,
 			showSearch,
 			showHelpLink,
 			showLoginWrapper,
-			citiesMap,
 			currencyCode,
 			languageMap,
 			languageCode,
@@ -1120,13 +1147,12 @@ class HeaderElements extends React.Component<
 
 		const currency =
 			currencyCode ||
-			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
-			citiesMap?.[currentCityCode]?.country?.currency?.code ||
+			currentCity?.country?.currency?.code ||
 			USD_CURRENCY_CODE;
 		const languageText =
 			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 			languageMap.find(({ code }) => code === languageCode)
-				?.displayName || strings.LANGUAGE;
+				?.displayName || this.props.intl.t('LANGUAGE');
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		const isExternalWhitelabelHiddenNav =
@@ -1169,7 +1195,8 @@ class HeaderElements extends React.Component<
 						<Logo
 							forceFullyWhitewash={isTransparentHeader}
 							opaqueBgOnWhitewash={isTheatrelandHost}
-							clickUrl={landingUrl || '/'}
+							clickUrl='/'
+							resetCurrentCityOnClick
 						/>
 
 						<Conditional if={shouldShowSearchStrip}>
@@ -1178,7 +1205,6 @@ class HeaderElements extends React.Component<
 								location={location}
 							/>
 						</Conditional>
-
 						<HeaderExperimentLinks isAtTop={isAtTop} />
 						<div className='header-element-section-wrapper'>
 							<Conditional
@@ -1272,7 +1298,6 @@ class HeaderElements extends React.Component<
 
 								<Conditional if={!this.hideSignUpBox()}>
 									<HeaderLoginBox
-										// @ts-expect-error TS(2769): No overload matches this call.
 										secondaryButton={isTransparentHeader}
 									/>
 									<Loader fetchingStatus={fetchingStatus} />
@@ -1333,7 +1358,9 @@ class HeaderElements extends React.Component<
 									>
 										<AppIconSvg className='app-icon' />
 										<span className='elementText'>
-											{strings.CMN_DOWNLOAD_APP}
+											{this.props.intl.t(
+												'CMN_DOWNLOAD_APP',
+											)}
 										</span>
 										<DropdownContainer
 											className={`full-width app-download-section ${
@@ -1355,29 +1382,42 @@ class HeaderElements extends React.Component<
 	}
 }
 
+const HeaderElements = (props: Omit<HeaderElementsProps, 'intl'>) => {
+	const intl = useIntlAdapter();
+	return <HeaderElementsInner {...props} intl={intl} />;
+};
+
 const mapStateToProps = (state: any, ownProps: any) => {
-	const currentCityCode = getCurrentCityCode(state);
-	const { location } = ownProps;
-	const { query } = location;
-	const { lang: paramLang } = query;
+	const zCurrentCityCode = getZCurrentCityCode(ownProps?.zState as any);
+	const currentCityCode =
+		typeof zCurrentCityCode === 'string' ? zCurrentCityCode : undefined;
+	const currentCity = getZCurrentCity(ownProps?.zState as any);
+	const cities = getZCitiesMap(ownProps?.zState as any);
+	const { location, paramLang: paramLangProp } = ownProps;
+	const storeLang = getCurrentLanguageCode(state);
+	const paramLang = String(
+		(typeof paramLangProp === 'string' && paramLangProp.length > 0
+			? paramLangProp
+			: storeLang) || 'en',
+	).toLowerCase();
 	const user = getUser(state);
 	const localizedContentLanguageCode = getLocalizedContentLanguageCode(state);
 	return {
 		currentCityCode,
+		currentCity,
 		user,
-		query,
+		query: location.query,
 		paramLang,
 		location,
 		localizedContentLanguageCode,
 		currentPage: getCurrentPage(state),
 		languageCode: getCurrentLanguageCode(state),
 		currencyCode: getCurrentCurrency(state),
-		currentCityPhoneNumber: getCurrentCity(state)
-			? getCurrentCity(state)?.phoneNumber
-			: HEADOUT_SUPPORT_LINE,
+		currentCityPhoneNumber:
+			currentCity?.phoneNumber || HEADOUT_SUPPORT_LINE,
 		fetchingStatus: getFetchingStatus(state),
 		languageMap: getLanguages(state),
-		citiesMap: getCitiesMap(state),
+		cities,
 		host: getHost(state),
 		landingUrl: getUserLandingUrl(state),
 		currenciesMap: getCurrenciesMap(state),
@@ -1398,15 +1438,28 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const mapDispatchToProps = {
-	onFetchCategoriesByCityCode: fetchCategoriesByCityCode,
-	onCitySelected: changeCity,
-	onFetchCollections: fetchCollections,
-	changeCurrency: changeCurrency,
-};
+const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
+	onFetchCategoriesByCityCode: (params: any) =>
+		dispatch(fetchCategoriesByCityCode(params)),
+	onCitySelected: (params: { cityCode: string; context?: any }) =>
+		ownProps?.zState?.changeCity?.(params),
+	onFetchCollections: (params: any) => dispatch(fetchCollections(params)),
+	changeCurrency: (params: any) => dispatch(changeCurrency(params)),
+});
 
-const Header = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(HeaderElements),
-);
+const ConnectedHeader = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(HeaderElements);
+
+const HeaderWithZStore = withZustandStore(ConnectedHeader, {
+	selector: state => ({
+		currentCityCode: getZCurrentCityCode(state) || undefined,
+		cities: getZCitiesMap(state),
+		changeCity: state.changeCity,
+	}),
+});
+
+const Header = withRouter(HeaderWithZStore);
 
 export default Header;

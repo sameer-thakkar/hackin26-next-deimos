@@ -7,9 +7,9 @@ import Conditional from 'Components/common/conditional';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { truncateWithEllipsis } from 'Utils/gen';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { EXPERIENCE_PAGE_CONTENT_START_ID } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import type { SectionNavigatorProps } from './interface';
 import {
@@ -33,6 +33,7 @@ const SectionNavigator = ({
 	onExpandSection,
 	onMenuToggle,
 }: SectionNavigatorProps) => {
+	const intl = useIntlAdapter();
 	const [showMenu, setShowMenu] = useState(false);
 	const [activeSection, setActiveSection] = useState<string | null>(null);
 	const [overlayMode, setOverlayMode] = useState<'top' | 'bottom' | null>(
@@ -230,7 +231,7 @@ const SectionNavigator = ({
 
 		setActiveSection(null);
 		setShowMenu(false);
-		onSectionClick?.(strings.PP_SCROLL_TO_TOP);
+		onSectionClick?.(intl.t('PP_SCROLL_TO_TOP'));
 	};
 
 	return (
@@ -250,7 +251,7 @@ const SectionNavigator = ({
 				<NavigatorItems ref={menuRef}>
 					<NavigatorItem>
 						<button onClick={scrollToTop}>
-							{strings.PP_SCROLL_TO_TOP}
+							{intl.t('PP_SCROLL_TO_TOP')}
 						</button>
 					</NavigatorItem>
 
@@ -282,7 +283,7 @@ const SectionNavigator = ({
 												textStyle='ui.label.extraSmall'
 												color='core.primary.white'
 											>
-												{strings.CMN_NEW}
+												{intl.t('CMN_NEW')}
 											</Text>
 										</div>
 									)}

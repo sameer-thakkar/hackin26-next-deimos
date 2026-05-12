@@ -14,8 +14,7 @@ import { RnplVariantDescriptorIcon } from 'Assets/svg/rnpl';
 
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { getHumanReadableDate } from 'Utils/dateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import VariantDescriptorsDetails from './variantDescriptorsDetails';
 
@@ -30,6 +29,7 @@ const VariantDescriptors = ({
 }: {
 	tourId: string | number | null | undefined;
 }) => {
+	const intl = useIntlAdapter();
 	const router = useRouter();
 	const { lang = 'en' } =
 		(router.query as { id: string; lang: string }) ?? {};
@@ -62,8 +62,8 @@ const VariantDescriptors = ({
 		isPickupEnabled;
 
 	const pickupDescriptor = isPickupEnabled
-		? strings?.PICKUP_AVAILABLE
-		: strings?.MEETING_POINT;
+		? intl.t('PICKUP_AVAILABLE')
+		: intl.t('MEETING_POINT');
 
 	return (
 		<>
@@ -96,7 +96,7 @@ const VariantDescriptors = ({
 							svg={SvgShieldTickFilled}
 							width={12}
 							height={13}
-							ariaLabel={strings?.CANCEL_FREE}
+							ariaLabel={intl.t('CANCEL_FREE')}
 							className={css({
 								color: 'semantic.surface.dark.success.1',
 								marginTop: 'space.1',
@@ -112,12 +112,14 @@ const VariantDescriptors = ({
 								color='semantic.text.grey.2'
 								textStyle='ui.label.small.heavy'
 							>
-								{strings?.CANCEL_FREE}
+								{intl.t('CANCEL_FREE')}
 							</Text>
 							<Conditional
 								if={Boolean(cancellableUpToDateString)}
 							>
-								{` ${strings?.UNTIL} ${cancellableUpToDateString}`}
+								{` ${intl.t(
+									'UNTIL',
+								)} ${cancellableUpToDateString}`}
 							</Conditional>
 						</Text>
 					</Box>
@@ -137,26 +139,24 @@ const VariantDescriptors = ({
 							className={css({
 								marginTop: 'space.2',
 							})}
-							ariaLabel={
-								strings?.RESERVE_NOW_PAY_LATER
-									?.BOOK_NOW_PAY_LATER
-							}
+							ariaLabel={intl.t(
+								'RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER',
+							)}
 						/>
 						<Text
 							as='span'
 							color='semantic.text.grey.2'
 							textStyle='ui.label.small'
 						>
-							{strings?.RESERVE_NOW_PAY_LATER?.BOOK_NOW_PAY_LATER}
+							{intl.t('RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER')}
 						</Text>
 						<Icon
 							svg={ChevronRight}
 							width={12}
 							height={12}
-							ariaLabel={
-								strings?.RESERVE_NOW_PAY_LATER
-									?.BOOK_NOW_PAY_LATER
-							}
+							ariaLabel={intl.t(
+								'RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER',
+							)}
 							className={css({
 								marginLeft: '-space.4',
 								marginTop: 'space.2',
@@ -178,7 +178,7 @@ const VariantDescriptors = ({
 							svg={Clock}
 							width={12}
 							height={12}
-							ariaLabel={strings?.DURATION}
+							ariaLabel={intl.t('DURATION')}
 							className={css({
 								marginTop: 'space.1',
 							})}

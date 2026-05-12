@@ -1,14 +1,15 @@
-/* eslint-disable-next-line no-restricted-imports */
+// eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
-import DiscountTag from 'Components/common/discountTag';
 import Price from 'Components/common/price';
 import { SavedTag } from 'Components/common/priceBlock';
 
-import { strings } from 'Constants/strings';
+import { DiscountTagOpener } from 'Assets/svg/discountTagOpener';
+
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -63,7 +64,7 @@ export const PricingSection = styled.div<{
 			padding-left: 0;
 			display: flex;
 			align-items: center;
-			background-color: token(colors.core.okaygreen.700);
+			background-color: #088943;
 		}
 	}
 
@@ -143,17 +144,15 @@ const PriceTagSection = ({
 	isUnavailable?: boolean;
 	showVerticalVersion?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const hasScratchPrice = originalPrice > finalPrice;
 
 	const discountElement = (
 		<div className='discount-wrapper'>
-			<DiscountTag
-				discount={strings.formatString(
-					strings?.HOHO.OFF_PERCENT,
-					Number(bestDiscount),
-				)}
-				isUnavailable={isUnavailable}
-			/>
+			<DiscountTagOpener />
+			<SavedTag>
+				{intl.formatMessage('HOHO.OFF_PERCENT', Number(bestDiscount))}
+			</SavedTag>
 		</div>
 	);
 	return (
@@ -164,7 +163,7 @@ const PriceTagSection = ({
 			<div className='price'>
 				<div className='scratch-price'>
 					<Conditional if={showFrom}>
-						<span className='from'>{strings.FROM}</span>
+						<span className='from'>{intl.t('FROM')}</span>
 					</Conditional>
 					<Conditional if={hasScratchPrice}>
 						<Price

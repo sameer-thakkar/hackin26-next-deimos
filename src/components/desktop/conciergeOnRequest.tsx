@@ -1,6 +1,12 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap,
+	getCurrentCity,
+	getCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import { CallSvg, ChatSvg, MailSvg } from 'Assets/svg/product';
 
@@ -9,9 +15,9 @@ import {
 	getPhoneNumber,
 	triggerBookingRequestMail,
 } from 'Utils/conciergeUtils';
-import { getBooking, getCurrentCity, getProduct } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { getBooking, getProduct } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import LSpan from '../common/localizedTags/localizedSpan';
 
@@ -22,7 +28,13 @@ type ConciergeOnRequestElementsProps = {
 	booking?: any;
 };
 
-class ConciergeOnRequestElements extends React.Component<ConciergeOnRequestElementsProps> {
+class ConciergeOnRequestElements extends React.Component<
+	ConciergeOnRequestElementsProps & { intl: TIntlAdapter<string, string> }
+> {
+	getIntl(): TIntlAdapter<string, string> {
+		return this.props.intl;
+	}
+
 	componentDidMount() {}
 
 	onMailClick = () => {
@@ -35,27 +47,28 @@ class ConciergeOnRequestElements extends React.Component<ConciergeOnRequestEleme
 	};
 
 	render() {
+		const intl = this.getIntl();
 		const { currentCity } = this.props;
 		const phoneNumber = getPhoneNumber(currentCity);
 		return (
 			<div className='concierge-on-request'>
 				<h2 className='limited-availability-header'>
-					<LSpan>{strings.CPCOR_LIMITED_AVAILABILITY.header}</LSpan>
+					<LSpan>{intl.t('CPCOR_LIMITED_AVAILABILITY.header')}</LSpan>
 				</h2>
 				<ul className='limited-availability-subtext'>
 					<li>
 						<LSpan>
-							{strings.CPCOR_LIMITED_AVAILABILITY.content.line1}
+							{intl.t('CPCOR_LIMITED_AVAILABILITY.content.line1')}
 						</LSpan>
 					</li>
 					<li>
 						<LSpan>
-							{strings.CPCOR_LIMITED_AVAILABILITY.content.line2}
+							{intl.t('CPCOR_LIMITED_AVAILABILITY.content.line2')}
 						</LSpan>
 					</li>
 					<li>
 						<LSpan>
-							{strings.CPCOR_LIMITED_AVAILABILITY.content.line3}
+							{intl.t('CPCOR_LIMITED_AVAILABILITY.content.line3')}
 						</LSpan>
 					</li>
 				</ul>
@@ -66,15 +79,15 @@ class ConciergeOnRequestElements extends React.Component<ConciergeOnRequestEleme
 					>
 						<ChatSvg />
 						<div className='help-section-item'>
-							<LSpan>{strings.CMN_CONTACT.chat}</LSpan>
+							<LSpan>{intl.t('CMN_CONTACT.chat')}</LSpan>
 						</div>
 					</div>
 					<div className='help-section call-section'>
 						<CallSvg />
 						<div className='help-section-item'>
 							<LSpan>
-								{strings.formatString(
-									strings.CMN_CONTACT.call,
+								{intl.formatMessage(
+									'CMN_CONTACT.call',
 									phoneNumber,
 								)}
 							</LSpan>
@@ -86,7 +99,7 @@ class ConciergeOnRequestElements extends React.Component<ConciergeOnRequestEleme
 					>
 						<MailSvg />
 						<div className='help-section-item'>
-							<LSpan>{strings.CMN_CONTACT.email}</LSpan>
+							<LSpan>{intl.t('CMN_CONTACT.email')}</LSpan>
 						</div>
 					</div>
 				</div>
@@ -95,14 +108,32 @@ class ConciergeOnRequestElements extends React.Component<ConciergeOnRequestEleme
 	}
 }
 
-const mapStateToProps = (state: any, ownProps: any) => ({
-	currentCity: getCurrentCity(state),
-	product: getProduct(state, ownProps.router.query.id),
-	booking: getBooking(state, ownProps.router.query.id),
-});
+const mapStateToProps = (state: any, ownProps: any) => {
+	const zState = ownProps?.zState ?? {};
+	const id =
+		ownProps?.id ?? ownProps?.router?.query?.id ?? ownProps.product?.id;
 
-const ConciergeOnRequest = withRouter(
-	connect(mapStateToProps)(ConciergeOnRequestElements),
+	return {
+		currentCity: getCurrentCity(zState),
+		product: getProduct(state, id) || ownProps.product,
+		booking: getBooking(state, id) || ownProps.booking,
+	};
+};
+
+const connectConciergeOnRequest = connect(mapStateToProps)(
+	ConciergeOnRequestElements,
 );
 
-export default ConciergeOnRequest;
+const ConciergeOnRequestConnected = withRouter(
+	withZustandStore(connectConciergeOnRequest, {
+		selector: state => ({
+			currentCityCode: getCurrentCityCode(state),
+			cities: getCitiesMap(state),
+		}),
+	}),
+);
+
+export default function ConciergeOnRequest(props: any) {
+	const intl = useIntlAdapter() as TIntlAdapter<string, string>;
+	return <ConciergeOnRequestConnected {...props} intl={intl} />;
+}

@@ -27,7 +27,7 @@ export const fetchBlogsByEntity = async ({
 		return null;
 	}
 
-	const baseUrl = `${getApiCDNBaseUrlV2({})}/api/v1/blog/posts/`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v1/blog/posts/`;
 
 	const params = {
 		limit,

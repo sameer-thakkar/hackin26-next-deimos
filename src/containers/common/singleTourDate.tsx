@@ -9,10 +9,9 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import dayjs from 'Utils/dayjsUtil';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setTourDate, setTourTime } from 'Actions/booking';
-
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -61,6 +60,7 @@ const SingleTourDateSection = ({
 	changeTourDate,
 	changeTourTime,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const { inventoryMapByTourDate } = pricing;
 	const dateMap = inventoryMapByTourDate?.[tourId];
 	const date =
@@ -88,7 +88,7 @@ const SingleTourDateSection = ({
 		return (
 			<div className='mt-2'>
 				<LSpan className='date-time'>
-					{capitalizeOnlyFirstLetter(strings.NOT_AVAILABLE)}
+					{capitalizeOnlyFirstLetter(intl.t('NOT_AVAILABLE'))}
 				</LSpan>
 			</div>
 		);
@@ -99,8 +99,8 @@ const SingleTourDateSection = ({
 			<div className='availability-text'>
 				<LSpan>
 					{isSingleTime
-						? strings.AVAILABLE_ONLY_ON_DATE_TIME
-						: strings.AVAILABLE_ONLY_ON_DATE}
+						? intl.t('AVAILABLE_ONLY_ON_DATE_TIME')
+						: intl.t('AVAILABLE_ONLY_ON_DATE')}
 				</LSpan>
 			</div>
 			<div className='date-time'>{getDateTimeText()}</div>

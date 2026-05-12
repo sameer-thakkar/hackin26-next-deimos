@@ -2,7 +2,7 @@ import React from 'react';
 
 import LinkCTA from 'Components/common/linkCTA';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 type OwnProps = {
 	to?: string;
@@ -16,18 +16,21 @@ type OwnProps = {
 type Props = OwnProps & typeof ViewAllLink.defaultProps;
 
 // @ts-expect-error TS(7022): 'ViewAllLink' implicitly has type 'any' because it... Remove this comment to see the full error message
-const ViewAllLink = ({ to, target, text, onClick }: Props) => (
-	<LinkCTA
-		as='anchor'
-		prefetch={false}
-		href={to}
-		rel='noopener noreferrer'
-		target={target ?? to}
-		text={text || strings.CMN_SEE_ALL}
-		data-testid='view-all-link-cta'
-		onClick={onClick}
-	/>
-);
+const ViewAllLink = ({ to, target, text, onClick }: Props) => {
+	const intl = useIntlAdapter();
+	return (
+		<LinkCTA
+			as='anchor'
+			prefetch={false}
+			href={to}
+			rel='noopener noreferrer'
+			target={target ?? to}
+			text={text || intl.t('CMN_SEE_ALL')}
+			data-testid='view-all-link-cta'
+			onClick={onClick}
+		/>
+	);
+};
 
 ViewAllLink.defaultProps = {
 	target: '_blank',

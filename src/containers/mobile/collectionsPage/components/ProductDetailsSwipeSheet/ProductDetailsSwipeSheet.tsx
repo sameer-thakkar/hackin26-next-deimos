@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -13,9 +13,9 @@ import {
 	getBookingFlowUrl,
 } from 'Utils/bookingFlowUtils';
 import { getCurrenciesMap } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
-import { strings } from 'Constants/strings';
-
+import { getProductDetailsSwipeSheetLabels } from './intlAdapter';
 import type { TProductDetailsSwipeSheetProps } from './types';
 
 export const ProductDetailsSwipeSheet = ({
@@ -25,44 +25,51 @@ export const ProductDetailsSwipeSheet = ({
 	setOpen,
 }: TProductDetailsSwipeSheetProps) => {
 	const router = useRouter();
+	const intl = useIntlAdapter();
 
 	// Fetch product from Zustand
 	const product = useZStore(state => state.products[productId ?? '']);
 
 	// Fetch data from Redux
 	const currenciesMap = useSelector(getCurrenciesMap);
+	const labels = useMemo(
+		() => getProductDetailsSwipeSheetLabels(intl),
+		[intl],
+	);
 
 	// Early return if product not found
 	if (!product) {
 		return null;
 	}
 
-	const clickUrl = getProductCardClickUrl({ product });
+	const getClickUrl = () => getProductCardClickUrl({ product });
+
 	const handleCtaClick = () => {
+		const clickUrl = getClickUrl();
 		const isMultiVariantComboProduct = Boolean(
 			product.multiVariant && product.combo,
 		);
+
 		if (isMultiVariantComboProduct) {
 			router.push({
 				pathname: clickUrl,
-				query: { scrollTo: strings.PP_HEADING_VARIANT_SECTION },
+				query: { scrollTo: intl.t('PP_HEADING_VARIANT_SECTION') },
 			});
-		} else {
-			const stage = getBasicStageFromFlowType(product?.flowType || '');
-			const bookingFlowUrl = getBookingFlowUrl({
-				id: product.id,
-				lang,
-				stage,
-				flowType: product?.flowType,
-			});
-			window.location.href = bookingFlowUrl;
+			return;
 		}
+
+		window.location.href = getBookingFlowUrl({
+			id: product.id,
+			lang,
+			stage: getBasicStageFromFlowType(product?.flowType || ''),
+			flowType: product?.flowType,
+		});
 	};
 
 	const handleHighlightsMoreDetailsClick = () => {
 		router.push({
-			pathname: clickUrl,
-			query: { scrollTo: strings.PP_HEADING_HIGHLIGHTS },
+			pathname: getClickUrl(),
+			query: { scrollTo: intl.t('PP_HEADING_HIGHLIGHTS') },
 		});
 	};
 
@@ -73,18 +80,7 @@ export const ProductDetailsSwipeSheet = ({
 			currenciesMap={currenciesMap}
 			open={open}
 			setOpen={setOpen}
-			labels={{
-				pricing: {
-					from: strings.FROM,
-					offPercentage: strings.OFF_PERCENT,
-					cashbackText: strings.GET_CASHBACK,
-				},
-				close: strings.CLOSE,
-				highlightsMoreDetails:
-					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS,
-				mainCta: strings.CBB_CHECK_AVAIL,
-				discount: strings.OFF_PERCENT,
-			}}
+			labels={labels}
 			onCtaClick={handleCtaClick}
 			onHighlightsCtaClick={handleHighlightsMoreDetailsClick}
 		/>

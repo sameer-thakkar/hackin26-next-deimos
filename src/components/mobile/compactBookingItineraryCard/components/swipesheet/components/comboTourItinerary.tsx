@@ -14,6 +14,7 @@ import { Clock } from 'Assets/svg/checkout/clock';
 import { getTourSlotDetails } from 'Utils/bookingFlowUtils';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { getTour } from 'Utils/pricingUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { CHECKOUT_DATE_TIME_DELIMITER } from 'Constants/constants';
 
@@ -62,6 +63,7 @@ export const TourItinerary = ({
 	booking: any;
 	id: string;
 }) => {
+	const intl = useIntlAdapter();
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
 	const {
@@ -72,7 +74,11 @@ export const TourItinerary = ({
 	const variantName = primaryVariantName || tourName;
 
 	const [tourSelectionDate, tourSelectionTime] = (
-		getTourSlotDetails(selectionState, CHECKOUT_DATE_TIME_DELIMITER) ?? ''
+		getTourSlotDetails(
+			selectionState,
+			intl,
+			CHECKOUT_DATE_TIME_DELIMITER,
+		) ?? ''
 	).split(CHECKOUT_DATE_TIME_DELIMITER);
 
 	return (

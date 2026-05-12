@@ -9,8 +9,7 @@ import { logoShineOverlayStyles } from 'Components/desktop/verificationPage/styl
 import { convertToMillions } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getGuestCount } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import HeadoutLogo from 'Static/svg/desktop/verificationBranding/headoutLogo.svg';
 
@@ -32,17 +31,21 @@ export const ExperienceLabel = ({
 	animationClassName,
 }: {
 	animationClassName: string;
-}) => (
-	<Text as='p' className={cx(commonTextStyles, animationClassName)}>
-		{strings.CONFIRMATION_PAGE_ANIMATION.THIS_EXPERIENCE_IS}
-	</Text>
-);
+}) => {
+	const intl = useIntlAdapter();
+	return (
+		<Text as='p' className={cx(commonTextStyles, animationClassName)}>
+			{intl.t('CONFIRMATION_PAGE_ANIMATION.THIS_EXPERIENCE_IS')}
+		</Text>
+	);
+};
 
 export const PoweredBySection = ({
 	animationClassName,
 }: {
 	animationClassName: string;
 }) => {
+	const intl = useIntlAdapter();
 	const isMobile = !PlatformUtils.isDesktop();
 
 	return (
@@ -54,7 +57,7 @@ export const PoweredBySection = ({
 			)}
 		>
 			<Text as='p' className={cx(commonTextStyles, poweredByTextStyles)}>
-				{strings.CONFIRMATION_PAGE_ANIMATION.POWERED_BY}
+				{intl.t('CONFIRMATION_PAGE_ANIMATION.POWERED_BY')}
 			</Text>
 			<Image
 				src={HeadoutLogo}
@@ -67,23 +70,26 @@ export const PoweredBySection = ({
 	);
 };
 
-export const CuratedExperiencesMessage = () => (
-	<Text
-		as='p'
-		className={cx(
-			commonTextStyles,
-			curatedExperiencesTextStyles,
-			curatedExperiencesTextAnimation,
-		)}
-	>
-		<GradientFormattedMessage
-			message={
-				strings.CONFIRMATION_PAGE_ANIMATION.CURATED_EXPERIENCE_MESSAGE
-			}
-			gradientClassName={commonTextStyles}
-		/>
-	</Text>
-);
+export const CuratedExperiencesMessage = () => {
+	const intl = useIntlAdapter();
+	return (
+		<Text
+			as='p'
+			className={cx(
+				commonTextStyles,
+				curatedExperiencesTextStyles,
+				curatedExperiencesTextAnimation,
+			)}
+		>
+			<GradientFormattedMessage
+				message={intl.t(
+					'CONFIRMATION_PAGE_ANIMATION.CURATED_EXPERIENCE_MESSAGE',
+				)}
+				gradientClassName={commonTextStyles}
+			/>
+		</Text>
+	);
+};
 
 const HeadoutLogoWithShine = () => {
 	const isMobile = !PlatformUtils.isDesktop();
@@ -105,6 +111,7 @@ const HeadoutLogoWithShine = () => {
 };
 
 export const UpcomingExperienceMessage = () => {
+	const intl = useIntlAdapter();
 	return (
 		<Box
 			as='div'
@@ -124,13 +131,14 @@ export const UpcomingExperienceMessage = () => {
 					upcomingExperienceMessageTextStyles,
 				)}
 			>
-				{strings.CONFIRMATION_PAGE_ANIMATION.FOR_YOUR_NEXT_EXPERIENCE}
+				{intl.t('CONFIRMATION_PAGE_ANIMATION.FOR_YOUR_NEXT_EXPERIENCE')}
 			</Text>
 		</Box>
 	);
 };
 
 export const WorldwideExperiencesMessage = () => {
+	const intl = useIntlAdapter();
 	const guestCount = useSelector(state => getGuestCount(state));
 	const formattedGuestCount = convertToMillions(guestCount);
 
@@ -144,9 +152,8 @@ export const WorldwideExperiencesMessage = () => {
 			)}
 		>
 			<GradientFormattedMessage
-				message={strings.formatString(
-					strings.CONFIRMATION_PAGE_ANIMATION
-						.WORLD_WIDE_EXPERIENCES_MESSAGE,
+				message={intl.formatMessage(
+					'CONFIRMATION_PAGE_ANIMATION.WORLD_WIDE_EXPERIENCES_MESSAGE',
 					formattedGuestCount,
 				)}
 				gradientClassName={commonTextStyles}
@@ -156,14 +163,15 @@ export const WorldwideExperiencesMessage = () => {
 };
 
 export const TrustMetricsMessage = () => {
+	const intl = useIntlAdapter();
 	const guestCount = useSelector(state => getGuestCount(state));
 	const formattedGuestCount = convertToMillions(guestCount);
 
 	return (
 		<Text as='p' className={cx(commonTextStyles, trustedByTextStyles)}>
 			<GradientFormattedMessage
-				message={strings.formatString(
-					strings.CONFIRMATION_PAGE_ANIMATION.TRUST_METRICS_MESSAGE,
+				message={intl.formatMessage(
+					'CONFIRMATION_PAGE_ANIMATION.TRUST_METRICS_MESSAGE',
 					formattedGuestCount,
 				)}
 				gradientClassName={commonTextStyles}

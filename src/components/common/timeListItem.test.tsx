@@ -6,12 +6,31 @@ import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getPriceTag } from 'Utils/pricingUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
+import { createIntlAdapter } from 'I18n/createIntlAdapter';
+import type { TIntlAdapter, TIntlMessages } from 'I18n/types';
+
+import enMessages from '../../i18n/messages/en.json';
 
 import { INVENTORY_TYPE } from 'Constants/constants';
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
-import { strings } from 'Constants/strings';
 
 import TimeListItem from './timeListItem';
+
+jest.mock('I18n/useIntlAdapter', () => {
+	const { createIntlAdapter: create } = require('I18n/createIntlAdapter');
+	return {
+		useIntlAdapter: () => create(require('../../i18n/messages/en.json')),
+	};
+});
+
+const intl = createIntlAdapter(enMessages as unknown as TIntlMessages);
+const intlForHelpers = intl as unknown as TIntlAdapter;
+/** Relaxed typing for assertion helpers (strict `TIntlMessageKey` is for app code). */
+const intlTest = intl as unknown as {
+	formatMessage: (key: string, ...values: (string | number)[]) => string;
+	formatString: (template: string, ...values: (string | number)[]) => string;
+	t: (key: string) => string;
+};
 
 describe('TimeListItem', () => {
 	const setupTest = (isActive = true) => {
@@ -26,7 +45,7 @@ describe('TimeListItem', () => {
 			initialStateForSelectMultiDate.pricingStore.byProductId[productId]
 				.inventoryMap[selectedDate][selectedTourId][0];
 
-		const { endTime, duration } = getSchedule(tour, tourSlot);
+		const { endTime, duration } = getSchedule(tour, tourSlot, intlForHelpers);
 		const priceTag = getPriceTag(
 			tourSlot,
 			initialStateForSelectMultiDate.pricingStore.byProductId[productId]
@@ -37,6 +56,7 @@ describe('TimeListItem', () => {
 			tourSlot.startTime,
 			endTime,
 			inventoryType,
+			intlForHelpers,
 		);
 
 		const onDropDownItemSelect = jest.fn();
@@ -131,8 +151,8 @@ describe('TimeListItem', () => {
 			{
 				...renderProps,
 				inventoryType: INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION,
-				openCloseTime: strings.formatString(
-					strings.VPVS_OPERATING_HOURS,
+				openCloseTime: intlTest.formatMessage(
+					'VPVS_OPERATING_HOURS',
 					renderProps.inventory.startTime,
 					renderProps.inventory.endTime,
 				),
@@ -155,7 +175,7 @@ describe('TimeListItem', () => {
 		);
 
 		expect(
-			screen.getByText(strings.formatString(strings.VPVD_FIXED, 120)),
+			screen.getByText(intlTest.formatMessage('VPVD_FIXED', 120)),
 		).toBeInTheDocument();
 	});
 
@@ -173,7 +193,7 @@ describe('TimeListItem', () => {
 		);
 
 		expect(
-			screen.getByText(strings.AVAILABLE_ONLY_ON_TIME),
+			screen.getByText(intlTest.t('AVAILABLE_ONLY_ON_TIME')),
 		).toBeInTheDocument();
 	});
 
@@ -189,7 +209,7 @@ describe('TimeListItem', () => {
 			initialRoute,
 		);
 		expect(
-			screen.getByText(strings.AVAILABLE_ONLY_ON_TIME),
+			screen.getByText(intlTest.t('AVAILABLE_ONLY_ON_TIME')),
 		).toBeInTheDocument();
 	});
 
@@ -204,7 +224,7 @@ describe('TimeListItem', () => {
 			initialRoute,
 		);
 		expect(
-			screen.getByText(strings.AVAILABLE_ONLY_ON_TIME),
+			screen.getByText(intlTest.t('AVAILABLE_ONLY_ON_TIME')),
 		).toBeInTheDocument();
 		expect(container.querySelector('[data-qa-marker="timelistitem-slot"]'))
 			.not.toBeInTheDocument;
@@ -218,8 +238,8 @@ describe('TimeListItem', () => {
 				singleTimeSlotMode: true,
 				inventoryType: INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION,
 				endTime: renderProps.inventory.endTime,
-				openCloseTime: strings.formatString(
-					strings.VPVS_OPERATING_HOURS,
+				openCloseTime: intlTest.formatMessage(
+					'VPVS_OPERATING_HOURS',
 					renderProps.inventory.startTime,
 					renderProps.inventory.endTime,
 				),
@@ -228,7 +248,7 @@ describe('TimeListItem', () => {
 		);
 		expect(
 			screen.getByText(
-				strings.formatString(
+				intlTest.formatString(
 					'{0} - {1}',
 					// @ts-ignore-next-line to be fixed by code owners
 					getHumanReadableTime(renderProps.inventory.startTime),
@@ -251,7 +271,7 @@ describe('TimeListItem', () => {
 			initialRoute,
 		);
 		expect(
-			screen.getByText(strings.AVAILABLE_ONLY_ON_TIME),
+			screen.getByText(intlTest.t('AVAILABLE_ONLY_ON_TIME')),
 		).toBeInTheDocument();
 		expect(container.querySelector('[data-qa-marker="timelistitem-slot"]'))
 			.not.toBeInTheDocument;
@@ -265,8 +285,8 @@ describe('TimeListItem', () => {
 				singleTimeSlotMode: true,
 				inventoryType: INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION,
 				endTime: renderProps.inventory.endTime,
-				openCloseTime: strings.formatString(
-					strings.VPVS_OPERATING_HOURS,
+				openCloseTime: intlTest.formatMessage(
+					'VPVS_OPERATING_HOURS',
 					renderProps.inventory.startTime,
 					renderProps.inventory.endTime,
 				),
@@ -275,7 +295,7 @@ describe('TimeListItem', () => {
 		);
 		expect(
 			screen.getByText(
-				strings.formatString(
+				intlTest.formatString(
 					'{0} - {1}',
 					// @ts-ignore-next-line to be fixed by code owners
 					getHumanReadableTime(renderProps.inventory.startTime),

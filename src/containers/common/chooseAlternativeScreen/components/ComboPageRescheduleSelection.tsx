@@ -8,8 +8,7 @@ import Conditional from 'Components/common/conditional';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
 import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { Section, styles } from '../styles';
 import { findTourEntry } from '../utils';
@@ -27,6 +26,7 @@ export const ComboPageRescheduleSelection = memo(
 		comboSelections,
 		bookingId,
 	}: any) => {
+		const intl = useIntlAdapter();
 		const [tourId] = findTourEntry(comboSelections, bookingId);
 		if (!tourId) return null;
 		const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
@@ -45,8 +45,8 @@ export const ComboPageRescheduleSelection = memo(
 					<Section>
 						<Text className={styles.sectionHeading}>
 							{isSingleTime && isSingleDate
-								? strings.VP_TITLE_DATE
-								: strings.RESCHEDULE_PAGE.SELECT_REVISED_DATE}
+								? intl.t('VP_TITLE_DATE')
+								: intl.t('RESCHEDULE_PAGE.SELECT_REVISED_DATE')}
 						</Text>
 						<TourDateListWrapper
 							id={id}
@@ -59,9 +59,9 @@ export const ComboPageRescheduleSelection = memo(
 						<TimeListWrapper
 							id={id}
 							tourId={Number(tourId)}
-							customLabel={
-								strings.RESCHEDULE_PAGE.SELECT_REVISED_TIME
-							}
+							customLabel={intl.t(
+								'RESCHEDULE_PAGE.SELECT_REVISED_TIME',
+							)}
 						/>
 					</Conditional>
 				</Box>

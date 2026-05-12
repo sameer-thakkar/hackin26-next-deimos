@@ -47,9 +47,7 @@ export const fetchSearchResults =
 		const currencyCode = getCurrentCurrency(getState()) || 'USD';
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
-		const url = `${getApiCDNSearchUrl({
-			state: getState(),
-		})}${
+		const url = `${getApiCDNSearchUrl()}${
 			nextPageUrl ||
 			`/api/v3/search/${type}/?query=${query}${getCityNameQuery(
 				cityCode,

@@ -19,3 +19,6 @@ export const setCurrencyCookie = (val: string, context: any = null) => {
 		maxAge: TIME.SECONDS_IN_MONTH * 3,
 	});
 };
+
+export const isValidCookieValue = (value?: string | null): value is string =>
+	!!value && value !== 'undefined' && value !== 'null';

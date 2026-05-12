@@ -13,9 +13,15 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import classNames from 'classnames';
 import isEqual from 'lodash.isequal';
+import {
+	getCityByCode,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { ScreenReaderOnlyText } from '@headout/espeon/components/common/ScreenReaderOnlyText';
 import { StarRating } from '@headout/espeon/components/StarRating';
+import type { TSupportedLanguageCode } from '@headout/espeon/constants/localisation';
 
 import Conditional from 'Components/common/conditional';
 import L1Booster from 'Components/common/l1Booster';
@@ -38,9 +44,7 @@ import {
 	productHasSpecialOffer,
 } from 'Utils/productUtils';
 import {
-	getCity,
 	getCurrenciesMap,
-	getCurrentCityCode,
 	getCurrentLanguageCode,
 	getCurrentPage,
 	getProductCard,
@@ -48,6 +52,7 @@ import {
 } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
 import { isCityPageUrl, isListPageUrl } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	setActiveProductCard,
@@ -65,7 +70,6 @@ import {
 	GLOBAL_CITY_CODE,
 	PRODUCT_CARD_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import RenderOneOf from '../renderOneOf';
 
@@ -86,7 +90,7 @@ import {
 	StyledProductCardTitleWrapper,
 	StyledYourPickContainer,
 } from './styles';
-import type { Props } from './types';
+import type { Props, TResolvedProductCardProps } from './types';
 
 const YourPickBadge = dynamic(
 	() =>
@@ -99,9 +103,8 @@ const YourPickStar = dynamic(
 		import(/* webpackChunkName: 'YourPickStarSVG' */ 'Assets/yourPickStar'),
 );
 
-const ProductCardComponent = ({
+const ProductCardComponentContent = ({
 	id,
-	cardData,
 	cardIndex,
 	isComparisonTable,
 	isPinnedCard,
@@ -125,13 +128,19 @@ const ProductCardComponent = ({
 	onCardVisible,
 	sectionDataPayload: sectionDataPayloadFromProps,
 	showUpdatedProductCard = false,
-	transformProductCard,
 	showBooster = true,
 	showDescriptors = true,
 	dataQAMarker,
 	customHandleClick,
 	isVisibleInCarousel = true,
-}: Props) => {
+	productCard,
+	productCityCode,
+	pageType,
+	currentLang,
+	currenciesMap,
+	productCity,
+}: TResolvedProductCardProps) => {
+	const intl = useIntlAdapter();
 	const isDesktop = PlatformUtils.isDesktop();
 	const isSafari = PlatformUtils.isSafari(
 		typeof window !== 'undefined' ? window?.navigator?.userAgent : '',
@@ -144,45 +153,16 @@ const ProductCardComponent = ({
 		},
 	});
 	const screenReaderOnlyTextId = useId();
-	const { pathname, query } = router;
-	const { lang: paramLang } = query as { lang: string };
+	const { pathname } = router;
+	const paramLang = useMemo(
+		() => String(currentLang || 'en').toLowerCase(),
+		[currentLang],
+	);
 
 	const [renderAllImages, setRenderAllImages] = useState(false);
 	const touchStart = useRef({ x: 0, y: 0 });
 	const [cardShrinked, setCardShrinked] = useState(false);
-
-	const {
-		productCard,
-		productCityCode,
-		productCity,
-		pageType,
-		currentCityCode,
-		currentLang,
-		currenciesMap,
-	} = useSelector(state => {
-		let productCard = cardData ? cardData : getProductCard(state, id);
-		const productCityCode = productCard?.cityCode;
-		const productCity = getCity(state, productCityCode);
-		const pageType = getCurrentPage(state);
-		const currentCityCode = getCurrentCityCode(state);
-		const currentPage = getCurrentPage(state);
-		const currentLang = getCurrentLanguageCode(state);
-		const currenciesMap = getCurrenciesMap(state);
-		if (transformProductCard) {
-			productCard = transformProductCard(productCard);
-		}
-
-		return {
-			productCityCode,
-			productCity,
-			pageType,
-			productCard,
-			currentCityCode,
-			currentPage,
-			currentLang,
-			currenciesMap,
-		};
-	});
+	const currentCityCode = useZStore(getZCurrentCityCode) || '';
 
 	const productCardUniqueIdentifier = `${parentIdentifier}-${id}`;
 
@@ -280,7 +260,7 @@ const ProductCardComponent = ({
 					currentCityCode !== productCityCode &&
 					currentCityCode !== GLOBAL_CITY_CODE
 						? currentCityCode
-						: null,
+						: undefined,
 			})
 		);
 	}, [productURL, productCard, paramLang, currentCityCode, productCityCode]);
@@ -303,7 +283,7 @@ const ProductCardComponent = ({
 					currentCityCode !== productCityCode &&
 					currentCityCode !== GLOBAL_CITY_CODE
 						? currentCityCode
-						: null,
+						: undefined,
 			});
 		customHandleClick?.();
 
@@ -390,6 +370,7 @@ const ProductCardComponent = ({
 		});
 	};
 	const { l1Booster, l2Booster } = getProductBoosters({
+		intl,
 		productCard,
 		productCityDisplayName: cityDisplayName,
 		pageType,
@@ -433,6 +414,7 @@ const ProductCardComponent = ({
 	return (
 		<>
 			<Link
+				prefetch={false}
 				href={productHref}
 				onClick={handleClick}
 				tabIndex={isVisibleInCarousel ? 0 : -1}
@@ -470,7 +452,7 @@ const ProductCardComponent = ({
 							<div className='your-pick-text'>
 								<YourPickStar />
 								<span className='block'>
-									{strings.PRODUCT_CARD.YOUR_PICK}
+									{intl.t('PRODUCT_CARD.YOUR_PICK')}
 								</span>
 							</div>
 						</StyledYourPickContainer>
@@ -488,11 +470,13 @@ const ProductCardComponent = ({
 							noDefault
 						>
 							<L1Booster boosterText={l1Booster} />
-							<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
+							<L1Booster
+								boosterText={intl.t('PPD_FREE_CANCEL')}
+							/>
 						</RenderOneOf>
 						<Conditional if={hasSpecialOffer && isLttProduct}>
 							<L1Booster
-								boosterText={'🤑 ' + strings.SPECIAL_OFFER}
+								boosterText={'🤑 ' + intl.t('SPECIAL_OFFER')}
 							/>
 						</Conditional>
 						<ProductImage
@@ -538,9 +522,9 @@ const ProductCardComponent = ({
 										>
 											<InstantConfirmationSvg />
 											<LSpan className='descriptor-text'>
-												{
-													strings.PPD_INSTANT_CONFIRMATION
-												}
+												{intl.t(
+													'PPD_INSTANT_CONFIRMATION',
+												)}
 											</LSpan>
 										</Descriptor>
 									</Conditional>
@@ -557,9 +541,11 @@ const ProductCardComponent = ({
 										ratingCount={rating}
 										size={'small'}
 										multipleStars={false}
-										lang={currentLang}
+										lang={
+											currentLang as TSupportedLanguageCode
+										}
 										showNewLabel={!showRatings}
-										ratingLabelText={strings.CMN_NEW}
+										ratingLabelText={intl.t('CMN_NEW')}
 									/>
 								</Ratings>
 							</ProductRatingContainer>
@@ -595,12 +581,60 @@ const ProductCardComponent = ({
 			</Link>
 			<ScreenReaderOnlyText id={screenReaderOnlyTextId}>
 				{name}. Rated {averageRating} out of 5 from {ratingCount}{' '}
-				{strings.RATINGS.plural}.
+				{intl.t('RATINGS.plural')}.
 				{finalPrice &&
 					currency &&
 					`From ${getLocalisedPrice(finalPrice, currency)}`}
 			</ScreenReaderOnlyText>
 		</>
+	);
+};
+
+const ProductCardComponent = (props: Props) => {
+	const { id, cardData, transformProductCard } = props;
+	const {
+		productCard,
+		productCityCode,
+		pageType,
+		currentLang,
+		currenciesMap,
+	} = useSelector(state => {
+		let resolvedProductCard = cardData
+			? cardData
+			: getProductCard(state, id);
+		const productCityCode = resolvedProductCard?.cityCode;
+		const pageType = getCurrentPage(state);
+		const currentLang = getCurrentLanguageCode(state);
+		const currenciesMap = getCurrenciesMap(state);
+
+		if (resolvedProductCard && transformProductCard) {
+			resolvedProductCard = transformProductCard(resolvedProductCard);
+		}
+
+		return {
+			productCityCode,
+			pageType,
+			productCard: resolvedProductCard,
+			currentLang,
+			currenciesMap,
+		};
+	});
+	const productCity = useZStore(state =>
+		productCityCode ? getCityByCode(state, productCityCode) : undefined,
+	);
+
+	if (!productCard) return null;
+
+	return (
+		<ProductCardComponentContent
+			{...props}
+			productCard={productCard}
+			productCityCode={productCityCode}
+			pageType={pageType}
+			currentLang={currentLang}
+			currenciesMap={currenciesMap}
+			productCity={productCity}
+		/>
 	);
 };
 

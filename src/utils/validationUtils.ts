@@ -2,6 +2,7 @@ import { CheckoutFieldType } from 'Components/common/paymentFields/interface';
 
 import dayjs from 'Utils/dayjsUtil';
 import { isNonEmptyObject } from 'Utils/gen';
+import type { TIntlAdapter } from 'I18n/types';
 
 import {
 	FIELD_NAME,
@@ -12,7 +13,6 @@ import {
 	ZENDESK_VALIDITY_REGEX,
 } from 'Constants/constants';
 import { INPUT_FIELD_IDS } from 'Constants/inputFields';
-import { strings } from 'Constants/strings';
 
 import { sendCoralogixLog } from './coralogix/log';
 
@@ -69,9 +69,11 @@ export const checkFullName = (fullName: any) => {
 export const validateUniqueFullName = ({
 	userFields,
 	currentSelectionIndex,
+	intl,
 }: {
 	userFields: any;
 	currentSelectionIndex: number;
+	intl: TIntlAdapter;
 }): string | null => {
 	if (!userFields) {
 		return null;
@@ -101,7 +103,9 @@ export const validateUniqueFullName = ({
 		);
 	});
 
-	return hasSameFullNameValue ? strings.USER_FIELDS_UNQIUE_NAME : null;
+	return hasSameFullNameValue
+		? intl.t('USER_FIELDS_UNQIUE_NAME')
+		: null;
 };
 
 export const checkEmail = (
@@ -159,46 +163,68 @@ const checkAmount = (amount: any) => {
 	return regex.test(amount) && Number(amount) > 0;
 };
 
-export const formatErrorMessage = (errorMessage: any) => {
+export const formatErrorMessage = (
+	intl: TIntlAdapter,
+	errorMessage: any,
+) => {
 	return (
-		strings.CPUD_ERROR +
+		intl.t('CPUD_ERROR') +
 		errorMessage?.[0].toLowerCase() +
 		errorMessage?.slice(1)
 	);
 };
-export const getUserFieldErrorMessage = (field: any) => {
+
+/** Mirrors legacy `strings.formatString(formatErrorMessage(strings.CPUD_ERROR_MAX_PAX), maxPax)`. */
+export const formatMaxPaxErrorMessage = (
+	maxPax: number,
+	intl: TIntlAdapter,
+) => {
+	const template = intl.getTemplate('CPUD_ERROR_MAX_PAX');
+	const withPrefix =
+		intl.t('CPUD_ERROR') +
+		template.charAt(0).toLowerCase() +
+		template.slice(1);
+	return intl.formatString(withPrefix, maxPax);
+};
+export const getUserFieldErrorMessage = (
+	field: any,
+	intl: TIntlAdapter,
+) => {
 	const { name } = field;
 	switch (name) {
 		case FIELD_NAME.NAME:
-			return formatErrorMessage(strings.CPUD_ERROR_NAME);
+			return formatErrorMessage(intl, intl.t('CPUD_ERROR_NAME'));
 		case FIELD_NAME.EMAIL:
-			return formatErrorMessage(strings.CPUD_ERROR_EMAIL);
+			return formatErrorMessage(intl, intl.t('CPUD_ERROR_EMAIL'));
 
 		case FIELD_NAME.PHONE:
-			return formatErrorMessage(strings.CPUD_ERROR_PHONE);
+			return formatErrorMessage(intl, intl.t('CPUD_ERROR_PHONE'));
 
 		case FIELD_NAME.WEIGHT:
-			return formatErrorMessage(strings.CPUD_ERROR_WEIGHT);
+			return formatErrorMessage(intl, intl.t('CPUD_ERROR_WEIGHT'));
 
 		default:
-			return formatErrorMessage(strings.CPUD_ERROR_VALUE);
+			return formatErrorMessage(intl, intl.t('CPUD_ERROR_VALUE'));
 	}
 };
 
-const getPaymentFieldErrorMessage = (field: string): string => {
+const getPaymentFieldErrorMessage = (
+	field: string,
+	intl: TIntlAdapter,
+): string => {
 	switch (field) {
 		case PAYMENT_FIELD_NAME.CARD_HOLDER_NAME:
-			return strings.CPUD_CARD_ERROR_NAME;
+			return intl.t('CPUD_CARD_ERROR_NAME');
 		case PAYMENT_FIELD_NAME.CARD_NUMBER:
-			return strings.CPUD_CARD_ERROR_NUMBER;
+			return intl.t('CPUD_CARD_ERROR_NUMBER');
 		case PAYMENT_FIELD_NAME.MONTH:
-			return strings.CPUD_CARD_ERROR_MONTH;
+			return intl.t('CPUD_CARD_ERROR_MONTH');
 		case PAYMENT_FIELD_NAME.YEAR:
-			return strings.CPUD_CARD_ERROR_YEAR;
+			return intl.t('CPUD_CARD_ERROR_YEAR');
 		case PAYMENT_FIELD_NAME.CVV:
-			return strings.CPUD_CARD_ERROR_CVV;
+			return intl.t('CPUD_CARD_ERROR_CVV');
 		default:
-			return strings.CPUD_ERROR_VALUE;
+			return intl.t('CPUD_ERROR_VALUE');
 	}
 };
 
@@ -237,6 +263,7 @@ export const validatePromoCodeInBookingData = () => ({
 export const validateRequiredCvvForSavedCard = (
 	cvv: string,
 	cardScheme: string,
+	intl: TIntlAdapter,
 ) => {
 	const requiredLength = getRequiredCvvLength(cardScheme);
 	const isAmexCard = isAmericanExpress(cardScheme);
@@ -246,8 +273,8 @@ export const validateRequiredCvvForSavedCard = (
 		return {
 			isValid: false,
 			error: isAmexCard
-				? strings.CPUD_MIN_CVV_ERROR_FOR_AMEX
-				: strings.CPUD_MIN_CVV_ERROR,
+				? intl.t('CPUD_MIN_CVV_ERROR_FOR_AMEX')
+				: intl.t('CPUD_MIN_CVV_ERROR'),
 		};
 	}
 
@@ -261,7 +288,7 @@ export const validateRequiredCvvForSavedCard = (
 		isValid,
 		error: isValid
 			? ''
-			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV),
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV, intl),
 	};
 };
 
@@ -292,9 +319,11 @@ const isAmericanExpress = (cardScheme: string): boolean =>
 export const validateCardDetailsInBookingData = ({
 	cardDetails,
 	isCheckoutFlowSDKEnabledForCard = false,
+	intl,
 }: {
 	cardDetails: any;
 	isCheckoutFlowSDKEnabledForCard?: boolean;
+	intl: TIntlAdapter;
 }) => {
 	const {
 		cardHolderName,
@@ -305,20 +334,22 @@ export const validateCardDetailsInBookingData = ({
 		isValid: isCardValid,
 		paymentFieldValidities,
 	} = cardDetails;
-
 	if (isCheckoutFlowSDKEnabledForCard) {
 		return {
 			isValid: isCardValid,
 			error: isCardValid
 				? ''
-				: strings.ENTER_VALID_CARD_DETAILS_TO_CONTINUE,
+				: intl.t('ENTER_VALID_CARD_DETAILS_TO_CONTINUE'),
 		};
 	}
 
 	const nameError =
 		cardHolderName && cardHolderName.length > 0
 			? ''
-			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_HOLDER_NAME);
+			: getPaymentFieldErrorMessage(
+					PAYMENT_FIELD_NAME.CARD_HOLDER_NAME,
+					intl,
+			  );
 
 	if (isCardValid) return { isValid: !nameError, error: nameError };
 
@@ -327,33 +358,44 @@ export const validateCardDetailsInBookingData = ({
 	if (isNonEmptyObject(paymentFieldValidities)) {
 		numberError = paymentFieldValidities[CheckoutFieldType.CARD_NUMBER]
 			? ''
-			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_NUMBER);
+			: getPaymentFieldErrorMessage(
+					PAYMENT_FIELD_NAME.CARD_NUMBER,
+					intl,
+			  );
 		monthError = paymentFieldValidities[CheckoutFieldType.EXPIRY_DATE]
 			? ''
 			: `${getPaymentFieldErrorMessage(
 					PAYMENT_FIELD_NAME.MONTH,
-			  )}/${getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR)}`;
+					intl,
+			  )}/${getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR, intl)}`;
 		yearError = paymentFieldValidities[CheckoutFieldType.EXPIRY_DATE]
 			? ''
 			: `${getPaymentFieldErrorMessage(
 					PAYMENT_FIELD_NAME.MONTH,
-			  )}/${getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR)}`;
+					intl,
+			  )}/${getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR, intl)}`;
 		cvvError = paymentFieldValidities[CheckoutFieldType.CVV]
 			? ''
-			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV);
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV, intl);
 	} else {
 		numberError = checkCardDetail(cardNumber, 1, 19, null, null)
 			? ''
-			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_NUMBER);
+			: getPaymentFieldErrorMessage(
+					PAYMENT_FIELD_NAME.CARD_NUMBER,
+					intl,
+			  );
 		monthError = checkCardDetail(month, 1, 2, 1, 12)
 			? ''
-			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.MONTH);
+			: getPaymentFieldErrorMessage(
+					PAYMENT_FIELD_NAME.MONTH,
+					intl,
+			  );
 		yearError = checkCardDetail(year, 2, 2, 17, 99)
 			? ''
-			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR);
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR, intl);
 		cvvError = checkCardDetail(cvv, 3, 4, null, null)
 			? ''
-			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV);
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV, intl);
 	}
 
 	const error =

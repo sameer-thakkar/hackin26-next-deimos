@@ -89,6 +89,15 @@ Critical import aliases defined in `tsconfig.json`:
 - **@headout/aer**: Legacy typography system (prefer eevee design tokens for new code)
 - **@headout/espeon**: Extended component system (includes preferred Image component)
 
+### Shallow routing (query-only URL updates)
+
+Most listing and experience pages use `getServerSideProps`. If you stay on the **same** Next route (`router.pathname` unchanged) and only change **query** parameters — for example filters, pagination, or booking widgets synced to the URL — use **shallow routing** so Next.js does not re-run GSSP for the same shell content.
+
+- **Preferred helpers:** `replacePageQuery`, `pushPageQuery`, and `changePageQuery` in `Utils/urlUtils`. The default is client-side URL sync (`refreshPage: false`), which avoids a server round trip. Pass `refreshPage: true` only when you deliberately need a full navigation.
+- **Direct router API:** `router.push` / `router.replace` with `{ pathname: router.pathname, query: nextQuery }` must include `{ shallow: true }` as the third argument (same pattern for uppercase `Router`).
+
+**When not to use shallow:** If a page's critical props come from GSSP and are **not** updated from `router.query` or client state after navigation, a shallow change can leave stale `pageProps`. For example, favour a full navigation when the server must supply new props for the new query (or refactor the page to read the query client-side). ESLint enforces the `router.pathname` + `shallow: true` pattern via `deimos/require-shallow-same-path-query-navigation`.
+
 ## Code Style and Standards
 
 ### Styling Approach
@@ -127,6 +136,65 @@ ESLint enforces strict import ordering:
 - **Strict mode enabled**: `noImplicitAny`, `noUnusedParameters`
 - **Consistent type imports**: Use `import type` for type-only imports
 - **No console statements**: Console.log treated as error (use proper logging)
+
+### Localisation (`next-intl` adapter)
+
+The project uses a custom `next-intl`-compatible adapter on top of per-locale JSON bundles. The legacy `react-localization` / `Constants/strings` pattern has been fully removed.
+
+**Data flow:**
+```
+Server/bootstrap: common server context / page helpers
+                → loadCommonMessages({ lang })   ← excludes optional namespaces
+                → pageProps.messages
+
+Legal pages:    → loadMessagesWithNamespaces({ lang, includeOptionalNamespaces: [...] })
+                → pageProps.messages             ← common + requested namespace
+
+Client: _app.tsx
+      → NextIntlClientProvider(locale=pageProps.lang, messages=pageProps.messages)
+      → useIntlAdapter() inside React
+
+Non-React / server utilities:
+      explicit messages object
+      → intlAdapter({ messages })
+      → createIntlAdapter(messages)
+```
+
+**Key files:**
+- `src/i18n/loadMessages.ts` — async locale bundle loader; exports `loadCommonMessages`, `loadMessagesWithNamespaces`, `loadMessages`, and `normalizeBundledLangKey`
+- `src/i18n/constants.ts` — `OPTIONAL_MESSAGE_NAMESPACES` constant
+- `src/i18n/types.ts` — shared i18n types including `TOptionalMessageNamespace`
+- `src/i18n/useIntlAdapter.ts` — preferred React hook; builds the project adapter from `next-intl` context
+- `src/i18n/intlAdapter.ts` — adapter builder for code that already has a `messages` object and cannot use hooks
+- `src/i18n/createIntlAdapter.ts` — low-level wrapper around a messages object; exposes `t`, `getMessage`, `getTemplate`, `formatMessage`, `formatString`
+- `src/i18n/messages/localeDynamicImports.ts` — per-locale dynamic `import()` map (never a static barrel)
+
+**Optional message namespaces:**
+
+Some heavy namespaces are excluded from the common bundle to keep page props small. They must be explicitly requested by pages that need them:
+
+| Namespace | Page |
+|---|---|
+| `TERMS_OF_USE_CONTENT` | `pages/[lang]/terms-of-use.tsx` |
+| `PRIOR_TERMS_OF_USE_CONTENT` | `pages/[lang]/prior-terms-of-use.tsx` |
+| `PRIVACY_POLICY_CONTENT` | `pages/[lang]/privacy-policy/index.tsx` |
+| `PRIOR_PRIVACY_POLICY_CONTENT` | `pages/[lang]/prior-privacy-policy.tsx` |
+
+To add a new optional namespace: add it to `OPTIONAL_MESSAGE_NAMESPACES` in `src/i18n/constants.ts`, then request it via `createLegalPolicyGetServerSideProps({ includeOptionalNamespaces: ['YOUR_NAMESPACE'] })` or `loadMessagesWithNamespaces` in the page's GSSP. `TOptionalMessageNamespace` is exported from `src/i18n/types.ts`.
+
+**Rules for agents:**
+- **Never statically import all locale JSON files** — use the dynamic import map. A barrel kills code-splitting and bloats the main bundle.
+- **Always use the `I18n/*` alias** (maps to `src/i18n/*`) for imports from outside `src/i18n/`. Inside `src/i18n/` use relative `./` imports.
+- **There is no bundled messages cache anymore** — do not add cache priming or `getIntlFromStore`-style access back into the flow.
+- **SSR (most pages)**: use `loadCommonMessages` (via the shared bootstrap) — never call `loadMessages` directly unless you explicitly need all namespaces including the optional ones.
+- **SSR (legal/content pages)**: use `createLegalPolicyGetServerSideProps({ includeOptionalNamespaces: [...] })` or call `loadMessagesWithNamespaces` directly. Do not load the full bundle with `loadMessages` just to get one namespace.
+- **Client hydration**: `_app.tsx` wires `pageProps.lang` and `pageProps.messages` into `NextIntlClientProvider`. Keep those two values coherent; do not mix router-derived locale with messages from a different locale.
+- **React function components**: prefer `const intl = useIntlAdapter();` and call `intl.t(...)`, `intl.formatMessage(...)`, etc. Do not call `createIntlAdapter` directly inside function components.
+- **React class components**: classes cannot use hooks. Wrap the class in a small function component that reads `const intl = useIntlAdapter()` and passes it as an `intl` prop to the class.
+- **Outside React / server utilities / thunks**: if the code already has a `messages` object, use `intlAdapter({ messages })`. If it does not, explicitly `await loadCommonMessages({ lang })` first, then build the adapter from those messages. Do not rely on Redux or global state to discover translations implicitly.
+- **Placeholders**: prefer named placeholders like `{name}` or `{count}` in all new translation strings. Legacy positional placeholders like `{0}` remain supported for backward compatibility, but do not introduce them in new code or new message keys unless you are preserving an existing contract.
+- **Graceful degradation**: all adapter methods fall back to returning the key path string when messages is empty `{}` — do not add throws or hard-fail paths.
+- **Tests**: for hook-based components, mock `useIntlAdapter()` or render under the existing app/provider setup. For isolated utility tests, import a locale JSON fixture and build the adapter with `createIntlAdapter(...)` or `intlAdapter({ messages })`.
 
 ## Testing Strategy
 
@@ -170,6 +238,32 @@ Environment managed via `APP_ENV` variable:
 - **Code Splitting**: Utilize Next.js dynamic imports
 - **Bundle Analysis**: Use `pnpm analyze` to monitor bundle size
 - **Image Optimization**: Use `Image` component from `@headout/espeon` (preferred over Next.js Image)
+
+### Server In-Memory API Caching
+
+The project supports small, per-pod server-side API caches through `src/utils/serverInMemoryCache.ts`, backed by `lru-cache`. Use this only for server-side requests whose response is effectively shared across users and changes infrequently.
+
+**Good candidates:**
+- Public reference data that barely changes, such as city detail by city code, footer cities, domain config, guest count, and stable city lists.
+- Idempotent `GET`-style service calls where the cache key fully represents the request URL, query params, locale, currency, domain, and any other response-changing input.
+- Data that can safely be stale for the configured TTL. Prefer the existing 4-hour TTL unless the product owner explicitly accepts a different freshness window.
+- Service-layer helpers in `src/services/**`, so thunks and GSSP loaders automatically share the same caching behavior.
+
+**Do not use in-memory caching for:**
+- User-specific, session-specific, cookie-specific, auth-specific, experiment-specific, or location-personalized responses.
+- Pricing, inventory, availability, checkout, cart, payment, booking, login, or account APIs.
+- Requests that depend on custom headers, request cookies, A/B allocation, geolocation, or preview/bypass flags unless those inputs are explicitly represented in the cache key and the result is still safe to share.
+- Large or unbounded response sets where per-pod memory growth could become material.
+- Client-side data fetching. This cache is server-only and should not be imported into browser bundles.
+
+**Implementation rules:**
+- Add caching in an individual API service, not directly inside components, page GSSPs, or Redux/Zustand actions. Thunks should call the service.
+- Cache only when request options are default/safe to share. Use `hasDefaultRequestOptions(options)` when a service can receive custom request options.
+- Include the final URL in the cache key and pass it as `{ url }` to `cache.get(...)` so Datadog spans include `cache.url`.
+- Bound every cache with `maxEntries` and `ttlMs`; never create an unbounded module-level map.
+- Return cloned values from cache utilities and avoid mutating cached service responses downstream.
+- Treat the cache as per-pod best-effort optimization only. It is not shared across pods, not durable, and not a correctness layer.
+- Add or update unit tests for cache hit/miss behavior and custom-option bypasses when introducing a new cached service.
 
 ### Zustand Usage (Preferred for New Code)
 - **Store**: Located in `src/zustand/`

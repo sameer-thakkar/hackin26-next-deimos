@@ -36,9 +36,9 @@ import { useSectionProducts } from 'Containers/common/entertainmentCollectionPag
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getCurrenciesMap } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { ChildCollectionSectionSkeleton } from './ChildCollectionSectionSkeleton';
 
@@ -49,6 +49,7 @@ export const ChildCollectionSection = ({
 	lang,
 	rank,
 }: TChildCollectionSectionProps) => {
+	const intl = useIntlAdapter();
 	const router = useRouter();
 	const swiperRef = useRef<TSwiperRefActions | null>(null);
 	const containerRef = useRef<HTMLDivElement | null>(null);
@@ -131,18 +132,18 @@ export const ChildCollectionSection = ({
 
 	const pricingLabels = useMemo(() => {
 		return {
-			from: strings.FROM,
-			offPercentage: strings.HOHO.OFF_PERCENT,
-			cashbackText: strings.GET_CASHBACK,
+			from: intl.t('FROM'),
+			offPercentage: intl.t('HOHO.OFF_PERCENT'),
+			cashbackText: intl.t('GET_CASHBACK'),
 		};
-	}, [lang]);
+	}, [intl]);
 
 	const labels = useMemo(() => {
 		return {
-			NEW: strings.CMN_NEW,
-			OPENING_ON: strings.ENTERTAINMENT_COLLECTIONS.OPENING_ON,
+			NEW: intl.t('CMN_NEW'),
+			OPENING_ON: intl.t('ENTERTAINMENT_COLLECTIONS.OPENING_ON'),
 		};
-	}, [lang]);
+	}, [intl]);
 
 	if (hasError || isEmpty) return null;
 

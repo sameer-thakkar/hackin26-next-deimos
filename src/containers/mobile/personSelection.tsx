@@ -4,6 +4,12 @@ import { withRouter } from 'next/router';
 import cookie from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -55,6 +61,8 @@ import {
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { getAllPaxTypes } from 'Reducers/paxStore';
 import type { PaxTypes } from 'ReduxTypes/paxStore';
@@ -68,7 +76,6 @@ import {
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -461,6 +468,7 @@ interface IPersonSelectionElementsProp {
 	trackOnPeopleChange?: (count?: any, type?: any) => void;
 	selectedDate?: string;
 	paxTypes?: PaxTypes;
+	intl: TIntlAdapter;
 }
 
 class PersonSelectionElements extends React.Component<IPersonSelectionElementsProp> {
@@ -535,8 +543,14 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 		personType: string;
 		maxPax: number;
 	}) => {
-		const { paxAvailability, selectionMap, paxValidation, tour, paxTypes } =
-			this.props;
+		const {
+			paxAvailability,
+			selectionMap,
+			paxValidation,
+			tour,
+			paxTypes,
+			intl,
+		} = this.props;
 
 		const { maxPax: tourMaxPax } = tour;
 
@@ -548,6 +562,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 		const remainingText = getRemainingForPersonTypeText({
 			paxAvailability,
 			personType: personType!,
+			intl,
 		});
 
 		const selectedPax = 0;
@@ -559,8 +574,8 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 
 		if (maxPax && availableTickets > maxPax) {
 			if (totalPaxSum === maxPax && maxPax === tourMaxPax) {
-				const errorMessage = strings.formatString(
-					strings.COMMON_PAX_AVAILABILITY,
+				const errorMessage = intl.formatMessage(
+					'COMMON_PAX_AVAILABILITY',
 					maxPax,
 				);
 				notify.show({
@@ -570,8 +585,8 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 				});
 			} else {
 				if (maxPax === paxValidation[personType].maxPax) {
-					const errorMessage = strings.formatString(
-						strings.PAX_AVAILABILITY,
+					const errorMessage = intl.formatMessage(
+						'PAX_AVAILABILITY',
 						maxPax,
 						paxTypes?.[personType]?.displayName ??
 							paxValidation[personType]?.displayName,
@@ -582,8 +597,8 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 						timeout: 2000,
 					});
 				} else {
-					const errorMessage = strings.formatString(
-						strings.COMMON_PAX_AVAILABILITY,
+					const errorMessage = intl.formatMessage(
+						'COMMON_PAX_AVAILABILITY',
 						totalPaxSum,
 					);
 					notify.show({
@@ -637,6 +652,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 			pricing,
 			selectedDate,
 			paxTypes,
+			intl,
 		} = this.props;
 
 		// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
@@ -691,11 +707,12 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 			? listingPrice
 			: listingPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
 
-		const profileText = description || getProfileText(ageFrom, ageTo);
+		const profileText = description || getProfileText(ageFrom, ageTo, intl);
 
 		const remainingText = getRemainingForPersonTypeText({
 			paxAvailability,
 			personType: type!,
+			intl,
 		});
 
 		const cookies = cookie.get();
@@ -760,7 +777,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 									: showListingPrice,
 								currency,
 							)}{' '}
-							{isOverlay ? strings.EACH : ''}
+							{isOverlay ? intl.t('EACH') : ''}
 						</Text>
 					</div>
 					<Conditional
@@ -777,7 +794,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 								color={colors.GREY_DS.G3}
 							>
 								{formatPrice(showRetailPrice, currency)}{' '}
-								{isOverlay ? strings.EACH : ''}
+								{isOverlay ? intl.t('EACH') : ''}
 							</Text>
 						</div>
 					</Conditional>
@@ -785,7 +802,8 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 				<Conditional
 					if={
 						remainingText &&
-						remainingText !== strings.CVRB.SELL_OUT_SOON &&
+						remainingText !==
+							intl.getMessage<string>('CVRB.SELL_OUT_SOON') &&
 						paxAvailability.length > 1 &&
 						!usingScarcityBoosters
 					}
@@ -862,7 +880,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		ownProps.router.pathname,
 		ownProps.router.asPath,
 	);
-	const currentCityCode = state?.city?.currentCityCode;
+	const zState = ownProps?.zState ?? {};
+	const currentCityCode = getZCurrentCityCode(zState as any);
 	const product = getProduct(state, String(id));
 	const booking = getBooking(state, String(id), Boolean(isCrossSell));
 	const pricing = getPricing(state, String(id));
@@ -890,7 +909,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	return {
 		id,
 		location,
-		currentCity: state?.city?.citiesMap?.[currentCityCode],
+		currentCity: getZCurrentCity(zState as any),
 		currentCityCode,
 		product,
 		inventory,
@@ -913,6 +932,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
+const PersonSelectionWithIntl = (
+	props: Omit<IPersonSelectionElementsProp, 'intl'>,
+) => {
+	const intl = useIntlAdapter();
+	return <PersonSelectionElements {...props} intl={intl} />;
+};
+
 const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	onPeopleChange({
 		id,
@@ -930,7 +956,18 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 
 const PersonSelection = withCookies(
 	withRouter(
-		connect(mapStateToProps, mapDispatchToProps)(PersonSelectionElements),
+		withZustandStore(
+			connect(
+				mapStateToProps,
+				mapDispatchToProps,
+			)(PersonSelectionWithIntl),
+			{
+				selector: state => ({
+					currentCityCode: getZCurrentCityCode(state),
+					cities: getZCitiesMap(state),
+				}),
+			},
+		),
 	),
 );
 

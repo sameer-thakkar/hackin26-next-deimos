@@ -13,9 +13,9 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import { trackEvent } from 'Utils/analytics';
 import { debounce } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import Conditional from '../conditional';
 import Modal from '../modal';
@@ -60,6 +60,7 @@ const ExternalLinkPopup = ({
 	externalLinkPopupHeader,
 	metadata = {},
 }: ExternalLinkPopupWrapperProps) => {
+	const intl = useIntlAdapter();
 	const [isOpen, setIsOpen] = useState(false);
 	const [canRenderPopup, setCanRenderPopup] = useState(false);
 	const [onIframeLoad, setOnIframeLoad] = useState(false);
@@ -183,10 +184,9 @@ const ExternalLinkPopup = ({
 									size='medium'
 									color='purps'
 									variant='primary'
-									text={
-										strings.ATTRACTION_TRACKER_PAGE
-											.OPEN_IN_NEW_TAB
-									}
+									text={intl.t(
+										'ATTRACTION_TRACKER_PAGE.OPEN_IN_NEW_TAB',
+									)}
 									onClick={() => {
 										window.open(
 											href,

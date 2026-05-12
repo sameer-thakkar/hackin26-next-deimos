@@ -1,6 +1,5 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -18,12 +17,12 @@ import {
 	getUser,
 	getUserFetchStatus,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchUserDetails, signOut } from 'Thunks/user';
 import { openLoginModal } from 'Actions/user';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -138,19 +137,12 @@ const HeaderLogin = ({
 	secondaryButton,
 	showWrapper = true,
 }: HeaderLoginProps) => {
-	const router = useRouter();
+	const intl = useIntlAdapter();
 
 	React.useEffect(() => {
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onFetchUserDetails({ cookies });
 	}, []);
-
-	React.useEffect(() => {
-		if (!isUserInfoLoading && !user && router.query.openLogin === 'true') {
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			openModal();
-		}
-	}, [isUserInfoLoading]);
 
 	const handleSignInButtonClick = () => {
 		trackEvent({
@@ -182,7 +174,7 @@ const HeaderLogin = ({
 				variant={secondaryButton ? 'secondary' : 'primary'}
 				btnType={'white'}
 				state={'default'}
-				primaryText={strings.CMN_SIGN_IN}
+				primaryText={intl.t('CMN_SIGN_IN')}
 				onClick={handleSignInButtonClick}
 				data-qa-marker='header-login-button'
 				data-qa-id='header-login-button'

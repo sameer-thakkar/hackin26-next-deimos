@@ -30,9 +30,7 @@ export const fetchEntertainmentCollectionsMoreShowsProductCards = async ({
 	secondaryCityCode,
 	mediaResourceType,
 }: TParams) => {
-	const urlBase = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v2/collections/${collectionId}/more-shows/product-cards/`;
+	const urlBase = `${getApiCDNBaseUrlV2()}/api/v2/collections/${collectionId}/more-shows/product-cards/`;
 
 	const url = `${addQueryParamsToUrl(urlBase, {
 		language: lang,

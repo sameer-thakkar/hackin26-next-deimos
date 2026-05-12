@@ -3,7 +3,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import type { TPaymentAnimationProps } from 'src/types/paymentVerification';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { getAnimationConfig } from './utils';
 
@@ -34,6 +34,7 @@ const PaymentSuccessModalComponent: React.FC<PaymentSuccessModalProps> = ({
 	amount,
 	tgid,
 }) => {
+	const intl = useIntlAdapter();
 	const router = useRouter();
 
 	const [showConfirmationContent, setShowConfirmationContent] =
@@ -90,7 +91,7 @@ const PaymentSuccessModalComponent: React.FC<PaymentSuccessModalProps> = ({
 	return (
 		<>
 			<Head>
-				<title>{strings.CONFIRMATION_PAGE_TITLE}</title>
+				<title>{intl.t('CONFIRMATION_PAGE_TITLE')}</title>
 			</Head>
 			<AnimationComponent
 				paymentMethod={paymentMethod}

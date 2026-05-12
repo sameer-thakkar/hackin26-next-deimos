@@ -21,6 +21,7 @@ import {
 	getProductListBySubCategoryId,
 	getSubCategoryFiltersDataByCategoryId,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	fetchProductListByCategoryId,
@@ -32,7 +33,6 @@ import {
 	ANALYTICS_ENTITY_TYPE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const DummyProductCard = dynamic(
 	() =>
@@ -66,9 +66,11 @@ const CityCategoryTopExperiences = ({
 	subCategoryId,
 	isSubCategoryPage,
 }: TCityCategoryTopExperienceProps) => {
+	const intl = useIntlAdapter();
 	const DESK_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET = subCategoryId ? 32 : 112;
 
 	const MOB_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET = subCategoryId ? 20 : 82;
+	const hasProductListCityCode = Boolean(cityCode);
 
 	const dispatch = useDispatch();
 	const { subCategoryFiltersData, language } = useSelector(state => ({
@@ -116,6 +118,8 @@ const CityCategoryTopExperiences = ({
 
 	const fetchTopExperiencesProducts = useCallback(
 		(params?: { offset: number; limit: number }) => {
+			if (!hasProductListCityCode) return;
+
 			if (isSubCategoryPage) {
 				dispatch(
 					fetchProductListBySubCategoryId({
@@ -135,12 +139,14 @@ const CityCategoryTopExperiences = ({
 						params: pageSortingParams,
 						cityCode,
 						categoryId: categoryId,
+						lang: language,
 						subCategoryIds: selectedSubCategoryIds ?? [],
 					}),
 				);
 			}
 		},
 		[
+			hasProductListCityCode,
 			isSubCategoryPage,
 			dispatch,
 			productListLimit,
@@ -164,6 +170,8 @@ const CityCategoryTopExperiences = ({
 			queryParams: string;
 			nextPageUrl: string | null;
 		}) => {
+			if (!adapterCityCode) return;
+
 			if (isSubCategoryPage) {
 				dispatch(
 					fetchProductListBySubCategoryId({
@@ -180,6 +188,7 @@ const CityCategoryTopExperiences = ({
 						params: queryParams,
 						cityCode: adapterCityCode,
 						categoryId: categoryId,
+						lang: language,
 						subCategoryIds: selectedSubCategoryIds ?? [],
 						nextPageUrl,
 					}),
@@ -289,8 +298,10 @@ const CityCategoryTopExperiences = ({
 
 	// TODO: Danger code ahead. This is a hack to fetch products on Show more click. Need to fix this.
 	useEffect(() => {
+		if (!hasProductListCityCode) return;
+
 		fetchTopExperiencesProducts(location.query ?? {});
-	}, [fetchTopExperiencesProducts]);
+	}, [fetchTopExperiencesProducts, hasProductListCityCode, location.query]);
 
 	useEffect(() => {
 		if (!isLoading) {
@@ -305,11 +316,11 @@ const CityCategoryTopExperiences = ({
 		>
 			<Text as='h2' className='top-experiences-heading'>
 				{cityDisplayName
-					? strings.formatString(
-							strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+					? intl.formatMessage(
+							'CTP_CFP_TOP_EXP_IN_CITY.title',
 							cityDisplayName,
 					  )
-					: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+					: intl.t('COLLECTIONS_PAGE.TOP_EXPERIENCES')}
 			</Text>
 			<RenderOneOf
 				positionalConditions={[

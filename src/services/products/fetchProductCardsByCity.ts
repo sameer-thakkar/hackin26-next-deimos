@@ -28,9 +28,7 @@ export const fetchProductCardsByCityCode = async ({
 	subCategories = [],
 	mediaResourceType,
 }: TParams) => {
-	const urlBase = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v3/cities/${cityCode}/product-cards/`;
+	const urlBase = `${getApiCDNBaseUrlV2()}/api/v3/cities/${cityCode}/product-cards/`;
 	const url = `${addQueryParamsToUrl(urlBase, {
 		language: lang,
 		offset,

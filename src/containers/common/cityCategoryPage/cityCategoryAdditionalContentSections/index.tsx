@@ -1,6 +1,11 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCityByCode,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import {
 	StyledCityCategoryAdditionalContentSectionsWrapper,
@@ -20,13 +25,10 @@ import { isBlogSupportedLang } from 'Utils/gen';
 import {
 	getBlogsByCategoryId,
 	getBlogsBySubCategoryId,
-	getCitiesMap,
-	getCity,
-	getNearByCityCodes,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 const BlogsSection = dynamic(
 	() =>
@@ -80,9 +82,12 @@ const CityCategoryAdditionalContentSections = ({
 	pageType,
 	isDesktop,
 }: TCityCategoryAdditionalSectionProps) => {
-	const nearByCityCodes = useSelector(state => getNearByCityCodes(state));
-	const citiesMap = useSelector(state => getCitiesMap(state));
-	const city = useSelector(state => getCity(state, cityCode));
+	const intl = useIntlAdapter();
+	const nearByCityCodes = useZStore(
+		state => state.nearByCities[cityCode] || [],
+	);
+	const citiesMap = useZStore(getZCitiesMap);
+	const city = useZStore(state => getCityByCode(state, cityCode));
 	const blogPosts = useSelector(state => {
 		if (subCategoryId) {
 			return getBlogsBySubCategoryId({
@@ -96,7 +101,7 @@ const CityCategoryAdditionalContentSections = ({
 	});
 
 	const showNearbyCities = nearByCityCodes?.length > 0;
-	const { displayName: cityDisplayName } = city;
+	const cityDisplayName = city?.displayName ?? '';
 	const thingsToDoSectionOverrideStyles =
 		thingsToDoSectionOverrideStylesRecipe.raw({
 			noBlogs: !blogPosts?.length,
@@ -143,7 +148,7 @@ const CityCategoryAdditionalContentSections = ({
 				<LazyComponent>
 					<div className='nearby-cities-carousel-wrapper'>
 						<LH2 className='nearby-cities-carousel-heading'>
-							{strings.NEARBY_CITIES_TO_EXPLORE}
+							{intl.t('NEARBY_CITIES_TO_EXPLORE')}
 						</LH2>
 						<HorizontalCityCardList
 							paramLang={lang}

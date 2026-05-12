@@ -1,20 +1,20 @@
 import { shallowEqual, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
+import {
+	getCurrentCity,
+	getCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
 import { PersonaGallery } from '@headout/espeon/components/PersonaGallery';
 
 import { getPersonaAffinityTrackingContext } from 'Utils/analytics';
-import {
-	getCurrentCity,
-	getCurrentCityCode,
-	getCurrentLanguageCode,
-	getDeviceType,
-} from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getDeviceType } from 'Utils/stateUtils';
+import type { TIntlMessageKey } from 'I18n/messageKeyTypes';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { DEVICE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { pageSectionContentStyles, pageSectionRootStyles } from './styles';
 
@@ -27,19 +27,25 @@ const PersonaAffinityEntryBox = ({
 	onScrollIntoView,
 	sectionTitle,
 }: TPersonaEntryBoxProps) => {
-	const { isDesktop, lang, cityName, currentCity } = useSelector(state => {
+	const intl = useIntlAdapter();
+	const { isDesktop, lang } = useSelector(state => {
 		const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
-		const currentCity = getCurrentCityCode(state);
-		const cityName = getCurrentCity(state)?.displayName;
 		const lang = (getCurrentLanguageCode(state) as string).toUpperCase();
-		return { isDesktop, lang, cityName, currentCity };
+		return { isDesktop, lang };
 	}, shallowEqual);
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
+	const cityName = useZStore(state => getCurrentCity(state)?.displayName);
 
 	const router = useRouter();
 
-	const personaAffinities = useZStore(state => state.personas[currentCity]);
+	const personaAffinities = useZStore(
+		state => state.personas[currentCityCode],
+	);
 
-	const sectionHeading = strings.formatString(sectionTitle, cityName || '');
+	const sectionHeading = intl.formatMessage(
+		sectionTitle as TIntlMessageKey,
+		cityName || '',
+	);
 
 	const handlePersonaClick = (urlSlug: string) => {
 		router.push(urlSlug);

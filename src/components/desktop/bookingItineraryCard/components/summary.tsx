@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -29,6 +29,7 @@ import { getVendorIdsForTours } from 'Utils/bookingUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBreakupFetchingStatus, getHost } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TPaymentMethod } from 'Constants/constants';
 import {
@@ -36,7 +37,6 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { QA_MARKERS } from 'Constants/qaMarkers';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -208,6 +208,7 @@ export const Summary = ({
 	shouldRedirectToRetryPage?: boolean;
 	resetBookingResponseOnError?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const {
 		lang,
 		isDeactivated,
@@ -270,7 +271,7 @@ export const Summary = ({
 
 	const getMessageWithTooltip = (
 		message: string | null,
-		desc: string | null,
+		desc: ReactNode | null,
 	) => {
 		if (isBreakupLoading && isCardCurrencyChargeExperimentTreatment) {
 			return (
@@ -300,7 +301,7 @@ export const Summary = ({
 
 	const getVendorDetailsWithTooltip = () => (
 		<div className={partnerInfoLabel}>
-			{`${strings.PARTNER_INFO.SUPPLIED_BY} `}
+			{`${intl.t('PARTNER_INFO.SUPPLIED_BY')} `}
 			<PriceBreakupItemTooltip
 				tooltipHTML={
 					<div
@@ -317,7 +318,9 @@ export const Summary = ({
 								textStyle: 'para.small',
 							})}
 						>
-							{strings.PARTNER_INFO.SUPPLIED_BY.toLocaleUpperCase()}
+							{intl
+								.t('PARTNER_INFO.SUPPLIED_BY')
+								.toLocaleUpperCase()}
 						</div>
 						<div
 							className={css({
@@ -374,6 +377,7 @@ export const Summary = ({
 
 	const { toolTipMessage, toolTipDescription } =
 		getBillableCurrencyMessageAndDescription({
+			intl,
 			showUserBillableCurrency,
 			userBillableCurrency,
 			userBillableCurrencyCode,
@@ -406,7 +410,7 @@ export const Summary = ({
 								.TOTAL_PAYABLE
 						}
 					>
-						<StyledText>{strings.CP_TOTAL_PAYABLE}</StyledText>
+						<StyledText>{intl.t('CP_TOTAL_PAYABLE')}</StyledText>
 						<StyledText>
 							{isPaymentPage
 								? pricePayableAsStringFromItinerary
@@ -439,7 +443,7 @@ export const Summary = ({
 								data-qa-marker='rnpl-checkout-payable-today'
 								$useRnplColor
 							>
-								{strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY}
+								{intl.t('RESERVE_NOW_PAY_LATER.PAYABLE_TODAY')}
 							</StyledText>
 							<StyledText
 								data-qa-marker='rnpl-checkout-payable-today-price'
@@ -512,9 +516,8 @@ export const Summary = ({
 						onBookNowClick={onBookNowClick}
 						bookButtonText={
 							isReserveNowPayLaterSelected
-								? strings.formatString(
-										strings.RESERVE_NOW_PAY_LATER
-											.BOOK_NOW_AT,
+								? intl.formatMessage(
+										'RESERVE_NOW_PAY_LATER.BOOK_NOW_AT',
 										rnplPricePayableToday,
 								  )
 								: bookButtonText
@@ -540,9 +543,9 @@ export const Summary = ({
 						<Button
 							as='button'
 							size='medium'
-							primaryText={
-								strings.RETRY_PAYMENT.CANCEL_BOOKING_CTA
-							}
+							primaryText={intl.t(
+								'RETRY_PAYMENT.CANCEL_BOOKING_CTA',
+							)}
 							btnType='transparent'
 							state='default'
 							onClick={onCancelBooking}

@@ -1,8 +1,8 @@
 import { generateCityBlogKey } from 'Zustand/slices/blogs';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import type { TStoreState } from 'Zustand/type';
 
 import { getProductFeedSortKey } from 'Utils/productUtils';
-import { getCurrentCityCode } from 'Utils/stateUtils';
 
 import { SORT_TYPE } from 'Constants/constants';
 
@@ -35,20 +35,17 @@ export const CityProductFeedDataStoreHelper = {
 		const { categories: categoryList } = categories;
 		addCategoryList(currentCityCode, categoryList);
 	},
-	rStoreLoadedDataPropsSelector: (state: any) => {
-		const currentCityCode = getCurrentCityCode(state);
-		return {
-			currentCityCode,
-		};
-	},
+	rStoreLoadedDataPropsSelector: () => ({}),
 	zStoreLoadedDataPropsSelector: (state: TStoreState) => {
 		const { addProductList, addBlogs, addReviewList, addCategoryList } =
 			state;
+		const currentCityCode = getCurrentCityCode(state);
 		return {
 			addProductList,
 			addBlogs,
 			addReviewList,
 			addCategoryList,
+			currentCityCode,
 		};
 	},
 };

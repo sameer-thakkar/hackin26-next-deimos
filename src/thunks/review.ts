@@ -39,9 +39,7 @@ export const fetchReviewsByTgid =
 	}: TReviewThunkTGIDParam) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
-		const url = `${getApiCDNBaseUrlV2({
-			state,
-		})}/api/v2/review/tour-group/id/${tgId}?language=${lang.toUpperCase()}&limit=${limit}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v2/review/tour-group/id/${tgId}?language=${lang.toUpperCase()}&limit=${limit}`;
 
 		dispatch(requestReviewsByTgid({ tgId, filterType }));
 
@@ -65,9 +63,7 @@ export const fetchReviewsByCity =
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
-		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
-			state,
-		});
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2();
 		const urlBase = `${apiCDNBaseUrl}/api/v3/cities/${city}/reviews`;
 		const url = addQueryParamsToUrl(urlBase, {
 			limit,
@@ -108,9 +104,7 @@ export const fetchReviewsByPersona =
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
-		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
-			state,
-		});
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2();
 		const urlBase = `${apiCDNBaseUrl}/api/v2/persona-affinities/${personaAffinityId}/reviews/`;
 		const url = addQueryParamsToUrl(urlBase, {
 			city,
@@ -149,9 +143,7 @@ export const fetchReviewsByCityAndCategory =
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
-		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
-			state,
-		});
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2();
 		const urlBase = `${apiCDNBaseUrl}/api/v3/cities/${city}/categories/${categoryId}/reviews/`;
 		const url = addQueryParamsToUrl(urlBase, {
 			limit,
@@ -188,9 +180,7 @@ export const fetchReviewsByCityAndSubCategory =
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
-		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
-			state,
-		});
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2();
 		const urlBase = `${apiCDNBaseUrl}/api/v3/cities/${city}/subcategories/${subCategoryId}/reviews/`;
 		const url = addQueryParamsToUrl(urlBase, {
 			limit,
@@ -221,9 +211,7 @@ export const fetchPinnedReviewsByTgid =
 	({ tgId, lang = 'en' }: Omit<TReviewThunkTGIDParam, 'filterType'>) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
-		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
-			state,
-		});
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2();
 		const urlBase = `${apiCDNBaseUrl}/api/v6/tour-groups/${tgId}/pinned-reviews/`;
 		const url = addQueryParamsToUrl(urlBase, {
 			language: lang.toUpperCase(),

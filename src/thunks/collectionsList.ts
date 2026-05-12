@@ -35,9 +35,7 @@ export const fetchCollectionsByParams =
 		});
 		const langParam = getApiLanguageParameter(lang);
 
-		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v1/collection/visual-sitemap/?${urlParams}${langParam}&fallback-to-english=true`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v1/collection/visual-sitemap/?${urlParams}${langParam}&fallback-to-english=true`;
 
 		dispatch(requestCollectionListByParams({ params: urlParams }));
 		const options = getBaseRequestOptions(getState());
@@ -74,9 +72,7 @@ export const fetchCollectionsByCityCode =
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const lang = getCurrentLanguageCode(state).toUpperCase();
 
-		const urlBase = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v3/cities/${cityCode}/collection-cards/`;
+		const urlBase = `${getApiCDNBaseUrlV2()}/api/v3/cities/${cityCode}/collection-cards/`;
 
 		const finalUrl = `${addQueryParamsToUrl(urlBase, {
 			language: lang,

@@ -12,16 +12,17 @@ import {
 	getGuidesCarouselData,
 	getGuidesReviewsData,
 } from 'Components/common/GuideProfilesBanner/utils';
+import { getLegacyReviewsSectionStrings } from 'Components/common/reviewSection/intlAdapter';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	SELECT_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import {
 	closeButtonStyles,
@@ -36,6 +37,11 @@ export const GuideProfilesModal = ({
 	openModal,
 	closeModal,
 }: TGuideProfilesModal) => {
+	const intl = useIntlAdapter();
+	const reviewsSectionStrings = useMemo(
+		() => getLegacyReviewsSectionStrings(intl),
+		[intl],
+	);
 	const modalRef = useRef<TModalRef>(null);
 	const contentWrapperRef = useRef<HTMLDivElement>(null);
 	const isMobile = !PlatformUtils.isDesktop();
@@ -96,10 +102,10 @@ export const GuideProfilesModal = ({
 		<Box className={styles.mainContent}>
 			<Box>
 				<Text className={styles.sectionTitle} align='center'>
-					{strings.GUIDE_PROFILES.MODAL_TITLE}
+					{intl.t('GUIDE_PROFILES.MODAL_TITLE')}
 				</Text>
 				<Text className={styles.sectionSubtitle} align='center'>
-					{strings.GUIDE_PROFILES.MODAL_SUBTITLE}
+					{intl.t('GUIDE_PROFILES.MODAL_SUBTITLE')}
 				</Text>
 			</Box>
 			<ProfilesCarousel
@@ -114,8 +120,10 @@ export const GuideProfilesModal = ({
 					reviews={formattedReviews}
 					lang='en'
 					isMobile={isMobile}
-					strings={strings}
-					sectionTitle={strings.GUIDE_PROFILES.REVIEWS_SECTION_TITLE}
+					strings={reviewsSectionStrings}
+					sectionTitle={intl.t(
+						'GUIDE_PROFILES.REVIEWS_SECTION_TITLE',
+					)}
 					variant='guide-profiles-dedicated'
 					showTrustPilotBadge={false}
 					fullWidthHeading={false}

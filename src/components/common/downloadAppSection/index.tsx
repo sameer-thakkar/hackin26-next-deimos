@@ -11,6 +11,7 @@ import { trackEvent } from 'Utils/analytics';
 import { getDownloadAppAssets } from 'Utils/downloadAppAssets';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
@@ -18,7 +19,6 @@ import {
 	STORE_TYPE,
 } from 'Constants/analytics';
 import { DOWNLOAD_APP_SECTION_BACKGROUND_IMAGE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { downloadAppSectionLoader } from './components/loader';
 import { downloadAppSectionStyles } from './styles';
@@ -32,6 +32,7 @@ type DownloadAppSectionProps = {
 const DownloadAppSection = ({
 	mwebPagePadding = '16px',
 }: DownloadAppSectionProps) => {
+	const intl = useIntlAdapter();
 	const [backgroundLoaded, setBackgroundLoaded] = useState(false);
 
 	const handleBackgroundLoad = () => {
@@ -92,10 +93,10 @@ const DownloadAppSection = ({
 				<div className={styles.appDetails}>
 					<div className={styles.appDetailsContent}>
 						<NewLH2 className={styles.sectionTitle}>
-							{strings.DOWNLOAD_APPS.TITLE}
+							{intl.t('DOWNLOAD_APPS.TITLE')}
 						</NewLH2>
 						<LSpan className={styles.sectionSubtitle}>
-							{strings.DOWNLOAD_APPS.SUB_HEADING}
+							{intl.t('DOWNLOAD_APPS.SUB_HEADING')}
 						</LSpan>
 					</div>
 					<Conditional if={isMobile}>

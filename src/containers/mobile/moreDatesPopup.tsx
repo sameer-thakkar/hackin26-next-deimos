@@ -11,12 +11,24 @@ import SelectScreenPopupHeader from 'Components/mobile/popupHeader';
 import { format } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getBooking, getPricing, getSelectedDate } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setBookingDate } from 'Actions/booking';
 
-import { strings } from 'Constants/strings';
+type BookingCalendarPopupProps = React.ComponentProps<
+	typeof DatePickerBigBase
+> & {
+	intl: TIntlAdapter;
+	/** From `connect` / calendar popup usage (not on base DatePickerBig props). */
+	pricing: ReturnType<typeof getPricing>;
+	booking: ReturnType<typeof getBooking>;
+	inventoryMap: unknown;
+	selectedDate: string | undefined;
+};
 
 class BookingCalendarPopup extends DatePickerBigBase {
+	declare props: BookingCalendarPopupProps;
 	// @ts-expect-error TS(2416): Property 'state' in type 'BookingCalendarPopup' is... Remove this comment to see the full error message
 	state = {
 		addClass: false,
@@ -32,7 +44,6 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			pricing: { inventoryMap: prevInventoryMap },
 		} = prevProps;
 		const {
-			// @ts-expect-error TS(2339): Property 'pricing' does not exist on type 'Readonl... Remove this comment to see the full error message
 			pricing: { inventoryMap },
 		} = this.props;
 		if (prevInventoryMap !== inventoryMap) {
@@ -65,7 +76,6 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	};
 
 	getDateComp = (date: any, priceTag: any, key: any) => {
-		// @ts-expect-error TS(2339): Property 'pricing' does not exist on type 'Readonl... Remove this comment to see the full error message
 		const { pricing, selectedDate } = this.props;
 		const {
 			currency: { localSymbol },
@@ -120,8 +130,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	};
 
 	render() {
-		// @ts-expect-error TS(2339): Property 'pricing' does not exist on type 'Readonl... Remove this comment to see the full error message
-		const { pricing, onClose } = this.props;
+		const { pricing, onClose, intl } = this.props;
 		const { addClass } = this.state;
 		const { currencyName, localSymbol } = pricing?.currency ?? {};
 		return (
@@ -132,15 +141,15 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			>
 				<SelectScreenPopupHeader
 					onClose={onClose}
-					heading={strings.HORIZONTAL_DATE_LIST.WHICH_DAY}
+					heading={intl.t('HORIZONTAL_DATE_LIST.WHICH_DAY')}
 				/>
 				{this.getDaysDiv()}
 				{this.getCalendarHTML()}
 				<div className='bottom-bar'>
 					<LSpan>
 						*{' '}
-						{strings.formatString(
-							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+						{intl.formatMessage(
+							'HORIZONTAL_DATE_LIST.FOOTNOTE',
 							`${currencyName} (${localSymbol})`,
 						)}
 					</LSpan>
@@ -149,6 +158,13 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		);
 	}
 }
+
+const BookingCalendarPopupWithIntl = (
+	props: Omit<BookingCalendarPopupProps, 'intl'>,
+) => {
+	const intl = useIntlAdapter();
+	return <BookingCalendarPopup {...props} intl={intl} />;
+};
 const mapStateToProps = (state: any, ownProps: any) => {
 	const id = ownProps.id;
 	const booking = getBooking(state, id);
@@ -172,6 +188,6 @@ const mapDispatchToProps = (dispatch: any) => ({
 });
 
 const BookingCalendar = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(BookingCalendarPopup),
+	connect(mapStateToProps, mapDispatchToProps)(BookingCalendarPopupWithIntl),
 );
 export default BookingCalendar;

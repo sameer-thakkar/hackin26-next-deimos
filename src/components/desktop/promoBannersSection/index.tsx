@@ -10,6 +10,7 @@ import Banner from 'Components/desktop/banner';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getBanners } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
@@ -17,7 +18,6 @@ import {
 	CITY_PAGE,
 } from 'Constants/analytics';
 import { BANNERS_PLATFORM, PROMO_BANNERS_QA_MARKER } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { BANNER_HEIGHT_PX } from './constants';
 import { rootStyles, skeletonWrapper, slideStyles } from './styles';
@@ -26,6 +26,7 @@ import type { TPromoBannersSectionProps } from './types';
 const PromoBannersSection = ({
 	cityDisplayName,
 }: TPromoBannersSectionProps) => {
+	const intl = useIntlAdapter();
 	const allBanners = useSelector(state =>
 		getBanners({ state, platform: BANNERS_PLATFORM.DESKTOP }),
 	);
@@ -88,7 +89,7 @@ const PromoBannersSection = ({
 			<ItemCarouselSection
 				className='core-section-header-container'
 				data-qa-marker={PROMO_BANNERS_QA_MARKER}
-				sectionTitle={strings.FEATURED_BANNER_TITLE}
+				sectionTitle={intl.t('FEATURED_BANNER_TITLE')}
 				sectionTitleAs='h2'
 				items={items}
 				slidesToShow={1}
@@ -96,7 +97,7 @@ const PromoBannersSection = ({
 				slideWidth='75rem'
 				showScrollArrows={banners.length > 1}
 				showSeeAll={false}
-				labels={{ seeAll: strings.CMN_SEE_ALL }}
+				labels={{ seeAll: intl.t('CMN_SEE_ALL') }}
 				trackingContext={{ onArrowClick }}
 				overrideStyles={{
 					root: rootStyles,

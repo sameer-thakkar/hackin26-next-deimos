@@ -6,6 +6,12 @@ import { animateScroll as reactScroll } from 'react-scroll';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap,
+	getCurrentCityCode,
+	getCurrentCityTimeZone,
+} from 'Zustand/slices/cities/utils';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -33,7 +39,6 @@ import { getOpenDatedValidity } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCheckoutMetadataById,
-	getCurrentCityTimeZone,
 	getCurrentLanguageCode,
 	getHost,
 	getPricing,
@@ -41,15 +46,14 @@ import {
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { isFreeGuidedTour } from 'Utils/tourUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
-import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -182,7 +186,7 @@ const TourSelectionBarElements = ({
 	containerClassName = '',
 	disableScroll = false,
 	lang,
-	callToActionText = strings.NEXT,
+	callToActionText,
 	ctaWidth,
 	showPax,
 	booking,
@@ -190,10 +194,14 @@ const TourSelectionBarElements = ({
 	isNewSelectPage,
 	pricing,
 }: TourSelectionBarElementsProps) => {
+	const intl = useIntlAdapter();
+	const resolvedCallToActionText = callToActionText ?? intl.t('NEXT');
 	const containerRef = useRef<HTMLDivElement>(null);
 	const router = useRouter();
 	const trackCtaLabel =
-		callToActionText === strings.NEXT ? EN.NEXT : EN.SELECT_GUESTS;
+		resolvedCallToActionText === intl.t('NEXT')
+			? intl.t('NEXT')
+			: intl.t('SELECT_GUESTS');
 	const scrollToCenter = useCallback(() => {
 		const containerEl = containerRef?.current;
 		if (!containerEl || disableScroll) return;
@@ -245,11 +253,11 @@ const TourSelectionBarElements = ({
 		Object.keys(booking?.selectionMap).length !== 0 &&
 		`, ${getCustomerCount({
 			selectionMap: booking?.selectionMap,
-		})}  ${strings.GUESTS}`;
+		})}  ${intl.t('GUESTS')}`;
 	const formattedGroupString =
 		showPax &&
 		booking.groupSize &&
-		`, ${strings.formatString(strings.GROUP_OF, booking.groupSize)}`;
+		`, ${intl.formatMessage('GROUP_OF', booking.groupSize)}`;
 	const formattedPax =
 		priceProfileType === PROFILE_TYPE.PER_PERSON
 			? formattedPersonString
@@ -309,6 +317,7 @@ const TourSelectionBarElements = ({
 								checkoutMetadata,
 								experienceTimeZone,
 								selectedTourId,
+								intl,
 							})}
 						</Conditional>
 
@@ -327,7 +336,7 @@ const TourSelectionBarElements = ({
 							clickToActionLoadingState ? 'loading' : 'default'
 						}
 						primaryText={capitalizeOnlyFirstLetter(
-							callToActionText,
+							resolvedCallToActionText,
 						)}
 						onClick={onNextClick}
 						aria-label='Next Button'
@@ -341,6 +350,7 @@ const TourSelectionBarElements = ({
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
+	const zState = ownProps?.zState ?? {};
 	const { id, selectedTourId, selectedDate, selectedTime } = ownProps;
 	const pricing = getPricing(state, id);
 	const { inventoryMapByTourDate, currency } = pricing ?? {};
@@ -359,7 +369,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const lang = getCurrentLanguageCode(state);
 
-	const experienceTimeZone = getCurrentCityTimeZone(state);
+	const experienceTimeZone = getCurrentCityTimeZone(zState);
 	const inventory = inventoryMapByTourDate?.[selectedTourId]?.[
 		selectedDate
 	]?.filter((inv: any) => inv.startTime === selectedTime)?.[0];
@@ -397,9 +407,16 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const TourSelectionBar = connect(
+const ConnectedTourSelectionBar = connect(
 	mapStateToProps,
 	null,
 )(TourSelectionBarElements);
+
+const TourSelectionBar = withZustandStore(ConnectedTourSelectionBar, {
+	selector: state => ({
+		currentCityCode: getCurrentCityCode(state),
+		cities: getCitiesMap(state),
+	}),
+});
 
 export default TourSelectionBar;

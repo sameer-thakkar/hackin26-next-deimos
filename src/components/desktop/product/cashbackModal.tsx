@@ -10,9 +10,9 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Modal from 'Components/common/modal';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { CASHBACK_LOTTIE_URL } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -74,6 +74,7 @@ const CashbackModal = ({
 	cashback,
 	closeModal,
 }: CashbackModalProps) => {
+	const intl = useIntlAdapter();
 	const modalRef = useRef<HTMLDivElement | null>(null);
 	const lottieContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -119,22 +120,22 @@ const CashbackModal = ({
 
 						<InfoSection>
 							<LH2 className='cashback-header'>
-								{strings.formatString(
-									strings.GET_CASHBACK_HEADER,
+								{intl.formatMessage(
+									'GET_CASHBACK_HEADER',
 									cashback,
 								)}
 							</LH2>
 
 							<p className='cashback-text'>
-								{strings.formatString(
-									strings.BBC_CASHBACK_INFO,
+								{intl.formatMessage(
+									'BBC_CASHBACK_INFO',
 									cashback,
 								)}
 							</p>
 
 							<Button
 								size='medium'
-								text={strings.COMBO_UPSELL.OKAY}
+								text={intl.t('COMBO_UPSELL.OKAY')}
 								color='purps'
 								variant='primary'
 								onClick={closeModal}

@@ -1,11 +1,14 @@
 /* eslint-disable react/no-is-mounted */
-import React from 'react';
+import { Component, createRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import type { TWithZustandStoreProps } from 'Zustand/hocs/withZustandStore';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import type { TCityContext } from 'Zustand/type';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { token } from '@headout/pixie/tokens';
@@ -19,6 +22,7 @@ import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
 import { SearchIcon } from 'Assets/svg/header/SearchIcon';
 
 import { trackEvent } from 'Utils/analytics';
+import { scheduleIdleTask } from 'Utils/deferUtils';
 import { isServer } from 'Utils/envUtils';
 import {
 	checkIfClassNameExistsInList,
@@ -28,12 +32,11 @@ import {
 	getNodeFromClassName,
 } from 'Utils/gen';
 import { isTheatreland } from 'Utils/hostUtils';
+import { removeBodyScroll } from 'Utils/scrollUtils';
 import { searchInputFocusHandler } from 'Utils/searchUtils';
 import {
 	getActiveModal,
-	getCitiesMap,
 	getCurrenciesMap,
-	getCurrentCityCode,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 	getCurrentPage,
@@ -47,6 +50,9 @@ import {
 	getSourceFromUrl,
 	isExperiencePageUrl,
 } from 'Utils/urlUtils';
+import { selectCityContext } from 'Utils/zustandUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setActiveModal as setActiveModalInRedux } from 'Actions/app';
 import { changeCurrency } from 'Actions/currency';
@@ -62,7 +68,6 @@ import {
 	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
 import { USD_CURRENCY_CODE } from 'Constants/currency';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -146,8 +151,6 @@ const StyledMobileHeader = styled.header<{
 		transition: background 0.2s ease-out, outline-width 0.2s ease-out,
 			outline-color 0.2s ease-out, box-shadow 0.2s ease-out,
 			opacity 300ms cubic-bezier(0.7, 0, 0.3, 1);
-		/* Optimize rendering performance */
-		will-change: background, outline-width;
 		box-shadow: ${({ $transparentBg }) =>
 			$transparentBg ? 'none' : token('shadows.shadow.level.1')};
 		${({ $transparentBg }) =>
@@ -358,8 +361,6 @@ const HowItWorksSection = styled.span`
 `;
 
 type HeaderElementsProps = {
-	citiesMap?: any;
-	currentCityCode?: string;
 	currencyCode?: string;
 	currentPage?: string;
 	lang?: string;
@@ -373,65 +374,46 @@ type HeaderElementsProps = {
 	isAtTop?: boolean;
 	hideHeader?: boolean;
 	changeCurrency: (args: Parameters<typeof changeCurrency>[0]) => void;
-};
+	intl: TIntlAdapter;
+} & TWithZustandStoreProps<TCityContext>;
 
 type HeaderElementsState = any;
 
-class HeaderElements extends React.Component<
+class HeaderElementsInner extends Component<
 	HeaderElementsProps,
 	HeaderElementsState
 > {
-	state = {};
+	state = {
+		additionalPopupNodeLoaded: false,
+		showHowItWorksSection: false,
+		shouldLoadNonCriticalWidgets: false,
+	};
+
+	mutationObserver: MutationObserver | null = null;
+
+	popupResizeObserver: ResizeObserver | null = null;
+
+	cancelDeferredHeaderTask: (() => void) | null = null;
 
 	componentDidMount() {
-		const elem = this.selfRef.current;
 		if (!isServer()) {
-			const observer = new MutationObserver(
-				(mutationsList, observerRef) => {
-					mutationsList.forEach(mutation => {
-						const removedNodes = mutation.removedNodes;
-						if (
-							mutation.type === 'childList' &&
-							checkIfClassNameExistsInList(
-								// @ts-expect-error TS(2345): Argument of type 'NodeList' is not assignable to p... Remove this comment to see the full error message
-								removedNodes,
-								'webengage-push-down',
-							)
-						) {
-							if (elem) (elem as any).style.top = '0';
-							observerRef.disconnect();
-						}
-						const addedNodes = mutation.addedNodes;
-						if (
-							mutation.type === 'childList' &&
-							checkIfClassNameExistsInList(
-								// @ts-expect-error TS(2345): Argument of type 'NodeList' is not assignable to p... Remove this comment to see the full error message
-								addedNodes,
-								'webengage-push-down',
-							)
-						) {
-							this.setState({
-								additionalPopupNodeLoaded: true,
-							});
-						}
-					});
-				},
-			);
-			observer.observe(document, {
-				childList: true,
-				subtree: true,
-				attributes: true,
-				characterData: false,
+			this.cancelDeferredHeaderTask = scheduleIdleTask(() => {
+				this.setState({ shouldLoadNonCriticalWidgets: true });
+				this.startWebEngagePushDownObserver();
 			});
 		}
 
-		if (this.props?.currentCityCode) {
+		this.checkHowItWorksSection();
+
+		const { currentCityCode, cities } = this.props.zState;
+		if (currentCityCode) {
 			const currencyCode =
 				this.props?.currencyCode ||
-				this.props?.citiesMap?.[this.props.currentCityCode]?.country
-					?.currency?.code ||
+				cities?.[currentCityCode]?.country?.currency?.code ||
 				USD_CURRENCY_CODE;
-			this.props.changeCurrency({ currencyCode });
+			if (currencyCode !== this.props.currencyCode) {
+				this.props.changeCurrency({ currencyCode });
+			}
 		}
 	}
 
@@ -439,33 +421,16 @@ class HeaderElements extends React.Component<
 		_prevProps: HeaderElementsProps,
 		prevState: HeaderElementsState,
 	) {
-		// @ts-expect-error TS(2339): Property 'additionalPopupNodeLoaded' does not exis... Remove this comment to see the full error message
 		const { additionalPopupNodeLoaded } = this.state;
 		if (
 			prevState.additionalPopupNodeLoaded !== additionalPopupNodeLoaded &&
 			additionalPopupNodeLoaded
 		) {
-			const elem = this.selfRef && this.selfRef.current;
-			const additionalPopUpNode = getNodeFromClassName(
-				'webengage-push-down',
-			);
-			let additionalPopUpHeight =
-				getHeightForContainerInPixels(additionalPopUpNode);
-			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight =
-					getHeightForContainerInPixels(additionalPopUpNode);
-				if (
-					newAdditionalPopUpHeight === additionalPopUpHeight &&
-					newAdditionalPopUpHeight
-				) {
-					clearInterval(heightChangeInterval);
-				}
-				if (elem) {
-					(elem as any).style.top = `${newAdditionalPopUpHeight}px`;
-				}
-				additionalPopUpHeight = newAdditionalPopUpHeight;
-			}, 25);
+			this.observePopupHeight();
 		}
+		// Section may mount after the header on initial load or appear/
+		// disappear on route changes. Re-check; setState is guarded.
+		this.checkHowItWorksSection();
 	}
 
 	componentWillUnmount(): void {
@@ -475,7 +440,98 @@ class HeaderElements extends React.Component<
 		if (activeModal) {
 			setActiveModal(null);
 		}
+		this.cancelDeferredHeaderTask?.();
+		this.cancelDeferredHeaderTask = null;
+		this.disconnectMutationObserver();
+		this.disconnectPopupResizeObserver();
 	}
+
+	startWebEngagePushDownObserver = () => {
+		if (this.mutationObserver || isServer() || !document.body) return;
+
+		this.mutationObserver = new MutationObserver(mutationsList => {
+			for (const mutation of mutationsList) {
+				if (mutation.type !== 'childList') continue;
+				if (
+					checkIfClassNameExistsInList(
+						mutation.removedNodes as any,
+						'webengage-push-down',
+					)
+				) {
+					const elem = this.selfRef.current;
+					if (elem) (elem as any).style.top = '0';
+					this.disconnectPopupResizeObserver();
+					this.disconnectMutationObserver();
+					return;
+				}
+				if (
+					checkIfClassNameExistsInList(
+						mutation.addedNodes as any,
+						'webengage-push-down',
+					)
+				) {
+					this.setState({ additionalPopupNodeLoaded: true });
+				}
+			}
+		});
+		// Scope to body and only watch structural changes — avoids firing on
+		// every attribute mutation across the entire document.
+		this.mutationObserver.observe(document.body, {
+			childList: true,
+			subtree: true,
+		});
+
+		if (getNodeFromClassName('webengage-push-down')) {
+			this.setState({ additionalPopupNodeLoaded: true });
+		}
+	};
+
+	disconnectMutationObserver = () => {
+		this.mutationObserver?.disconnect();
+		this.mutationObserver = null;
+	};
+
+	disconnectPopupResizeObserver = () => {
+		this.popupResizeObserver?.disconnect();
+		this.popupResizeObserver = null;
+	};
+
+	observePopupHeight = () => {
+		const elem = this.selfRef.current;
+		const additionalPopUpNode = getNodeFromClassName('webengage-push-down');
+		if (!elem || !additionalPopUpNode) return;
+
+		(elem as any).style.top = `${getHeightForContainerInPixels(
+			additionalPopUpNode,
+		)}px`;
+
+		if (typeof ResizeObserver === 'undefined') return;
+
+		this.popupResizeObserver = new ResizeObserver(entries => {
+			const height = entries[0]?.contentRect?.height ?? 0;
+			(elem as any).style.top = `${height}px`;
+		});
+		this.popupResizeObserver.observe(additionalPopUpNode as Element);
+	};
+
+	checkHowItWorksSection = () => {
+		if (isServer()) return;
+		if (
+			!doesCurrentRouteIncludeString(
+				CREATORS_CAMPAIGN_ROUTE,
+				this.props.location,
+			)
+		) {
+			if (this.state.showHowItWorksSection) {
+				this.setState({ showHowItWorksSection: false });
+			}
+			return;
+		}
+		const exists = !!document.getElementById(HOW_IT_WORKS_SECTION_ID);
+		if (this.state.showHowItWorksSection !== exists) {
+			this.setState({ showHowItWorksSection: exists });
+		}
+	};
 
 	hideOnBookingFlow = (currentPage: any, location: any) =>
 		currentPage === PAGE_TYPE.BOOKING &&
@@ -524,24 +580,24 @@ class HeaderElements extends React.Component<
 		return (isInWebviewMode && isExperiencePage) || travelGuidePage;
 	};
 
-	selfRef = React.createRef();
+	selfRef = createRef();
 
 	changeCurrencyOnClick = () => {
 		const { setActiveModal } = this.props;
 		setActiveModal(PROFILE_PAGE_MODAL.CURRENCY);
-		window.document.body.style.overflow = 'hidden';
+		removeBodyScroll(true);
 	};
 
 	changeLanguageOnClick = () => {
 		const { setActiveModal } = this.props;
 		setActiveModal(PROFILE_PAGE_MODAL.LANGUAGE);
-		window.document.body.style.overflow = 'hidden';
+		removeBodyScroll(true);
 	};
 
 	deactivateModal = () => {
 		const { setActiveModal } = this.props;
 		setActiveModal(null);
-		window.document.body.style.overflow = 'auto';
+		removeBodyScroll(false);
 	};
 
 	getCurrencySelectorModal() {
@@ -554,7 +610,6 @@ class HeaderElements extends React.Component<
 				allowTouchEvents
 			>
 				<CurrencySelector
-					// @ts-expect-error TS(2769): No overload matches this call.
 					deactivateModal={this.deactivateModal}
 					isHeader
 				/>
@@ -568,7 +623,9 @@ class HeaderElements extends React.Component<
 	};
 
 	getLanguageSelectorModal() {
-		const { citiesMap, currentCityCode } = this.props;
+		const {
+			zState: { cities, currentCityCode },
+		} = this.props;
 
 		return (
 			<PopUpSlide
@@ -579,11 +636,10 @@ class HeaderElements extends React.Component<
 				allowTouchEvents
 			>
 				<LanguageSelector
-					// @ts-expect-error TS(2769): No overload matches this call.
 					deactivateModal={this.deactivateModal}
 					isHeader
-					citiesMap={citiesMap}
-					currentCityCode={currentCityCode}
+					citiesMap={cities}
+					currentCityCode={currentCityCode ?? undefined}
 				/>
 			</PopUpSlide>
 		);
@@ -597,21 +653,29 @@ class HeaderElements extends React.Component<
 			Placement: SEARCH_LOCATION.TOP,
 		});
 
-		const searchInput = document.getElementById(UNIVERSAL_SEARCH_ID);
-		if (!searchInput) return;
-
 		setActiveModal(PROFILE_PAGE_MODAL.SEARCH);
-		window.document.body.style.overflow = 'hidden';
-		searchInputFocusHandler({ searchInput, timeout: 320 });
+		removeBodyScroll(true);
+		window.setTimeout(this.focusSearchInput, 0);
+	};
+
+	focusSearchInput = (attempt = 0) => {
+		const searchInput = document.getElementById(UNIVERSAL_SEARCH_ID);
+		if (searchInput) {
+			searchInputFocusHandler({ searchInput, timeout: 320 });
+			return;
+		}
+
+		if (attempt < 10) {
+			window.setTimeout(() => this.focusSearchInput(attempt + 1), 50);
+		}
 	};
 
 	render() {
 		if (this.shouldHideHeader()) return null;
 		const {
 			currentPage,
-			currentCityCode,
 			lang,
-			citiesMap,
+			zState,
 			currencyCode,
 			// @ts-expect-error TS(2339): Property 'languageMap' does not exist on type 'Rea... Remove this comment to see the full error message
 			languageMap,
@@ -626,14 +690,18 @@ class HeaderElements extends React.Component<
 			location,
 			isAtTop,
 			hideHeader,
+			host,
 		} = this.props;
-		const { activeModal, host } = this.props;
+		const { cities, currentCityCode } = zState;
+		const { activeModal } = this.props;
 		const isTheatrelandHost = isTheatreland({ host });
+		const { showHowItWorksSection, shouldLoadNonCriticalWidgets } =
+			this.state;
 		if (!languageMap) return;
 		const currency =
 			currencyCode ||
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
-			citiesMap?.[currentCityCode]?.country?.currency?.code ||
+			cities?.[currentCityCode]?.country?.currency?.code ||
 			USD_CURRENCY_CODE;
 		const currencyLocalSymbol =
 			currenciesMap?.[currency]?.localSymbol || '$';
@@ -659,12 +727,15 @@ class HeaderElements extends React.Component<
 		);
 
 		const showHowItWorksButton =
-			isCreatorsCampaignPage &&
-			!transparentBar &&
-			!!document.getElementById(HOW_IT_WORKS_SECTION_ID);
+			isCreatorsCampaignPage && !transparentBar && showHowItWorksSection;
 
 		const isCollectionPage = currentPage === PAGE_TYPE.COLLECTION;
 		const showOutline = isCollectionPage || (!isAtTop && !transparentBar);
+		const isCurrencyModalActive =
+			activeModal === PROFILE_PAGE_MODAL.CURRENCY;
+		const isLanguageModalActive =
+			activeModal === PROFILE_PAGE_MODAL.LANGUAGE;
+		const isSearchModalActive = activeModal === PROFILE_PAGE_MODAL.SEARCH;
 
 		return (
 			<StyledMobileHeader
@@ -692,6 +763,7 @@ class HeaderElements extends React.Component<
 								forceFullyWhitewash={transparentBar}
 								opaqueBgOnWhitewash={isTheatrelandHost}
 								clickUrl='/'
+								resetCurrentCityOnClick
 							/>
 						</Conditional>
 					</div>
@@ -714,9 +786,9 @@ class HeaderElements extends React.Component<
 										colors.GREY_DS.G2
 									}
 									role='img'
-									aria-label={
-										strings.CITY_SEARCH_PAGE.HEADING
-									}
+									aria-label={this.props.intl.t(
+										'CITY_SEARCH_PAGE.HEADING',
+									)}
 								/>
 							</HeaderElementSection>
 						</Conditional>
@@ -729,10 +801,9 @@ class HeaderElements extends React.Component<
 								}
 							>
 								<HowItWorksSection>
-									{
-										strings.CREATORS_CAMPAIGN.HERO
-											.HOW_IT_WORKS
-									}
+									{this.props.intl.t(
+										'CREATORS_CAMPAIGN.HERO.HOW_IT_WORKS',
+									)}
 								</HowItWorksSection>
 							</HeaderElementSection>
 						</Conditional>
@@ -760,7 +831,7 @@ class HeaderElements extends React.Component<
 										colors.WHITE
 									}
 									role='img'
-									aria-label={strings.LANGUAGE}
+									aria-label={this.props.intl.t('LANGUAGE')}
 								/>
 								<span className='elementText'>
 									{languageText}
@@ -794,39 +865,50 @@ class HeaderElements extends React.Component<
 										{currency}
 									</span>
 								</Conditional>
-								<CurrencyDisclaimerTooltip isMobile />
+								<Conditional if={shouldLoadNonCriticalWidgets}>
+									<CurrencyDisclaimerTooltip isMobile />
+								</Conditional>
 							</HeaderElementSection>
 						</Conditional>
 					</div>
 					{!isErrorPage &&
 						(!isStudentDiscountPage ||
 							this.showHeaderLanguageOnly()) &&
+						isLanguageModalActive &&
 						this.getLanguageSelectorModal()}
-					{!isStudentDiscountPage && this.getCurrencySelectorModal()}
-					<UniversalSearch
-						visible={activeModal === PROFILE_PAGE_MODAL.SEARCH}
-						onClose={this.deactivateModal}
-					/>
+					{!isStudentDiscountPage &&
+						isCurrencyModalActive &&
+						this.getCurrencySelectorModal()}
+					<Conditional if={isSearchModalActive}>
+						<UniversalSearch
+							visible={isSearchModalActive}
+							onClose={this.deactivateModal}
+						/>
+					</Conditional>
 				</HeaderFirstRow>
 			</StyledMobileHeader>
 		);
 	}
 }
 
+const HeaderElements = (props: Omit<HeaderElementsProps, 'intl'>) => {
+	const intl = useIntlAdapter();
+	return <HeaderElementsInner {...props} intl={intl} />;
+};
+
 const mapStateToProps = (state: any, ownProps: any) => {
 	const {
 		router: { query, pathname, asPath },
 	} = ownProps;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { lang } = query;
+	const storeLang = getCurrentLanguageCode(state);
+	const lang = String(storeLang || 'en').toLowerCase();
 	const activeModal = getActiveModal(state);
 	const localizedContentLanguageCode = getLocalizedContentLanguageCode(state);
 
 	return {
-		citiesMap: getCitiesMap(state),
 		languageMap: getLanguages(state),
 		languageCode: getCurrentLanguageCode(state),
-		currentCityCode: getCurrentCityCode(state),
 		currentPage: getCurrentPage(state),
 		lang,
 		localizedContentLanguageCode,
@@ -850,7 +932,12 @@ const mapDispatchToProps = (dispatch: any) => ({
 });
 
 const Header = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(HeaderElements),
+	withZustandStore(
+		connect(mapStateToProps, mapDispatchToProps)(HeaderElements),
+		{
+			selector: selectCityContext,
+		},
+	),
 );
 
 export default Header;

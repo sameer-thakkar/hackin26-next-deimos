@@ -47,8 +47,7 @@ import {
 	isPredefinedLocationPickup,
 	isValidLocation,
 } from 'Utils/pickupFieldCheckoutScreen';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const ConfirmLocationContent = ({
 	isMobile = false,
@@ -56,6 +55,7 @@ const ConfirmLocationContent = ({
 	onSetTourUserDetails,
 	overrideSelectedLocation,
 }: TConfirmLocationContentProps) => {
+	const intl = useIntlAdapter();
 	const {
 		selectedLocation: contextSelectedLocation,
 		setShowPickupSlide,
@@ -182,13 +182,8 @@ const ConfirmLocationContent = ({
 				if (!startTime || !endTime) return null;
 				const startTimeFormatted = getHumanReadableTime(startTime);
 				const endTimeFormatted = getHumanReadableTime(endTime);
-				// Fallback if TIMING_CONTENT doesn't exist
-				const absoluteTimingContent =
-					strings.PICKUP_FIELD_CHECKOUT?.TIMING_CONTENT
-						?.ABSOLUTE_TIME_RANGE ||
-					`You will be picked up between {0} - {1}`;
-				return strings.formatString(
-					absoluteTimingContent,
+				return intl.formatMessage(
+					'PICKUP_FIELD_CHECKOUT.TIMING_CONTENT.ABSOLUTE_TIME_RANGE',
 					startTimeFormatted ?? '',
 					endTimeFormatted ?? '',
 				);
@@ -197,28 +192,19 @@ const ConfirmLocationContent = ({
 				const minPeriodMs = minPeriod * 60 * 1000;
 				const maxPeriodMs = maxPeriod * 60 * 1000;
 				const minPeriodFormatted =
-					formatDurationToHoursMinutes(minPeriodMs);
+					formatDurationToHoursMinutes(minPeriodMs, intl);
 				const maxPeriodFormatted =
-					formatDurationToHoursMinutes(maxPeriodMs);
-				// Fallback if TIMING_CONTENT doesn't exist
-				const timingContent =
-					strings.PICKUP_FIELD_CHECKOUT?.TIMING_CONTENT
-						?.RELATIVE_TIME_RANGE ||
-					`You will be picked up {0} - {1} before your experience.`;
-				return strings.formatString(
-					timingContent,
+					formatDurationToHoursMinutes(maxPeriodMs, intl);
+				return intl.formatMessage(
+					'PICKUP_FIELD_CHECKOUT.TIMING_CONTENT.RELATIVE_TIME_RANGE',
 					minPeriodFormatted,
 					maxPeriodFormatted,
 				);
 			case 'EXACT_TIME':
 				if (!startTime) return null;
 				const exactTimeFormatted = getHumanReadableTime(startTime);
-				// Fallback if TIMING_CONTENT doesn't exist
-				const exactTimingContent =
-					strings.PICKUP_FIELD_CHECKOUT?.TIMING_CONTENT?.EXACT_TIME ||
-					`You will be picked up at {0}`;
-				return strings.formatString(
-					exactTimingContent,
+				return intl.formatMessage(
+					'PICKUP_FIELD_CHECKOUT.TIMING_CONTENT.EXACT_TIME',
 					exactTimeFormatted ?? '',
 				);
 			default:
@@ -344,12 +330,12 @@ const ConfirmLocationContent = ({
 							color='core.warningred.600'
 						>
 							{isAreaLocationPickup(pickupLocationField)
-								? strings.PICKUP_FIELD_CHECKOUT
-										.PICKUP_CONFIRM_LOCATION_POPUP
-										.BANNER_TEXT.INVALID_LOCATION_AREA
-								: strings.PICKUP_FIELD_CHECKOUT
-										.PICKUP_CONFIRM_LOCATION_POPUP
-										.BANNER_TEXT.INVALID_LOCATION}
+								? intl.t(
+										'PICKUP_FIELD_CHECKOUT.PICKUP_CONFIRM_LOCATION_POPUP.BANNER_TEXT.INVALID_LOCATION_AREA',
+								  )
+								: intl.t(
+										'PICKUP_FIELD_CHECKOUT.PICKUP_CONFIRM_LOCATION_POPUP.BANNER_TEXT.INVALID_LOCATION',
+								  )}
 						</Text>
 					}
 					size='small'
@@ -361,10 +347,9 @@ const ConfirmLocationContent = ({
 			<Conditional if={isMobile}>
 				<Box className={pickupConfirmLocationHeaderStyles}>
 					<Text textStyle='subheading.large' color='core.grey.900'>
-						{
-							strings.PICKUP_FIELD_CHECKOUT
-								.PICKUP_CONFIRM_LOCATION_POPUP.TITLE
-						}
+						{intl.t(
+							'PICKUP_FIELD_CHECKOUT.PICKUP_CONFIRM_LOCATION_POPUP.TITLE',
+						)}
 					</Text>
 					<Box
 						className={pickupConfirmClearButtonStyles}
@@ -394,7 +379,11 @@ const ConfirmLocationContent = ({
 							textStyle='tags.regular'
 							color='core.grey.900'
 						>
-							{strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER.SEARCH_CLEAR_TEXT.toUpperCase()}
+							{intl
+								.t(
+									'PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER.SEARCH_CLEAR_TEXT',
+								)
+								.toUpperCase()}
 						</Text>
 					</Box>
 				</Box>
@@ -466,12 +455,12 @@ const ConfirmLocationContent = ({
 				>
 					<Text textStyle='para.regular' color='core.warningred.600'>
 						{isAreaLocationPickup(pickupLocationField)
-							? strings.PICKUP_FIELD_CHECKOUT
-									.PICKUP_CONFIRM_LOCATION_POPUP.BANNER_TEXT
-									.INVALID_LOCATION_AREA
-							: strings.PICKUP_FIELD_CHECKOUT
-									.PICKUP_CONFIRM_LOCATION_POPUP.BANNER_TEXT
-									.INVALID_LOCATION}
+							? intl.t(
+									'PICKUP_FIELD_CHECKOUT.PICKUP_CONFIRM_LOCATION_POPUP.BANNER_TEXT.INVALID_LOCATION_AREA',
+							  )
+							: intl.t(
+									'PICKUP_FIELD_CHECKOUT.PICKUP_CONFIRM_LOCATION_POPUP.BANNER_TEXT.INVALID_LOCATION',
+							  )}
 					</Text>
 				</Conditional>
 				<Conditional
@@ -497,11 +486,12 @@ const ConfirmLocationContent = ({
 						variant='primary'
 						primaryText={
 							selectedLocation?.invalidLocation
-								? strings.PICKUP_FIELD_CHECKOUT
-										.PICKUP_CONFIRM_LOCATION_POPUP
-										.SELECT_ANOTHER_LOCATION
-								: strings.PICKUP_FIELD_CHECKOUT
-										.PICKUP_CONFIRM_LOCATION_POPUP.CONFIRM
+								? intl.t(
+										'PICKUP_FIELD_CHECKOUT.PICKUP_CONFIRM_LOCATION_POPUP.SELECT_ANOTHER_LOCATION',
+								  )
+								: intl.t(
+										'PICKUP_FIELD_CHECKOUT.PICKUP_CONFIRM_LOCATION_POPUP.CONFIRM',
+								  )
 						}
 						onClick={() => {
 							if (selectedLocation?.invalidLocation) {

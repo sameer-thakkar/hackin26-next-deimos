@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { shallow } from 'zustand/shallow';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { COLLECTION_STORE_KEYS } from 'Zustand/slices/collectionList';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -16,13 +17,11 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import {
 	getCurrenciesMap,
-	getCurrentCityCode,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 	isBot as checkIfBot,
 } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { useAnalyticsTracking } from './hooks/useAnalyticsTracking';
 import { useCollectionEventHandlers } from './hooks/useCollectionEventHandlers';
@@ -44,7 +43,8 @@ const TopExperiencesSection = dynamic(() =>
 );
 
 const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
-	const cityCode = useSelector(getCurrentCityCode);
+	const intl = useIntlAdapter();
+	const cityCode = useZStore(getCurrentCityCode) || '';
 	const lang = useSelector(getCurrentLanguageCode);
 	const collectionIds = useZStore(state => {
 		return state.collectionList[
@@ -62,11 +62,13 @@ const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 
 	const sectionHeading = useMemo(
 		() =>
-			strings.formatString(
-				sectionTitle,
-				Math.min(collectionsArray.length, 10),
-			),
-		[sectionTitle, collectionsArray.length],
+			sectionTitle
+				? intl.formatString(
+						sectionTitle,
+						Math.min(collectionsArray.length, 10),
+				  )
+				: '',
+		[intl, sectionTitle, collectionsArray.length],
 	);
 
 	const filteredCollections = useMemo(
@@ -74,6 +76,27 @@ const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 		[collectionsArray],
 	);
 	const styles = topAttractionsSectionContainerStyles();
+	const labels = useMemo(
+		() => ({
+			seeMore: intl.t('TOFU.SEE_MORE'),
+		}),
+		[intl],
+	);
+
+	const collectionCardLabels = useMemo(
+		() => ({
+			experiencesCardTitle: intl.t(
+				'TOFU_VERTICAL_COLLECTION_LAYOUT.EXPERIENCES_CARD_TITLE',
+			),
+			seeAll: intl.t('CMN_SEE_ALL'),
+			bookings: intl.t('TOFU.BOOKED_THIS'),
+			from: intl.t('FROM'),
+			new: intl.t('CMN_NEW'),
+			offPercentage: intl.t('OFF_PERCENT'),
+			cashbackText: intl.t('PRODUCT_CARD.CASHBACK'),
+		}),
+		[intl],
+	);
 
 	const isBot = useSelector(checkIfBot);
 
@@ -117,8 +140,18 @@ const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 			cityCode,
 			lang,
 			currenciesMap,
+			collectionCardLabels,
 		});
-	}, [collectionsKey, productsKey, cityCode, lang, currenciesMap]);
+		// Keyed off stable derived IDs; full objects churn during store updates.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [
+		collectionsKey,
+		productsKey,
+		cityCode,
+		lang,
+		currenciesMap,
+		collectionCardLabels,
+	]);
 
 	// Hide collection ratings if all collections have new label
 	const hideCollectionRatings = useMemo(() => {
@@ -174,9 +207,7 @@ const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 					<SliceTopAttractionsSection
 						collectionCardsProps={collectionCardPropsArray}
 						hideCollectionRatings={hideCollectionRatings}
-						labels={{
-							seeMore: strings.TOFU.SEE_MORE,
-						}}
+						labels={labels}
 						trackingContext={trackingContext}
 						isBot={isBot}
 						onProductClick={handleProductClick}

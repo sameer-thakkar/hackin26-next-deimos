@@ -1,4 +1,9 @@
 import type { TCollection } from 'Zustand/entityTypes/collection';
+import {
+	getCityByCode as getZCityByCode,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import type { TAccordion } from '@headout/espeon/components/LongformBlocks/LongformBlockAccordion';
 
@@ -20,6 +25,7 @@ import {
 	getSEOLanguageLabel,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
+import { intlAdapter } from 'I18n/intlAdapter';
 
 import {
 	ESCAPE_ENTITIES,
@@ -30,6 +36,15 @@ import {
 } from 'Constants/constants';
 import { USD_CURRENCY_CODE } from 'Constants/currency';
 import { ORGANIZATION, WEBSITE } from 'Constants/schema';
+
+const getCurrentCityFromState = (state: any) => {
+	const currentCityCode = getZCurrentCityCode(state);
+	const currentCity = currentCityCode
+		? getZCityByCode(state, currentCityCode)
+		: undefined;
+
+	return currentCity ?? getZCurrentCity(state);
+};
 
 export const getHrefLangTags = (path: string) => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
@@ -89,10 +104,11 @@ export const getSchemaMetaData = (pathname: string) => {
 
 export const getListPageScriptMeta = ({
 	store,
+	zState,
 	lang = 'en',
 	listPageInfo,
 	pageType,
-	localizedStrings,
+	messages,
 }: any) => {
 	let state = store.getState();
 	const cities = state.productList;
@@ -166,19 +182,24 @@ export const getListPageScriptMeta = ({
 			});
 		});
 	});
-	const city = state?.city;
-	const currentCityCode = city?.currentCityCode;
+	const jsonLDData = [itemList];
+	const zCurrentCityCode = getZCurrentCityCode(zState);
 	const breadcrumbData = {
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
 	};
-	if (currentCityCode) {
+	if (zCurrentCityCode) {
 		let breadcrumbs = {};
-		const currentCity = city.citiesMap[currentCityCode];
+		const currentCity =
+			getZCityByCode(zState, zCurrentCityCode) ??
+			getCurrentCityFromState(zState);
+		if (!currentCity) {
+			return jsonLDData;
+		}
+		const currentCityCode = currentCity.cityCode || zCurrentCityCode;
 		const {
 			id: cityId,
 			displayName: cityDisplayName,
-			cityCode,
 			urlSlugs: cityUrlSlugs,
 		} = currentCity;
 		switch (pageType) {
@@ -192,7 +213,7 @@ export const getListPageScriptMeta = ({
 					urlSlugs: categoryUrlSlugs,
 					heading: categoryHeading,
 				} = categoryId
-					? getCategoriesInfoById(state, categoryId, cityCode)
+					? getCategoriesInfoById(state, categoryId, currentCityCode)
 					: {};
 				breadcrumbs = getBreadCrumbsForFilterViewPage({
 					lang,
@@ -203,11 +224,11 @@ export const getListPageScriptMeta = ({
 					cityId,
 					categoryUrlSlugs,
 					categoryDisplayName,
-					cityCode,
+					cityCode: currentCityCode,
 					name,
 					categoryHeading,
 					heading,
-					localizedStrings,
+					messages,
 				});
 				break;
 			}
@@ -216,7 +237,7 @@ export const getListPageScriptMeta = ({
 					collection: listPageInfo,
 					city: currentCity,
 					lang,
-					localizedStrings,
+					intl: intlAdapter({ messages }),
 				});
 				break;
 			}
@@ -236,9 +257,8 @@ export const getListPageScriptMeta = ({
 			}),
 		);
 	}
-	const jsonLDData = [itemList];
 	// @ts-expect-error TS(2345): Argument of type '{ '@context': string; '@type': s... Remove this comment to see the full error message
-	if (currentCityCode) jsonLDData.push(breadcrumbData);
+	if (zCurrentCityCode) jsonLDData.push(breadcrumbData);
 	return embedStructuredData({
 		id: 'productListPageSchemaScript',
 		type: 'application/ld+json',

@@ -22,8 +22,7 @@ import {
 	isAreaLocationPickup,
 	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const SearchInput = ({
 	handleSearchQueryChange,
@@ -39,6 +38,7 @@ const SearchInput = ({
 	showPickupAvailable,
 	inputRef,
 }: TSearchInputProps) => {
+	const intl = useIntlAdapter();
 	const {
 		selectedLocation,
 		isMapView,
@@ -90,10 +90,12 @@ const SearchInput = ({
 				inputRef={inputRef}
 				placeholder={
 					isAreaLocationPickup(pickupLocationField)
-						? strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER
-								.SEARCH_PLACEHOLDER_AREA
-						: strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER
-								.SEARCH_PLACEHOLDER_PREDEFINED
+						? intl.t(
+								'PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER.SEARCH_PLACEHOLDER_AREA',
+						  )
+						: intl.t(
+								'PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER.SEARCH_PLACEHOLDER_PREDEFINED',
+						  )
 				}
 				handleChange={handleSearchQueryChange}
 				value={searchQuery}
@@ -110,7 +112,11 @@ const SearchInput = ({
 							textStyle='tags.regular'
 							color='core.grey.900'
 						>
-							{strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER.SEARCH_CLEAR_TEXT.toUpperCase()}
+							{intl
+								.t(
+									'PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER.SEARCH_CLEAR_TEXT',
+								)
+								.toUpperCase()}
 						</Text>
 					) : (
 						<Icon svg={SearchIcon} height={16} width={16} />

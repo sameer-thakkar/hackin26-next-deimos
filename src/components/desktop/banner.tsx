@@ -14,11 +14,11 @@ import { trackCityBannerClick } from 'Utils/analytics';
 import { getBannerDimensions } from 'Utils/gen';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { BannerData } from 'ReduxTypes/banner';
 
 import { LANDING_PAGE_BANNER_TYPES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -91,6 +91,7 @@ const Banner = ({
 	hideText = false,
 	imageHeight,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const { currentPage }: { currentPage: string } = useSelector(state => ({
 		currentPage: getCurrentPage(state),
 	}));
@@ -101,7 +102,7 @@ const Banner = ({
 
 	const altText =
 		bannerAltText ||
-		strings.formatString(strings.BANNER_CITY.SUB_HEADING, cityDisplayName);
+		intl.formatMessage('BANNER_CITY.SUB_HEADING', cityDisplayName);
 	const isVideo = type === LANDING_PAGE_BANNER_TYPES.VIDEO;
 	const { width, height: defaultHeight } = getBannerDimensions(currentPage);
 	const height = imageHeight ?? defaultHeight;
@@ -136,17 +137,17 @@ const Banner = ({
 			<Conditional if={bannerIndex === 0 && !hideText}>
 				<BannerTextContainer isVideo={isVideo}>
 					<BannerHeading isVideo={isVideo}>
-						{strings.formatString(
+						{intl.formatMessage(
 							isVideo
-								? strings.BANNER_CITY.VIDEO_HEADING
-								: strings.BANNER_CITY.HEADING,
+								? 'BANNER_CITY.VIDEO_HEADING'
+								: 'BANNER_CITY.HEADING',
 							cityDisplayName,
 						)}
 					</BannerHeading>
 					{!isVideo && (
 						<BannerSubHeading className='subheading'>
-							{strings.formatString(
-								strings.BANNER_CITY.SUB_HEADING,
+							{intl.formatMessage(
+								'BANNER_CITY.SUB_HEADING',
 								cityDisplayName,
 							)}
 						</BannerSubHeading>

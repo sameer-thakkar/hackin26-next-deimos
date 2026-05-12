@@ -5,13 +5,11 @@ import { VerticalReviewsSection } from '@headout/espeon/components/ReviewsSectio
 import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
 import { EReviewSortType } from '@headout/espeon/types';
 
-import type { TDisplayConfig } from 'Components/desktop/reviewSection/components/EspeonContent/types';
+import { getReviewsSectionLabels } from 'Components/common/reviewSection/intlAdapter';
 import { useEspeonReviews } from 'Components/desktop/reviewSection/components/EspeonContent/useEspeonReviews';
-import { getLabels } from 'Components/desktop/reviewSection/components/EspeonContent/utils';
 
 import { getRatingFilterLabel, getSortTypeLabel } from 'Utils/reviewUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { IEspeonMobileReviewSectionProps } from './types';
 
@@ -33,13 +31,14 @@ const EspeonMobileReviewSection: React.FC<IEspeonMobileReviewSectionProps> = ({
 	shouldAutoFetchOnOpen = false,
 }) => {
 	const { id, reviewsDetails } = product || {};
+	const { displayConfig } = reviewsDetails || {};
 	const {
 		exposeRatings = true,
 		exposeLoadMore = true,
 		exposeFiltering = true,
 		exposeSorting = true,
 		exposeCountryBanner = false,
-	}: TDisplayConfig = reviewsDetails?.displayConfig ?? {};
+	} = displayConfig || {};
 
 	const {
 		reviewsFetcher,
@@ -81,10 +80,21 @@ const EspeonMobileReviewSection: React.FC<IEspeonMobileReviewSectionProps> = ({
 		reduxState,
 		shouldAutoFetchOnOpen,
 	});
+	const intl = useIntlAdapter();
 
 	const labels: TReviewsSectionLabels = useMemo(
-		() => getLabels(strings),
-		[currentLanguage],
+		() => getReviewsSectionLabels(intl),
+		[intl],
+	);
+	const localizedGetRatingFilterLabel = useMemo(
+		() =>
+			(index: number, isLocalized = false) =>
+				getRatingFilterLabel(index, isLocalized, intl),
+		[intl],
+	);
+	const localizedGetSortTypeLabel = useMemo(
+		() => (index: number) => getSortTypeLabel(index, intl),
+		[intl],
 	);
 
 	if (!product || !id) {
@@ -104,8 +114,8 @@ const EspeonMobileReviewSection: React.FC<IEspeonMobileReviewSectionProps> = ({
 			exposeSorting={hookExposeSorting}
 			exposeFiltering={hookExposeFiltering}
 			showLoadMore={showLoadMore}
-			getRatingFilterLabel={getRatingFilterLabel}
-			getSortTypeLabel={getSortTypeLabel}
+			getRatingFilterLabel={localizedGetRatingFilterLabel}
+			getSortTypeLabel={localizedGetSortTypeLabel}
 			isMobile={isMobile}
 			reviewsPerPage={reviewsPerPage}
 			initialSortType={initialSortType}

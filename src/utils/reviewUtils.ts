@@ -9,6 +9,7 @@ import {
 	getURLSlugForEntity as getCanonicalURLfromProductUtils,
 } from 'Utils/productUtils';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import type { TReview } from 'ReduxTypes/review';
 
@@ -16,7 +17,6 @@ import {
 	HEADOUT_REVIEWER_TAG,
 	REVIEWS_PAGINATION_LIMIT,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from './urlUtils';
 
@@ -128,18 +128,34 @@ export const evaluateReviewStoreKey = (tourGroupId: any, filterType: any) => {
 	return `${tourGroupId}-${filterType}`;
 };
 
-export const getRatingFilterLabel = (index: number, isLocalized = false) => {
+export const getRatingFilterLabel = (
+	index: number,
+	isLocalized = false,
+	intl?: TIntlAdapter,
+) => {
 	const sortType = Object.values(EReviewRatingFilter)[index];
 
-	if (isLocalized)
+	if (isLocalized) {
+		if (!intl) {
+			throw new Error(
+				'getRatingFilterLabel requires intl when isLocalized is true',
+			);
+		}
 		switch (sortType) {
 			case EReviewRatingFilter.EqualTo3:
-				return strings.REVIEWS_SECTION.FILTERING.EQUAL_TO_3;
+				return intl.getMessage<string>(
+					'REVIEWS_SECTION.FILTERING.EQUAL_TO_3',
+				);
 			case EReviewRatingFilter.GreaterThan4:
-				return strings.REVIEWS_SECTION.FILTERING.GREATER_THAN_4;
+				return intl.getMessage<string>(
+					'REVIEWS_SECTION.FILTERING.GREATER_THAN_4',
+				);
 			default:
-				return strings.REVIEWS_SECTION.FILTERING.LESS_THAN_3;
+				return intl.getMessage<string>(
+					'REVIEWS_SECTION.FILTERING.LESS_THAN_3',
+				);
 		}
+	}
 	switch (sortType) {
 		case EReviewRatingFilter.EqualTo3:
 			return '3 stars';
@@ -150,13 +166,17 @@ export const getRatingFilterLabel = (index: number, isLocalized = false) => {
 	}
 };
 
-export const getSortTypeLabel = (index: number) => {
+export const getSortTypeLabel = (index: number, intl: TIntlAdapter) => {
 	const sortType = Object.values(EReviewSortType)[index];
 	switch (sortType) {
 		case EReviewSortType.MostRecent:
-			return strings.REVIEWS_SECTION.SORTING.MOST_RECENT;
+			return intl.getMessage<string>(
+				'REVIEWS_SECTION.SORTING.MOST_RECENT',
+			);
 		case EReviewSortType.MostRelevant:
-			return strings.REVIEWS_SECTION.SORTING.MOST_RELEVANT;
+			return intl.getMessage<string>(
+				'REVIEWS_SECTION.SORTING.MOST_RELEVANT',
+			);
 		default:
 			return '';
 	}
@@ -177,7 +197,7 @@ export const fetchFilteredReviews = async ({
 	reviewRatingFilter?: EReviewRatingFilter | null;
 	reviewSortType?: EReviewSortType | null;
 	hasMediaFilter?: boolean | null;
-	state: any;
+	state?: any;
 }) => {
 	const params = {
 		language,
@@ -204,6 +224,7 @@ export const fetchFilteredReviews = async ({
 	);
 
 	const reviewsResponse = await fetch(url, { credentials: 'omit' });
+
 	return await reviewsResponse.json();
 };
 
@@ -233,33 +254,45 @@ export const getPinnedReviewsConfig = (state: any, id: string) => {
 	return state?.reviewStore?.pinnedReviewsConfig?.[id];
 };
 
-export const getReviewCardStrings = () => ({
-	formatString: strings.formatString,
-	MODAL_TITLE: strings.REVIEWS_SECTION.REVIEW_CARD_MODAL_TITLE,
-	VERIFIED_PARTNER_REVIEW: strings.REVIEWS_SECTION.VERIFIED_REVIEW,
-	VERIFIED_BOOKING: strings.REVIEWS_SECTION.TRUST_VB_TAG,
-	PARTNER_VERIFIED_TOOLTIP_TITLE:
-		strings.REVIEWS_SECTION.PARTNER_VERIFIED_TOOLTIP_TITLE,
-	PARTNER_VERIFIED_TOOLTIP_CONTENT:
-		strings.REVIEWS_SECTION.PARTNER_VERIFIED_TOOLTIP_CONTENT,
-	X_MORE: strings.PARTNER_INFO.X_MORE,
-	READ_MORE: strings.READ_MORE,
-	READ_LESS: strings.SEE_LESS,
-	REVIEW_LOC: {
-		VIEW_ORIGINAL: strings.REVIEW_LOC.VIEW_ORIGINAL,
-		VIEW_ORIGINAL_NO_LANG: strings.REVIEW_LOC.VIEW_ORIGINAL_NO_LANG,
-		TRANSLATE: strings.REVIEW_LOC.TRANSLATE,
-		LANGUAGES: {
-			EN: strings.REVIEW_LOC.LANGUAGES.EN,
-			ES: strings.REVIEW_LOC.LANGUAGES.ES,
-			FR: strings.REVIEW_LOC.LANGUAGES.FR,
-			IT: strings.REVIEW_LOC.LANGUAGES.IT,
-			DE: strings.REVIEW_LOC.LANGUAGES.DE,
-			PT: strings.REVIEW_LOC.LANGUAGES.PT,
-			NL: strings.REVIEW_LOC.LANGUAGES.NL,
+export const getReviewCardStrings = (intl: TIntlAdapter) => {
+	return {
+		formatString: intl.formatString,
+		MODAL_TITLE: intl.getMessage<string>(
+			'REVIEWS_SECTION.REVIEW_CARD_MODAL_TITLE',
+		),
+		VERIFIED_PARTNER_REVIEW: intl.getMessage<string>(
+			'REVIEWS_SECTION.VERIFIED_REVIEW',
+		),
+		VERIFIED_BOOKING: intl.getMessage<string>(
+			'REVIEWS_SECTION.TRUST_VB_TAG',
+		),
+		PARTNER_VERIFIED_TOOLTIP_TITLE: intl.getMessage<string>(
+			'REVIEWS_SECTION.PARTNER_VERIFIED_TOOLTIP_TITLE',
+		),
+		PARTNER_VERIFIED_TOOLTIP_CONTENT: intl.getMessage<string>(
+			'REVIEWS_SECTION.PARTNER_VERIFIED_TOOLTIP_CONTENT',
+		),
+		X_MORE: intl.getMessage<string>('PARTNER_INFO.X_MORE'),
+		READ_MORE: intl.getMessage<string>('READ_MORE'),
+		READ_LESS: intl.getMessage<string>('SEE_LESS'),
+		REVIEW_LOC: {
+			VIEW_ORIGINAL: intl.getMessage<string>('REVIEW_LOC.VIEW_ORIGINAL'),
+			VIEW_ORIGINAL_NO_LANG: intl.getMessage<string>(
+				'REVIEW_LOC.VIEW_ORIGINAL_NO_LANG',
+			),
+			TRANSLATE: intl.getMessage<string>('REVIEW_LOC.TRANSLATE'),
+			LANGUAGES: {
+				EN: intl.getMessage<string>('REVIEW_LOC.LANGUAGES.EN'),
+				ES: intl.getMessage<string>('REVIEW_LOC.LANGUAGES.ES'),
+				FR: intl.getMessage<string>('REVIEW_LOC.LANGUAGES.FR'),
+				IT: intl.getMessage<string>('REVIEW_LOC.LANGUAGES.IT'),
+				DE: intl.getMessage<string>('REVIEW_LOC.LANGUAGES.DE'),
+				PT: intl.getMessage<string>('REVIEW_LOC.LANGUAGES.PT'),
+				NL: intl.getMessage<string>('REVIEW_LOC.LANGUAGES.NL'),
+			},
 		},
-	},
-});
+	};
+};
 
 export const getCapitalizedReviewerFirstName = (nonCustomerName?: string) => {
 	const normalizedName = nonCustomerName?.toLowerCase()?.trim() ?? '';

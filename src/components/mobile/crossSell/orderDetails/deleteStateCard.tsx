@@ -7,8 +7,7 @@ import Image from '@headout/aer/src/atoms/Image';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { getImgixUrl } from 'Utils/imageUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -77,6 +76,7 @@ export const DeleteConfirmationState = ({
 	removeSubContent: string;
 	isChildExperience: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const imgixImgUrl = getImgixUrl({
 		url: imgUrl,
 		height: 120,
@@ -103,14 +103,14 @@ export const DeleteConfirmationState = ({
 			</ContentWrapper>
 			<CtaWrapper>
 				<Button
-					text={strings.BROADWAY_SELECT.RELEASE_SEATS_DENY_CTA_TEXT}
+					text={intl.t('BROADWAY_SELECT.RELEASE_SEATS_DENY_CTA_TEXT')}
 					color='purps'
 					size='small'
 					variant='primary'
 					onClick={onKeepClick}
 				/>
 				<Button
-					text={strings.REMOVE}
+					text={intl.t('REMOVE')}
 					color='slate'
 					size='small'
 					variant='secondary'

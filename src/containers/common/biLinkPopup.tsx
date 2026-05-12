@@ -11,7 +11,7 @@ import {
 
 import { shouldShowBiLinkSuccessPopup } from 'Utils/biLinkHelperUtils';
 import { getTgidBilink } from 'Utils/productUtils';
-import { getCurrentCity, getCurrentPage } from 'Utils/stateUtils';
+import { getCurrentPage } from 'Utils/stateUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
 import { fetchTgidBilinkConfig } from 'Thunks/bilink';
@@ -47,21 +47,20 @@ const BiLinkPopup = ({
 
 	const [biLink, setBiLink] = useState(biQuery);
 
-	const { tgidBilink, city, isBiLinkCouponApplied, currentPage } =
-		useSelector((state: any) => {
+	const { tgidBilink, isBiLinkCouponApplied, currentPage } = useSelector(
+		(state: any) => {
 			const tgidBilink = getTgidBilink(state, router);
-			const city = getCurrentCity(state);
 			const isBiLinkCouponApplied =
 				state?.biLinkStore?.isBiLinkCouponApplied;
 			const currentPage = getCurrentPage(state);
 
 			return {
 				tgidBilink,
-				city,
 				isBiLinkCouponApplied,
 				currentPage,
 			};
-		});
+		},
+	);
 
 	const dispatch = useDispatch();
 	const requestBilinkConfig = useCallback(

@@ -10,9 +10,9 @@ import { ClockMin, HourGlass } from 'Assets/svg/selectScreen';
 
 import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getDuration, getOpenCloseTime } from 'Utils/tourUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { INVENTORY_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -49,8 +49,9 @@ const TourSchedule = ({
 	timezoneSuffix,
 	className,
 }: Props) => {
+	const intl = useIntlAdapter();
 	if (!tour || !inventory?.length) return null;
-	const { startTime, endTime, duration } = getSchedule(tour, inventory);
+	const { startTime, endTime, duration } = getSchedule(tour, inventory, intl);
 	const inventoryType = getInventoryType(tour);
 	const showStartTimeInfo =
 		inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION ||
@@ -62,24 +63,23 @@ const TourSchedule = ({
 		inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION
 	) {
 		if (startTime && endTime) {
-			openCloseTimeText = strings.formatString(
-				strings.VPVS_OPERATING_HOURS,
+			openCloseTimeText = intl.formatMessage(
+				'VPVS_OPERATING_HOURS',
 				startTime,
 				endTime,
 			);
 		} else if (startTime) {
-			openCloseTimeText = strings.formatString(
-				strings.OPENS_AT,
-				startTime,
-			);
+			openCloseTimeText = intl.formatMessage('OPENS_AT', startTime);
 		} else if (endTime) {
-			openCloseTimeText = strings.formatString(
-				strings.VPVS_CLOSES_AT,
-				endTime,
-			);
+			openCloseTimeText = intl.formatMessage('VPVS_CLOSES_AT', endTime);
 		}
 	} else {
-		openCloseTimeText = getOpenCloseTime(startTime, endTime, inventoryType);
+		openCloseTimeText = getOpenCloseTime(
+			startTime,
+			endTime,
+			inventoryType,
+			intl,
+		);
 	}
 
 	return (
@@ -94,10 +94,8 @@ const TourSchedule = ({
 					>
 						{inventoryType ===
 						INVENTORY_TYPE.FIXED_START_FIXED_DURATION
-							? // @ts-ignore-next-line to be fixed by code owners
-							  strings.formatString(strings.STARTS_AT, startTime)
-							: // @ts-ignore-next-line to be fixed by code owners
-							  strings.formatString(strings.OPENS_AT, startTime)}
+							? intl.formatMessage('STARTS_AT', startTime ?? '')
+							: intl.formatMessage('OPENS_AT', startTime ?? '')}
 					</TextBlock>
 				</Booster>
 			</Conditional>
@@ -129,7 +127,7 @@ const TourSchedule = ({
 						color={colors.GREY_DS.G3}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 					>
-						{getDuration(duration, inventoryType)}
+						{getDuration(duration, inventoryType, intl)}
 					</TextBlock>
 				</Booster>
 			)}

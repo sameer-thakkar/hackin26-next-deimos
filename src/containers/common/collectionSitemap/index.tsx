@@ -22,6 +22,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCollectionsCodes } from 'Utils/stateUtils';
 import { getBaseUrlWithLang } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -29,7 +30,6 @@ import {
 	PAGE_TYPE,
 	SITEMAP_PAGE_LIMIT,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import {
 	MainContainer,
@@ -110,6 +110,7 @@ const getPaginatedPrevUrl = ({
 const CollectionSitemap: React.FC<
 	React.PropsWithChildren<CollectionSitemapPageProps>
 > = ({ helmetFunctions, collectionCodes, urlParams, lang }) => {
+	const intl = useIntlAdapter();
 	const isMobile = !PlatformUtils.isDesktop();
 	const router = useRouter();
 	const { total } =
@@ -177,7 +178,7 @@ const CollectionSitemap: React.FC<
 			/>
 			<div className='container feed-section-header'>
 				<FeedSectionHeader
-					title={strings.DISCOVER_TOP_THINGS_WORLDWIDE}
+					title={intl.t('DISCOVER_TOP_THINGS_WORLDWIDE')}
 					headingType={'h1'}
 				/>
 			</div>
@@ -206,7 +207,7 @@ const CollectionSitemap: React.FC<
 									className='block btn-text'
 								>
 									{/* @ts-ignore-next-line. To be fixed by the code owner */}
-									{index === 0 ? strings[label] : label}
+									{index === 0 ? intl.t('TOP_100') : label}
 								</a>
 							</StyledTab>
 						),
@@ -226,7 +227,7 @@ const CollectionSitemap: React.FC<
 								}
 								appendCityCode={false}
 								parentIdentifier={createSanitisedIdentifer(
-									strings.DISCOVER_TOP_THINGS_WORLDWIDE,
+									intl.t('DISCOVER_TOP_THINGS_WORLDWIDE'),
 								)}
 							/>
 						) : (
@@ -239,7 +240,7 @@ const CollectionSitemap: React.FC<
 								}
 								appendCityCode={false}
 								parentIdentifier={createSanitisedIdentifer(
-									strings.DISCOVER_TOP_THINGS_WORLDWIDE,
+									intl.t('DISCOVER_TOP_THINGS_WORLDWIDE'),
 								)}
 							/>
 						),

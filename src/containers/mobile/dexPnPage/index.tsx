@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
@@ -17,8 +17,7 @@ import Dex from 'Assets/svg/dexPn/Dex';
 import FunCharactersIcon from 'Assets/svg/dexPn/FunCharactersIcon';
 
 import { getReviewCardStrings } from 'Utils/reviewUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	DEX_QUERY_PARAM_DEEPLINK_URL,
@@ -46,40 +45,51 @@ const DexRiveAnimation = dynamic(
 	{ ssr: false },
 );
 
-const handleCopyCode = async (code: string) => {
-	try {
-		await navigator.clipboard.writeText(code);
-	} catch {
-		// clipboard API unavailable or permission denied — proceed to show confirmation anyway
-	}
-	notify.showConfirmation({
-		text: strings.DEX_PN_PAGE.INVITE_CODE_COPIED,
-		timeout: 2400,
-	});
-};
-
-const FEATURES = [
-	{
-		icon: CinematicAudioIcon,
-		text: strings.DEX_PN_PAGE.FEATURE_CINEMATIC_AUDIO,
-	},
-	{
-		icon: AskQuestionsIcon,
-		text: strings.DEX_PN_PAGE.FEATURE_ASK_QUESTIONS,
-	},
-	{
-		icon: FunCharactersIcon,
-		text: strings.DEX_PN_PAGE.FEATURE_FUN_CHARACTERS,
-	},
-];
-
-const BEFORE_YOU_GO_TIPS = [
-	strings.DEX_PN_PAGE.TIP_DOWNLOAD,
-	strings.DEX_PN_PAGE.TIP_HEADPHONES,
-];
-
 const DexPnPage = () => {
+	const intl = useIntlAdapter();
 	const { query } = useRouter();
+
+	const handleCopyCode = useCallback(
+		async (code: string) => {
+			try {
+				await navigator.clipboard.writeText(code);
+			} catch {
+				// clipboard API unavailable or permission denied — proceed to show confirmation anyway
+			}
+			notify.showConfirmation({
+				text: intl.t('DEX_PN_PAGE.INVITE_CODE_COPIED'),
+				timeout: 2400,
+			});
+		},
+		[intl],
+	);
+
+	const features = useMemo(
+		() => [
+			{
+				icon: CinematicAudioIcon,
+				text: intl.t('DEX_PN_PAGE.FEATURE_CINEMATIC_AUDIO'),
+			},
+			{
+				icon: AskQuestionsIcon,
+				text: intl.t('DEX_PN_PAGE.FEATURE_ASK_QUESTIONS'),
+			},
+			{
+				icon: FunCharactersIcon,
+				text: intl.t('DEX_PN_PAGE.FEATURE_FUN_CHARACTERS'),
+			},
+		],
+		[intl],
+	);
+
+	const beforeYouGoTips = useMemo(
+		() => [
+			intl.t('DEX_PN_PAGE.TIP_DOWNLOAD'),
+			intl.t('DEX_PN_PAGE.TIP_HEADPHONES'),
+		],
+		[intl],
+	);
+
 	const deeplinkUrl =
 		typeof query[DEX_QUERY_PARAM_DEEPLINK_URL] === 'string'
 			? query[DEX_QUERY_PARAM_DEEPLINK_URL]
@@ -104,7 +114,7 @@ const DexPnPage = () => {
 				role='alert'
 				aria-live='polite'
 			>
-				<Text>{strings.DEX_PN_PAGE.DESKTOP_ONLY_MESSAGE}</Text>
+				<Text>{intl.t('DEX_PN_PAGE.DESKTOP_ONLY_MESSAGE')}</Text>
 			</Box>
 			<Box className={styles.wrapper}>
 				<Box className={blobPeachStyles} />
@@ -112,7 +122,7 @@ const DexPnPage = () => {
 				<Box className={styles.heroSection}>
 					<Box className={styles.heroHeader}>
 						<Text as='h2' className={styles.heroTitle}>
-							{strings.DEX_PN_PAGE.HERO_TITLE}
+							{intl.t('DEX_PN_PAGE.HERO_TITLE')}
 						</Text>
 						<Box className={heroImageWrapperStyles}>
 							<Dex className={styles.heroImage} />
@@ -120,7 +130,7 @@ const DexPnPage = () => {
 						</Box>
 					</Box>
 					<Box className={styles.featureList}>
-						{FEATURES.map(feature => (
+						{features.map(feature => (
 							<Box
 								key={feature.text}
 								className={styles.featureItem}
@@ -140,9 +150,9 @@ const DexPnPage = () => {
 						<Box className={styles.ratedHighlyWrapper}>
 							<AwardIcon />
 							<Text className={styles.ratedHighlyText}>
-								{strings.DEX_PN_PAGE.RATED_HIGHLY}
+								{intl.t('DEX_PN_PAGE.RATED_HIGHLY')}
 								<br />
-								{strings.DEX_PN_PAGE.RATED_HIGHLY_LINE2}
+								{intl.t('DEX_PN_PAGE.RATED_HIGHLY_LINE2')}
 							</Text>
 							<AwardIcon className={styles.awardIconFlipped} />
 						</Box>
@@ -167,7 +177,7 @@ const DexPnPage = () => {
 									{...review}
 									lang='en'
 									isMobile
-									strings={getReviewCardStrings()}
+									strings={getReviewCardStrings(intl)}
 								/>
 							</Box>
 						))}
@@ -175,10 +185,10 @@ const DexPnPage = () => {
 				</Box>
 				<Box className={styles.infoCard}>
 					<Text className={styles.infoTitle}>
-						{strings.DEX_PN_PAGE.BEFORE_YOU_GO_TITLE}
+						{intl.t('DEX_PN_PAGE.BEFORE_YOU_GO_TITLE')}
 					</Text>
 					<Box className={styles.infoBulletList}>
-						{BEFORE_YOU_GO_TIPS.map(tip => (
+						{beforeYouGoTips.map(tip => (
 							<Box key={tip} className={styles.infoBulletItem}>
 								<Box
 									as='span'
@@ -202,7 +212,7 @@ const DexPnPage = () => {
 						<Button
 							as='anchor'
 							href={deeplinkUrl ?? ''}
-							primaryText={strings.DEX_PN_PAGE.DOWNLOAD_CTA}
+							primaryText={intl.t('DEX_PN_PAGE.DOWNLOAD_CTA')}
 						/>
 					</Box>
 				</Conditional>
@@ -213,7 +223,7 @@ const DexPnPage = () => {
 						aria-label='Copy invite code'
 					>
 						<Text className={inviteCodeTextRecipe()}>
-							{strings.DEX_PN_PAGE.INVITE_CODE_LABEL}{' '}
+							{intl.t('DEX_PN_PAGE.INVITE_CODE_LABEL')}{' '}
 							<Text
 								as='span'
 								className={inviteCodeTextRecipe({

@@ -18,12 +18,13 @@ import { getDefaultPaymentFieldErrorLabel } from 'Utils/cardUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { identifyCardProvider, isValidCardNo } from 'Utils/paymentUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	CARD_NUMBER_PLACEHOLDER,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import amex from 'Static/svg/desktop/amex.svg';
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
@@ -72,7 +73,9 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 		}
 
 		(this as any).cardHolderError =
-			cardHolderName.length < 1 ? strings.CARD_HOLDER_NAME_ERROR : null;
+			cardHolderName.length < 1
+				? this.getIntl().t('CARD_HOLDER_NAME_ERROR')
+				: null;
 
 		if (!(this as any).cardHolderError) {
 			trackPaymentFieldAdded({
@@ -98,7 +101,10 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 		}
 
 		(this as any).cardError = !isValidCardNo(cardNumber)
-			? getDefaultPaymentFieldErrorLabel(CheckoutFieldType.CARD_NUMBER)
+			? getDefaultPaymentFieldErrorLabel(
+					this.getIntl(),
+					CheckoutFieldType.CARD_NUMBER,
+			  )
 			: null;
 
 		if (!(this as any).cardError) {
@@ -125,7 +131,10 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 
 		(this as any).cardCVVError =
 			cvv.length < 3
-				? getDefaultPaymentFieldErrorLabel(CheckoutFieldType.CVV)
+				? getDefaultPaymentFieldErrorLabel(
+						this.getIntl(),
+						CheckoutFieldType.CVV,
+				  )
 				: null;
 
 		if (!(this as any).cardCVVError) {
@@ -162,6 +171,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 			Number(year) < customCurrentYear
 		) {
 			(this as any).cardExpiryError = getDefaultPaymentFieldErrorLabel(
+				this.getIntl(),
 				CheckoutFieldType.EXPIRY_DATE,
 			);
 		} else if (
@@ -169,6 +179,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 			Number(year) === customCurrentYear
 		) {
 			(this as any).cardExpiryError = getDefaultPaymentFieldErrorLabel(
+				this.getIntl(),
 				CheckoutFieldType.EXPIRY_DATE,
 			);
 		} else {
@@ -190,6 +201,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 	};
 
 	render() {
+		const intl = this.getIntl();
 		const { paymentCard, forceValidate } = this.props;
 		const { cardHolderName, cvv } = paymentCard;
 		if (forceValidate) {
@@ -209,7 +221,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 					>
 						<FormElement
 							size='full'
-							title={strings.PMP_CARD_NUMBER.title}
+							title={intl.t('PMP_CARD_NUMBER.title')}
 							error={(this as any).cardError}
 							noSubtitle
 						>
@@ -252,7 +264,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 							<ContainerItem width='1/2' tailwind='relative'>
 								<FormElement
 									size='full'
-									title={strings.PMP_CARD_EXPIRY.title}
+									title={intl.t('PMP_CARD_EXPIRY.title')}
 									error={(this as any).cardExpiryError}
 									tailwind='relative-payment-card-component'
 									noSubtitle
@@ -263,12 +275,12 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 												? 'input-error'
 												: ''
 										}`}
-										placeholder={
-											strings.PMP_CARD_EXPIRY.hint
-										}
+										placeholder={intl.t(
+											'PMP_CARD_EXPIRY.hint',
+										)}
 										type='tel'
 										size='full'
-										label={strings.PMP_CARD_EXPIRY.title}
+										label={intl.t('PMP_CARD_EXPIRY.title')}
 										maxLength={5}
 										id='credit-card-expiry'
 										value={expiryText}
@@ -287,7 +299,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 							<CVVFieldWrapper>
 								<FormElement
 									size='full'
-									title={strings.PMP_CARD_CVV.title}
+									title={intl.t('PMP_CARD_CVV.title')}
 									error={(this as any).cardCVVError}
 									noSubtitle
 								>
@@ -301,7 +313,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 										size='full'
 										type='tel'
 										id='credit-card-cvv'
-										label={strings.PMP_CARD_CVV.title}
+										label={intl.t('PMP_CARD_CVV.title')}
 										handleChange={this.onCVVChange}
 										value={cvv}
 										handleBlur={this.validateCardCVV}
@@ -325,7 +337,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 					>
 						<FormElement
 							size='full'
-							title={strings.PMP_HOLDER_NAME.title}
+							title={intl.t('PMP_HOLDER_NAME.title')}
 							error={(this as any).cardHolderError}
 							noSubtitle
 						>
@@ -364,7 +376,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 							color={colors.GREY['44']}
 						>
-							{strings.PMPCMN_CARD_SECURE_TEXT}
+							{intl.t('PMPCMN_CARD_SECURE_TEXT')}
 						</Text>
 					</ContainerItem>
 				</Container>
@@ -394,8 +406,11 @@ const connectPaymentCardComponent = connect(
 
 const createTermsOfUsePage = (comp: any) => connectPaymentCardComponent(comp);
 
-const BookingPaymentDetails = withRouter(
+const BookingPaymentDetailsConnected = withRouter(
 	createTermsOfUsePage(BookingPaymentDetailsElements),
 );
 
-export default BookingPaymentDetails;
+export default function BookingPaymentDetails(props: any) {
+	const intl = useIntlAdapter() as TIntlAdapter<string, string>;
+	return <BookingPaymentDetailsConnected {...props} intl={intl} />;
+}

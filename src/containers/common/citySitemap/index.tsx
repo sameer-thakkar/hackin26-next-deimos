@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
+import { getCitiesMap as getZCitiesMap } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import type { TCitiesSitemapPageProps } from 'Containers/common/citySitemap/interface';
 import {
@@ -21,15 +22,10 @@ import { trackEvent, trackPageView } from 'Utils/analytics';
 import { getCityUrl } from 'Utils/cityUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import {
-	getCitiesCodes,
-	getCitiesMap,
-	getDiscoverableCityCodesByParams,
-} from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { CITIES_SITEMAP_FILTERS, PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const CityVerticalCard = dynamic(() =>
 	import(
@@ -48,12 +44,13 @@ const CitiesSitemap: React.FC<
 > = ({
 	lang,
 	helmetFunctions,
-	citiesMap,
-	urlParams,
 	cityCodes,
 	discoverableCityCodes,
+	nonDiscoverableCityCodes,
 }) => {
+	const intl = useIntlAdapter();
 	const isMobile = !PlatformUtils.isDesktop();
+	const citiesMap = useZStore(getZCitiesMap);
 	const router = useRouter();
 
 	const { query } = router;
@@ -95,7 +92,7 @@ const CitiesSitemap: React.FC<
 			<HelmetUtilities {...helmetFunctions} />
 			<div className='container feed-section-header'>
 				<FeedSectionHeader
-					title={strings.DISCOVER_ALL_CITIES_WORLDWIDE}
+					title={intl.t('DISCOVER_ALL_CITIES_WORLDWIDE')}
 					headingType={'h1'}
 				/>
 			</div>
@@ -120,15 +117,13 @@ const CitiesSitemap: React.FC<
 									}
 									onClick={() =>
 										trackFilterApplied(
-											// @ts-ignore-next-line. To be fixed by the code owner
-											strings[label],
+											intl.t(label as any),
 											index,
 										)
 									}
 									className='block btn-text'
 								>
-									{/* @ts-ignore-next-line. To be fixed by the code owner */}
-									{strings[label]}
+									{intl.t(label as any)}
 								</a>
 							</StyledTab>
 						),
@@ -138,8 +133,11 @@ const CitiesSitemap: React.FC<
 			<RenderOneOf positionalConditions={[!isMobile, isMobile]}>
 				<div className='core-column-container'>
 					<StyledResponsiveGrid className='cities-list-v2-scroll-wrapper'>
-						{discoverableCityCodes?.map(
-							(cityCode: any, index: number) => (
+						{discoverableCityCodes
+							?.filter((cityCode: any) =>
+								Boolean(citiesMap?.[cityCode]),
+							)
+							.map((cityCode: any, index: number) => (
 								<CityCard
 									city={citiesMap?.[cityCode]}
 									ranking={index + 1}
@@ -153,13 +151,15 @@ const CitiesSitemap: React.FC<
 									}
 									showDiscoverableOnly={false}
 								/>
-							),
-						)}
+							))}
 					</StyledResponsiveGrid>
 				</div>
 				<MwebGridContainer>
-					{discoverableCityCodes?.map(
-						(cityCode: any, index: number) => (
+					{discoverableCityCodes
+						?.filter((cityCode: any) =>
+							Boolean(citiesMap?.[cityCode]),
+						)
+						.map((cityCode: any, index: number) => (
 							<CityVerticalCard
 								key={cityCode}
 								cityDetails={citiesMap?.[cityCode]}
@@ -170,27 +170,19 @@ const CitiesSitemap: React.FC<
 								showDiscoverableOnly={false}
 								imageSize={'3.25rem'}
 							/>
-						),
-					)}
+						))}
 				</MwebGridContainer>
 			</RenderOneOf>
 			<Conditional if={filter}>
 				<div className='non-discoverable-section'>
-					<CitySitemapNonDiscoverableSection urlParams={urlParams} />
+					<CitySitemapNonDiscoverableSection
+						lang={lang}
+						nonDiscoverableCityCodes={nonDiscoverableCityCodes}
+					/>
 				</div>
 			</Conditional>
 		</MainContainer>
 	);
 };
 
-const mapStateToProps = (state: any, ownProps: any) => ({
-	paramLang: ownProps.paramLang,
-	discoverableCityCodes: getDiscoverableCityCodesByParams(
-		state,
-		ownProps.urlParams,
-	),
-	cityCodes: getCitiesCodes(state, ownProps.urlParams),
-	citiesMap: getCitiesMap(state),
-});
-
-export default connect(mapStateToProps)(CitiesSitemap);
+export default CitiesSitemap;

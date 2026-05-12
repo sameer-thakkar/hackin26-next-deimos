@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { shallow } from 'zustand/shallow';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
 import {
@@ -11,17 +13,13 @@ import {
 import { MiniVerticalCardFromId } from 'Components/mobile/miniProductCard/verticalCard';
 
 import { createSanitisedIdentifer } from 'Utils/gen';
-import {
-	getCurrentCityCode,
-	getProductCard,
-	getRecentlyViewedProductIds,
-} from 'Utils/stateUtils';
+import { getProductCard, getRecentlyViewedProductIds } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchRecentProductIdList } from 'Thunks/productList';
 
 import { GLOBAL_CITY_CODE, PRODUCT_CARD_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import {
 	pageSectionContentOverrideStyles,
@@ -33,9 +31,10 @@ export const RecentlyViewedSection = ({
 	onScrollIntoView,
 	lang = 'en',
 }: TRecentlyViewedSectionProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
-	const cityCode = useSelector(getCurrentCityCode);
-	const pageHeading = strings.CONTINUE_BOOKING;
+	const cityCode = useZStore(getCurrentCityCode);
+	const pageHeading = intl.t('CONTINUE_BOOKING');
 
 	const parentIdentifier = useMemo(
 		() => createSanitisedIdentifer(pageHeading),

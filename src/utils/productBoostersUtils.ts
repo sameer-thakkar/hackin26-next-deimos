@@ -1,7 +1,7 @@
 import type { TLanguages } from '@headout/espeon/constants/localisation';
 import { formatBookingCount } from '@headout/espeon/utils/booking';
 
-import { strings } from 'Constants/strings';
+import type { TIntlAdapter } from 'I18n/types';
 
 type TProductBoosterResult = {
 	hasBooster: boolean;
@@ -16,10 +16,10 @@ type TProductBoosterResult = {
  * with the booster label and volume for display.
  *
  * @param guestCount - The number of bookings/guests for this product.
- * @param lang - BCP 47 language code for locale-aware compact count formatting (passed through to `formatBookingCount`).
  * @returns Presentation object with hasBooster, boosterLabel, and boosterVolume; or { hasBooster: false, boosterLabel: '' } when not eligible.
  */
 export const getProductBoosterPresentation = (
+	intl: TIntlAdapter,
 	guestCount?: number,
 	lang?: TLanguages,
 ): TProductBoosterResult => {
@@ -28,8 +28,8 @@ export const getProductBoosterPresentation = (
 	}
 
 	const formattedCount = formatBookingCount(guestCount, lang);
-	const label = strings.formatString(
-		strings.PRODUCT_BOOSTERS.BOOKED_THIS,
+	const label = intl.formatMessage(
+		'PRODUCT_BOOSTERS.BOOKED_THIS',
 		formattedCount,
 	);
 

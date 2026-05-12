@@ -1,4 +1,5 @@
 import React from 'react';
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
 
 import CreditsPolicy from 'Components/common/creditsPolicy';
 
@@ -20,5 +21,7 @@ const CreditsPolicyPage = () => {
 		</>
 	);
 };
+
+export const getServerSideProps = createLegalPolicyGetServerSideProps();
 
 export default CreditsPolicyPage;

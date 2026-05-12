@@ -12,9 +12,9 @@ import { isWhitelabel as isWhitelabelledHost } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode, getDomainConfig } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { QA_MARKERS } from 'Constants/qaMarkers';
-import { strings } from 'Constants/strings';
 
 export const StyledTermsSection = styled.div<{
 	$isWhitelabel?: boolean;
@@ -44,6 +44,26 @@ const typographyStyles = ({ isDesktop }: { isDesktop?: boolean }) =>
 		display: 'block',
 	});
 
+/** `formatString` only accepts strings; terms copy embeds links at `{0}`–`{2}`. */
+const interleaveTermsLinks = (
+	template: string,
+	links: [React.ReactNode, React.ReactNode, React.ReactNode],
+) => {
+	const parts = template.split(/(\{[012]\})/);
+	return parts.map((part, i) => {
+		if (part === '{0}') {
+			return <React.Fragment key={`t0-${i}`}>{links[0]}</React.Fragment>;
+		}
+		if (part === '{1}') {
+			return <React.Fragment key={`t1-${i}`}>{links[1]}</React.Fragment>;
+		}
+		if (part === '{2}') {
+			return <React.Fragment key={`t2-${i}`}>{links[2]}</React.Fragment>;
+		}
+		return part;
+	});
+};
+
 type TermsSectionProps = {
 	termsOfUsageLink?: string;
 	privacyPolicyLink?: string;
@@ -60,6 +80,7 @@ const TermsSection = ({
 	cancellationPolicyLink,
 	host,
 }: TermsSectionProps) => {
+	const intl = useIntlAdapter();
 	const isWhitelabel =
 		isWhitelabelledHost({ host }) || (host ?? '').startsWith('book.');
 	const microbrandUrl =
@@ -76,9 +97,8 @@ const TermsSection = ({
 				className={typographyStyles({ isDesktop })}
 				data-qa-marker={QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.TERMS}
 			>
-				{strings.formatString(
-					strings.TERMS_AND_CONDITION,
-					<LinkWrapper>
+				{interleaveTermsLinks(intl.t('TERMS_AND_CONDITION'), [
+					<LinkWrapper key='terms'>
 						<LinkCTA
 							as='anchor'
 							prefetch={false}
@@ -90,12 +110,12 @@ const TermsSection = ({
 									: '' + termsOfUsageLink
 							}
 							target='_blank'
-							text={strings.PMPCMN_TERMS_2}
+							text={intl.t('PMPCMN_TERMS_2')}
 							size='small'
 						/>
 					</LinkWrapper>,
 
-					<LinkWrapper>
+					<LinkWrapper key='privacy'>
 						<Conditional if={language === 'it'}>
 							<span className={typographyStyles({ isDesktop })}>
 								l'
@@ -111,11 +131,11 @@ const TermsSection = ({
 									: '' + privacyPolicyLink
 							}
 							target='_blank'
-							text={strings.PMPCMN_TERMS_4}
+							text={intl.t('PMPCMN_TERMS_4')}
 							size='small'
 						/>
 					</LinkWrapper>,
-					<LinkWrapper>
+					<LinkWrapper key='cancellation'>
 						<LinkCTA
 							as='anchor'
 							prefetch={false}
@@ -130,34 +150,16 @@ const TermsSection = ({
 							text={
 								language === 'en'
 									? capitalizeFirstLetter(
-											strings.CANCELLATION_POLICY_HEADING,
+											intl.t(
+												'CANCELLATION_POLICY_HEADING',
+											),
 									  )
-									: strings.CANCELLATION_POLICY_HEADING
+									: intl.t('CANCELLATION_POLICY_HEADING')
 							}
 							size='small'
 						/>
 					</LinkWrapper>,
-					<LinkWrapper>
-						<Conditional if={language === 'it'}>
-							<span className={typographyStyles({ isDesktop })}>
-								l'
-							</span>
-						</Conditional>
-						<LinkCTA
-							as='anchor'
-							href={
-								isWhitelabel
-									? microbrandUrl
-										? `${microbrandUrl}/privacy-policy/`
-										: 'www.headout.com'
-									: '' + privacyPolicyLink
-							}
-							target='_blank'
-							text={strings.PMPCMN_TERMS_4}
-							size='small'
-						/>
-					</LinkWrapper>,
-				)}
+				])}
 			</div>
 		</StyledTermsSection>
 	);

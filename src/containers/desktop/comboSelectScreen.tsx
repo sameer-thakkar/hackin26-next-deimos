@@ -67,6 +67,7 @@ import {
 	replacePageQuery,
 } from 'Utils/urlUtils';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { resetBookingStore, setBookingVariantId } from 'Actions/booking';
@@ -78,9 +79,7 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
-import { EN } from 'Static/labels/english';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -122,6 +121,7 @@ const TotalPayable = styled.div<{ $allTourDatesSelected?: boolean }>`
 `;
 
 const ComboSelectScreen = () => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const router = useRouter();
 	const { id, couponCode } = router.query as Record<string, string>;
@@ -275,7 +275,7 @@ const ComboSelectScreen = () => {
 
 	const handleNextClick = async () => {
 		trackBookingFlowCTAClick({
-			label: EN.PROCEED_TO_PAYMENT,
+			label: intl.t('PROCEED_TO_PAYMENT'),
 			tgid: id,
 			flowType: getAnalyticsFlowType(product),
 		});
@@ -294,7 +294,9 @@ const ComboSelectScreen = () => {
 			const comboSelections = booking?.comboSelections?.[tourId];
 			if (!comboSelections?.selectedTourTime) {
 				notify.show({
-					text: strings.HOHO.SELECT_TIMESLOT_TO_CONTINUE,
+					text: intl.getMessage<string>(
+						'HOHO.SELECT_TIMESLOT_TO_CONTINUE',
+					),
 					type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
 					timeout: 5000,
 				});
@@ -306,7 +308,7 @@ const ComboSelectScreen = () => {
 
 		if (hasInvalidSelections()) {
 			notify.show({
-				text: strings.CP_VALIDATION_TEXT.SINGULAR,
+				text: intl.getMessage<string>('CP_VALIDATION_TEXT.SINGULAR'),
 				type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
 				timeout: 5000,
 			});
@@ -321,7 +323,7 @@ const ComboSelectScreen = () => {
 
 			if (!hasBothToursEqualPaxSelction) {
 				return notify.show({
-					text: strings.COMBOS_EQUAL_PAX_ERROR,
+					text: intl.t('COMBOS_EQUAL_PAX_ERROR'),
 					type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
 					timeout: 5000,
 				});
@@ -332,8 +334,8 @@ const ComboSelectScreen = () => {
 		if (validatedPaxRatio) {
 			const { minPax, maxPax, delta, tourId } = validatedPaxRatio;
 			notify.show({
-				text: strings.formatString(
-					strings.CP_PAX_RATIO_VALIDATION_TEXT,
+				text: intl.formatMessage(
+					'CP_PAX_RATIO_VALIDATION_TEXT',
 					minPax + delta,
 				),
 				type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
@@ -490,7 +492,7 @@ const ComboSelectScreen = () => {
 										/>
 									}
 									size='large'
-									title={strings.IMPORTANT_INFORMATION}
+									title={intl.t('IMPORTANT_INFORMATION')}
 								/>
 							</Box>
 						)}
@@ -501,9 +503,9 @@ const ComboSelectScreen = () => {
 						>
 							<Conditional if={showPromoBanner}>
 								<PromoBanner
-									bannerNotification={
-										strings.CPCD_PROMO_CODE_APPLIED
-									}
+									bannerNotification={intl.t(
+										'CPCD_PROMO_CODE_APPLIED',
+									)}
 									isComboSelectScreen={true}
 									onClickCloseBanner={closePromoBanner}
 								/>
@@ -517,7 +519,7 @@ const ComboSelectScreen = () => {
 									}
 									data-qa-marker='total-payable'
 								>
-									{strings.CP_TOTAL_PAYABLE}: {totalPayable}
+									{intl.t('CP_TOTAL_PAYABLE')}: {totalPayable}
 								</TotalPayable>
 							</Conditional>
 							<NextButtonContainer
@@ -529,7 +531,7 @@ const ComboSelectScreen = () => {
 								<Button
 									as={'button'}
 									onClick={handleNextClick}
-									primaryText={strings.NEXT}
+									primaryText={intl.t('NEXT')}
 									state={
 										isLiveInventoryCheckInProgress
 											? 'loading'
@@ -545,7 +547,7 @@ const ComboSelectScreen = () => {
 						<BookingItineraryCard
 							id={id}
 							onBookNowClick={handleNextClick}
-							bookButtonText={strings.NEXT}
+							bookButtonText={intl.t('NEXT')}
 							isOnSelectPage
 							bookingStatus={''}
 							minNumberofPax={0}

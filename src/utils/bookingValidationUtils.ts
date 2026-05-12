@@ -7,6 +7,7 @@ import {
 	checkEmail,
 	checkFullName,
 	formatErrorMessage,
+	formatMaxPaxErrorMessage,
 	getCustomerCount,
 	getFieldId,
 	getTotalPassengersFromBooking,
@@ -17,6 +18,8 @@ import {
 	validateRequiredCvvForSavedCard,
 	validateUniqueFullName,
 } from 'Utils/validationUtils';
+import { intlAdapter } from 'I18n/intlAdapter';
+import type { TIntlAdapter } from 'I18n/types';
 
 import {
 	CARD_DISCOUNT_CODE_BINS_MAPPING,
@@ -25,7 +28,6 @@ import {
 	MAX_LENGTH_FOR_PHONE_NUMBER,
 	PAYMENT_METHOD,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { validatePaxSelections } from './pricingUtils';
 import { getPromoCode } from './promoUtils';
@@ -74,10 +76,12 @@ const checkNameFieldValidity = ({
 	userFields,
 	currentIndex,
 	currentValue,
+	intl,
 }: {
 	userFields: any;
 	currentIndex: number;
 	currentValue: string;
+	intl: any;
 }) => {
 	const hasFullName = checkFullName(currentValue);
 
@@ -88,6 +92,7 @@ const checkNameFieldValidity = ({
 	return !validateUniqueFullName({
 		userFields,
 		currentSelectionIndex: currentIndex,
+		intl,
 	});
 };
 
@@ -163,6 +168,7 @@ const validateUserField = ({
 	currentIndex,
 	userFields,
 	errorsArray,
+	intl,
 }: {
 	field: Record<string, any>;
 	currentIndex: number;
@@ -173,6 +179,7 @@ const validateUserField = ({
 		fieldId: string;
 		userFieldsSize: number | null;
 	}[];
+	intl: any;
 }) => {
 	const {
 		value: fieldValue,
@@ -189,9 +196,10 @@ const validateUserField = ({
 						userFields,
 						currentIndex,
 						currentValue: fieldValue,
+						intl,
 					})
 			: getUserFieldValidationFunc(field);
-	const errorMsg = getUserFieldErrorMessage(field);
+	const errorMsg = getUserFieldErrorMessage(field, intl);
 	const error = (
 		fieldValue && fieldName === FIELD_NAME.PHONE
 			? checkPhoneNumberValidity({
@@ -214,7 +222,11 @@ const validateUserField = ({
 	}
 };
 
-export const validateUserFieldsInBookingData = (booking: any, isCombo: any) => {
+export const validateUserFieldsInBookingData = (
+	booking: any,
+	isCombo: any,
+	intl: any,
+) => {
 	const errorsArray: {
 		isValid: boolean;
 		error: string;
@@ -236,6 +248,7 @@ export const validateUserFieldsInBookingData = (booking: any, isCombo: any) => {
 						currentIndex,
 						userFields: comboUserFields,
 						errorsArray,
+						intl,
 					}),
 				);
 			});
@@ -251,6 +264,7 @@ export const validateUserFieldsInBookingData = (booking: any, isCombo: any) => {
 					currentIndex,
 					userFields,
 					errorsArray,
+					intl,
 				}),
 			);
 		});
@@ -287,41 +301,45 @@ const validateBookingDataOnSelectPage = (booking: any) => {
 	return { isValid, error };
 };
 
-const validateCombosBookingDataOnSelectPage = (booking: any) => {
+const validateCombosBookingDataOnSelectPage = (booking: any, intl: any) => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
 	const { comboSelections, id } = booking;
 	const bookingIdError = () => (id ? '' : UNKNOWN_ERROR);
-	const comboSelectionError = () =>
-		Object.values(comboSelections)
-			.map(tourSelections => {
-				const {
-					// @ts-expect-error TS(2339): Property 'selectedTourDate' does not exist on type... Remove this comment to see the full error message
-					selectedTourDate,
-					// @ts-expect-error TS(2339): Property 'selectedTourTime' does not exist on type... Remove this comment to see the full error message
-					selectedTourTime,
-					// @ts-expect-error TS(2339): Property 'tourSelectionMap' does not exist on type... Remove this comment to see the full error message
-					tourSelectionMap,
-					// @ts-expect-error TS(2339): Property 'tourGroupSize' does not exist on type 'u... Remove this comment to see the full error message
-					tourGroupSize,
-				} = tourSelections;
-				const customerCount = getCustomerCount({
-					selectionMap: tourSelectionMap,
-					groupSize: tourGroupSize,
-				});
-				switch (true) {
-					case !selectedTourDate:
-						return 'Please select a valid date';
-					case !selectedTourTime:
-						return 'Please select a valid time';
-					case customerCount === 0:
-						return formatErrorMessage(
-							strings.PMPCMN_NO_TICKETS_ERROR,
-						);
-					default:
-						return '';
-				}
-			})
-			.find(err => !!err) || '';
+	const comboSelectionError = () => {
+		return (
+			Object.values(comboSelections)
+				.map(tourSelections => {
+					const {
+						// @ts-expect-error TS(2339): Property 'selectedTourDate' does not exist on type... Remove this comment to see the full error message
+						selectedTourDate,
+						// @ts-expect-error TS(2339): Property 'selectedTourTime' does not exist on type... Remove this comment to see the full error message
+						selectedTourTime,
+						// @ts-expect-error TS(2339): Property 'tourSelectionMap' does not exist on type... Remove this comment to see the full error message
+						tourSelectionMap,
+						// @ts-expect-error TS(2339): Property 'tourGroupSize' does not exist on type 'u... Remove this comment to see the full error message
+						tourGroupSize,
+					} = tourSelections;
+					const customerCount = getCustomerCount({
+						selectionMap: tourSelectionMap,
+						groupSize: tourGroupSize,
+					});
+					switch (true) {
+						case !selectedTourDate:
+							return 'Please select a valid date';
+						case !selectedTourTime:
+							return 'Please select a valid time';
+						case customerCount === 0:
+							return formatErrorMessage(
+								intl,
+								intl.t('PMPCMN_NO_TICKETS_ERROR'),
+							);
+						default:
+							return '';
+					}
+				})
+				.find(err => !!err) || ''
+		);
+	};
 	const variantIdError = () =>
 		booking?.selectedVariantId ? '' : 'Please select a valid variant';
 	const error =
@@ -347,13 +365,22 @@ const validateBookingDataOnCheckoutPage = ({
 	savedCardDetails,
 	isCheckoutFlowSDKEnabledForCard = false,
 	isPaymentPage = false,
+	lang: _lang,
+	messages,
+	intl: providedIntl,
 }: any): { isValid: boolean; error: string } => {
+	const intlResolved: TIntlAdapter =
+		providedIntl ?? intlAdapter({ messages });
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
 
-	const numberOfTixError = () =>
-		isCombo || getTotalPassengersFromBooking(booking) > 0
+	const numberOfTixError = () => {
+		return isCombo || getTotalPassengersFromBooking(booking) > 0
 			? ''
-			: formatErrorMessage(strings.PMPCMN_NO_TICKETS_ERROR);
+			: formatErrorMessage(
+					intlResolved,
+					intlResolved.t('PMPCMN_NO_TICKETS_ERROR'),
+			  );
+	};
 
 	const maxNumberOfBookingError = () => {
 		const { selectionMap } = booking;
@@ -367,11 +394,8 @@ const validateBookingDataOnCheckoutPage = ({
 			}) ?? {};
 		const { maxPax } = invalidPaxDetails ?? {};
 
-		return !isCombo && !isValid && !insufficientPaxCount
-			? strings.formatString(
-					formatErrorMessage(strings.CPUD_ERROR_MAX_PAX),
-					maxPax,
-			  )
+		return !isCombo && !isValid && !insufficientPaxCount && maxPax != null
+			? formatMaxPaxErrorMessage(maxPax, intlResolved)
 			: '';
 	};
 
@@ -379,6 +403,7 @@ const validateBookingDataOnCheckoutPage = ({
 		const userFieldsValidity = validateUserFieldsInBookingData(
 			booking,
 			isCombo,
+			intlResolved,
 		);
 
 		return userFieldsValidity.isValid ? '' : userFieldsValidity.error;
@@ -409,7 +434,7 @@ const validateBookingDataOnCheckoutPage = ({
 		) {
 			return paymentCard?.isValid
 				? ''
-				: strings.ENTER_VALID_CARD_DETAILS_TO_CONTINUE;
+				: intlResolved.t('ENTER_VALID_CARD_DETAILS_TO_CONTINUE');
 		}
 
 		if (isUsingSavedCard) {
@@ -418,6 +443,7 @@ const validateBookingDataOnCheckoutPage = ({
 				const cvvValidity = validateRequiredCvvForSavedCard(
 					savedCardDetails.tokenizedCvv,
 					savedCardDetails.cardScheme,
+					intlResolved,
 				);
 				return cvvValidity.isValid ? '' : cvvValidity.error;
 			}
@@ -430,6 +456,7 @@ const validateBookingDataOnCheckoutPage = ({
 			isCheckoutFlowSDKEnabledForCard:
 				isCheckoutFlowSDKEnabledForCard &&
 				paymentMethod === PAYMENT_METHOD.CARD,
+			intl: intlResolved,
 		});
 		return cardValidity.isValid ? '' : cardValidity.error;
 	};
@@ -447,7 +474,7 @@ const validateBookingDataOnCheckoutPage = ({
 				({ id }: any) =>
 					!customPaymentFieldValues?.[paymentMethod]?.[id],
 			)
-			? strings.PLEASE_SELECT
+			? intlResolved.t('PLEASE_SELECT')
 			: '';
 	};
 
@@ -474,7 +501,9 @@ const validateBookingDataOnCheckoutPage = ({
 			paymentMethod === PAYMENT_METHOD.CARD || isUsingSavedCard;
 
 		if (paymentMethod && !isValidPaymentMethodForDiscount) {
-			return strings.COUPON_CODE_DISCOUNT_ERROR.INVALID_PAYMENT_METHOD;
+			return intlResolved.getMessage<string>(
+				'COUPON_CODE_DISCOUNT_ERROR.INVALID_PAYMENT_METHOD',
+			);
 		}
 
 		// Get card BIN based on payment type
@@ -489,7 +518,9 @@ const validateBookingDataOnCheckoutPage = ({
 			];
 
 		if (cardBin && !isCardBinAllowed(cardBin, allowedBins)) {
-			return strings.COUPON_CODE_DISCOUNT_ERROR.INVALID_CARD;
+			return intlResolved.getMessage<string>(
+				'COUPON_CODE_DISCOUNT_ERROR.INVALID_CARD',
+			);
 		}
 
 		return '';
@@ -532,10 +563,15 @@ export const validateBookingData = ({
 	savedCardDetails,
 	isCheckoutFlowSDKEnabledForCard = false,
 	isPaymentPage = false,
-}: any): { isValid: boolean; error: any } => {
+	lang,
+	messages,
+	intl: providedIntl,
+}: any & { intl?: TIntlAdapter }): { isValid: boolean; error: any } => {
+	const intlResolved: TIntlAdapter =
+		providedIntl ?? intlAdapter({ messages });
 	const selectPageError = () => {
 		const selectPageValidity = isCombo
-			? validateCombosBookingDataOnSelectPage(booking)
+			? validateCombosBookingDataOnSelectPage(booking, intlResolved)
 			: validateBookingDataOnSelectPage(booking);
 		return selectPageValidity.isValid ? '' : selectPageValidity.error;
 	};
@@ -554,6 +590,9 @@ export const validateBookingData = ({
 			savedCardDetails,
 			isCheckoutFlowSDKEnabledForCard,
 			isPaymentPage,
+			lang,
+			messages,
+			intl: intlResolved,
 		});
 		return checkoutPageValidity.isValid ? '' : checkoutPageValidity.error;
 	};

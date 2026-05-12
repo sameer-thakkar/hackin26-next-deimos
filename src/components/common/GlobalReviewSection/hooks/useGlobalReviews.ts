@@ -10,10 +10,12 @@ import { toEspeonReview } from '@headout/espeon/utils/reviews';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getReviewCardStrings } from 'Utils/reviewUtils';
 import { getCurrentLanguageCode, isBot } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { DEFAULT_LANG, GLOBAL_REVIEWS_FETCH_COUNT } from 'Constants/constants';
 
 export const useGlobalReviews = () => {
+	const intl = useIntlAdapter();
 	const langCode = useSelector(getCurrentLanguageCode);
 	const lang = getSupportedLanguage(langCode);
 	const isBotRequest = useSelector(isBot);
@@ -61,9 +63,9 @@ export const useGlobalReviews = () => {
 	const isLoadingReviews = fetchLoading && shouldFetch;
 
 	const reviewStrings = useMemo(
-		() => getReviewCardStrings(),
+		() => getReviewCardStrings(intl),
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-		[lang],
+		[lang, intl],
 	);
 
 	return {

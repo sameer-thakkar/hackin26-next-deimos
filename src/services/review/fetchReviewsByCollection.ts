@@ -20,9 +20,7 @@ export const fetchReviewsByCollection = async ({
 }: TParams): Promise<{
 	result: { reviews: { items: TReview[]; total: number } };
 }> => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v2/collections/${collectionId}/reviews`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v2/collections/${collectionId}/reviews`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		limit,

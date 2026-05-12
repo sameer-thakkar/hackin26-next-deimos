@@ -17,12 +17,13 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { identifyCardProvider, isValidCardNo } from 'Utils/paymentUtils';
 import { formatErrorMessage } from 'Utils/validationUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	CARD_NUMBER_PLACEHOLDER,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import amex from 'Static/svg/desktop/amex.svg';
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
@@ -117,7 +118,10 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 
 		(this as any).cardHolderError =
 			cardHolderName?.length < 1
-				? formatErrorMessage(strings.CARD_HOLDER_NAME_ERROR)
+				? formatErrorMessage(
+						this.getIntl(),
+						this.getIntl().getTemplate('CARD_HOLDER_NAME_ERROR'),
+				  )
 				: null;
 
 		if (!(this as any).cardHolderError) {
@@ -144,7 +148,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		}
 
 		(this as any).cardError = !isValidCardNo(cardNumber)
-			? strings.CPUD_ENTER_VALID_CARD
+			? this.getIntl().t('CPUD_ENTER_VALID_CARD')
 			: null;
 
 		if (!(this as any).cardError) {
@@ -170,7 +174,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		}
 
 		(this as any).cardCVVError =
-			cvv?.length < 3 ? strings.CPUD_MIN_CVV_ERROR : null;
+			cvv?.length < 3 ? this.getIntl().t('CPUD_MIN_CVV_ERROR') : null;
 
 		if (!(this as any).cardCVVError) {
 			trackPaymentFieldAdded({
@@ -209,7 +213,9 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			Number(year) < customCurrentYear ||
 			(Number(month) < customMonth && Number(year) === customCurrentYear)
 		) {
-			(this as any).cardExpiryError = strings.CPUD_EXPIRED_CARD_ERROR;
+			(this as any).cardExpiryError = this.getIntl().t(
+				'CPUD_EXPIRED_CARD_ERROR',
+			);
 		} else {
 			(this as any).cardExpiryError = null;
 		}
@@ -229,6 +235,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 	};
 
 	render() {
+		const intl = this.getIntl();
 		const {
 			paymentCard,
 			supportedPaymentMethods = [],
@@ -251,7 +258,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 					<FormContainerItem $error={(this as any).cardError}>
 						<FormElement
 							size='full'
-							title={strings.PMP_CARD_NUMBER.title}
+							title={intl.t('PMP_CARD_NUMBER.title')}
 							error={(this as any).cardError}
 							noSubtitle
 						>
@@ -298,18 +305,18 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 								<FieldWrapper>
 									<FormElement
 										size='full'
-										title={strings.PMP_CARD_EXPIRY.title}
+										title={intl.t('PMP_CARD_EXPIRY.title')}
 										error={(this as any).cardExpiryError}
 										noSubtitle
 									>
 										<Input
-											placeholder={
-												strings.PMP_CARD_EXPIRY.hint
-											}
+											placeholder={intl.t(
+												'PMP_CARD_EXPIRY.hint',
+											)}
 											size='full'
-											label={
-												strings.PMP_CARD_EXPIRY.title
-											}
+											label={intl.t(
+												'PMP_CARD_EXPIRY.title',
+											)}
 											maxLength={5}
 											id='credit-card-expiry'
 											className='card-expiry-field'
@@ -330,7 +337,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 								<FieldWrapper>
 									<FormElement
 										size='full'
-										title={strings.PMP_CARD_CVV.title}
+										title={intl.t('PMP_CARD_CVV.title')}
 										error={(this as any).cardCVVError}
 										noSubtitle
 									>
@@ -339,7 +346,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 											size='full'
 											id='credit-card-cvv'
 											className='card-cvv-field'
-											label={strings.PMP_CARD_CVV.title}
+											label={intl.t('PMP_CARD_CVV.title')}
 											handleChange={this.onCVVChange}
 											value={cvv}
 											handleBlur={this.validateCardCVV}
@@ -360,7 +367,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 						<CardDetailsCustomWidth>
 							<FormElement
 								size='full'
-								title={strings.PMP_HOLDER_NAME.title}
+								title={intl.t('PMP_HOLDER_NAME.title')}
 								error={(this as any).cardHolderError}
 								noSubtitle
 							>
@@ -407,7 +414,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 							color={colors.GREY['44']}
 						>
-							{strings.PMPCMN_CARD_SECURE_TEXT}
+							{intl.t('PMPCMN_CARD_SECURE_TEXT')}
 						</Text>
 					</CardTypeItem>
 				</FormContainer>
@@ -437,8 +444,11 @@ const connectPaymentCardComponent = connect(
 
 const createTermsOfUsePage = (comp: any) => connectPaymentCardComponent(comp);
 
-const PaymentCardComponent = withRouter(
+const PaymentCardComponentConnected = withRouter(
 	createTermsOfUsePage(PaymentCardComponentElements),
 );
 
-export default PaymentCardComponent;
+export default function PaymentCardComponent(props: any) {
+	const intl = useIntlAdapter() as TIntlAdapter<string, string>;
+	return <PaymentCardComponentConnected {...props} intl={intl} />;
+}

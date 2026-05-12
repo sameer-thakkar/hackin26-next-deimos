@@ -1,7 +1,6 @@
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { isCouponTypeBOGO } from 'Utils/promoUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { useBookingState } from './useBookingState';
 import { useBreakupContext } from './useBreakupContext';
@@ -13,6 +12,7 @@ export const useDiscountContext = ({
 	id: string;
 	showTourIdBasedBreakup?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const { host, booking } = useBookingState({ id });
 	const {
 		promoCodeDiscount,
@@ -32,12 +32,12 @@ export const useDiscountContext = ({
 	);
 
 	const discountLabel = isNonHeadoutWhitelabel({ host })
-		? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
-		: strings.CMN_HEADOUT_DISCOUNT;
+		? intl.t('CP_BREAKUP_SECTION_TYPES.DISCOUNT')
+		: intl.t('CMN_HEADOUT_DISCOUNT');
 
 	const promoCodeLabel = isCouponTypeBOGO(booking)
-		? strings.B1G1
-		: strings.DISCOUNT.PROMO;
+		? intl.t('B1G1')
+		: intl.t('DISCOUNT.PROMO');
 
 	return {
 		hasFeeDiscountSection,

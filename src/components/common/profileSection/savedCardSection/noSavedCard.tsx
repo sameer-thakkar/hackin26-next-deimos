@@ -5,8 +5,9 @@ import { css } from '@headout/pixie/css';
 
 import { EmptyStateIllustration } from 'Components/mobile/emptyStateIllustration';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import { EMPTY_STATE_IMAGS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 interface NoSavedCardProps {
 	isMobile?: boolean;
@@ -72,6 +73,7 @@ const textStyles = {
 };
 
 export const NoSavedCard = ({ isMobile }: NoSavedCardProps) => {
+	const intl = useIntlAdapter();
 	return (
 		<div className={styles.container} data-qa-marker='no-saved-cards'>
 			{isMobile ? (
@@ -89,10 +91,10 @@ export const NoSavedCard = ({ isMobile }: NoSavedCardProps) => {
 			)}
 			<div className={textStyles.contentWrapper}>
 				<Text className={textStyles.title}>
-					{strings.SAVED_CARDS.NO_SAVED_CARD.TITLE}
+					{intl.t('SAVED_CARDS.NO_SAVED_CARD.TITLE')}
 				</Text>
 				<Text className={textStyles.description}>
-					{strings.SAVED_CARDS.NO_SAVED_CARD.SUBTITLE}
+					{intl.t('SAVED_CARDS.NO_SAVED_CARD.SUBTITLE')}
 				</Text>
 			</div>
 		</div>

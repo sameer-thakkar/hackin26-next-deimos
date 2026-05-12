@@ -9,14 +9,18 @@ import {
 } from '@headout/espeon/components/PoiComponents/AboutPoiSection';
 
 import { AboutPoiSectionSkeletonWrapper } from 'Containers/common/collectionsPage/components/aboutPoiSection/components/AboutPoiSectionSkeletonWrapper';
+import {
+	getAboutPoiSectionHeading,
+	getAboutPoiSectionStrings,
+} from 'Containers/common/collectionsPage/components/aboutPoiSection/intlAdapter';
 import { pageSectionOverrideStyles } from 'Containers/common/collectionsPage/components/aboutPoiSection/styles';
 import { usePoisByCollectionId } from 'Containers/common/collectionsPage/hooks/usePoisByCollectionId';
 
 import { trackSectionViews } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import type { TAboutPoiSectionProps } from './types';
 import { extractAboutPoiData } from './utils';
@@ -26,6 +30,7 @@ export const AboutPoiSection = ({
 	fetchRef,
 }: TAboutPoiSectionProps) => {
 	const isMobile = !PlatformUtils.isDesktop();
+	const intl = useIntlAdapter();
 	const { pois, loading } = usePoisByCollectionId({
 		collectionId,
 		content: true,
@@ -48,10 +53,8 @@ export const AboutPoiSection = ({
 	// Generate heading from POI name
 	const heading = useMemo(() => {
 		const poiName = pois[0]?.name;
-		return poiName
-			? strings.formatString(strings.ABOUT_POI_NAME, poiName)
-			: undefined;
-	}, [pois]);
+		return getAboutPoiSectionHeading(intl, poiName);
+	}, [intl, pois]);
 
 	const sectionOverrideStyles = pageSectionOverrideStyles.raw();
 
@@ -63,22 +66,8 @@ export const AboutPoiSection = ({
 	}, []);
 
 	const aboutPoiSectionStrings: TAboutPoiSectionStrings = useMemo(
-		() => ({
-			greatForTitle: strings.GREAT_FOR,
-			quickInfo: {
-				address: strings.ADDRESS,
-				alsoKnownAs: strings.ALSO_KNOWN_AS,
-				yearOpened: strings.YEAR_OPENED,
-				foundedBy: strings.FOUNDED_BY,
-				visitorsPerYear: strings.VISITORS_PER_YEAR,
-				standardWaitTime: strings.EXPECTED_WAIT_TIME_STANDARD,
-				unescoStatus: strings.UNESCO_STATUS,
-				architectureStyle: strings.ARCHITECTURE_STYLE,
-			},
-			peakOffPeakWaitTime: strings.PEAK_OFF_PEAK_WAIT_TIME,
-			formatString: strings.formatString,
-		}),
-		[], // Dependencies are not needed for static strings
+		() => getAboutPoiSectionStrings(intl),
+		[intl],
 	);
 
 	if (loading) {

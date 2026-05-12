@@ -18,6 +18,7 @@ import { getAppleLoginErrorMessage } from 'Utils/errorUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { error } from 'Utils/logUtils';
 import { getUser, showAppleLoginButton } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { signInUser } from 'Thunks/user';
 
@@ -29,7 +30,6 @@ import {
 	LOGIN_EVENT,
 	LOGIN_OPTION,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const AppleLoginButtonElements = ({
 	params,
@@ -38,6 +38,7 @@ const AppleLoginButtonElements = ({
 	handleSignIn,
 	onSuccess,
 }: any) => {
+	const intl = useIntlAdapter();
 	const { lang = 'en' } = params;
 	const [isProcessing, setIsProcessing] = useState(false);
 
@@ -52,7 +53,7 @@ const AppleLoginButtonElements = ({
 			scriptSrc: `https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/${locale}/appleid.auth.js`,
 			isServer: typeof window === 'undefined',
 			callback: () => {
-				(window as any)?.AppleID.auth.init({
+				(window as any)?.AppleID?.auth?.init({
 					clientId: APPLE_SIGN_IN.CLIENT_ID,
 					scope: 'name email',
 					redirectURI: window?.location.origin,
@@ -71,7 +72,7 @@ const AppleLoginButtonElements = ({
 			source: LOGIN_OPTION.APPLE,
 		});
 		notify.show({
-			text: strings.SUCCESSFULLY_SIGNED_IN,
+			text: intl.t('SUCCESSFULLY_SIGNED_IN'),
 			type: 'success',
 		});
 	};
@@ -86,7 +87,7 @@ const AppleLoginButtonElements = ({
 		});
 
 		notify.show({
-			text: strings.SIGN_IN_FAILED,
+			text: intl.t('SIGN_IN_FAILED'),
 			type: 'error',
 		});
 
@@ -121,8 +122,8 @@ const AppleLoginButtonElements = ({
 
 	const handleClick = () => {
 		setIsProcessing(true);
-		(window as any)?.AppleID.auth
-			.signIn()
+		(window as any)?.AppleID?.auth
+			?.signIn()
 			.then((res: any) => {
 				const request = getPostRequest({
 					authorizationCode: res.authorization.code,
@@ -154,10 +155,10 @@ const AppleLoginButtonElements = ({
 			<Button
 				as={'button'}
 				btnType='white'
-				primaryText={strings.CNF_CONTINUE.TITLE.APPLE}
+				primaryText={intl.t('CNF_CONTINUE.TITLE.APPLE')}
 				onClick={handleClick}
 				role='button'
-				aria-label={strings.CNF_CONTINUE.TITLE.APPLE}
+				aria-label={intl.t('CNF_CONTINUE.TITLE.APPLE')}
 				state={isProcessing ? 'loading' : 'default'}
 				icon={
 					<AppleLogoSvg

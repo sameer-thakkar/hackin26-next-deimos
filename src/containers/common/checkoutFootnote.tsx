@@ -14,10 +14,10 @@ import Conditional from 'Components/common/conditional';
 import { trackEvent } from 'Utils/analytics';
 import { isWhatsAppUser } from 'Utils/gen';
 import { getDomainConfig, getUserGeoLocation } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const ContainerItem = styled.div`
 	display: flex;
@@ -51,6 +51,7 @@ const CheckoutFootnote = ({
 	onCheckboxToggle,
 	productTags,
 }: CheckoutFootnoteProps) => {
+	const intl = useIntlAdapter();
 	const domainConfig = useSelector(getDomainConfig);
 	const userCountryCode = useSelector(getUserGeoLocation)?.userCountryCode;
 	const showUserSubscriptionCheckbox =
@@ -83,10 +84,12 @@ const CheckoutFootnote = ({
 					customLabel={
 						<p className={checkboxTextContentStyles}>
 							{isWhatsAppUser(userCountryCode)
-								? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
-										.WHATSAPP
-								: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
-										.DEFAULT}
+								? intl.t(
+										'CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.WHATSAPP',
+								  )
+								: intl.t(
+										'CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.DEFAULT',
+								  )}
 						</p>
 					}
 					onCheckedChange={onCheckboxToggleHander}

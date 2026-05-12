@@ -11,7 +11,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import CashbackCoin from 'Assets/svg/cashbackCoin';
 import { InfoIcon } from 'Assets/svg/selectScreen';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -67,6 +67,7 @@ type CashbackSliverProps = {
 };
 
 const CashbackSliver = ({ cashback, onSliverClicked }: CashbackSliverProps) => {
+	const intl = useIntlAdapter();
 	const [showModal, setShowModal] = useState(false);
 	const closeCashbackModal = () => setShowModal(false);
 
@@ -85,14 +86,11 @@ const CashbackSliver = ({ cashback, onSliverClicked }: CashbackSliverProps) => {
 
 				<div className='cashback-cta'>
 					<LH2 className='cashback-value'>
-						{strings.formatString(
-							strings.GET_CASHBACK_HEADER,
-							cashback,
-						)}
+						{intl.formatMessage('GET_CASHBACK_HEADER', cashback)}
 					</LH2>
 
 					<LSpan className='cashback-text'>
-						{strings.GET_CASHBACK_INFO}
+						{intl.t('GET_CASHBACK_INFO')}
 					</LSpan>
 				</div>
 

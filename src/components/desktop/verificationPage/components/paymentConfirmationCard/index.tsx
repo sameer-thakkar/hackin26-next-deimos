@@ -11,9 +11,9 @@ import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/u
 import { formatPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrenciesMap } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { COOKIE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import SuccessIcon from 'Static/svg/desktop/verificationBranding/success.svg';
 
@@ -30,6 +30,7 @@ export const PaymentConfirmationCard = ({
 }: {
 	animationClassName: string;
 }) => {
+	const intl = useIntlAdapter();
 	const isMobile = !PlatformUtils.isDesktop();
 	const { booking } = useBookingState();
 	const currencyMap = useSelector(state => getCurrenciesMap(state));
@@ -89,7 +90,7 @@ export const PaymentConfirmationCard = ({
 				className={paymentSuccessfulTextCurrencyContainerStyles}
 			>
 				<Text as='p' className={paymentSuccessfulTextStyles}>
-					{strings.CONFIRMATION_PAGE_ANIMATION.PAYMENT_SUCCESSFUL}
+					{intl.t('CONFIRMATION_PAGE_ANIMATION.PAYMENT_SUCCESSFUL')}
 				</Text>
 				{pricePayableAsString && (
 					<Text as='p' className={currencyTextStyles}>

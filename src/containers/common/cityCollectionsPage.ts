@@ -1,47 +1,39 @@
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
+
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 import { getPlacesToVisitSlug } from 'Utils/placesToVisit';
-import {
-	getCollectionCardIdsByCityCode,
-	getCurrentLanguageCode,
-} from 'Utils/stateUtils';
 import {
 	getBaseUrl,
 	getSEOLanguageLabel,
 	getWebPathString,
 } from 'Utils/urlUtils';
+import { getZState } from 'Utils/zustandUtils';
 
 import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const { cityCode } = ownProps;
-	const city = state?.city?.citiesMap?.[cityCode];
-	const cityDisplayName = city?.displayName;
-	const languageCode = getCurrentLanguageCode(state);
-	return {
-		collectionIds: getCollectionCardIdsByCityCode(state, cityCode),
-		cityCode,
-		cityDisplayName,
-		city,
-		languageCode,
-	};
+const getCityDisplayName = ({ zStore }: any) => {
+	const zustandState = getZState(zStore);
+	if (!zustandState) {
+		return undefined;
+	}
+	const currentCityCode = getZCurrentCityCode(zustandState);
+	return getZCitiesMap(zustandState)?.[currentCityCode || '']?.displayName;
 };
 
-const getCityDisplayName = ({ store }: any) => {
-	const currentCityCode = store.getState()?.city?.currentCityCode;
-	return store.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
-};
-
-const getTitle = ({ store, lang }: any) =>
+const getTitle = ({ zStore, lang }: any) =>
 	getLocalizedMetaTags(
 		lang,
 		'PLACES_TO_VISIT.TITLE',
-	)(getCityDisplayName({ store }));
+	)(getCityDisplayName({ zStore }));
 
-const getMetaDescription = ({ store, lang }: any) =>
+const getMetaDescription = ({ zStore, lang }: any) =>
 	getLocalizedMetaTags(
 		lang,
 		'PLACES_TO_VISIT.DESCRIPTION',
-	)(getCityDisplayName({ store }));
+	)(getCityDisplayName({ zStore }));
 
 const getMetaTags = ({ params }: any) => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
@@ -71,4 +63,4 @@ const serverFunctions = {
 	getMetaDescription,
 };
 
-export { mapStateToProps, serverFunctions };
+export { serverFunctions };

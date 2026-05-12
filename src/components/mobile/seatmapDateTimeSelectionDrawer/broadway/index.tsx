@@ -38,7 +38,7 @@ type IBroadwayDateTimeSelectionDrawerProps = {
 	id: string;
 	isOpen?: boolean;
 	handleToggle?: () => void;
-	routeToBookingFlow?: () => void;
+	routeToBookingFlow?: boolean;
 	openCalendarFirst?: boolean;
 	highlightSelectedTimeSlot?: boolean;
 	autoSelectTimeSlots?: boolean;
@@ -253,7 +253,6 @@ const BroadwayDateTimeSelectionDrawer = ({
 							<div>
 								<DatesContainer>
 									<HorizontalDateList
-										// @ts-expect-error
 										id={id}
 										selectedDate={tempSelectedDate ?? null}
 										pricing={pricing}

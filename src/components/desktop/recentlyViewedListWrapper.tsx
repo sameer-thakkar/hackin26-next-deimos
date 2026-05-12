@@ -3,6 +3,9 @@ import { connect } from 'react-redux';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import type { TWithZustandStoreProps } from 'Zustand/hocs/withZustandStore';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 
 import {
 	Swiper,
@@ -19,11 +22,7 @@ import NavigationButtons from 'Components/desktop/navigationButtons';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
-import {
-	getCurrentCityCode,
-	getProductCard,
-	getRecentlyViewedProductIds,
-} from 'Utils/stateUtils';
+import { getProductCard, getRecentlyViewedProductIds } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
 import { fetchRecentProductIdList } from 'Thunks/productList';
@@ -50,7 +49,7 @@ type Props = {
 	productIds: any[];
 	fullWidthCards?: boolean;
 	fetchProductIdListFromLocal: (cityCode?: string, lang?: string) => void;
-};
+} & TWithZustandStoreProps<string | null>;
 const RecentlyViewedListWrapper = ({
 	elementsToShow = 4,
 	elementsToSlide = 2,
@@ -153,12 +152,12 @@ const RecentlyViewedListWrapper = ({
 	);
 };
 
-const mapStateToProps = (state: any) => {
-	const cityCode = getCurrentCityCode(state);
+const mapStateToProps = (state: any, ownProps: any) => {
+	const cityCode = ownProps?.zState ?? GLOBAL_CITY_CODE;
 
 	let productIds = getRecentlyViewedProductIds(
 		state,
-		cityCode || GLOBAL_CITY_CODE,
+		cityCode ?? GLOBAL_CITY_CODE,
 	);
 	productIds =
 		productIds
@@ -167,7 +166,7 @@ const mapStateToProps = (state: any) => {
 
 	return {
 		productIds,
-		currentCityCode: cityCode || GLOBAL_CITY_CODE,
+		currentCityCode: cityCode ?? GLOBAL_CITY_CODE,
 	};
 };
 
@@ -182,7 +181,9 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-export default connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(RecentlyViewedListWrapper);
+export default withZustandStore(
+	connect(mapStateToProps, mapDispatchToProps)(RecentlyViewedListWrapper),
+	{
+		selector: getCurrentCityCode,
+	},
+);

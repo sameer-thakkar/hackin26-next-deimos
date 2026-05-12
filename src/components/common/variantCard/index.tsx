@@ -45,6 +45,7 @@ import {
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { isFreeGuidedTour } from 'Utils/tourUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 
@@ -55,7 +56,6 @@ import {
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -207,30 +207,33 @@ const NextAvailableBooster = ({
 	handleNonAvailableTour,
 	closestAvailable,
 	isInTitle,
-}: INextAvailableBoosterProps) => (
-	<ClosestAvailableCTA>
-		<Link
-			heavy={isInTitle}
-			as='button'
-			leadingIcon={
-				<InfoCircle
-					height={PlatformUtils.isDesktop() ? '1rem' : '0.75rem'}
-					width={PlatformUtils.isDesktop() ? '1rem' : '0.75rem'}
-				/>
-			}
-			linkType='oceanblue'
-			size='small'
-			text={`${
-				closestAvailable?.isFutureDate
-					? strings.NEXT_AVAILABLE
-					: strings.PREV_AVAILABLE
-			} ${dayjs(closestAvailable?.closestAvailableStrDate).format(
-				'MMMM DD',
-			)}`}
-			onClick={handleNonAvailableTour}
-		/>
-	</ClosestAvailableCTA>
-);
+}: INextAvailableBoosterProps) => {
+	const intl = useIntlAdapter();
+	return (
+		<ClosestAvailableCTA>
+			<Link
+				heavy={isInTitle}
+				as='button'
+				leadingIcon={
+					<InfoCircle
+						height={PlatformUtils.isDesktop() ? '1rem' : '0.75rem'}
+						width={PlatformUtils.isDesktop() ? '1rem' : '0.75rem'}
+					/>
+				}
+				linkType='oceanblue'
+				size='small'
+				text={`${
+					closestAvailable?.isFutureDate
+						? intl.t('NEXT_AVAILABLE')
+						: intl.t('PREV_AVAILABLE')
+				} ${dayjs(closestAvailable?.closestAvailableStrDate).format(
+					'MMMM DD',
+				)}`}
+				onClick={handleNonAvailableTour}
+			/>
+		</ClosestAvailableCTA>
+	);
+};
 
 const VariantCard = ({
 	id,
@@ -262,6 +265,7 @@ const VariantCard = ({
 	toggleLoading,
 	isNewSelectPage,
 }: any) => {
+	const intl = useIntlAdapter();
 	const { variantInfo, variantName: name, productId } = tour || {};
 	const finalVariantInfo = cleanupVariantInfo(variantInfo);
 	const contentRef = useRef<HTMLDivElement | null>(null);
@@ -356,9 +360,9 @@ const VariantCard = ({
 
 	const CTA_TEXT = isAvailable
 		? isSelected
-			? strings.SELECTED
-			: strings.CMN_SELECT?.toLowerCase()
-		: strings.NOT_AVAILABLE;
+			? intl.t('SELECTED')
+			: intl.t('CMN_SELECT').toLowerCase()
+		: intl.t('NOT_AVAILABLE');
 
 	useEffect(() => {
 		if (!isVisibilityTracked && isOnScreen) {
@@ -497,7 +501,7 @@ const VariantCard = ({
 		if (selectedDate !== closestAvailableStrDate) {
 			notify.show({
 				text:
-					strings.VP_DATE_CHANGED +
+					intl.t('VP_DATE_CHANGED') +
 					' ' +
 					getHumanReadableDate(
 						closestAvailableStrDate,
@@ -570,7 +574,11 @@ const VariantCard = ({
 					(item: any) => item.type === TOUR_PROPERTY_TYPE.TIER,
 				)?.value,
 				variantName,
-				strings,
+				strings: {
+					SHARED_AIRPORT_TRANSFER: intl.getMessage(
+						'SHARED_AIRPORT_TRANSFER',
+					),
+				},
 				tierProperty:
 					tour?.additionalProperties?.find(
 						(item: any) => item.type === TOUR_PROPERTY_TYPE.TIER,
@@ -683,7 +691,7 @@ const VariantCard = ({
 										className='block'
 										typeSetLabel={TYPE_LABELS.HEADING_XS}
 									>
-										{strings.CMN_SOLD_OUT?.toLowerCase()}
+										{intl.t('CMN_SOLD_OUT').toLowerCase()}
 									</TextBlock>
 								</SoldoutText>
 							}

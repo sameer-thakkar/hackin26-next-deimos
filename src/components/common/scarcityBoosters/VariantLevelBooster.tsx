@@ -8,7 +8,7 @@ import {
 	TicketsLeftIcon,
 } from 'Assets/svg/scarcityBoosters';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import Conditional from '../conditional';
 
@@ -56,6 +56,7 @@ export const VariantLevelBooster = ({
 	ticketCount,
 	showIcon,
 }: BoosterType & { showIcon?: boolean }) => {
+	const intl = useIntlAdapter();
 	return (
 		<div className={`${wrapperStyles} variant-level-booster`}>
 			{boosterType === 'likelyToSellOut' ? (
@@ -63,32 +64,31 @@ export const VariantLevelBooster = ({
 					<Conditional if={showIcon}>
 						<LikelyToSellOutIcon className={boosterIcon} />
 					</Conditional>
-					{
-						strings.SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT
-							.SELLING_OUT_FAST
-					}
+					{intl.t(
+						'SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT.SELLING_OUT_FAST',
+					)}
 				</>
 			) : boosterType === 'xTicketsLeft' ? (
 				<>
 					<Conditional if={showIcon}>
 						<TicketsLeftIcon className={boosterIcon} />
 					</Conditional>
-					{strings.formatString(
-						ticketCount && ticketCount > 1
-							? strings.SCARCITY_BOOSTERS.TICKETS_LEFT
-									.X_TICKETS_LEFT
-							: strings.SCARCITY_BOOSTERS.TICKETS_LEFT
-									.X_TICKETS_LEFT_SINGULAR,
-						// @ts-ignore-next-line. To be fixed by the code owner
-						ticketCount,
-					)}
+					{ticketCount && ticketCount > 1
+						? intl.formatMessage(
+								'SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT',
+								ticketCount,
+						  )
+						: intl.formatMessage(
+								'SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT_SINGULAR',
+								ticketCount ?? 0,
+						  )}
 				</>
 			) : boosterType === 'HOExclusive' ? (
 				<>
 					<HOExclusiveIcon className={exclusiveBoosterIcon} />
 					<BoosterStar />
 					<TextBlock className={exclusiveBoosterText}>
-						{strings.SCARCITY_BOOSTERS.FREE_GUIDED_TOUR.EXCLUSIVE}
+						{intl.t('SCARCITY_BOOSTERS.FREE_GUIDED_TOUR.EXCLUSIVE')}
 					</TextBlock>
 				</>
 			) : null}

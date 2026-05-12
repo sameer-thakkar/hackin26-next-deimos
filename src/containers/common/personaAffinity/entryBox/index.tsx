@@ -1,6 +1,11 @@
 import { useRef } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import {
+	getCurrentCity,
+	getCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import {
 	Swiper,
@@ -29,18 +34,16 @@ import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import {
-	getCurrentCity,
-	getCurrentCityCode,
 	getCurrentLanguageCode,
 	getDeviceType,
 	getPersonas,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getApiString } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEVICE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const NavigationButtons = dynamic(
 	() => import('Components/desktop/navigationButtons'),
@@ -85,26 +88,26 @@ const GalleryItem = ({
 const PersonaAffinityEntryBox = ({
 	onScrollIntoView,
 }: TPersonaEntryBoxProps) => {
+	const intl = useIntlAdapter();
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const swiperRef = useRef<TSwiperRefActions>(null);
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
 
 	const {
 		isDesktop,
 		lang,
-		personas: { isFetching = true, personaAffinities = [] },
-		cityName,
+		personas: { isFetching = true, personaAffinities = [] } = {},
 	} = useSelector(state => {
 		const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
-		const currentCity = getCurrentCityCode(state);
-		const cityName = getCurrentCity(state)?.displayName;
-		const personas = getPersonas(state, currentCity);
+		const personas = getPersonas(state, currentCityCode);
 		const lang = (getCurrentLanguageCode(state) as string).toUpperCase();
-		return { isDesktop, personas, lang, cityName };
+		return { isDesktop, personas, lang };
 	}, shallowEqual);
+	const cityName = useZStore(state => getCurrentCity(state)?.displayName);
 
-	const sectionHeading = strings.formatString(
-		strings.PERSONA_AFFINITY.SECTION_HEADING,
-		cityName,
+	const sectionHeading = intl.formatMessage(
+		'PERSONA_AFFINITY.SECTION_HEADING',
+		cityName || '',
 	);
 
 	const handlePrev = () => {

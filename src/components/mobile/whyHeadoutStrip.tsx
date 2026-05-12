@@ -1,5 +1,6 @@
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import type { NextRouter } from 'next/router';
 import { withRouter } from 'next/router';
 
 import { Box, Text } from '@headout/eevee';
@@ -17,9 +18,9 @@ import {
 	getGuestCount,
 } from 'Utils/stateUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { FALLBACK_GUEST_COUNT } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const TrustpilotWidget = dynamic(
 	() =>
@@ -100,13 +101,14 @@ type WhyHeadoutStripOwnProps = {
 
 type WhyHeadoutStripProps = WhyHeadoutStripOwnProps & {
 	showWhyHeadoutBlock?: boolean;
+	router: NextRouter;
 };
 const WhyHeadoutStrip = ({
-	// @ts-expect-error TS(2339): Property 'router' does not exist on type 'WhyHeado... Remove this comment to see the full error message
 	router: location,
 	showWhyHeadoutBlock,
 	variant,
 }: WhyHeadoutStripProps) => {
+	const intl = useIntlAdapter();
 	const lang = useSelector(state => {
 		return getCurrentLanguageCode(state);
 	});
@@ -131,6 +133,15 @@ const WhyHeadoutStrip = ({
 	if (shouldHideStrip()) {
 		return null;
 	}
+
+	const itemsMobile =
+		intl.getMessage<Array<{ title: string; description: string }>>(
+			'GWHS_ITEMS_MOBILE',
+		);
+	const itemsDesktop =
+		intl.getMessage<Array<{ title: string; description: string }>>(
+			'GWHS_ITEMS_DESKTOP',
+		);
 
 	const totalServed =
 		guestCount === FALLBACK_GUEST_COUNT
@@ -181,7 +192,7 @@ const WhyHeadoutStrip = ({
 	return (
 		<Box className={styles.root}>
 			<Text as='h2' className={styles.title}>
-				{strings.formatString(strings.GWHS_TITLE_DESKTOP, totalServed)}
+				{intl.formatMessage('GWHS_TITLE_DESKTOP', totalServed)}
 			</Text>
 			<Box className={styles.content}>
 				<Box className={styles.trustpilotContainer}>
@@ -189,26 +200,23 @@ const WhyHeadoutStrip = ({
 						height='94px'
 						lang={lang}
 						isDesktop={false}
-						subText={strings.TRUSTPILOT_WIDGET_CAPTION_MOBILE}
+						subText={intl.t('TRUSTPILOT_WIDGET_CAPTION_MOBILE')}
 					/>
 				</Box>
 				{getWhyBlock(
 					'happy-customers-mobile',
-					strings.formatString(
-						strings.GWHS_ITEMS_MOBILE[0].title,
-						totalServed,
-					),
-					strings.GWHS_ITEMS_MOBILE[0].description,
+					intl.formatString(itemsMobile[0].title, totalServed),
+					itemsMobile[0].description,
 				)}
 				{getWhyBlock(
 					'feature-media-mobile',
-					strings.GWHS_ITEMS_MOBILE[2].title,
-					strings.GWHS_ITEMS_MOBILE[2].description,
+					itemsMobile[2].title,
+					itemsMobile[2].description,
 				)}
 				{getWhyBlock(
 					'customer-support-mobile',
-					strings.GWHS_ITEMS_DESKTOP[3].title,
-					strings.GWHS_ITEMS_DESKTOP[3].description,
+					itemsDesktop[3].title,
+					itemsDesktop[3].description,
 				)}
 			</Box>
 		</Box>

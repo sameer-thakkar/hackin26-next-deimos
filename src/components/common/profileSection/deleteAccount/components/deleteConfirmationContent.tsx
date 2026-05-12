@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useDispatch } from 'react-redux';
 import Link from 'next/link';
 
@@ -8,11 +9,11 @@ import { css } from '@headout/pixie/css';
 import { trackEvent } from 'Utils/analytics';
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { getApiBaseUrl } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { signOut } from 'Thunks/user';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { DELETE_ACCOUNT_MODAL_TYPE } from '../deleteAccountSection';
 import { DELETE_ACCOUNT_MEDIA_URL } from '../utils';
@@ -26,6 +27,7 @@ export const DeleteConfirmationContent = ({
 	onClose,
 	onStateChange,
 }: DeleteConfirmationContainerProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const handleDeleteAccount = () => {
 		trackEvent({
@@ -84,34 +86,44 @@ export const DeleteConfirmationContent = ({
 					className={legalTextHeadingWithMargin}
 					data-qa-marker='delete-account-title'
 				>
-					{strings.THINK_TWICE}
+					{intl.t('THINK_TWICE')}
 				</h2>
 				<ul data-qa-marker='delete-account-info-list'>
 					<li className={legalText}>
-						{strings.ACCOUNT_DELETE_TEXT_1}
+						{intl.t('ACCOUNT_DELETE_TEXT_1')}
 					</li>
 					<li className={legalText}>
-						{strings.ACCOUNT_DELETE_TEXT_2.split(
-							strings.FT_SUPPORT_MAIL,
-						).map(
-							(part: string, index: number, array: string[]) => (
-								<>
-									{part}
-									{index < array.length - 1 && (
-										<Link
-											className={linkText}
-											href={`mailto:${strings.FT_SUPPORT_MAIL}`}
-											data-qa-marker='delete-account-support-email'
-										>
-											{strings.FT_SUPPORT_MAIL}
-										</Link>
-									)}
-								</>
-							),
-						)}
+						{intl
+							.t('ACCOUNT_DELETE_TEXT_2')
+							.split(intl.t('FT_SUPPORT_MAIL'))
+							.map(
+								(
+									part: string,
+									index: number,
+									array: string[],
+								) => (
+									<Fragment
+										key={`${index}-${part.slice(0, 24)}`}
+									>
+										{part}
+										{index < array.length - 1 && (
+											<Link
+												prefetch={false}
+												className={linkText}
+												href={`mailto:${intl.t(
+													'FT_SUPPORT_MAIL',
+												)}`}
+												data-qa-marker='delete-account-support-email'
+											>
+												{intl.t('FT_SUPPORT_MAIL')}
+											</Link>
+										)}
+									</Fragment>
+								),
+							)}
 					</li>
 					<li className={legalText}>
-						{strings.ACCOUNT_DELETE_TEXT_3}
+						{intl.t('ACCOUNT_DELETE_TEXT_3')}
 					</li>
 				</ul>
 			</div>
@@ -122,7 +134,7 @@ export const DeleteConfirmationContent = ({
 					variant='tertiary'
 					state={'default'}
 					btnType='black'
-					primaryText={strings.I_WILL_STAY}
+					primaryText={intl.t('I_WILL_STAY')}
 					onClick={onClose}
 					data-qa-marker='delete-account-cancel-button'
 				/>
@@ -132,7 +144,7 @@ export const DeleteConfirmationContent = ({
 					size='medium'
 					variant='primary'
 					state={'default'}
-					primaryText={strings.DELETE_ACCOUNT}
+					primaryText={intl.t('DELETE_ACCOUNT')}
 					onClick={handleDeleteAccount}
 					data-qa-marker='delete-account-confirm-button'
 				/>

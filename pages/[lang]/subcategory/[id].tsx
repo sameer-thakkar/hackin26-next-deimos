@@ -1,7 +1,20 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
+import {
+	getAppCommonPageProps,
+	getCommonProps,
+	initServerContext,
+	loadCommonData,
+} from 'Lib/commonServerContext';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCityCodeById,
+} from 'Zustand/slices/cities/utils';
 
-import { renderError } from 'Server/errors';
+import {
+	DEFAULT_LANGUAGE,
+	type TLanguages,
+} from '@headout/espeon/constants/localisation';
 
 import withPageError from 'HOC/withPageError';
 
@@ -15,18 +28,15 @@ import {
 	getSubCategoryCanonicalUrl,
 	removeCategoryDefaultParamsKeys,
 } from 'Utils/categoryUtils';
-import { isCityCodeNotGlobal } from 'Utils/cityUtils';
+import { isCityCodeNotGlobal, isValidCityId } from 'Utils/cityUtils';
 import {
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
 } from 'Utils/metaTagUtils';
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { redirectTo } from 'Utils/redirectUtils';
 import { getLangAlternateTags, isNoIndex } from 'Utils/seoUtils';
 import {
-	getCitiesMap,
-	getCityCodeFromCityId,
 	getDeviceType,
 	getSubCategoriesInfoById,
 	isBot,
@@ -44,14 +54,14 @@ import {
 	isOldQueryParameter,
 	normalizeUrl,
 } from 'Utils/urlUtils';
+import { getZState } from 'Utils/zustandUtils';
 
+import { wrapper } from 'Store/configureStore';
 import { fetchBlogPosts } from 'Thunks/blogs';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
-import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
 import { fetchProductListBySubCategoryId } from 'Thunks/productList';
 import { fetchReviewsByCityAndSubCategory } from 'Thunks/review';
-import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
@@ -62,7 +72,10 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
+
+type TPayloadLongFormServerResponse = Awaited<
+	ReturnType<typeof getPayloadLongFormContent>
+>;
 
 const GlobalCategoryPageDesktop = dynamic(
 	() =>
@@ -123,216 +136,257 @@ const SubCategoryPage = (props: any) => {
 	);
 };
 
-SubCategoryPage.getInitialProps = async (ctx: any) => {
-	const { store, query, pathname, req, asPath, localizedStrings, res } = ctx;
-	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const currentUrlPath = asPath.split('?')[0];
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { lang, id, cityId } = query;
-	const isServer = !!req;
-	const deviceType = getDeviceType(store.getState());
-	if (localizedStrings) {
-		strings.setContent({
-			default: localizedStrings,
+export const getServerSideProps = wrapper.getServerSideProps(
+	store => async (ctx: any) => {
+		const context = initServerContext(ctx, store);
+		const { query, req } = ctx;
+		const asPath = context.asPath;
+		const pathname = context.pathname;
+		const zStore = context.zStore;
+		await loadCommonData(context, store, {
+			skipCookieCityHydration: true,
 		});
-	}
-	const cityCode =
-		cityId && typeof cityId !== 'undefined' && cityId !== 'undefined'
-			? getCityCodeFromCityId({
-					state: store.getState(),
-					cityId,
-			  })
+
+		const currentUrl = getCurrentUrl(req);
+		const currentUrlPath = pathname;
+		const location = getLocationObjectFromRouter(query, pathname, asPath);
+		const { id, cityId } = query;
+
+		const common = getCommonProps(context);
+		let zustandState = getZState(zStore);
+		const lang = (common.lang || DEFAULT_LANGUAGE) as TLanguages;
+		const apiLang = getApiString(lang) || getApiString(DEFAULT_LANGUAGE);
+		const isBotUser = common.isBot;
+
+		const cityCode: string | undefined = isValidCityId(cityId)
+			? getCityCodeById(zustandState, cityId)
 			: GLOBAL_CITY_CODE;
-	if (!cityCode) {
-		return renderError(res, 404);
-	}
-	const sanitizedQueryParams: Record<string, string> =
-		getSanitizedQueryParams(query, [QUERY_PARAM.LIMIT, QUERY_PARAM.OFFSET]);
 
-	const pageSortingParams = getStringifiedQueryFromObject({
-		subCategoryId: id,
-		...addFilterAndSortingKeys(sanitizedQueryParams),
-	});
-	const isCityNoIndex =
-		cityCode && cityCode !== GLOBAL_CITY_CODE
-			? getCitiesMap(store.getState())?.[cityCode]?.noIndex
-			: false;
+		if (!cityCode) {
+			return { notFound: true };
+		}
 
-	const pagePromisesList = [];
-	let productListLimit = NEXT_NEW_PRODUCTS_PAGINATION;
-	const isUser = !isBot(store.getState());
-	productListLimit = !isUser
-		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
-		: productListLimit;
+		const sanitizedQueryParams: Record<string, string> =
+			getSanitizedQueryParams(query, [
+				QUERY_PARAM.LIMIT,
+				QUERY_PARAM.OFFSET,
+			]);
+		const pageSortingParams = getStringifiedQueryFromObject({
+			subCategoryId: id,
+			...addFilterAndSortingKeys(sanitizedQueryParams),
+		});
+		const payloadLongFormUID =
+			cityCode === GLOBAL_CITY_CODE
+				? `glsc-${id}`
+				: `sc-${id}-${cityCode}`;
+		const { changeCity, loadNearByCitiesByCity } = zustandState ?? {};
 
-	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
-		if (isUser) {
+		const deviceType = getDeviceType(store.getState());
+		let productListLimit = NEXT_NEW_PRODUCTS_PAGINATION;
+		const isUser = !isBot(store.getState());
+		productListLimit = !isUser
+			? 2 * NEXT_NEW_PRODUCTS_PAGINATION
+			: productListLimit;
+
+		if (cityCode && cityCode !== GLOBAL_CITY_CODE && isUser) {
 			productListLimit = deviceType === DEVICE_TYPE.DESKTOP ? 8 : 4;
 		}
 
-		pagePromisesList.push(
-			store.dispatch(changeCity({ cityCode, context: ctx })),
-			store.dispatch(
-				fetchBlogPosts({ subCategoryId: id, city: cityCode }),
-			),
-			store.dispatch(
-				fetchNearByCities({
-					cityCode,
-				}),
-			),
-			store.dispatch(
-				fetchReviewsByCityAndSubCategory({
-					city: cityCode,
-					subCategoryId: id,
-					limit: 8,
-				}),
-			),
-		);
-	} else {
-		pagePromisesList.push(
-			store.dispatch(changeCity({ cityCode: null, context: ctx })),
-		);
-	}
-
-	pagePromisesList.push(
-		store.dispatch(changePage(PAGE_TYPE.SUB_CATEGORY)),
-		store.dispatch(
-			fetchCategoriesByCityCode({
-				cityCode: cityCode ?? GLOBAL_CITY_CODE,
-				lang,
-			}),
-		),
-		store.dispatch(
-			fetchProductListBySubCategoryId({
-				cityCode,
-				params: pageSortingParams,
-				limit: productListLimit,
-				lang,
-				subCategoryId: id,
-			}),
-		),
-		store.dispatch(
-			fetchCollections({
-				lang,
-				cityCode,
-				subCategoryId: id,
-				limit: 10,
-			}),
-		),
-	);
-
-	const payloadLongFormUID =
-		cityCode === GLOBAL_CITY_CODE ? `glsc-${id}` : `sc-${id}-${cityCode}`;
-	const host = req ? req.headers.host : window.location.host;
-	if (isServer && !isUser) {
-		pagePromisesList.push(
-			getPayloadLongFormContent({
-				uid: payloadLongFormUID,
-				draft: false,
-				lang,
-			}),
-		);
-	}
-
-	const promiseResponsesList = await Promise.all(pagePromisesList);
-	const serverPayloadLongFormContent =
-		promiseResponsesList.find(result => !!result?.payloadData) ?? {};
-
-	const { payloadData } = serverPayloadLongFormContent;
-
-	const subCategoryInfo = getSubCategoriesInfoById(
-		store.getState(),
-		id,
-		cityCode,
-	);
-	if (!subCategoryInfo) {
-		return renderError(res, 404);
-	}
-	const { heading, metaTitle, metaDescription, categoryId, urlSlugs } =
-		subCategoryInfo;
-	const correctUrlSlug = urlSlugs?.[getApiString(lang) || 'EN'];
-	if (correctUrlSlug !== currentUrlPath) {
-		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
-		const normalizedCorrectUrl = normalizeUrl(correctUrlSlug);
-
-		if (normalizedCurrentPath !== normalizedCorrectUrl) {
-			const redirectQueryParams =
-				getPayloadPreviewRedirectQueryParams(query);
-
-			return redirectTo(
-				res,
-				addQueryParamsToUrl(correctUrlSlug, redirectQueryParams),
-				301,
+		const pagePromisesList: Promise<unknown>[] = [];
+		if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
+			pagePromisesList.push(
+				Promise.resolve(
+					changeCity?.({
+						cityCode,
+						context: ctx,
+						language: lang,
+					}),
+				),
+				store.dispatch(
+					fetchBlogPosts({ subCategoryId: id, city: cityCode }),
+				),
+				Promise.resolve(
+					loadNearByCitiesByCity?.({
+						cityCode,
+						language: lang,
+					}),
+				),
+				store.dispatch(
+					fetchReviewsByCityAndSubCategory({
+						city: cityCode,
+						subCategoryId: id,
+						limit: 8,
+					}),
+				),
+			);
+		} else {
+			pagePromisesList.push(
+				Promise.resolve(
+					changeCity?.({
+						cityCode: null,
+						context: ctx,
+						language: lang,
+					}),
+				),
 			);
 		}
-	}
-	const queryParamsString = getStringifiedQueryFromObject(
-		removeCategoryDefaultParamsKeys(query),
-	);
-	const overrideNoIndexForOldQueryParams = isOldQueryParameter(
-		getQueryParamsFromPath(asPath),
-	);
-	const isSubcategoryNoIndex = isCityCodeNotGlobal(cityCode)
-		? isNoIndex({
-				isCityNoIndex,
-				overrideNoIndexForOldQueryParams,
-		  })
-		: false;
-	const payloadBlocks = payloadData?.data?.content?.blocks;
-	const faqBlocks = findBlock({
-		payloadBlocks,
-		targetBlock: 'accordion',
-	});
 
-	return {
-		categoryId,
-		location,
-		query,
-		lang,
-		pageSortingParams,
-		cityCode,
-		isSubCategoryPage: true,
-		isGlobalSubCategoryPage: cityCode === GLOBAL_CITY_CODE,
-		pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
-		subCategoryId: id,
-		serverPayloadLongFormContent,
-		payloadLongFormUID,
-		helmetFunctions: {
-			title: metaTitle || `${heading} | Headout`,
-			metaDescription,
-			canonicalUrl: `${getSubCategoryCanonicalUrl({
-				urlSlugs,
-				lang,
-			})}`,
-			openGraphImageParamters: getCatSubCatOGImageParams({
-				store,
-				url: currentUrl,
-				title: metaTitle || `${heading} | Headout`,
-				cityCode,
-			}),
-			isNoIndex: isSubcategoryNoIndex,
-			metaTags: getLangAlternateTags({
-				urlSlugs,
-				lang,
-				queryParamsString,
-			}),
-			currentUrl,
-			scripts: [
-				getListPageScriptMeta({
-					store,
-					params: query,
-					listPageInfo: subCategoryInfo,
-					pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
-					localizedStrings,
+		pagePromisesList.push(
+			store.dispatch(changePage(PAGE_TYPE.SUB_CATEGORY)),
+			store.dispatch(
+				fetchCategoriesByCityCode({
+					cityCode: cityCode ?? GLOBAL_CITY_CODE,
+					lang,
 				}),
-				...(faqBlocks?.length
-					? [getFaqSlicesScriptMeta(faqBlocks)]
-					: []),
-			],
-		},
-	};
-};
+			),
+			store.dispatch(
+				fetchProductListBySubCategoryId({
+					cityCode,
+					params: pageSortingParams,
+					limit: productListLimit,
+					lang,
+					subCategoryId: id,
+				}),
+			),
+			store.dispatch(
+				fetchCollections({
+					lang,
+					cityCode,
+					subCategoryId: id,
+					limit: 10,
+				}),
+			),
+		);
 
-SubCategoryPage.displayName = 'SubCategoryPage';
+		if (isBotUser) {
+			pagePromisesList.push(
+				getPayloadLongFormContent({
+					uid: payloadLongFormUID,
+					draft: false,
+					lang,
+				}),
+			);
+		}
+
+		const promiseResponsesList = await Promise.all(pagePromisesList);
+		const serverPayloadLongFormContent: TPayloadLongFormServerResponse =
+			(promiseResponsesList.find(
+				(result): result is TPayloadLongFormServerResponse =>
+					typeof result === 'object' &&
+					result !== null &&
+					Boolean(
+						(result as TPayloadLongFormServerResponse).payloadData,
+					),
+			) ?? {}) as TPayloadLongFormServerResponse;
+
+		const { payloadData } = serverPayloadLongFormContent;
+		zustandState = getZState(zStore);
+
+		const isCityNoIndex = isCityCodeNotGlobal(cityCode)
+			? getZCitiesMap(zustandState)?.[cityCode]?.noIndex ?? false
+			: false;
+
+		const subCategoryInfo = getSubCategoriesInfoById(
+			store.getState(),
+			id,
+			cityCode,
+		);
+		if (!subCategoryInfo) {
+			return { notFound: true };
+		}
+		const { heading, metaTitle, metaDescription, categoryId, urlSlugs } =
+			subCategoryInfo;
+		const correctUrlSlug = urlSlugs?.[apiLang];
+		if (correctUrlSlug !== currentUrlPath) {
+			const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+			const normalizedCorrectUrl = normalizeUrl(correctUrlSlug);
+
+			if (normalizedCurrentPath !== normalizedCorrectUrl) {
+				const redirectQueryParams =
+					getPayloadPreviewRedirectQueryParams(query);
+
+				return {
+					redirect: {
+						destination: addQueryParamsToUrl(
+							correctUrlSlug,
+							redirectQueryParams,
+						),
+						permanent: true,
+					},
+				};
+			}
+		}
+		const queryParamsString = getStringifiedQueryFromObject(
+			removeCategoryDefaultParamsKeys(query),
+		);
+		const overrideNoIndexForOldQueryParams = isOldQueryParameter(
+			getQueryParamsFromPath(asPath),
+		);
+		const isSubcategoryNoIndex = isCityCodeNotGlobal(cityCode)
+			? isNoIndex({
+					isCityNoIndex,
+					overrideNoIndexForOldQueryParams,
+			  })
+			: false;
+		const payloadBlocks = payloadData?.data?.content?.blocks;
+		const faqBlocks = findBlock({
+			payloadBlocks,
+			targetBlock: 'accordion',
+		});
+
+		return {
+			props: {
+				...getAppCommonPageProps(common),
+				categoryId,
+				location,
+				query,
+				lang,
+				pageSortingParams,
+				cityCode,
+				isSubCategoryPage: true,
+				isGlobalSubCategoryPage: cityCode === GLOBAL_CITY_CODE,
+				pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
+				subCategoryId: id,
+				serverPayloadLongFormContent,
+				payloadLongFormUID,
+				productListLimit,
+				helmetFunctions: {
+					title: metaTitle || `${heading} | Headout`,
+					metaDescription,
+					canonicalUrl: `${getSubCategoryCanonicalUrl({
+						urlSlugs,
+						lang,
+					})}`,
+					openGraphImageParamters: getCatSubCatOGImageParams({
+						zState: zustandState,
+						url: currentUrl,
+						title: metaTitle || `${heading} | Headout`,
+						cityCode,
+					}),
+					isNoIndex: isSubcategoryNoIndex,
+					metaTags: getLangAlternateTags({
+						urlSlugs,
+						lang,
+						queryParamsString,
+					}),
+					currentUrl,
+					scripts: [
+						getListPageScriptMeta({
+							store,
+							zState: zustandState,
+							params: query,
+							listPageInfo: subCategoryInfo,
+							pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
+							messages: common.messages,
+						}),
+						...(faqBlocks?.length
+							? [getFaqSlicesScriptMeta(faqBlocks)]
+							: []),
+					],
+				},
+			},
+		};
+	},
+);
 
 export default withPageError(SubCategoryPage);

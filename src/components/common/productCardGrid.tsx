@@ -17,6 +17,7 @@ import {
 	replacePageQuery,
 } from 'Utils/urlUtils';
 import { isNumber } from 'Utils/validationUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -25,7 +26,6 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PERSONA_PAGE_FILTER_AND_PAGINATION_KEYS,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const ProductCard = dynamic(
 	() => import('Components/common/productCardComponent'),
@@ -83,6 +83,7 @@ const buttonWrapperStyles = css({
 });
 
 const ProductCardGrid = (props: ProductCardGridProps) => {
+	const intl = useIntlAdapter();
 	const {
 		cityCode,
 		categoryId,
@@ -352,7 +353,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 						isLoading ||
 						hasCollapsed ? (
 							<LoadingButton
-								text={strings.SHOW_MORE}
+								text={intl.t('SHOW_MORE')}
 								isLoading={isLoading}
 								nextPageUrl={nextPageUrlForBot}
 								onClick={onShowMoreClick}
@@ -364,7 +365,7 @@ const ProductCardGrid = (props: ProductCardGridProps) => {
 								if={hasUsedShowMore && showCollapseAllBtn}
 							>
 								<LoadingButton
-									text={strings.COLLAPSE_ALL}
+									text={intl.t('COLLAPSE_ALL')}
 									onClick={onCollapseAllClick}
 									// @ts-expect-error TS(2322): Type '{ text: any; isLoading: any; nextPageUrl: st... Remove this comment to see the full error message
 									isMobile={isMobile}

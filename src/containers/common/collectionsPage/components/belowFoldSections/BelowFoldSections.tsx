@@ -17,7 +17,7 @@ import type { TBelowFoldSectionsProps } from './types';
  *       id: 'proTips',
  *       Component: ProTipsSection,
  *       Skeleton: ProTipsSectionSkeletonWrapper,
- *       sectionHeading: strings.PRO_TIPS_TO_PICK,
+ *       sectionHeading: intl.t('PRO_TIPS_TO_PICK'),
  *       skeletonCardCount: 3,
  *       usesSharedFetchRef: true,
  *     },

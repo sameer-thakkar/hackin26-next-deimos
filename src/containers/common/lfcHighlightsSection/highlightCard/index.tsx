@@ -13,8 +13,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { plusIconStyles } from 'Components/common/proTipsSection/tipsCard/styles';
 
 import { debounce } from 'Utils/gen';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { StyledHighlightContentBody, StyledHighlightMwebCard } from './styles';
 import type { THighlightContentBody, THighlightProps } from './types';
@@ -49,6 +48,7 @@ export const HighlightCard = ({
 	isPopupItem = false,
 	onClickSeeMore,
 }: THighlightProps) => {
+	const intl = useIntlAdapter();
 	const { url: imageUrl } = media;
 
 	const cardRef = useRef<HTMLDivElement | null>(null);
@@ -103,7 +103,7 @@ export const HighlightCard = ({
 									<div className='content-fade' />
 									<LinkCTA
 										as='button'
-										text={strings.SEE_MORE}
+										text={intl.t('SEE_MORE')}
 										onClick={() => onClickSeeMore?.(index)}
 										trailingIcon={<Icon svg={Plus} />}
 										size='medium'

@@ -2,6 +2,20 @@ import { render, screen } from '@testing-library/react';
 
 import { DexVariantInsert } from './dexVariantInsert';
 
+jest.mock('I18n/useIntlAdapter', () => ({
+	useIntlAdapter: () => ({
+		t: (key: string) => {
+			if (key === 'DEX_AUDIOGUIDE.IMMERSIVE_AI_GUIDE_BOOSTER_TEXT') {
+				return 'Experience immersive AI-powered audio guide';
+			}
+			if (key === 'DEX_AUDIOGUIDE.WITH') {
+				return 'With';
+			}
+			return key;
+		},
+	}),
+}));
+
 jest.mock('next/image', () => ({
 	__esModule: true,
 	default: ({ src, alt, width, height, className }: any) => (
@@ -39,16 +53,6 @@ jest.mock('Constants/constants', () => ({
 		ORDER_STATUS: 'Order Status Page',
 		ABOUT_US: 'About Us Page',
 		ACCOUNT: 'Account Page',
-	},
-}));
-
-jest.mock('Constants/strings', () => ({
-	strings: {
-		DEX_AUDIOGUIDE: {
-			IMMERSIVE_AI_GUIDE_BOOSTER_TEXT:
-				'Experience immersive AI-powered audio guide',
-			WITH: 'With',
-		},
 	},
 }));
 

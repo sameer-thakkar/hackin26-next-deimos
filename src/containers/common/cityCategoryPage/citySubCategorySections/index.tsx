@@ -35,13 +35,13 @@ import {
 	getSubCategoryFiltersDataByCategoryId,
 	isBot,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchCollections } from 'Thunks/collections';
 import type { TCollection } from 'ReduxTypes/collection';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { TICKET_CATEGORY_PAGE_SUBCATEGORIES_SECTION_INITIAL_FETCH_COUNT } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const LateralCarousel = dynamic(
 	() =>
@@ -122,6 +122,7 @@ const SubCategorySection = ({
 	cityCode,
 	lang,
 }: TSubCategorySectionProps) => {
+	const intl = useIntlAdapter();
 	const [isSafari] = useState(
 		PlatformUtils.isSafari(
 			typeof window !== 'undefined' ? navigator?.userAgent : '',
@@ -219,12 +220,19 @@ const SubCategorySection = ({
 				<LH2 className='heading-text'>{displayName}</LH2>
 				<Conditional if={!isFetching}>
 					<div className='section-action-container'>
-						<Link href={href} passHref legacyBehavior>
+						<Link
+							prefetch={false}
+							href={href}
+							passHref
+							legacyBehavior
+						>
 							<StyledSubCategorySectionSeeAllButton
 								$isSafari={isSafari}
 								onClick={handleSeeAllClick}
 							>
-								<LP className='text'>{strings.CMN_SEE_ALL}</LP>
+								<LP className='text'>
+									{intl.t('CMN_SEE_ALL')}
+								</LP>
 								<Conditional if={!isDesktop}>
 									<ChevronRightSvg className='icon' />
 								</Conditional>

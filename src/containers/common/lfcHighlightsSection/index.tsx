@@ -13,6 +13,7 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { MediaType } from 'ReduxTypes/generics';
 
@@ -21,7 +22,6 @@ import {
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { DrawerWrapper } from './highlightCard/styles';
 import { HighlightCard, HighlightContentBody } from './highlightCard';
@@ -42,6 +42,7 @@ const CollectionHighlightSection = ({
 	highlights,
 	isPopupItem = false,
 }: TProps) => {
+	const intl = useIntlAdapter();
 	const isDesktop = PlatformUtils.isDesktop();
 	const [modalOpenIndex, setModalOpenIndex] = useState<number | null>(null);
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
@@ -106,7 +107,7 @@ const CollectionHighlightSection = ({
 						noDefault={true}
 					>
 						<ExpandableCarousel
-							heading={strings.HIGHLIGHTS}
+							heading={intl.t('HIGHLIGHTS')}
 							carouselGap={24}
 						>
 							{filteredHighlights.map(
@@ -148,7 +149,7 @@ const CollectionHighlightSection = ({
 						</ExpandableCarousel>
 						<div className='mweb-container'>
 							<LH2 className='core-section-header-container heading-text'>
-								{strings.HIGHLIGHTS}
+								{intl.t('HIGHLIGHTS')}
 							</LH2>
 							<MwebCarousel>{mwebCards}</MwebCarousel>
 						</div>

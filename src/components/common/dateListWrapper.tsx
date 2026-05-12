@@ -46,7 +46,6 @@ const DateListWrapper = ({
 				<SingleDateBlock id={id} />
 			) : (
 				<HorizontalDateList
-					// @ts-expect-error TS(2769): No overload matches this call.
 					id={id}
 					onClickMoreDates={onCalendarOpen}
 					isCalendarOpen={isCalendarOpen}

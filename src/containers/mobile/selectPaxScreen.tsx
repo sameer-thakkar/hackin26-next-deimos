@@ -65,6 +65,7 @@ import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import {
 	getBooking,
+	getBookingTgids,
 	getBreakup,
 	getCheckoutMetadataById,
 	getDomainConfig,
@@ -85,6 +86,8 @@ import {
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
 import { getCustomerCount, validateAllSelections } from 'Utils/validationUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
@@ -101,7 +104,6 @@ import {
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -255,7 +257,7 @@ const SelectPaxScreenWrapper = styled.div<{
 		`padding-top: ${$showInSwipesheet ? '2.625rem' : '1.125rem'};`}
 `;
 
-type selectPaxScreenProps = {
+type SelectPaxScreenProps = {
 	id: string;
 	hsid: string;
 	params: any;
@@ -290,9 +292,10 @@ type selectPaxScreenProps = {
 	productFeatureFlags?: Record<string, boolean>;
 	showInSwipesheet?: boolean;
 	shallowRoute?: boolean;
+	intl: TIntlAdapter;
 };
 
-class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
+class SelectPaxScreen extends React.PureComponent<SelectPaxScreenProps> {
 	static defaultProps = {
 		showInFullPage: false,
 	};
@@ -332,7 +335,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		}
 	}
 
-	componentDidUpdate(prevProps: selectPaxScreenProps) {
+	componentDidUpdate(prevProps: SelectPaxScreenProps) {
 		const { id, booking, pricing, onFetchBreakup } = this.props;
 		if (
 			validateAllSelections({ booking, pricing }) &&
@@ -445,6 +448,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			isCombo,
 			shouldShowRemainingAvailabilityText = true,
 			showInSwipesheet,
+			intl,
 		} = this.props;
 
 		const { instantCheckout, selectedDate, selectedTime } = booking;
@@ -467,8 +471,10 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 
 		const isInFullPage = this.props.showInFullPage;
 
-		const remainingText =
-			getSharedRemainingAvailabilityText(paxAvailability);
+		const remainingText = getSharedRemainingAvailabilityText(
+			paxAvailability,
+			intl,
+		);
 		const hasSharedInventory = paxAvailability?.length <= 1;
 
 		const showPaxSelectionLevelBooster =
@@ -516,7 +522,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 				<SelectPaxScreenWrapper
 					$hasSharedInventory={
 						hasSharedInventory ||
-						remainingText === strings.CVRB.SELL_OUT_SOON
+						remainingText === intl.t('CVRB.SELL_OUT_SOON')
 					}
 					$paxSelectionInfo={!!paxSelectionInfo}
 					$experimentalSelectScreen={booking?.isExperimentalFlow}
@@ -560,8 +566,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							}
 						>
 							{booking?.isExperimentalFlow
-								? strings.NEW_SELECT_PAGE.SELECT_PAX
-								: strings.CP_SELECT_NUMBER_OF_TIX}
+								? intl.t('NEW_SELECT_PAGE.SELECT_PAX')
+								: intl.t('CP_SELECT_NUMBER_OF_TIX')}
 						</PaxSelectionHeading>
 					</Conditional>
 					<Conditional if={!!paxSelectionInfo}>
@@ -622,7 +628,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 					</Conditional>
 					<div id='selection-wrapper'>
 						{profileType === PROFILE_TYPE.PER_PERSON ? (
-							// @ts-expect-error TS(2769): No overload matches this call.
 							<PersonSelection isCombo={isCombo} />
 						) : (
 							<GroupSelection />
@@ -688,6 +693,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			showInSwipesheet = true,
 			shallowRoute = false,
 			isCombo,
+			intl,
 		} = this.props;
 		const { instantCheckout } = booking;
 		const { crossSellEnabled, addOnEnabled } = productFeatureFlags ?? {};
@@ -752,7 +758,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 
 		let paxError = '';
 		if (getCustomerCount({ selectionMap, groupSize }) < 1) {
-			paxError = strings.CP_VALIDATION_TEXT.SINGULAR;
+			paxError = intl.t('CP_VALIDATION_TEXT.SINGULAR');
 		}
 		const paxSelectionInfo = getPaxSelectionDataByTourId({
 			checkoutMetadata,
@@ -809,8 +815,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			selectedPaxCount < Number(minNumberofPax) &&
 			!isCombo
 		)
-			maxPaxException = strings.formatString(
-				strings.MIN_PAX_ERROR,
+			maxPaxException = intl.formatMessage(
+				'MIN_PAX_ERROR',
 				minNumberofPax,
 			);
 
@@ -839,7 +845,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						{this.renderContents()}
 						<SlideUpPopup
 							visible={true}
-							heading={strings.CP_SELECT_NUMBER_OF_TIX}
+							heading={intl.t('CP_SELECT_NUMBER_OF_TIX')}
 							onClose={this.onPaxSelectionClose}
 							headerPaddingBottom={
 								hasPaxSelectionInfo ||
@@ -904,7 +910,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 }
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id } = ownProps.router.query;
+	const { id: routeId } = ownProps.router.query;
+	const id = ownProps.id ?? routeId ?? getBookingTgids(state)?.[0];
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
@@ -959,8 +966,15 @@ const mapDispatchToProps = {
 	onFetchCheckoutMetadata: fetchCheckoutMetadata,
 };
 
+function SelectPaxScreenWithIntl(props: Omit<SelectPaxScreenProps, 'intl'>) {
+	const intl = useIntlAdapter();
+	return <SelectPaxScreen {...props} intl={intl} />;
+}
+
 const SelectPaxPage = withCookies(
-	withRouter(connect(mapStateToProps, mapDispatchToProps)(selectPaxScreen)),
+	withRouter(
+		connect(mapStateToProps, mapDispatchToProps)(SelectPaxScreenWithIntl),
+	),
 );
 
 export default SelectPaxPage;

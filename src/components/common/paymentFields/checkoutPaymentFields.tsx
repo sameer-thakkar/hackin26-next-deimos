@@ -39,6 +39,7 @@ import {
 } from 'Utils/cardUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { error } from 'Utils/logUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setCardBin } from 'Actions/booking';
 
@@ -53,7 +54,6 @@ import {
 	PAYMENT_METHOD,
 	SECURITY_COMPLIANCE_SVG,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
 import colors from 'Static/typography/colors';
@@ -106,6 +106,7 @@ const CheckoutPaymentFields = ({
 	disableSaveCardsCheckbox = false,
 	isPayNowPaymentPage = false,
 }: CheckoutProps) => {
+	const intl = useIntlAdapter();
 	const [activeField, switchActiveField] = useState(null);
 	const activeFieldRef = useRef(null);
 	const onFieldFocusCbRef = useRef(onFieldFocusCb);
@@ -275,10 +276,12 @@ const CheckoutPaymentFields = ({
 			}
 
 			setCardHolderNameError(
-				hasCardHolderNameError ? strings.CARD_HOLDER_NAME_ERROR : null,
+				hasCardHolderNameError
+					? intl.t('CARD_HOLDER_NAME_ERROR')
+					: null,
 			);
 		}
-	}, [cardHolderName?.length, forceValidate, paymentGateway]);
+	}, [cardHolderName?.length, forceValidate, paymentGateway, intl]);
 
 	useEffect(() => {
 		if (resetCardDetails) {
@@ -322,7 +325,7 @@ const CheckoutPaymentFields = ({
 
 		if (!getValidityState(element) && !checkIfFieldEmpty(element)) {
 			const setFieldError = getErrorFieldSetter(element);
-			setFieldError(getDefaultPaymentFieldErrorLabel(element));
+			setFieldError(getDefaultPaymentFieldErrorLabel(intl, element));
 			return;
 		}
 
@@ -351,7 +354,7 @@ const CheckoutPaymentFields = ({
 		setEmptyState(isEmpty);
 		let error = null;
 		if (!isValid && !isEmpty && element !== activeField) {
-			error = getDefaultPaymentFieldErrorLabel(element);
+			error = getDefaultPaymentFieldErrorLabel(intl, element);
 		}
 		const setFieldError = getErrorFieldSetter(element);
 		setFieldError(error);
@@ -417,7 +420,7 @@ const CheckoutPaymentFields = ({
 	useEffect(() => {
 		const getFieldErrorLabel = (fieldType: CheckoutFieldType) =>
 			!getValidityState(fieldType)
-				? getDefaultPaymentFieldErrorLabel(fieldType)
+				? getDefaultPaymentFieldErrorLabel(intl, fieldType)
 				: '';
 
 		if (forceValidate) {
@@ -447,8 +450,8 @@ const CheckoutPaymentFields = ({
 	}, [trackPaymentFieldLoad]);
 
 	if (isMobile) {
-		const expiryLabel = `${strings.PMP_CARD_EXPIRY.title} (MM/YY)`;
-		const cvvLabel = strings.PMP_CARD_CVV.title;
+		const expiryLabel = `${intl.t('PMP_CARD_EXPIRY.title')} (MM/YY)`;
+		const cvvLabel = intl.t('PMP_CARD_CVV.title');
 		const isColumnLayoutForExpiryAndCVV =
 			expiryLabel.length > 16 || cvvLabel.length > 16;
 
@@ -481,7 +484,7 @@ const CheckoutPaymentFields = ({
 					isActive={isActiveCardNumberField}
 					isEmpty={isCardNumberFieldEmpty}
 					error={cardNumberFieldError}
-					label={strings.PMP_CARD_NUMBER.title}
+					label={intl.t('PMP_CARD_NUMBER.title')}
 					showBrandIcon
 					brand={brand}
 				>
@@ -498,7 +501,7 @@ const CheckoutPaymentFields = ({
 					</ExpiryAndCVVContainer>
 				)}
 				<FloatingTextField
-					title={strings.PMP_HOLDER_NAME.title}
+					title={intl.t('PMP_HOLDER_NAME.title')}
 					error={cardHolderNameError}
 					// @ts-ignore-next-line. To be fixed by the code owner
 					icon={cardHolderNameError && <ErrorIcon />}
@@ -542,7 +545,7 @@ const CheckoutPaymentFields = ({
 					>
 						<FormElement
 							size='full'
-							title={strings.PMP_CARD_NUMBER.title}
+							title={intl.t('PMP_CARD_NUMBER.title')}
 							error={cardNumberFieldError}
 							noSubtitle
 							tailwind={`relative ${
@@ -583,7 +586,7 @@ const CheckoutPaymentFields = ({
 							<FieldWrapper>
 								<FormElement
 									size='full'
-									title={strings.PMP_CARD_EXPIRY.title}
+									title={intl.t('PMP_CARD_EXPIRY.title')}
 									error={expiryFieldError}
 									tailwind={`relative ${
 										expiryFieldError ? 'input-error' : ''
@@ -634,7 +637,7 @@ const CheckoutPaymentFields = ({
 						>
 							<FormElement
 								size='full'
-								title={strings.PMP_HOLDER_NAME.title}
+								title={intl.t('PMP_HOLDER_NAME.title')}
 								error={cardHolderNameError}
 								noSubtitle
 								tailwind={`relative ${
@@ -681,43 +684,51 @@ const CheckoutPaymentFields = ({
 
 export default CheckoutPaymentFields;
 
-export const SecurityComplianceWidgetForDesktop = () => (
-	<div>
-		<SecurityTextWrapper>
-			<Text
-				className={'block'}
-				typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-				color={colors.GREY['44']}
-			>
-				{strings.PMPCMN_CARD_SECURE_TEXT}
-			</Text>
-		</SecurityTextWrapper>
-		<Image
-			fit='contain'
-			style={{ width: 250 }}
-			tailwind='mt-2'
-			src={getImgixUrl({
-				url: SECURITY_COMPLIANCE_SVG,
-				height: 16,
-				quality: 70,
-			})}
-			alt={strings.PBTI_DESC_1}
-		/>
-	</div>
-);
+export const SecurityComplianceWidgetForDesktop = () => {
+	const intl = useIntlAdapter();
 
-export const SecurityComplianceWidgetForMobile = () => (
-	<SecurityWrapper>
-		<div> {strings.PMPCMN_CARD_SECURE_TEXT}</div>
-		<Image
-			fit='contain'
-			style={{ width: 250 }}
-			src={getImgixUrl({
-				url: SECURITY_COMPLIANCE_SVG,
-				height: 16,
-				quality: 70,
-			})}
-			alt={strings.PBTI_DESC_1}
-		/>
-	</SecurityWrapper>
-);
+	return (
+		<div>
+			<SecurityTextWrapper>
+				<Text
+					className={'block'}
+					typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+					color={colors.GREY['44']}
+				>
+					{intl.t('PMPCMN_CARD_SECURE_TEXT')}
+				</Text>
+			</SecurityTextWrapper>
+			<Image
+				fit='contain'
+				style={{ width: 250 }}
+				tailwind='mt-2'
+				src={getImgixUrl({
+					url: SECURITY_COMPLIANCE_SVG,
+					height: 16,
+					quality: 70,
+				})}
+				alt={intl.t('PBTI_DESC_1')}
+			/>
+		</div>
+	);
+};
+
+export const SecurityComplianceWidgetForMobile = () => {
+	const intl = useIntlAdapter();
+
+	return (
+		<SecurityWrapper>
+			<div> {intl.t('PMPCMN_CARD_SECURE_TEXT')}</div>
+			<Image
+				fit='contain'
+				style={{ width: 250 }}
+				src={getImgixUrl({
+					url: SECURITY_COMPLIANCE_SVG,
+					height: 16,
+					quality: 70,
+				})}
+				alt={intl.t('PBTI_DESC_1')}
+			/>
+		</SecurityWrapper>
+	);
+};

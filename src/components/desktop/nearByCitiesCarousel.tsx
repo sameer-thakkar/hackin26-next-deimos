@@ -1,5 +1,7 @@
 import { useCallback, useRef } from 'react';
 import { useSelector } from 'react-redux';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
@@ -14,32 +16,32 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
-import { getCurrentLanguageCode, getNearByCityCodes } from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 type TProps = {
 	onScrollIntoView?: (ref: any) => void;
 };
 
 const NearByCitiesCarousel = ({ onScrollIntoView }: TProps) => {
+	const intl = useIntlAdapter();
 	const citiesCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
-
-	const { lang, nearByCityCodes } = useSelector(state => {
-		return {
-			lang: getCurrentLanguageCode(state),
-			nearByCityCodes: getNearByCityCodes(state),
-		};
+	const nearByCityCodes = useZStore(state => {
+		const currentCityCode = getCurrentCityCode(state) || '';
+		return state.nearByCities[currentCityCode] || [];
 	});
+
+	const lang = useSelector(getCurrentLanguageCode);
 
 	const handleSeeAllClick = useCallback(() => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.CITY_PAGE.SEE_ALL_CLICKED,
-			[ANALYTICS_PROPERTIES.SECTION]: strings.NEARBY_CITIES_TO_EXPLORE,
+			[ANALYTICS_PROPERTIES.SECTION]: intl.t('NEARBY_CITIES_TO_EXPLORE'),
 		});
-	}, []);
+	}, [intl]);
 
 	if (!nearByCityCodes?.length) return null;
 
@@ -47,7 +49,7 @@ const NearByCitiesCarousel = ({ onScrollIntoView }: TProps) => {
 		<>
 			<FeedSectionHeader
 				headingType={'h2'}
-				title={strings.NEARBY_CITIES_TO_EXPLORE}
+				title={intl.t('NEARBY_CITIES_TO_EXPLORE')}
 				onScrollIntoView={onScrollIntoView}
 			>
 				<SectionHeaderRightContainer>

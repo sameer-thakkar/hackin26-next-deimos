@@ -5,9 +5,9 @@ import {
 	validateAllSelections,
 	validateTourPaxSelections,
 } from 'Utils/validationUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { PROFILE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { useBookingState } from './useBookingState';
 
@@ -20,6 +20,7 @@ export const useSummaryCheckoutContext = ({
 	minNumberofPax: number;
 	id: string;
 }) => {
+	const intl = useIntlAdapter();
 	const { lang, pricing, booking } = useBookingState({ id });
 
 	const hasInvalidSelections = () => {
@@ -63,10 +64,10 @@ export const useSummaryCheckoutContext = ({
 			selectedPaxCount < Number(minNumberofPax) &&
 			!isCombo
 		)
-			return strings.formatString(strings.MIN_PAX_ERROR, minNumberofPax);
+			return intl.formatMessage('MIN_PAX_ERROR', minNumberofPax);
 
 		return null;
-	}, [pricing, booking, minNumberofPax]);
+	}, [pricing, booking, minNumberofPax, intl, isCombo]);
 
 	return {
 		pricing,

@@ -26,7 +26,10 @@ export const personaStore = (
 
 			return {
 				...state,
-				[city]: { isFetching: true },
+				[city]: {
+					...(state[city] ?? {}),
+					isFetching: true,
+				},
 			};
 		}
 
@@ -39,6 +42,7 @@ export const personaStore = (
 			return {
 				...state,
 				[city]: {
+					...(state[city] ?? {}),
 					personaAffinities,
 					isFetching: false,
 				},

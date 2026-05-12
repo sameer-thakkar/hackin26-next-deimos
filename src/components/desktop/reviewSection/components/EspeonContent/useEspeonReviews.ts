@@ -6,6 +6,7 @@ import { EReviewSortType } from '@headout/espeon/types';
 
 import { fetchFilteredReviews } from 'Utils/reviewUtils';
 import { getTravelerMedia } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { IUseEspeonReviewsProps } from './types';
 import {
@@ -26,7 +27,7 @@ export const useEspeonReviews = ({
 	exposeLoadMore = true,
 	exposeFiltering = true,
 	exposeSorting = true,
-	exposeCountryBanner,
+	exposeCountryBanner = false,
 	initialReviewRatingFilter = null,
 	initialReviewSortType = EReviewSortType.MostRelevant,
 	initialMediaFilter = false,
@@ -41,6 +42,7 @@ export const useEspeonReviews = ({
 	reduxState = {},
 	shouldAutoFetchOnOpen = false,
 }: IUseEspeonReviewsProps) => {
+	const intl = useIntlAdapter();
 	const { reviewsDetails } = product ?? {};
 	const { ratingsCount, ratingsSplit, averageRating } = reviewsDetails ?? {};
 
@@ -155,9 +157,10 @@ export const useEspeonReviews = ({
 				id,
 				language,
 				travelerMediaData,
+				intl,
 				isMobile,
 			}),
-		[travelerMediaData, language, id, isMobile],
+		[intl, travelerMediaData, language, id, isMobile],
 	);
 
 	// Create modal configuration

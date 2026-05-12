@@ -7,9 +7,9 @@ import type { Pricing } from 'src/types/pricing';
 import type { TInsuranceConfig } from 'Components/common/flexibleCancellation/types';
 
 import { getFirstAvailableTimeAcrossTours } from 'Utils/bookingFlowUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import { INVENTORY_TYPE, PROFILE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { getMaxSubarrayIncreasingByN } from './arrayUtils';
 import { getAMGroupProfile, getSelectedInventory } from './bookingUtils';
@@ -348,15 +348,18 @@ const getGroupedSelectedSeats = (seatsInfo: any) => {
 	return groupedSelectedSeats;
 };
 
-const getSeatSelectionInfo = (seatsSelected: any) => {
+const getSeatSelectionInfo = (
+	seatsSelected: any,
+	intl: TIntlAdapter,
+) => {
 	return seatsSelected.length > 0
-		? strings.formatString(
-				strings.VPSM_SEATS_SELECTED[
-					seatsSelected.length > 1 ? 'PLURAL' : 'SINGLE'
-				],
+		? intl.formatMessage(
+				seatsSelected.length > 1
+					? 'VPSM_SEATS_SELECTED.PLURAL'
+					: 'VPSM_SEATS_SELECTED.SINGLE',
 				seatsSelected.length,
 		  )
-		: strings.VPSM_YOUR_SEATS;
+		: intl.t('VPSM_YOUR_SEATS');
 };
 
 export const getSeatSelectionValidationData = (validationData: any) => {

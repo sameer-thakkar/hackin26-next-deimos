@@ -9,7 +9,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { CrossIconSvg } from 'Assets/svg/shareItems';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	BottomSheetHeader,
@@ -32,6 +32,7 @@ const MultiSelectionDropDown = ({
 	onDropdownClick,
 	tempMobileSelections,
 }: TProps) => {
+	const intl = useIntlAdapter();
 	const [isVisible, setIsVisible] = useState(false);
 	// Track temporary mobile selections that only commit on Apply
 	const [mobileSelectedStates, setMobileSelectedStates] =
@@ -127,7 +128,7 @@ const MultiSelectionDropDown = ({
 			<Dropdown.Trigger asChild>
 				<Filters
 					variant='chip selector'
-					text={strings.CATEGORIES}
+					text={intl.t('CATEGORIES')}
 					state={numberOfSelectedItems > 0 ? 'applied' : 'default'}
 					size='small'
 					onClick={() => {
@@ -173,7 +174,7 @@ const MultiSelectionDropDown = ({
 									size='medium'
 									variant='tertiary'
 									btnType='black'
-									primaryText={strings.RESET}
+									primaryText={intl.t('RESET')}
 									onClick={handleReset}
 									data-qa-marker={'reset-button'}
 									data-qa-id={'reset-button'}
@@ -182,7 +183,7 @@ const MultiSelectionDropDown = ({
 									as='button'
 									size='medium'
 									variant='primary'
-									primaryText={strings.APPLY}
+									primaryText={intl.t('APPLY')}
 									onClick={handleApply}
 									data-qa-marker={'apply-button'}
 									data-qa-id={'apply-button'}
@@ -194,7 +195,7 @@ const MultiSelectionDropDown = ({
 					>
 						<BottomSheetHeader>
 							<BottomSheetHeaderText>
-								{strings.CATEGORIES}
+								{intl.t('CATEGORIES')}
 							</BottomSheetHeaderText>
 							<CrossIconSvg onClick={closeDropdown} />
 						</BottomSheetHeader>

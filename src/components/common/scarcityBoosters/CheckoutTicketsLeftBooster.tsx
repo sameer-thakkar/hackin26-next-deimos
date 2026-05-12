@@ -3,8 +3,7 @@ import { css } from '@headout/pixie/css';
 import { TicketsLeftIconBoosterBackground } from 'Assets/svg/scarcityBoosters';
 
 import PlatformUtils from 'Utils/platformUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 export const checkoutBoosterWrapperStyles = css({
 	display: 'flex',
@@ -63,18 +62,19 @@ export const CheckoutTicketsLeftBooster = ({
 }: {
 	ticketCount: number;
 }) => {
+	const intl = useIntlAdapter();
 	const isMobile = !PlatformUtils.isDesktop();
 	return (
 		<div className={checkoutBoosterWrapperStyles}>
 			<TicketsLeftIconBoosterBackground className='background' />
 			{isMobile
-				? strings.formatString(
-						strings.SCARCITY_BOOSTERS.TICKETS_LEFT
-							.X_TICKETS_LEFT_GET_YOURS,
+				? intl.formatMessage(
+						'SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT_GET_YOURS',
 						ticketCount,
 				  )
-				: strings.SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT
-						.CONFIRM_YOUR_TICKETS}
+				: intl.t(
+						'SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT.CONFIRM_YOUR_TICKETS',
+				  )}
 		</div>
 	);
 };

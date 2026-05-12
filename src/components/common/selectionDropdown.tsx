@@ -10,8 +10,7 @@ import { TickSvg } from 'Assets/svg/checkout';
 import { ChevronDownSvg } from 'Assets/svg/product';
 
 import { formatErrorMessage } from 'Utils/validationUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -135,6 +134,7 @@ const SelectionDropdown = ({
 	forceValidate,
 	onDropdownOpen,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const [isOpen, toggleDropdown] = React.useState(false);
 	const dropdown = React.useRef(null);
 	React.useEffect(() => {
@@ -211,7 +211,7 @@ const SelectionDropdown = ({
 					>
 						{selectedLabel ||
 							selectedValue ||
-							strings.SELECT_OPTION}
+							intl.t('SELECT_OPTION')}
 					</Text>
 				</div>
 				<ChevronDownSvg className='down-arrow' />
@@ -226,7 +226,7 @@ const SelectionDropdown = ({
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 						color={colors.WARNING_RED_1}
 					>
-						{formatErrorMessage(strings.PLEASE_SELECT)}
+						{formatErrorMessage(intl, intl.t('PLEASE_SELECT'))}
 					</Text>
 				</div>
 			</Conditional>

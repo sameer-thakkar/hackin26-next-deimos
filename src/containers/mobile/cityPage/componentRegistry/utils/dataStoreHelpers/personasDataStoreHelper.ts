@@ -1,6 +1,5 @@
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import type { TStoreState } from 'Zustand/type';
-
-import { getCurrentCityCode } from 'Utils/stateUtils';
 
 export const PersonasDataStoreHelper = {
 	storeLoadedData: (data: any, props?: any) => {
@@ -8,16 +7,13 @@ export const PersonasDataStoreHelper = {
 		const { currentCityCode, addPersonas } = props ?? {};
 		addPersonas(currentCityCode, personaAffinities);
 	},
-	rStoreLoadedDataPropsSelector: (state: any) => {
-		const currentCityCode = getCurrentCityCode(state);
-		return {
-			currentCityCode,
-		};
-	},
+	rStoreLoadedDataPropsSelector: () => ({}),
 	zStoreLoadedDataPropsSelector: (state: TStoreState) => {
 		const { addPersonas } = state;
+		const currentCityCode = getCurrentCityCode(state);
 		return {
 			addPersonas,
+			currentCityCode,
 		};
 	},
 };

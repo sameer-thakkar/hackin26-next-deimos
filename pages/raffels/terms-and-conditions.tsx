@@ -1,4 +1,5 @@
 import React from 'react';
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
 
 import RaffelsPolicy from 'Components/common/raffelsPolicy';
 
@@ -20,5 +21,9 @@ const RaffelsPolicyPage = () => {
 		</>
 	);
 };
+
+export const getServerSideProps = createLegalPolicyGetServerSideProps({
+	includeOptionalNamespaces: ['RAFFLE_TERMS'],
+});
 
 export default RaffelsPolicyPage;

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { shallow } from 'zustand/shallow';
+import { getCityByCode, getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { generateProductListKey } from 'Zustand/slices/productList/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -16,8 +17,6 @@ import {
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getCityUrl } from 'Utils/cityUtils';
 import {
-	getCity,
-	getCurrentCityCode,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 	getDeviceType,
@@ -34,9 +33,10 @@ import {
 export const useMastheadData = ({
 	collectionId,
 	secondaryCityCode,
+	intl,
 }: TUseMastheadDataOptions) => {
 	const language = useSelector(getCurrentLanguageCode);
-	const currentCityCode = useSelector(getCurrentCityCode);
+	const currentCityCode = useZStore(getCurrentCityCode) || '';
 	const currency = useSelector(getCurrentCurrency);
 
 	const loadCollection = useZStore(state => state.loadCollection);
@@ -49,14 +49,16 @@ export const useMastheadData = ({
 		shallow,
 	);
 
-	const { deviceType, cityInfo, guestCount } = useSelector(state => ({
+	const { deviceType, guestCount } = useSelector(state => ({
 		deviceType: getDeviceType(state),
-		cityInfo: getCity(
-			state,
-			secondaryCityCode || collection?.primaryCity?.code,
-		),
 		guestCount: getGuestCount(state),
 	}));
+	const cityInfo = useZStore(state =>
+		getCityByCode(
+			state,
+			secondaryCityCode || collection?.primaryCity?.code || '',
+		),
+	);
 
 	const cityCode = secondaryCityCode || collection?.primaryCity?.code;
 
@@ -118,7 +120,9 @@ export const useMastheadData = ({
 	const isCurated = CURATED_HEADER_COLLECTION_IDS.includes(
 		Number(collectionId),
 	);
-	const cityHref = getCityUrl({ city: cityInfo, paramLang: language });
+	const cityHref = cityInfo
+		? getCityUrl({ city: cityInfo, paramLang: language })
+		: '';
 
 	const totalServed =
 		guestCount === FALLBACK_GUEST_COUNT
@@ -139,15 +143,13 @@ export const useMastheadData = ({
 	);
 
 	const headingText = useMemo(
-		() => getHeadingText(collection, isCurated),
-		// eslint-disable-next-line react-hooks/exhaustive-deps -- language triggers re-evaluation of translated strings
-		[collection, isCurated, language],
+		() => getHeadingText(collection, isCurated, intl),
+		[collection, isCurated, intl],
 	);
 
 	const descriptionText = useMemo(
-		() => getDescriptionText(collection, isCurated, poiCount),
-		// eslint-disable-next-line react-hooks/exhaustive-deps -- language triggers re-evaluation of translated strings
-		[collection, isCurated, poiCount, language],
+		() => getDescriptionText(collection, isCurated, poiCount, intl),
+		[collection, isCurated, poiCount, intl],
 	);
 
 	const ratingsInfo = collection?.ratings
@@ -163,9 +165,14 @@ export const useMastheadData = ({
 	const hasRanking = hasTopRanking(collectionRanking);
 
 	const rankingText = useMemo(
-		() => getRankingText(cityDisplayName, hasRanking, collectionRanking),
-		// eslint-disable-next-line react-hooks/exhaustive-deps -- language triggers re-evaluation of translated strings
-		[hasRanking, collectionRanking, cityDisplayName, language],
+		() =>
+			getRankingText(
+				cityDisplayName,
+				hasRanking,
+				collectionRanking,
+				intl,
+			),
+		[hasRanking, collectionRanking, cityDisplayName, intl],
 	);
 
 	return {

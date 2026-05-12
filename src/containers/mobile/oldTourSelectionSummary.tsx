@@ -11,9 +11,9 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { formatTime, getDayName } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { COMBO_SUBSTEP, FLEXIBLE_START_TIME } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -104,6 +104,7 @@ const TourSelectionSummary = ({
 	jumpToStep,
 	jumpToSubstep,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const { tourIds, tourMap } = pricing;
 
 	const tourSteps = tourIds.map((tourId: any, index: any) => {
@@ -115,7 +116,7 @@ const TourSelectionSummary = ({
 			if (selectionState && index + 1 < currentStep) {
 				const { selectedTourDate, selectedTourTime } = selectionState;
 				const dayJSDate = dayjs(selectedTourDate);
-				const day = getDayName(dayJSDate);
+				const day = getDayName(dayJSDate, intl);
 				const formattedDate = dayJSDate.format('D MMMM, YYYY');
 				if (selectedTourTime === FLEXIBLE_START_TIME) {
 					tourSelectionText = `${day}, ${formattedDate}`;
@@ -169,7 +170,9 @@ const TourSelectionSummary = ({
 				</TourSelections>
 				<EditSection>
 					<Conditional if={index + 1 < currentStep}>
-						<LSpan className='edit-text'>{strings.CMN_EDIT}</LSpan>
+						<LSpan className='edit-text'>
+							{intl.t('CMN_EDIT')}
+						</LSpan>
 					</Conditional>
 				</EditSection>
 			</TourDetails>

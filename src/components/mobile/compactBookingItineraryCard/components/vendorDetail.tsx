@@ -6,8 +6,7 @@ import LinkCTA from 'Components/common/linkCTA';
 
 import { useSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import { trackEvent } from 'Utils/analytics';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const layoutStyle = css({
 	color: 'semantic.text.grey.2',
@@ -35,6 +34,7 @@ export const VendorDetails = ({
 	ids: string[];
 	openVendorSwipesheet?: () => void;
 }) => {
+	const intl = useIntlAdapter();
 	const onClickHandler = (e: MouseEvent) => {
 		e.stopPropagation();
 		trackEvent({
@@ -55,7 +55,7 @@ export const VendorDetails = ({
 	return (
 		<button className={layoutStyle} onClick={onClickHandler}>
 			<div className={inlineELStyle}>
-				{`${strings.PARTNER_INFO.SUPPLIED_BY} `}
+				{`${intl.t('PARTNER_INFO.SUPPLIED_BY')} `}
 			</div>
 			<LinkCTA
 				as='div'

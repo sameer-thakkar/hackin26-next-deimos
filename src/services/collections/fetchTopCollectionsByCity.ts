@@ -22,7 +22,7 @@ export const fetchTopCollectionsByCity = async ({
 	subCategoryId,
 	personaAffinityId,
 }: TParams) => {
-	const baseUrl = `${getApiCDNBaseUrlV2({})}/api/v1/collection/top/list/`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v1/collection/top/list/`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		...(cityCode && cityCode !== GLOBAL_CITY_CODE && { city: cityCode }),

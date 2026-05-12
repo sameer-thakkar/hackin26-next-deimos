@@ -11,8 +11,7 @@ import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { checkIfArabianGrandPrixProduct } from 'Utils/bookingFlowUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -192,6 +191,7 @@ const BookPageBanner = ({
 	containerStyles = {},
 	disableXMargin = false,
 }: BookPageBannerProps) => {
+	const intl = useIntlAdapter();
 	const [clampText, setClampText] = useState(shouldClampText);
 	const [isTextClamped, setIsTextClamped] = useState(false);
 	const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
@@ -226,7 +226,7 @@ const BookPageBanner = ({
 				{showHeading && !isArabianGrandPrixProduct && (
 					<LSpan className='banner-heading'>
 						<Icon svg={InfoCircle} width={20} height={20} />{' '}
-						{strings.IMPORTANT_INFORMATION}
+						{intl.t('IMPORTANT_INFORMATION')}
 					</LSpan>
 				)}
 				<div className='markdown-wrapper'>
@@ -234,7 +234,7 @@ const BookPageBanner = ({
 				</div>
 				{clampText && isTextClamped && (
 					<button className='read-more-button' onClick={unClampText}>
-						{strings.PPRM_READ_MORE}
+						{intl.t('PPRM_READ_MORE')}
 					</button>
 				)}
 			</div>

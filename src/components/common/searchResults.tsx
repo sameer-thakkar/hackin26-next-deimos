@@ -140,11 +140,11 @@ const SearchResultsElements = ({
 								if (!imageUrl) imageUrl = result?.imageURL;
 								pageLinkHref = isRecentSearches
 									? recentSearchCityAs
-									: urlSlug ??
-									  (urlSlugs &&
+									: (urlSlugs &&
 											urlSlugs[
 												lang ? lang.toUpperCase() : 'EN'
-											]);
+											]) ??
+									  urlSlug;
 								break;
 							case 'collections':
 								pageLinkHref = isRecentSearches
@@ -166,8 +166,8 @@ const SearchResultsElements = ({
 						if (isNearBy) {
 							if (!imageUrl) imageUrl = result?.imageURL;
 							pageLinkHref =
-								urlSlug ??
-								urlSlugs?.[lang?.toUpperCase() || 'EN'];
+								urlSlugs?.[lang?.toUpperCase() || 'EN'] ??
+								urlSlug;
 						}
 						if (isTopCollections) {
 							pageLinkHref =

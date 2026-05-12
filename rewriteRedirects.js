@@ -39,6 +39,143 @@ const apiRewrites = [
 ];
 
 const internalRewrites = [
+	// Next.js data fetches use `/_next/data/:buildId/*.json`. Public SEO rewrites below
+	// match paths without a `.json` tail or with different final segments (`p-2` vs
+	// `p-2.json`, `filter-x` vs `filter-x.json`, etc.), so data requests skipped rewrites
+	// and GSSP missed `query` params. Mirror every internal SEO rule in the same order.
+	// experience (tour)
+	{
+		source: '/_next/data/:buildId/:lang/:slug/(.*)e-:id(\\d+).json',
+		destination: '/_next/data/:buildId/:lang/tour/:id.json',
+	},
+	{
+		source: '/_next/data/:buildId/:slug/(.*)e-:id(\\d+).json',
+		destination:
+			'/_next/data/:buildId/en/tour/:id.json?isRWFallbackLang=true',
+	},
+	{
+		source: '/_next/data/:buildId/:lang/bilink-generator.json',
+		destination: '/_next/data/:buildId/bilink-generator.json',
+	},
+	// collection
+	{
+		source: '/_next/data/:buildId/:lang/(.*)-c-:id(\\d+).json',
+		destination: '/_next/data/:buildId/:lang/collection/:id.json',
+	},
+	{
+		source: '/_next/data/:buildId/(.*)-c-:id(\\d+).json',
+		destination:
+			'/_next/data/:buildId/en/collection/:id.json?isRWFallbackLang=true',
+	},
+	// category (city-scoped)
+	{
+		source: '/_next/data/:buildId/:lang/(.*)-ca-:id(\\d+)~:cityId(\\d+).json',
+		destination:
+			'/_next/data/:buildId/:lang/category/:id.json?cityId=:cityId',
+	},
+	{
+		source: '/_next/data/:buildId/(.*)-ca-:id(\\d+)~:cityId(\\d+).json',
+		destination:
+			'/_next/data/:buildId/en/category/:id.json?cityId=:cityId&isRWFallbackLang=true',
+	},
+	// subcategory
+	{
+		source: '/_next/data/:buildId/:lang/(.*)-sc-:id(\\d+)~:cityId(\\d+).json',
+		destination:
+			'/_next/data/:buildId/:lang/subcategory/:id.json?cityId=:cityId',
+	},
+	{
+		source: '/_next/data/:buildId/(.*)-sc-:id(\\d+)~:cityId(\\d+).json',
+		destination:
+			'/_next/data/:buildId/en/subcategory/:id.json?cityId=:cityId&isRWFallbackLang=true',
+	},
+	// global category
+	{
+		source: '/_next/data/:buildId/:lang/(.*)-glca-:id(\\d+).json',
+		destination: '/_next/data/:buildId/:lang/category/:id.json',
+	},
+	{
+		source: '/_next/data/:buildId/(.*)-glca-:id(\\d+).json',
+		destination:
+			'/_next/data/:buildId/en/category/:id.json?isRWFallbackLang=true',
+	},
+	// global subcategory
+	{
+		source: '/_next/data/:buildId/:lang/(.*)-glsc-:id(\\d+).json',
+		destination: '/_next/data/:buildId/:lang/subcategory/:id.json',
+	},
+	{
+		source: '/_next/data/:buildId/(.*)-glsc-:id(\\d+).json',
+		destination:
+			'/_next/data/:buildId/en/subcategory/:id.json?isRWFallbackLang=true',
+	},
+	// cities sitemap (lang) — longest match first
+	{
+		source: '/_next/data/:buildId/:lang/cities/filter-:filter/p-:page(\\d+).json',
+		destination:
+			'/_next/data/:buildId/:lang/cities/sitemap/:filter/:page.json',
+	},
+	{
+		source: '/_next/data/:buildId/:lang/cities/filter-:filter.json',
+		destination: '/_next/data/:buildId/:lang/cities/sitemap/:filter.json',
+	},
+	{
+		source: '/_next/data/:buildId/:lang/cities.json',
+		destination: '/_next/data/:buildId/:lang/cities/sitemap.json',
+	},
+	// cities sitemap (no lang in URL)
+	{
+		source: '/_next/data/:buildId/cities/filter-:filter/p-:page(\\d+).json',
+		destination: '/_next/data/:buildId/cities/sitemap/:filter/:page.json',
+	},
+	{
+		source: '/_next/data/:buildId/cities/filter-:filter.json',
+		destination: '/_next/data/:buildId/cities/sitemap/:filter.json',
+	},
+	{
+		source: '/_next/data/:buildId/cities.json',
+		destination: '/_next/data/:buildId/cities/sitemap.json',
+	},
+	// persona
+	{
+		source: '/_next/data/:buildId/:lang/(.*)city-:city/(.*)-p-:personaId.json',
+		destination: '/_next/data/:buildId/:lang/cities/:city/:personaId.json',
+	},
+	{
+		source: '/_next/data/:buildId/(.*)-city-:city/(.*)-p-:personaId.json',
+		destination:
+			'/_next/data/:buildId/en/cities/:city/:personaId.json?isRWFallbackLang=true',
+	},
+	// cities landing (city- slug)
+	{
+		source: '/_next/data/:buildId/:lang/(.*)city-:city(\\D+).json',
+		destination: '/_next/data/:buildId/:lang/cities/:city.json',
+	},
+	{
+		source: '/_next/data/:buildId/(.*)-city-:city(\\D+).json',
+		destination:
+			'/_next/data/:buildId/en/cities/:city.json?isRWFallbackLang=true',
+	},
+	// places to visit
+	{
+		source: '/_next/data/:buildId/:lang/(.*)-pv-:city(\\D+).json',
+		destination: '/_next/data/:buildId/:lang/places-to-visit/:city.json',
+	},
+	{
+		source: '/_next/data/:buildId/(.*)-pv-:city(\\D+).json',
+		destination:
+			'/_next/data/:buildId/en/places-to-visit/:city.json?isRWFallbackLang=true',
+	},
+	{
+		source: '/_next/data/:buildId/post-covid19-travelling-to-:country.json',
+		destination:
+			'/_next/data/:buildId/post-covid-attraction-tracker/:country.json',
+	},
+	{
+		source: '/_next/data/:buildId/tours/:city.json',
+		destination:
+			'/_next/data/:buildId/en/tours/:city.json?isRWFallbackLang=true',
+	},
 	// experience page
 	// Weird bug with nextJS. asPath with nested url is not accurate.
 	// This is causing infinite redirection. Accurate query lang is not present in ctx object :/.

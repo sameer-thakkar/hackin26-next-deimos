@@ -11,7 +11,7 @@ import { css, cx } from '@headout/pixie/css';
 
 import LinkCTA from 'Components/common/linkCTA';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -114,6 +114,7 @@ export const ReactMarkdownRenderer = ({
 	isFGT?: boolean;
 	hasTopPadding?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const markdownComponents = useMemo(
 		() =>
 			enableExternalLinksPopup
@@ -211,7 +212,7 @@ export const ReactMarkdownRenderer = ({
 		<Content $hasTopBorder={hasTopBorder} $hasTopPadding={hasTopPadding}>
 			<Conditional if={isFGT}>
 				<div className={cx('tip-nudge-text', tipNudgeText)}>
-					{strings.FREE_GT_VARIANT_INFO_HEADING}
+					{intl.t('FREE_GT_VARIANT_INFO_HEADING')}
 				</div>
 			</Conditional>
 			<ReactMarkdown

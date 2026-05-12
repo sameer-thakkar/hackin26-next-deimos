@@ -10,4 +10,7 @@
   done
 )
 # END_HAC_PRE_LINT_SNAPSHOT
+if git diff --cached --name-only | grep -q '^src/i18n/messages/'; then
+	pnpm i18n:check-parity
+fi
 pnpm lint-staged

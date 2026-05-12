@@ -4,7 +4,7 @@ import styled from 'styled-components';
 
 import { LeftArrowSvg, RightArrowSvg } from 'Assets/svg/productPage';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 
@@ -75,12 +75,13 @@ const NavigationButtons = ({
 	nextSlide,
 	size = 'default',
 }: Props) => {
+	const intl = useIntlAdapter();
 	return (
 		<NavigationArrowsContainer>
 			<ArrowButtonContainer
 				disabled={!showLeftArrow}
 				onClick={prevSlide}
-				aria-label={strings.PREVIOUS}
+				aria-label={intl.t('PREVIOUS')}
 				$size={size}
 			>
 				<LeftArrowSvg />
@@ -88,7 +89,7 @@ const NavigationButtons = ({
 			<ArrowButtonContainer
 				disabled={!showRightArrow}
 				onClick={nextSlide}
-				aria-label={strings.NEXT}
+				aria-label={intl.t('NEXT')}
 				$size={size}
 			>
 				<RightArrowSvg />

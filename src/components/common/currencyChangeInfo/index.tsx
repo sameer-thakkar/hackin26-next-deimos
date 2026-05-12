@@ -9,6 +9,8 @@ import Conditional from 'Components/common/conditional';
 import { getBillableCurrencyMessageAndDescription } from 'Components/desktop/bookingItineraryCard/components/billableCurrencyUtil';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import { CurrencyChangeInfoIcon } from './CurrencyChangeInfoIcon';
 
 interface ICurrencyChangeInfo {
@@ -32,6 +34,7 @@ export const CurrencyChangeInfo = ({
 		height: 14,
 	},
 }: ICurrencyChangeInfo) => {
+	const intl = useIntlAdapter();
 	const {
 		billableCurrency,
 		billablePriceAsString,
@@ -56,6 +59,7 @@ export const CurrencyChangeInfo = ({
 
 	const { toolTipMessage: billableCurrencyInfo } =
 		getBillableCurrencyMessageAndDescription({
+			intl,
 			showUserBillableCurrency,
 			userBillableCurrency,
 			userBillableCurrencyCode,

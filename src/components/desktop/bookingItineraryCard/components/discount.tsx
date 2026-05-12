@@ -6,8 +6,7 @@ import Conditional from 'Components/common/conditional';
 
 import { useDelay } from 'Hooks/useDelay';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 
@@ -28,6 +27,7 @@ const Layout = styled.div`
 `;
 
 export const Discount = ({ id }: { id: string }) => {
+	const intl = useIntlAdapter();
 	const {
 		inventoryDiscount,
 		discountLabel,
@@ -57,7 +57,7 @@ export const Discount = ({ id }: { id: string }) => {
 				</Conditional>
 				<Conditional if={walletCreditsUsed > 0}>
 					<PriceDetail
-						selection={strings.DISCOUNT.CREDITS}
+						selection={intl.t('DISCOUNT.CREDITS')}
 						price={`- ${walletCreditsAsString}`}
 						customTextColor={colors.GREEN_3}
 					/>

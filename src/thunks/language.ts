@@ -1,21 +1,19 @@
+import { fetchLanguageList } from 'Services/language/fetchLanguageList';
+
 import { notify } from 'Components/common/notify';
 
-import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { receiveLanguages, requestLanguages } from 'Actions/language';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-export const fetchLanguages = () => (dispatch: any, getState: any) => {
-	const url = `${getApiCDNBaseUrlV2({
-		state: getState(),
-	})}/api/v1/language/list`;
+export const fetchLanguages = () => (dispatch: any, _getState: any) => {
+	const url = `${getApiCDNBaseUrlV2()}/api/v1/language/list`;
 
 	dispatch(requestLanguages());
 
-	return fetch(url)
-		.then(response => response.json())
+	return fetchLanguageList()
 		.then(json => {
 			dispatch(receiveLanguages({ list: json, url }));
 		})

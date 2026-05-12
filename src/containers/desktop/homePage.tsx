@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -12,16 +13,11 @@ import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
-import DownloadAppSection from 'Components/common/downloadAppSection';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
-import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import ProductCardList from 'Components/common/productCardList';
 import StaticBanner from 'Components/common/staticBanner';
-import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import NavigationButtons from 'Components/desktop/navigationButtons';
-import RecentlyViewedProductList from 'Components/desktop/recentlyViewedListWrapper';
-import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
@@ -32,6 +28,8 @@ import {
 	mapStateToProps,
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
@@ -42,7 +40,6 @@ import {
 	SEARCH_LOCATION,
 	TOP_RECOMMENDATIONS_QA_MARKER,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const ReviewsSection = dynamic(
 	() =>
@@ -62,6 +59,39 @@ const PartnersSection = dynamic(
 	{
 		ssr: false,
 	},
+);
+const DownloadAppSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'desktopHomeDownloadAppSection' */ 'Components/common/downloadAppSection'
+		),
+);
+const HowHOWorksCarouselSlice = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'desktopHomeHowHowWorksCarouselSlice' */ 'Components/common/howHOWorksCarouselSlice'
+		),
+);
+const ThingsToDoSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'desktopHomeThingsToDoSection' */ 'Components/common/thingsToDoSection'
+		),
+);
+const RecentlyViewedProductList = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'desktopHomeRecentlyViewedListWrapper' */ 'Components/desktop/recentlyViewedListWrapper'
+		),
+	{
+		ssr: false,
+	},
+);
+const TopAttractionSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'desktopHomeTopAttractionSection' */ 'Components/desktop/topAttractionSection'
+		),
 );
 
 /* Styled Components */
@@ -92,11 +122,36 @@ const HomePage = ({
 	helmetFunctions,
 	onMountDispatch,
 }: HomePageProps) => {
+	const intl = useIntlAdapter();
 	const headoutPicksCarouselRef = useRef<TSwiperRefActions>(null);
 	const citiesCarouselRef = useRef<TSwiperRefActions>(null);
 
 	const headoutPicksSwiperProps = useSwiperArrows();
 	const citiesSwiperProps = useSwiperArrows();
+	const slideToPreviousCity = useCallback(() => {
+		citiesCarouselRef.current?.prevSlide?.();
+	}, []);
+	const slideToNextCity = useCallback(() => {
+		citiesCarouselRef.current?.nextSlide?.();
+	}, []);
+	const slideToPreviousHeadoutPick = useCallback(() => {
+		headoutPicksCarouselRef.current?.prevSlide?.();
+	}, []);
+	const slideToNextHeadoutPick = useCallback(() => {
+		headoutPicksCarouselRef.current?.nextSlide?.();
+	}, []);
+
+	const router = useRouter();
+	const routerLocation = useMemo(
+		() =>
+			getLocationObjectFromRouter(
+				router.query,
+				router.pathname,
+				router.asPath,
+			),
+		[router.query, router.pathname, router.asPath],
+	);
+	const resolvedLocation = location ?? routerLocation;
 
 	useEffect(() => {
 		onMountDispatch?.();
@@ -105,7 +160,7 @@ const HomePage = ({
 
 	if (inTransition) return null;
 
-	const { query } = location;
+	const { query } = resolvedLocation;
 	const { lang } = query;
 
 	return (
@@ -115,7 +170,7 @@ const HomePage = ({
 				banner={BANNER_HOMEPAGE}
 				searchBarProps={{
 					searchLocation: SEARCH_LOCATION.LEFT,
-					location,
+					location: resolvedLocation,
 					autoScrollOnFocus: true,
 				}}
 			/>
@@ -129,11 +184,11 @@ const HomePage = ({
 					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 					HOME_PAGE.RECENTLY_VIEWED,
 				)}
-				title={strings.CONTINUE_BOOKING}
+				title={intl.t('CONTINUE_BOOKING')}
 			/>
 			<div className='core-column-container'>
 				<FeedSectionHeader
-					title={strings.HOME_PAGE.CITIES_HEADING}
+					title={intl.t('HOME_PAGE.CITIES_HEADING')}
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.TOP_DESTINATIONS,
@@ -148,8 +203,8 @@ const HomePage = ({
 						<NavigationButtons
 							showLeftArrow={citiesSwiperProps.showLeftArrow}
 							showRightArrow={citiesSwiperProps.showRightArrow}
-							prevSlide={citiesCarouselRef.current?.prevSlide}
-							nextSlide={citiesCarouselRef.current?.nextSlide}
+							prevSlide={slideToPreviousCity}
+							nextSlide={slideToNextCity}
 						/>
 					</SectionHeaderRightContainer>
 				</FeedSectionHeader>
@@ -169,13 +224,13 @@ const HomePage = ({
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 						HOME_PAGE.TOP_RECOMMENDATIONS,
 					)}
-					title={strings.CTP_CFP_HEADOUT_PICKS.title}
+					title={intl.t('CTP_CFP_HEADOUT_PICKS.title')}
 				>
 					<NavigationButtons
 						showLeftArrow={headoutPicksSwiperProps.showLeftArrow}
 						showRightArrow={headoutPicksSwiperProps.showRightArrow}
-						prevSlide={headoutPicksCarouselRef.current?.prevSlide}
-						nextSlide={headoutPicksCarouselRef.current?.nextSlide}
+						prevSlide={slideToPreviousHeadoutPick}
+						nextSlide={slideToNextHeadoutPick}
 					/>
 				</FeedSectionHeader>
 				<ProductCardList

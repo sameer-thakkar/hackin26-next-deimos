@@ -21,6 +21,7 @@ import {
 	getProduct,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { removeAllRecommendationBookingStore } from 'Actions/booking';
 
@@ -29,9 +30,9 @@ import {
 	DEVICE_TYPE,
 	F1_EXPERIENCE_DATE_MAP,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 type ContentBookButtonElementsProps = {
+	id?: string | number;
 	product?: any;
 	booking?: any;
 	location?: any;
@@ -55,15 +56,19 @@ const ContentBookButtonElements = ({
 	inventoryData,
 	showLoader = false,
 }: ContentBookButtonElementsProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const [isLoading, setLoading] = useState(false);
 
 	const isProductAvailable = () => {
-		const { listingPrice } = product;
-		return Boolean(listingPrice);
+		return Boolean(product?.listingPrice);
 	};
 
 	const handleCTAClick = () => {
+		if (!booking || !product) {
+			return;
+		}
+
 		let flowType;
 		const isMultiVariantCombo = checkIfMultiVariantComboProduct(product);
 		if (!(isMultiVariantCombo && !selectedVariantId) && !inventoryData) {
@@ -144,15 +149,15 @@ const ContentBookButtonElements = ({
 
 		switch (true) {
 			case !isProductAvailable():
-				return strings.CMN_UNAVAILABLE;
+				return intl.t('CMN_UNAVAILABLE');
 			case isOpenDated && !hasComboVariants(product):
-				return strings.CBB_BOOK_NOW;
+				return intl.t('CBB_BOOK_NOW');
 			case isMultiVariantCombo && !selectedVariantId:
-				return strings.CBB_CHECK_AVAIL;
+				return intl.t('CBB_CHECK_AVAIL');
 			default:
 				return isMultiVariantCombo
-					? strings.NEXT
-					: strings.CBB_CHECK_AVAIL;
+					? intl.t('NEXT')
+					: intl.t('CBB_CHECK_AVAIL');
 		}
 	};
 
@@ -183,6 +188,8 @@ const ContentBookButtonElements = ({
 		};
 	}, [setLoaderView]);
 
+	if (!booking || !product) return null;
+
 	let buttonState: 'loading' | 'disabled' | 'default';
 
 	switch (true) {
@@ -210,14 +217,22 @@ const ContentBookButtonElements = ({
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { id } = ownProps.router.query;
+	const { id: routeId } = ownProps.router.query;
+	const id = routeId || ownProps.id || ownProps.product?.id;
+	const params = {
+		...ownProps.params,
+		...ownProps.router.query,
+		id,
+	};
+
 	return {
-		product: getProduct(state, id),
+		product: getProduct(state, id) || ownProps.product,
 		booking: getBooking(state, id),
 		location: ownProps.router,
-		params: ownProps.router.query,
+		params,
 		selectedVariantId: getSelectedVariantId(state, String(id)),
-		inventoryData: getCalendarInventories(state, id),
+		inventoryData:
+			getCalendarInventories(state, id) || ownProps.inventoryData,
 	};
 };
 

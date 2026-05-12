@@ -24,10 +24,9 @@ import {
 import { getDateDayAndMonth } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { getAllPaxTypes } from 'Reducers/paxStore';
-
-import { strings } from 'Constants/strings';
 
 import { Heading, RowLayout } from './style';
 
@@ -79,6 +78,7 @@ const TourDetails = ({
 	shouldTriggerDateAnimation: boolean;
 	tourNumber: number;
 }) => {
+	const intl = useIntlAdapter();
 	const lang = useSelector(getCurrentLanguageCode);
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
@@ -222,8 +222,8 @@ const TourDetails = ({
 								]}
 							>
 								<>
-									{strings.formatString(
-										strings.GROUP_OF,
+									{intl.formatMessage(
+										'GROUP_OF',
 										guestCount ?? 0,
 									)}
 								</>

@@ -12,6 +12,7 @@
 	],
 	"plugins": [
 		"@typescript-eslint",
+		"deimos",
 		"prettier",
 		"react",
 		"jsx-a11y",
@@ -38,7 +39,7 @@
 					["^Containers", "^(/.*|$)"],
 					["^Components", "^(/.*|$)"],
 					["^Assets", "^(/.*|$)"],
-					["^Hooks", "^Contexts", "^Utils", "^(/.*|$)"],
+					["^Hooks", "^Contexts", "^Utils", "^I18n", "^(/.*|$)"],
 					[
 						"^Store",
 						"^Thunks",
@@ -118,7 +119,8 @@
 				"patterns": ["styled-components"]
 			}
 		],
-		"@typescript-eslint/consistent-type-imports": "warn"
+		"@typescript-eslint/consistent-type-imports": "warn",
+		"deimos/require-shallow-same-path-query-navigation": "error"
 	},
 	"overrides": [
 		{

@@ -64,6 +64,7 @@ function Paginator({
 			<li className={'back-arrow ' + (disablePrev ? 'disable' : '')}>
 				{basePath && currentPage !== 1 ? (
 					<Link
+						prefetch={false}
 						as={
 							basePath +
 							(currentPage - 1 !== 1
@@ -94,6 +95,7 @@ function Paginator({
 				>
 					{basePath ? (
 						<Link
+							prefetch={false}
 							as={
 								basePath +
 								(index !== 0 ? getPageSlug(index + 1) : '')
@@ -111,7 +113,10 @@ function Paginator({
 			))}
 			<li className={'next-arrow ' + (disableNext ? 'disable' : '')}>
 				{basePath && currentPage !== totalPages ? (
-					<Link href={basePath + `p-${currentPage + 1}`}>
+					<Link
+						prefetch={false}
+						href={basePath + `p-${currentPage + 1}`}
+					>
 						<ChevronRightSvg />
 					</Link>
 				) : (

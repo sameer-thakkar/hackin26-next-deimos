@@ -8,7 +8,7 @@ import Modal from 'Components/common/modalRevamped';
 
 import { CrossSvg, ShieldSvg } from 'Assets/svg/productPage';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -138,6 +138,7 @@ type Props = {
 };
 
 const Alert = ({ images, info }: Props) => {
+	const intl = useIntlAdapter();
 	const [modalActive, setModalActive] = React.useState(false);
 
 	const toggleModal = () => {
@@ -176,7 +177,7 @@ const Alert = ({ images, info }: Props) => {
 						</ModalImages>
 						<ModalContent>
 							<ContentTitle>
-								{strings.SANITARY_ALERT.TITLE}
+								{intl.t('SANITARY_ALERT.TITLE')}
 							</ContentTitle>
 							<div className='info'>
 								{/* @ts-expect-error TS(2786): 'HtmlSection' cannot be used as a JSX component. */}
@@ -189,11 +190,11 @@ const Alert = ({ images, info }: Props) => {
 			<AlertIcon>
 				<ShieldSvg />
 			</AlertIcon>
-			<AlertTitle>{strings.SANITARY_ALERT.TITLE}</AlertTitle>
+			<AlertTitle>{intl.t('SANITARY_ALERT.TITLE')}</AlertTitle>
 			<AlertDescription>
-				{strings.SANITARY_ALERT.DESCRIPTION}{' '}
+				{intl.t('SANITARY_ALERT.DESCRIPTION')}{' '}
 				<AlertReadMore onClick={toggleModal}>
-					{strings.SANITARY_ALERT.READ_MORE}
+					{intl.t('SANITARY_ALERT.READ_MORE')}
 				</AlertReadMore>
 			</AlertDescription>
 		</Wrapper>

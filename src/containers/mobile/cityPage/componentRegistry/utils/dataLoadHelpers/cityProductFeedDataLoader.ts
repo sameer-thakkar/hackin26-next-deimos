@@ -14,7 +14,7 @@ export const cityProductFeedDataLoader = async (props: {
 }) => {
 	const { section, cityCode, lang, storeLoadedData } = props;
 	const { endpoint } = section;
-	const url = `${getApiCDNBaseUrlV2({})}${endpoint}`;
+	const url = `${getApiCDNBaseUrlV2()}${endpoint}`;
 	const promiseList: Promise<any>[] = [];
 	promiseList.push(fetch(url).then(res => res.json()));
 	promiseList.push(fetchCityBlogs(cityCode, lang, 'MOBILE_WEB'));

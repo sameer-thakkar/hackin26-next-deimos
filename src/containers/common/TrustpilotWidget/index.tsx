@@ -18,16 +18,20 @@ import { getTrustPilotWidgetLanguageLocale } from 'Containers/common/TrustpilotW
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import { DEFAULT_LANG } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const TrustpilotWidget = ({
 	height = '150px',
 	lang = DEFAULT_LANG,
 	isDesktop = true,
-	subText = strings.TRUSTPILOT_WIDGET_CAPTION_DESKTOP,
+	subText,
 	theme = 'light',
 }: TTrustpilotWidgetProps) => {
+	const intl = useIntlAdapter();
+	const resolvedSubText =
+		subText ?? intl.t('TRUSTPILOT_WIDGET_CAPTION_DESKTOP');
 	useLayoutEffect(() => {
 		if ((window as any).Trustpilot) {
 			// Reinitialize Trustpilot widget on client-side navigation
@@ -65,13 +69,13 @@ const TrustpilotWidget = ({
 						data-theme={theme}
 					></div>
 				</div>
-				<Conditional if={!!subText}>
+				<Conditional if={!!resolvedSubText}>
 					<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
 						<Text textStyle='para.medium' color={subTextColor}>
-							{subText}
+							{resolvedSubText}
 						</Text>
 						<Text textStyle='para.small' color={subTextColor}>
-							{subText}
+							{resolvedSubText}
 						</Text>
 					</RenderOneOf>
 				</Conditional>

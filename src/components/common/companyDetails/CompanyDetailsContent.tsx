@@ -4,13 +4,14 @@ import { Box, Text } from '@headout/eevee';
 
 import LinkCTA from 'Components/common/linkCTA';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import {
 	COMPANY_DETAILS,
 	LEGAL_ENTITY_REGIONS,
 	LEGAL_INFO_FIELDS,
 	LEGAL_NOTICE_FIELDS,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import Conditional from '../conditional';
 
@@ -62,11 +63,12 @@ const LegalListValue: React.FC<TLegalListValueProps> = ({
 };
 
 const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
+	const intl = useIntlAdapter();
 	return (
 		<Box className={styles.pageWrapper}>
 			<Conditional if={region === 'ROW'}>
 				<Text as='h1' className={styles.pageTitle}>
-					{strings.COMPANY_DETAILS_CONTENT.title}
+					{intl.t('COMPANY_DETAILS_CONTENT.title')}
 				</Text>
 			</Conditional>
 
@@ -78,7 +80,7 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 
 			<Box className={styles.section}>
 				<Text as='h2' className={styles.sectionTitle}>
-					{strings.COMPANY_DETAILS_CONTENT.LEGAL_INFO.title}
+					{intl.t('COMPANY_DETAILS_CONTENT.LEGAL_INFO.title')}
 				</Text>
 				<Box className={styles.contentListWrapper}>
 					{LEGAL_INFO_FIELDS.map(({ key, isArray }) => (
@@ -91,10 +93,9 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 						>
 							<Box className={styles.contentListItem}>
 								<Text className={styles.contentListItemKey}>
-									{
-										strings.COMPANY_DETAILS_CONTENT
-											.LEGAL_INFO[key]
-									}
+									{intl.t(
+										`COMPANY_DETAILS_CONTENT.LEGAL_INFO.${key}`,
+									)}
 								</Text>
 								<LegalListValue
 									value={
@@ -110,19 +111,18 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 
 			<Box className={styles.section}>
 				<Text as='h2' className={styles.sectionTitle}>
-					{strings.COMPANY_DETAILS_CONTENT.LEGAL_NOTICE.title}
+					{intl.t('COMPANY_DETAILS_CONTENT.LEGAL_NOTICE.title')}
 				</Text>
 				<Box className={styles.contentListWrapper}>
 					<Text className={styles.content}>
-						{strings.COMPANY_DETAILS_CONTENT.LEGAL_NOTICE.content}
+						{intl.t('COMPANY_DETAILS_CONTENT.LEGAL_NOTICE.content')}
 					</Text>
 					{LEGAL_NOTICE_FIELDS.map(({ key, isLink, isArray }) => (
 						<Box key={key} className={styles.contentListItem}>
 							<Text className={styles.contentListItemKey}>
-								{
-									strings.COMPANY_DETAILS_CONTENT
-										.LEGAL_NOTICE[key]
-								}
+								{intl.t(
+									`COMPANY_DETAILS_CONTENT.LEGAL_NOTICE.${key}`,
+								)}
 							</Text>
 							<LegalListValue
 								value={
@@ -138,10 +138,10 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 			<Conditional if={region === 'ROW'}>
 				<Box className={styles.section}>
 					<Text as='h2' className={styles.sectionTitle}>
-						{strings.COMPANY_DETAILS_CONTENT.ODR.title}
+						{intl.t('COMPANY_DETAILS_CONTENT.ODR.title')}
 					</Text>
 					<Text className={styles.content}>
-						{strings.COMPANY_DETAILS_CONTENT.ODR.content}
+						{intl.t('COMPANY_DETAILS_CONTENT.ODR.content')}
 					</Text>
 					<LinkCTA
 						as='anchor'

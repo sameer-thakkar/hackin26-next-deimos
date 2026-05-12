@@ -28,9 +28,7 @@ export const fetchProductCardsByCategory = async ({
 	sortType = SORT_MODE_KEY.POPULARITY,
 	mediaResourceType,
 }: TParams) => {
-	const urlBase = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v2/category/${categoryId}/product-cards/`;
+	const urlBase = `${getApiCDNBaseUrlV2()}/api/v2/category/${categoryId}/product-cards/`;
 	const url = `${addQueryParamsToUrl(urlBase, {
 		language: lang,
 		offset,

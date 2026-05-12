@@ -4,7 +4,6 @@ import { formatBookingCount } from '@headout/espeon/utils/booking';
 import { getRandomImage } from 'Utils/reviewUtils';
 
 import { COLLECTION_CARD_RANK_FONTS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import type { TCollectionCardMapperProps } from './types';
 
@@ -13,6 +12,7 @@ export const mapCollectionsToCardProps = ({
 	allCollectionProducts,
 	lang,
 	currenciesMap,
+	collectionCardLabels,
 }: TCollectionCardMapperProps) => {
 	if (!filteredCollections) return [];
 
@@ -68,17 +68,16 @@ export const mapCollectionsToCardProps = ({
 			firstUserImage,
 			secondUserImage,
 			products,
-			title: strings.TOFU_VERTICAL_COLLECTION_LAYOUT
-				.EXPERIENCES_CARD_TITLE,
-			seeAllText: strings.CMN_SEE_ALL,
+			title: collectionCardLabels.experiencesCardTitle,
+			seeAllText: collectionCardLabels.seeAll,
 			shouldShowSeeAll: products.length >= 3,
 			lang: getLanguage(lang),
 			labels: {
-				bookings: strings.TOFU.BOOKED_THIS,
-				from: strings.FROM,
-				new: strings.CMN_NEW,
-				offPercentage: strings.OFF_PERCENT,
-				cashbackText: strings.PRODUCT_CARD.CASHBACK,
+				bookings: collectionCardLabels.bookings,
+				from: collectionCardLabels.from,
+				new: collectionCardLabels.new,
+				offPercentage: collectionCardLabels.offPercentage,
+				cashbackText: collectionCardLabels.cashbackText,
 			},
 			currencyList: Object.values(currenciesMap),
 		};

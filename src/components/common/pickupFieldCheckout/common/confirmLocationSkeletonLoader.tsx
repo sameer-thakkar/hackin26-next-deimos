@@ -19,20 +19,20 @@ import type { TConfirmLocationSkeletonLoaderProps } from 'Components/common/pick
 import RenderOneOf from 'Components/common/renderOneOf';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const ConfirmLocationSkeletonLoader = ({
 	isMobile = false,
 }: TConfirmLocationSkeletonLoaderProps) => {
+	const intl = useIntlAdapter();
 	return (
 		<>
 			<Conditional if={isMobile}>
 				<Box className={pickupConfirmLocationHeaderStyles}>
 					<Text textStyle='subheading.large' color='core.grey.900'>
-						{
-							strings.PICKUP_FIELD_CHECKOUT
-								.PICKUP_CONFIRM_LOCATION_POPUP.TITLE
-						}
+						{intl.t(
+							'PICKUP_FIELD_CHECKOUT.PICKUP_CONFIRM_LOCATION_POPUP.TITLE',
+						)}
 					</Text>
 					<Box className={pickupConfirmClearButtonStyles}>
 						<SkeletonLoader

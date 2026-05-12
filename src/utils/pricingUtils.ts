@@ -7,6 +7,7 @@ import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import {
 	AVAILABILITY_TYPE,
@@ -16,9 +17,6 @@ import {
 	PRICE_RANGE_DELIMETER,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-
-import { EN } from 'Static/labels/english';
 
 import type { IPriceProfile, ISelectionMap } from './crossSell/types';
 import {
@@ -434,6 +432,7 @@ export const getStructuredTimeList = (
 	timeSlots: any,
 	pricing: any,
 	isSeatMap: any,
+	intl: TIntlAdapter,
 ) => {
 	const { currency } = pricing;
 	// @ts-expect-error TS(7034): Variable 'structuredTimeSlots' implicitly has type... Remove this comment to see the full error message
@@ -449,11 +448,11 @@ export const getStructuredTimeList = (
 		let boostersTextSeatmap = null;
 		let boostersText = null;
 		if (isBoosters) {
-			boostersTextSeatmap = EN.VPVI_SELLING_FAST;
+			boostersTextSeatmap = intl.t('VPVI_SELLING_FAST');
 			boostersText =
 				remaining === 1
-					? EN.VPVI_TICKET_LEFT
-					: strings.formatString(EN.VPVI_TICKETS_LEFT, remaining);
+					? intl.t('VPVI_TICKET_LEFT')
+					: intl.formatMessage('VPVI_TICKETS_LEFT', remaining);
 		}
 		const timeSlot = inventory?.startTime;
 		structuredTimeSlots.push({
@@ -689,6 +688,7 @@ export const getSharedRemainingAvailability = (
 
 export const getSharedRemainingAvailabilityText = (
 	paxAvailability: PaxAvailability[],
+	intl: TIntlAdapter,
 ) => {
 	const { availability } = paxAvailability?.[0] || {};
 
@@ -699,14 +699,11 @@ export const getSharedRemainingAvailabilityText = (
 	if (availability !== AVAILABILITY_TYPE.LIMITED) return null;
 
 	if (remaining > 20) {
-		remainingText = strings.CVRB.SELL_OUT_SOON;
+		remainingText = intl.getMessage<string>('CVRB.SELL_OUT_SOON');
 	} else if (remaining > 1) {
-		remainingText = strings.formatString(
-			strings.VPVI_TICKETS_LEFT,
-			remaining,
-		);
+		remainingText = intl.formatMessage('VPVI_TICKETS_LEFT', remaining);
 	} else if (remaining === 1) {
-		remainingText = strings.VPVI_TICKET_LEFT;
+		remainingText = intl.t('VPVI_TICKET_LEFT');
 	}
 
 	return remainingText;
@@ -732,9 +729,11 @@ export const getRemainingAvailabilityForPersonType = ({
 export const getRemainingForPersonTypeText = ({
 	paxAvailability,
 	personType,
+	intl,
 }: {
 	paxAvailability: PaxAvailability[];
 	personType: string;
+	intl: TIntlAdapter;
 }) => {
 	const remaining = getRemainingAvailabilityForPersonType({
 		paxAvailability,
@@ -744,11 +743,11 @@ export const getRemainingForPersonTypeText = ({
 	if (!remaining) return '';
 
 	if (remaining > 20) {
-		return strings.CVRB.SELL_OUT_SOON;
+		return intl.getMessage<string>('CVRB.SELL_OUT_SOON');
 	} else if (remaining > 1) {
-		return strings.formatString(strings.VPVI_TICKETS_LEFT, remaining);
+		return intl.formatMessage('VPVI_TICKETS_LEFT', remaining);
 	} else if (remaining === 1) {
-		return strings.VPVI_TICKET_LEFT;
+		return intl.t('VPVI_TICKET_LEFT');
 	}
 };
 

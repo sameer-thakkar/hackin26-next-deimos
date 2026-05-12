@@ -9,8 +9,7 @@ import Conditional from 'Components/common/conditional';
 import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -81,6 +80,7 @@ export const DateSelectorDropdown = ({
 	selectedOption,
 	onOptionSelect,
 }: DropdownProps) => {
+	const intl = useIntlAdapter();
 	const [isOpen, setIsOpen] = useState(false);
 	const dropdownRef = useRef(null);
 	useCaptureClickOutside(dropdownRef, () => setIsOpen(false));
@@ -96,7 +96,7 @@ export const DateSelectorDropdown = ({
 				className={'dropdown-toggle ' + (isOpen ? 'open' : '')}
 				onClick={() => setIsOpen(!isOpen)}
 			>
-				{selectedOption?.label ?? strings.CMN_SELECT}
+				{selectedOption?.label ?? intl.t('CMN_SELECT')}
 				<ChevronDownSvg
 					style={{ ...(isOpen && { transform: `rotate(180deg)` }) }}
 				/>

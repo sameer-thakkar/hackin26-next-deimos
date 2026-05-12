@@ -1,4 +1,10 @@
 import type { TSavedCard } from 'src/types/pricing';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCityByCode as getZCityByCode,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import type { TPaymentCard } from 'Components/common/paymentFields/interface';
 
@@ -7,8 +13,6 @@ import {
 	getBookingTgids,
 	getBreakup,
 	getCheckoutMetadataById,
-	getCitiesMap,
-	getCurrentCity,
 	getCurrentCurrency,
 	getCustomPaymentFieldValues,
 	getDomainConfig,
@@ -74,7 +78,6 @@ import {
 	setUserNameComplete,
 	toggleCustomFieldValidationError,
 } from 'Actions/booking';
-import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
@@ -89,6 +92,22 @@ import {
 } from 'Constants/constants';
 
 import { getLocationObjectFromRouter } from './urlUtils';
+
+const getOwnPropsZState = (ownProps: any) => ownProps?.zState ?? {};
+
+const getCurrentCityFromState = (state: any) => {
+	const currentCityCode = getZCurrentCityCode(state);
+	const currentCity = currentCityCode
+		? getZCityByCode(state, currentCityCode)
+		: undefined;
+
+	return currentCity ?? getZCurrentCity(state);
+};
+
+const getCitiesMapFromState = (state: any) => {
+	const citiesMap = getZCitiesMap(state);
+	return Object.keys(citiesMap).length > 0 ? citiesMap : undefined;
+};
 
 export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	fetchUserDetails({ cookies }: any) {
@@ -129,10 +148,6 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 				params: `sort-type=${SORT_TYPE.TRENDING}`,
 			}),
 		);
-	},
-	onCityMismatch({ cityCode, cookies }: any) {
-		// @ts-expect-error TS(2345): Argument of type '{ cityCode: any; cookies: any; }... Remove this comment to see the full error message
-		dispatch(changeCity({ cityCode, cookies }));
 	},
 	onUrlChange({ id }: any) {
 		dispatch(resetBookingStore({ id }));
@@ -416,20 +431,22 @@ export const mapStateToProps = (
 	const params = ownProps.router.query;
 	const booking = getBooking(state, id);
 	const { selectedVariantId } = booking ?? {};
-	const currentCityCode = state?.city?.currentCityCode;
-	const currentCityPhoneNumber = getCurrentCity(state)
-		? getCurrentCity(state)?.phoneNumber
-		: HEADOUT_SUPPORT_LINE;
-	const currentCity = state?.city?.citiesMap?.[currentCityCode];
+	const zState = getOwnPropsZState(ownProps);
+	const currentCity = getCurrentCityFromState(zState);
+	const currentCityCode =
+		currentCity?.cityCode ?? getZCurrentCityCode(zState);
+	const currentCityPhoneNumber =
+		currentCity?.phoneNumber || HEADOUT_SUPPORT_LINE;
 	const product = getProduct(state, id);
-	const citiesMap = getCitiesMap(state);
+	const citiesMap = getCitiesMapFromState(zState);
+	const currentCityKey = currentCityCode || '';
 	const pricing = getPricing(state, id);
 	const breakup = getBreakup(state);
 	const seatMap = state?.seatMap?.[Number(id)]
 		? state?.seatMap?.[Number(id)]
 		: null;
 	const trendingProductIds =
-		state?.productList?.[currentCityCode]?.[
+		state?.productList?.[currentCityKey]?.[
 			`sort-type=${SORT_TYPE.TRENDING}`
 		]?.productIdList || [];
 	const paymentCard = state?.paymentCard;
@@ -441,8 +458,7 @@ export const mapStateToProps = (
 	const user = getUser(state);
 	const currencies = state?.currencies;
 	const currencyCode =
-		getCurrentCurrency(state) ||
-		state?.city?.citiesMap?.[currentCityCode]?.country?.currency?.code;
+		getCurrentCurrency(state) || currentCity?.country?.currency?.code;
 	const host = getHost(state);
 	const hsid = getSandboxID(state);
 	const isBot = isBotfromStateUtils(state);

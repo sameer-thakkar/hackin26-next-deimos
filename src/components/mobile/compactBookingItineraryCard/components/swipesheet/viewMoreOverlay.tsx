@@ -6,7 +6,7 @@ import { css } from '@headout/pixie/css';
 
 import { PointerDown, PointerUp } from 'Assets/svg/checkout/pointerIcon';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const Layout = styled.div<{ $showViewMore: boolean }>`
 	position: absolute;
@@ -31,6 +31,7 @@ export const ViewMoreOverlay = ({
 	scrollToTopOfContainer: () => void;
 	scrollToBottomOfContainer: () => void;
 }) => {
+	const intl = useIntlAdapter();
 	const handleClick = () => {
 		if (showViewMore) {
 			scrollToBottomOfContainer();
@@ -54,8 +55,8 @@ export const ViewMoreOverlay = ({
 				}
 				primaryText={
 					showViewMore
-						? strings.MWEB_CHECKOUT_PAGE.VIEW_MORE
-						: strings.MWEB_CHECKOUT_PAGE.VIEW_LESS
+						? intl.t('MWEB_CHECKOUT_PAGE.VIEW_MORE')
+						: intl.t('MWEB_CHECKOUT_PAGE.VIEW_LESS')
 				}
 				onClick={handleClick}
 				overrideStyles={{ root: buttonRootStyles }}

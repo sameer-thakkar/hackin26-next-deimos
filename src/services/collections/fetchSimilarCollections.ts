@@ -16,9 +16,7 @@ export const fetchSimilarCollections = async ({
 	limit = 10,
 	secondaryCityCode,
 }: TParams) => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v2/collections/${collectionId}/collection-cards`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v2/collections/${collectionId}/collection-cards`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		limit: String(limit),

@@ -10,13 +10,13 @@ import {
 } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
 import { isNumber } from 'Utils/validationUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	BOOKING_FLOW_TYPE,
 	INVENTORY_TYPE,
 	SUB_CATEGORY,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 export type TServicePoint = {
 	pickupEnabled: boolean;
@@ -68,6 +68,7 @@ export const useVariantDescriptors = ({
 	tourId?: string | number | null;
 	time?: string;
 }) => {
+	const intl = useIntlAdapter();
 	const { pricing, selectedDate, lang = 'en', product } = useBookingState();
 	const showDurationDescriptor = useMemo(() => {
 		return (
@@ -229,7 +230,9 @@ export const useVariantDescriptors = ({
 					lang,
 				)} - ${getHumanReadableTime(maxEndTime, lang)}`;
 				return {
-					durationDescriptorString: `${strings.NEW_SELECT_PAGE.VISIT_ANYTIME}: ${durationValue}`,
+					durationDescriptorString: `${intl.t(
+						'NEW_SELECT_PAGE.VISIT_ANYTIME',
+					)}: ${durationValue}`,
 					durationValue,
 					inventoryType,
 				};
@@ -244,18 +247,23 @@ export const useVariantDescriptors = ({
 				const minDuration = Math.min(...durations);
 				const maxDuration = Math.max(...durations);
 				if (minDuration === maxDuration) {
-					const durationValue = formatDuration(minDuration);
+					const durationValue = formatDuration(minDuration, intl);
 					return {
-						durationDescriptorString: `${strings.DURATION}: ${durationValue}`,
+						durationDescriptorString: `${intl.t(
+							'DURATION',
+						)}: ${durationValue}`,
 						durationValue,
 						inventoryType,
 					};
 				} else {
 					const durationValue = `${formatDuration(
 						minDuration,
-					)} - ${formatDuration(maxDuration)}`;
+						intl,
+					)} - ${formatDuration(maxDuration, intl)}`;
 					return {
-						durationDescriptorString: `${strings.DURATION}: ${durationValue}`,
+						durationDescriptorString: `${intl.t(
+							'DURATION',
+						)}: ${durationValue}`,
 						durationValue,
 						inventoryType,
 					};
@@ -272,13 +280,15 @@ export const useVariantDescriptors = ({
 				).format('HH:mm');
 				const durationValue = getHumanReadableTime(maxEndTime, lang);
 				return {
-					durationDescriptorString: `${strings.VOUCHER.GRID.CLOSING_TIME}: ${durationValue}`,
+					durationDescriptorString: `${intl.t(
+						'VOUCHER.GRID.CLOSING_TIME',
+					)}: ${durationValue}`,
 					durationValue,
 					inventoryType,
 				};
 			}
 			return {};
-		}, [selectedDateInventory, lang, tour]);
+		}, [selectedDateInventory, lang, tour, intl]);
 
 	const {
 		servicePoints,

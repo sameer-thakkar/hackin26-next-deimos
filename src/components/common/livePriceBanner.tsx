@@ -15,10 +15,10 @@ import { formatPrice as formatPriceUtil } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getBreakup } from 'Utils/stateUtils';
 import { removePageQuery } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { QUERY_PARAM } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const StyledLivePriceBanner = styled.div`
 	${BannerContainer} {
@@ -45,6 +45,7 @@ const StyledLivePriceBanner = styled.div`
 `;
 
 const LivePriceBanner = () => {
+	const intl = useIntlAdapter();
 	const isMobile = PlatformUtils.isDesktop();
 	const { query } = useRouter();
 	const { [QUERY_PARAM.LIVE_PRICE_DISMISS]: livePriceDismiss } = query;
@@ -77,14 +78,14 @@ const LivePriceBanner = () => {
 			<DismissableBanner
 				title={
 					hasPriceIncreased
-						? strings.LIVE_PRICE.PRICE_INCREASE.TITLE
-						: strings.formatString(
-								strings.LIVE_PRICE.PRICE_DECREASE.TITLE,
+						? intl.t('LIVE_PRICE.PRICE_INCREASE.TITLE')
+						: intl.formatMessage(
+								'LIVE_PRICE.PRICE_DECREASE.TITLE',
 								formatPrice(Math.abs(priceDelta)),
 						  )
 				}
-				description={strings.formatString(
-					strings.LIVE_PRICE.PRICE_INCREASE.SUB_TEXT,
+				description={intl.formatMessage(
+					'LIVE_PRICE.PRICE_INCREASE.SUB_TEXT',
 					formatPrice(Math.abs(priceDelta)),
 				)}
 				icon={<GlobeIcon isMobile={isMobile} />}

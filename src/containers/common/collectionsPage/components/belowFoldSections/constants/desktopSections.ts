@@ -19,7 +19,6 @@ import type {
 } from 'Containers/common/collectionsPage/components/belowFoldSections/types';
 
 import { SUB_CATEGORY_ID_DAY_TRIPS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 /**
  * Returns below-fold section configurations for Desktop Collections Page
@@ -33,6 +32,7 @@ export const getDesktopSections = ({
 	isDayTripCollection,
 	shouldShowBlogSection,
 	secondaryCityCode,
+	intl,
 }: TGetDesktopSectionsParams): TBelowFoldSectionConfig[] => [
 	{
 		id: 'nearByDestinations',
@@ -47,7 +47,7 @@ export const getDesktopSections = ({
 	{
 		id: 'proTips',
 		Component: ProTipsSectionDesktop,
-		sectionHeading: strings.PRO_TIPS_TO_PICK,
+		sectionHeading: intl.t('PRO_TIPS_TO_PICK'),
 		usesSharedFetchRef: true,
 	},
 	{
@@ -67,7 +67,7 @@ export const getDesktopSections = ({
 	{
 		id: 'funFacts',
 		Component: FunFactsSectionDesktop,
-		sectionHeading: strings.DID_YOU_KNOW,
+		sectionHeading: intl.t('DID_YOU_KNOW'),
 		usesSharedFetchRef: true,
 	},
 	{
@@ -78,26 +78,26 @@ export const getDesktopSections = ({
 	{
 		id: 'highlights',
 		Component: HighlightsSectionDesktop,
-		sectionHeading: strings.HIGHLIGHTS,
+		sectionHeading: intl.t('HIGHLIGHTS'),
 		usesSharedFetchRef: true,
 	},
 	{
 		id: 'planYourVisit',
 		Component: PlanYourVisitSectionDesktop,
-		sectionHeading: strings.PLAN_YOUR_VISIT,
+		sectionHeading: intl.t('PLAN_YOUR_VISIT'),
 		usesSharedFetchRef: true,
 	},
 	{
 		id: 'blogs',
 		Component: BlogsSectionDesktop,
-		sectionHeading: strings.BLOG.SECTION_HEADING,
+		sectionHeading: intl.t('BLOG.SECTION_HEADING'),
 		placeholderHeight: '570px',
 		condition: shouldShowBlogSection,
 	},
 	{
 		id: 'thingsToDo',
 		Component: ThingsToDoSectionDesktop,
-		sectionHeading: strings.THINGS_TO_DO.CITY,
+		sectionHeading: intl.t('THINGS_TO_DO.CITY'),
 	},
 	{
 		id: 'reviews',
@@ -106,7 +106,7 @@ export const getDesktopSections = ({
 	{
 		id: 'nearbyCities',
 		Component: NearbyCitiesSectionDesktop,
-		sectionHeading: strings.NEARBY_CITIES_TO_EXPLORE,
+		sectionHeading: intl.t('NEARBY_CITIES_TO_EXPLORE'),
 		condition: !!cityCode,
 		componentProps: {
 			cityCode,

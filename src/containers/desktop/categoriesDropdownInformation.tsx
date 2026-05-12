@@ -22,13 +22,13 @@ import {
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
 import { formatPrice } from 'Utils/currencyUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ALL_COLLECTIONS,
 	GLOBAL_CITY_CODE,
 	MAX_COLLECTION_CARDS_IN_HEADER,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -258,6 +258,8 @@ const CollectionCard = ({
 	index,
 	onCollectionClick,
 }) => {
+	const intl = useIntlAdapter();
+
 	if (index >= MAX_COLLECTION_CARDS_IN_HEADER) return null;
 	const { displayName, cardImageUrl, urlSlugs, startingPrice, cityCode } =
 		collectionInfo;
@@ -280,7 +282,7 @@ const CollectionCard = ({
 		currentCityCode &&
 		currentCityCode !== GLOBAL_CITY_CODE &&
 		collectionStartingPrice
-			? `${strings.FROM} ${collectionStartingPrice}`
+			? `${intl.t('FROM')} ${collectionStartingPrice}`
 			: cityDisplayName;
 
 	const handleCollectionClick = () => {
@@ -308,6 +310,7 @@ const CollectionCard = ({
 };
 
 const CategoriesDropdownInformation = (props: Props) => {
+	const intl = useIntlAdapter();
 	const {
 		lang,
 		cityCode,
@@ -315,12 +318,20 @@ const CategoriesDropdownInformation = (props: Props) => {
 		collectionInfoByCardIds,
 		citiesMap,
 		currenciesMap,
+		isHeaderDropdown,
 		selectedCategoryId,
 		setSelectedCategoryId,
 		onCategoryClick,
 		onSubCategoryClick,
 		onCollectionClick,
 	} = props;
+	const currentCityDisplayName = getCityDisplayName(citiesMap, cityCode);
+	const topAttractionsTitle =
+		cityCode === GLOBAL_CITY_CODE
+			? intl.t('TOP_ATTRACTION.GLOBAL')
+			: currentCityDisplayName
+			? intl.formatMessage('TOP_ATTRACTION.CITY', currentCityDisplayName)
+			: intl.t('TOP_ATTRACTION.NO_CITY');
 	const subCategoriesInfo = getSubCategoriesInfoByCategoryId(
 		categoriesAndSubCategoriesInfo,
 		selectedCategoryId,
@@ -332,17 +343,30 @@ const CategoriesDropdownInformation = (props: Props) => {
 					<div className={'categoryList'}>
 						{categoriesAndSubCategoriesInfo
 							.filter(({ isCategory }) => isCategory)
-							.map((category, index) => (
-								<CategoryNamesSection
-									key={index}
-									category={category}
-									onHoverCategory={setSelectedCategoryId}
-									selectedCategoryId={selectedCategoryId}
-									onCategoryClick={name => {
-										onCategoryClick?.(name, index + 1);
-									}}
-								/>
-							))}
+							.map((category, index) => {
+								// Header category names are derived in selector code that may not
+								// always receive `messages`; use hook-backed intl as a safe source.
+								// This keeps the Top Attractions label translated in the dropdown.
+								const resolvedCategory =
+									isHeaderDropdown &&
+									category.id === ALL_COLLECTIONS
+										? {
+												...category,
+												name: topAttractionsTitle,
+										  }
+										: category;
+								return (
+									<CategoryNamesSection
+										key={index}
+										category={resolvedCategory}
+										onHoverCategory={setSelectedCategoryId}
+										selectedCategoryId={selectedCategoryId}
+										onCategoryClick={name => {
+											onCategoryClick?.(name, index + 1);
+										}}
+									/>
+								);
+							})}
 					</div>
 				</CategoryNamesContainer>
 				<SubCategoriesContainer>

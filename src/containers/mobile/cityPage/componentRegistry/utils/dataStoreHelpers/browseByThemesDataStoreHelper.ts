@@ -1,6 +1,5 @@
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import type { TStoreState } from 'Zustand/type';
-
-import { getCurrentCityCode } from 'Utils/stateUtils';
 
 export const BrowseByThemesDataStoreHelper = {
 	storeLoadedData: (data: any, props?: any) => {
@@ -13,17 +12,14 @@ export const BrowseByThemesDataStoreHelper = {
 		addCategoryList(currentCityCode, categories);
 		addStarredCategoriesAndSubCategories(starredCategoriesAndSubCategories);
 	},
-	rStoreLoadedDataPropsSelector: (state: any) => {
-		const currentCityCode = getCurrentCityCode(state);
-		return {
-			currentCityCode,
-		};
-	},
+	rStoreLoadedDataPropsSelector: () => ({}),
 	zStoreLoadedDataPropsSelector: (state: TStoreState) => {
 		const { addCategoryList, addStarredCategoriesAndSubCategories } = state;
+		const currentCityCode = getCurrentCityCode(state);
 		return {
 			addCategoryList,
 			addStarredCategoriesAndSubCategories,
+			currentCityCode,
 		};
 	},
 };

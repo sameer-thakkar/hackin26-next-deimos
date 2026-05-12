@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
 
 import withPageError from 'HOC/withPageError';
 
@@ -6,20 +7,30 @@ import TermsOfUsePage from 'Containers/common/termsOfUsePage';
 
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
-
-import { changePage } from 'Actions/page';
-
-import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const getTitle = () => 'Terms of Use';
 const getCanonicalUrl = () => `${getBaseUrl()}/terms-of-use/`;
 const PRIOR_TERMS_OF_USE_PAGE_URL = '/prior-terms-of-use/';
 
 const isNoIndex = () => false;
+
+type TTermsOfUseContent = {
+	lastUpdated: string;
+	title: string;
+	sections: any;
+	introduction: string;
+	linkText: string;
+};
+
 const TermsOfUseElements = () => {
-	const { lastUpdated, title, sections, introduction, linkText } =
-		strings.TERMS_OF_USE_CONTENT;
+	const intl = useIntlAdapter();
+	const { lastUpdated, title, sections, introduction, linkText } = useMemo(
+		() => intl.getMessage<TTermsOfUseContent>('TERMS_OF_USE_CONTENT'),
+		[intl],
+	);
+	const lastUpdatedLabel = intl.t('LAST_UPDATED');
+
 	return (
 		<React.Fragment>
 			<HelmetUtilities
@@ -31,7 +42,7 @@ const TermsOfUseElements = () => {
 			<TermsOfUsePage
 				title={title}
 				lastUpdated={lastUpdated}
-				lastUpdatedLabel={strings.LAST_UPDATED}
+				lastUpdatedLabel={lastUpdatedLabel}
 				sections={sections}
 				introduction={introduction}
 				linkText={linkText}
@@ -41,9 +52,8 @@ const TermsOfUseElements = () => {
 	);
 };
 
-TermsOfUseElements.getInitialProps = async ({ store }: any) => {
-	await store.dispatch(changePage(PAGE_TYPE.TERMS_OF_USE));
-	return {};
-};
+export const getServerSideProps = createLegalPolicyGetServerSideProps({
+	includeOptionalNamespaces: ['TERMS_OF_USE_CONTENT'],
+});
 
 export default withPageError(TermsOfUseElements);

@@ -5,7 +5,7 @@ import {
 	TicketsLeftIcon,
 } from 'Assets/svg/scarcityBoosters';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { BoosterType } from './interface';
 
@@ -37,22 +37,21 @@ export const SwipesheetLevelBooster = ({
 	boosterType = 'likelyToSellOut',
 	ticketCount,
 }: BoosterType) => {
+	const intl = useIntlAdapter();
 	return (
 		<div className={wrapperStyles}>
 			{boosterType === 'likelyToSellOut' ? (
 				<>
 					<LikelyToSellOutIcon />
-					{
-						strings.SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT
-							.SELLING_OUT_FAST
-					}
+					{intl.t(
+						'SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT.SELLING_OUT_FAST',
+					)}
 				</>
 			) : (
 				<>
 					<TicketsLeftIcon />
-					{strings.formatString(
-						strings.SCARCITY_BOOSTERS.TICKETS_LEFT
-							.X_TICKETS_LEFT_GET_YOURS,
+					{intl.formatMessage(
+						'SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT_GET_YOURS',
 						// @ts-ignore-next-line. To be fixed by the code owner
 						ticketCount,
 					)}

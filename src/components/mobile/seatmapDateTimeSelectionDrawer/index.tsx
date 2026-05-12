@@ -25,6 +25,7 @@ import {
 	getHost,
 	getPricing,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
@@ -34,7 +35,6 @@ import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { BroadwayPaxSelection } from './broadway/broadwayPaxSelection';
 
@@ -50,6 +50,7 @@ const SeatmapDateTimeSelectionDrawer = ({
 	selectionStage,
 	setSelectionStage,
 }: SeatmapDateTimeSelectionDrawerProps) => {
+	const intl = useIntlAdapter();
 	const drawerRef = useRef<HTMLDivElement>(null);
 
 	const dispatch = useDispatch();
@@ -104,10 +105,10 @@ const SeatmapDateTimeSelectionDrawer = ({
 	};
 
 	const getTimeSlotHeading = () => {
-		if (isHarryPotterTgid) return strings.LTT.TWO_PART_SHOW;
+		if (isHarryPotterTgid) return intl.t('LTT.TWO_PART_SHOW');
 		return showTimeHeading
-			? strings.LTT.SELECT_TIME
-			: strings.LTT.AVAILABLE_TIME;
+			? intl.t('LTT.SELECT_TIME')
+			: intl.t('LTT.AVAILABLE_TIME');
 	};
 
 	const handleCalendarClose = () => {
@@ -241,7 +242,6 @@ const SeatmapDateTimeSelectionDrawer = ({
 						<>
 							<DatesContainer>
 								<HorizontalDateList
-									// @ts-expect-error
 									id={id}
 									selectedDate={tempSelectedDate ?? null}
 									pricing={pricing}

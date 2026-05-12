@@ -14,7 +14,6 @@ import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { addQueryParamsToUrl } from 'Utils/urlUtils';
 
 import { SORT_MODE_KEY } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import type {
 	RedirectInfo,
@@ -34,14 +33,15 @@ export const getBreadcrumbsForCollection = ({
 	cityDisplayName,
 	cityUrlSlugs,
 	lang,
+	intl,
 	parentCollections = [],
 }: TBreadcrumbsParams): TBreadcrumbsResult => {
 	const { displayName: collectionDisplayName } = collection;
 
 	// Start with home and city breadcrumbs
 	let linkTexts = [
-		strings.BREADCRUMB_HOME,
-		strings.formatString(strings.THINGS_TO_DO_IN_CITY, cityDisplayName),
+		intl.formatMessage('BREADCRUMB_HOME'),
+		intl.formatMessage('THINGS_TO_DO_IN_CITY', cityDisplayName),
 	];
 
 	let linkUrls = [

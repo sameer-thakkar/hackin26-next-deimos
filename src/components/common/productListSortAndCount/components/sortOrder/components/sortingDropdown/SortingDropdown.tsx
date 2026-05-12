@@ -7,7 +7,7 @@ import ChevronTop from '@headout/onix/web/ui/chevron/stroke/ChevronTop';
 
 import { SortTrigger } from 'Components/common/productListSortAndCount/components/sortOrder/components/sortTrigger';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { sortingDropdownStyles } from './styles';
 import type { TSortingDropdownProps } from './types';
@@ -19,6 +19,7 @@ export const SortingDropdown: FC<TSortingDropdownProps> = ({
 	triggerLabel,
 	isMobile = false,
 }) => {
+	const intl = useIntlAdapter();
 	const styles = sortingDropdownStyles();
 	const [isOpen, setIsOpen] = useState(false);
 
@@ -32,7 +33,7 @@ export const SortingDropdown: FC<TSortingDropdownProps> = ({
 				<SortTrigger
 					isMobile={isMobile}
 					triggerLabel={triggerLabel}
-					selectedText={strings[selectedMode.label]}
+					selectedText={intl.t(selectedMode.label)}
 					chevronSvg={isOpen ? ChevronTop : ChevronDown}
 				/>
 			</Dropdown.Trigger>
@@ -60,7 +61,7 @@ export const SortingDropdown: FC<TSortingDropdownProps> = ({
 										textStyle='ui.label.regular'
 										color='semantic.text.grey.2'
 									>
-										{strings[mode.label]}
+										{intl.t(mode.label)}
 									</Text>
 									<Radio
 										id={`sort-${mode.value}`}

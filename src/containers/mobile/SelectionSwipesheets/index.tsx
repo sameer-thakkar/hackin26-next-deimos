@@ -17,6 +17,7 @@ import { getAnalyticsFlowType, isComboVariant } from 'Utils/bookingFlowUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
 	getBooking,
+	getBookingTgids,
 	getDomainConfig,
 	getPricing,
 	getProduct,
@@ -87,7 +88,7 @@ const SelectionSwipesheets = ({
 }) => {
 	const router = useRouter();
 
-	const { id } = router.query as Record<string, string>;
+	const { id: routeId } = router.query as Record<string, string>;
 	const pathname = router.asPath;
 
 	const isTimeStage = pathname.includes(`/${BOOKING_FLOW_SUBSTAGE.TIME}`);
@@ -108,17 +109,18 @@ const SelectionSwipesheets = ({
 		}
 	}, [isBaseSelectPath]);
 
-	const {
-		booking: { filterValue, selectedTourId, selectedVariantId },
-		pricing,
-		product,
-		mbName,
-	} = useSelector(state => ({
-		booking: getBooking(state, id),
-		pricing: getPricing(state, id),
-		product: getProduct(state, id),
-		mbName: getDomainConfig(state)?.name,
-	}));
+	const { id, booking, pricing, product, mbName } = useSelector(state => {
+		const id = routeId || getBookingTgids(state)?.[0] || '';
+
+		return {
+			id,
+			booking: getBooking(state, id),
+			pricing: getPricing(state, id),
+			product: getProduct(state, id),
+			mbName: getDomainConfig(state)?.name,
+		};
+	});
+	const { filterValue, selectedTourId, selectedVariantId } = booking ?? {};
 
 	const isCombo = isComboVariant(pricing, selectedVariantId);
 
@@ -269,7 +271,7 @@ const SelectionSwipesheets = ({
 					<div className={commonTrayStyles(isPaxStageState)}>
 						{isPaxStageState && (
 							<SelectPaxScreenMobile
-								// @ts-expect-error
+								id={id}
 								isCombo={isCombo}
 								showInSwipesheet={false}
 								addNegativeMargin

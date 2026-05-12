@@ -37,9 +37,7 @@ export const fetchCategoriesByCityCode =
 		let queryString = queryParams.filter(query => !!query).join('&');
 		queryString += langParam;
 
-		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v2/category?${queryString}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v2/category?${queryString}`;
 
 		dispatch(requestCategories(cityCode));
 		const options = getBaseRequestOptions(getState());
@@ -66,9 +64,7 @@ export const fetchCategoryFeed =
 		const langParam = getApiLanguageParameter(lang);
 		const cityCodeParam =
 			cityCode && cityCode !== GLOBAL_CITY_CODE ? cityCode : '';
-		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}`;
 
 		const options = getBaseRequestOptions(getState());
 
@@ -107,9 +103,7 @@ export const fetchSubcategoryFiltersByCategoryId =
 	(dispatch, getState) => {
 		const langParam = getApiLanguageParameter(lang);
 
-		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v2/category/${categoryId}/subcategories?city=${cityCode}${langParam}&product-count-filter=${minProductCount}&use-collection-filter=${useCollectionFilter}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v2/category/${categoryId}/subcategories?city=${cityCode}${langParam}&product-count-filter=${minProductCount}&use-collection-filter=${useCollectionFilter}`;
 
 		const options = getBaseRequestOptions(getState());
 

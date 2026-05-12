@@ -15,14 +15,12 @@ type Params = {
 
 export const fetchCityBanners =
 	({ cityCode, bannerPlatform }: Params) =>
-	(dispatch: any, getState: any) => {
+	(dispatch: any, _getState: any) => {
 		const cityParam = `city=${cityCode}`;
 		const resourceParam = `resource-type=HO_CITY_BANNER`;
 		const platformParam = `platform=${bannerPlatform}`;
 		const params = `${cityParam}&${resourceParam}&${platformParam}`;
-		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v2/banners/?${params}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v2/banners/?${params}`;
 
 		dispatch(incrementAPICount());
 		dispatch(requestBanners({ cityCode, params: platformParam }));

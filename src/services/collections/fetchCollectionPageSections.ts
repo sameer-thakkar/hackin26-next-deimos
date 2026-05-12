@@ -17,9 +17,7 @@ export const fetchCollectionPageSections = async ({
 	language,
 	currency,
 }: TParams) => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v2/collection/${collectionId}/sections/`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v2/collection/${collectionId}/sections/`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		...(language && { language: language.toUpperCase() }),

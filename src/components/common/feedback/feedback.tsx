@@ -16,8 +16,7 @@ import { ENDPOINTS } from 'Utils/apiEndpoints';
 import fetchWrapper from 'Utils/fetchWrapper';
 import PlatformUtils from 'Utils/platformUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import LH1 from '../localizedTags/localizedHeading1';
 import LH2 from '../localizedTags/localizedHeading2';
@@ -83,6 +82,7 @@ type FormError = {
 };
 
 const FeedbackForm = () => {
+	const intl = useIntlAdapter();
 	const isMobile = !PlatformUtils.isDesktop();
 
 	const router = useRouter();
@@ -213,18 +213,19 @@ const FeedbackForm = () => {
 			images: false,
 		});
 	};
-	const sendFeedbackData = useCallback(async (formData: FormData) => {
-		try {
-			const url = `${getApiBaseUrl()}${ENDPOINTS.FEEDBACK_SUBMIT}`;
-			const response = await fetchWrapper(url, {
-				method: 'POST',
-				body: formData,
-			});
-			return response;
-		} catch (error) {
-			throw new Error('Something went wrong');
-		}
-	}, []);
+		const sendFeedbackData = useCallback(async (formData: FormData) => {
+			try {
+				const url = `${getApiBaseUrl()}${ENDPOINTS.FEEDBACK_SUBMIT}`;
+				const response = await fetchWrapper(url, {
+					intl,
+					method: 'POST',
+					body: formData,
+				});
+				return response;
+			} catch (error) {
+				throw new Error('Something went wrong');
+			}
+		}, [intl]);
 
 	const submitFeedbackForm = useCallback(async () => {
 		clearAllErrorMessage();
@@ -242,7 +243,7 @@ const FeedbackForm = () => {
 
 			if (response.ok) {
 				notify.show({
-					text: strings.FEEDBACK.THANKS_FEEDBACK,
+					text: intl.t('FEEDBACK.THANKS_FEEDBACK'),
 					type: 'success',
 					timeout: 3000,
 				});
@@ -263,7 +264,7 @@ const FeedbackForm = () => {
 		} finally {
 			setFeedbackSubmitLoading(false);
 		}
-	}, [feedBackData, files]);
+	}, [feedBackData, files, intl, router]);
 	return (
 		<div className={isMobile ? mainContainerMobile : mainContainerDesktop}>
 			<div
@@ -293,7 +294,7 @@ const FeedbackForm = () => {
 						isMobile ? yourFeedbackTextMobile : yourFeedbackText
 					}
 				>
-					{strings.FEEDBACK.YOUR_FEEDBACK}
+					{intl.t('FEEDBACK.YOUR_FEEDBACK')}
 				</LP>
 			</div>
 			<div className={isMobile ? container : containerDeskTop}>
@@ -305,7 +306,7 @@ const FeedbackForm = () => {
 					}
 				>
 					<LH1 className={textHeading}>
-						{strings.FEEDBACK.EMAIL_ID}
+						{intl.t('FEEDBACK.EMAIL_ID')}
 						<span className={required}>*</span>
 					</LH1>
 					<input
@@ -317,14 +318,14 @@ const FeedbackForm = () => {
 						)}
 						type='text'
 						name='email'
-						placeholder={strings.FEEDBACK.ENTER_EMAIL}
+						placeholder={intl.t('FEEDBACK.ENTER_EMAIL')}
 						onChange={handleChange}
 						onFocus={onInputFocus}
 						onBlur={onInputBlur}
 					/>
 				</div>
 				<LH2 className={cx(textHeading, marginTopBookingId)}>
-					{strings.FEEDBACK.BOOKING_ID}
+					{intl.t('FEEDBACK.BOOKING_ID')}
 				</LH2>
 				<input
 					className={cx(
@@ -332,7 +333,7 @@ const FeedbackForm = () => {
 						formError.bookingId && formError.email && alertBorder,
 					)}
 					type='text'
-					placeholder={strings.FEEDBACK.ENTER_BOOKING_ID}
+					placeholder={intl.t('FEEDBACK.ENTER_BOOKING_ID')}
 					name='bookingId'
 					onChange={handleChange}
 					onFocus={onInputFocus}
@@ -344,19 +345,19 @@ const FeedbackForm = () => {
 						<div className={warningImagePadding}>
 							<Icon svg={InfoCircle} width={16} />
 						</div>
-						{strings.FEEDBACK.EMAIL_BOOKING_ERROR}
+						{intl.t('FEEDBACK.EMAIL_BOOKING_ERROR')}
 					</LP>
 				) : null}
 
 				<div className={marginTopFeedbackTitle}>
 					<LH1 className={textHeading}>
-						{strings.FEEDBACK.FEEDBACK_TITLE}{' '}
+						{intl.t('FEEDBACK.FEEDBACK_TITLE')}{' '}
 						<span className={required}>*</span>
 					</LH1>
 					<textarea
 						rows={10}
 						spellCheck='false'
-						placeholder={strings.FEEDBACK.FEEDBACK_PLACEHOLDER}
+						placeholder={intl.t('FEEDBACK.FEEDBACK_PLACEHOLDER')}
 						className={cx(
 							inputField,
 							formError.feedback && alertBorder,
@@ -373,12 +374,12 @@ const FeedbackForm = () => {
 							<div className={warningImagePadding}>
 								<Icon svg={InfoCircle} width={16} />
 							</div>
-							{strings.FEEDBACK.PLEASE_ENTER_FEEDBACK}
+							{intl.t('FEEDBACK.PLEASE_ENTER_FEEDBACK')}
 							<span className={feedbackPaddingHorizontal}>|</span>
 						</LP>
 					) : (
 						<LP className={minimumText}>
-							{strings.FEEDBACK.MIN_CHARS}{' '}
+							{intl.t('FEEDBACK.MIN_CHARS')}{' '}
 							<span className={feedbackPaddingHorizontal}>|</span>
 						</LP>
 					)}
@@ -407,9 +408,11 @@ const FeedbackForm = () => {
 					</LP>
 				</div>
 				<div className={marginTopFeedbackTitle}>
-					<LH2 className={textHeading}>{strings.FEEDBACK.PHOTOS}</LH2>
+					<LH2 className={textHeading}>
+						{intl.t('FEEDBACK.PHOTOS')}
+					</LH2>
 					<LP className={imageSubtitles}>
-						{strings.FEEDBACK.PHOTOS_SUBTITLES}
+						{intl.t('FEEDBACK.PHOTOS_SUBTITLES')}
 					</LP>
 					<div
 						className={cx(
@@ -436,13 +439,12 @@ const FeedbackForm = () => {
 											})}
 										/>
 										<LP className={imageUploadText}>
-											{
-												strings.FEEDBACK
-													.DRAG_AND_DROP_MESSAGE
-											}
+											{intl.t(
+												'FEEDBACK.DRAG_AND_DROP_MESSAGE',
+											)}
 										</LP>
 										<LP className={imageUploadText}>
-											({strings.FEEDBACK.MAX_SIZE})
+											({intl.t('FEEDBACK.MAX_SIZE')})
 										</LP>
 										<input
 											type='file'
@@ -514,7 +516,7 @@ const FeedbackForm = () => {
 								<div className={warningImagePadding}>
 									<Icon svg={InfoCircle} width={16} />
 								</div>
-								{strings.FEEDBACK.FILE_SIZE_UPLOAD}
+								{intl.t('FEEDBACK.FILE_SIZE_UPLOAD')}
 							</LP>
 						) : (
 							<div></div>
@@ -540,7 +542,7 @@ const FeedbackForm = () => {
 					}
 					className={submitEnabled}
 					onClick={submitFeedbackForm}
-					primaryText={strings.FEEDBACK.SUBMIT}
+					primaryText={intl.t('FEEDBACK.SUBMIT')}
 				/>
 			</div>
 		</div>

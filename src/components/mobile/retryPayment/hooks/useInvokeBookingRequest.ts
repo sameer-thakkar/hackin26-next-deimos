@@ -41,6 +41,7 @@ import {
 	getSupportedPaymentMethods,
 	hasCheckoutFlowSDKEnabledForCard,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	makeBooking,
@@ -70,7 +71,6 @@ import {
 	POST_CHECKOUT_STAGES,
 	type TPaymentMethod,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 export type TLivePricingState = {
 	livePricingReady: boolean;
@@ -94,6 +94,7 @@ export const useInvokeBookingRequest = ({
 	shouldSkipStageChange?: boolean;
 	isPaymentPage?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const { query, push } = useRouter();
 	const {
@@ -186,6 +187,7 @@ export const useInvokeBookingRequest = ({
 			savedCardDetails,
 			isCheckoutFlowSDKEnabledForCard,
 			isPaymentPage,
+			intl,
 		});
 
 	const getApplePayRequestObject = () => {
@@ -665,7 +667,7 @@ export const useInvokeBookingRequest = ({
 	}) => {
 		if (paymentMethod === undefined) {
 			return notify.show({
-				text: strings.SELECT_PAYMENT_METHOD,
+				text: intl.t('SELECT_PAYMENT_METHOD'),
 				type: 'error',
 				timeout: 3000,
 			});

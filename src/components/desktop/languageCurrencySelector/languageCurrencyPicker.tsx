@@ -5,8 +5,7 @@ import { css, cx } from '@headout/pixie/css';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { useFocusTrap } from 'Hooks/useFocusTrap';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import CurrencyPicker from './currencyPickerList';
 import LanguageSelectorList from './languagePickerList';
@@ -87,6 +86,7 @@ const LanguageCurrencyPicker = ({
 	isOpen = true,
 	isExternalWhitelabelHiddenNav = false,
 }: any) => {
+	const intl = useIntlAdapter();
 	const pickerRef = useRef(null);
 	useCaptureClickOutside(pickerRef, onCloseModal);
 
@@ -111,7 +111,7 @@ const LanguageCurrencyPicker = ({
 				)}
 			>
 				<Text as='h3' className={heading}>
-					{strings.LANGUAGE}
+					{intl.t('LANGUAGE')}
 				</Text>
 				<LanguageSelectorList
 					location={location}

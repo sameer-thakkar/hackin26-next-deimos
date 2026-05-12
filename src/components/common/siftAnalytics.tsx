@@ -1,15 +1,17 @@
-import React from 'react';
+import { useEffect } from 'react';
 
 import { getSiftAPIKey } from 'Utils/keyUtils';
 
 import { HSID_COOKIE_NAME } from 'Constants/constants';
 
 const SiftAnalytics = ({ cookies }: any) => {
-	const loadSiftSdk = () => {
+	const sessionId = cookies?.[HSID_COOKIE_NAME];
+
+	useEffect(() => {
 		let _sift = ((window as any)._sift = (window as any)._sift || []);
 		_sift.push(['_setAccount', getSiftAPIKey()]);
 		_sift.push(['_setUserId', '']);
-		_sift.push(['_setSessionId', cookies?.[HSID_COOKIE_NAME]]);
+		_sift.push(['_setSessionId', sessionId]);
 		_sift.push(['_trackPageview']);
 		(function () {
 			function ls() {
@@ -24,11 +26,9 @@ const SiftAnalytics = ({ cookies }: any) => {
 				window.addEventListener('load', ls, false);
 			}
 		})();
-	};
-
-	React.useEffect(() => {
-		loadSiftSdk();
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- initialize Sift once per page mount
 	}, []);
+
 	return null;
 };
 

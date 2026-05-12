@@ -1,3 +1,9 @@
+import {
+	getCityByCode as getZCityByCode,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
+
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 import { getBannerImage } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -9,38 +15,44 @@ import {
 	SEO_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
 
-const getCityDisplayName = ({ store }: any) => {
-	const currentCityCode = store.getState()?.city?.currentCityCode;
-	return store.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
+const getCityDisplayName = ({ zStore }: any) => {
+	const state = zStore.getState();
+	const currentCityCode = getZCurrentCityCode(state as any);
+	const currentCity = currentCityCode
+		? getZCityByCode(state as any, currentCityCode)
+		: undefined;
+	return (currentCity ?? getZCurrentCity(state as any))?.displayName;
 };
 
-const getTitle = ({ store, lang }: any) =>
+const getTitle = ({ zStore, lang }: any) =>
 	getLocalizedMetaTags(lang, 'CITIES_FEED.TITLE')(
-		getCityDisplayName({ store }),
+		getCityDisplayName({ zStore }),
 		new Date().getFullYear(),
 	);
 
-const getMetaDescription = ({ store, lang }: any) =>
+const getMetaDescription = ({ zStore, lang }: any) =>
 	getLocalizedMetaTags(
 		lang,
 		'CITIES_FEED.DESCRIPTION',
-	)(getCityDisplayName({ store }));
+	)(getCityDisplayName({ zStore }));
 
-const getCanonicalUrl = ({ store, lang }: any) => {
-	const currentCityCode = store.getState()?.city?.currentCityCode;
+const getCanonicalUrl = ({ zStore, lang }: any) => {
+	const state = zStore.getState();
+	const currentCityCode = getZCurrentCityCode(state as any);
+	const currentCity = currentCityCode
+		? getZCityByCode(state as any, currentCityCode)
+		: undefined;
 	const apiLang = getApiString(lang);
-	return store.getState()?.city?.citiesMap?.[currentCityCode]?.urlSlugs?.[
-		apiLang
-	];
+	return (currentCity ?? getZCurrentCity(state as any))?.urlSlugs?.[apiLang];
 };
 
-const getMetaTags = ({ store }: any) => {
+const getMetaTags = ({ zStore }: any) => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),
 			href: `${getBaseUrl()}${getCanonicalUrl({
-				store,
+				zStore,
 				lang,
 			})}`,
 		};
@@ -49,18 +61,21 @@ const getMetaTags = ({ store }: any) => {
 		rel: 'alternate',
 		hreflang: 'x-default',
 		href: `${getBaseUrl()}${getCanonicalUrl({
-			store,
+			zStore,
 			lang: 'en',
 		})}`,
 	});
 	return tags;
 };
 
-const getOGimage = ({ store }: any) => {
-	const state = store.getState();
-	const cityCode = state?.city?.currentCityCode;
+const getOGimage = ({ zStore }: any) => {
+	const state = zStore.getState();
+	const currentCityCode = getZCurrentCityCode(state as any);
+	const currentCity = currentCityCode
+		? getZCityByCode(state as any, currentCityCode)
+		: undefined;
 	const isDesktop = PlatformUtils.isDesktop();
-	let imageUrl = state?.city?.citiesMap?.[cityCode]?.imageURL;
+	let imageUrl = (currentCity ?? getZCurrentCity(state as any))?.imageURL;
 
 	if (!imageUrl) {
 		imageUrl = isDesktop
@@ -76,10 +91,10 @@ const getOGimage = ({ store }: any) => {
 	});
 };
 
-const getOGImageParams = ({ store, lang, url }: any) => {
-	const imageData = getOGimage({ store });
+const getOGImageParams = ({ zStore, lang, url }: any) => {
+	const imageData = getOGimage({ zStore });
 	const title = getTitle({
-		store,
+		zStore,
 		lang,
 	});
 	let params = {

@@ -8,6 +8,11 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
@@ -34,12 +39,12 @@ import {
 	getProductCardClickUrl,
 	getProductCashback,
 } from 'Utils/productUtils';
-import { getCity, getCurrentCityCode, getProductCard } from 'Utils/stateUtils';
+import { getProductCard } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { descriptorSvg } from 'Constants/descriptorSvg';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -192,6 +197,7 @@ const PINNED_IMAGE = {
 const PinnedCardComponent = (props: Props) => {
 	const ctaRef = useRef<HTMLButtonElement>(null);
 	const [isCardActive, setisCardActive] = useState(false);
+	const intl = useIntlAdapter();
 
 	const {
 		productCardInfo,
@@ -254,7 +260,7 @@ const PinnedCardComponent = (props: Props) => {
 		});
 	const prefixedImageUrl = sanitiseURLProtocol(imageUrl);
 	const cashback = getProductCashback(productCardInfo);
-	const descriptorsList = getDescriptorList(productCardInfo)
+	const descriptorsList = getDescriptorList(productCardInfo, intl)
 		?.filter(x => x)
 		?.slice(0, 4);
 	const paxAvailabilityOnNextDate =
@@ -293,7 +299,7 @@ const PinnedCardComponent = (props: Props) => {
 						top: userPickPinnedCard ? '1.8rem' : '1.2rem',
 						left: '1.2rem',
 					}}
-					boosterText={strings.PPD_FREE_CANCEL}
+					boosterText={intl.t('PPD_FREE_CANCEL')}
 				/>
 			</Conditional>
 			<StyledImageBadgeContainer>
@@ -303,7 +309,7 @@ const PinnedCardComponent = (props: Props) => {
 						<div className='your-pick-text'>
 							<YourPickStar />
 							<span className='block'>
-								{strings.PRODUCT_CARD.YOUR_PICK}
+								{intl.t('PRODUCT_CARD.YOUR_PICK')}
 							</span>
 						</div>
 					</StyledYourPickContainer>
@@ -349,7 +355,7 @@ const PinnedCardComponent = (props: Props) => {
 							<LSpan className={'rating-count'}>
 								{showRatings
 									? averageRating.toFixed(1)
-									: strings.CMN_NEW}
+									: intl.t('CMN_NEW')}
 							</LSpan>
 						</div>
 						<Conditional if={ratingsPresent}>
@@ -382,7 +388,7 @@ const PinnedCardComponent = (props: Props) => {
 				<Conditional if={hasSellingOutFastBooster}>
 					<ProductBoostersL3>
 						<LSpan className={'l3-boosters'}>
-							{strings.BOOSTERS.SELLING_OUT_FAST}
+							{intl.t('BOOSTERS.SELLING_OUT_FAST')}
 						</LSpan>
 					</ProductBoostersL3>
 				</Conditional>
@@ -420,7 +426,7 @@ const PinnedCardComponent = (props: Props) => {
 							size='medium'
 							variant='primary'
 							state={'default'}
-							primaryText={strings.CBB_CHECK_AVAIL}
+							primaryText={intl.t('CBB_CHECK_AVAIL')}
 							data-qa-marker='pinned-card-cta'
 							data-qa-id='pinned-card-cta'
 						/>
@@ -432,6 +438,7 @@ const PinnedCardComponent = (props: Props) => {
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
+	const zState = ownProps?.zState ?? {};
 	const {
 		id,
 		router: {
@@ -440,8 +447,9 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	} = ownProps;
 	const productCardInfo = getProductCard(state, id);
 	const cityCode = productCardInfo?.['cityCode'];
-	const cityInfo = getCity(state, cityCode);
-	const currentCityCode = getCurrentCityCode(state);
+	const cities = getZCitiesMap(zState);
+	const cityInfo = cities?.[cityCode];
+	const currentCityCode = getZCurrentCityCode(zState);
 
 	return {
 		productCardInfo,
@@ -451,6 +459,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const PinnedCard = withRouter(connect(mapStateToProps)(PinnedCardComponent));
+const PinnedCard = withRouter(
+	withZustandStore(connect(mapStateToProps)(PinnedCardComponent), {
+		selector: state => ({
+			currentCityCode: getZCurrentCityCode(state),
+			cities: getZCitiesMap(state),
+		}),
+	}),
+);
 
 export default PinnedCard;

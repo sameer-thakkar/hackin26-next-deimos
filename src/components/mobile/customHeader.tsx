@@ -201,7 +201,7 @@ class CustomHeader extends React.Component<Props, State> {
 						}
 					>
 						{experienceLink ? (
-							<Link href={href} as={as}>
+							<Link prefetch={false} href={href} as={as}>
 								{icon || <CancelSvg />}
 							</Link>
 						) : (

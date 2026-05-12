@@ -7,13 +7,13 @@ import ChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
 import { GuideProfilesModal } from 'Components/common/GuideProfilesBanner/components/GuideProfilesModal';
 
 import { trackEvent } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	SELECT_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { TrackScrollIntoView } from '../trackInViewWrapper';
 
@@ -25,6 +25,7 @@ export const GuideProfilesBanner: React.FC<TGuideBanner> = ({
 	productId,
 	variantRanking,
 }) => {
+	const intl = useIntlAdapter();
 	const [openModal, setOpenModal] = useState(false);
 	const [isBannerVisible, setIsBannerVisible] = useState(false);
 	const styles = guideBannerStyles({ isBannerVisible });
@@ -92,7 +93,7 @@ export const GuideProfilesBanner: React.FC<TGuideBanner> = ({
 		>
 			<Box className={styles.content}>
 				<Box className={styles.title}>
-					{strings.GUIDE_PROFILES.BANNER_TITLE}
+					{intl.t('GUIDE_PROFILES.BANNER_TITLE')}
 				</Box>
 				<Box className={styles.linkCta}>
 					<Link
@@ -100,7 +101,7 @@ export const GuideProfilesBanner: React.FC<TGuideBanner> = ({
 						size='small'
 						linkType='grey1'
 						underline={false}
-						text={strings.GUIDE_PROFILES.KNOW_MORE}
+						text={intl.t('GUIDE_PROFILES.KNOW_MORE')}
 						trailingIcon={
 							<ChevronRight
 								width='12px'
@@ -116,7 +117,7 @@ export const GuideProfilesBanner: React.FC<TGuideBanner> = ({
 				<TrackScrollIntoView callback={handleBadgeInView}>
 					<Box className={styles.badge}>
 						<ProductCardBadge
-							title={strings.GUIDE_PROFILES.BADGE_TITLE}
+							title={intl.t('GUIDE_PROFILES.BADGE_TITLE')}
 							imageUrl={currentTgidData.productCardGuideAvatarUrl}
 							onClick={handleOpenModal}
 							variant='guideBanner'

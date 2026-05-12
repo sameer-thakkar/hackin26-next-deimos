@@ -21,14 +21,14 @@ import {
 	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
 import { getTour } from 'Utils/pricingUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const PickupFieldInput = ({
 	isMobile = false,
 	pricing,
 	forceValidate,
 }: TPickupFieldInputProps) => {
+	const intl = useIntlAdapter();
 	const {
 		setShowPickupSlide,
 		pickupLocationField,
@@ -54,7 +54,7 @@ const PickupFieldInput = ({
 			pickupLocationField.required &&
 			!confirmedLocation?.displayName
 		) {
-			return strings.ERROR_IS_REQUIRED;
+			return intl.t('ERROR_IS_REQUIRED');
 		}
 
 		return null;
@@ -94,11 +94,11 @@ const PickupFieldInput = ({
 
 	const renderPickupFieldInput = () => {
 		const label = isCombo
-			? strings.formatString(
-					strings.PICKUP_FIELD_CHECKOUT.INPUT_LABEL_COMBO,
+			? intl.formatMessage(
+					'PICKUP_FIELD_CHECKOUT.INPUT_LABEL_COMBO',
 					parentProductName,
 			  )
-			: strings.PICKUP_FIELD_CHECKOUT.INPUT_LABEL;
+			: intl.t('PICKUP_FIELD_CHECKOUT.INPUT_LABEL');
 
 		const inputValue = getAddressContent(
 			pickupLocationField,
@@ -131,9 +131,9 @@ const PickupFieldInput = ({
 						value={inputValue}
 						className={pickupFieldInputStyles}
 						error={error ?? null}
-						placeholder={
-							strings.PICKUP_FIELD_CHECKOUT.INPUT_PLACEHOLDER
-						}
+						placeholder={intl.t(
+							'PICKUP_FIELD_CHECKOUT.INPUT_PLACEHOLDER',
+						)}
 					/>
 				</FormElement>
 			);

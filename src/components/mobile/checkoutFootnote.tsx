@@ -22,8 +22,7 @@ import {
 	getDomainConfig,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -82,6 +81,7 @@ export const CheckoutFootnote = ({
 	isCombo,
 	openVendorSwipesheet,
 }: CheckoutFootnoteProps) => {
+	const intl = useIntlAdapter();
 	const { pricing, booking } = useBookingState();
 	const { domainConfig, userCountryCode, breakup } = useSelector(
 		(state: RootStateOrAny) => ({
@@ -115,10 +115,12 @@ export const CheckoutFootnote = ({
 						customLabel={
 							<SubHeadingSmall>
 								{isWhatsAppUser(userCountryCode)
-									? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
-											.WHATSAPP
-									: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
-											.DEFAULT}
+									? intl.t(
+											'CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.WHATSAPP',
+									  )
+									: intl.t(
+											'CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT.DEFAULT',
+									  )}
 							</SubHeadingSmall>
 						}
 						onCheckedChange={onCheckboxToggle}

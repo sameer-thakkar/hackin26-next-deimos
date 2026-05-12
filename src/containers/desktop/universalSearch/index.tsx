@@ -4,6 +4,8 @@ import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Router from 'next/router';
+import { getCurrentCity } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { ScreenReaderOnlyText } from '@headout/espeon/components/common/ScreenReaderOnlyText';
 
@@ -26,12 +28,9 @@ import { scrollElementToBelowHeader } from 'Utils/gen';
 import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
 import { endSearchSession } from 'Utils/searchSession';
 import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
-import {
-	getCurrentCity,
-	getCurrentLanguageCode,
-	getDomainConfig,
-} from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getDomainConfig } from 'Utils/stateUtils';
 import { isHomePageUrl } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -42,7 +41,6 @@ import {
 	SEARCH_LOCATION,
 	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -72,13 +70,12 @@ const UniversalSearch = ({
 	autoScrollOnFocus,
 	location,
 }: TProps) => {
-	const { currentCity, showCitiesList, lang }: TReduxStateProps = useSelector(
-		state => ({
-			currentCity: getCurrentCity(state),
-			lang: getCurrentLanguageCode(state),
-			showCitiesList: getDomainConfig(state)?.['showCitiesList'],
-		}),
-	);
+	const intl = useIntlAdapter();
+	const currentCity = useZStore(getCurrentCity);
+	const { showCitiesList, lang } = useSelector(state => ({
+		lang: getCurrentLanguageCode(state),
+		showCitiesList: getDomainConfig(state)?.['showCitiesList'],
+	})) as Pick<TReduxStateProps, 'showCitiesList' | 'lang'>;
 
 	const containerRef = useRef() as MutableRefObject<HTMLDivElement>;
 	const inputRef = useRef() as MutableRefObject<HTMLInputElement>;
@@ -165,7 +162,7 @@ const UniversalSearch = ({
 
 	const handleSearchFocus = () => {
 		let initialState;
-		const isHomePage = isHomePageUrl(location.pathname);
+		const isHomePage = isHomePageUrl(location?.pathname ?? '');
 
 		if (autoScrollOnFocus) {
 			scrollElementToBelowHeader(
@@ -389,7 +386,7 @@ const UniversalSearch = ({
 					onKeyDown={handleKeyBoardKeys}
 					onMouseEnter={handleCloseByCities}
 					ref={inputRef}
-					aria-label={strings.CITY_SEARCH_PAGE.HEADING}
+					aria-label={intl.t('CITY_SEARCH_PAGE.HEADING')}
 				/>
 				<RenderOneOf
 					positionalConditions={[
@@ -429,7 +426,7 @@ const UniversalSearch = ({
 				>
 					<Conditional if={showCloseByCities}>
 						<SearchResults
-							title={strings.CITY_SEARCH_PAGE.CLOSE_CITIES}
+							title={intl.t('CITY_SEARCH_PAGE.CLOSE_CITIES')}
 							results={closeByCities}
 							numberOfResults={3}
 							isNearBy
@@ -439,7 +436,7 @@ const UniversalSearch = ({
 
 					<Conditional if={showRecentSearches}>
 						<SearchResults
-							title={strings.CITY_SEARCH_PAGE.RECENT_SEARCHES}
+							title={intl.t('CITY_SEARCH_PAGE.RECENT_SEARCHES')}
 							results={recentCitySearches}
 							numberOfResults={5}
 							isRecentSearches
@@ -449,7 +446,7 @@ const UniversalSearch = ({
 
 					<Conditional if={universalInputValue.length}>
 						<SearchResults
-							title={strings.SEARCH_RESULTS}
+							title={intl.t('SEARCH_RESULTS')}
 							results={combinedSearchResults}
 							numberOfResults={MAX_RESULTS_SEARCH_DROPDOWN}
 							isSearchResults
@@ -458,14 +455,19 @@ const UniversalSearch = ({
 					</Conditional>
 
 					<Conditional if={showSearchResultsPageLink}>
-						<Link href={searchPageUrl} passHref legacyBehavior>
+						<Link
+							prefetch={false}
+							href={searchPageUrl}
+							passHref
+							legacyBehavior
+						>
 							<SearchResultLinks
 								className={'result-link-desktop'}
 								onClick={handleSearchPageLinkClick}
 							>
 								<div className={'search-item-container'}>
 									<LSpan className={'search-text'}>
-										{strings.STICKY_FOOTER.HEADING.SEARCH}
+										{intl.t('STICKY_FOOTER.HEADING.SEARCH')}
 									</LSpan>
 									<LSpan className={'query-text'}>
 										{universalInputValue}

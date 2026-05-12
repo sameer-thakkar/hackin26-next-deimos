@@ -25,10 +25,9 @@ import { getBookingPriceBreakup, getCurrency } from 'Utils/breakupUtils';
 import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
 import { formatPrice } from 'Utils/currencyUtils';
 import { getBreakup, getSelectedTourId } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { removeBookingStore } from 'Actions/booking';
-
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -121,6 +120,7 @@ export const BookingItineraryCard = ({
 	showTimeSection: boolean;
 	tgid: string;
 }) => {
+	const intl = useIntlAdapter();
 	const { updateCartItems } = useUpsertCart();
 	const { getBookingCardInfo } = useBookingCardCheckoutContext({ id: tgid });
 	const { imageUrl, name } = getBookingCardInfo();
@@ -192,8 +192,8 @@ export const BookingItineraryCard = ({
 
 	const removeProduct = () => {
 		const notificationMessage = isAddOnProduct
-			? strings.RECOMMENDATIONS_PAGE.ADD_ON_PRODUCT_REMOVED
-			: strings.RECOMMENDATIONS_PAGE.EXPERIENCE_REMOVED;
+			? intl.t('RECOMMENDATIONS_PAGE.ADD_ON_PRODUCT_REMOVED')
+			: intl.t('RECOMMENDATIONS_PAGE.EXPERIENCE_REMOVED');
 
 		notify.show({
 			text: notificationMessage,
@@ -225,19 +225,19 @@ export const BookingItineraryCard = ({
 
 	const getRemoveSubContent = () => {
 		if (isAddOnProduct) {
-			return strings.RECOMMENDATIONS_PAGE.NO_LONGER_A_PART;
+			return intl.t('RECOMMENDATIONS_PAGE.NO_LONGER_A_PART');
 		}
 
-		return strings.formatString(
-			strings.RECOMMENDATIONS_PAGE.DISCOUNT_REMOVAL_WARNING,
+		return intl.formatMessage(
+			'RECOMMENDATIONS_PAGE.DISCOUNT_REMOVAL_WARNING',
 			cartDiscount,
 		);
 	};
 
 	const cartDiscount = 10;
 	const removeTitle = isAddOnProduct
-		? strings.RECOMMENDATIONS_PAGE.REMOVE_ADD_ON
-		: strings.RECOMMENDATIONS_PAGE.REMOVE_EXPERIENCE;
+		? intl.t('RECOMMENDATIONS_PAGE.REMOVE_ADD_ON')
+		: intl.t('RECOMMENDATIONS_PAGE.REMOVE_EXPERIENCE');
 	const removeSubContent = getRemoveSubContent();
 
 	useEffect(() => {

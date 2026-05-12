@@ -1,7 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Modal } from '@headout/espeon/components/modals/Modal';
@@ -19,16 +25,9 @@ import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import PlatformUtils from 'Utils/platformUtils';
-import {
-	getCitiesMap,
-	getCurrenciesMap,
-	getCurrentCityCode,
-	getCurrentCurrency,
-} from 'Utils/stateUtils';
+import { getCurrenciesMap, getCurrentCurrency } from 'Utils/stateUtils';
 import { getRemValueForAllScreenSizes } from 'Utils/stylingUtils';
-
-/* colors, typographies, constants */
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -228,14 +227,14 @@ const RegularCalendarForBroadway = ({
 	sendCalendarOpenedEvent,
 	currencyCode,
 	currenciesMap,
-	currentCityCode,
-	citiesMap,
+	currentCity,
 	sendNextClickedEvent,
 	isStaticPositioned,
 	showOriginalPriceAsPrimary = false,
 }: any) => {
-	const [currVisibleMonth, setCurrVisibleMonth] = React.useState(null);
-	const [nextVisibleMonth, setNextVisibleMonth] = React.useState(null);
+	const intl = useIntlAdapter();
+	const [currVisibleMonth, setCurrVisibleMonth] = useState(null);
+	const [nextVisibleMonth, setNextVisibleMonth] = useState(null);
 	const pricingTrimRule = usePricingTrimingRule(
 		inventoryListsMap,
 		currVisibleMonth,
@@ -261,8 +260,7 @@ const RegularCalendarForBroadway = ({
 	const getDaysDiv = () => {
 		const dayInitials = dayjs.weekdaysShort();
 		const divArray = dayInitials.map((day, index) => (
-			// @ts-expect-error TS(2322): Type '{ children: Element; className: string; key:... Remove this comment to see the full error message
-			<div className='day-wrapper' key={index} isDesktop={isDesktop}>
+			<div className='day-wrapper' key={index}>
 				<LSpan>{day}</LSpan>
 			</div>
 		));
@@ -376,17 +374,15 @@ const RegularCalendarForBroadway = ({
 
 	const getFootNote = () => {
 		const currencyName =
-			currencyCode ||
-			citiesMap?.[currentCityCode]?.country?.currency?.code ||
-			'USD';
+			currencyCode || currentCity?.country?.currency?.code || 'USD';
 		const symbol = currenciesMap?.[currencyName]?.localSymbol || '$';
 
 		return (
 			<StyledFootNote>
 				<span className='calendar-footnote'>
 					*{' '}
-					{strings.formatString(
-						strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+					{intl.formatMessage(
+						'HORIZONTAL_DATE_LIST.FOOTNOTE',
 						`${currencyName} (${symbol})`,
 					)}
 				</span>
@@ -485,13 +481,21 @@ const RegularCalendarForBroadway = ({
 	);
 };
 
-const mapStateToProps = (state: any) => {
+const mapStateToProps = (state: any, ownProps: any) => {
 	return {
 		currenciesMap: getCurrenciesMap(state),
 		currencyCode: getCurrentCurrency(state),
-		currentCityCode: getCurrentCityCode(state),
-		citiesMap: getCitiesMap(state),
+		currentCity: getZCurrentCity(ownProps?.zState),
 	};
 };
 
-export default connect(mapStateToProps)(RegularCalendarForBroadway);
+const ConnectedRegularCalendarForBroadway = connect(mapStateToProps)(
+	RegularCalendarForBroadway,
+);
+
+export default withZustandStore(ConnectedRegularCalendarForBroadway, {
+	selector: state => ({
+		currentCityCode: getZCurrentCityCode(state),
+		cities: getZCitiesMap(state),
+	}),
+});

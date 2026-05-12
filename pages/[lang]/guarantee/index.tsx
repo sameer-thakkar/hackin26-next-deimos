@@ -1,64 +1,51 @@
 import { useMemo } from 'react';
-import {
-	getLocalisedReviews,
-	getReviewsStrings,
-} from 'src/lib/guarantee/utils';
+import { useSelector } from 'react-redux';
+import { useMessages } from 'next-intl';
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
 
 import { GuaranteeTemplate } from '@headout/espeon/components/GuaranteeTemplate';
 import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
 
+import {
+	getGuaranteeTemplateStrings,
+	type TGuaranteeTemplateStrings,
+} from 'Utils/guaranteeIntlUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCurrentLanguageCode, getDeviceType } from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import type { TIntlMessages } from 'I18n/types';
 
-import { changePage } from 'Actions/page';
-
-import { DEVICE_TYPE, PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
+import { DEVICE_TYPE } from 'Constants/constants';
 
 type TGuaranteePageProps = {
-	isMobile?: boolean;
-	lang?: string;
+	deviceType?: string;
 };
 
 const GuaranteePage = ({
-	isMobile = false,
-	lang = 'en',
+	deviceType = DEVICE_TYPE.DESKTOP,
 }: TGuaranteePageProps) => {
-	const reviewsStrings = useMemo(() => getReviewsStrings(), [lang]);
-	const localisedReviews = useMemo(() => getLocalisedReviews(), [lang]);
+	const lang = useSelector(getCurrentLanguageCode);
+	const messages = useMessages() as TIntlMessages;
+	const guaranteeStrings = useMemo<TGuaranteeTemplateStrings>(
+		() => getGuaranteeTemplateStrings({ messages }),
+		[lang, messages],
+	);
+	const isMobile = deviceType !== DEVICE_TYPE.DESKTOP;
 
 	return (
 		<>
 			{/* @ts-expect-error TS(2322): Type '{ title: string; isNoIndex: boolean; }' is not assignable to type 'IntrinsicAttributes & Omit<any, string | number | symbol>'. */}
-			<HelmetUtilities title='Headout Guarantee' isNoIndex={true}>
-				<meta name='theme-color' content='#9f6b00' />
-			</HelmetUtilities>
+			<HelmetUtilities title='Headout Guarantee' isNoIndex={true} />
 			<GuaranteeTemplate
-				strings={strings.GUARANTEE_PAGE}
+				strings={guaranteeStrings}
 				isMobile={isMobile}
 				lang={getSupportedLanguage(lang)}
-				reviewsData={{
-					reviews: localisedReviews,
-					strings: reviewsStrings,
-					trackingContext: {},
-				}}
 			/>
 		</>
 	);
 };
 
-GuaranteePage.getInitialProps = async (ctx: any) => {
-	const { store } = ctx;
-	await store.dispatch(changePage(PAGE_TYPE.GUARANTEE));
-	const state = store.getState();
-	const deviceType = getDeviceType(state);
-	const isMobile = deviceType !== DEVICE_TYPE.DESKTOP;
-	const lang = getCurrentLanguageCode(state);
-
-	return {
-		isMobile,
-		lang,
-	};
-};
+export const getServerSideProps = createLegalPolicyGetServerSideProps({
+	includeOptionalNamespaces: ['GUARANTEE_PAGE'],
+});
 
 export default GuaranteePage;

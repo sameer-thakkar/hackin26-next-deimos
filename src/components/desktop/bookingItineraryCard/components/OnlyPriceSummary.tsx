@@ -4,15 +4,17 @@ import { Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
-import DiscountTag from 'Components/common/discountTag';
 import Price from 'Components/common/price';
+import { SavedTag } from 'Components/common/priceBlock';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
+
+import { DiscountTagOpener } from 'Assets/svg/discountTagOpener';
 
 import { useDvtPicker } from 'Hooks/useDvtPicker';
 import { getProduct, getSelectedVariantId } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TPaymentMethod } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { useGetPriceAndDiscount } from '../hooks/useGetPriceAndDiscount';
 
@@ -54,6 +56,7 @@ export const OnlyPriceSummary = ({
 	shouldRedirectToRetryPage,
 	resetBookingResponseOnError,
 }: OnlyPriceSummaryProps) => {
+	const intl = useIntlAdapter();
 	const { product, selectedVariantId } = useSelector(state => ({
 		product: getProduct(state, productID),
 		selectedVariantId: getSelectedVariantId(state, productID),
@@ -147,15 +150,30 @@ export const OnlyPriceSummary = ({
 				<Conditional if={hasScratchPrice}>
 					<div
 						className={css({
+							display: 'flex',
+							flexDirection: 'row',
 							transform: 'translate(6px, 2px)',
+							'& div#discount-tag': {
+								borderTopLeftRadius: 'radius.0 !important',
+								borderBottomRightRadius: 'radius.4 !important',
+								borderBottomLeftRadius: 'radius.0 !important',
+								borderTopRightRadius: 'radius.4 !important',
+								paddingLeft: '0 !important',
+								display: 'flex',
+								alignItems: 'center',
+								height: '20px',
+								backgroundColor: '#088943 !important',
+								textStyle: 'ui.label.small.heavy !important',
+							},
 						})}
 					>
-						<DiscountTag
-							discount={strings.formatString(
-								strings?.HOHO.OFF_PERCENT,
+						<DiscountTagOpener height={21} />
+						<SavedTag id='discount-tag'>
+							{intl.formatMessage(
+								'HOHO.OFF_PERCENT',
 								Number(bestDiscount),
 							)}
-						/>
+						</SavedTag>
 					</div>
 				</Conditional>
 			</Box>

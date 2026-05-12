@@ -5,7 +5,7 @@ import { Box, Icon, Text } from '@headout/eevee';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
 import Clock from '@headout/onix/web/ui/stroke/Clock';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { styles } from '../styles';
 
@@ -17,6 +17,7 @@ export const CurrentBookingStrip = memo(
 		originalDate: string;
 		originalTime: string;
 	}) => {
+		const intl = useIntlAdapter();
 		const date = useMemo(() => {
 			return dayjs(`${originalDate}T${originalTime}`).format(
 				'dddd, MMMM DD, YYYY',
@@ -30,7 +31,7 @@ export const CurrentBookingStrip = memo(
 		return (
 			<Box className={styles.currentBookingStripWrapper}>
 				<Text className={styles.currentBookingText}>
-					{strings.RESCHEDULE_PAGE.CURRENT_DETAILS}
+					{intl.t('RESCHEDULE_PAGE.CURRENT_DETAILS')}
 				</Text>
 				<Box display='flex' flexDirection='column' gap={8}>
 					<Box display='flex' gap={6}>

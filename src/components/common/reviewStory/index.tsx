@@ -11,9 +11,9 @@ import dayjs from 'Utils/dayjsUtil';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -57,6 +57,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 		},
 		ref,
 	) => {
+		const intl = useIntlAdapter();
 		const currentStory = reviewMedias[storyIndex].url;
 		const getReviewTime = dayjs(reviewTime).format('MMM, YYYY');
 
@@ -176,8 +177,8 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 							onClick={toggleContent}
 						>
 							{readMore
-								? `${(strings as any).READ_MORE} +`
-								: `${(strings as any).SEE_LESS} -`}
+								? `${intl.t('READ_MORE')} +`
+								: `${intl.t('SEE_LESS')} -`}
 						</ReadMoreBtn>
 					</Conditional>
 				</ReviewCaptionContainer>

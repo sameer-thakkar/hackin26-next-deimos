@@ -5,3 +5,4 @@ export type {
 	TNearByCitiesSliceActions,
 	TNearByCitiesSliceState,
 } from './types';
+export { getNearByCitiesMap, getNearByCityCodes } from './utils';

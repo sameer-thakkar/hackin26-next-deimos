@@ -32,8 +32,6 @@ import {
 import { isValidUTM } from 'Utils/collectionsUtils';
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 
-import { changeCity } from 'Actions/city';
-
 import {
 	COLLECTION_PAGE_PRODUCT_CARD_COUNT,
 	SORT_MODE_KEY,
@@ -58,7 +56,6 @@ export const getPOICollectionsPageData = async (
 		isBot,
 		loaders,
 		getState,
-		dispatch,
 		query,
 		req,
 		res,
@@ -79,6 +76,7 @@ export const getPOICollectionsPageData = async (
 		setCollectionProductCardsRatingsLabelVisibility,
 		loadBlogsByCollection,
 		loadCategoriesByCity,
+		changeCity,
 	} = loaders;
 
 	// SSR Calls for below the fold content for Bots
@@ -144,7 +142,7 @@ export const getPOICollectionsPageData = async (
 			currencyParam,
 		}),
 		loadCollectionRankingsByCity(cityCode),
-		dispatch(changeCity({ cityCode, context: { res } })),
+		changeCity({ cityCode, language: lang, context: { res } }),
 		...(isBot ? getBotOnlyPromisesList() : []),
 	];
 
@@ -216,7 +214,6 @@ export const getEntertainmentCollectionsPageData = async (
 		isBot,
 		loaders,
 		getState,
-		dispatch,
 		req,
 		res,
 		bypassCache = '',
@@ -235,6 +232,7 @@ export const getEntertainmentCollectionsPageData = async (
 		loadBlogsByCollection,
 		loadProductsByEndpoint,
 		loadCategoriesByCity,
+		changeCity,
 	} = loaders;
 
 	// SSR Calls for below the fold content for Bots
@@ -301,7 +299,7 @@ export const getEntertainmentCollectionsPageData = async (
 			currency,
 		}),
 		loadCollectionRankingsByCity(cityCode),
-		dispatch(changeCity({ cityCode, context: { res } })),
+		changeCity({ cityCode, language: lang, context: { res } }),
 		loadProductsByEndpoint({
 			key: topShowsKey,
 			endpoint: getTopShowsEndpoint(collectionId),
@@ -408,7 +406,6 @@ export const getDayTripCollectionsPageData = async (
 		isBot,
 		loaders,
 		getState,
-		dispatch,
 		query,
 		req,
 		res,
@@ -431,6 +428,7 @@ export const getDayTripCollectionsPageData = async (
 		loadCollectionRankingsByCity,
 		loadBlogsByCollection,
 		loadCategoriesByCity,
+		changeCity,
 	} = loaders;
 
 	// SSR Calls for below the fold content for Bots
@@ -502,7 +500,7 @@ export const getDayTripCollectionsPageData = async (
 			secondaryCityCode,
 		}),
 		loadCollectionRankingsByCity(cityCode),
-		dispatch(changeCity({ cityCode, context: { res } })),
+		changeCity({ cityCode, language: lang, context: { res } }),
 		...(isBot ? getBotOnlyPromisesList() : []),
 	];
 

@@ -1,9 +1,9 @@
 import { CheckoutFieldType } from 'Components/common/paymentFields/interface';
 
 import { startsWith } from 'Utils/stringUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import { CARD_BIN_LENGTH } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import amex from 'Static/svg/desktop/amex.svg';
 import brandCVV from 'Static/svg/desktop/brandCVV.svg';
@@ -298,16 +298,19 @@ export const mapBrandToBackendReceivedBrand = (brand: string) => {
 	}
 };
 
-export const getDefaultPaymentFieldErrorLabel = (fieldType: string) => {
+export const getDefaultPaymentFieldErrorLabel = (
+	intl: TIntlAdapter,
+	fieldType: string,
+) => {
 	switch (fieldType) {
 		case CheckoutFieldType.CARD_NUMBER:
-			return strings.CPUD_ENTER_VALID_CARD;
+			return intl.t('CPUD_ENTER_VALID_CARD');
 
 		case CheckoutFieldType.EXPIRY_DATE:
-			return strings.CPUD_EXPIRED_CARD_ERROR;
+			return intl.t('CPUD_EXPIRED_CARD_ERROR');
 
 		case CheckoutFieldType.CVV:
-			return strings.CPUD_MIN_CVV_ERROR;
+			return intl.t('CPUD_MIN_CVV_ERROR');
 		default:
 			return null;
 	}

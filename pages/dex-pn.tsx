@@ -1,18 +1,17 @@
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
+
 import DexPnPage from 'Containers/mobile/dexPnPage';
 
 import HelmetUtilities from 'Utils/helmetUtils';
-
-import { changePage } from 'Actions/page';
-
-import { PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const DexPn = () => {
+	const intl = useIntlAdapter();
 	return (
 		<>
 			<HelmetUtilities
 				// @ts-expect-error TS(2322): Type '{ title: string; isNoIndex: boolean; }' is not assignable to type 'IntrinsicAttributes & Omit<any, string | number | symbol>'.
-				title={strings.DEX_PN_PAGE.PAGE_TITLE}
+				title={intl.t('DEX_PN_PAGE.PAGE_TITLE')}
 				isNoIndex={true}
 			/>
 			<DexPnPage />
@@ -20,9 +19,8 @@ const DexPn = () => {
 	);
 };
 
-DexPn.getInitialProps = async ({ store }: any) => {
-	await store.dispatch(changePage(PAGE_TYPE.DEX_PN));
-	return {};
-};
+export const getServerSideProps = createLegalPolicyGetServerSideProps({
+	includeOptionalNamespaces: ['DEX_PN_PAGE'],
+});
 
 export default DexPn;

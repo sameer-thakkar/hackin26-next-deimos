@@ -1,3 +1,5 @@
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
+
 import EmbedTypeform from 'Components/common/embedTypeform';
 import Container from 'Components/common/supplyPartnerWrapper';
 
@@ -23,5 +25,7 @@ const supplyPartnerSignup = () => (
 		</Container>
 	</>
 );
+
+export const getServerSideProps = createLegalPolicyGetServerSideProps();
 
 export default supplyPartnerSignup;

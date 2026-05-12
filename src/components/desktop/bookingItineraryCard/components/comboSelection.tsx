@@ -30,8 +30,7 @@ import { truncateWithEllipsis } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -238,6 +237,7 @@ const TourSelectionDetail = ({
 	scrollToTour?: (index: number) => void;
 	shouldTriggerDateAnimation: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const lang = useSelector(getCurrentLanguageCode);
 	const {
 		name: tourName = '',
@@ -339,7 +339,7 @@ const TourSelectionDetail = ({
 						/>
 						<LinkCTA
 							as='button'
-							text={strings.SELECT_DATE}
+							text={intl.t('SELECT_DATE')}
 							onClick={() => scrollToTour?.(tourNumber - 1)}
 							linkType='oceanblue'
 							data-qa-marker={`select-it-date-${tourNumber}`}

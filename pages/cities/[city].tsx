@@ -1,8 +1,20 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import {
+	getAppCommonPageProps,
+	getCommonProps,
+	initServerContext,
+	loadCommonData,
+} from 'Lib/commonServerContext';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
-import { renderError } from 'Server/errors';
+import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
 
 import withPageError from 'HOC/withPageError';
 
@@ -21,14 +33,7 @@ import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { redirectTo } from 'Utils/redirectUtils';
-import {
-	getCitiesMap,
-	getCurrentCity,
-	getCurrentLanguageCode,
-	getDeviceType,
-	isBot as checkIfBot,
-} from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getCurrentUrl,
@@ -36,20 +41,19 @@ import {
 	normalizeUrl,
 } from 'Utils/urlUtils';
 
+import { wrapper } from 'Store/configureStore';
 import { fetchCityBanners } from 'Thunks/banner';
 import { fetchBlogPosts } from 'Thunks/blogs';
 import {
 	fetchCategoriesByCityCode,
 	fetchCategoryFeed,
 } from 'Thunks/categories';
-import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
 import {
 	fetchProductCardsByCityCode,
 	fetchProductList,
 } from 'Thunks/productList';
 import { fetchReviewsByCity } from 'Thunks/review';
-import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
@@ -64,7 +68,6 @@ import {
 	SORT_MODE_KEY,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const CitiesFeedPageDesktop = dynamic(
 	() => import('Containers/desktop/citiesFeedPage'),
@@ -77,10 +80,8 @@ const CityPageMobile = dynamic(() => import('Containers/mobile/cityPage'), {
 });
 
 const CityPage = (props: any) => {
-	const { currentCity, lang } = useSelector(state => ({
-		currentCity: getCurrentCity(state),
-		lang: getCurrentLanguageCode(state),
-	}));
+	const currentCity = useZStore(getZCurrentCity);
+	const lang = useSelector(getCurrentLanguageCode);
 	const { payloadLongFormUID } = props;
 	const { serverPayloadLongFormContent, ...pagePropsWithoutLFC } = props;
 
@@ -95,7 +96,7 @@ const CityPage = (props: any) => {
 
 	useEffect(() => {
 		if (currentCity) {
-			const { cityCode, imageUrl, displayName, country, urlSlugs } =
+			const { cityCode, imageURL, displayName, country, urlSlugs } =
 				currentCity;
 			const countryDisplayName = country?.displayName;
 
@@ -103,7 +104,7 @@ const CityPage = (props: any) => {
 				key: RECENTLY_VIEWED_ENTITIES,
 				value: {
 					cityCode,
-					imageUrl,
+					imageUrl: imageURL,
 					searchType: SEARCH_ENTITY_TYPE.CITY,
 					entityType: SEARCH_ENTITY_TYPE.CITY,
 					displayName,
@@ -122,22 +123,24 @@ const CityPage = (props: any) => {
 	);
 };
 
-const getOGimage = ({ store }: any) => {
+const getOGimage = ({ store, zStore, deviceType }: any) => {
 	const state = store.getState();
-	const cityCode = state?.city?.currentCityCode;
-	const isDesktop = PlatformUtils.isDesktop();
+	const cityCode = zStore?.getState
+		? getZCurrentCityCode(zStore.getState())
+		: null;
+	const isDesktop = deviceType === DEVICE_TYPE.DESKTOP;
 	const platform = isDesktop
 		? BANNERS_PLATFORM.DESKTOP
 		: BANNERS_PLATFORM.MOBILE;
 
 	let imageUrl;
 
-	const banners =
-		state?.banners?.[cityCode]?.[`platform=${platform}`]?.bannersList;
+	const banners = cityCode
+		? state?.banners?.[cityCode]?.[`platform=${platform}`]?.bannersList
+		: undefined;
 	if (banners?.length) imageUrl = banners[0].imageUrl;
 
 	if (!imageUrl) {
-		const isDesktop = PlatformUtils.isDesktop();
 		imageUrl = isDesktop
 			? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP[0]
 			: BANNER_IMAGE_URLS_CITY_PAGE_MOBILE[0];
@@ -151,10 +154,10 @@ const getOGimage = ({ store }: any) => {
 	});
 };
 
-const getOGImageParams = ({ store, lang, url }: any) => {
-	const imageData = getOGimage({ store });
+const getOGImageParams = ({ store, zStore, lang, url, deviceType }: any) => {
+	const imageData = getOGimage({ store, zStore, deviceType });
 	const title = getTitle({
-		store,
+		zStore,
 		lang,
 	});
 	let params = {
@@ -168,151 +171,182 @@ const getOGImageParams = ({ store, lang, url }: any) => {
 	return params;
 };
 
-CityPage.getInitialProps = async (ctx: any) => {
-	const { store, query, req, res, pathname, asPath, localizedStrings } = ctx;
-	/* PrePush Server Functions */
-	const citiesMap = getCitiesMap(store.getState());
-	const cityCode = getApiString(query.city);
-	const isServer = !!req;
-	if (!citiesMap?.[cityCode]) {
-		return renderError(res, 404);
-	}
+export const getServerSideProps = wrapper.getServerSideProps(
+	store => async (ctx: any) => {
+		const context = initServerContext(ctx, store);
+		const { zStore } = context;
+		const deviceType = context.deviceType;
+		const isBot = context.isUABot;
+		const { query, req } = ctx;
+		const asPath = context.asPath;
+		const pathname = context.pathname;
 
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { city, lang, bypassCache = '' } = query;
-	const currentUrlPath = asPath.split('?')[0];
-	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const apiLang = getApiString(lang);
-	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang || 'EN'];
-	const { noIndex } = citiesMap?.[cityCode] || {};
-	const deviceType = getDeviceType(store.getState());
-	const isBot = checkIfBot(store.getState());
+		/* PrePush Server Functions */
+		const cityCode = getApiString(query.city);
 
-	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
-		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+		const location = getLocationObjectFromRouter(query, pathname, asPath);
+		const { city } = query;
+		// `/cities/[city]` has no [lang] path segment, so query.lang is undefined.
+		// context.lang resolves query.lang → cookieLang → 'en'.
+		const lang = context.lang;
+		const currentUrlPath = asPath.split('?')[0];
+		const currentUrl = getCurrentUrl(req);
+		const apiLang = getApiString(lang) || getApiString(DEFAULT_LANGUAGE);
 
-		if (normalizedCurrentPath !== normalizedCorrectUrl) {
-			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
-		}
-	}
+		const currentCityCode = getSanitizedCityName(city);
+		const payloadLongFormUID = `city-${cityCode}`;
 
-	/* PreRender Server Functions */
-	if (localizedStrings) {
-		strings.setContent({
-			default: localizedStrings,
+		await loadCommonData(context, store, {
+			skipCookieCityHydration: true,
 		});
-	}
 
-	const currentCityCode = getSanitizedCityName(city);
-	const pagePromisesList = [
-		store.dispatch(changePage(PAGE_TYPE.CITY)),
-		store.dispatch(changeCity({ cityCode: currentCityCode, context: ctx })),
-		store.dispatch(
-			fetchCategoryFeed({
-				cityCode: currentCityCode,
-				lang,
+		const pagePromisesList: Promise<unknown>[] = [
+			zStore?.getState?.()?.changeCity?.({
+				cityCode,
+				context: ctx,
+				language: lang,
 			}),
-		),
-		store.dispatch(
-			fetchCollections({
-				cityCode: currentCityCode,
-				lang,
-				limit: 10,
-			}),
-		),
-		store.dispatch(
-			fetchCategoriesByCityCode({ cityCode: currentCityCode, lang }),
-		),
-		store.dispatch(
-			fetchNearByCities({
-				cityCode: currentCityCode,
-			}),
-		),
-		store.dispatch(
-			fetchProductList({
-				cityCode: currentCityCode,
-				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
-				lang,
-				req,
-			}),
-		),
-		store.dispatch(
-			fetchCityBanners({
-				cityCode: currentCityCode,
-				bannerPlatform:
-					deviceType === DEVICE_TYPE.DESKTOP
-						? BANNERS_PLATFORM.DESKTOP
-						: BANNERS_PLATFORM.MOBILE,
-			}),
-		),
-		store.dispatch(fetchBlogPosts({ city: currentCityCode })),
-		store.dispatch(fetchReviewsByCity({ city: currentCityCode })),
-	];
-
-	const payloadLongFormUID = `city-${cityCode}`;
-	if (isServer && isBot) {
-		pagePromisesList.push(
-			getPayloadLongFormContent({
-				uid: payloadLongFormUID,
-				draft: false,
-				lang,
-			}),
+			store.dispatch(changePage(PAGE_TYPE.CITY)),
 			store.dispatch(
-				fetchProductCardsByCityCode({
+				fetchCategoryFeed({
 					cityCode: currentCityCode,
-					sortType: SORT_MODE_KEY.POPULARITY,
-					filterType: CITY_FILTER_TYPE.COMBOS,
+					lang,
+				}),
+			),
+			store.dispatch(
+				fetchCollections({
+					cityCode: currentCityCode,
+					lang,
 					limit: 10,
 				}),
 			),
 			store.dispatch(
-				fetchProductCardsByCityCode({
+				fetchCategoriesByCityCode({ cityCode: currentCityCode, lang }),
+			),
+			Promise.resolve(
+				zStore?.getState?.()?.loadNearByCitiesByCity?.({
 					cityCode: currentCityCode,
-					sortType: SORT_MODE_KEY.POPULARITY,
-					filterType: CITY_FILTER_TYPE.CITY_TOP_OFFERS,
-					limit: 6,
+					language: lang,
 				}),
 			),
-		);
-	}
+			store.dispatch(
+				fetchProductList({
+					cityCode: currentCityCode,
+					params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
+					lang,
+					req,
+				}),
+			),
+			store.dispatch(
+				fetchCityBanners({
+					cityCode: currentCityCode,
+					bannerPlatform:
+						deviceType === DEVICE_TYPE.DESKTOP
+							? BANNERS_PLATFORM.DESKTOP
+							: BANNERS_PLATFORM.MOBILE,
+				}),
+			),
+			store.dispatch(fetchBlogPosts({ city: currentCityCode })),
+			store.dispatch(fetchReviewsByCity({ city: currentCityCode })),
+		];
 
-	const promiseResponsesList = await Promise.all(pagePromisesList);
+		if (isBot) {
+			pagePromisesList.push(
+				getPayloadLongFormContent({
+					uid: payloadLongFormUID,
+					draft: false,
+					lang: lang as any,
+				}),
+				store.dispatch(
+					fetchProductCardsByCityCode({
+						cityCode: currentCityCode,
+						sortType: SORT_MODE_KEY.POPULARITY,
+						filterType: CITY_FILTER_TYPE.COMBOS,
+						limit: 10,
+					}),
+				),
+				store.dispatch(
+					fetchProductCardsByCityCode({
+						cityCode: currentCityCode,
+						sortType: SORT_MODE_KEY.POPULARITY,
+						filterType: CITY_FILTER_TYPE.CITY_TOP_OFFERS,
+						limit: 6,
+					}),
+				),
+			);
+		}
 
-	const serverPayloadLongFormContent =
-		promiseResponsesList.find(result => !!result?.payloadData) ?? {};
-	const { payloadData } = serverPayloadLongFormContent;
-	const payloadBlocks = payloadData?.data?.content?.blocks;
+		const promiseResponsesList = await Promise.all(pagePromisesList);
 
-	const faqBlocks = findBlock({
-		payloadBlocks,
-		targetBlock: 'accordion',
-	});
+		const common = getCommonProps(context);
 
-	return {
-		params: query,
-		cityCode,
-		serverPayloadLongFormContent,
-		payloadLongFormUID,
-		helmetFunctions: {
-			title: getTitle({ store, lang }),
-			canonicalUrl: getCanonicalUrl({ store, lang }),
-			metaDescription: getMetaDescription({ store, lang }),
-			openGraphImageParamters: getOGImageParams({
-				store,
-				lang,
-				url: currentUrl,
-			}),
-			metaTags: getMetaTags({ store }),
-			currentUrl,
-			isNoIndex: noIndex,
-			scripts: [
-				...(faqBlocks?.length
-					? [getFaqSlicesScriptMeta(faqBlocks)]
-					: []),
-			],
-		},
-	};
-};
+		const hydratedCitiesMap = zStore?.getState
+			? getZCitiesMap(zStore.getState())
+			: undefined;
+		if (!hydratedCitiesMap?.[cityCode]) {
+			return { notFound: true };
+		}
+
+		const correctLangUrl =
+			hydratedCitiesMap?.[cityCode]?.urlSlugs?.[apiLang];
+		const { noIndex } = hydratedCitiesMap?.[cityCode] || {};
+
+		if (correctLangUrl && currentUrlPath !== correctLangUrl) {
+			const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+			const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+
+			if (normalizedCurrentPath !== normalizedCorrectUrl) {
+				return {
+					redirect: {
+						destination: `${correctLangUrl}${location.search}`,
+						permanent: true,
+					},
+				};
+			}
+		}
+
+		const serverPayloadLongFormContent: Record<string, any> =
+			(promiseResponsesList as Array<Record<string, any>>).find(
+				result => !!result?.payloadData,
+			) ?? {};
+		const { payloadData } = serverPayloadLongFormContent;
+		const payloadBlocks = payloadData?.data?.content?.blocks;
+
+		const faqBlocks = findBlock({
+			payloadBlocks,
+			targetBlock: 'accordion',
+		});
+
+		return {
+			props: {
+				...getAppCommonPageProps(common),
+				params: query,
+				cityCode,
+				serverPayloadLongFormContent,
+				payloadLongFormUID,
+				helmetFunctions: {
+					title: getTitle({ zStore, lang }),
+					canonicalUrl: getCanonicalUrl({ zStore, lang }),
+					metaDescription: getMetaDescription({ zStore, lang }),
+					openGraphImageParamters: getOGImageParams({
+						store,
+						zStore,
+						lang,
+						url: currentUrl,
+						deviceType,
+					}),
+					metaTags: getMetaTags({ zStore }),
+					currentUrl,
+					isNoIndex: noIndex,
+					scripts: [
+						...(faqBlocks?.length
+							? [getFaqSlicesScriptMeta(faqBlocks)]
+							: []),
+					],
+				},
+			},
+		};
+	},
+);
 
 export default withPageError(CityPage);

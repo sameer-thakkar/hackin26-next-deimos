@@ -114,6 +114,24 @@ const nextConfig = {
 		];
 	},
 	webpack(config, options) {
+		// Webpack 5 filesystem cache logs PackFileCacheStrategy warnings when a cached
+		// module source is a large string (~100–250kiB). Locale JSON and similar assets
+		// trigger this; it is a serializer performance hint, not a failed build.
+		// Gzip shrinks on-disk cache packs; infra logging at `error` hides that noise in dev.
+		if (
+			config.cache &&
+			typeof config.cache === 'object' &&
+			config.cache.type === 'filesystem'
+		) {
+			config.cache.compression = 'gzip';
+		}
+		if (options.dev) {
+			config.infrastructureLogging = {
+				...config.infrastructureLogging,
+				level: 'error',
+			};
+		}
+
 		// Enable source maps for server-side code in production/ondemand
 		if (
 			options.isServer &&
@@ -131,13 +149,13 @@ const nextConfig = {
 				tls: false,
 				winston: false,
 				colors: false,
-				// dd-trace Node.js-only modules
+				// `dd-trace` (pulled in via server-only `require` in shared modules) needs these
+				// Node built-ins stubbed so the client compiler does not try to bundle them.
 				worker_threads: false,
 				diagnostics_channel: false,
 				async_hooks: false,
 			};
 
-			// Completely exclude dd-trace from client bundle
 			config.externals = config.externals || [];
 			if (Array.isArray(config.externals)) {
 				config.externals.push('dd-trace');

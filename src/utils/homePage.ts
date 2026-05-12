@@ -1,6 +1,7 @@
+import { getCurrentCountryCode as getZCurrentCountryCode } from 'Zustand/slices/cities/utils';
+
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
-import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
@@ -12,16 +13,14 @@ import {
 
 import { trackPageView } from './analytics';
 import {
-	getCitiesMap,
-	getCurrentCityCode,
-	getCurrentCountryCode,
 	getCurrentLanguageCode,
-	getDiscoverableCityCodes,
 	getHost,
 	getProductIdListFromTag,
 	getUser,
 } from './stateUtils';
 import { getBaseUrl, getSEOLanguageLabel } from './urlUtils';
+
+const getOwnPropsZState = (ownProps: any) => ownProps?.zState ?? {};
 
 export const getMetaTags = () => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
@@ -55,6 +54,10 @@ export const sendHomePageViewEvent = () => {
 	});
 };
 
+const getHomePageCountryCode = (state: any, ownProps: any) =>
+	getZCurrentCountryCode(getOwnPropsZState(ownProps)) ??
+	state?.deviceStore?.countryCode;
+
 export const getTitle = ({ lang }: any) =>
 	getLocalizedMetaTags(lang, 'HOMEPAGE.TITLE');
 
@@ -62,9 +65,6 @@ export const getMetaDescription = ({ lang }: any) =>
 	getLocalizedMetaTags(lang, 'HOMEPAGE.DESCRIPTION');
 
 export const mapStateToProps = (state: any, ownProps: any) => ({
-	cityCodes: getDiscoverableCityCodes(state),
-	citiesMap: getCitiesMap(state),
-	currentCityCode: getCurrentCityCode(state),
 	user: getUser(state),
 	host: getHost(state),
 	headoutPicksProductIds: getProductIdListFromTag(
@@ -72,17 +72,14 @@ export const mapStateToProps = (state: any, ownProps: any) => ({
 		GLOBAL_HEADOUT_PICKS_TAG,
 	)?.slice(0, HEADOUT_PICKS_EXPERIENCES),
 	paramLang: ownProps.params && ownProps.params.lang,
-	countryCode: getCurrentCountryCode(state),
+	countryCode: getHomePageCountryCode(state, ownProps),
 	languageCode: getCurrentLanguageCode(state),
 });
 
-export const mapDispatchToProps = (dispatch: any) => ({
+export const mapDispatchToProps = (dispatch: any, _ownProps: any) => ({
 	onMountDispatch() {
-		// Reset city code to null for the global homepage.
-		// This is done here (instead of getInitialProps) to ensure
-		// it happens after the previous page's components have unmounted,
-		// preventing errors during client-side navigation.
-		dispatch(changeCity({ cityCode: null }));
+		// City code reset to null is handled by getInitialProps (server)
+		// and ZustandProvider (client — fresh store per route with currentCityCode: null).
 		dispatch(changePage(PAGE_TYPE.HOME));
 	},
 });

@@ -6,7 +6,9 @@ export type TCity = {
 	displayName: string;
 	name: string;
 	imageURL: string;
+	imageUrl?: string;
 	tagLine?: string;
+	description?: string;
 	phoneNumber?: string;
 	smsNumber?: string;
 	country: TCountry;
@@ -17,6 +19,8 @@ export type TCity = {
 	longitude: number;
 	urlSlugs: Record<string, string>;
 };
+
+export type TCitiesMap = Record<string, TCity>;
 
 export type TCountry = {
 	code: string;

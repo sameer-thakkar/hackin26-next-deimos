@@ -3,6 +3,12 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+	getCurrentCityCode as getZCurrentCityCode,
+} from 'Zustand/slices/cities/utils';
 
 import Logo from 'Containers/common/logo';
 
@@ -15,8 +21,6 @@ import { getCityUrl } from 'Utils/cityUtils';
 import { debounce } from 'Utils/gen';
 import {
 	getBooking,
-	getCurrentCity,
-	getCurrentCityCode,
 	getCurrentPage,
 	getDomainConfig,
 	getHost,
@@ -63,7 +67,7 @@ type BookingFlowHeaderElementProps = {
 	landingUrl?: string;
 	product: any;
 	currentPage: string;
-	currentCityCode?: string;
+	currentCityCode?: string | null;
 	currentCity: any;
 	currentCityPhoneNumber?: string;
 	loginConfig: any;
@@ -166,7 +170,6 @@ const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
 				</div>
 				<div>
 					<Conditional if={showWrapper}>
-						{/* @ts-expect-error TS(2769): No overload matches this call. */}
 						<HeaderLoginBox checkoutFlow={true} />
 					</Conditional>
 				</div>
@@ -179,6 +182,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const { id: idFromQuery, lang = 'en' } = query;
 	const id = idFromQuery ?? getTourGroupIdFromState(state);
+	const currentCity = getZCurrentCity(ownProps?.zState);
+	const currentCityCode = getZCurrentCityCode(ownProps?.zState);
 
 	return {
 		location: getLocationObjectFromRouter(query, pathname, asPath),
@@ -193,23 +198,28 @@ const mapStateToProps = (state: any, ownProps: any) => {
 			id || getItineraryProductId(state, query.piid),
 		),
 		currentPage: getCurrentPage(state),
-		currentCityCode: getCurrentCityCode(state),
-		currentCity: getCurrentCity(state),
+		currentCityCode,
+		currentCity,
 		lang,
-		currentCityPhoneNumber: getCurrentCity(state)
-			? getCurrentCity(state)?.phoneNumber
-			: '+1 347-897-0100',
+		currentCityPhoneNumber: currentCity?.phoneNumber || '+1 347-897-0100',
 		loginConfig: getDomainConfig(state)?.['login'],
 		showHelpLink: getDomainConfig(state)?.['showHelpLink'],
-		cityPageURL: getCityUrl({
-			city: getCurrentCity(state),
-			paramLang: lang,
-		}),
+		cityPageURL: currentCity
+			? getCityUrl({
+					city: currentCity,
+					paramLang: lang,
+			  })
+			: '/',
 	};
 };
 
 const BookingFlowHeader = withRouter(
-	connect(mapStateToProps, null)(BookingFlowHeaderElement),
+	withZustandStore(connect(mapStateToProps, null)(BookingFlowHeaderElement), {
+		selector: state => ({
+			currentCityCode: getZCurrentCityCode(state),
+			cities: getZCitiesMap(state),
+		}),
+	}),
 );
 
 export default BookingFlowHeader;

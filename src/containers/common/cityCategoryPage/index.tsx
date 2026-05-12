@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import SubCategoryCarousel from 'src/components/common/subCategoryCarousel';
+import { getCityByCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { StarRating } from '@headout/espeon/components/StarRating';
 import { getLanguage } from '@headout/espeon/constants/localisation';
@@ -33,15 +35,14 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCategoriesInfoById,
-	getCity,
 	getCollectionCardIdsByCategoryId,
-	getCountryFromCurrentCity,
 	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
 import {
 	getPageNumberFromPageSortingParams,
 	hasUrlSortingParams,
 } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setLazyOverride } from 'Thunks/app';
 
@@ -51,7 +52,6 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const CitySubCategorySections = dynamic(
 	() =>
@@ -74,6 +74,7 @@ const CityCategoryPage = ({
 	lang,
 	location,
 	pageSortingParams: pageSortingParamsProp,
+	messages,
 	payloadLongFormContent,
 }: TCategoryPageProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
@@ -97,14 +98,14 @@ const CityCategoryPage = ({
 		: isDesktop
 		? 8
 		: 4;
+	const intl = useIntlAdapter();
 
-	const {
-		cityCode: currentCityCode,
-		displayName: cityDisplayName,
-		id: cityId,
-		urlSlugs: cityUrlSlugs,
-	} = useSelector(state => getCity(state, cityCode));
-	const country = useSelector(state => getCountryFromCurrentCity(state));
+	const currentCity = useZStore(state => getCityByCode(state, cityCode));
+	const currentCityCode = currentCity?.cityCode || cityCode;
+	const cityDisplayName = currentCity?.displayName || '';
+	const cityId = currentCity?.id;
+	const cityUrlSlugs = currentCity?.urlSlugs;
+	const country = currentCity?.country;
 	const { code: countryCode } = country || {};
 
 	let {
@@ -130,6 +131,7 @@ const CityCategoryPage = ({
 	const { linkTexts, linkUrls } = getBreadCrumbsForFilterViewPage({
 		pageType,
 		lang,
+		intl,
 		cityDisplayName,
 		cityUrlSlugs,
 		categoryId,
@@ -244,6 +246,7 @@ const CityCategoryPage = ({
 			<SubCategoryCarousel
 				lang={lang}
 				cityCode={cityCode}
+				messages={messages}
 				selectedCategoryId={Number(categoryId)}
 				subCategoryCarousel
 				onTabClick={handleSubCategoryCarouselTabClick}
@@ -313,6 +316,7 @@ const CategoryRatings = ({
 	lang,
 	isDesktop,
 }: TCategoryRatingsProps) => {
+	const intl = useIntlAdapter();
 	const { averageRating, ratingsCount } = ratingsInfo;
 	return (
 		<StyledCategoryRatingsContainer>
@@ -322,7 +326,7 @@ const CategoryRatings = ({
 				size={isDesktop ? 'medium' : 'regular'}
 				multipleStars={false}
 				lang={getLanguage(lang)}
-				ratingLabelText={strings.CMN_NEW}
+				ratingLabelText={intl.t('CMN_NEW')}
 			/>
 		</StyledCategoryRatingsContainer>
 	);

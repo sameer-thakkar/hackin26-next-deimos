@@ -13,9 +13,9 @@ import { DividerDotSvg } from 'Assets/svg/feedPage';
 
 import PlatformUtils from 'Utils/platformUtils';
 import { truncateToWord } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -94,6 +94,7 @@ const SearchItem = ({
 	onSearchItemClick,
 	countExperiences,
 }: any) => {
+	const intl = useIntlAdapter();
 	const resultLinkClassNames = classNames({
 		'result-link': isMobile,
 		'result-link-desktop': !isMobile,
@@ -114,7 +115,7 @@ const SearchItem = ({
 
 	if (!pageLinkHref) return null;
 	return (
-		<Link href={pageLinkHref} passHref legacyBehavior>
+		<Link prefetch={false} href={pageLinkHref} passHref legacyBehavior>
 			<SearchResultLinks
 				className={resultLinkClassNames}
 				onClick={() =>
@@ -132,11 +133,11 @@ const SearchItem = ({
 					<LSpan className='search-result-description'>
 						<Conditional if={shouldShowExperienceCount}>
 							<LSpan className='search-result-experience-count'>
-								{strings.formatString(
+								{intl.formatMessage(
 									countExperiences > 1
-										? strings.COUNT_EXPERIENCES
-										: strings.COUNT_EXPERIENCE,
-									countExperiences || '',
+										? 'COUNT_EXPERIENCES'
+										: 'COUNT_EXPERIENCE',
+									countExperiences || 0,
 								)}
 								<DividerDotSvg />
 							</LSpan>

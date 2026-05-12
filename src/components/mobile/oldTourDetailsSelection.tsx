@@ -49,6 +49,7 @@ import {
 	pushPageQuery,
 } from 'Utils/urlUtils';
 import { validateTourPaxSelections } from 'Utils/validationUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_FLOW_TYPE,
@@ -59,9 +60,7 @@ import {
 	QUERY_PARAM,
 	TOUR_SELECTION_MODAL,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
-import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -159,6 +158,7 @@ const TourDetailsSelection = ({
 	paxSelectionInfo,
 	tourIds,
 }: Props) => {
+	const intl = useIntlAdapter();
 	const activeTab = useRef(null);
 	const { inventoryMapByTourDate, tourMap } = pricing;
 	const { tourMinInventoryData, product, booking } = useSelector(state => ({
@@ -246,7 +246,7 @@ const TourDetailsSelection = ({
 				behavior: 'smooth',
 			});
 			trackBookingFlowCTAClick({
-				label: EN.NEXT,
+				label: intl.t('NEXT'),
 				tgid: id,
 				drawerType: TOUR_SELECTION_MODAL.TIME,
 				flowType: ANALYTICS_FLOW_TYPE.COMBO,
@@ -255,7 +255,7 @@ const TourDetailsSelection = ({
 		} else if (currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
 			if (!validateTourPaxSelections(tourSelectionMap, tourGroupSize)) {
 				notify.show({
-					text: strings.CP_VALIDATION_TEXT.SINGULAR,
+					text: intl.t('CP_VALIDATION_TEXT.SINGULAR'),
 					type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
 					timeout: 5000,
 				});
@@ -319,7 +319,7 @@ const TourDetailsSelection = ({
 
 					if (!hasBothToursEqualPaxSelction) {
 						return notify.show({
-							text: strings.COMBOS_EQUAL_PAX_ERROR,
+							text: intl.t('COMBOS_EQUAL_PAX_ERROR'),
 							type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
 							timeout: 5000,
 						});
@@ -330,8 +330,8 @@ const TourDetailsSelection = ({
 				if (validatedPaxRatio) {
 					const { minPax, maxPax, delta, tourId } = validatedPaxRatio;
 					notify.show({
-						text: strings.formatString(
-							strings.CP_PAX_RATIO_VALIDATION_TEXT,
+						text: intl.formatMessage(
+							'CP_PAX_RATIO_VALIDATION_TEXT',
 							minPax + delta,
 						),
 						type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
@@ -361,7 +361,7 @@ const TourDetailsSelection = ({
 					stage: BOOKING_FLOW_STAGE.CHECKOUT,
 				});
 				trackBookingFlowCTAClick({
-					label: EN.PROCEED_TO_PAYMENT,
+					label: intl.t('PROCEED_TO_PAYMENT'),
 					tgid: id,
 					drawerType: TOUR_SELECTION_MODAL.PAX,
 					flowType: ANALYTICS_FLOW_TYPE.COMBO,
@@ -382,7 +382,7 @@ const TourDetailsSelection = ({
 					behavior: 'smooth',
 				});
 				trackBookingFlowCTAClick({
-					label: EN.NEXT,
+					label: intl.t('NEXT'),
 					tgid: id,
 					drawerType: TOUR_SELECTION_MODAL.PAX,
 					flowType: ANALYTICS_FLOW_TYPE.COMBO,
@@ -408,19 +408,19 @@ const TourDetailsSelection = ({
 				<Conditional if={currentSubstep === COMBO_SUBSTEP.DATE_TIME}>
 					<TitleText>
 						<LSpan className='select-text'>
-							{strings.SELECT_PREFERRED_DATE}
+							{intl.t('SELECT_PREFERRED_DATE')}
 						</LSpan>
 					</TitleText>
 					<TextBlock
 						className='block'
 						style={{
-							marginTop: '0.25rem',
+							marginTime: '0.25rem',
 							marginBottom: '0.75rem',
 						}}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 					>
-						{strings.formatString(
-							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+						{intl.formatMessage(
+							'HORIZONTAL_DATE_LIST.FOOTNOTE',
 							`${pricing?.currency?.code || ''} (${
 								pricing?.currency?.localSymbol || ''
 							})`,
@@ -442,7 +442,7 @@ const TourDetailsSelection = ({
 					<TitleLayout>
 						<TitleText>
 							<LSpan className='select-text'>
-								{strings.CP_SELECT_NUMBER_OF_TIX}
+								{intl.t('CP_SELECT_NUMBER_OF_TIX')}
 							</LSpan>
 						</TitleText>
 						<ComboUrgencyBanner tourId={tourId} isMobile />
@@ -471,7 +471,7 @@ const TourDetailsSelection = ({
 				<Button
 					as={'button'}
 					primaryText={capitalizeFirstLetter(
-						strings.CMN_NEXT?.toLowerCase(),
+						intl.t('CMN_NEXT').toLowerCase(),
 					)}
 					data-qa-marker='next-buttom'
 					onClick={handleNextClick}

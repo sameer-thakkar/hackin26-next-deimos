@@ -15,9 +15,8 @@ import { css, cx } from '@headout/pixie/css';
 import Conditional from 'Components/common/conditional';
 
 import { getHumanReadableTime } from 'Utils/dateUtils';
-import { getBooking } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { getBooking, getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 interface TimeSlot {
 	startTime: string;
@@ -123,6 +122,7 @@ export const BroadwayTimeDropdown: React.FC<BroadwayTimeDropdownProps> = ({
 	onConfirm,
 	id,
 }) => {
+	const intl = useIntlAdapter();
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 	const [showContent, setShowContent] = useState<boolean>(false);
 	const dropdownRef = useRef<HTMLDivElement>(null);
@@ -132,13 +132,14 @@ export const BroadwayTimeDropdown: React.FC<BroadwayTimeDropdownProps> = ({
 		getBooking(state, id),
 	);
 	const router = useRouter();
-	const currentLang = router.query.lang as string;
+	const currentLanguageCode = useSelector(getCurrentLanguageCode);
+	const currentLang = (router.query.lang as string) || currentLanguageCode;
 
 	const displayText = useMemo(() => {
 		return selectedTime
 			? getHumanReadableTime(selectedTime, currentLang)
-			: strings.SELECT_TIME;
-	}, [selectedTime, currentLang]);
+			: intl.t('SELECT_PREFERRED_TIME');
+	}, [selectedTime, currentLang, intl]);
 
 	const handleClickOutside = useCallback((event: MouseEvent) => {
 		if (

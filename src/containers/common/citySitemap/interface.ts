@@ -1,4 +1,4 @@
-import type { TCity } from 'ReduxTypes/city';
+import type { TCity } from 'Zustand/entityTypes/city';
 
 export type TCitiesSitemapPageProps = {
 	location: {
@@ -20,14 +20,14 @@ export type TCitiesSitemapPageProps = {
 		}[];
 		currentUrl: string;
 	};
-	citiesMap: any;
 	cityCodes: string[];
 	discoverableCityCodes: string[];
-	urlParams: string;
+	nonDiscoverableCityCodes: string[];
 };
 
 export type TCitiesSitemapNonDiscoverableSectionProps = {
-	urlParams: string;
+	nonDiscoverableCityCodes: string[];
+	lang: string;
 };
 
 export type TNonDiscoverableCityItemProps = {

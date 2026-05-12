@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
 import type { TTabData } from '@headout/espeon/components/PoiComponents/PlanYourVisitSection';
@@ -10,7 +9,7 @@ import { usePoisByCollectionId } from 'Containers/common/collectionsPage/hooks/u
 
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { scheduleIdleTask } from 'Utils/deferUtils';
-import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
@@ -28,7 +27,7 @@ export const PlanYourVisitSection = ({
 	isMobile = false,
 	fetchRef,
 }: TPlanYourVisitSectionProps) => {
-	const lang = useSelector(state => getCurrentLanguageCode(state));
+	const intl = useIntlAdapter();
 	const { pois, loading } = usePoisByCollectionId({
 		collectionId,
 		content: true,
@@ -70,9 +69,8 @@ export const PlanYourVisitSection = ({
 
 	// Build tabs configuration
 	const tabs = useMemo(
-		() => (poiData ? createTabsConfig(poiData, isMobile) : []),
-		// eslint-disable-next-line react-hooks/exhaustive-deps -- lang triggers re-evaluation of translated strings inside createTabsConfig
-		[poiData, isMobile, lang],
+		() => (poiData ? createTabsConfig(poiData, isMobile, intl) : []),
+		[poiData, isMobile, intl],
 	);
 
 	const validTabs = useMemo(

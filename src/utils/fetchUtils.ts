@@ -57,12 +57,20 @@ export const getApiLanguageParameterValue = (
 	langUpperCase?: boolean,
 ) => {
 	const languageFromUrl = !isServer() && getLanguageFromUrl(window.location);
+	const normalizedLanguageFromUrl =
+		typeof languageFromUrl === 'string'
+			? languageFromUrl.toLowerCase()
+			: languageFromUrl;
+	const normalizedCurrentLanguageCode =
+		typeof currentLanguageCode === 'string'
+			? currentLanguageCode.toLowerCase()
+			: currentLanguageCode;
 	const languageCode = hasValidLanguageCode(
-		languageFromUrl,
-		currentLanguageCode,
+		normalizedLanguageFromUrl,
+		normalizedCurrentLanguageCode,
 	)
-		? languageFromUrl
-		: currentLanguageCode;
+		? normalizedLanguageFromUrl
+		: normalizedCurrentLanguageCode;
 	let validatedLanguageCode =
 		ACTIVE_LANGUAGE_CODES.includes(languageCode) && languageCode !== 'ar'
 			? languageCode

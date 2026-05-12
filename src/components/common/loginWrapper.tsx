@@ -9,7 +9,7 @@ import GoogleLoginButton from 'Containers/common/googleLoginButton';
 import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const LoginButtonContainer = styled.div`
 	width: 100%;
@@ -62,27 +62,33 @@ const LoginWrapper = ({
 	appleProps = {},
 	emailProps = {},
 	...commonProps
-}: Props) => (
-	<Conditional if={!user}>
-		<LoginButtonContainer className={`login-wrapper ${className || ''}`}>
-			<GoogleLoginButton {...commonProps} {...googleProps} />
-			<AppleLoginButton {...commonProps} {...appleProps} />
-			<Conditional if={addDividerBeforeEmailLoginBtn}>
-				<LP className='login-modal-divider'>{strings.OR}</LP>
+}: Props) => {
+	const intl = useIntlAdapter();
+
+	return (
+		<Conditional if={!user}>
+			<LoginButtonContainer
+				className={`login-wrapper ${className || ''}`}
+			>
+				<GoogleLoginButton {...commonProps} {...googleProps} />
+				<AppleLoginButton {...commonProps} {...appleProps} />
+				<Conditional if={addDividerBeforeEmailLoginBtn}>
+					<LP className='login-modal-divider'>{intl.t('OR')}</LP>
+				</Conditional>
+				<Conditional if={!hideEmailButton}>
+					<EmailLoginButton {...emailProps} />
+				</Conditional>
+			</LoginButtonContainer>
+			<Conditional
+				if={
+					addDivider &&
+					(!hideEmailButton || showGoogleLogin || showAppleLogin)
+				}
+			>
+				<LP className='login-modal-divider'>{intl.t('OR')}</LP>
 			</Conditional>
-			<Conditional if={!hideEmailButton}>
-				<EmailLoginButton {...emailProps} />
-			</Conditional>
-		</LoginButtonContainer>
-		<Conditional
-			if={
-				addDivider &&
-				(!hideEmailButton || showGoogleLogin || showAppleLogin)
-			}
-		>
-			<LP className='login-modal-divider'>{strings.OR}</LP>
 		</Conditional>
-	</Conditional>
-);
+	);
+};
 
 export default LoginWrapper;

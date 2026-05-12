@@ -21,7 +21,7 @@ export const fetchGlobalReviews = async ({
 	limit = 10,
 	language,
 }: TParams): Promise<TGlobalReviewsApiResponse> => {
-	const apiCDNBaseUrl = getApiCDNBaseUrlV2({});
+	const apiCDNBaseUrl = getApiCDNBaseUrlV2();
 	const urlBase = `${apiCDNBaseUrl}/api/v2/review/global/`;
 	const url = addQueryParamsToUrl(urlBase, {
 		limit: limit.toString(),

@@ -1,4 +1,5 @@
 import React from 'react';
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
 
 import TermsOfUseUKTheatre from 'Containers/common/termsOfUseUKTheatre';
 
@@ -22,5 +23,7 @@ const TermsOfUseUKElements = () => {
 		</React.Fragment>
 	);
 };
+
+export const getServerSideProps = createLegalPolicyGetServerSideProps();
 
 export default TermsOfUseUKElements;

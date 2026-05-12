@@ -2,6 +2,12 @@ import { Component } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+	getCurrentCityTimeZone as getZCurrentCityTimeZone,
+} from 'Zustand/slices/cities/utils';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import { DateStrip } from '@headout/eevee';
@@ -26,19 +32,18 @@ import { readTourDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCalendarInventories,
-	getCitiesMap,
 	getCurrenciesMap,
-	getCurrentCityCode,
 	getPricing,
 	getSelectedTourDate,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setTourDate } from 'Actions/booking';
 
 import { ANALYTICS_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
 import type { ICurrency } from 'Constants/currency';
-import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -90,6 +95,8 @@ type HorizontalTourDateListProps = {
 	currenciesMap: ICurrency[];
 	selectedVariantId: string;
 	showOriginalPriceAsPrimary?: boolean;
+	currentCityTimeZone?: string;
+	intl: TIntlAdapter;
 };
 
 class HorizontalTourDateList extends Component<HorizontalTourDateListProps> {
@@ -226,9 +233,8 @@ class HorizontalTourDateList extends Component<HorizontalTourDateListProps> {
 		PlatformUtils.isDesktop() ? tourIndex === 0 : tourIndex === 1;
 
 	trackDateSelected = ({ date, tourId, id }: any) => {
-		// @ts-expect-error TS(2339): Property 'currentCityCode' does not exist on type ... Remove this comment to see the full error message
-		const { pricing, currentCityCode, citiesMap } = this.props;
-		const timeZone = citiesMap?.[currentCityCode]?.timeZone;
+		const { pricing, currentCityTimeZone } = this.props;
+		const timeZone = currentCityTimeZone || 'UTC';
 		const { tourIds } = pricing;
 		trackDateSelected({
 			tgid: id,
@@ -278,6 +284,7 @@ class HorizontalTourDateList extends Component<HorizontalTourDateListProps> {
 			currenciesMap,
 			showOriginalPriceAsPrimary,
 			onClickMoreDates,
+			intl,
 		} = this.props;
 
 		const datesToDisplay = (this as any).datesToDisplay;
@@ -312,8 +319,9 @@ class HorizontalTourDateList extends Component<HorizontalTourDateListProps> {
 					? {
 							shouldShowMoreDatesButton: true,
 							onMoreDatesClick: onClickMoreDates,
-							moreDatesLocalisedLabel:
-								strings.HORIZONTAL_DATE_LIST.MORE_DATES,
+							moreDatesLocalisedLabel: intl.formatMessage(
+								'HORIZONTAL_DATE_LIST.MORE_DATES',
+							),
 					  }
 					: { shouldShowMoreDatesButton: false })}
 			/>
@@ -414,6 +422,7 @@ class HorizontalTourDateList extends Component<HorizontalTourDateListProps> {
 			inventoryData,
 			currenciesMap,
 			showOriginalPriceAsPrimary,
+			intl,
 		} = this.props;
 		if (!inventoryData) return null;
 		const currencyObj = currenciesMap[inventoryData.currency];
@@ -431,8 +440,8 @@ class HorizontalTourDateList extends Component<HorizontalTourDateListProps> {
 						style={{ marginTop: '0.5rem' }}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 					>
-						{strings.formatString(
-							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+						{intl.formatMessage(
+							'HORIZONTAL_DATE_LIST.FOOTNOTE',
 							`${currencyObj?.code || ''} (${
 								currencyObj?.localSymbol || ''
 							})`,
@@ -460,8 +469,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	pricing: getPricing(state, ownProps.id),
 	inventoryData: getCalendarInventories(state, ownProps.id, ownProps.tourId),
 	currenciesMap: getCurrenciesMap(state),
-	citiesMap: getCitiesMap(state),
-	currentCityCode: getCurrentCityCode(state),
+	currentCityTimeZone: getZCurrentCityTimeZone(ownProps?.zState),
 	selectedTourDate: getSelectedTourDate(state, ownProps.id, ownProps.tourId),
 	selectedVariantId: getSelectedVariantId(state, ownProps.id),
 });
@@ -470,8 +478,25 @@ const mapDispatchToProps = {
 	changeTourDate: setTourDate,
 };
 
+const HorizontalTourDateListWithIntl = (
+	props: Omit<HorizontalTourDateListProps, 'intl'>,
+) => {
+	const intl = useIntlAdapter();
+	return <HorizontalTourDateList {...props} intl={intl} />;
+};
+
+const ConnectedHorizontalTourDateList = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(HorizontalTourDateListWithIntl);
+
 const TourDateList = withCookies(
-	connect(mapStateToProps, mapDispatchToProps)(HorizontalTourDateList),
+	withZustandStore(ConnectedHorizontalTourDateList, {
+		selector: state => ({
+			currentCityCode: getZCurrentCityCode(state),
+			cities: getZCitiesMap(state),
+		}),
+	}),
 );
 
 export default TourDateList;

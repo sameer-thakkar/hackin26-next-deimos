@@ -13,10 +13,10 @@ import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
 
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { DEFAULT_LANG } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { belowFoldContentStyles } from './styles';
 import type { TBelowFoldContentProps } from './types';
@@ -66,6 +66,7 @@ export const BelowFoldContent = ({
 	breadcrumbLinkTexts = [],
 	breadcrumbLinkUrls = [],
 }: TBelowFoldContentProps) => {
+	const intl = useIntlAdapter();
 	const lang = useSelector(getCurrentLanguageCode);
 	const shouldShowHeadoutBranding =
 		lang === DEFAULT_LANG && !hideHeadoutCarousel;
@@ -77,12 +78,12 @@ export const BelowFoldContent = ({
 	const similarCollectionsHeading = useMemo(
 		() =>
 			String(
-				strings.formatString(
-					strings.TOP_ATTRACTION.SIMILAR_COLLECTION,
+				intl.formatMessage(
+					'TOP_ATTRACTION.SIMILAR_COLLECTION',
 					primaryCityDisplayName || '',
 				),
 			),
-		[primaryCityDisplayName, lang],
+		[intl, primaryCityDisplayName],
 	);
 
 	const sections = useMemo(
@@ -91,8 +92,9 @@ export const BelowFoldContent = ({
 				similarCollectionsHeading,
 				cityCode: primaryCityCode,
 				isMobile,
+				intl,
 			}),
-		[similarCollectionsHeading, primaryCityCode, isMobile],
+		[similarCollectionsHeading, primaryCityCode, isMobile, intl],
 	);
 
 	return (

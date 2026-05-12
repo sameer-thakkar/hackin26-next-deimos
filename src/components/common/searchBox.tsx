@@ -4,6 +4,8 @@ import { connect, useDispatch } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import { getCurrentCityCode as getZCurrentCityCode } from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -15,8 +17,9 @@ import { SearchBoxIcon } from 'Assets/svg/feedPage/SearchBoxIcon';
 import { handleSearchBarDropdownEvent, trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { searchInputFocusHandler } from 'Utils/searchUtils';
-import { getCurrentPage } from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getCurrentPage } from 'Utils/stateUtils';
 import { getApiString, getWebPathString } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setActiveModal } from 'Actions/app';
 
@@ -27,7 +30,6 @@ import {
 	SEARCH_LOCATION,
 	UNIVERSAL_SEARCH_ID,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -117,12 +119,6 @@ const SearchInputWrapper = styled.div<{
 	`}
 `;
 
-const getPlaceholder = (currentPage: string) => {
-	return currentPage === PAGE_TYPE.SEARCH_LIST
-		? strings.CITY_SEARCH_PAGE.HEADING_MOBILE
-		: '';
-};
-
 type SearchBoxElementsProps = {
 	currentPage: string;
 	showSearchAsButton?: boolean;
@@ -151,6 +147,7 @@ const SearchBoxElements = ({
 	fullWidth = false,
 	className,
 }: SearchBoxElementsProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const searchFieldRef = useRef() as MutableRefObject<HTMLInputElement>;
 	const [query, setQuery] = useState('');
@@ -262,11 +259,16 @@ const SearchBoxElements = ({
 				value={query || ''}
 				onChange={handleChange}
 				ref={searchFieldRef}
-				placeholder={placeholder || getPlaceholder(currentPage)}
+				placeholder={
+					placeholder ||
+					(currentPage === PAGE_TYPE.SEARCH_LIST
+						? intl.t('CITY_SEARCH_PAGE.HEADING_MOBILE')
+						: '')
+				}
 				onKeyDown={checkEnter}
 				onFocus={isSearchPage ? handleFocus : undefined}
 				readOnly={!isSearchPage}
-				aria-label={strings.CITY_SEARCH_PAGE.HEADING_MOBILE}
+				aria-label={intl.t('CITY_SEARCH_PAGE.HEADING_MOBILE')}
 			/>
 			<Conditional if={!isSearchPage}>
 				<SearchPlaceholder
@@ -285,8 +287,12 @@ const SearchBoxElements = ({
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const query = ownProps.query;
-	const lang = ownProps.router.query.lang;
-	const cityCode = getApiString(state?.city?.currentCityCode || '');
+	const lang =
+		ownProps.router.query.lang ||
+		ownProps.lang ||
+		getCurrentLanguageCode(state);
+	const zState = ownProps?.zState ?? {};
+	const cityCode = getApiString(getZCurrentCityCode(zState) ?? '');
 	return {
 		lang,
 		cityCode,
@@ -295,6 +301,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const SearchBox = connect(mapStateToProps)(SearchBoxElements);
+const SearchBox = withZustandStore(
+	connect(mapStateToProps)(SearchBoxElements),
+	{
+		selector: state => ({
+			currentCityCode: getZCurrentCityCode(state),
+		}),
+	},
+);
 
 export default withRouter(SearchBox);

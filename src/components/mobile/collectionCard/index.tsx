@@ -1,9 +1,13 @@
-import { useEffect, useRef } from 'react';
-import { connect, useSelector } from 'react-redux';
+import { useEffect, useMemo, useRef } from 'react';
+import { useSelector } from 'react-redux';
 import Link from 'next/link';
-import { withRouter } from 'next/router';
+import type { NextRouter } from 'next/router';
+import { useRouter } from 'next/router';
+import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { StarRating } from '@headout/espeon/components/StarRating';
+import type { TLanguages } from '@headout/espeon/constants/localisation';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -29,15 +33,33 @@ import {
 	getCollectionCardById,
 	getCollectionCardByIdV2,
 	getCurrenciesMap,
-	getCurrentCityCode,
+	getCurrentLanguageCode,
 } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { COLLECTION_CARD_RANK_FONTS } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
-const CollectionCard = ({
+type TCollectionCardViewProps = {
+	collectionCardInfo: any;
+	lang: string;
+	id: any;
+	currentCityCode: any;
+	currenciesMap: any;
+	router: NextRouter;
+	collectionNamePrefix?: any;
+	showPrice?: boolean;
+	appendCityCode?: boolean;
+	index?: number;
+	parentIdentifier?: string;
+	onCardClick?: () => void;
+	showNewCollectionCard?: boolean;
+	collectionUrl?: string;
+	useV2CollectionFormat?: boolean;
+};
+
+const CollectionCardView = ({
 	collectionCardInfo,
 	lang,
 	id,
@@ -48,16 +70,19 @@ const CollectionCard = ({
 	appendCityCode = true,
 	index,
 	parentIdentifier,
+	onCardClick,
 	showNewCollectionCard = false,
 	collectionUrl,
 	router,
 	useV2CollectionFormat = false,
-}: any) => {
+}: TCollectionCardViewProps) => {
+	const intl = useIntlAdapter();
 	const cardRef = useRef<HTMLDivElement | null>(null);
 	const { collectionUrlAsPath, subHeading, imageURL, cityCode } =
 		useV2CollectionFormat
 			? getCollectionCardDetailsV2({
 					collectionDetails: collectionCardInfo,
+					intl,
 					lang,
 					currentCityCode,
 					appendCityCode,
@@ -66,6 +91,7 @@ const CollectionCard = ({
 			  })
 			: getCollectionCardDetails({
 					collectionDetails: collectionCardInfo,
+					intl,
 					lang,
 					currentCityCode,
 					appendCityCode,
@@ -85,6 +111,7 @@ const CollectionCard = ({
 		if (isOnScreen) {
 			trackCollectionCardViewed();
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- track on visibility only
 	}, [isOnScreen]);
 
 	const onClick = () => {
@@ -107,6 +134,7 @@ const CollectionCard = ({
 				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 			}),
 		});
+		onCardClick?.();
 	};
 
 	const trackCollectionCardViewed = () => {
@@ -149,17 +177,19 @@ const CollectionCard = ({
 						layout={'responsive'}
 						density={2.1}
 					/>
-					<Conditional if={showNewCollectionCard && index + 1}>
-						<StyledCollectionRankContainer>
-							<Image
-								src={COLLECTION_CARD_RANK_FONTS[index]}
-								width={26}
-								height={30}
-								density={2.1}
-								alt={'rank-' + (index + 1)}
-							/>
-						</StyledCollectionRankContainer>
-					</Conditional>
+					{showNewCollectionCard &&
+						index !== undefined &&
+						Boolean(index + 1) && (
+							<StyledCollectionRankContainer>
+								<Image
+									src={COLLECTION_CARD_RANK_FONTS[index]}
+									width={26}
+									height={30}
+									density={2.1}
+									alt={'rank-' + (index + 1)}
+								/>
+							</StyledCollectionRankContainer>
+						)}
 				</ImageContainer>
 
 				<Conditional if={collectionNamePrefix}>
@@ -174,8 +204,8 @@ const CollectionCard = ({
 							ratingCount={ratings?.count}
 							size='small'
 							multipleStars={false}
-							lang={lang}
-							ratingLabelText={strings.CMN_NEW}
+							lang={lang as TLanguages}
+							ratingLabelText={intl.t('CMN_NEW')}
 						/>
 					</StyledCollectionCardRating>
 				</Conditional>
@@ -183,6 +213,7 @@ const CollectionCard = ({
 					$marginTop={showNewCollectionCard ? '0.125rem' : '0.5rem'}
 				>
 					<Link
+						prefetch={false}
 						href={collectionUrlAsPath}
 						key={id}
 						aria-label={displayName}
@@ -215,7 +246,7 @@ export const CollectionCardV2 = ({
 	index: number;
 	parentIdentifier?: string;
 }) => {
-	const collectionCardData = useSelector(state =>
+	const collectionCardData = useSelector((state: any) =>
 		getCollectionCardByIdV2(state, id),
 	);
 	const {
@@ -255,25 +286,60 @@ export const CollectionCardV2 = ({
 	);
 };
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const {
-		id,
-		router: {
-			query: { lang = 'en' },
-		},
-		useV2CollectionFormat,
-	} = ownProps;
-	return {
-		collectionCardInfo: useV2CollectionFormat
+type TCollectionCardWithDataProps = Omit<
+	TCollectionCardViewProps,
+	| 'collectionCardInfo'
+	| 'lang'
+	| 'currentCityCode'
+	| 'currenciesMap'
+	| 'router'
+> & {
+	id: any;
+	lang?: string;
+	useV2CollectionFormat?: boolean;
+	collectionCardInfo?: TCollectionCardViewProps['collectionCardInfo'];
+};
+
+const CollectionCardWithData = ({
+	lang: pageLang,
+	id,
+	collectionCardInfo: collectionCardInfoFromProps,
+	useV2CollectionFormat = false,
+	...rest
+}: TCollectionCardWithDataProps) => {
+	const router = useRouter();
+	const currentCityCode = useZStore(getCurrentCityCode);
+	const currenciesMap = useSelector(getCurrenciesMap);
+	const storeLang = useSelector(getCurrentLanguageCode);
+	const lang = useMemo(
+		() =>
+			String(
+				(typeof pageLang === 'string' && pageLang.length > 0
+					? pageLang
+					: storeLang) || 'en',
+			).toLowerCase(),
+		[pageLang, storeLang],
+	);
+	const collectionCardInfoFromStore = useSelector((state: any) =>
+		useV2CollectionFormat
 			? getCollectionCardByIdV2(state, id)
 			: getCollectionCardById(state, id),
-		currentCityCode: getCurrentCityCode(state),
-		currenciesMap: getCurrenciesMap(state),
-		lang,
-	};
+	);
+	const collectionCardInfo =
+		collectionCardInfoFromProps ?? collectionCardInfoFromStore;
+
+	return (
+		<CollectionCardView
+			{...rest}
+			id={id}
+			useV2CollectionFormat={useV2CollectionFormat}
+			collectionCardInfo={collectionCardInfo}
+			currentCityCode={currentCityCode}
+			currenciesMap={currenciesMap}
+			lang={lang}
+			router={router}
+		/>
+	);
 };
-const CollectionCardWithData = withRouter(
-	connect(mapStateToProps)(CollectionCard),
-);
 
 export default CollectionCardWithData;

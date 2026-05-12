@@ -7,7 +7,7 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 
 import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 export const PageWrapper = styled.div`
 	margin-top: 6rem;
@@ -52,6 +52,8 @@ export const PageWrapper = styled.div`
 `;
 
 const NotFoundElements = () => {
+	const intl = useIntlAdapter();
+
 	return (
 		<PageWrapper id='not-found-page'>
 			<div id='main-fold-wrapper'>
@@ -68,8 +70,8 @@ const NotFoundElements = () => {
 				</div>
 			</div>
 			<div className='core-column-container'>
-				<FeedSectionHeader title={strings.CT_HEADER} />
-				<CityCardList />
+				<FeedSectionHeader title={intl.t('CT_HEADER')} />
+				<CityCardList isHomePage />
 			</div>
 		</PageWrapper>
 	);

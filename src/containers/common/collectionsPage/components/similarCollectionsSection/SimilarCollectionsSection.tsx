@@ -27,13 +27,13 @@ import {
 	getCurrentLanguageCode,
 	isBot,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { SimilarCollectionsSectionSkeleton } from './components/SimilarCollectionsSectionSkeleton';
 import {
@@ -50,6 +50,7 @@ export const SimilarCollectionsSection = ({
 	isMobile = false,
 	secondaryCityCode,
 }: TSimilarCollectionsSectionProps) => {
+	const intl = useIntlAdapter();
 	const lang = useSelector(getCurrentLanguageCode);
 	const currencyCode = useSelector(getCurrentCurrency);
 	const isBotRequest = useSelector(isBot);
@@ -214,7 +215,7 @@ export const SimilarCollectionsSection = ({
 								onClick={() =>
 									handleCardClick(collection, index)
 								}
-								pricePrefix={strings.FROM}
+								pricePrefix={intl.t('FROM')}
 								isBot={isBotRequest}
 							/>
 						</Box>

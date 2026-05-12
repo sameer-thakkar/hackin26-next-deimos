@@ -62,9 +62,7 @@ export const fetchCollections =
 		const personaParam = personaAffinityId
 			? `&personaAffinityId=${personaAffinityId}`
 			: '';
-		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${personaParam}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v1/collection/top/list?${cityCodeParam}${currencyParam}${langParam}${limitParam}${categoryParam}${subCategoryParam}${personaParam}`;
 		if (categoryId) {
 			dispatch(requestCollectionByCategoryId(cityCode, categoryId));
 		} else if (subCategoryId) {

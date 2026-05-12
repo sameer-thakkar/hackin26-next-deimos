@@ -10,7 +10,7 @@ import type { DropdownOption } from 'Components/desktop/operatingHoursTable/date
 import { CalendarSvg } from 'Assets/svg/calendar';
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -77,6 +77,7 @@ export const DateSelectorDrawer = ({
 	selectedOption,
 	onOptionSelect,
 }: DateSelectorProps) => {
+	const intl = useIntlAdapter();
 	const [showSelector, setShowSelector] = useState(false);
 	const handleOptionClick = (option: any) => {
 		setShowSelector(false);
@@ -86,7 +87,7 @@ export const DateSelectorDrawer = ({
 		<div>
 			<StyledDateSelectorButton onClick={() => setShowSelector(true)}>
 				<CalendarSvg />
-				{selectedOption?.label ?? strings.SELECT_OPTION}
+				{selectedOption?.label ?? intl.t('SELECT_OPTION')}
 			</StyledDateSelectorButton>
 			<PopUpSlide
 				visible={showSelector}
@@ -99,7 +100,7 @@ export const DateSelectorDrawer = ({
 				<StyledDateRangeSliderContainer>
 					<div className='selector-header'>
 						<LSpan className='block'>
-							{strings.SELECT_SCHEDULE}
+							{intl.t('SELECT_SCHEDULE')}
 						</LSpan>
 						<button onClick={() => setShowSelector(false)}>
 							<CloseIcon className='close-icon' />

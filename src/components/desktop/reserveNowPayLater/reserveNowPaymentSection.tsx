@@ -16,10 +16,9 @@ import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { useRnplPGResolution } from 'Hooks/reserveNowPayLater/useRnplPGResolution';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setReserveNowPayLater } from 'Actions/booking';
-
-import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -213,6 +212,7 @@ export const ReserveNowPaymentSection = ({
 	isReserveNowPayLaterDisabled: boolean;
 	isRetryPage?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const {
 		tourgroupId,
 		isReserveNowPayLaterFlowEnabled,
@@ -267,14 +267,14 @@ export const ReserveNowPaymentSection = ({
 	return (
 		<div className={container(isRetryPage)} ref={containerRef}>
 			<Heading data-qa-marker='rnpl-payment-checkout-section-heading'>
-				{strings.RESERVE_NOW_PAY_LATER.WHEN_TO_PAY}
+				{intl.t('RESERVE_NOW_PAY_LATER.WHEN_TO_PAY')}
 			</Heading>
 			<div className={listing}>
 				<PaymentMethod
 					isSelected={!isReserveNowPayLaterSelected}
-					title={strings.RESERVE_NOW_PAY_LATER.PAY_NOW}
-					desc={strings.formatString(
-						strings.CANCELLATION_POLICY.CANCELLABLE_UNTIL_TIME,
+					title={intl.t('RESERVE_NOW_PAY_LATER.PAY_NOW')}
+					desc={intl.formatMessage(
+						'CANCELLATION_POLICY.CANCELLABLE_UNTIL_TIME',
 						amendableDate ?? '',
 						amendableTime ?? '',
 					)}
@@ -287,10 +287,9 @@ export const ReserveNowPaymentSection = ({
 					title={
 						<div className={paymentTitle}>
 							<div>
-								{
-									strings.RESERVE_NOW_PAY_LATER
-										.BOOK_NOW_PAY_LATER
-								}
+								{intl.t(
+									'RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER',
+								)}
 							</div>
 							<div>
 								{isReserveNowPayLaterDisabled ? (
@@ -301,13 +300,13 @@ export const ReserveNowPaymentSection = ({
 							</div>
 						</div>
 					}
-					desc={strings.formatString(
-						strings.RESERVE_NOW_PAY_LATER.RESERVE_NOW_DESC,
+					desc={intl.formatMessage(
+						'RESERVE_NOW_PAY_LATER.RESERVE_NOW_DESC',
 						priceAsString,
-						chargeDate,
-						chargeTime,
-						amendableDate,
-						amendableTime,
+						chargeDate ?? '',
+						chargeTime ?? '',
+						amendableDate ?? '',
+						amendableTime ?? '',
 					)}
 					descCta={<BnplTermsLink />}
 					onRadioButtonToggle={() => {

@@ -13,8 +13,7 @@ import { DeleteSavedCardModal } from 'Components/common/profileSection/savedCard
 import { useDeleteSavedCard } from 'Hooks/payment/useDeleteSavedCard';
 import { useGetSavedCards } from 'Hooks/payment/useGetSavedCards';
 import { getBrandIcon } from 'Utils/cardUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const listContainerStyles = css({
 	display: 'flex',
@@ -151,6 +150,7 @@ type TCreditCardITem = {
 };
 
 const CreditCardItem = ({ card, onDelete }: TCreditCardITem) => {
+	const intl = useIntlAdapter();
 	const [isDeletingAnimation, setIsDeletingAnimation] = useState(false);
 	const [isRemovingAnimation, setIsRemovingAnimation] = useState(false);
 	const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -219,10 +219,9 @@ const CreditCardItem = ({ card, onDelete }: TCreditCardITem) => {
 					)}
 					data-qa-marker='saved-card-delete-notification'
 				>
-					{
-						strings.SAVED_CARDS.DELETE_SAVED_CARD
-							.SUCCESS_TOAST_MESSAGE
-					}
+					{intl.t(
+						'SAVED_CARDS.DELETE_SAVED_CARD.SUCCESS_TOAST_MESSAGE',
+					)}
 				</div>
 				{/* Card */}
 				<div

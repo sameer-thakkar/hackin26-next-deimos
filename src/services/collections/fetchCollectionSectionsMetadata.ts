@@ -38,9 +38,7 @@ export const fetchCollectionSectionsMetadata = async ({
 	language,
 	currency,
 }: TParams): Promise<TSectionMetadataResponse> => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v2/collections/${collectionId}/sections-metadata`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v2/collections/${collectionId}/sections-metadata`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		...(language && { language: language.toUpperCase() }),

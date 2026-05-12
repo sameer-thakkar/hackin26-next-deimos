@@ -1,4 +1,4 @@
-import React from 'react';
+import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
 
 import CancellationPolicyPage, {
 	getCancellationPolicyCanonicalUrl,
@@ -21,5 +21,7 @@ const CancellationPolicyElements = () => {
 		</>
 	);
 };
+
+export const getServerSideProps = createLegalPolicyGetServerSideProps();
 
 export default CancellationPolicyElements;

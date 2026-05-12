@@ -5,6 +5,8 @@ import { withRouter } from 'next/router';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import { getCitiesMap } from 'Zustand/slices/cities/utils';
 
 import withCookies from 'HOC/withCookies';
 
@@ -41,12 +43,12 @@ import {
 import {
 	getBooking,
 	getCalendarInventories,
-	getCitiesMap,
 	getDomainConfig,
 	getHost,
 	getPricing,
 	getUser,
 } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 import {
@@ -63,7 +65,6 @@ import {
 	BOOKING_FLOW_TYPE,
 	CALENDAR_CONSTS,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -156,12 +157,13 @@ type BookButtonCardElementsProps = {
 	product?: any;
 	pricing?: any;
 	booking?: any;
+	intl: TIntlAdapter<string, string>;
 	lang?: string;
 	onDateChange?: (...args: any[]) => any;
 	onTimeChange?: (...args: any[]) => any;
 	onFetchPricing?: (...args: any[]) => any;
 	resetBookingTime: (...args: any[]) => any;
-	citiesMap?: any;
+	cities?: any;
 	user?: any;
 	cookies?: any;
 	inventory?: any;
@@ -195,21 +197,14 @@ class BookButtonCardElements extends React.Component<
 	};
 
 	componentDidUpdate(prevProps: BookButtonCardElementsProps) {
-		const {
-			product,
-			pricing,
-			booking,
-			citiesMap,
-			mbName,
-			getInventoryData,
-		} = this.props;
+		const { product, pricing, booking, cities, mbName, getInventoryData } =
+			this.props;
 		const { booking: prevBooking } = prevProps;
 		if (booking && prevBooking) {
 			const { id, selectedDate: date, selectedTourId: tourId } = booking;
 			const { selectedDate: prevDate } = prevBooking;
 			if (pricing && date && date !== prevDate) {
-				const timeZone =
-					citiesMap?.[getTourCityCode(product)]?.timeZone;
+				const timeZone = cities?.[getTourCityCode(product)]?.timeZone;
 				const flowType = getAnalyticsFlowType(product);
 				const inventoryData = getInventoryData?.(tourId);
 				const availableToursCount =
@@ -243,8 +238,8 @@ class BookButtonCardElements extends React.Component<
 	};
 
 	trackDateSelected = ({ id, date, tourId }: any) => {
-		const { citiesMap, product, mbName, getInventoryData } = this.props;
-		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+		const { cities, product, mbName, getInventoryData } = this.props;
+		const timeZone = cities?.[getTourCityCode(product)]?.timeZone;
 		const inventoryData = getInventoryData?.(tourId);
 		const flowType = getAnalyticsFlowType(product);
 		const availableToursCount =
@@ -333,7 +328,7 @@ class BookButtonCardElements extends React.Component<
 	};
 
 	getDateSelector = () => {
-		const { booking, pricing } = this.props;
+		const { booking, pricing, intl } = this.props;
 		let dateSelected,
 			isDisabled = false;
 
@@ -349,7 +344,7 @@ class BookButtonCardElements extends React.Component<
 		}
 		const text = dateSelected
 			? formatUsingDayJS(dateSelected, 'ddd, D MMM YYYY')
-			: strings.BBC_CTA_SELECT_DATE;
+			: intl.t('BBC_CTA_SELECT_DATE');
 		const handleKeyPress = (e: React.KeyboardEvent<HTMLDivElement>) => {
 			if (!isDisabled && e.key === 'Enter') this.onClickDateSelector();
 		};
@@ -388,6 +383,7 @@ class BookButtonCardElements extends React.Component<
 			showCashbackInfo,
 			isButtonLoading,
 			setIsButtonLoading,
+			inventory,
 		} = this.props;
 		const { listingPrice, flowType } = product;
 		const isInventoryAvailable = !!listingPrice;
@@ -424,6 +420,10 @@ class BookButtonCardElements extends React.Component<
 						{isCalendarOpen ? this.getBookingCalendarHTML() : null}
 
 						<ContentBookButton
+							id={product?.id}
+							product={product}
+							lang={lang}
+							inventoryData={inventory}
 							isButtonLoading={isButtonLoading}
 							setIsButtonLoading={setIsButtonLoading}
 							openDateCalendar={this.onClickGetTickets}
@@ -444,7 +444,8 @@ class BookButtonCardElements extends React.Component<
 }
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const id = ownProps.router.query.id;
+	const zState = ownProps?.zState ?? {};
+	const id = ownProps.router.query.id || ownProps.product?.id;
 	const { name, showCashbackInfo } = getDomainConfig(state);
 	const getInventoryData = (tourId: any) =>
 		getCalendarInventories(state, id, tourId);
@@ -452,7 +453,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	return {
 		booking: getBooking(state, id),
 		pricing: getPricing(state, id),
-		citiesMap: getCitiesMap(state),
+		cities: getCitiesMap(zState),
 		user: getUser(state),
 		host: getHost(state),
 		mbName: name,
@@ -517,9 +518,18 @@ const mapDispatchToProps = (dispatch: any) => ({
 });
 
 const BookButtonCard = withRouter(
-	// @ts-expect-error TS(2345): Argument of type 'typeof (Anonymous class)' is not... Remove this comment to see the full error message
 	withCookies(
-		connect(mapStateToProps, mapDispatchToProps)(BookButtonCardElements),
+		withZustandStore(
+			connect(
+				mapStateToProps,
+				mapDispatchToProps,
+			)(BookButtonCardElements),
+			{
+				selector: state => ({
+					cities: getCitiesMap(state),
+				}),
+			},
+		),
 	),
 );
 

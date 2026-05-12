@@ -176,3 +176,11 @@ specs/
 !.agents-manifest.json
 !.agents-version
 .github.backup.*
+
+# ho agent local workspace artifacts
+.agents/
+thoughts/
+
+# Local visual regression captures/reports and helper scripts
+shared/deimos-vr/
+tooling/deimos-vr/

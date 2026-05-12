@@ -14,9 +14,7 @@ export const fetchProductCardById = async ({
 	language,
 	currency,
 }: TParams): Promise<{ result: TProductCard }> => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v6/tour-groups/${tourGroupId}/product-card/`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/${tourGroupId}/product-card/`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		...(language && { language: language.toUpperCase() }),

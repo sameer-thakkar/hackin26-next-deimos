@@ -10,8 +10,7 @@ import SlimModal, { ModalWrapper } from 'Components/desktop/genericSlimModal';
 import { WalletLarge } from 'Assets/svg/rnpl';
 
 import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 
@@ -35,24 +34,27 @@ const headingSubLayout = css({
 	alignItems: 'flex-start',
 });
 
-const Header = ({ onClose }: { onClose: () => void }) => (
-	<div className={headingLayout}>
-		<div className={headingSubLayout}>
-			<div>
-				<WalletLarge />
+const Header = ({ onClose }: { onClose: () => void }) => {
+	const intl = useIntlAdapter();
+	return (
+		<div className={headingLayout}>
+			<div className={headingSubLayout}>
+				<div>
+					<WalletLarge />
+				</div>
+				<button onClick={onClose}>
+					<Icon svg={Cross} width={20} height={20} />
+				</button>
 			</div>
-			<button onClick={onClose}>
-				<Icon svg={Cross} width={20} height={20} />
-			</button>
+			<Text textStyle='heading.medium' color='core.oceanblue.900'>
+				{intl.t('RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER')}
+			</Text>
+			<Text textStyle='ui.label.regular.heavy' color='core.oceanblue.900'>
+				{intl.t('RESERVE_NOW_PAY_LATER.OPTION_AT_CHECKOUT')}
+			</Text>
 		</div>
-		<Text textStyle='heading.medium' color='core.oceanblue.900'>
-			{strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER}
-		</Text>
-		<Text textStyle='ui.label.regular.heavy' color='core.oceanblue.900'>
-			{strings.RESERVE_NOW_PAY_LATER.OPTION_AT_CHECKOUT}
-		</Text>
-	</div>
-);
+	);
+};
 
 export const KnowMoreModal = ({
 	onClose,
@@ -63,6 +65,7 @@ export const KnowMoreModal = ({
 	onClose: () => void;
 	cancellationText: number;
 }) => {
+	const intl = useIntlAdapter();
 	useBodyScrollLock(true);
 	return (
 		<Layout>
@@ -82,8 +85,8 @@ export const KnowMoreModal = ({
 						})}
 					/>
 					<Text textStyle='para.medium' color='core.grey.800'>
-						{strings.formatString(
-							strings.RESERVE_NOW_PAY_LATER.KNOW_MORE_DETAILS,
+						{intl.formatMessage(
+							'RESERVE_NOW_PAY_LATER.KNOW_MORE_DETAILS',
 							pricePayableToday,
 							cancellationText,
 						)}

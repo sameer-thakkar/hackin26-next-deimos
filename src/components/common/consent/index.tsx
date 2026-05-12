@@ -3,7 +3,8 @@ import ReactMarkdown from 'react-markdown';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import Cookies from 'nookies';
-import type { TStaticStringLabels } from 'types/common.type';
+import { getCurrentCountryCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
@@ -13,11 +14,11 @@ import { notify } from 'Components/common/notify';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCountryCode, getUserCountryCode } from 'Utils/stateUtils';
+import { getUserCountryCode } from 'Utils/stateUtils';
 import { getNakedDomain, isCartRecommendationsPageUrl } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { COOKIE, GDPR_COUNTRY_CODES, TIME } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import {
 	ActionButton,
@@ -38,6 +39,7 @@ type TConsentState = 'granted' | 'denied';
 const NO_CONSENT_BANNER_ROUTES = [`/voucher/embed`];
 
 const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
+	const intl = useIntlAdapter();
 	const [isVisible, setVisibility] = useState(false);
 	const [showModal, setShowModal] = useState(false);
 	const host = typeof window !== 'undefined' ? window.location.hostname : '';
@@ -45,14 +47,14 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 	const isPrivacyPage = pathname.includes('privacy-policy');
 	const isCartRecommendationsPage = isCartRecommendationsPageUrl(pathname);
 	const isMobile = !PlatformUtils.isDesktop();
+	const pageCountryCode = useZStore(getCurrentCountryCode);
 
 	const { isGDPRApplicable, countryCode } = useSelector(state => {
 		const countryCode = getUserCountryCode(state);
-		const pageCountryCode = getCurrentCountryCode(state);
 
 		const isGDPRApplicable = countryCode
 			? GDPR_COUNTRY_CODES.includes(countryCode)
-			: getConsentFallback({ countryCode: pageCountryCode });
+			: getConsentFallback({ countryCode: pageCountryCode || '' });
 
 		return { isGDPRApplicable, countryCode, pageCountryCode };
 	});
@@ -81,8 +83,7 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 		if (actor === 'User') {
 			setConsentStateCookie(state);
 			notify.show({
-				text: (strings as TStaticStringLabels).COOKIE_CONSENT
-					.PREFERNCES_SAVED,
+				text: intl.t('COOKIE_CONSENT.PREFERNCES_SAVED'),
 				type: 'info',
 				timeout: 3000,
 			});
@@ -198,7 +199,7 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 				<DetailedPopupContainer>
 					<HeadingContainer>
 						<div className='consent-heading'>
-							{strings.COOKIE_CONSENT.HEADING}
+							{intl.t('COOKIE_CONSENT.HEADING')}
 						</div>
 						<Image
 							height={64}
@@ -207,23 +208,23 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 							src='https://cdn-imgix-open.headout.com/assets/privacy-icon.png'
 						/>
 						<div className='sub-heading'>
-							{strings.COOKIE_CONSENT.COOKIES}
+							{intl.t('COOKIE_CONSENT.COOKIES')}
 						</div>
 					</HeadingContainer>
 					<ReactMarkdown>
-						{strings.COOKIE_CONSENT.DESCRIPTION}
+						{intl.t('COOKIE_CONSENT.DESCRIPTION')}
 					</ReactMarkdown>
 				</DetailedPopupContainer>
 				<PopupButtonsContainer>
 					<AllowButton
 						onClick={() => onConsentUpdate({ state: 'granted' })}
 					>
-						{strings.COOKIE_CONSENT.ALLOW_ALL}
+						{intl.t('COOKIE_CONSENT.ALLOW_ALL')}
 					</AllowButton>
 					<CancelButton
 						onClick={() => onConsentUpdate({ state: 'denied' })}
 					>
-						{strings.COOKIE_CONSENT.DENY_ALL}
+						{intl.t('COOKIE_CONSENT.DENY_ALL')}
 					</CancelButton>
 				</PopupButtonsContainer>
 			</GenericDrawer>
@@ -237,16 +238,16 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 		>
 			<ConsentContainer key={'cookie-banner'}>
 				<TextContainer>
-					<div>{strings.COOKIE_CONSENT.BASIC_DESCRIPTION}</div>
+					<div>{intl.t('COOKIE_CONSENT.BASIC_DESCRIPTION')}</div>
 				</TextContainer>
 				<ActionContainer>
 					<CancelButton onClick={onShowModal}>
-						{strings.COOKIE_CONSENT.MANAGE_PREFERENCES}
+						{intl.t('COOKIE_CONSENT.MANAGE_PREFERENCES')}
 					</CancelButton>
 					<ActionButton
 						onClick={() => onConsentUpdate({ state: 'granted' })}
 					>
-						{strings.COOKIE_CONSENT.ACCEPT}
+						{intl.t('COOKIE_CONSENT.ACCEPT')}
 					</ActionButton>
 				</ActionContainer>
 			</ConsentContainer>

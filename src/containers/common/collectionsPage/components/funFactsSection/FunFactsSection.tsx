@@ -9,9 +9,9 @@ import { usePoisByCollectionId } from 'Containers/common/collectionsPage/hooks/u
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import { trackSectionViews } from 'Utils/analytics';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, COLLECTION_PAGE } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { funFactsSectionStyles } from './styles';
 import type { TFunFactsSectionProps } from './types';
@@ -22,6 +22,7 @@ export const FunFactsSection = ({
 	isMobile = false,
 	fetchRef,
 }: TFunFactsSectionProps) => {
+	const intl = useIntlAdapter();
 	const { pois, loading } = usePoisByCollectionId({
 		collectionId,
 		content: true,
@@ -74,7 +75,7 @@ export const FunFactsSection = ({
 					title={heading}
 					funFacts={funFactsList}
 					isMobile={isMobile}
-					seeMoreLabel={strings.SEE_MORE}
+					seeMoreLabel={intl.t('SEE_MORE')}
 				/>
 			</Box>
 		</TrackScrollIntoView>

@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import React from 'react';
 import { connect } from 'react-redux';
 
@@ -33,14 +34,14 @@ import {
 	showAppleLoginButton,
 	showGoogleLoginButton,
 } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	closeLoginModal,
 	isSaveCardFlowEnabled as resetIsSaveCardFlowEnabled,
 	shouldHideEmailLogin as resetShouldHideEmailLogin,
 } from 'Actions/user';
-
-import { strings } from 'Constants/strings';
 
 import EmailLoginBox from '../emailLoginBox';
 
@@ -55,6 +56,7 @@ type LoginModalProps = {
 	isSaveCardFlowEnabled?: boolean;
 	resetShouldHideEmailLogin: (...args: any[]) => any;
 	resetIsSaveCardFlowEnabled: (...args: any[]) => any;
+	intl: TIntlAdapter;
 };
 
 type LoginModalState = any;
@@ -79,10 +81,10 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 	onSend = (email: any) => this.setState({ email });
 
 	getLoginModalContent = () => {
-		const { isSaveCardFlowEnabled } = this.props;
+		const { isSaveCardFlowEnabled, intl } = this.props;
 		const subtitle = isSaveCardFlowEnabled
-			? strings.SAVED_CARDS.LOGIN_MODAL.SUBTITLE
-			: strings.LOGIN_MODAL.SUBTITLE;
+			? intl.t('SAVED_CARDS.LOGIN_MODAL.SUBTITLE')
+			: intl.t('LOGIN_MODAL.SUBTITLE');
 
 		return (
 			<>
@@ -106,12 +108,12 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 	};
 
 	getTitle = (): React.ReactNode => {
-		const { isSaveCardFlowEnabled } = this.props;
+		const { isSaveCardFlowEnabled, intl } = this.props;
 
 		if (isSaveCardFlowEnabled) {
-			return strings.SAVED_CARDS.LOGIN_MODAL.TITLE;
+			return intl.t('SAVED_CARDS.LOGIN_MODAL.TITLE');
 		}
-		return strings.LOGIN_MODAL.TITLE;
+		return intl.t('LOGIN_MODAL.TITLE');
 	};
 
 	triggerClose = () => {
@@ -156,7 +158,9 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 								onClick={this.triggerClose}
 							>
 								<Text as='span'>
-									{strings.LOGIN_MODAL.OKAY_GOT_IT}
+									{this.props.intl.t(
+										'LOGIN_MODAL.OKAY_GOT_IT',
+									)}
 								</Text>
 							</button>
 						</Conditional>
@@ -226,4 +230,16 @@ const mapDispatchToProps = {
 	resetIsSaveCardFlowEnabled: resetIsSaveCardFlowEnabled,
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(LoginModal);
+const ConnectedLoginModal = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(LoginModal);
+
+function LoginModalWithIntl(
+	props: Omit<ComponentProps<typeof ConnectedLoginModal>, 'intl'>,
+) {
+	const intl = useIntlAdapter();
+	return <ConnectedLoginModal {...props} intl={intl} />;
+}
+
+export default LoginModalWithIntl;

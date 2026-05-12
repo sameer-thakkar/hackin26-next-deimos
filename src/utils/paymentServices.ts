@@ -9,6 +9,7 @@ import {
 	isPaymentVerificationFlowEnabled,
 	trackPollingCompleted,
 } from 'Utils/paymentUtils';
+import { intlAdapter } from 'I18n/intlAdapter';
 
 import { triggerItineraryRequest } from 'Thunks/itinerary';
 
@@ -30,10 +31,10 @@ import {
 	THREE_DS_REDIRECT_TYPE,
 	VERIFICATION_PAYMENT_API_FAILURE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { bookingFlowReplace, getBookingFlowUrl } from './bookingFlowUtils';
 import { getApiLanguageParameter, getPostRequest } from './fetchUtils';
+import { loadMessages } from 'I18n/loadMessages';
 import {
 	getApiBaseUrl,
 	getQueryFromURLByName,
@@ -148,6 +149,8 @@ export const handlePostRedirectionParams = async ({
 	postPaymentRedirect?: POST_PAYMENT_REDIRECTION_TYPE;
 	manageBookingUrl?: string | null;
 }): Promise<void> => {
+	const messages = await loadMessages({ lang: lang ?? 'en' });
+	const intl = intlAdapter({ messages: messages as any });
 	const location = window.location;
 	if (!id) return;
 	const secureId =
@@ -353,7 +356,7 @@ export const handlePostRedirectionParams = async ({
 			severity: LOG_LEVELS.INFO as any,
 			id: String(id),
 			metaData: {
-				message: strings.THREE_DS_FAILURE,
+				message: intl.t('THREE_DS_FAILURE'),
 				code: 8000,
 				redirectType,
 			},
@@ -371,7 +374,7 @@ export const handlePostRedirectionParams = async ({
 		onPaymentError({
 			id,
 			error: {
-				message: showLocalizedMessage ?? strings.THREE_DS_FAILURE,
+				message: showLocalizedMessage ?? intl.t('THREE_DS_FAILURE'),
 				code: 8000,
 			},
 		});
@@ -386,7 +389,7 @@ export const handlePostRedirectionParams = async ({
 		const itineraryDetails = await triggerItineraryRequest(secureId);
 		const errorMessage =
 			itineraryDetails?.failedReason?.localisedMessage ??
-			strings.THREE_DS_FAILURE;
+			intl.t('THREE_DS_FAILURE');
 
 		onPaymentError({
 			id,
@@ -473,6 +476,8 @@ const forceFailPayment = async ({
 	lang: string;
 	shouldInvokePaymentRetry: boolean;
 }) => {
+	const messages = await loadMessages({ lang });
+	const intl = intlAdapter({ messages: messages as any });
 	const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/fail-itinerary?redirectResult=${encodeURIComponent(
 		redirectResult,
 	)}`;
@@ -487,7 +492,7 @@ const forceFailPayment = async ({
 			onPaymentError({
 				id,
 				error: {
-					message: strings.FAILED_PAYMENT_RETRY,
+					message: intl.t('FAILED_PAYMENT_RETRY'),
 					code: 8000,
 				},
 			});
@@ -496,7 +501,7 @@ const forceFailPayment = async ({
 				severity: LOG_LEVELS.INFO as any,
 				id: String(id),
 				metaData: {
-					message: strings.FAILED_PAYMENT_RETRY,
+					message: intl.t('FAILED_PAYMENT_RETRY'),
 				},
 				methodName: 'forceFailPayment',
 			});

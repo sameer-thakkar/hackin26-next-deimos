@@ -14,11 +14,11 @@ import {
 	getCurrentLanguageCode,
 	getProduct,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setBookingPeople } from 'Actions/booking';
 
 import { BROADWAY_SECTION_STATES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const paxContainerStyles = css({
 	zIndex: '30000',
@@ -86,6 +86,7 @@ export const BroadwayPaxSelection = ({
 	handleClosePopup,
 	routeToSelectScreen,
 }: IBroadwayPaxSelectionProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 
 	const lang = useSelector((state: any) => getCurrentLanguageCode(state));
@@ -155,7 +156,7 @@ export const BroadwayPaxSelection = ({
 					className='contentHeading'
 					data-qa-marker='calendar-pax-selector-header'
 				>
-					{strings.CP_SELECT_NUMBER_OF_TIX}
+					{intl.t('CP_SELECT_NUMBER_OF_TIX')}
 				</div>
 				<Conditional if={pricing}>
 					<SingleTypePaxSelector

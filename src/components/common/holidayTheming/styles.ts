@@ -13,7 +13,7 @@ export const galleryRiveDesktopStyles = css({
 export const galleryRiveMobileStyles = css({
 	position: 'absolute',
 	width: '100%',
-	aspectRatio: '1449/960',
+	aspectRatio: '1449 / 960',
 	pointerEvents: 'none',
 	zIndex: 1,
 });

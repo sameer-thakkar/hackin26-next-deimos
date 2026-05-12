@@ -13,12 +13,12 @@ import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { concatenateWith } from 'Utils/arrayUtils';
 import { addDurationToDate } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
+import { intlAdapter } from 'I18n/intlAdapter';
 
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import type { PaxTypes } from 'ReduxTypes/paxStore';
 
 import { COOKIE, PROFILE_TYPE, TIME } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import type {
 	IPersons,
@@ -342,7 +342,7 @@ const getFormattedPaxString = ({
 	}
 
 	if (Number(groupSize) > 0) {
-		return strings.formatString(strings.PPD_GROUP_SIZE, groupSize);
+		return intlAdapter({}).formatMessage('PPD_GROUP_SIZE', groupSize);
 	}
 
 	return '';

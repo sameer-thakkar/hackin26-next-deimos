@@ -1,8 +1,14 @@
-import { Component, type MutableRefObject } from 'react';
-import { connect } from 'react-redux';
-import PropTypes from 'prop-types';
+import { type ReactNode, type RefObject, useMemo } from 'react';
+import { CITY_SORT_TYPE } from 'Services/city/fetchCitiesByParams';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { shallow } from 'zustand/shallow';
+import {
+	getCitiesMap,
+	getDiscoverableCityCodes,
+	getRankedCitiesByKey,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import {
 	Swiper,
@@ -16,13 +22,6 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { getCityUrl } from 'Utils/cityUtils';
 import { sortObjectAlphabetically } from 'Utils/gen';
-import {
-	getCitiesMap,
-	getCurrentCityCode,
-	getDiscoverableCityCodes,
-} from 'Utils/stateUtils';
-
-import { fetchCities } from 'Thunks/city';
 
 import { HOME_PAGE } from 'Constants/analytics';
 import {
@@ -52,142 +51,126 @@ const cityCardListWrapperStyles = css({
 
 type CityCardListElementsProps = {
 	paramLang?: string;
-	currentCityCode?: string;
-	requestCities?: (...args: any[]) => any;
-	citiesCarouselRef?: MutableRefObject<TSwiperRefActions>;
+	citiesCarouselRef?: RefObject<TSwiperRefActions>;
 	onSlideChanged?: (props: TSwiperSlideChangedCbProps) => void;
 	ariaLabel?: string;
+	preCalculatedCityCodes?: string[];
+	showAllCards?: boolean;
+	showAlphabetically?: boolean;
+	isHomePage?: boolean;
+	isNearByCitiesSection?: boolean;
+	renderImagesInServer?: boolean;
 };
 
-class CityCardListElements extends Component<CityCardListElementsProps> {
-	componentDidMount() {
-		// @ts-expect-error TS(2339): Property 'cityCodes' does not exist on type 'Reado... Remove this comment to see the full error message
-		const { cityCodes, requestCities } = this.props;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		if (!cityCodes || cityCodes.length === 0) requestCities();
-	}
-
-	getCityCardList() {
-		const {
-			paramLang,
-			// @ts-expect-error TS(2339): Property 'cityCodes' does not exist on type 'Reado... Remove this comment to see the full error message
-			cityCodes,
-			// @ts-expect-error TS(2339): Property 'citiesMap' does not exist on type 'Reado... Remove this comment to see the full error message
-			citiesMap,
-			// @ts-expect-error TS(2339): Property 'preCalculatedCityCodes' does not exist o... Remove this comment to see the full error message
-			preCalculatedCityCodes,
-			// @ts-expect-error TS(2339): Property 'showAllCards' does not exist on type 'Re... Remove this comment to see the full error message
-			showAllCards,
-			// @ts-expect-error TS(2339): Property 'showAlphabetically' does not exist on ty... Remove this comment to see the full error message
-			showAlphabetically,
-			// @ts-expect-error TS(2339): Property 'isHomePage' does not exist on type 'Read... Remove this comment to see the full error message
-			isHomePage,
-			// @ts-expect-error TS(2339): Property 'isNearByCitiesSection' does not exist on... Remove this comment to see the full error message
-			isNearByCitiesSection,
-			citiesCarouselRef,
-			onSlideChanged,
-			ariaLabel,
-		} = this.props;
-		const cityCodesToShow = preCalculatedCityCodes
-			? preCalculatedCityCodes
-			: showAlphabetically
-			? sortObjectAlphabetically(cityCodes)
-			: cityCodes;
-		const isCardsArrowsRequired = cityCodesToShow.length > 6;
-		const filteredCityCodes = isHomePage
-			? cityCodesToShow.slice(0, TOP_DESTINATIONS_COUNT)
-			: isNearByCitiesSection
-			? cityCodesToShow.slice(0, NEAR_BY_CITIES_COUNT)
-			: cityCodesToShow;
-		const hideArrows = !!citiesCarouselRef && !!onSlideChanged;
-		const cityCards = filteredCityCodes
-			.map((cityCode: any) => citiesMap?.[cityCode])
-			.map((city: any, index: any) => (
-				<CityCard
-					city={city}
-					ranking={index + 1}
-					key={index}
-					{...(isHomePage && {
-						sectionName: HOME_PAGE.TOP_DESTINATIONS,
-					})}
-					pageHref={getCityUrl({
-						city,
-						paramLang: paramLang || DEFAULT_LANG,
-					})}
-					renderImageInServer={true}
-					className={showAllCards ? 'margin-to-right' : ''}
-				/>
-			));
-
-		const swiperSettings: Omit<TSwiperProps, 'children'> = {
-			slidesToShow: 6,
-			slidesToScrollBy: 6,
-			swiperRef: citiesCarouselRef,
-			nextPrevControls: hideArrows ? 'hide' : 'show',
-			onSlideChanged,
-			ariaLabel,
-			slideFocusable: false,
-		};
-
-		return (
-			<CitiesCardListWrapper
-				className={cx(
-					cityCardListWrapperStyles,
-					'horizontal-scroll-wrapper',
-					'cities-list-v2-scroll-wrapper',
-					isCardsArrowsRequired ? '' : 'no-arrow-button-city-search',
-				)}
-			>
-				<RenderOneOf
-					positionalConditions={[!showAllCards, showAllCards]}
-				>
-					<Swiper {...swiperSettings}>{cityCards}</Swiper>
-					<AllCardsContainer>{cityCards}</AllCardsContainer>
-				</RenderOneOf>
-			</CitiesCardListWrapper>
+const CityCardListElements = ({
+	paramLang,
+	preCalculatedCityCodes,
+	showAllCards = false,
+	showAlphabetically,
+	isHomePage,
+	isNearByCitiesSection,
+	renderImagesInServer,
+	citiesCarouselRef,
+	onSlideChanged,
+	ariaLabel,
+}: CityCardListElementsProps) => {
+	const { citiesMap, discoverableCityCodes, topDestinationCityCodes } =
+		useZStore(
+			state => ({
+				citiesMap: getCitiesMap(state),
+				discoverableCityCodes: getDiscoverableCityCodes(state),
+				topDestinationCityCodes: getRankedCitiesByKey(
+					state,
+					CITY_SORT_TYPE.TOP,
+				),
+			}),
+			shallow,
 		);
-	}
 
-	registerNext = (func: any) => {
-		(this as any).nextCallback = func;
+	const cityCodesToShow = useMemo(() => {
+		const discoverableCodes = discoverableCityCodes || [];
+		const homePageCodes =
+			topDestinationCityCodes?.length > 0
+				? topDestinationCityCodes
+				: discoverableCodes;
+		if (preCalculatedCityCodes?.length) {
+			return preCalculatedCityCodes;
+		}
+		if (isHomePage) {
+			return homePageCodes;
+		}
+		if (showAlphabetically) {
+			return sortObjectAlphabetically(discoverableCodes) as string[];
+		}
+		return discoverableCodes;
+	}, [
+		discoverableCityCodes,
+		isHomePage,
+		preCalculatedCityCodes,
+		showAlphabetically,
+		topDestinationCityCodes,
+	]);
+
+	const filteredCityCodes = useMemo(() => {
+		if (isHomePage) {
+			return cityCodesToShow.slice(0, TOP_DESTINATIONS_COUNT);
+		}
+		if (isNearByCitiesSection) {
+			return cityCodesToShow.slice(0, NEAR_BY_CITIES_COUNT);
+		}
+		return cityCodesToShow;
+	}, [cityCodesToShow, isHomePage, isNearByCitiesSection]);
+
+	const cityCards: ReactNode[] = filteredCityCodes
+		.map((cityCode: string) => citiesMap?.[cityCode])
+		.filter(Boolean)
+		.map((city: any, index: number) => (
+			<CityCard
+				city={city}
+				ranking={index + 1}
+				key={city.cityCode || index}
+				{...(isHomePage && {
+					sectionName: HOME_PAGE.TOP_DESTINATIONS,
+				})}
+				pageHref={getCityUrl({
+					city,
+					paramLang: paramLang || DEFAULT_LANG,
+				})}
+				renderImageInServer={renderImagesInServer}
+				className={showAllCards ? 'margin-to-right' : ''}
+			/>
+		));
+
+	const isCardsArrowsRequired = filteredCityCodes.length > 6;
+	const hideArrows = !!citiesCarouselRef && !!onSlideChanged;
+
+	const swiperSettings: Omit<TSwiperProps, 'children'> = {
+		slidesToShow: 6,
+		slidesToScrollBy: 6,
+		swiperRef: citiesCarouselRef,
+		nextPrevControls: hideArrows ? 'hide' : 'show',
+		onSlideChanged,
+		ariaLabel,
+		slideFocusable: false,
 	};
 
-	registerPrev = (func: any) => {
-		(this as any).prevCallback = func;
-	};
-
-	render() {
-		return this.getCityCardList();
-	}
-}
-
-const mapStateToProps = (state: any, ownProps: any) => ({
-	paramLang: ownProps.paramLang,
-	cityCodes: getDiscoverableCityCodes(state),
-	citiesMap: getCitiesMap(state),
-	currentCityCode: getCurrentCityCode(state),
-});
-
-const mapDispatchToProps = (dispatch: any) => ({
-	requestCities() {
-		dispatch(fetchCities());
-	},
-});
-
-const CityCardList = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(CityCardListElements);
-
-(CityCardList as any).propTypes = {
-	showAllCards: PropTypes.bool,
-	preCalculatedCityCodes: PropTypes.array,
-	noOfCards: PropTypes.number,
-	showAlphabetically: PropTypes.bool,
+	return (
+		<CitiesCardListWrapper
+			className={cx(
+				cityCardListWrapperStyles,
+				'horizontal-scroll-wrapper',
+				'cities-list-v2-scroll-wrapper',
+				isCardsArrowsRequired ? '' : 'no-arrow-button-city-search',
+			)}
+		>
+			<RenderOneOf
+				positionalConditions={[!showAllCards, Boolean(showAllCards)]}
+			>
+				<Swiper {...swiperSettings}>{cityCards}</Swiper>
+				<AllCardsContainer>{cityCards}</AllCardsContainer>
+			</RenderOneOf>
+		</CitiesCardListWrapper>
+	);
 };
 
-(CityCardList as any).defaultProps = {
-	showAllCards: false,
-};
-
-export default CityCardList;
+export default CityCardListElements;

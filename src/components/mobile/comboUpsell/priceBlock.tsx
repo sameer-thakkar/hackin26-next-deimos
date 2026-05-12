@@ -7,7 +7,7 @@ import LH4 from 'Components/common/localizedTags/localizedHeading4';
 import Price from 'Components/common/price';
 import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { MComboUpsell } from './interfaces';
 import { UpsellCardFinalPrice, UpsellCardPriceContainer } from './styles';
@@ -25,6 +25,7 @@ const fitContentStyle = css({
 });
 
 const PriceBlock = ({ type, listingPrice, comboDiscount }: IPriceBlock) => {
+	const intl = useIntlAdapter();
 	if (!listingPrice) {
 		return null;
 	}
@@ -43,7 +44,7 @@ const PriceBlock = ({ type, listingPrice, comboDiscount }: IPriceBlock) => {
 			<UpsellCardPriceContainer $isExperienceCard={isExperienceCard}>
 				<Conditional if={shouldShowScratchPrice}>
 					<div className='upsell-card-from-price'>
-						{strings.FROM}{' '}
+						{intl.t('FROM')}{' '}
 						<Price
 							currencyCode={currencyCode}
 							amount={originalPrice}
@@ -64,8 +65,8 @@ const PriceBlock = ({ type, listingPrice, comboDiscount }: IPriceBlock) => {
 					</LH4>
 					<Conditional if={isExperienceCard && comboDiscount !== 0}>
 						<div className='upsell-card-discount'>
-							{strings.formatString(
-								strings.COMBO_UPSELL.OFF_WITH_PERCENT,
+							{intl.formatMessage(
+								'COMBO_UPSELL.OFF_WITH_PERCENT',
 								comboDiscount,
 							)}
 						</div>

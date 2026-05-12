@@ -6,15 +6,16 @@ import { PaymentVerificationLayoutWithLoader } from 'Components/desktop/verifica
 
 import { useShowVerificationLoader } from 'Hooks/payment/confirmation/useShowVerificationLoader';
 import { read, remove } from 'Utils/sessionStoreUtil';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { CONFIRMATION_SPINNER_LOADER_FLAG } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 export const ConfirmationPageLoader = ({
 	isLoading,
 }: {
 	isLoading: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const showVerificationLoader = useShowVerificationLoader();
 
 	// Clean up spinner loader flag when loading completes
@@ -34,7 +35,7 @@ export const ConfirmationPageLoader = ({
 		return (
 			<>
 				<Head>
-					<title>{strings.CONFIRMATION_PAGE_TITLE}</title>
+					<title>{intl.t('CONFIRMATION_PAGE_TITLE')}</title>
 				</Head>
 				<PaymentVerificationLayoutWithLoader
 					showPaymentProcessingLoader={false}
@@ -48,7 +49,7 @@ export const ConfirmationPageLoader = ({
 		return (
 			<>
 				<Head>
-					<title>{strings.CONFIRMATION_PAGE_TITLE}</title>
+					<title>{intl.t('CONFIRMATION_PAGE_TITLE')}</title>
 				</Head>
 				<PaymentVerificationLayoutWithLoader pageType='verification' />
 			</>
@@ -58,7 +59,7 @@ export const ConfirmationPageLoader = ({
 	return (
 		<>
 			<Head>
-				<title>{strings.CONFIRMATION_PAGE_TITLE}</title>
+				<title>{intl.t('CONFIRMATION_PAGE_TITLE')}</title>
 			</Head>
 			<BrandLoader isLoading />
 		</>

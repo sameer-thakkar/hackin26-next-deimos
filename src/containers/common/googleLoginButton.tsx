@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 
@@ -18,6 +19,8 @@ import { getGoogleLoginErrorMessage } from 'Utils/errorUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
 import { getHost, getUser, showGoogleLoginButton } from 'Utils/stateUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchUserDetails, signInUser } from 'Thunks/user';
 
@@ -28,7 +31,6 @@ import {
 	LOGIN_EVENT,
 	LOGIN_OPTION,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 type GoogleLoginButtonElementsProps = {
 	host?: string;
@@ -39,6 +41,7 @@ type GoogleLoginButtonElementsProps = {
 	cookies?: any;
 	user?: any;
 	showGoogleLogin: boolean;
+	intl: TIntlAdapter;
 };
 
 type GoogleLoginButtonElementsState = any;
@@ -123,7 +126,7 @@ class GoogleLoginButtonElements extends Component<
 			source: LOGIN_OPTION.GOOGLE,
 		});
 		notify.show({
-			text: strings.SUCCESSFULLY_SIGNED_IN,
+			text: this.props.intl.t('SUCCESSFULLY_SIGNED_IN'),
 			type: 'success',
 		});
 	};
@@ -141,20 +144,26 @@ class GoogleLoginButtonElements extends Component<
 			case EGoogleAuthErrors.USER_CANCELLED:
 				return {
 					...baseError,
-					message: strings.GOOGLE_AUTH_ERRORS.SIGNIN_CANCELLED,
+					message: this.props.intl.t(
+						'GOOGLE_AUTH_ERRORS.SIGNIN_CANCELLED',
+					),
 				};
 			case EGoogleAuthErrors.CONSENT_REQUIRED:
 			case EGoogleAuthErrors.CONSENT_DECLINED:
 				return {
 					...baseError,
-					message: strings.GOOGLE_AUTH_ERRORS.PERMISSION_DENIED,
+					message: this.props.intl.t(
+						'GOOGLE_AUTH_ERRORS.PERMISSION_DENIED',
+					),
 				};
 			case EGoogleAuthErrors.ACCOUNT_DISABLED:
 			case EGoogleAuthErrors.ACCOUNT_RESTRICTED:
 			case EGoogleAuthErrors.ACCESS_DENIED:
 				return {
 					...baseError,
-					message: strings.GOOGLE_AUTH_ERRORS.ACCOUNT_DISABLED,
+					message: this.props.intl.t(
+						'GOOGLE_AUTH_ERRORS.ACCOUNT_DISABLED',
+					),
 				};
 			default:
 				return error;
@@ -256,7 +265,7 @@ class GoogleLoginButtonElements extends Component<
 				<Button
 					as={'button'}
 					btnType={'white'}
-					primaryText={strings.CNF_CONTINUE.TITLE.GOOGLE}
+					primaryText={this.props.intl.t('CNF_CONTINUE.TITLE.GOOGLE')}
 					icon={<GoogleIconSvg />}
 					onClick={() => this.handleClick()}
 					state={
@@ -266,7 +275,7 @@ class GoogleLoginButtonElements extends Component<
 							? 'loading'
 							: 'default'
 					}
-					aria-label={strings.CNF_CONTINUE.TITLE.GOOGLE}
+					aria-label={this.props.intl.t('CNF_CONTINUE.TITLE.GOOGLE')}
 					role='button'
 					data-qa-marker='google-login-button'
 					data-qa-id='google-login-button'
@@ -287,8 +296,18 @@ const mapDispatchToProps = {
 	handleSignIn: signInUser,
 };
 
-const GoogleLoginButton = withCookies(
-	connect(mapStateToProps, mapDispatchToProps)(GoogleLoginButtonElements),
-);
+const GoogleLoginButtonConnected = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(GoogleLoginButtonElements);
+
+function GoogleLoginButtonWithIntl(
+	props: Omit<ComponentProps<typeof GoogleLoginButtonConnected>, 'intl'>,
+) {
+	const intl = useIntlAdapter();
+	return <GoogleLoginButtonConnected {...props} intl={intl} />;
+}
+
+const GoogleLoginButton = withCookies(GoogleLoginButtonWithIntl);
 
 export default GoogleLoginButton;

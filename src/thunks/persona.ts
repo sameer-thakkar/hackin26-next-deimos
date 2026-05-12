@@ -29,9 +29,7 @@ export const fetchPersonasByCity =
 		const state = getState();
 		const lang = getCurrentLanguageCode(state).toUpperCase();
 
-		const urlBase = `${getApiCDNBaseUrlV2({
-			state,
-		})}/api/v1/persona-affinities`;
+		const urlBase = `${getApiCDNBaseUrlV2()}/api/v1/persona-affinities`;
 		const url = addQueryParamsToUrl(urlBase, {
 			city,
 			'product-count-filter': productCountFilter,
@@ -72,9 +70,7 @@ export const fetchCategoriesByPersona =
 		const state = getState();
 		const lang = getCurrentLanguageCode(state).toUpperCase();
 
-		const urlBase = `${getApiCDNBaseUrlV2({
-			state,
-		})}/api/v1/persona-affinities/${personaAffinityId}/category`;
+		const urlBase = `${getApiCDNBaseUrlV2()}/api/v1/persona-affinities/${personaAffinityId}/category`;
 		const url = addQueryParamsToUrl(urlBase, {
 			city,
 			'category-product-count-filter': categoryProductCountFilter,

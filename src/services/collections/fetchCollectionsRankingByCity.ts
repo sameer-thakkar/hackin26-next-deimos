@@ -14,9 +14,7 @@ export const fetchCollectionsRankingByCity = async ({
 		collectionIds: Array<string>;
 	};
 }> => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v3/cities/${cityCode}/ranked-collections`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v3/cities/${cityCode}/ranked-collections`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		...(secondaryCityCode && { 'secondary-city': secondaryCityCode }),

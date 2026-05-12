@@ -23,13 +23,13 @@ import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { smoothScrollToElement } from 'Utils/scrollUtils';
 import { getCurrenciesMap, isBot } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
 } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
 
 import { useTopShows } from './hooks/useTopShows';
 import {
@@ -46,6 +46,7 @@ export const TopShows = ({
 	rank,
 	sectionId,
 }: TTopShowsProps) => {
+	const intl = useIntlAdapter();
 	const router = useRouter();
 	const isUser = useSelector(state => !isBot(state));
 	const currenciesMap = useSelector(state => getCurrenciesMap(state));
@@ -138,18 +139,18 @@ export const TopShows = ({
 
 	const pricingLabels = useMemo(() => {
 		return {
-			from: strings.FROM,
-			offPercentage: strings.HOHO.OFF_PERCENT,
-			cashbackText: strings.GET_CASHBACK,
-			priceVariesByGroupSize: strings.PRICE_VARIES_BY_GROUP_SIZE,
+			from: intl.t('FROM'),
+			offPercentage: intl.t('HOHO.OFF_PERCENT'),
+			cashbackText: intl.t('GET_CASHBACK'),
+			priceVariesByGroupSize: intl.t('PRICE_VARIES_BY_GROUP_SIZE'),
 		};
-	}, [lang]);
+	}, [intl]);
 	const labels = useMemo(() => {
 		return {
-			NEW: strings.CMN_NEW,
-			OPENING_ON: strings.ENTERTAINMENT_COLLECTIONS.OPENING_ON,
+			NEW: intl.t('CMN_NEW'),
+			OPENING_ON: intl.t('ENTERTAINMENT_COLLECTIONS.OPENING_ON'),
 		};
-	}, [lang]);
+	}, [intl]);
 
 	return (
 		<Box className={styles.root} id={sectionId}>
@@ -193,9 +194,8 @@ export const TopShows = ({
 						btnType='black'
 						variant='secondary'
 						size='medium'
-						primaryText={strings.formatString(
-							strings.ENTERTAINMENT_COLLECTIONS
-								.SEE_MORE_CTA_LABEL,
+						primaryText={intl.formatMessage(
+							'ENTERTAINMENT_COLLECTIONS.SEE_MORE_CTA_LABEL',
 							remainingProductsCount,
 						)}
 						state={isFetching ? 'loading' : 'default'}

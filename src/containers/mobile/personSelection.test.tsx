@@ -9,6 +9,14 @@ import {
 
 import SelectPaxPage from './selectPaxScreen';
 
+jest.mock('I18n/useIntlAdapter', () => {
+	const { createIntlAdapter } = require('I18n/createIntlAdapter');
+	return {
+		useIntlAdapter: () =>
+			createIntlAdapter(require('../../i18n/messages/en.json')),
+	};
+});
+
 beforeAll(() => {
 	global.ResizeObserver = class ResizeObserver {
 		observe() {}

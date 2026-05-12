@@ -1,9 +1,8 @@
-// @ts-nocheck
 import { useCallback, useEffect } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import styled, { css, type CSSObject } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Text } from '@headout/eevee';
@@ -26,6 +25,7 @@ import {
 	getCollectionCardIdsBySubcategoryId,
 	getSimilarCollectionCards,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchCollectionsByCityCode } from 'Thunks/collectionsList';
 
@@ -36,7 +36,6 @@ import {
 	SORT_TYPE,
 	TOP_ATTRACTIONS_COUNT,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -44,16 +43,21 @@ import TYPE_LABELS from 'Static/typography/labels';
 /* Styled Components */
 export const TopAttractionSectionWrapper = styled.div<{
 	$hasTransparentBackground: boolean;
+	$overrideStyles?: TTopAttractionSectionOverrideStyles;
 	$showRevampedCityPage?: boolean;
+	$isCategoriesPage?: boolean;
 }>`
 	margin-top: 1.5rem;
 	width: 100%;
-	${({ isCategoriesPage }) =>
-		!isCategoriesPage && `background: ${colors.GREY['F8']}`};
+	${({ $isCategoriesPage }) =>
+		!$isCategoriesPage && `background: ${colors.GREY['F8']}`};
 	${({ $hasTransparentBackground }) =>
 		$hasTransparentBackground && 'background: transparent'};
 
 	${({ $showRevampedCityPage }) => $showRevampedCityPage && 'margin-top: 0'};
+	${({ $overrideStyles }) =>
+		$overrideStyles?.topAttractionSectionWrapper &&
+		css($overrideStyles.topAttractionSectionWrapper)};
 
 	.view-all-link-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -61,11 +65,16 @@ export const TopAttractionSectionWrapper = styled.div<{
 	}
 `;
 
-export const FeedSectionHeader = styled.div`
+export const FeedSectionHeader = styled.div<{
+	$overrideStyles?: TTopAttractionSectionOverrideStyles;
+}>`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	padding: 0 1rem 0.75rem 1rem;
+	${({ $overrideStyles }) =>
+		$overrideStyles?.feedSectionHeader &&
+		css($overrideStyles.feedSectionHeader)};
 
 	h2.heading-text {
 		color: ${colors.GREY['44']};
@@ -94,15 +103,26 @@ export const FeedSectionHeader = styled.div`
 `;
 
 export const SectionContainer = styled.div<{
+	$overrideStyles?: TTopAttractionSectionOverrideStyles;
 	$showRevampedCityPage?: boolean;
+	$isCategoriesPage?: boolean;
 }>`
-	${({ isCategoriesPage }) =>
-		!isCategoriesPage && `padding-top: 2rem; padding-bottom: 0.75rem`};
+	${({ $isCategoriesPage }) =>
+		!$isCategoriesPage && `padding-top: 2rem; padding-bottom: 0.75rem`};
 	display: flex;
 	flex-direction: column;
 	${({ $showRevampedCityPage }) =>
 		$showRevampedCityPage && `padding-top: 0.25rem; padding-bottom: 1rem`}
+	${({ $overrideStyles }) =>
+		$overrideStyles?.sectionContainer &&
+		css($overrideStyles.sectionContainer)};
 `;
+
+type TTopAttractionSectionOverrideStyles = {
+	feedSectionHeader?: CSSObject;
+	sectionContainer?: CSSObject;
+	topAttractionSectionWrapper?: CSSObject;
+};
 
 type TopAttractionSectionProps = {
 	cityName?: string;
@@ -117,7 +137,12 @@ type TopAttractionSectionProps = {
 	showRevampedCityPage?: boolean;
 	useSimilarCollections?: boolean;
 	currentCollectionId?: string;
+	showPrice?: boolean;
 	onScrollIntoView?: (ref: any) => void;
+	categoryId?: string;
+	subCategoryId?: string;
+	collectionIds?: string[];
+	overrideStyles?: TTopAttractionSectionOverrideStyles;
 };
 
 const TopAttractionSection = ({
@@ -135,14 +160,17 @@ const TopAttractionSection = ({
 	attractionsCountLimit,
 	showRevampedCityPage = false,
 	useSimilarCollections = false,
+	overrideStyles,
+	showPrice,
 }: TopAttractionSectionProps) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	useEffect(() => {
-		if (!showRevampedCityPage) return;
+		if (!showRevampedCityPage || !cityCode) return;
 		dispatch(
 			fetchCollectionsByCityCode({
-				limit: TOP_ATTRACTIONS_COUNT,
-				offset: CITY_PAGE_APIS_INITIAL_OFFSET,
+				limit: String(TOP_ATTRACTIONS_COUNT),
+				offset: String(CITY_PAGE_APIS_INITIAL_OFFSET),
 				cityCode,
 			}),
 		);
@@ -160,21 +188,21 @@ const TopAttractionSection = ({
 	const getPageHeading = () => {
 		switch (true) {
 			case !cityCode || isGlobalHomePage:
-				return strings.TOP_ATTRACTION.GLOBAL;
+				return intl.t('TOP_ATTRACTION.GLOBAL');
 			case showRevampedCityPage:
-				return strings.CITY_PAGE_TOP_ATTR;
+				return intl.t('CITY_PAGE_TOP_ATTR');
 			case useSimilarCollections:
-				return strings.formatString(
-					strings.TOP_ATTRACTION.SIMILAR_COLLECTION,
-					cityName,
+				return intl.formatMessage(
+					'TOP_ATTRACTION.SIMILAR_COLLECTION',
+					cityName ?? '',
 				);
 			case showCityNameInHeading:
-				return strings.formatString(
-					strings.TOP_ATTRACTION.CITY,
-					cityName,
+				return intl.formatMessage(
+					'TOP_ATTRACTION.CITY',
+					cityName ?? '',
 				);
 			default:
-				return strings.TOP_ATTRACTION.NO_CITY;
+				return intl.t('TOP_ATTRACTION.NO_CITY');
 		}
 	};
 	const pageHeading = getPageHeading();
@@ -191,18 +219,23 @@ const TopAttractionSection = ({
 		<Conditional if={!collectionIds || updatedCollectionIds?.length > 0}>
 			<TopAttractionSectionWrapper
 				id='top-attraction-section-wrapper'
-				isCategoriesPage={isCategoriesPage}
+				$isCategoriesPage={isCategoriesPage}
 				$hasTransparentBackground={
 					hasTransparentBackground || showRevampedCityPage
 				}
+				$overrideStyles={overrideStyles}
 				$showRevampedCityPage={showRevampedCityPage}
 			>
 				<SectionContainer
-					isCategoriesPage={isCategoriesPage}
+					$isCategoriesPage={isCategoriesPage}
+					$overrideStyles={overrideStyles}
 					$showRevampedCityPage={showRevampedCityPage}
 				>
 					<TrackScrollIntoView callback={onScrollIntoView}>
-						<FeedSectionHeader className='core-section-header-container'>
+						<FeedSectionHeader
+							className='core-section-header-container'
+							$overrideStyles={overrideStyles}
+						>
 							<Text as='h2' textStyle={'heading.regular'}>
 								{pageHeading}
 							</Text>
@@ -214,6 +247,7 @@ const TopAttractionSection = ({
 								}
 							>
 								<Link
+									prefetch={false}
 									href={
 										isGlobalHomePage
 											? `${
@@ -233,7 +267,7 @@ const TopAttractionSection = ({
 								>
 									<div className='view-all-link-container'>
 										<LSpan className='view-all-link-text'>
-											{strings.CMN_SEE_ALL}
+											{intl.t('CMN_SEE_ALL')}
 										</LSpan>
 										<ChevronRight />
 									</div>
@@ -256,6 +290,7 @@ const TopAttractionSection = ({
 						parentIdentifier={sectionIdentifier}
 						showNewCollectionCard={showRevampedCityPage}
 						useSimilarCollections={useSimilarCollections}
+						showPrice={showPrice}
 					/>
 				</SectionContainer>
 			</TopAttractionSectionWrapper>
@@ -285,19 +320,22 @@ const mapStateToProps = (state: any, ownProps: TopAttractionSectionProps) => {
 	} else if (personaId) {
 		collectionIds = getCollectionCardIdsByPersonaId(
 			state,
-			cityCode,
+			cityCode ?? '',
 			personaId,
 		);
 	} else if (useSimilarCollections && currentCollectionId) {
-		collectionIds = getSimilarCollectionCards(state, currentCollectionId);
+		collectionIds = getSimilarCollectionCards(
+			state,
+			Number(currentCollectionId),
+		);
 	} else {
 		collectionIds = showRevampedCityPage
 			? getCollectionCardIdsByCityCodeV2(
 					state,
-					cityCode,
+					cityCode ?? '',
 					SORT_TYPE.POPULARITY,
 			  )
-			: getCollectionCardIdsByCityCode(state, cityCode);
+			: getCollectionCardIdsByCityCode(state, cityCode ?? '');
 	}
 
 	return { collectionIds };

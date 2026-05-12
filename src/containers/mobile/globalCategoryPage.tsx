@@ -4,6 +4,14 @@ import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { createGlobalStyle } from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCityByCode,
+	getCurrentCityCode as getZCurrentCityCode,
+	getCurrentCountryCode as getZCurrentCountryCode,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Text } from '@headout/eevee';
@@ -20,7 +28,6 @@ import {
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
-import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
 import LazyComponent from 'Components/common/lazyComponent';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { SpaceBlock } from 'Components/common/spaceBlock';
@@ -45,17 +52,14 @@ import {
 	getBlogsByCategoryId,
 	getBlogsBySubCategoryId,
 	getCategoriesInfoById,
-	getCitiesMap,
-	getCity,
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsBySubcategoryId,
-	getCountryFromCurrentCity,
-	getNearByCityCodes,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
 	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
 import { removePageQuery } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 /* Redux Store / Actions */
 import {
@@ -74,7 +78,6 @@ import {
 	QUERY_PARAM,
 	SORT_FILTER_KEYS,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -130,6 +133,12 @@ const DownloadSection = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: "download-section" */ 'Components/common/downloadAppSection'
+		),
+);
+const HowHOWorksCarouselSlice = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "mobileGlobalCategoryHowHowWorksCarouselSlice" */ 'Components/common/howHOWorksCarouselSlice'
 		),
 );
 const SubCategoryCarousel = dynamic(
@@ -317,9 +326,11 @@ const GlobalCategoryPageElements = ({
 	collectionIds,
 	blogPosts,
 	nearByCityCodes,
-	citiesMap,
+	messages,
 	...props
 }: TGlobalCategoryPageProps) => {
+	const intl = useIntlAdapter();
+	const cities = (props as any).cities ?? {};
 	const productCardGridRef = useRef(null);
 
 	const [isCategoryModalOpen, toggleCategoriesModal] = useState(
@@ -329,15 +340,26 @@ const GlobalCategoryPageElements = ({
 		props.pageSortingParams,
 	);
 	const isBot = useSelector(state => isBotFromStateUtils(state));
-	const country = useSelector(state => getCountryFromCurrentCity(state));
-	const { code: countryCode } = country || {};
+	const countryCode = useZStore(getZCurrentCountryCode);
 
 	useEffect(() => {
 		sendPageViewEvent();
 	}, []);
 
+	useEffect(() => {
+		setPageSortingParams(props.pageSortingParams);
+	}, [props.pageSortingParams]);
+
 	// Ensure initial fetch occurs for the exact pageSortingParams key if data is missing
 	const hasTriggeredInitialFetchRef = useRef(false);
+
+	// Client navigations between global category/subcategory URLs reuse this component;
+	// without resetting, the guard stays true and the next page never dispatches fetch,
+	// leaving `isLoading` stuck for the new `productListInfo` key.
+	useEffect(() => {
+		hasTriggeredInitialFetchRef.current = false;
+	}, [categoryId, subCategoryId, props.pageSortingParams]);
+
 	useEffect(() => {
 		if (hasTriggeredInitialFetchRef.current) return;
 		// cityCode is derived below; compute locally for this effect
@@ -346,24 +368,27 @@ const GlobalCategoryPageElements = ({
 			const { cityCode: currentCityCode } = city as any;
 			effectiveCityCode = currentCityCode;
 		}
+		// Use props (SSR / client navigation) so we do not read Redux with a stale
+		// query string that still embeds the previous subCategoryId.
+		const sortKeyForFetch = props.pageSortingParams;
 		const { productIds: initialIds, isLoading: initialLoading } =
 			getProductListCatSubcatId(
 				productListInfo,
-				pageSortingParams,
+				sortKeyForFetch,
 				subCategoryId,
 				categoryId,
 			);
 		if (initialLoading && initialIds.length === 0) {
 			onFetchProductList({
 				cityCode: effectiveCityCode,
-				queryParams: pageSortingParams,
+				queryParams: sortKeyForFetch,
 				nextPageUrl: null,
 			});
 			hasTriggeredInitialFetchRef.current = true;
 		}
 	}, [
 		city,
-		pageSortingParams,
+		props.pageSortingParams,
 		productListInfo,
 		subCategoryId,
 		categoryId,
@@ -419,6 +444,8 @@ const GlobalCategoryPageElements = ({
 		heading,
 		name: nameFromEntityInfo,
 	} = entityDetails;
+	const entityNameForBreadcrumb =
+		name ?? nameFromEntityInfo ?? intl.t('CATEGORY_PAGE.ALL_CATEGORIES');
 
 	let categoryUrlSlugs;
 	let categoryDisplayName, categoryHeading;
@@ -491,6 +518,7 @@ const GlobalCategoryPageElements = ({
 	const { linkTexts, linkUrls } = getBreadCrumbsForFilterViewPage({
 		pageType,
 		lang,
+		intl,
 		cityDisplayName,
 		cityUrlSlugs,
 		categoryId,
@@ -498,7 +526,7 @@ const GlobalCategoryPageElements = ({
 		categoryUrlSlugs,
 		categoryDisplayName,
 		cityCode,
-		name: name || nameFromEntityInfo,
+		name: entityNameForBreadcrumb,
 	});
 	const categoryPageWrapperClass = classNames({
 		'tourlist-wrapper': true,
@@ -553,8 +581,8 @@ const GlobalCategoryPageElements = ({
 					<Text as='h2' className={categoryTitleStyles}>
 						{heading
 							? heading
-							: strings.formatString(
-									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+							: intl.formatMessage(
+									'CTP_CFP_TOP_EXP_IN_CITY.title',
 									cityDisplayName ?? '',
 							  )}
 					</Text>
@@ -567,6 +595,7 @@ const GlobalCategoryPageElements = ({
 					<SubCategoryCarousel
 						lang={lang}
 						cityCode={cityCode}
+						messages={messages}
 						selectedCategoryId={Number(categoryId)}
 						subCategoryCarousel
 						isSubCategoryPage={isSubCategoryPage}
@@ -579,7 +608,7 @@ const GlobalCategoryPageElements = ({
 				<Conditional if={shouldShowCollections}>
 					<TopAttractionsWrapper>
 						<Text as='h2' className={topAttractionTitle}>
-							{strings.POPULAR_THINGS_TO_DO}
+							{intl.t('POPULAR_THINGS_TO_DO')}
 						</Text>
 						<TopAttractionCarousel
 							lang={lang}
@@ -596,11 +625,11 @@ const GlobalCategoryPageElements = ({
 				>
 					<Text as='h2' className={topExpClass}>
 						{cityDisplayName
-							? strings.formatString(
-									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+							? intl.formatMessage(
+									'CTP_CFP_TOP_EXP_IN_CITY.title',
 									cityDisplayName,
 							  )
-							: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+							: intl.t('COLLECTIONS_PAGE.TOP_EXPERIENCES')}
 					</Text>
 				</Conditional>
 				<ProductListSortAndCount
@@ -621,7 +650,7 @@ const GlobalCategoryPageElements = ({
 						<ProductsNotFoundContainer>
 							<NotfoundSvg />
 							<LP className={'no-results-text'}>
-								{strings.CATEGORY_PAGE.NO_RESULTS_FOUND}
+								{intl.t('CATEGORY_PAGE.NO_RESULTS_FOUND')}
 							</LP>
 						</ProductsNotFoundContainer>
 					) : (
@@ -644,7 +673,9 @@ const GlobalCategoryPageElements = ({
 								isFilterPage
 								eagerLoadFirstImage
 								productIdentifier={createSanitisedIdentifer(
-									`${strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}-${entityDetails.id}`,
+									`${intl.t(
+										'COLLECTIONS_PAGE.TOP_EXPERIENCES',
+									)}-${entityDetails.id}`,
 								)}
 								cardsToLoad={PRODUCT_LIST_LIMIT}
 							/>
@@ -663,11 +694,11 @@ const GlobalCategoryPageElements = ({
 					<HeadingSection>
 						<Text as='h2' className={'name'}>
 							{cityCode && cityCode !== GLOBAL_CITY_CODE
-								? strings.formatString(
-										strings.CATEGORY_PAGE.CATEGORIES_CITY,
+								? intl.formatMessage(
+										'CATEGORY_PAGE.CATEGORIES_CITY',
 										cityDisplayName,
 								  )
-								: strings.CATEGORY_PAGE.CATEGORIES_GLOBAL}
+								: intl.t('CATEGORY_PAGE.CATEGORIES_GLOBAL')}
 						</Text>
 
 						<Box className={categoryModalCloseIconStyles}>
@@ -706,12 +737,12 @@ const GlobalCategoryPageElements = ({
 					<LazyComponent>
 						<FeedSectionContainer>
 							<FeedSectionHeader>
-								{strings.NEARBY_CITIES_TO_EXPLORE}
+								{intl.t('NEARBY_CITIES_TO_EXPLORE')}
 							</FeedSectionHeader>
 							<HorizontalCityCardList
 								paramLang={lang}
 								cityCodes={nearByCityCodes}
-								citiesMap={citiesMap}
+								citiesMap={cities}
 								isNearbyCities
 								showViewAll
 								showChevron
@@ -742,12 +773,24 @@ const GlobalCategoryPageElements = ({
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { location, cityCode, query, categoryId, subCategoryId, pageType } =
-		ownProps;
-	const { offset, limit, lang } = query;
+	const {
+		location,
+		cityCode,
+		query,
+		categoryId,
+		subCategoryId,
+		pageType,
+		lang: pageLang,
+	} = ownProps;
+	// Prefer locale from page props (SSR / client navigation JSON). `query.lang`
+	// is often missing on the client for dynamic `[lang]` routes, which would
+	// otherwise clear `lang` and make link slugs fall back to English.
+	const { offset, limit, lang: queryLang } = query;
+	const lang = pageLang ?? queryLang;
+	const zState = ownProps?.zState ?? {};
 	const city =
 		cityCode && cityCode !== GLOBAL_CITY_CODE
-			? getCity(state, cityCode)
+			? getCityByCode(zState, cityCode)
 			: null;
 	const productListInfo = getProductListByCityCode(state, cityCode);
 	let entityDetails, collectionIds, blogPosts;
@@ -779,7 +822,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 			break;
 		default:
 			entityDetails = {
-				displayName: strings.CATEGORY_PAGE.ALL_CATEGORIES,
+				displayName: null,
 			};
 			blogPosts = [];
 			break;
@@ -788,14 +831,17 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		getCategoriesAndSubCategoriesInfo(state, {
 			cityCode,
 			lang,
+			messages: ownProps.messages,
 		});
 	const categoriesAndSubCategoriesInfoWorldWide =
-		getCategoriesAndSubCategoriesInfo(state, { lang });
+		getCategoriesAndSubCategoriesInfo(state, {
+			lang,
+			messages: ownProps.messages,
+		});
 	const categoryDetails = categoryId
 		? getCategoriesInfoById(state, categoryId, cityCode)
 		: null;
-	const citiesMap = getCitiesMap(state);
-	const nearByCityCodes = getNearByCityCodes(state);
+	const nearByCityCodes = zState.nearByCities?.[cityCode] ?? [];
 
 	return {
 		cityCode,
@@ -813,7 +859,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		categoryDetails,
 		collectionIds,
 		blogPosts,
-		citiesMap,
+		cities: getZCitiesMap(zState),
 		nearByCityCodes,
 	};
 };
@@ -853,8 +899,15 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 
 const connectGlobalCategoryPage = connect(mapStateToProps, mapDispatchToProps);
 
-const GlobalCategoryPage = connectGlobalCategoryPage(
-	withCookies(GlobalCategoryPageElements),
+const GlobalCategoryPageWithZStore = withZustandStore(
+	connectGlobalCategoryPage(withCookies(GlobalCategoryPageElements)),
+	{
+		selector: state => ({
+			cities: getZCitiesMap(state),
+			nearByCities: state.nearByCities,
+			currentCityCode: getZCurrentCityCode(state),
+		}),
+	},
 );
 
-export default GlobalCategoryPage;
+export default GlobalCategoryPageWithZStore;

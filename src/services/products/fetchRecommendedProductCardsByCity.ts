@@ -26,9 +26,7 @@ export const fetchRecommendedProductCardsByCity = async ({
 	sortType = SORT_MODE_KEY.RECOMMENDED,
 	mediaResourceType,
 }: TParams) => {
-	const urlBase = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v6/tour-groups/list-by/city/${cityCode}/`;
+	const urlBase = `${getApiCDNBaseUrlV2()}/api/v6/tour-groups/list-by/city/${cityCode}/`;
 
 	const url = `${addQueryParamsToUrl(urlBase, {
 		language: lang,

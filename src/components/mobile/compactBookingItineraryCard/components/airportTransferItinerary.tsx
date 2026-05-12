@@ -26,6 +26,7 @@ import {
 	getDateDayAndMonth,
 	localDateTimetoJSDate,
 } from 'Utils/dateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
@@ -90,6 +91,7 @@ export const AirportTransferItinerary = ({
 }: {
 	viewOnSwipesheet?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const airportTransferState = useSelector<
 		RootStateOrAny,
 		TAirportTransfersSearchFormState
@@ -106,6 +108,7 @@ export const AirportTransferItinerary = ({
 	} = airportTransferState;
 
 	const { from, to, paxSelectionText } = formatData({
+		intl,
 		date: pickupDate,
 		time: pickupTime,
 		airportData,

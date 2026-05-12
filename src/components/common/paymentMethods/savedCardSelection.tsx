@@ -15,9 +15,9 @@ import type { TCvvInputParams } from 'Components/mobile/paymentMethods/multiPaym
 import { getBrandIcon } from 'Utils/cardUtils';
 import { formatExpiryDate } from 'Utils/dateUtils';
 import { getUser } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { PAYMENT_METHOD } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { useIsSaveCardEnabled } from '../paymentFields/saveCardCheckbox/hook/useIsSaveCardSupported';
 
@@ -302,11 +302,13 @@ export const CardDetails = ({
 	area = 'checkout',
 	isBNPLSavedCard = false,
 }: CardDetailsProps) => {
+	const intl = useIntlAdapter();
 	const title = isBNPLSavedCard
 		? `XXXX XXXX XXXX ${lastFourDigits}`
 		: displayName;
 	const content = isBNPLSavedCard
-		? strings.PAY_NOW.EXPIRES_ON + formatExpiryDate(expiryMonth, expiryYear)
+		? intl.t('PAY_NOW.EXPIRES_ON') +
+		  formatExpiryDate(expiryMonth, expiryYear)
 		: `XX ${lastFourDigits} • ${formatExpiryDate(expiryMonth, expiryYear)}`;
 	return (
 		<div

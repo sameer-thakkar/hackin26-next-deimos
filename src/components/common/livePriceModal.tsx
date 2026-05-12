@@ -47,6 +47,7 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { getAllPaxTypes } from 'Reducers/paxStore';
 
@@ -56,9 +57,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
-import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -200,6 +199,7 @@ const LivePriceModal = ({
 	isDesktop?: boolean;
 	isPaymentRetryPage?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const {
 		booking,
 		priceProfile,
@@ -288,8 +288,8 @@ const LivePriceModal = ({
 	const pricePayable = getPricePayable(breakup);
 	const priceDelta = getPriceDelta(breakup);
 	const discountLabel = isNonHeadoutWhitelabel({ host })
-		? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
-		: strings.CMN_HEADOUT_DISCOUNT;
+		? intl.t('CP_BREAKUP_SECTION_TYPES.DISCOUNT')
+		: intl.t('CMN_HEADOUT_DISCOUNT');
 	const formatPrice = (price: number) => formatPriceUtil(price, currency);
 	const hasFeeDiscountSection =
 		inventoryDiscount > 0 || walletCreditsUsed > 0 || breakup?.usingCoupon;
@@ -305,7 +305,7 @@ const LivePriceModal = ({
 		onClose({ noTrack: true });
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE.POPUP_CTA_CLICKED,
-			[ANALYTICS_PROPERTIES.LABEL]: EN.CONTINUE,
+			[ANALYTICS_PROPERTIES.LABEL]: intl.t('CONTINUE'),
 			'Current Price': pricePayable + priceDelta,
 			'New Price': pricePayable,
 			'Price Delta': priceDelta,
@@ -316,7 +316,7 @@ const LivePriceModal = ({
 		onClose({ noTrack: true });
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE.POPUP_CTA_CLICKED,
-			[ANALYTICS_PROPERTIES.LABEL]: EN.PICK_ANOTHER_DATE,
+			[ANALYTICS_PROPERTIES.LABEL]: intl.t('PICK_ANOTHER_DATE'),
 			'Current Price': pricePayable + priceDelta,
 			'New Price': pricePayable,
 			'Price Delta': priceDelta,
@@ -337,22 +337,21 @@ const LivePriceModal = ({
 						<HeadingContainer>
 							<h2>
 								{hasPriceIncreased
-									? strings.LIVE_PRICE.PRICE_INCREASE.TITLE
-									: strings.formatString(
-											strings.LIVE_PRICE.PRICE_DECREASE
-												.TITLE,
+									? intl.t('LIVE_PRICE.PRICE_INCREASE.TITLE')
+									: intl.formatMessage(
+											'LIVE_PRICE.PRICE_DECREASE.TITLE',
 											formatPrice(Math.abs(priceDelta)),
 									  )}
 							</h2>
 							<div>
 								{hasPriceIncreased
-									? strings.formatString(
-											strings.LIVE_PRICE.PRICE_INCREASE
-												.SUB_TEXT,
+									? intl.formatMessage(
+											'LIVE_PRICE.PRICE_INCREASE.SUB_TEXT',
 											formatPrice(Math.abs(priceDelta)),
 									  )
-									: strings.LIVE_PRICE.PRICE_DECREASE
-											.SUB_TEXT}
+									: intl.t(
+											'LIVE_PRICE.PRICE_DECREASE.SUB_TEXT',
+									  )}
 							</div>
 						</HeadingContainer>
 					</IconHeadingWrapper>
@@ -415,14 +414,14 @@ const LivePriceModal = ({
 
 						<Conditional if={walletCreditsUsed > 0}>
 							<BreakupItem $isDiscount>
-								<Label>{strings.DISCOUNT.CREDITS}</Label>
+								<Label>{intl.t('DISCOUNT.CREDITS')}</Label>
 								<Label>-{formatPrice(walletCreditsUsed)}</Label>
 							</BreakupItem>
 						</Conditional>
 
 						<Conditional if={breakup?.usingCoupon}>
 							<BreakupItem $isDiscount>
-								<Label>{strings.DISCOUNT.PROMO}</Label>
+								<Label>{intl.t('DISCOUNT.PROMO')}</Label>
 								<Label>-{formatPrice(promoCodeDiscount)}</Label>
 							</BreakupItem>
 						</Conditional>
@@ -430,13 +429,13 @@ const LivePriceModal = ({
 						<Line />
 
 						<BreakupItem $emphasize>
-							<Label>{strings.CP_TOTAL_PAYABLE}</Label>
+							<Label>{intl.t('CP_TOTAL_PAYABLE')}</Label>
 							<Label>{formatPrice(pricePayable)}</Label>
 						</BreakupItem>
 					</BreakupWrapper>
 				</LivePriceModalWrapper>
 				<CTAWrapper>
-					<Button onClick={onContinue}>{strings.CONTINUE}</Button>
+					<Button onClick={onContinue}>{intl.t('CONTINUE')}</Button>
 					<Conditional if={hasPriceIncreased}>
 						<SecondaryButton onClick={onPickAnotherDate}>
 							<LinkWrapper
@@ -446,7 +445,7 @@ const LivePriceModal = ({
 								prefetch
 								className='block'
 							>
-								{strings.PICK_ANOTHER_DATE}
+								{intl.t('PICK_ANOTHER_DATE')}
 							</LinkWrapper>
 						</SecondaryButton>
 					</Conditional>

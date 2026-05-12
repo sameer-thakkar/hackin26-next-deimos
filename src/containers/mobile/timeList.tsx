@@ -22,6 +22,7 @@ import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setBookingSlot, setBookingTime } from 'Actions/booking';
 
@@ -30,7 +31,6 @@ import {
 	BOOKING_STAGES,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const PAGINATE_TIME_SLOTS_LIMIT = 6;
 
@@ -93,6 +93,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	paginateTimeSlots = false,
 	trackTimeChangeFunc,
 }) => {
+	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 	const containerRef = useRef<HTMLDivElement | null>(null);
@@ -259,6 +260,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 				getTimeSlots(),
 				pricing,
 				isSeatmapFlow,
+				intl,
 			);
 			const tourFlowType = isMultiVariant
 				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
@@ -343,7 +345,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 
 		const timeSlotHTML = displayedTimeSlots.map((slot: any, index: any) => {
 			const { startTime: slotTimeKey } = slot;
-			const { endTime, duration } = getSchedule(tour, slot);
+			const { endTime, duration } = getSchedule(tour, slot, intl);
 			const isActive = slotTimeKey === selectedTime;
 			const priceTag = getPriceTag(slot, currency);
 			const inventoryType = getInventoryType(tour);
@@ -351,6 +353,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 				slotTimeKey,
 				endTime,
 				inventoryType,
+				intl,
 			);
 
 			return (
@@ -402,7 +405,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 						variant='tertiary'
 						btnType='black'
 						width='100%'
-						primaryText={strings.MWEB_CHECKOUT_PAGE.VIEW_MORE}
+						primaryText={intl.t('MWEB_CHECKOUT_PAGE.VIEW_MORE')}
 						onClick={() => setShowMoreTimeSlotsClicked(true)}
 					/>
 				</>

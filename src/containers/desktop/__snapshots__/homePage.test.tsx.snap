@@ -334,7 +334,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   color: #222222;
 }
 
-.c42 {
+.c40 {
   width: calc(100% + 1.5rem);
   height: 100%;
   overflow: visible;
@@ -344,16 +344,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   transform: translateX(-0.75rem);
 }
 
-.c54 {
+.c52 {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
 
-.c54 .category-tabs-container {
+.c52 .category-tabs-container {
   position: relative;
 }
 
-.c54 .category-tabs-container-horizontal-line::after {
+.c52 .category-tabs-container-horizontal-line::after {
   content: '';
   height: 0.0938rem;
   width: 100%;
@@ -364,11 +364,11 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   z-index: 0;
 }
 
-.c54 .themeTabScroller {
+.c52 .themeTabScroller {
   width: 100%;
 }
 
-.c54 .themeTabScroller::after {
+.c52 .themeTabScroller::after {
   content: '';
   height: 0.0625rem;
   width: 100%;
@@ -378,38 +378,38 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background-color: #e2e2e2;
 }
 
-.c54 .arrow-button-list {
+.c52 .arrow-button-list {
   width: 100%;
   -webkit-transform: none;
   -ms-transform: none;
   transform: none;
 }
 
-.c54 .prev-button-wrapper {
+.c52 .prev-button-wrapper {
   left: 0;
 }
 
-.c54 .prev-button-wrapper::before {
+.c52 .prev-button-wrapper::before {
   left: 0;
   background: linear-gradient( 90deg, white 25%, rgba(255,255,255,0) 100% );
 }
 
-.c54 .next-button-wrapper {
+.c52 .next-button-wrapper {
   right: 0;
 }
 
-.c54 .next-button-wrapper::before {
+.c52 .next-button-wrapper::before {
   right: 0;
   background: linear-gradient( 270deg, white 25%, rgba(255,255,255,0) 100% );
 }
 
-.c54 .prev-button-wrapper,
-.c54 .next-button-wrapper {
+.c52 .prev-button-wrapper,
+.c52 .next-button-wrapper {
   top: 0.875rem !important;
 }
 
-.c54 .prev-button-wrapper::before,
-.c54 .next-button-wrapper::before {
+.c52 .prev-button-wrapper::before,
+.c52 .next-button-wrapper::before {
   position: absolute;
   bottom: 0;
   height: 2rem;
@@ -417,6 +417,20 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   content: '';
   z-index: 0;
   pointer-events: none;
+}
+
+.c57 {
+  margin-top: 1.5rem;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 1rem 1.5rem;
+  -webkit-align-items: flex-start;
+  -webkit-box-align: flex-start;
+  -ms-flex-align: flex-start;
+  align-items: flex-start;
+  justify-items: flex-start;
+  grid-auto-flow: row;
 }
 
 .c59 {
@@ -431,21 +445,69 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   align-items: flex-start;
   justify-items: flex-start;
   grid-auto-flow: row;
+  display: none;
 }
 
-.c61 {
-  margin-top: 1.5rem;
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 1rem 1.5rem;
-  -webkit-align-items: flex-start;
-  -webkit-box-align: flex-start;
-  -ms-flex-align: flex-start;
-  align-items: flex-start;
-  justify-items: flex-start;
-  grid-auto-flow: row;
-  display: none;
+.c53 {
+  z-index: 1;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-transition: all 0.7s ease;
+  transition: all 0.7s ease;
+  position: relative;
+  padding-right: 1.75rem;
+  border: none;
+  background: transparent;
+  min-height: 2.0938rem;
+}
+
+.c53:focus-visible {
+  outline: 0.125rem solid #8000ff !important;
+  outline-offset: -0.125rem;
+  border-radius: 0.25rem;
+  box-shadow: none;
+}
+
+.c53:focus {
+  outline: none;
+}
+
+.c53 .categoryText {
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  font-style: normal;
+  font-feature-settings: 'SS04' 1;
+  line-height: 20px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+  color: #8000ff;
+  margin: 2px;
 }
 
 .c55 {
@@ -506,132 +568,70 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   width: -webkit-max-content;
   width: -moz-max-content;
   width: max-content;
-  color: #8000ff;
-  margin: 2px;
-}
-
-.c57 {
-  z-index: 1;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-flex-direction: row;
-  -ms-flex-direction: row;
-  flex-direction: row;
-  -webkit-flex-wrap: nowrap;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  -webkit-align-items: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -webkit-justify-content: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  cursor: pointer;
-  -webkit-transition: all 0.7s ease;
-  transition: all 0.7s ease;
-  position: relative;
-  padding-right: 1.75rem;
-  border: none;
-  background: transparent;
-  min-height: 2.0938rem;
-}
-
-.c57:focus-visible {
-  outline: 0.125rem solid #8000ff !important;
-  outline-offset: -0.125rem;
-  border-radius: 0.25rem;
-  box-shadow: none;
-}
-
-.c57:focus {
-  outline: none;
-}
-
-.c57 .categoryText {
-  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 15px;
-  font-weight: 300;
-  font-style: normal;
-  font-feature-settings: 'SS04' 1;
-  line-height: 20px;
-  -webkit-letter-spacing: 0px;
-  -moz-letter-spacing: 0px;
-  -ms-letter-spacing: 0px;
-  letter-spacing: 0px;
-  -webkit-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  width: -webkit-max-content;
-  width: -moz-max-content;
-  width: max-content;
-  margin: 2px;
-}
-
-.c58 {
-  z-index: 1;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-flex-direction: row;
-  -ms-flex-direction: row;
-  flex-direction: row;
-  -webkit-flex-wrap: nowrap;
-  -ms-flex-wrap: nowrap;
-  flex-wrap: nowrap;
-  -webkit-align-items: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  -webkit-box-pack: center;
-  -webkit-justify-content: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  cursor: pointer;
-  -webkit-transition: all 0.7s ease;
-  transition: all 0.7s ease;
-  position: relative;
-  border: none;
-  background: transparent;
-  min-height: 2.0938rem;
-}
-
-.c58:focus-visible {
-  outline: 0.125rem solid #8000ff !important;
-  outline-offset: -0.125rem;
-  border-radius: 0.25rem;
-  box-shadow: none;
-}
-
-.c58:focus {
-  outline: none;
-}
-
-.c58 .categoryText {
-  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 15px;
-  font-weight: 300;
-  font-style: normal;
-  font-feature-settings: 'SS04' 1;
-  line-height: 20px;
-  -webkit-letter-spacing: 0px;
-  -moz-letter-spacing: 0px;
-  -ms-letter-spacing: 0px;
-  letter-spacing: 0px;
-  -webkit-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  width: -webkit-max-content;
-  width: -moz-max-content;
-  width: max-content;
   margin: 2px;
 }
 
 .c56 {
+  z-index: 1;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-transition: all 0.7s ease;
+  transition: all 0.7s ease;
+  position: relative;
+  border: none;
+  background: transparent;
+  min-height: 2.0938rem;
+}
+
+.c56:focus-visible {
+  outline: 0.125rem solid #8000ff !important;
+  outline-offset: -0.125rem;
+  border-radius: 0.25rem;
+  box-shadow: none;
+}
+
+.c56:focus {
+  outline: none;
+}
+
+.c56 .categoryText {
+  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  font-style: normal;
+  font-feature-settings: 'SS04' 1;
+  line-height: 20px;
+  -webkit-letter-spacing: 0px;
+  -moz-letter-spacing: 0px;
+  -ms-letter-spacing: 0px;
+  letter-spacing: 0px;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+  margin: 2px;
+}
+
+.c54 {
   position: absolute;
   width: 100%;
   height: 0.0938rem;
@@ -640,7 +640,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   z-index: 1;
 }
 
-.c60:hover .subCategoryIcon > img {
+.c58:hover .subCategoryIcon > img {
   -webkit-filter: invert(21%) sepia() saturate(10000%) hue-rotate(275deg) brightness(86%) contrast(100%) !important;
   filter: invert(21%) sepia() saturate(10000%) hue-rotate(275deg) brightness(86%) contrast(100%) !important;
 }
@@ -730,7 +730,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   object-fit: cover;
 }
 
-.c45 {
+.c43 {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -741,18 +741,18 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   top: 0;
 }
 
-.c45.collection-card {
+.c43.collection-card {
   font-size: 0.625rem;
   line-height: 0.625rem;
 }
 
-.c45:hover {
+.c43:hover {
   top: -0.1875rem;
   -webkit-transition: top 0.2s ease-in-out 0s;
   transition: top 0.2s ease-in-out 0s;
 }
 
-.c46 {
+.c44 {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -762,25 +762,25 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   flex-direction: column;
 }
 
-.c47 {
+.c45 {
   width: 11.25rem;
   height: 15rem;
   border-radius: 8px;
 }
 
-.c47 img {
+.c45 img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   border-radius: 8px;
 }
 
-.c48 {
+.c46 {
   margin-top: 0.5rem;
   width: 11.25rem;
 }
 
-.c48 .collection-name {
+.c46 .collection-name {
   color: #444;
   font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 17px;
@@ -799,11 +799,11 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   line-height: 22px;
 }
 
-.c49 {
+.c47 {
   margin-top: 0.25rem;
 }
 
-.c49 .collection-price {
+.c47 .collection-price {
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 14px;
@@ -817,12 +817,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   letter-spacing: 0px;
 }
 
-.c43 {
+.c41 {
   width: 100%;
   background: #f8f8f8;
 }
 
-.c43 .view-all-link-text {
+.c41 .view-all-link-text {
   color: #444;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 14px;
@@ -836,7 +836,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   letter-spacing: 0.2px;
 }
 
-.c44 {
+.c42 {
   max-width: 75rem;
   min-width: 62.5rem;
   margin: 0 auto;
@@ -860,30 +860,6 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-}
-
-.c41.city-country-name {
-  color: #666666;
-  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 14px;
-  font-weight: 300;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 16px;
-  -webkit-letter-spacing: 0px;
-  -moz-letter-spacing: 0px;
-  -ms-letter-spacing: 0px;
-  letter-spacing: 0px;
-}
-
-.c40 {
-  cursor: pointer;
-}
-
-.c40.city-card-wrapper {
-  width: 11.25rem;
-  min-height: 16.25rem;
-  margin: 0.625rem 1.5rem 1.5rem 0;
 }
 
 .c39 .arrow-button-wrapper {
@@ -1131,6 +1107,18 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   background: linear-gradient(0deg,rgba(0,0,0,0.2),rgba(0,0,0,0.2));
 }
 
+.c9 {
+  height: 4rem;
+}
+
+.c48 {
+  height: 5rem;
+}
+
+.c60 {
+  height: 6rem;
+}
+
 .c21 {
   width: calc(100% + 1.5rem);
   -webkit-transform: translateX(-0.75rem);
@@ -1139,18 +1127,6 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   height: 100%;
   overflow: visible;
   margin-top: 1.25rem;
-}
-
-.c9 {
-  height: 4rem;
-}
-
-.c50 {
-  height: 5rem;
-}
-
-.c62 {
-  height: 6rem;
 }
 
 .c3 {
@@ -1239,35 +1215,35 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   outline: none;
 }
 
-.c53 {
+.c51 {
   height: 2.4rem;
 }
 
-.c51 {
+.c49 {
   width: 100%;
   margin: 4.5rem auto 0 auto;
 }
 
-.c51 .partner-image-container {
+.c49 .partner-image-container {
   width: 10.5rem;
   height: 6.25rem;
   margin-right: 2rem;
 }
 
-.c51 .partner-image-container img {
+.c49 .partner-image-container img {
   width: 80%;
   margin: auto;
 }
 
-.c51 .partner-image-container:first-child {
+.c49 .partner-image-container:first-child {
   margin-left: 0;
 }
 
-.c51 .partner-image-container:focus {
+.c49 .partner-image-container:focus {
   outline: none;
 }
 
-.c52 {
+.c50 {
   max-width: 75rem;
   margin: 0 auto 2rem;
 }
@@ -1317,14 +1293,24 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c54 .category-tabs-container-horizontal-line::after {
+  .c52 .category-tabs-container-horizontal-line::after {
     height: 0.0625rem;
   }
 }
 
 @media (max-width:768px) {
-  .c54 {
+  .c52 {
     margin-top: 1.5rem;
+  }
+}
+
+@media (max-width:768px) {
+  .c57 {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 0 1rem;
+    grid-template-columns: repeat(2,1fr);
+    gap: 0.6rem 1.25rem;
   }
 }
 
@@ -1339,19 +1325,29 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c61 {
-    margin-top: 1rem;
-    width: 100%;
-    padding: 0 1rem;
-    grid-template-columns: repeat(2,1fr);
-    gap: 0.6rem 1.25rem;
+  .c53 {
+    padding: 0 0.875rem;
+    padding-left: 0;
+    border-bottom: 0.0625rem solid #e2e2e2;
+  }
+
+  .c53 .categoryText {
+    font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    font-style: normal;
+    font-feature-settings: normal;
+    line-height: 16px;
+    -webkit-letter-spacing: 0px;
+    -moz-letter-spacing: 0px;
+    -ms-letter-spacing: 0px;
+    letter-spacing: 0px;
   }
 }
 
 @media (max-width:768px) {
   .c55 {
     padding: 0 0.875rem;
-    padding-left: 0;
     border-bottom: 0.0625rem solid #e2e2e2;
   }
 
@@ -1370,34 +1366,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c57 {
-    padding: 0 0.875rem;
-    border-bottom: 0.0625rem solid #e2e2e2;
-  }
-
-  .c57 .categoryText {
-    font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size: 14px;
-    font-weight: 300;
-    font-style: normal;
-    font-feature-settings: normal;
-    line-height: 16px;
-    -webkit-letter-spacing: 0px;
-    -moz-letter-spacing: 0px;
-    -ms-letter-spacing: 0px;
-    letter-spacing: 0px;
-  }
-}
-
-@media (max-width:768px) {
-  .c58 {
+  .c56 {
     padding: 0 0.875rem;
     padding-right: 0;
     margin-right: 1.5rem;
     border-bottom: 0.0625rem solid #e2e2e2;
   }
 
-  .c58 .categoryText {
+  .c56 .categoryText {
     font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size: 14px;
     font-weight: 300;
@@ -1412,7 +1388,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c56 {
+  .c54 {
     height: 0.0625rem;
     bottom: -0.0625rem;
   }
@@ -1535,16 +1511,16 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c51 {
+  .c49 {
     min-width: auto;
     margin: 3rem 0 0;
   }
 
-  .c51 .core-section-header-container {
+  .c49 .core-section-header-container {
     padding: 0 1rem 0 1rem;
   }
 
-  .c51 .partner-image-container {
+  .c49 .partner-image-container {
     -webkit-flex-shrink: 0;
     -ms-flex-negative: 0;
     flex-shrink: 0;
@@ -1695,7 +1671,6 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
           >
             <source
               data-src="https://cdn-imgix.headout.com/media/videos/42bc24e61f0e32e3fbbefb0cbedbc961-Global%20Banner%20Video%20Desktop%20Version.mp4"
-              src="https://cdn-imgix.headout.com/media/videos/42bc24e61f0e32e3fbbefb0cbedbc961-Global%20Banner%20Video%20Desktop%20Version.mp4"
               type="video/mp4"
             />
           </video>
@@ -5283,1646 +5258,8 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
       </div>
       <div
-        class="c39 w_[76.5rem] ml_[-0.75rem] horizontal-scroll-wrapper cities-list-v2-scroll-wrapper"
-      >
-        <div
-          class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
-          style="--blurWidth: 0;"
-        >
-          <div
-            aria-keyshortcuts="ArrowLeft, ArrowRight"
-            aria-label="Explore world's top destinations carousel. Use left and right arrow keys to navigate through destinations."
-            aria-roledescription="carousel"
-            class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory"
-            data-swiper-slides-wrapper="true"
-            id=":r11:"
-            role="region"
-            style="width: calc(100% + 0rem); transform: translateX(-0rem);"
-            tabindex="0"
-          >
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="0"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/ee075882083344be170ed38c8c76b4a1-new-york-city-01.jpeg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in New York"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-new-york"
-                      >
-                        Things to do in New York
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          United States
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="1"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/216f669b473d05d53f723407d894d886-london-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in London"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-london"
-                      >
-                        Things to do in London
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          United Kingdom
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="2"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/7ceacca12e93245d25c59e5743b6c5d9-dubai-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Dubai"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-dubai"
-                      >
-                        Things to do in Dubai
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          United Arab Emirates
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="3"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/ab5da216cafc19ededc74c982286819d-rome-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Rome"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-rome"
-                      >
-                        Things to do in Rome
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Italy
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="4"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/f7b072bc94b9463b8569722257845789-Paris-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Paris"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-paris"
-                      >
-                        Things to do in Paris
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          France
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="5"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/4e36c59eb78d7e6a11486bc94c5fea17-singapore-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Singapore"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-singapore"
-                      >
-                        Things to do in Singapore
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Singapore
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="6"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/db554dd0adf4544af1d08e5577142e14-barcelona-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Barcelona"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-barcelona"
-                      >
-                        Things to do in Barcelona
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Spain
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="7"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/5bbc5245324d4160d7ab5b05888224ef-orlando.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Orlando"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-orlando"
-                      >
-                        Things to do in Orlando
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          United States
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="8"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/1076a4b0895cbc04f6a6821fe868f732-amsterdam-city-01.jpeg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Amsterdam"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-amsterdam"
-                      >
-                        Things to do in Amsterdam
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Netherlands
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="9"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/92205407fb893517d219364d7886c196-florence-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Florence"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-florence"
-                      >
-                        Things to do in Florence
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Italy
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="10"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/f359eff1cb4d49d718f930f2e11d39cf-lisbon-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Lisbon"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-lisbon"
-                      >
-                        Things to do in Lisbon
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Portugal
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="11"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/b30b2af9a9788892a6b20b570464dbec-bangkok-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Bangkok"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-bangkok"
-                      >
-                        Things to do in Bangkok
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Thailand
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="12"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/961fd68ebe4749580813d1f744f9dd7d-madrid-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Madrid"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-madrid"
-                      >
-                        Things to do in Madrid
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Spain
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="13"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/a272e92827234e4e656764fce70c9b3b-sydney-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Sydney"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-sydney"
-                      >
-                        Things to do in Sydney
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Australia
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="14"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/2e409a33be32787877dff3c8c539e666-valencia-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Valencia"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-valencia"
-                      >
-                        Things to do in Valencia
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Spain
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="15"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/0673052a5ddfa6d6c0495e8daac2af58-naples-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Naples"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-naples"
-                      >
-                        Things to do in Naples
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Italy
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="16"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/eebd20c46e566331ed05ddaa59639900-osaka-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Osaka"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-osaka"
-                      >
-                        Things to do in Osaka
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Japan
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="17"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/b01b186094f396d3e0d5d907413a76fe-Budapest.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Budapest"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-budapest"
-                      >
-                        Things to do in Budapest
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Hungary
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="18"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/24792db40b4433e98c21e9fc3e6a73ce-seville-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Seville"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-seville"
-                      >
-                        Things to do in Seville
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Spain
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="19"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/20c6dd8310a72db0b0db098cd4d7f9f3-istanbul-city-01.jpeg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Istanbul"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-istanbul"
-                      >
-                        Things to do in Istanbul
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Turkey
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="20"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/d47a3cb87735c282e0f0267b6f701746-melbourne-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Melbourne"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-melbourne"
-                      >
-                        Things to do in Melbourne
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Australia
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="21"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/6c3fbda5cde022c776ad272db729809d-venice-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Venice"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-venice"
-                      >
-                        Things to do in Venice
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Italy
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="22"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/d495c0568276b7104559590fdfc5a556-krakow-city-01.jpeg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Krakow"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-krakow"
-                      >
-                        Things to do in Krakow
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Poland
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="23"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/1204f3aba01a5d19a963e9bcf2efd1f3-abu-dhabi-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Abu Dhabi"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-abu-dhabi"
-                      >
-                        Things to do in Abu Dhabi
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          United Arab Emirates
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="24"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/e4f99720d403156dcd0f89ae2e810d6e-Prague.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Prague"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-prague"
-                      >
-                        Things to do in Prague
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Czech Republic
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="25"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/5b84b12541ff2fc1a0d9f41ef130a119-tokyo-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Tokyo"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-tokyo"
-                      >
-                        Things to do in Tokyo
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Japan
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="26"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/af4b1392ce2d1bd57a16b68483e8f4d4-VIENNA-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Vienna"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-vienna"
-                      >
-                        Things to do in Vienna
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Austria
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="27"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/dfb75b2cb92a1bdc2c145a3e113c66a8-milan-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Milan"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-milan"
-                      >
-                        Things to do in Milan
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Italy
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="28"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/0b2051f1e191be6ae004645abe0be9e2-kuala-lumpur-city-01.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Kuala Lumpur"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-kuala-lumpur"
-                      >
-                        Things to do in Kuala Lumpur
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Malaysia
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
-              data-index="29"
-              style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
-            >
-              <div
-                class="c40 city-card-wrapper block"
-              >
-                <div
-                  class="city-card-v2-wrapper "
-                >
-                  <div
-                    class="city-card"
-                  >
-                    <div
-                      class="city-image-wrapper"
-                    >
-                      <img
-                        alt=""
-                        class="city-image"
-                        css="[object Object]"
-                        data-nimg="1"
-                        decoding="async"
-                        height="180"
-                        loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/84cd6b9aebe499fbab6e5c98a2447094-Athens.jpg?w=378&h=378&crop=faces&auto=compress%2Cformat&fit=min"
-                        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-                        width="180"
-                      />
-                    </div>
-                    <div
-                      class="city-bottom-wrapper"
-                    >
-                      <a
-                        aria-label="Things to do in Athens"
-                        class="textStyle_ui.label.large.heavy text_semantic.text.grey.2 focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
-                        href="/things-to-do-city-athens"
-                      >
-                        Things to do in Athens
-                      </a>
-                      <div
-                        class="city-tag-line"
-                      >
-                        <span
-                          class="c41 city-country-name"
-                        >
-                          Greece
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+        class="c39 w_[76.5rem] ml_[-0.75rem] horizontal-scroll-wrapper cities-list-v2-scroll-wrapper no-arrow-button-city-search"
+      />
     </div>
     <div
       class="core-column-container"
@@ -6995,7 +5332,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
       </div>
       <div
-        class="c42"
+        class="c40"
       >
         <div
           class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -7102,10 +5439,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
-      class="c43 top-attracions-section-wrapper"
+      class="c41 top-attracions-section-wrapper"
     >
       <div
-        class="c44 top-attracions-section-container"
+        class="c42 top-attracions-section-container"
       >
         <div
           class="core-section-header-container"
@@ -7221,14 +5558,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="London Theatre Tickets"
@@ -7243,7 +5580,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="London Theatre Tickets"
@@ -7255,7 +5592,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7272,14 +5609,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Dubai Desert Safari Tours"
@@ -7294,7 +5631,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Dubai Desert Safari Tours"
@@ -7306,7 +5643,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7323,14 +5660,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Vatican Museums"
@@ -7345,7 +5682,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Vatican Museums"
@@ -7357,7 +5694,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7374,14 +5711,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Disneyland® Paris Tickets"
@@ -7396,7 +5733,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Disneyland® Paris Tickets"
@@ -7408,7 +5745,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7425,14 +5762,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Sydney Opera House Tours"
@@ -7447,7 +5784,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Sydney Opera House Tours"
@@ -7459,7 +5796,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7476,14 +5813,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Eiffel Tower Tickets"
@@ -7498,7 +5835,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Eiffel Tower Tickets"
@@ -7510,7 +5847,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7527,14 +5864,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Madrid Prado Museum"
@@ -7549,7 +5886,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Madrid Prado Museum"
@@ -7561,7 +5898,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7578,14 +5915,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Burj Khalifa Tickets"
@@ -7600,7 +5937,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Burj Khalifa Tickets"
@@ -7612,7 +5949,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7629,14 +5966,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Kennedy Space Center"
@@ -7651,7 +5988,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Kennedy Space Center"
@@ -7663,7 +6000,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7680,14 +6017,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Versailles Tickets"
@@ -7702,7 +6039,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Versailles Tickets"
@@ -7714,7 +6051,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7731,14 +6068,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Park Güell"
@@ -7753,7 +6090,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Park Güell"
@@ -7765,7 +6102,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7782,14 +6119,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Alhambra Tickets"
@@ -7804,7 +6141,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Alhambra Tickets"
@@ -7816,7 +6153,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7833,14 +6170,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Louvre Museum Tickets"
@@ -7855,7 +6192,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Louvre Museum Tickets"
@@ -7867,7 +6204,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7884,14 +6221,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Harry Potter London Tours"
@@ -7906,7 +6243,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Harry Potter London Tours"
@@ -7918,7 +6255,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7935,14 +6272,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Colosseum"
@@ -7957,7 +6294,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Colosseum"
@@ -7969,7 +6306,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -7986,14 +6323,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Wieliczka Salt Mine"
@@ -8008,7 +6345,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Wieliczka Salt Mine"
@@ -8020,7 +6357,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8037,14 +6374,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Edge NYC"
@@ -8059,7 +6396,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Edge NYC"
@@ -8071,7 +6408,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8088,14 +6425,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Sagrada Familia"
@@ -8110,7 +6447,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Sagrada Familia"
@@ -8122,7 +6459,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8139,14 +6476,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Pompeii Tickets & Tours"
@@ -8161,7 +6498,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Pompeii Tickets & Tours"
@@ -8173,7 +6510,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8190,14 +6527,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Dubai Miracle Garden"
@@ -8212,7 +6549,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Dubai Miracle Garden"
@@ -8224,7 +6561,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8241,14 +6578,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Duomo Florence "
@@ -8263,7 +6600,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Duomo Florence "
@@ -8275,7 +6612,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8292,14 +6629,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Singapore Zoo"
@@ -8314,7 +6651,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Singapore Zoo"
@@ -8326,7 +6663,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8343,14 +6680,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Alcazar Seville"
@@ -8365,7 +6702,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Alcazar Seville"
@@ -8377,7 +6714,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8394,14 +6731,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Empire State Building"
@@ -8416,7 +6753,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Empire State Building"
@@ -8428,7 +6765,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8445,14 +6782,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Broadway"
@@ -8467,7 +6804,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Broadway"
@@ -8479,7 +6816,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8496,14 +6833,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Krakow to Auschwitz Birkenau Tours"
@@ -8518,7 +6855,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Krakow to Auschwitz Birkenau Tours"
@@ -8530,7 +6867,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8547,14 +6884,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Acropolis Tickets"
@@ -8569,7 +6906,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Acropolis Tickets"
@@ -8581,7 +6918,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8598,14 +6935,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Jungfraujoch Tickets"
@@ -8620,7 +6957,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Jungfraujoch Tickets"
@@ -8632,7 +6969,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8649,14 +6986,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Oceanografic Valencia"
@@ -8671,7 +7008,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Oceanografic Valencia"
@@ -8683,7 +7020,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8700,14 +7037,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 style="min-width: calc(16.666666666666668%); max-width: calc(16.666666666666668%); width: calc(16.666666666666668%);"
               >
                 <div
-                  class="c45 collection-card"
+                  class="c43 collection-card"
                   data-qa-marker="qaid-collection-card"
                 >
                   <div
-                    class="c46"
+                    class="c44"
                   >
                     <div
-                      class="c47"
+                      class="c45"
                     >
                       <img
                         alt="Camp Nou Tours"
@@ -8722,7 +7059,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       />
                     </div>
                     <div
-                      class="c48"
+                      class="c46"
                     >
                       <a
                         aria-label="Camp Nou Tours"
@@ -8734,7 +7071,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       </a>
                     </div>
                     <div
-                      class="c49"
+                      class="c47"
                     >
                       <span
                         class="notranslate collection-price"
@@ -8754,13 +7091,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       class="c9"
     />
     <div
-      class="c50"
+      class="c48"
     />
     <div
-      class="c51"
+      class="c49"
     >
       <div
-        class="c52"
+        class="c50"
       >
         <div
           class="core-section-header-container"
@@ -9326,7 +7663,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </li>
       </ul>
       <div
-        class="c53"
+        class="c51"
       />
       <ul
         class="marquee_partners2_wrapper"
@@ -9884,7 +8221,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         Browse by themes
       </h2>
       <div
-        class="c54 mt_[2rem] [@media_(max-width:_768px)]:mt_[1.5rem] thingsToDoSection__horizontalTabSection"
+        class="c52 mt_[2rem] [@media_(max-width:_768px)]:mt_[1.5rem] thingsToDoSection__horizontalTabSection"
       >
         <div
           class="category-tabs-container"
@@ -9912,7 +8249,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-1"
                   aria-label="Tickets category"
                   aria-selected="true"
-                  class="c55"
+                  class="c53"
                   data-tab-id="1"
                   id="tab-1"
                   role="tab"
@@ -9939,7 +8276,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     Tickets
                   </span>
                   <div
-                    class="c56"
+                    class="c54"
                   />
                 </button>
               </div>
@@ -9951,7 +8288,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-2"
                   aria-label="Tours category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="2"
                   id="tab-2"
                   role="tab"
@@ -9987,7 +8324,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-3"
                   aria-label="Transportation category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="3"
                   id="tab-3"
                   role="tab"
@@ -10023,7 +8360,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-4"
                   aria-label="Travel Services category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="4"
                   id="tab-4"
                   role="tab"
@@ -10059,7 +8396,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-18"
                   aria-label="Cruises category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="18"
                   id="tab-18"
                   role="tab"
@@ -10095,7 +8432,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-5"
                   aria-label="Food & Drink category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="5"
                   id="tab-5"
                   role="tab"
@@ -10131,7 +8468,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-7"
                   aria-label="Entertainment category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="7"
                   id="tab-7"
                   role="tab"
@@ -10167,7 +8504,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-8"
                   aria-label="Adventure category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="8"
                   id="tab-8"
                   role="tab"
@@ -10203,7 +8540,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-9"
                   aria-label="Aerial Sightseeing category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="9"
                   id="tab-9"
                   role="tab"
@@ -10239,7 +8576,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-10"
                   aria-label="Water Sports category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="10"
                   id="tab-10"
                   role="tab"
@@ -10275,7 +8612,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-11"
                   aria-label="Nature & Wildlife category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="11"
                   id="tab-11"
                   role="tab"
@@ -10311,7 +8648,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-12"
                   aria-label="Wellness category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="12"
                   id="tab-12"
                   role="tab"
@@ -10347,7 +8684,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-13"
                   aria-label="Classes category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="13"
                   id="tab-13"
                   role="tab"
@@ -10383,7 +8720,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-14"
                   aria-label="Specials category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="14"
                   id="tab-14"
                   role="tab"
@@ -10419,7 +8756,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-16"
                   aria-label="Staycations category"
                   aria-selected="false"
-                  class="c57"
+                  class="c55"
                   data-tab-id="16"
                   id="tab-16"
                   role="tab"
@@ -10455,7 +8792,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   aria-controls="tabpanel-19"
                   aria-label="Sports category"
                   aria-selected="false"
-                  class="c58"
+                  class="c56"
                   data-tab-id="19"
                   id="tab-19"
                   role="tab"
@@ -10491,12 +8828,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-1"
-          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c57 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-1"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Theme Parks"
@@ -10530,7 +8867,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Museums"
@@ -10564,7 +8901,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Zoos"
@@ -10598,7 +8935,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Parks"
@@ -10632,7 +8969,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Water Parks"
@@ -10666,7 +9003,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Religious Sites"
@@ -10700,7 +9037,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Landmarks"
@@ -10734,7 +9071,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="City Cards"
@@ -10768,7 +9105,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Observation Decks"
@@ -10802,7 +9139,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Aquariums"
@@ -10854,12 +9191,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-2"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-2"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Walking Tours"
@@ -10893,7 +9230,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Guided Tours"
@@ -10927,7 +9264,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Hop-On Hop-Off Tours"
@@ -10961,7 +9298,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="City Tours"
@@ -10995,7 +9332,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Private Tours"
@@ -11029,7 +9366,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Bikes & Segway"
@@ -11063,7 +9400,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Shopping"
@@ -11097,7 +9434,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Multi-Day Tours"
@@ -11131,7 +9468,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Photography Tours"
@@ -11165,7 +9502,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Port of Call Tours (Cruise Visitors)"
@@ -11199,7 +9536,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Day Trips"
@@ -11233,7 +9570,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Heritage Experiences"
@@ -11285,12 +9622,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-3"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-3"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Airport Transfers"
@@ -11324,7 +9661,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Car Rentals"
@@ -11358,7 +9695,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Attraction Transfers"
@@ -11392,7 +9729,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Public Transport"
@@ -11426,7 +9763,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Ferry Tickets"
@@ -11460,7 +9797,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Train Tickets"
@@ -11494,7 +9831,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Train Passes"
@@ -11528,7 +9865,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Private Airport Transfers"
@@ -11562,7 +9899,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Shared Airport Transfers"
@@ -11614,12 +9951,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-4"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-4"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Wifi & SIM Cards"
@@ -11653,7 +9990,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Travel Insurance"
@@ -11687,7 +10024,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Airport Services"
@@ -11739,12 +10076,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-18"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-18"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Sightseeing Cruises"
@@ -11778,7 +10115,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Dinner Cruises"
@@ -11812,7 +10149,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Lunch Cruises"
@@ -11864,12 +10201,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-5"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-5"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Dining"
@@ -11903,7 +10240,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Food Tours"
@@ -11937,7 +10274,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Cooking Classes"
@@ -11971,7 +10308,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Wineries"
@@ -12005,7 +10342,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Coffee & Tea"
@@ -12039,7 +10376,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Pub Crawls"
@@ -12073,7 +10410,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Food Passes"
@@ -12125,12 +10462,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-7"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-7"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Musicals"
@@ -12164,7 +10501,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Classical Concerts"
@@ -12198,7 +10535,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Rock Concerts"
@@ -12232,7 +10569,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Comedy"
@@ -12266,7 +10603,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Plays"
@@ -12300,7 +10637,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Opera"
@@ -12334,7 +10671,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Cinema"
@@ -12368,7 +10705,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Sports"
@@ -12402,7 +10739,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Cabarets"
@@ -12436,7 +10773,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Ballet"
@@ -12470,7 +10807,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Shows Opening Soon"
@@ -12504,7 +10841,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="New Arrivals"
@@ -12538,7 +10875,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Family Shows"
@@ -12572,7 +10909,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Shows Reopening"
@@ -12606,7 +10943,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Pantomimes"
@@ -12640,7 +10977,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="See it in Style"
@@ -12674,7 +11011,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Dance Shows"
@@ -12708,7 +11045,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Magic Shows"
@@ -12742,7 +11079,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Immersive Theatre"
@@ -12776,7 +11113,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Circus"
@@ -12810,7 +11147,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Fantasy"
@@ -12844,7 +11181,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Drama"
@@ -12878,7 +11215,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Recital Concerts"
@@ -12912,7 +11249,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Theatrical Concerts"
@@ -12946,7 +11283,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Church Concerts"
@@ -12980,7 +11317,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Nightlife"
@@ -13032,12 +11369,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-8"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-8"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Skydiving"
@@ -13071,7 +11408,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Skiing"
@@ -13105,7 +11442,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Bungee Jumping"
@@ -13139,7 +11476,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Ziplining"
@@ -13173,7 +11510,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Climbing"
@@ -13207,7 +11544,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Racing"
@@ -13241,7 +11578,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Indoor Adventure"
@@ -13275,7 +11612,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Desert Safari"
@@ -13309,7 +11646,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Outdoor Activities"
@@ -13343,7 +11680,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Snowboarding"
@@ -13377,7 +11714,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Sledding"
@@ -13411,7 +11748,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Snowshoeing"
@@ -13445,7 +11782,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Mountain Excursions"
@@ -13479,7 +11816,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Go Karting"
@@ -13513,7 +11850,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Quad Biking"
@@ -13547,7 +11884,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Canyoning"
@@ -13599,12 +11936,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-9"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-9"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Helicopter Tours"
@@ -13638,7 +11975,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Hot Air Balloon"
@@ -13672,7 +12009,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Airplane Tours"
@@ -13706,7 +12043,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Cable Car Tours"
@@ -13758,12 +12095,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-10"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-10"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Scuba Diving"
@@ -13797,7 +12134,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Surfing"
@@ -13831,7 +12168,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Jet Skiing"
@@ -13865,7 +12202,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Kayaking"
@@ -13899,7 +12236,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Rafting"
@@ -13933,7 +12270,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Boat Rentals"
@@ -13967,7 +12304,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Speed Boat Tours"
@@ -14001,7 +12338,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Snorkeling"
@@ -14035,7 +12372,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Marine Walks"
@@ -14069,7 +12406,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Paddle Sport"
@@ -14121,12 +12458,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-11"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-11"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Safari"
@@ -14160,7 +12497,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Hiking & Trails"
@@ -14194,7 +12531,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Camping"
@@ -14246,12 +12583,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-12"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-12"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Spa"
@@ -14285,7 +12622,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Fitness Passes"
@@ -14319,7 +12656,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Baths"
@@ -14371,12 +12708,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-13"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-13"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Photography Classes"
@@ -14410,7 +12747,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Fitness Classes"
@@ -14444,7 +12781,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Dance Classes"
@@ -14478,7 +12815,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Workshops"
@@ -14530,12 +12867,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-14"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-14"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Combos"
@@ -14569,7 +12906,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Valentine's Day"
@@ -14603,7 +12940,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Coming Soon"
@@ -14637,7 +12974,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Digital Experiences"
@@ -14689,12 +13026,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-16"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-16"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="City"
@@ -14728,7 +13065,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Beach Staycations"
@@ -14762,7 +13099,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Mountains Staycations"
@@ -14796,7 +13133,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Wildlife Staycations"
@@ -14830,7 +13167,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="National Park Staycations"
@@ -14864,7 +13201,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Remote Working Staycations"
@@ -14916,12 +13253,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
         <div
           aria-labelledby="tab-19"
-          class="c61 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
+          class="c59 [@media_(max-width:_768px)]:pl_space.16! [@media_(max-width:_768px)]:pr_space.16! thingsToDoSection__subcategoryContainer"
           id="tabpanel-19"
           role="tabpanel"
         >
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Formula 1"
@@ -14955,7 +13292,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Football"
@@ -14989,7 +13326,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Muay Thai"
@@ -15023,7 +13360,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             </a>
           </div>
           <div
-            class="c60"
+            class="c58"
           >
             <a
               aria-label="Baseball"
@@ -15076,7 +13413,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
-      class="c62"
+      class="c60"
     />
     <div
       class="d_grid rounded_18px overflow_hidden m_0_auto min-w_70rem max-w_75rem"

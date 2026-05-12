@@ -8,6 +8,7 @@ import { getCookie } from 'Utils/cookieUtils';
 import { read } from 'Utils/localStorageUtils';
 
 import {
+	ACTIVE_LANGUAGE_CODES,
 	BOOKING_FLOW_STAGE,
 	CANONICAL_QUERY_WHITELIST,
 	COOKIE,
@@ -33,6 +34,22 @@ import { validateDate, validateTime } from './validationUtils';
 
 export const getWebPathString = (str?: string) =>
 	str && replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
+
+/** Pathnames that resolve to the global home shell (`/` or `/en/` etc.). Used by logo + mweb sticky Explore. */
+const ROOT_LIKE_PUBLIC_PATH_REGEX = /^\/(?:[a-z]{2}(?:-[a-z]+)?\/?)?$/;
+
+export const isRootLikePublicPath = (url?: string): boolean => {
+	if (!url) {
+		return false;
+	}
+
+	try {
+		const pathname = new URL(url, 'https://headout.test').pathname;
+		return ROOT_LIKE_PUBLIC_PATH_REGEX.test(pathname);
+	} catch {
+		return false;
+	}
+};
 
 export const getSEOLanguageLabel = (lang: string) => {
 	const langInLowerCase = lang.toLowerCase();
@@ -97,7 +114,7 @@ export const getApiCDNBaseUrl = ({ state: _state = {} }) => {
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 };
 
-export const getApiCDNBaseUrlV2 = ({ state = {} }: { state?: any }) => {
+export const getApiCDNBaseUrlV2 = ({ state = {} }: { state?: any } = {}) => {
 	// In Jest test environment, always use client-side behavior for API mocking
 	const isJest = typeof process !== 'undefined' && process.env.JEST_WORKER_ID;
 	if (isServer() && !isJest) {
@@ -117,7 +134,27 @@ export const getApiCDNBaseUrlV2 = ({ state = {} }: { state?: any }) => {
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS;
 };
 
-export const getApiCDNSearchUrl = ({ state: _state = {} }) => {
+export const getFirstQueryValue = (value: unknown) => {
+	if (Array.isArray(value)) {
+		return value[0];
+	}
+
+	return typeof value === 'string' ? value : undefined;
+};
+
+export const getPathLanguageCode = (path = '') => {
+	const [firstSegment] = path.split('?')[0].split('/').filter(Boolean);
+	const normalizedSegment = firstSegment?.toLowerCase();
+
+	return normalizedSegment &&
+		ACTIVE_LANGUAGE_CODES.includes(normalizedSegment)
+		? normalizedSegment
+		: null;
+};
+
+export const getApiCDNSearchUrl = ({
+	state: _state = {},
+}: { state?: any } = {}) => {
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL_SEARCH;
 };
 
@@ -485,9 +522,15 @@ const getRewriteNormalisedHrefFromCurrentHref = (href: string) => {
 	return href;
 };
 
+/**
+ * Updates the current page URL query string. Prefer `refreshPage: false` (default)
+ * on GSSP-driven pages so the client syncs the address bar without re-running
+ * `getServerSideProps`. Pass `refreshPage: true` only when you intentionally need
+ * a full navigation / server reload.
+ */
 export const replacePageQuery = (
 	query: Record<string, any>,
-	refreshPage = true,
+	refreshPage = false,
 	options?: Record<string, any>,
 ) => {
 	const locationPathName = Router.asPath.split('?')[0];
@@ -499,6 +542,7 @@ export const replacePageQuery = (
 				query,
 			},
 			{ pathname: locationPathName, query },
+			{ shallow: true },
 		);
 	} else {
 		const queryString = getStringifiedQueryFromObject(query, options);
@@ -524,7 +568,7 @@ export const replacePageQuery = (
 };
 
 // @ts-expect-error TS(7006): Parameter 'query' implicitly has an 'any' type.
-export const pushPageQuery = (query, refreshPage = true, options) => {
+export const pushPageQuery = (query, refreshPage = false, options) => {
 	const url =
 		typeof window !== 'undefined' ? window.location?.href : Router.asPath;
 	const currentQuery = getQueryObjectFromUrl(url);
@@ -538,10 +582,10 @@ export const pushPageQuery = (query, refreshPage = true, options) => {
 		Router.push(
 			{
 				pathname: locationHref,
-				// @ts-expect-error TS(2345): Argument of type '{ pathname: string; newQuery: an... Remove this comment to see the full error message
-				newQuery,
+				query: newQuery,
 			},
-			{ pathname: locationPathName, newQuery },
+			{ pathname: locationPathName, query: newQuery },
+			{ shallow: true },
 		);
 	} else {
 		const queryString = getStringifiedQueryFromObject(newQuery, options);
@@ -569,7 +613,7 @@ export const pushPageQuery = (query, refreshPage = true, options) => {
 
 export const changePageQuery = (
 	query: Record<string, any>,
-	refreshPage = true,
+	refreshPage = false,
 	isNonBookingFlow = true,
 ) => {
 	if (typeof window === 'undefined') return;

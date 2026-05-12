@@ -4,8 +4,9 @@ import { Box, Text as EeveeText } from '@headout/eevee';
 
 import Image from 'Components/common/image';
 
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
 import { EMAIL_SENT_BANNER } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { loginEmailSentStyles } from './style';
 
@@ -14,6 +15,7 @@ type Props = {
 };
 
 const LoginEmailSent = ({ email }: Props) => {
+	const intl = useIntlAdapter();
 	const classes = loginEmailSentStyles();
 
 	return (
@@ -28,13 +30,10 @@ const LoginEmailSent = ({ email }: Props) => {
 				/>
 			</Box>
 			<EeveeText className={classes.title}>
-				{strings.EMAIL_LOGIN.CHECK_MESSAGE}
+				{intl.t('EMAIL_LOGIN.CHECK_MESSAGE')}
 			</EeveeText>
 			<EeveeText className={classes.subtitle}>
-				{strings.formatString(
-					strings.EMAIL_LOGIN.INSTRUCTIONS_MESSAGE,
-					email,
-				)}
+				{intl.formatMessage('EMAIL_LOGIN.INSTRUCTIONS_MESSAGE', email)}
 			</EeveeText>
 		</Box>
 	);

@@ -14,8 +14,7 @@ import { CloseIconWithoutBackground } from 'Assets/svg/checkout/CloseIcon';
 import { useIsOverflowing } from 'Hooks/useIsOverflowing';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -75,6 +74,7 @@ export const ItinerarySwipeSheet = ({
 	isRetryPage?: boolean;
 	isPaymentPage?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const [scrollTriggeredByUser, setScrollTriggeredByUser] = useState(false);
 	const [scrollTriggeredByMachine, setScrollTriggeredByMachine] =
 		useState(false);
@@ -151,8 +151,8 @@ export const ItinerarySwipeSheet = ({
 				<Header>
 					<Heading>
 						{isRetryPage
-							? strings.RETRY_PAYMENT.BOOKING_DETAILS
-							: strings.MWEB_CHECKOUT_PAGE.ORDER_DETAILS}
+							? intl.t('RETRY_PAYMENT.BOOKING_DETAILS')
+							: intl.t('MWEB_CHECKOUT_PAGE.ORDER_DETAILS')}
 					</Heading>
 					<button
 						onClick={() => closeSwipeSheet('Close Button')}

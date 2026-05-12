@@ -40,9 +40,9 @@ import {
 	getSubCategoryFiltersDataByCategoryId,
 } from 'Utils/stateUtils';
 import { getUrlSlugByLang } from 'Utils/urlUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ALL_SUB_CATEGORIES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { DWEB_TOP_THRESHOLD, MWEB_TOP_THRESHOLD } from './constants';
 
@@ -66,6 +66,7 @@ const SubCategoryCarousel: FC<
 	categoryUrlSlugs,
 	resetTopThreshold = 0,
 }) => {
+	const intl = useIntlAdapter();
 	const isDesktop = PlatformUtils.isDesktop();
 	const observerRef = useRef<IntersectionObserver>();
 	const scrollEventRef = useRef<NodeJS.Timeout>();
@@ -101,7 +102,7 @@ const SubCategoryCarousel: FC<
 			isTicketCategoryPage
 				? [
 						{
-							name: strings.CATEGORY_PAGE.ALL,
+							name: intl.t('CATEGORY_PAGE.ALL'),
 							id: ALL_SUB_CATEGORIES,
 							isCategory: false,
 							actualName: '',
@@ -112,8 +113,16 @@ const SubCategoryCarousel: FC<
 				: getSubCategoriesInfoByCategoryId(
 						categoriesAndSubCategoriesInfo!,
 						selectedCategoryId,
+				  ).map(subCategory =>
+						subCategory.id === ALL_SUB_CATEGORIES
+							? {
+									...subCategory,
+									name: intl.t('CATEGORY_PAGE.ALL'),
+							  }
+							: subCategory,
 				  ),
 		[
+			intl,
 			isTicketCategoryPage,
 			categoryUrlAsPath,
 			ticketSubCategoryData,
@@ -395,7 +404,7 @@ const SubCategoryCarouselTab = ({
 			)}
 			<RenderOneOf positionalConditions={[!useAsLink, useAsLink]}>
 				<LSpan className={'sub-category-name'}>{name}</LSpan>
-				<Link href={url!} aria-label={name}>
+				<Link prefetch={false} href={url!} aria-label={name}>
 					<LSpan className={'sub-category-name'}>{name}</LSpan>
 				</Link>
 			</RenderOneOf>

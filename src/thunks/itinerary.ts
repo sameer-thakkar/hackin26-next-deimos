@@ -31,18 +31,25 @@ import {
 	setTourUserFieldValues,
 	setUserFieldValues,
 } from 'Actions/booking';
-import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import { FIELD_NAME, PAGE_TYPE } from 'Constants/constants';
 
-import { fetchCities } from './city';
 import {
 	fetchAndSetCustomFieldsToPricingStore,
 	fetchPricingForRange,
 	fetchSeatmapInventory,
 } from './pricing';
 import { fetchProduct } from './product';
+
+const syncCurrentCityInZustand = (cityCode: string | null | undefined) => {
+	if (typeof window === 'undefined') {
+		return;
+	}
+
+	const zStore = (window as any).__ZUSTAND_STORE__;
+	zStore?.getState?.()?.changeCity?.({ cityCode });
+};
 
 const hydrateNonComboApplicationState =
 	({ json, lang, piid, callback, bookingId, isPaymentPage }: any) =>
@@ -174,7 +181,6 @@ const hydrateNonComboApplicationState =
 					message: `non combo application state - server - ${piid} ${bookingId}`,
 				}),
 			),
-			dispatch(fetchCities()),
 			dispatch(
 				fetchCalendarInventories({
 					id,
@@ -212,10 +218,8 @@ const hydrateNonComboApplicationState =
 				);
 			})
 			.then(() => {
-				dispatch(
-					changeCity({
-						cityCode: getProduct(getState(), id)?.city?.code,
-					}),
+				syncCurrentCityInZustand(
+					getProduct(getState(), id)?.city?.code,
 				);
 				if (!isPaymentPage) {
 					dispatch(changePage(PAGE_TYPE.BOOKING));
@@ -327,7 +331,6 @@ const hydrateComboApplicationState =
 					message: `combo application state - server - ${piid} ${bookingId}`,
 				}),
 			),
-			dispatch(fetchCities()),
 			fetchAndSetCustomFieldsToPricingStore({
 				id,
 				state: getState(),
@@ -349,10 +352,8 @@ const hydrateComboApplicationState =
 				),
 			)
 			.then(() => {
-				dispatch(
-					changeCity({
-						cityCode: getProduct(getState(), id)?.city?.code,
-					}),
+				syncCurrentCityInZustand(
+					getProduct(getState(), id)?.city?.code,
 				);
 				if (!isPaymentPage) {
 					dispatch(changePage(PAGE_TYPE.BOOKING));

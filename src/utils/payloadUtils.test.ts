@@ -281,7 +281,7 @@ describe('test > payloadUtils', () => {
 				json: async () => {
 					throw jsonError;
 				},
-			});
+			} as unknown as Response);
 
 			const result = await getPayloadLongFormContent({
 				uid: 'json-error-uid',

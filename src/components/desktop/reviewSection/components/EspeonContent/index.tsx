@@ -3,13 +3,13 @@ import React, { useMemo } from 'react';
 import type { TReviewsSectionLabels } from '@headout/espeon/components/ReviewsSection';
 import { VerticalReviewsSection } from '@headout/espeon/components/ReviewsSection';
 
-import { getRatingFilterLabel, getSortTypeLabel } from 'Utils/reviewUtils';
+import { getReviewsSectionLabels } from 'Components/common/reviewSection/intlAdapter';
 
-import { strings } from 'Constants/strings';
+import { getRatingFilterLabel, getSortTypeLabel } from 'Utils/reviewUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TDisplayConfig, TReviewContentProps } from './types';
 import { useEspeonReviews } from './useEspeonReviews';
-import { getLabels } from './utils';
 
 const EspeonContent: React.FC<TReviewContentProps> = ({
 	collapsed,
@@ -78,8 +78,22 @@ const EspeonContent: React.FC<TReviewContentProps> = ({
 		reduxState: {},
 		shouldAutoFetchOnOpen,
 	});
+	const intl = useIntlAdapter();
 
-	const labels: TReviewsSectionLabels = useMemo(() => getLabels(strings), []);
+	const labels: TReviewsSectionLabels = useMemo(
+		() => getReviewsSectionLabels(intl),
+		[intl],
+	);
+	const localizedGetRatingFilterLabel = useMemo(
+		() =>
+			(index: number, isLocalized = false) =>
+				getRatingFilterLabel(index, isLocalized, intl),
+		[intl],
+	);
+	const localizedGetSortTypeLabel = useMemo(
+		() => (index: number) => getSortTypeLabel(index, intl),
+		[intl],
+	);
 
 	if (!product || !id) {
 		return null;
@@ -99,8 +113,8 @@ const EspeonContent: React.FC<TReviewContentProps> = ({
 			exposeSorting={hookExposeSorting}
 			exposeFiltering={hookExposeFiltering}
 			showLoadMore={showLoadMore}
-			getRatingFilterLabel={getRatingFilterLabel}
-			getSortTypeLabel={getSortTypeLabel}
+			getRatingFilterLabel={localizedGetRatingFilterLabel}
+			getSortTypeLabel={localizedGetSortTypeLabel}
 			isMobile={isMobile}
 			reviewsPerPage={reviewsPerPage}
 			initialSortType={initialSortType}

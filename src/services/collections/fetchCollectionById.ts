@@ -18,9 +18,7 @@ export const fetchCollectionById = async ({
 }: TParams): Promise<{
 	result: { collection: TCollection };
 }> => {
-	const baseUrl = `${getApiCDNBaseUrlV2(
-		{},
-	)}/api/v2/collections/${collectionId}/`;
+	const baseUrl = `${getApiCDNBaseUrlV2()}/api/v2/collections/${collectionId}/`;
 
 	const url = addQueryParamsToUrl(baseUrl, {
 		...(cityCode && { 'secondary-city': cityCode }),

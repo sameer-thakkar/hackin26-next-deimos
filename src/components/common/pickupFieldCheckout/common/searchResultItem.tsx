@@ -22,7 +22,7 @@ import SkeletonLoader from 'Components/common/skeletonLoader';
 import LocationStarFilled from 'Assets/svg/LocationStarFilled';
 import LocationTickFilled from 'Assets/svg/LocationTickFilled';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 const PickupSearchResultItem = ({
 	id,
@@ -43,6 +43,7 @@ const PickupSearchResultItem = ({
 	isInitialModalOpen = true,
 	setIsInitialModalOpen,
 }: TPickupSearchResultItemProps) => {
+	const intl = useIntlAdapter();
 	const [isAnimated, setIsAnimated] = useState(false);
 
 	useEffect(() => {
@@ -114,7 +115,7 @@ const PickupSearchResultItem = ({
 							width={14}
 						></Icon>
 						<Text textStyle='ui.label.small.heavy'>
-							{strings.PICKUP_FIELD_CHECKOUT.PICKUP_AVAILABLE}
+							{intl.t('PICKUP_FIELD_CHECKOUT.PICKUP_AVAILABLE')}
 						</Text>
 					</Box>
 				</Conditional>

@@ -16,8 +16,7 @@ import { Info } from 'Assets/svg/checkout/Info';
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { useItineraryInfo } from 'Hooks/useItineararyInfo';
 import { getSelectedTourId } from 'Utils/stateUtils';
-
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -81,6 +80,7 @@ export const BillableCurrencyBanner = ({
 	isCrossSell?: boolean;
 	isPayLater?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const {
 		billableCurrency,
 		currency,
@@ -97,25 +97,25 @@ export const BillableCurrencyBanner = ({
 
 	if (showUserBillableCurrency && userBillableCurrency) {
 		message = isPayLater
-			? strings.formatString(
-					strings.RESERVE_NOW_PAY_LATER.BILLABLE_CURRENCY_WARNING,
+			? intl.formatMessage(
+					'RESERVE_NOW_PAY_LATER.BILLABLE_CURRENCY_WARNING',
 					`${userBillableCurrency?.currencyName} (${userBillableCurrencyCode})`,
 					userBillablePriceAsString,
 			  )
-			: strings.formatString(
-					strings.MWEB_CHECKOUT_PAGE.BILLABLE_CURRENCY_WARNING,
+			: intl.formatMessage(
+					'MWEB_CHECKOUT_PAGE.BILLABLE_CURRENCY_WARNING',
 					`${userBillableCurrency?.currencyName} (${userBillableCurrencyCode})`,
 					userBillablePriceAsString,
 			  );
 	} else if (billableCurrency?.code !== currency?.code && billableCurrency) {
 		message = isPayLater
-			? strings.formatString(
-					strings.RESERVE_NOW_PAY_LATER.BILLABLE_CURRENCY_WARNING,
+			? intl.formatMessage(
+					'RESERVE_NOW_PAY_LATER.BILLABLE_CURRENCY_WARNING',
 					`${billableCurrency?.currencyName} (${billableCurrency?.code})`,
 					billablePriceAsString,
 			  )
-			: strings.formatString(
-					strings.MWEB_CHECKOUT_PAGE.BILLABLE_CURRENCY_WARNING,
+			: intl.formatMessage(
+					'MWEB_CHECKOUT_PAGE.BILLABLE_CURRENCY_WARNING',
 					`${billableCurrency?.currencyName} (${billableCurrency?.code})`,
 					billablePriceAsString,
 			  );
@@ -166,6 +166,7 @@ export const TotalPayable = ({
 	isReserveNowPayLaterSelected?: boolean;
 	isPaymentPage?: boolean;
 }) => {
+	const intl = useIntlAdapter();
 	const { priceAsString: breakupPriceAsString } = useBreakupContext({ id });
 	const { selectedTourId } = useSelector(state => ({
 		selectedTourId: getSelectedTourId(state, id),
@@ -186,7 +187,7 @@ export const TotalPayable = ({
 				<Layout $addBottomSpacing={renderReserveNowPayLater}>
 					<Box>
 						<Text data-qa-marker='ot-total-payable-text'>
-							{strings.CP_TOTAL_PAYABLE}
+							{intl.t('CP_TOTAL_PAYABLE')}
 						</Text>
 						<Conditional
 							if={!renderReserveNowPayLater && !isPaymentPage}
@@ -212,7 +213,7 @@ export const TotalPayable = ({
 					<RnplContainer>
 						<Layout>
 							<RnplText data-qa-marker='rnpl-checkout-payable-today-bottom'>
-								{strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY}
+								{intl.t('RESERVE_NOW_PAY_LATER.PAYABLE_TODAY')}
 							</RnplText>
 							<RnplText data-qa-marker='rnpl-checkout-payable-today-price-bottom'>
 								{pricePayableToday}

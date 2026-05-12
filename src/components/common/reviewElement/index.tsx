@@ -25,12 +25,12 @@ import {
 	getRandomImage,
 } from 'Utils/reviewUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TReviewMedia } from 'ReduxTypes/review';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { LANGUAGE_SORT_ORDER, PAGE_TYPE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
@@ -79,6 +79,7 @@ export default function ReviewElement({
 	isPartner = false,
 	ratingPosition,
 }: TProps) {
+	const intl = useIntlAdapter();
 	const [showMoreBtn, setShowMoreBtn] = useState(false);
 	const [readMore, setReadMore] = useState(true);
 	const [reviewContent, setReviewContent] = useState(
@@ -94,6 +95,12 @@ export default function ReviewElement({
 	const isSupportedLanguage =
 		sourceLanguage &&
 		LANGUAGE_SORT_ORDER.includes(sourceLanguage.toLowerCase());
+	const reviewLanguageLabels = intl.getMessage<Record<string, string>>(
+		'REVIEW_LOC.LANGUAGES',
+	);
+	const getReviewLanguageLabel = (language?: string) =>
+		reviewLanguageLabels?.[language?.toUpperCase?.() ?? ''] ??
+		intl.t('REVIEW_LOC.LANGUAGES.EN');
 
 	const toggleReviewContent = () => {
 		const shouldTranslate = reviewContent === content;
@@ -178,7 +185,7 @@ export default function ReviewElement({
 			<Conditional if={index === 2 && balanceImages && !isPopupItem}>
 				<MobileCarouselLastSlide $isExpanded={isExpanded}>
 					<div className='flexContainer'>
-						<p className='balanceImages'>{strings.SEE_MORE}</p>
+						<p className='balanceImages'>{intl.t('SEE_MORE')}</p>
 					</div>
 				</MobileCarouselLastSlide>
 			</Conditional>
@@ -240,10 +247,12 @@ export default function ReviewElement({
 									{getReviewTime}
 									<span className={verifiedReviewContainer}>
 										{isPartner
-											? strings.REVIEWS_SECTION
-													.VERIFIED_REVIEW
-											: strings.REVIEWS_SECTION
-													.TRUST_VB_TAG}
+											? intl.t(
+													'REVIEWS_SECTION.VERIFIED_REVIEW',
+											  )
+											: intl.t(
+													'REVIEWS_SECTION.TRUST_VB_TAG',
+											  )}
 									</span>
 								</Text>
 							</ReviewDateTime>
@@ -327,10 +336,12 @@ export default function ReviewElement({
 											className={verifiedReviewContainer}
 										>
 											{isPartner
-												? strings.REVIEWS_SECTION
-														.VERIFIED_REVIEW
-												: strings.REVIEWS_SECTION
-														.TRUST_VB_TAG}
+												? intl.t(
+														'REVIEWS_SECTION.VERIFIED_REVIEW',
+												  )
+												: intl.t(
+														'REVIEWS_SECTION.TRUST_VB_TAG',
+												  )}
 										</span>
 									</Text>
 								</LSpan>
@@ -366,8 +377,8 @@ export default function ReviewElement({
 							<Link
 								text={
 									readMore
-										? `${strings.READ_MORE} +`
-										: `${strings.SEE_LESS} -`
+										? `${intl.t('READ_MORE')} +`
+										: `${intl.t('SEE_LESS')} -`
 								}
 								size={isMobile ? 'regular' : 'medium'}
 								heavy
@@ -391,28 +402,22 @@ export default function ReviewElement({
 								underline={false}
 								text={
 									reviewContent === content
-										? strings.formatString(
-												strings.REVIEW_LOC.TRANSLATE,
-												// @ts-ignore-next-line. To be fixed by the code owner
-												strings.REVIEW_LOC.LANGUAGES[
-													currentLanguage.toUpperCase()
-												] ??
-													strings.REVIEW_LOC.LANGUAGES
-														.EN,
+										? intl.formatMessage(
+												'REVIEW_LOC.TRANSLATE',
+												getReviewLanguageLabel(
+													currentLanguage,
+												),
 										  )
 										: isSupportedLanguage
-										? strings.formatString(
-												strings.REVIEW_LOC
-													.VIEW_ORIGINAL,
-												// @ts-ignore-next-line. To be fixed by the code owner
-												strings.REVIEW_LOC.LANGUAGES[
-													sourceLanguage!.toUpperCase()
-												] ??
-													strings.REVIEW_LOC.LANGUAGES
-														.EN,
+										? intl.formatMessage(
+												'REVIEW_LOC.VIEW_ORIGINAL',
+												getReviewLanguageLabel(
+													sourceLanguage,
+												),
 										  )
-										: strings.REVIEW_LOC
-												.VIEW_ORIGINAL_NO_LANG
+										: intl.t(
+												'REVIEW_LOC.VIEW_ORIGINAL_NO_LANG',
+										  )
 								}
 							/>
 						</Conditional>

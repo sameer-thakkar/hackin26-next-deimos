@@ -18,7 +18,10 @@ import type { BannersData } from 'ReduxTypes/banner';
 import type { TCategory, TSubCategory } from 'ReduxTypes/categories';
 import type { TCity } from 'ReduxTypes/city';
 import type { TCollection, TCollectionCardV2 } from 'ReduxTypes/collection';
-import type { TReduxState as TPersonaReduxState } from 'ReduxTypes/persona';
+import type {
+	TCategory as TPersonaCategory,
+	TReduxState as TPersonaReduxState,
+} from 'ReduxTypes/persona';
 import type { TPOIThunkParams, TReduxState } from 'ReduxTypes/poi';
 import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
 
@@ -249,13 +252,16 @@ export const getItineraries = (state: any, id: any) => {
 export const getBanners = ({
 	state,
 	platform,
+	cityCode,
 }: {
 	state: any;
 	platform: BANNERS_PLATFORM;
+	cityCode?: string;
 }): BannersData => {
 	const platformParam = `platform=${platform}`;
 	const placeholderBannerArray = [getPlaceholderBanner(platform)];
-	const cityKey = getCurrentCityCode(state) || BANNER_NON_CITY_KEY;
+	const cityKey =
+		cityCode || getCurrentCityCode(state) || BANNER_NON_CITY_KEY;
 	const {
 		bannersList = [],
 		isFetching,
@@ -766,10 +772,10 @@ export const getProductListByCategoryIdWithSubCategoryFilter = (
 	state: any,
 	categoryId: number,
 	cityCode: string,
-	pageSortingParams: string,
+	pageSortingParams?: string,
 	subCategoryIds: Array<number> = [],
 ) => {
-	let params = pageSortingParams;
+	let params = pageSortingParams ?? '';
 	if (!params.includes('categoryId')) {
 		params = addQueryParamToString(params, {
 			categoryId: categoryId.toString(),
@@ -792,9 +798,9 @@ export const getProductListBySubCategoryId = (
 	state: any,
 	subCategoryId: number,
 	cityCode: string,
-	pageSortingParams: string,
+	pageSortingParams?: string,
 ) => {
-	let params = pageSortingParams;
+	let params = pageSortingParams ?? '';
 	if (!params.includes('subCategoryId')) {
 		params = addQueryParamToString(params, {
 			subCategoryId: subCategoryId.toString(),
@@ -971,17 +977,21 @@ export const getPersonas = (state: any, city: string) =>
 	(state?.personaStore as TPersonaReduxState)?.[city];
 
 export const getPersonaByCityAndId = (state: any, city: string, id: number) =>
-	(state?.personaStore as TPersonaReduxState)?.[city].personaAffinities?.find(
-		p => p.id === id,
-	);
+	(state?.personaStore as TPersonaReduxState)?.[
+		city
+	]?.personaAffinities?.find(p => p.id === id);
+
+// Stable empty fallback so consumers using the result as a hook/effect dep
+// don't churn identity on cache misses (e.g., if the city key isn't in the store yet).
+const EMPTY_PERSONA_CATEGORIES: TPersonaCategory[] = [];
 
 export const getCategoriesByPersonaId = (
 	state: any,
 	city: string,
 	id: number,
-) =>
+): TPersonaCategory[] =>
 	(state?.personaStore as TPersonaReduxState)?.[city]?.[id]
-		?.availableCategories ?? [];
+		?.availableCategories ?? EMPTY_PERSONA_CATEGORIES;
 
 export const getPersonaReviews = (
 	state: any,

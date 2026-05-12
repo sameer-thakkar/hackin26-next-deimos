@@ -7,7 +7,7 @@ import {
 	StyledTermsSectionTitle,
 } from 'Containers/common/termsOfUsePage';
 
-import { strings } from 'Constants/strings';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 type Section = {
 	title: string;
@@ -33,29 +33,31 @@ const PageWrapper = styled.div`
 `;
 
 const RaffleTerms = () => {
+	const intl = useIntlAdapter();
 	return (
 		<PageWrapper className='core-column-container core-content-container-pad core-container-content-pad-mobile terms-page'>
 			<h1 className='compliance-page-heading-1'>
-				{strings.RAFFLE_TERMS.TITLE}
+				{intl.t('RAFFLE_TERMS.TITLE')}
 			</h1>
 
 			<p>
-				<b>{strings.LAST_UPDATED}:</b>{' '}
-				{strings.RAFFLE_TERMS.LAST_UPDATED}
+				<b>{intl.t('LAST_UPDATED')}:</b>{' '}
+				{intl.t('RAFFLE_TERMS.LAST_UPDATED')}
 			</p>
 
 			<p>
-				<b>{strings.RAFFLE_TERMS.DISCLAIMER}</b>{' '}
-				{strings.RAFFLE_TERMS.DISCLAIMER_NOTE}
+				<b>{intl.t('RAFFLE_TERMS.DISCLAIMER')}</b>{' '}
+				{intl.t('RAFFLE_TERMS.DISCLAIMER_NOTE')}
 			</p>
 
 			<br />
 
-			<p>{strings.RAFFLE_TERMS.INTRODUCTION}</p>
+			<p>{intl.t('RAFFLE_TERMS.INTRODUCTION')}</p>
 
 			<StyledTermsList>
-				{strings.RAFFLE_TERMS.SECTIONS.map(
-					(section: Section, sectionIndex: number) => (
+				{intl
+					.getMessage<Section[]>('RAFFLE_TERMS.SECTIONS')
+					.map((section: Section, sectionIndex: number) => (
 						<li key={section.title}>
 							<StyledTermsSectionTitle>
 								{section.title}
@@ -89,8 +91,7 @@ const RaffleTerms = () => {
 								))}
 							</ol>
 						</li>
-					),
-				)}
+					))}
 			</StyledTermsList>
 		</PageWrapper>
 	);

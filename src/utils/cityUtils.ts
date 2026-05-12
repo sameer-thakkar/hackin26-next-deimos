@@ -4,7 +4,7 @@ import { isServer } from 'Utils/envUtils';
 import fetch from 'Utils/fetchWrapper';
 import { read, write } from 'Utils/localStorageUtils';
 import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
-import { getApiCDNBaseUrlV2, getApiString } from 'Utils/urlUtils';
+import { getApiCDNBaseUrlV2, getApiString, normalizeUrl } from 'Utils/urlUtils';
 
 import type { BannerData } from 'ReduxTypes/banner';
 import { CategoryType } from 'ReduxTypes/categories';
@@ -59,7 +59,7 @@ export const getCityName = (citiesMap: any, cityCode: any) =>
 	citiesMap?.[cityCode]?.name;
 
 export const getCityImage = (citiesMap: any, cityCode: any) =>
-	citiesMap?.[cityCode]?.imageURL;
+	citiesMap?.[cityCode]?.imageUrl ?? citiesMap?.[cityCode]?.imageURL;
 
 export const getCityDescription = (citiesMap: any, cityCode: any) =>
 	citiesMap?.[cityCode]?.description;
@@ -71,7 +71,7 @@ export const getCityCountryCode = (citiesMap: any, cityCode: any) =>
 	cityCode ? citiesMap?.[cityCode]?.country?.code : null;
 
 const getCitiesList = () => {
-	const url = `${getApiCDNBaseUrlV2({})}/api/v2/city/list`;
+	const url = `${getApiCDNBaseUrlV2()}/api/v2/city/list`;
 
 	return fetch(url)
 		.then(response => response.json())
@@ -130,6 +130,9 @@ export const getCitiesHref = (lang: any) =>
 
 export const isCityCodeNotGlobal = (cityCode: any) =>
 	cityCode && cityCode !== GLOBAL_CITY_CODE;
+
+export const isValidCityId = (cityId: unknown): cityId is string =>
+	typeof cityId === 'string' && !!cityId && cityId !== 'undefined';
 
 export const getPlaceholderBanner = (
 	platform: BANNERS_PLATFORM,
@@ -250,4 +253,40 @@ export const getCountryName = (countryCode: string | null) => {
 	} catch (error) {
 		return countryCode;
 	}
+};
+
+export const validateCitySlug = ({
+	cityCode,
+	citiesMap,
+	asPath,
+	lang,
+}: {
+	cityCode: string;
+	citiesMap:
+		| Record<string, { urlSlugs?: Record<string, string> } | undefined>
+		| null
+		| undefined;
+	asPath: string;
+	lang: string;
+}) => {
+	const currentUrlPath = asPath.split('?')[0];
+	const search = asPath.includes('?') ? `?${asPath.split('?')[1]}` : '';
+	const apiLang = getApiString(lang);
+	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
+
+	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
+		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+
+		if (normalizedCurrentPath !== normalizedCorrectUrl) {
+			return {
+				redirect: {
+					destination: `${correctLangUrl}${search}`,
+					permanent: true as const,
+				},
+			};
+		}
+	}
+
+	return null;
 };

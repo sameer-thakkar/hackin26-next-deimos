@@ -3,6 +3,12 @@ import { connect, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCityCode as getZCurrentCityCode,
+	getCurrentCityTimeZone as getZCurrentCityTimeZone,
+} from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Button } from '@headout/eevee';
@@ -37,13 +43,14 @@ import {
 import {
 	getBooking,
 	getCheckoutMetadataById,
-	getCurrentCityTimeZone,
+	getCurrentLanguageCode,
 	getDomainConfig,
 	getPricing,
 	getProduct,
 	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
 import { isFreeGuidedTour } from 'Utils/tourUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	setBookingTime,
@@ -53,9 +60,7 @@ import {
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
-import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -255,7 +260,9 @@ const BottomBarElements = ({
 	ctaText = null,
 	showOnlyCta = false,
 }: any) => {
+	const intl = useIntlAdapter();
 	const router = useRouter();
+	const lang = useSelector(getCurrentLanguageCode) || 'en';
 	const {
 		isLiveInventoryCheckInProgress,
 		requestLiveInventoryCheckByProduct,
@@ -372,7 +379,7 @@ const BottomBarElements = ({
 
 				const selectStageRoute = getBookingFlowRoute({
 					stage: BOOKING_FLOW_STAGE.SELECT,
-					lang: router.query.lang,
+					lang: router.query.lang || lang,
 					date: selectedDate,
 					whitelistedQueryparams: { showInventoryPopup: true },
 				});
@@ -380,7 +387,7 @@ const BottomBarElements = ({
 				const selectStageUrl = getBookingFlowUrl({
 					id,
 					stage: BOOKING_FLOW_STAGE.SELECT,
-					lang: router.query.lang,
+					lang: router.query.lang || lang,
 					date: selectedDate,
 					whitelistedQueryparams: { showInventoryPopup: true },
 				});
@@ -392,7 +399,7 @@ const BottomBarElements = ({
 		}
 
 		trackBookingFlowCTAClick({
-			Label: EN.NEXT,
+			Label: intl.t('NEXT'),
 			tgid: id,
 			flowType,
 			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
@@ -430,6 +437,7 @@ const BottomBarElements = ({
 				checkoutMetadata,
 				experienceTimeZone,
 				selectedTourId,
+				intl,
 			});
 		}
 		if (showDateOnly) {
@@ -520,10 +528,9 @@ const BottomBarElements = ({
 						<WalletSmall />
 					</div>
 					<div>
-						{
-							strings.RESERVE_NOW_PAY_LATER
-								.BOOK_NOW_PAY_LATER_AT_CHECKOUT
-						}
+						{intl.t(
+							'RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER_AT_CHECKOUT',
+						)}
 					</div>
 				</div>
 			</Conditional>
@@ -568,7 +575,7 @@ const BottomBarElements = ({
 					<Button
 						as='button'
 						onClick={onClick}
-						primaryText={ctaText || strings.NEXT}
+						primaryText={ctaText || intl.t('NEXT')}
 						state={
 							isButtonLoading
 								? 'loading'
@@ -596,10 +603,16 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	pricing: getPricing(state, ownProps.id),
 	product: getProduct(state, ownProps.id),
 	domainConfig: getDomainConfig(state),
-	experienceTimeZone: getCurrentCityTimeZone(state),
+	experienceTimeZone: getZCurrentCityTimeZone(ownProps?.zState),
 	checkoutMetadata: getCheckoutMetadataById({ state, id: ownProps.id }),
 });
 
-const BottomBar = connect(mapStateToProps)(BottomBarElements);
+const ConnectedBottomBar = connect(mapStateToProps)(BottomBarElements);
+const BottomBar = withZustandStore(ConnectedBottomBar, {
+	selector: state => ({
+		currentCityCode: getZCurrentCityCode(state),
+		cities: getZCitiesMap(state),
+	}),
+});
 
 export default BottomBar;

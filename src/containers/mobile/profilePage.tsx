@@ -41,6 +41,8 @@ import {
 	removePageQuery,
 } from 'Utils/urlUtils';
 import { openZendeskChatWidget } from 'Utils/zenchatUtils';
+import type { TIntlAdapter } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchCurrencies } from 'Thunks/currency';
 import { fetchUserDetails, signOut, updateAffiliateDetails } from 'Thunks/user';
@@ -53,7 +55,6 @@ import {
 	PROFILE_PAGE_MODAL,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -344,6 +345,7 @@ type ProfilePageElementsProps = {
 	cookies?: any;
 	location?: any;
 	isUserInfoLoading?: boolean;
+	intl: TIntlAdapter;
 };
 
 type ProfilePageElementsState = any;
@@ -455,12 +457,12 @@ class ProfilePageElements extends React.Component<
 	}
 
 	getLoggedOutContent() {
-		const { user } = this.props;
+		const { user, intl } = this.props;
 		return (
 			<div className='logged-out-content'>
 				<div className='banner'>
 					<div className='gift-text'>
-						{strings.LOGIN_MODAL.SUBTITLE}
+						{intl.t('LOGIN_MODAL.SUBTITLE')}
 					</div>
 					<div className='gift-svg'>
 						<GiftSvg />
@@ -474,7 +476,7 @@ class ProfilePageElements extends React.Component<
 	}
 
 	getWalletInfo() {
-		const { user, params } = this.props;
+		const { user, params, intl } = this.props;
 		const { lang } = params;
 		if (!user) return null;
 
@@ -482,7 +484,7 @@ class ProfilePageElements extends React.Component<
 			<a href={`${lang ? '/[lang]' : ''}/profile/[profileTypePage]`}>
 				<div className='profile-page-item wallet'>
 					<div className='left-side'>
-						<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
+						<LSpan>{intl.t('UPP_TABS.CREDITS')}</LSpan>
 					</div>
 					<div className='right-side'>
 						<div className='wallet-credits'>
@@ -495,7 +497,7 @@ class ProfilePageElements extends React.Component<
 	}
 
 	getSavedCardsInfo = () => {
-		const { user } = this.props;
+		const { user, intl } = this.props;
 		const isDektop = PlatformUtils.isDesktop();
 		if (!user || isDektop) return null;
 
@@ -512,7 +514,7 @@ class ProfilePageElements extends React.Component<
 					}}
 				>
 					<div className='left-side'>
-						<LSpan>{strings.SAVED_CARDS.TITLE}</LSpan>
+						<LSpan>{intl.t('SAVED_CARDS.TITLE')}</LSpan>
 					</div>
 
 					<div className='right-side'>
@@ -527,11 +529,11 @@ class ProfilePageElements extends React.Component<
 	};
 
 	getCityInfo() {
-		const { currentCity, params } = this.props;
+		const { currentCity, params, intl } = this.props;
 		const { lang } = params;
 		const cityName = currentCity
 			? currentCity?.displayName
-			: strings.SEARCH_BAR.SELECT;
+			: intl.t('SEARCH_BAR.SELECT');
 		return (
 			<div
 				className='profile-page-item city'
@@ -542,7 +544,7 @@ class ProfilePageElements extends React.Component<
 				}
 			>
 				<div className='left-side'>
-					<span>{strings.PROFILE_PAGE.CITY}</span>
+					<span>{intl.t('PROFILE_PAGE.CITY')}</span>
 				</div>
 				<div className='right-side'>
 					<Link
@@ -559,14 +561,14 @@ class ProfilePageElements extends React.Component<
 		);
 	}
 	getAcounDeleteSection = () => {
-		const { user } = this.props;
+		const { user, intl } = this.props;
 		const isDektop = PlatformUtils.isDesktop();
 		if (!user || isDektop) return null;
 		return (
 			<div className='profile-page-item'>
 				<Link href={`/profile/account-settings`}>
 					<div className='left-side'>
-						<LSpan>{strings.SETTINGS}</LSpan>
+						<LSpan>{intl.t('SETTINGS')}</LSpan>
 					</div>
 
 					<div className='right-side'>
@@ -610,7 +612,7 @@ class ProfilePageElements extends React.Component<
 	}
 
 	getLogoutLink() {
-		const { user, onSignOut, cookies } = this.props;
+		const { user, onSignOut, cookies, intl } = this.props;
 		return (
 			<Conditional if={user}>
 				<div className='profile-page-item sign-out'>
@@ -624,7 +626,7 @@ class ProfilePageElements extends React.Component<
 								onSignOut({ cookies });
 							}}
 						>
-							{strings.UPP_TABS.SIGN_OUT}
+							{intl.t('UPP_TABS.SIGN_OUT')}
 						</LSpan>
 					</div>
 				</div>
@@ -633,10 +635,11 @@ class ProfilePageElements extends React.Component<
 	}
 
 	getHelpSection = () => {
+		const { intl } = this.props;
 		return (
 			<div className='help-section'>
 				<LSpan className='section-header'>
-					{strings.CMN_CONTACT.help}
+					{intl.t('CMN_CONTACT.help')}
 				</LSpan>
 				<div
 					className='profile-page-item'
@@ -652,7 +655,7 @@ class ProfilePageElements extends React.Component<
 						className='left-side'
 					>
 						<div className='left-side'>
-							<LSpan>{strings.CMN_CONTACT.chat}</LSpan>
+							<LSpan>{intl.t('CMN_CONTACT.chat')}</LSpan>
 						</div>
 						<div className='right-side'>
 							<RightNoTailArrow className='down-arrow' />
@@ -670,7 +673,7 @@ class ProfilePageElements extends React.Component<
 				>
 					<>
 						<div className='left-side'>
-							<LSpan>{strings.UPP_TABS.FAQ_SHORT}</LSpan>
+							<LSpan>{intl.t('UPP_TABS.FAQ_SHORT')}</LSpan>
 						</div>
 						<div className='right-side'>
 							<RightNoTailArrow className='down-arrow' />
@@ -681,44 +684,52 @@ class ProfilePageElements extends React.Component<
 		);
 	};
 
-	getLegalSection = (lang: any) => (
-		<div className='legal-section'>
-			<LSpan className='section-header'>{strings.UPP_TABS.LEGAL}</LSpan>
-			{this.getSimpleLink(
-				'',
-				strings.FT_PRIVACY_POLICY,
-				`${lang ? `/${lang}` : ''}/privacy-policy`,
-				`${lang ? '/[lang]' : ''}/profile/privacy-policy`,
-				true,
-				() =>
-					this.trackPageEventHandler(
-						ANALYTICS_EVENTS.PROFILE_PAGE.PRIVACY_POLICY,
-					),
-			)}
-			{this.getSimpleLink(
-				'',
-				strings.FT_TERMS_USE,
-				`${lang ? `/${lang}` : ''}/terms-of-use`,
-				`${lang ? '/[lang]' : ''}/terms-of-use`,
-				true,
-				() =>
-					this.trackPageEventHandler(
-						ANALYTICS_EVENTS.PROFILE_PAGE.TERMS_OF_USAGE,
-					),
-			)}
-		</div>
-	);
+	getLegalSection = (lang: any) => {
+		const { intl } = this.props;
+		return (
+			<div className='legal-section'>
+				<LSpan className='section-header'>
+					{intl.t('UPP_TABS.LEGAL')}
+				</LSpan>
+				{this.getSimpleLink(
+					'',
+					intl.t('FT_PRIVACY_POLICY'),
+					`${lang ? `/${lang}` : ''}/privacy-policy`,
+					`${lang ? '/[lang]' : ''}/profile/privacy-policy`,
+					true,
+					() =>
+						this.trackPageEventHandler(
+							ANALYTICS_EVENTS.PROFILE_PAGE.PRIVACY_POLICY,
+						),
+				)}
+				{this.getSimpleLink(
+					'',
+					intl.t('FT_TERMS_USE'),
+					`${lang ? `/${lang}` : ''}/terms-of-use`,
+					`${lang ? '/[lang]' : ''}/terms-of-use`,
+					true,
+					() =>
+						this.trackPageEventHandler(
+							ANALYTICS_EVENTS.PROFILE_PAGE.TERMS_OF_USAGE,
+						),
+				)}
+			</div>
+		);
+	};
 
-	getBottomSection = () => (
-		<div className='bottom-section'>
-			<div className='profile-page-item bottom-item'>
-				<span>Headout Inc.</span>
+	getBottomSection = () => {
+		const { intl } = this.props;
+		return (
+			<div className='bottom-section'>
+				<div className='profile-page-item bottom-item'>
+					<span>Headout Inc.</span>
+				</div>
+				<div className='profile-page-item bottom-item'>
+					<LSpan>{intl.t('FT_MADE_WITH_LOVE_IN_HEADOUT')}</LSpan>
+				</div>
 			</div>
-			<div className='profile-page-item bottom-item'>
-				<LSpan>{strings.FT_MADE_WITH_LOVE_IN_HEADOUT}</LSpan>
-			</div>
-		</div>
-	);
+		);
+	};
 
 	getCurrencySelectorModal() {
 		return (
@@ -728,7 +739,6 @@ class ProfilePageElements extends React.Component<
 				onClose={this.deactivateModal}
 				isSelectorModal
 			>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<CurrencySelector deactivateModal={this.deactivateModal} />
 			</PopUpSlide>
 		);
@@ -743,7 +753,6 @@ class ProfilePageElements extends React.Component<
 				isSelectorModal
 				zIndex={100002}
 			>
-				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<LanguageSelector deactivateModal={this.deactivateModal} />
 			</PopUpSlide>
 		);
@@ -780,14 +789,14 @@ class ProfilePageElements extends React.Component<
 	};
 
 	getChangeLanguage = () => {
-		const { languages, languageCode } = this.props;
+		const { languages, languageCode, intl } = this.props;
 		return (
 			<div
 				className='profile-page-item'
 				onClick={this.changeLanguageOnClick}
 			>
 				<div className='left-side'>
-					<LSpan>{strings.LANGUAGE}</LSpan>
+					<LSpan>{intl.t('LANGUAGE')}</LSpan>
 				</div>
 
 				<Conditional if={languages}>
@@ -842,8 +851,14 @@ class ProfilePageElements extends React.Component<
 	};
 
 	render() {
-		const { user, cookies, helmetFunctions, params, isUserInfoLoading } =
-			this.props;
+		const {
+			user,
+			cookies,
+			helmetFunctions,
+			params,
+			isUserInfoLoading,
+			intl,
+		} = this.props;
 		const { lang } = params;
 
 		return (
@@ -857,8 +872,8 @@ class ProfilePageElements extends React.Component<
 				<ProfilePageBody className='profile-page-body'>
 					<LSpan className='section-header'>
 						{user
-							? strings.UPP_TABS.MY_ACCOUNT
-							: strings.UPP_TABS.SETTINGS}
+							? intl.t('UPP_TABS.MY_ACCOUNT')
+							: intl.t('UPP_TABS.SETTINGS')}
 					</LSpan>
 					{user ? (
 						<div
@@ -876,7 +891,9 @@ class ProfilePageElements extends React.Component<
 								className='simple-link'
 							>
 								<div className='left-side'>
-									<span>{strings.UPP_TABS.RESERVATIONS}</span>
+									<span>
+										{intl.t('UPP_TABS.RESERVATIONS')}
+									</span>
 								</div>
 								<div className='right-side'>
 									<RightNoTailArrow className='down-arrow' />
@@ -941,6 +958,11 @@ const mapDispatchToProps = (dispatch: any) => ({
 
 const connectProfilePage = connect(mapStateToProps, mapDispatchToProps);
 
-const ProfilePage = connectProfilePage(ProfilePageElements);
+const ProfilePageWithIntl = (props: Omit<ProfilePageElementsProps, 'intl'>) => {
+	const intl = useIntlAdapter();
+	return <ProfilePageElements {...props} intl={intl} />;
+};
+
+const ProfilePage = connectProfilePage(ProfilePageWithIntl);
 
 export default withCookies(ProfilePage);

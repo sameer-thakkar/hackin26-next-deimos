@@ -2,6 +2,8 @@ import React from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { shallow } from 'zustand/shallow';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import BreadCrumb from 'Components/common/breadCrumb';
 
@@ -10,7 +12,9 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
-import { getCitiesMap, getHost, getProduct } from 'Utils/stateUtils';
+import { getProduct } from 'Utils/stateUtils';
+import { selectCityContext } from 'Utils/zustandUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 type TPagePadding = '16px' | '24px';
 
@@ -26,8 +30,6 @@ type BreadCrumbsProps = {
 	product?: any;
 	currentPage?: string;
 	params?: any;
-	citiesMap?: any;
-	currentCityCode: string;
 	shouldShowEntities: { showCategory: boolean; showSubCategory: boolean };
 	pagePadding?: TPagePadding;
 };
@@ -35,11 +37,15 @@ type BreadCrumbsProps = {
 const BreadCrumbs = ({
 	params,
 	product,
-	currentCityCode,
-	citiesMap,
 	shouldShowEntities,
 	pagePadding = '24px',
 }: BreadCrumbsProps) => {
+	const intl = useIntlAdapter();
+	const { cities: citiesMap, currentCityCode } = useZStore(
+		selectCityContext,
+		shallow,
+	);
+
 	if (!product) return null;
 	const {
 		city: { code },
@@ -51,6 +57,7 @@ const BreadCrumbs = ({
 		product,
 		city: currentCity,
 		lang,
+		intl,
 		...shouldShowEntities,
 	});
 
@@ -79,9 +86,6 @@ const BreadCrumbs = ({
 
 const mapStateToProps = (state: any, ownProps: any) => ({
 	product: getProduct(state, ownProps.params.id),
-	citiesMap: getCitiesMap(state),
-	currentCityCode: state?.city?.currentCityCode,
-	host: getHost(state),
 });
 
 const createBreadCrumbsPage = (comp: any) => connect(mapStateToProps)(comp);

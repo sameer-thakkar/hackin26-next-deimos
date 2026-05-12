@@ -7,9 +7,9 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Image from 'Components/common/image';
 
 import useOnScreen from 'Hooks/useOnScreen';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { PARTNERS_IMAGES } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import { SpaceBlock } from './spaceBlock';
 
@@ -56,6 +56,7 @@ const StyledSectionHeaderContainer = styled.div`
 `;
 
 const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
+	const intl = useIntlAdapter();
 	const imageWidth = !isMobile ? 160 : 100;
 	const imageHeight = !isMobile ? 100 : 60;
 	const containerRef = useRef(null);
@@ -69,7 +70,7 @@ const PartnersSection = ({ onScrollIntoView, isMobile }: any) => {
 		<SectionContainer ref={containerRef}>
 			<StyledSectionHeaderContainer>
 				<FeedSectionHeader
-					title={strings.PARTNERS_SECTION_HEADING}
+					title={intl.t('PARTNERS_SECTION_HEADING')}
 					headingType={'h2'}
 					onScrollIntoView={onScrollIntoView}
 				/>
