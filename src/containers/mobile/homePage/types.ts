@@ -4,6 +4,7 @@ import type { TSupportedLanguageCode } from '@headout/espeon/constants/localisat
 export type TSupportedLang = TSupportedLanguageCode;
 
 export type THomePageProps = {
+	deviceType?: string;
 	params?: { lang?: string | string[] };
 	lang?: TSupportedLang;
 	host?: string;

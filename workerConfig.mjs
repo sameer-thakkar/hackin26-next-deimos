@@ -5,6 +5,11 @@ export const withNextPwa = nextPwa({
     disable: process.env.NODE_ENV === 'development',
     sw: 'service-worker.js',
     register: false, // we manually register after 12s.
+    // The English home document (`/`) carries SSR-only form-factor state in
+    // `__NEXT_DATA__`, so SW start-url caching can replay a mobile shell into a
+    // desktop tab (and vice versa). Keep the document out of the SW cache.
+    cacheStartUrl: false,
+    dynamicStartUrl: false,
     publicExcludes: [
         '!**/*'
     ], // disables caching of all files from public folder

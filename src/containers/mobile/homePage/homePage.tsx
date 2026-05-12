@@ -139,7 +139,13 @@ const selectHeadoutPicksProductIds = (state: any) =>
 const HomePage = (props: THomePageProps) => {
 	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
-	const { params, location, helmetFunctions, lang: appLang } = props;
+	const {
+		deviceType,
+		params,
+		location,
+		helmetFunctions,
+		lang: appLang,
+	} = props;
 	const query = params ?? location?.query;
 	const queryLang =
 		typeof query?.lang === 'string'
@@ -171,7 +177,10 @@ const HomePage = (props: THomePageProps) => {
 	return (
 		<div className={cx(homePageWrapperStyles, 'feed-page-wrapper')}>
 			<HelmetUtilities {...(helmetFunctions ?? {})} />
-			<StaticBanner banner={BANNER_HOMEPAGE_MOBILE} />
+			<StaticBanner
+				banner={BANNER_HOMEPAGE_MOBILE}
+				deviceType={deviceType}
+			/>
 			<div id={HOME_PAGE_CONTENT_START_ID} />
 			<WhyHeadoutSection />
 			<RecentlyViewedProductList

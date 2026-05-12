@@ -108,6 +108,7 @@ type HomePageProps = {
 	cookies?: any;
 	host?: string;
 	countryCode?: string;
+	deviceType?: string;
 	headoutPicksProductIds: number[];
 	location?: any;
 	helmetFunctions?: any;
@@ -120,6 +121,7 @@ const HomePage = ({
 	headoutPicksProductIds,
 	location,
 	helmetFunctions,
+	deviceType,
 	onMountDispatch,
 }: HomePageProps) => {
 	const intl = useIntlAdapter();
@@ -168,6 +170,7 @@ const HomePage = ({
 			<HelmetUtilities {...helmetFunctions} />
 			<StaticBanner
 				banner={BANNER_HOMEPAGE}
+				deviceType={deviceType}
 				searchBarProps={{
 					searchLocation: SEARCH_LOCATION.LEFT,
 					location: resolvedLocation,

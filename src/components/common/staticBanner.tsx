@@ -11,6 +11,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
+	DEVICE_TYPE,
 	HOME_PAGE_FALLBACK_BANNER_DWEB,
 	HOME_PAGE_FALLBACK_BANNER_MWEB,
 	HOME_PAGE_VIDEO_BANNER_DWEB,
@@ -126,6 +127,7 @@ const StyledOverlay = styled.div`
 
 type Props = {
 	banner: { redirectUrl: string; imageUrl: string };
+	deviceType?: string;
 	searchBarProps?: any;
 };
 
@@ -134,10 +136,13 @@ const percentageSeen = (scrollPosY: any, isMobile: any) => {
 	return scrollPosY / height;
 };
 
-const StaticBanner = ({ searchBarProps }: Props) => {
+const StaticBanner = ({ deviceType, searchBarProps }: Props) => {
 	const intl = useIntlAdapter();
 	const bannerRef = useRef(null);
-	const isMobile = !PlatformUtils.isDesktop();
+	const isMobile =
+		deviceType != null
+			? deviceType !== DEVICE_TYPE.DESKTOP
+			: !PlatformUtils.isDesktop();
 
 	useEffect(() => {
 		if (!bannerRef.current) return;
@@ -164,6 +169,7 @@ const StaticBanner = ({ searchBarProps }: Props) => {
 			observer.disconnect();
 			document.removeEventListener('scroll', onScroll);
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	return (

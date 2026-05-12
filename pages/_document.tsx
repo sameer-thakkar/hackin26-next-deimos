@@ -173,6 +173,8 @@ class MyDocument extends Document {
 			host,
 			// @ts-expect-error TS(2339): Property 'favicon' does not exist on type 'Readonl... Remove this comment to see the full error message
 			favicon,
+			// @ts-expect-error TS(2339): Property 'deviceType' does not exist on type 'Readonly<R... Remove this comment to see the full error message
+			deviceType,
 			// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<R... Remove this comment to see the full error message
 			lang,
 			// @ts-expect-error TS(2339): Property 'pathname' does not exist on type 'Readon... Remove this comment to see the full error message
@@ -286,7 +288,7 @@ class MyDocument extends Document {
 							/>
 						</>
 					)}
-					{PlatformUtils.isDesktop() ? null : (
+					{deviceType === DEVICE_TYPE.DESKTOP ? null : (
 						<meta
 							name='viewport'
 							content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no,viewport-fit=cover'
