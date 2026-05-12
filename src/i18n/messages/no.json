@@ -3977,5 +3977,14 @@
 		"RATED_HIGHLY": "Rated highly by",
 		"RATED_HIGHLY_LINE2": "Headout guests",
 		"DESKTOP_ONLY_MESSAGE": "Built for mobile only"
+	},
+	"HO_PROMISE_CARD": {
+		"KNOW_MORE": "Finn ut mer",
+		"EXPERIENCE_GUARANTEE_TITLE": "100 % opplevelsesgaranti",
+		"EXPERIENCE_GUARANTEE_DESC": "Få pengene tilbake hvis opplevelsen ikke skjer som lovet.",
+		"VALID_TICKET_TITLE": "100 % billettgaranti",
+		"VALID_TICKET_DESC": "Få billettene i tide, til den opplevelsen du har bestilt.",
+		"SUPPORT_TITLE": "100 % assistansegaranti",
+		"SUPPORT_DESC": "Tilgjengelig før, under og etter reisen på alle språk."
 	}
 }

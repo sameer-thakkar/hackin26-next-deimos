@@ -3977,5 +3977,14 @@
 		"RATED_HIGHLY": "Rated highly by",
 		"RATED_HIGHLY_LINE2": "Headout guests",
 		"DESKTOP_ONLY_MESSAGE": "Built for mobile only"
+	},
+	"HO_PROMISE_CARD": {
+		"KNOW_MORE": "Dowiedz się więcej",
+		"EXPERIENCE_GUARANTEE_TITLE": "100% gwarancja udanej wycieczki",
+		"EXPERIENCE_GUARANTEE_DESC": "Uzyskaj zwrot pieniędzy, jeśli Twoja wycieczka nie potoczy się tak, jak obiecywano.",
+		"VALID_TICKET_TITLE": "100% gwarancja dotycząca biletów",
+		"VALID_TICKET_DESC": "Otrzymuj bilety na zarezerwowaná wycieczkę na czas.",
+		"SUPPORT_TITLE": "100% gwarancja pomocy",
+		"SUPPORT_DESC": "Dostępne przed, w trakcie i po Twojej wycieczce, we wszystkich językach."
 	}
 }

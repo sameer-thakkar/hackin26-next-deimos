@@ -3977,5 +3977,14 @@
 		"RATED_HIGHLY": "Rated highly by",
 		"RATED_HIGHLY_LINE2": "Headout guests",
 		"DESKTOP_ONLY_MESSAGE": "Built for mobile only"
+	},
+	"HO_PROMISE_CARD": {
+		"KNOW_MORE": "Scopri di più",
+		"EXPERIENCE_GUARANTEE_TITLE": "Garanzia dell’esperienza al 100%",
+		"EXPERIENCE_GUARANTEE_DESC": "Ottieni un rimborso se la tua esperienza non va come promesso.",
+		"VALID_TICKET_TITLE": "Garanzia del 100% sui biglietti",
+		"VALID_TICKET_DESC": "Ricevi i biglietti in tempo per l’esperienza che hai prenotato.",
+		"SUPPORT_TITLE": "Garanzia di assistenza al 100%",
+		"SUPPORT_DESC": "Disponibile prima, durante e dopo il viaggio in tutte le lingue."
 	}
 }

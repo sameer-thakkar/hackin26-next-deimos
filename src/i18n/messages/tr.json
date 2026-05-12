@@ -3977,5 +3977,14 @@
 		"RATED_HIGHLY": "Rated highly by",
 		"RATED_HIGHLY_LINE2": "Headout guests",
 		"DESKTOP_ONLY_MESSAGE": "Built for mobile only"
+	},
+	"HO_PROMISE_CARD": {
+		"KNOW_MORE": "Daha fazla bilgi edinin",
+		"EXPERIENCE_GUARANTEE_TITLE": "%100 Memnuniyet Garantisi",
+		"EXPERIENCE_GUARANTEE_DESC": "Deneyiminiz vaat edildiği şekilde gerçekleşmezse ücret iadesi alırsınız.",
+		"VALID_TICKET_TITLE": "%100 bilet garantisi",
+		"VALID_TICKET_DESC": "Deneyiminiz için gerekli biletler, tam zamanında tarafınıza ulaştırılır.",
+		"SUPPORT_TITLE": "%100 destek garantisi",
+		"SUPPORT_DESC": "Seyahat öncesinde, sırasında ve sonrasında tüm dillerde destek hizmetimiz mevcuttur."
 	}
 }

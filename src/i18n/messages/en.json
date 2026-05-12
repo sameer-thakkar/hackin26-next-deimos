@@ -3977,5 +3977,14 @@
 		"RATED_HIGHLY": "Rated highly by",
 		"RATED_HIGHLY_LINE2": "Headout guests",
 		"DESKTOP_ONLY_MESSAGE": "Built for mobile only"
+	},
+	"HO_PROMISE_CARD": {
+		"KNOW_MORE": "Know more",
+		"EXPERIENCE_GUARANTEE_TITLE": "100% experience guarantee",
+		"EXPERIENCE_GUARANTEE_DESC": "Get a refund if your experience doesn't happen as promised.",
+		"VALID_TICKET_TITLE": "100% ticket guarantee",
+		"VALID_TICKET_DESC": "Receive tickets on time, for the experience you've booked.",
+		"SUPPORT_TITLE": "100% assistance guarantee",
+		"SUPPORT_DESC": "Available before, during, and after your trip."
 	}
 }

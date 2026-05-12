@@ -504,6 +504,7 @@ export const ANALYTICS_EVENTS = {
 		CITY_CARD_CLICKED: 'Creator Experiment City Card Clicked',
 	},
 	WEB_VITALS_CAPTURED: 'Web Vitals Captured',
+	GUARANTEE_PROGRAM_CLICKED: 'Guarantee Program Clicked',
 };
 
 export const SELECT_PAGE = {

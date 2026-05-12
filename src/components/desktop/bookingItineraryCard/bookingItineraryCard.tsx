@@ -3,7 +3,10 @@ import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { Box } from '@headout/eevee';
+
 import Conditional from 'Components/common/conditional';
+import { HOPromiseCard } from 'Components/common/hoPromiseCard';
 import RenderOneOf from 'Components/common/renderOneOf';
 import CheckoutGuideTipNudge from 'Components/common/scarcityBoosters/CheckoutGuideTipNudge';
 import { CheckoutLikelyToSellBooster } from 'Components/common/scarcityBoosters/CheckoutLikelyToSellBooster';
@@ -295,6 +298,11 @@ export const BookingItineraryCard = ({
 					<CheckoutLikelyToSellBooster />
 					{null}
 				</RenderOneOf>
+			</Conditional>
+			<Conditional if={isOnSelectPage}>
+				<Box marginTop='space.16'>
+					<HOPromiseCard />
+				</Box>
 			</Conditional>
 		</StickyContainer>
 	);

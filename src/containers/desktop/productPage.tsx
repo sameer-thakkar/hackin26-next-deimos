@@ -18,7 +18,6 @@ import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
 import { css as pixieCss } from '@headout/pixie/css';
 import { token } from '@headout/pixie/tokens';
 
-import HeadoutPitch from 'Containers/common/headoutPitch';
 import ProductPageBase, {
 	connectProductPage,
 	wrapProductPageWithIntl,
@@ -31,6 +30,7 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
+import { HOPromiseCard } from 'Components/common/hoPromiseCard';
 import LazyComponent from 'Components/common/lazyComponent';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SpaceBlock } from 'Components/common/spaceBlock';
@@ -782,11 +782,9 @@ class ProductPageElements extends ProductPageBase {
 					/>
 				</RenderOneOf>
 
-				<HeadoutPitch
-					isSwitchedToOriginalLang={
-						this.state.isSwitchedToOriginalLang
-					}
-				/>
+				<Box marginTop='space.16'>
+					<HOPromiseCard />
+				</Box>
 			</>
 		);
 	};
