@@ -172,9 +172,13 @@ const buildBrowserLanguageRedirectPath = ({
 		return `/${supportedLang}${asPath}`;
 	}
 
-	const pathWithoutLang = paramLang
-		? asPath.replace(`/${paramLang}/`, '/')
-		: asPath;
+	// Affiliate flow strips an existing locale prefix from the pathname. Only do
+	// that when the first segment is actually a supported locale — otherwise we
+	// match collection/tour slugs (e.g. `/tour-name-c-238/`) and delete them.
+	const pathWithoutLang =
+		paramLang && ACTIVE_LANGUAGE_CODES.includes(paramLang)
+			? asPath.replace(`/${paramLang}/`, '/')
+			: asPath;
 	const [path, qs] = `/${supportedLang}${pathWithoutLang}`.split('?');
 	if (!qs) {
 		return path;
@@ -219,12 +223,13 @@ export const getAudioGuideRedirect = (
 
 const hasCanonicalLangInPath = (
 	languageFromUrl?: string,
-	paramLang?: string,
+	pathLocaleSegment?: string,
 ) => {
 	return (
 		!!languageFromUrl &&
-		!!paramLang &&
-		languageFromUrl !== paramLang &&
+		!!pathLocaleSegment &&
+		ACTIVE_LANGUAGE_CODES.includes(pathLocaleSegment) &&
+		languageFromUrl !== pathLocaleSegment &&
 		ACTIVE_LANGUAGE_CODES.includes(languageFromUrl)
 	);
 };
@@ -366,8 +371,12 @@ export const getCookieLanguageRedirect = (
 	const pathSegments = getPathSegments(pagePath);
 	const firstSegment = pathSegments[0];
 	const isAffiliateTraffic = url.searchParams.has(QUERY_PARAM.AFFILIATE_CODE);
+	const isConfirmedLocale =
+		firstSegment &&
+		ACTIVE_LANGUAGE_CODES.includes(firstSegment.toLowerCase());
 	const hasExplicitLangInUrl =
-		looksLikeLocaleSegment(firstSegment) && !isAffiliateTraffic;
+		looksLikeLocaleSegment(firstSegment) &&
+		(!isAffiliateTraffic || isConfirmedLocale);
 
 	if (hasExplicitLangInUrl) {
 		return null;
@@ -413,7 +422,10 @@ export const getBrowserLanguageRedirect = (
 
 	const supportedLang = getSupportedBrowserLanguage(acceptLanguageHeader);
 	const isNonDefaultLang = supportedLang !== DEFAULT_LANGUAGE_CODE;
-	const isAffiliateWithForcedLang = isAffiliateTraffic && !!paramLang;
+	const isAffiliateWithForcedLang =
+		isAffiliateTraffic &&
+		looksLikeLocaleSegment(firstSegment) &&
+		ACTIVE_LANGUAGE_CODES.includes(paramLang);
 	const shouldRedirectToSupportedLang =
 		supportedLang &&
 		(isNonDefaultLang || isAffiliateWithForcedLang) &&

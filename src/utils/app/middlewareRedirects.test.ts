@@ -97,6 +97,16 @@ describe('middlewareRedirects', () => {
 		});
 	});
 
+	it('does not treat languageCode query as conflicting when the first segment is not a locale (collection slug)', () => {
+		const redirect = getLanguageRedirect(
+			new URL(
+				`https://www.headout.com/crazy-horse-paris-tickets-c-238/?${LANGUAGE_CODE_QUERY_PARAM}=en&utm_source=x`,
+			),
+		);
+
+		expect(redirect).toBeNull();
+	});
+
 	it('returns null for non-locale first path segments', () => {
 		const redirect = getLanguageRedirect(
 			new URL('https://www.headout.com/adsklndasd/privacy-policy/'),
@@ -255,18 +265,168 @@ describe('middlewareRedirects', () => {
 		expect(redirect).toBeNull();
 	});
 
-	it('replaces affiliate lang prefixes using the browser language', () => {
+	it('affiliate: redirects to browser lang when no locale prefix and browser is non-default', () => {
 		const redirect = getBrowserLanguageRedirect(
 			new URL(
-				'https://www.headout.com/es/search/?affiliate_code=test&languageCode=es',
+				'https://www.headout.com/grand-egyptian-museum-tickets-c-5223/?utm_campaign=it&affiliate_code=dDxiP1&utm_content=link&utm_medium=affiliate&utm_source=grande-museo-egizio.it&languageCode=pt&currencyCode=EUR',
 			),
 			{
-				acceptLanguageHeader: 'de-DE,de;q=0.9,en;q=0.8',
+				acceptLanguageHeader: 'nl,en;q=0.9',
 			},
 		);
 
 		expect(redirect).toEqual({
-			destination: '/de/search/?affiliate_code=test&languageCode=de',
+			destination:
+				'/nl/grand-egyptian-museum-tickets-c-5223/?utm_campaign=it&affiliate_code=dDxiP1&utm_content=link&utm_medium=affiliate&utm_source=grande-museo-egizio.it&languageCode=nl&currencyCode=EUR',
+			permanent: false,
+		});
+	});
+
+	it('affiliate: replaces existing locale prefix with browser lang', () => {
+		const redirect = getBrowserLanguageRedirect(
+			new URL(
+				'https://www.headout.com/pt/grand-egyptian-museum-tickets-c-5223/?utm_campaign=it&affiliate_code=dDxiP1&utm_content=link&utm_medium=affiliate&utm_source=grande-museo-egizio.it&languageCode=pt&currencyCode=EUR',
+			),
+			{
+				acceptLanguageHeader: 'ru,en;q=0.9',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination:
+				'/ru/grand-egyptian-museum-tickets-c-5223/?utm_campaign=it&affiliate_code=dDxiP1&utm_content=link&utm_medium=affiliate&utm_source=grande-museo-egizio.it&languageCode=ru&currencyCode=EUR',
+			permanent: false,
+		});
+	});
+
+	it('affiliate: no redirect when locale prefix already matches browser lang', () => {
+		const redirect = getBrowserLanguageRedirect(
+			new URL(
+				'https://www.headout.com/nl/grand-egyptian-museum-tickets-c-5223/?affiliate_code=dDxiP1&languageCode=nl&currencyCode=EUR',
+			),
+			{
+				acceptLanguageHeader: 'nl,en;q=0.9',
+			},
+		);
+
+		expect(redirect).toBeNull();
+	});
+
+	it('affiliate: no redirect when browser lang is English (default) — prevents /en/ loop', () => {
+		const redirect = getBrowserLanguageRedirect(
+			new URL(
+				'https://www.headout.com/grand-egyptian-museum-tickets-c-5223/?affiliate_code=dDxiP1&languageCode=pt&currencyCode=EUR',
+			),
+			{
+				acceptLanguageHeader: 'en,nl;q=0.9,ru;q=0.8',
+			},
+		);
+
+		expect(redirect).toBeNull();
+	});
+
+	it('affiliate: cookie lang skips browser detection entirely', () => {
+		const redirect = getBrowserLanguageRedirect(
+			new URL(
+				'https://www.headout.com/crazy-horse-paris-tickets-c-238/?affiliate_code=2HpAZU&languageCode=en&currencyCode=USD',
+			),
+			{
+				acceptLanguageHeader: 'nl,en;q=0.9',
+				cookieLang: 'fr',
+			},
+		);
+
+		expect(redirect).toBeNull();
+	});
+
+	it('affiliate: cookie lang redirects via getCookieLanguageRedirect for affiliate URLs', () => {
+		const redirect = getCookieLanguageRedirect(
+			new URL(
+				'https://www.headout.com/crazy-horse-paris-tickets-c-238/?affiliate_code=2HpAZU&languageCode=en&currencyCode=USD',
+			),
+			{
+				cookieLang: 'fr',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination:
+				'/fr/crazy-horse-paris-tickets-c-238/?affiliate_code=2HpAZU&languageCode=en&currencyCode=USD',
+			permanent: false,
+		});
+	});
+
+	it('affiliate: no redirect loop when cookie matches locale prefix', () => {
+		const redirect = getBrowserLanguageRedirect(
+			new URL(
+				'https://www.headout.com/nl/crazy-horse-paris-tickets-c-238/?affiliate_code=2HpAZU&languageCode=en&currencyCode=USD',
+			),
+			{
+				acceptLanguageHeader: 'nl,en;q=0.9',
+				cookieLang: 'nl',
+			},
+		);
+
+		expect(redirect).toBeNull();
+	});
+
+	it('affiliate: replaces /en/ prefix with browser language when browser is non-default', () => {
+		const redirect = getBrowserLanguageRedirect(
+			new URL(
+				'https://www.headout.com/en/search/?affiliate_code=test&languageCode=en',
+			),
+			{
+				acceptLanguageHeader: 'fr-FR,fr;q=0.9,en;q=0.8',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination: '/fr/search/?affiliate_code=test&languageCode=fr',
+			permanent: false,
+		});
+	});
+
+	it('normal: no redirect when locale prefix present and browser lang differs', () => {
+		const redirect = getBrowserLanguageRedirect(
+			new URL(
+				'https://www.headout.com/pt/grand-egyptian-museum-tickets-c-5223/',
+			),
+			{
+				acceptLanguageHeader: 'it,en;q=0.9',
+			},
+		);
+
+		expect(redirect).toBeNull();
+	});
+
+	it('normal: redirects to browser lang when no locale prefix', () => {
+		const redirect = getBrowserLanguageRedirect(
+			new URL(
+				'https://www.headout.com/grand-egyptian-museum-tickets-c-5223/',
+			),
+			{
+				acceptLanguageHeader: 'it,en;q=0.9',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination: '/it/grand-egyptian-museum-tickets-c-5223/',
+			permanent: false,
+		});
+	});
+
+	it('normal: cookie lang wins over browser lang when no locale prefix', () => {
+		const redirect = getCookieLanguageRedirect(
+			new URL(
+				'https://www.headout.com/grand-egyptian-museum-tickets-c-5223/',
+			),
+			{
+				cookieLang: 'fr',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination: '/fr/grand-egyptian-museum-tickets-c-5223/',
 			permanent: false,
 		});
 	});
