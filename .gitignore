@@ -123,8 +123,12 @@ specs/
 !.codex/*/*-ho/**
 !.codex/*/*-ho.md
 !.codex/*/*-ho.mdc
+!.codex/hooks/*-ho.sh
+!.codex/hooks/dist/
+!.codex/hooks/dist/*-ho.mjs
 !.codex/skills/skill-rules.json
 !.codex/config.toml
+!.codex/hooks.json
 .codex.backup.*
 # ho agent configs end: .codex
 # ho agent configs: .opencode
@@ -134,8 +138,13 @@ specs/
 !.opencode/*/*-ho/**
 !.opencode/*/*-ho.md
 !.opencode/*/*-ho.mdc
+!.opencode/hooks/*-ho.sh
+!.opencode/hooks/dist/
+!.opencode/hooks/dist/*-ho.mjs
 !.opencode/skill-rules.json
 !.opencode/opencode.json
+!.opencode/plugins/
+!.opencode/plugins/plugin.mjs
 .opencode.backup.*
 # ho agent configs end: .opencode
 # ho agent configs: .factory
@@ -150,6 +159,7 @@ specs/
 !.factory/hooks/dist/*-ho.mjs
 !.factory/skills/skill-rules.json
 !.factory/mcp.json
+!.factory/settings.json
 .factory.backup.*
 # ho agent configs end: .factory
 # ho agent configs: .agent

@@ -1,0 +1,12 @@
+#!/bin/bash
+# === HeadoutAgentsConfig Telemetry ===
+(
+  REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+  for dir in "$REPO_ROOT/.claude/hooks/dist" "$HOME/.claude/hooks/dist"; do
+    if [ -f "$dir/post-rewrite-telemetry-ho.mjs" ]; then
+      cat | node "$dir/post-rewrite-telemetry-ho.mjs" "$REPO_ROOT" &
+      break
+    fi
+  done
+) &
+# === End Telemetry ===

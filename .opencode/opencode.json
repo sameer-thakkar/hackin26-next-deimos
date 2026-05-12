@@ -4,5 +4,8 @@
   "instructions": [
     "../AGENTS.md"
   ],
-  "mcp": {}
+  "mcp": {},
+  "plugin": [
+    "./plugins/plugin.mjs"
+  ]
 }

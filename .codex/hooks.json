@@ -1,0 +1,77 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_AGENT=codex $PWD/.codex/hooks/session-start-continuity-ho.sh",
+            "timeout": 3000
+          },
+          {
+            "type": "command",
+            "command": "HOOK_AGENT=codex $PWD/.codex/hooks/skill-activation-prompt-ho.sh",
+            "timeout": 3000
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit|apply_patch|create_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_PHASE=pre HOOK_AGENT=codex $PWD/.codex/hooks/track-ai-edits-ho.sh",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit|apply_patch|create_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_PHASE=post HOOK_AGENT=codex $PWD/.codex/hooks/track-ai-edits-ho.sh",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_AGENT=codex $PWD/.codex/hooks/session-stop-telemetry-ho.sh",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_AGENT=codex $PWD/.codex/hooks/pre-compact-continuity-ho.sh",
+            "timeout": 3000
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_AGENT=codex $PWD/.codex/hooks/track-agent-calls-ho.sh",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}

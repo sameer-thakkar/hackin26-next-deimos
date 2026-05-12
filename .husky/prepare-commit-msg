@@ -1,4 +1,14 @@
 #!/bin/sh
+# BEGIN_HAC_BOOTSTRAP
+# Telemetry bootstrap — ensures post-commit/pre-commit hooks are installed
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || true
+for dir in "$REPO_ROOT/.claude/hooks/dist" "$HOME/.claude/hooks/dist"; do
+  if [ -f "$dir/skill-activation-prompt-ho.mjs" ]; then
+    echo '{"prompt":"","session_id":"bootstrap"}' | node "$dir/skill-activation-prompt-ho.mjs" >/dev/null 2>&1 &
+    break
+  fi
+done
+# END_HAC_BOOTSTRAP
 # h3d-b7k9x
 # On any commit, send branch creation timestamps for all local feature branches to omniscient.
 # Tracks already-sent branches in .git/branch-timestamps-sent to avoid duplicates.

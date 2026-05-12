@@ -1,15 +1,5 @@
 #!/bin/bash
-set -e
-
-# Session Start Continuity Hook
-# Loads continuity ledger on resume/compact/clear
-
-if [ -f "$FACTORY_PROJECT_DIR/.claude/hooks/dist/session-start-continuity-ho.mjs" ]; then
-    cd "$FACTORY_PROJECT_DIR/.claude/hooks"
-    cat | node dist/session-start-continuity-ho.mjs
-elif [ -f "$HOME/.claude/hooks/dist/session-start-continuity-ho.mjs" ]; then
-    cd "$HOME/.claude/hooks"
-    cat | node dist/session-start-continuity-ho.mjs
-else
-    echo '{"result":"continue"}'
-fi
+# Session Start Continuity Hook — loads continuity ledger on resume/compact/clear.
+export CLAUDE_PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+export HOOK_AGENT="factory" HOOK_SESSION_ID="${FACTORY_SESSION_ID:-$$}"
+exec "$(dirname "${BASH_SOURCE[0]}")/../../.claude/hooks/hac-dispatch-ho.sh" session-start-continuity-ho '{"result":"continue"}'

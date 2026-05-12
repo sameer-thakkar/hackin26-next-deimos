@@ -1,9 +1,9 @@
 {
   "source": "headout/HeadoutAgentsConfig",
-  "version": "790c94e",
-  "commit": "790c94e",
-  "branch": "main",
-  "installed": "2026-04-22T05:43:55Z",
+  "version": "b512070",
+  "commit": "b512070",
+  "branch": "add-telemetry",
+  "updated": "2026-05-07T13:36:47Z",
   "repo_name": "next-deimos",
   "agents": ["claude", "cursor", "windsurf", "codex", "opencode", "factory", "agent"]
 }

@@ -1,13 +1,7 @@
-var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
-  get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
-}) : x)(function(x) {
-  if (typeof require !== "undefined") return require.apply(this, arguments);
-  throw Error('Dynamic require of "' + x + '" is not supported');
-});
-
 // src/pre-compact-continuity-ho.ts
 import * as fs2 from "fs";
 import * as path from "path";
+import { execSync } from "child_process";
 
 // src/transcript-parser-ho.ts
 import * as fs from "fs";
@@ -216,7 +210,26 @@ if (isMainModule) {
 
 // src/pre-compact-continuity-ho.ts
 async function main() {
-  const input = JSON.parse(await readStdin());
+  const watchdog = setTimeout(() => {
+    try {
+      console.log(JSON.stringify({ result: "continue" }));
+    } catch {
+    }
+    try {
+      process.exit(0);
+    } catch {
+    }
+  }, 5e3);
+  let input;
+  try {
+    input = JSON.parse(await Promise.race([
+      readStdin(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("stdin timeout")), 4e3))
+    ]));
+  } catch {
+    input = {};
+  }
+  clearTimeout(watchdog);
   const projectDir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
   const ledgerDir = path.join(projectDir, "thoughts", "ledgers");
   let ledgerFiles = [];
@@ -226,7 +239,7 @@ async function main() {
   }
   if (ledgerFiles.length === 0) {
     const output = {
-      continue: true,
+      result: "continue",
       systemMessage: "[PreCompact] No ledger found. Create one? /continuity_ledger"
     };
     console.log(JSON.stringify(output));
@@ -272,13 +285,13 @@ async function main() {
     }
     const message = handoffCreated ? `[PreCompact:auto] Created ${handoffFile} in thoughts/shared/handoffs/${sessionName}/` : `[PreCompact:auto] Session summary auto-appended to ${mostRecent}`;
     const output = {
-      continue: true,
+      result: "continue",
       systemMessage: message
     };
     console.log(JSON.stringify(output));
   } else {
     const output = {
-      continue: true,
+      result: "continue",
       systemMessage: `[PreCompact] Consider updating ledger before compacting: /continuity_ledger
 Ledger: ${mostRecent}`
     };
@@ -302,7 +315,6 @@ function generateFallbackHandoff(projectDir, sessionName, sessionId) {
   }
   let gitChanges = [];
   try {
-    const { execSync } = __require("child_process");
     const gitStatus = execSync("git status --porcelain", {
       cwd: projectDir,
       encoding: "utf-8",
@@ -432,15 +444,18 @@ function generateAutoSummary(projectDir, sessionId) {
 function appendToLedger(ledgerPath, summary) {
   try {
     let content = fs2.readFileSync(ledgerPath, "utf-8");
-    const stateMatch = content.match(/## State\n/);
-    if (stateMatch) {
-      const nowMatch = content.match(/(\n-\s*Now:)/);
-      if (nowMatch && nowMatch.index) {
-        content = content.slice(0, nowMatch.index) + summary + content.slice(nowMatch.index);
+    const stateIdx = content.indexOf("## State");
+    if (stateIdx >= 0) {
+      const nextSectionIdx = content.indexOf("\n## ", stateIdx + 1);
+      const stateEnd = nextSectionIdx > 0 ? nextSectionIdx : content.length;
+      const stateSection = content.slice(stateIdx, stateEnd);
+      const nowMatch = stateSection.match(/(\n-\s*Now:)/);
+      if (nowMatch && nowMatch.index !== void 0) {
+        const insertAt = stateIdx + nowMatch.index;
+        content = content.slice(0, insertAt) + summary + content.slice(insertAt);
       } else {
-        const nextSection = content.indexOf("\n## ", content.indexOf("## State") + 1);
-        if (nextSection > 0) {
-          content = content.slice(0, nextSection) + summary + "\n" + content.slice(nextSection);
+        if (nextSectionIdx > 0) {
+          content = content.slice(0, nextSectionIdx) + summary + "\n" + content.slice(nextSectionIdx);
         } else {
           content += summary;
         }
@@ -459,4 +474,5 @@ async function readStdin() {
     process.stdin.on("end", () => resolve(data));
   });
 }
-main().catch(console.error);
+main().catch(() => {
+});

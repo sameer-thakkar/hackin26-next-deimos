@@ -1,0 +1,95 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$FACTORY_PROJECT_DIR/.factory/hooks/skill-activation-prompt-ho.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Create|StrReplace|Delete|ApplyPatch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_PHASE=pre $FACTORY_PROJECT_DIR/.factory/hooks/track-ai-edits-ho.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Create|StrReplace|Delete|ApplyPatch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_PHASE=post $FACTORY_PROJECT_DIR/.factory/hooks/track-ai-edits-ho.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|Create|StrReplace|Delete|ApplyPatch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_SIGNAL=file_edit $FACTORY_PROJECT_DIR/.factory/hooks/signal-telemetry-ho.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Shell|Terminal",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "HOOK_SIGNAL=shell_exec $FACTORY_PROJECT_DIR/.factory/hooks/signal-telemetry-ho.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$FACTORY_PROJECT_DIR/.factory/hooks/session-stop-telemetry-ho.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "start|resume|compact|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$FACTORY_PROJECT_DIR/.factory/hooks/session-start-continuity-ho.sh"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$FACTORY_PROJECT_DIR/.factory/hooks/pre-compact-continuity-ho.sh"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$FACTORY_PROJECT_DIR/.factory/hooks/track-agent-calls-ho.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

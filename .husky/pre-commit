@@ -1,1 +1,13 @@
+#!/bin/bash
+# BEGIN_HAC_PRE_LINT_SNAPSHOT
+(
+  REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+  for dir in "$REPO_ROOT/.claude/hooks" "$HOME/.claude/hooks"; do
+    if [ -f "$dir/pre-lint-snapshot-ho.sh" ]; then
+      bash "$dir/pre-lint-snapshot-ho.sh"
+      break
+    fi
+  done
+)
+# END_HAC_PRE_LINT_SNAPSHOT
 pnpm lint-staged

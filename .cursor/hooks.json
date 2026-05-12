@@ -3,7 +3,49 @@
   "hooks": {
     "beforeSubmitPrompt": [
       {
-        "command": "./.cursor/hooks/skill-activation-prompt-ho.sh"
+        "command": ".cursor/hooks/skill-activation-prompt-ho.sh"
+      }
+    ],
+    "preToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Create|StrReplace|Delete|ApplyPatch|write|edit|multi_edit|create|str_replace|delete|apply_patch",
+        "command": "HOOK_PHASE=pre .cursor/hooks/track-ai-edits-ho.sh"
+      }
+    ],
+    "postToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Create|StrReplace|Delete|ApplyPatch|write|edit|multi_edit|create|str_replace|delete|apply_patch",
+        "command": "HOOK_PHASE=post .cursor/hooks/track-ai-edits-ho.sh"
+      }
+    ],
+    "stop": [
+      {
+        "command": ".cursor/hooks/session-stop-telemetry-ho.sh"
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/session-start-continuity-ho.sh"
+      }
+    ],
+    "preCompact": [
+      {
+        "command": ".cursor/hooks/pre-compact-continuity-ho.sh"
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": ".cursor/hooks/track-agent-calls-ho.sh"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "HOOK_SIGNAL=file_edit .cursor/hooks/signal-telemetry-ho.sh"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "HOOK_SIGNAL=shell_exec .cursor/hooks/signal-telemetry-ho.sh"
       }
     ]
   }

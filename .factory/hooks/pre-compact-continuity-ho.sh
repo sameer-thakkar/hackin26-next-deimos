@@ -1,15 +1,5 @@
 #!/bin/bash
-set -e
-
-# Pre-Compact Continuity Hook
-# Creates auto-handoff before context compaction
-
-if [ -f "$FACTORY_PROJECT_DIR/.claude/hooks/dist/pre-compact-continuity-ho.mjs" ]; then
-    cd "$FACTORY_PROJECT_DIR/.claude/hooks"
-    cat | node dist/pre-compact-continuity-ho.mjs
-elif [ -f "$HOME/.claude/hooks/dist/pre-compact-continuity-ho.mjs" ]; then
-    cd "$HOME/.claude/hooks"
-    cat | node dist/pre-compact-continuity-ho.mjs
-else
-    echo '{"continue":true}'
-fi
+# Pre-Compact Continuity Hook — creates auto-handoff before context compaction.
+export CLAUDE_PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+export HOOK_AGENT="factory" HOOK_SESSION_ID="${FACTORY_SESSION_ID:-$$}"
+exec "$(dirname "${BASH_SOURCE[0]}")/../../.claude/hooks/hac-dispatch-ho.sh" pre-compact-continuity-ho '{"result":"continue"}'
