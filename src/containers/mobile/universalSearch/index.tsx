@@ -223,16 +223,27 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		});
 
 	useEffect(() => {
-		if (visible) {
-			window.document.documentElement.style.overflow = 'hidden';
-			window.document.body.style.position = 'relative';
-			window.document.body.style.height = '100dvh';
-		} else {
-			window.document.documentElement.style.overflow = '';
-			window.document.body.style.overflow = '';
-			window.document.body.style.position = '';
-			window.document.body.style.height = '';
+		const resetDocumentScrollLock = () => {
+			const { documentElement, body } = window.document;
+			documentElement.style.overflow = '';
+			body.style.overflow = '';
+			body.style.position = '';
+			body.style.height = '';
+		};
+
+		if (!visible) {
+			resetDocumentScrollLock();
+			return;
 		}
+
+		const { documentElement, body } = window.document;
+		documentElement.style.overflow = 'hidden';
+		body.style.position = 'relative';
+		body.style.height = '100dvh';
+
+		return () => {
+			resetDocumentScrollLock();
+		};
 	}, [visible]);
 
 	useEffect(() => {

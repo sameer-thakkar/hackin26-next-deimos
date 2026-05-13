@@ -24,6 +24,7 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	checkSearchListResults,
+	getCurrentSearchQuery,
 	hasSearchResults,
 	haveSearchResultsLoaded,
 	mapDispatchToProps,
@@ -69,19 +70,13 @@ type TSearchListPageInnerProps = TProps & {
 	zState: TSearchListZState;
 };
 
-type TState = any;
-
-class SearchListPageElementsInner extends Component<
-	TSearchListPageInnerProps,
-	TState
-> {
-	state = {
-		resultFound: false,
-	};
-
+class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 	componentDidMount = () => {
 		const { query, cityCode, onMountDispatch } = this.props;
-		onMountDispatch?.({ query: query ?? '', cityCode: cityCode ?? '' });
+		onMountDispatch?.({
+			query: query || getCurrentSearchQuery(),
+			cityCode: cityCode ?? '',
+		});
 	};
 
 	handleShowMore = ({
@@ -101,19 +96,15 @@ class SearchListPageElementsInner extends Component<
 	componentDidUpdate(prevProps: TProps) {
 		const {
 			query,
+			cityCode = '',
 			onAddWorldWideProduct,
 			onUrlChange,
-			zState: { currentCityCode },
 			cityBasedSearchResults,
 			worldWideSearchResults,
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
 		} = this.props;
-		const cityCode = currentCityCode ?? '';
-		if (
-			prevProps.zState?.currentCityCode !== currentCityCode ||
-			prevProps.query !== query
-		) {
+		if (prevProps.cityCode !== cityCode || prevProps.query !== query) {
 			onUrlChange?.({
 				nextCityCode: cityCode,
 				nextQuery: query ?? '',
@@ -143,15 +134,6 @@ class SearchListPageElementsInner extends Component<
 				cityCode,
 			);
 		}
-		const { resultFound } = this.state;
-		if (!resultFound) {
-			const isResultFound = checkSearchListResults(
-				cityBasedSearchResults,
-				worldWideSearchResults,
-				cityCode,
-			);
-			if (isResultFound) this.setState({ resultFound: isResultFound });
-		}
 	}
 
 	render() {
@@ -160,24 +142,37 @@ class SearchListPageElementsInner extends Component<
 			worldWideSearchResults,
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
-			zState: { currentCityCode, cities },
+			zState: { cities },
 			intl,
 			helmetFunctions,
 			query,
+			cityCode = '',
 			params: { lang = 'en' } = {},
 		} = this.props;
-		const { resultFound } = this.state;
 		const cityMap = cities ?? {};
-		const cityCode = currentCityCode ?? '';
 		const searchQuery = query ?? '';
 		const isCityBasedFetching = isFetchingCityBasedResults ?? false;
 		const isWorldWideFetching = isFetchingWorldWideResults ?? false;
 
 		const isFetchingCity = cityCode && !cityMap[cityCode];
 
+		const hasResponseForCurrentQuery = cityCode
+			? hasSearchResults(cityBasedSearchResults) &&
+			  hasSearchResults(worldWideSearchResults)
+			: hasSearchResults(worldWideSearchResults);
+
+		const resultFound =
+			hasResponseForCurrentQuery &&
+			checkSearchListResults(
+				cityBasedSearchResults,
+				worldWideSearchResults,
+				cityCode,
+			);
+
 		const isFetching =
-			(!resultFound || isFetchingCity) &&
-			(isCityBasedFetching || isWorldWideFetching);
+			!hasResponseForCurrentQuery ||
+			isFetchingCity ||
+			(!resultFound && (isCityBasedFetching || isWorldWideFetching));
 
 		if (isFetching) return <BrandLoader isLoading />;
 

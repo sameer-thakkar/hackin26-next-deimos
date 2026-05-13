@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/router';
 import {
 	getAppCommonPageProps,
 	getCommonProps,
@@ -9,6 +10,7 @@ import {
 
 import withPageError from 'HOC/withPageError';
 
+import { mergeSearchPageParamsFromRouter } from 'Utils/searchUtils';
 import {
 	getApiString,
 	getCurrentUrl,
@@ -19,7 +21,11 @@ import {
 import { wrapper } from 'Store/configureStore';
 import { changePage } from 'Actions/page';
 
-import { DEVICE_TYPE, PAGE_TYPE } from 'Constants/constants';
+import {
+	DEVICE_TYPE,
+	PAGE_TYPE,
+	WORLD_WIDE_CITY_CODE,
+} from 'Constants/constants';
 
 const SearchListPageDesktop = dynamic(
 	() =>
@@ -37,10 +43,22 @@ const SearchListPageMobile = dynamic(
 );
 
 const SearchListPageElements = (props: any) => {
-	if (props.deviceType === DEVICE_TYPE.DESKTOP)
-		return <SearchListPageDesktop {...props} />;
+	const router = useRouter();
+	const mergedParams = useMemo(
+		() =>
+			mergeSearchPageParamsFromRouter(
+				props.params,
+				router.query,
+				router.isReady,
+			),
+		[props.params, router.query, router.isReady],
+	);
+	const mergedProps = { ...props, params: mergedParams };
 
-	return <SearchListPageMobile {...props} />;
+	if (props.deviceType === DEVICE_TYPE.DESKTOP)
+		return <SearchListPageDesktop {...mergedProps} />;
+
+	return <SearchListPageMobile {...mergedProps} />;
 };
 
 export const getServerSideProps = wrapper.getServerSideProps(
@@ -62,7 +80,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 		await Promise.all([
 			commonDataPromise,
 			Promise.resolve(store.dispatch(changePage(PAGE_TYPE.SEARCH_LIST))),
-			cityCode
+			cityCode && cityCode.toLowerCase() !== WORLD_WIDE_CITY_CODE
 				? context.zStore?.getState?.()?.changeCity?.({
 						cityCode,
 						context: ctx,

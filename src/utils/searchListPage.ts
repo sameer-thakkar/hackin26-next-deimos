@@ -11,6 +11,7 @@ import type {
 import { fetchSearchResults } from 'Thunks/search';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { WORLD_WIDE_CITY_CODE } from 'Constants/constants';
 
 import { trackEvent } from './analytics';
 import PlatformUtils from './platformUtils';
@@ -19,11 +20,34 @@ import {
 	getFetchingStatusFromSearchResults,
 	getSearchResults,
 } from './stateUtils';
-import { getApiString } from './urlUtils';
+import {
+	getApiString,
+	getFirstQueryValue,
+	getQueryObjectFromUrl,
+} from './urlUtils';
 
 const getOwnPropsZState = (
 	ownProps: TSearchListPageProps,
 ): TSearchListZState | Record<string, never> => ownProps?.zState ?? {};
+
+const getCurrentSearchQuery = () => {
+	if (typeof window === 'undefined') return '';
+
+	return (
+		getFirstQueryValue(getQueryObjectFromUrl(window.location.href).q) || ''
+	);
+};
+
+const getSelectedSearchCityCode = (
+	ownProps: TSearchListPageProps,
+	zState: TSearchListZState | Record<string, never>,
+) => {
+	const queryCityCode = getFirstQueryValue(ownProps.params?.c);
+	if (queryCityCode?.toLowerCase() === WORLD_WIDE_CITY_CODE) return '';
+
+	const currentCityCode = getCurrentCityCode(zState);
+	return getApiString(queryCityCode || currentCityCode || '');
+};
 
 const getTotalUnavailableResults = (products: any) => {
 	let totalUnavailableResults = 0;
@@ -166,12 +190,9 @@ const haveSearchResultsLoaded = ({
 
 const mapStateToProps = (state: any, ownProps: TSearchListPageProps) => {
 	const queryParams = ownProps.params ?? {};
-	const query = queryParams.q || '';
+	const query = getFirstQueryValue(queryParams.q) || '';
 	const zState = getOwnPropsZState(ownProps);
-	const currentCityCode = getCurrentCityCode(zState);
-	const selectedCityCode = currentCityCode || '';
-
-	const cityCode = getApiString(selectedCityCode);
+	const cityCode = getSelectedSearchCityCode(ownProps, zState);
 
 	let cityBasedSearchResults = null;
 	if (cityCode)
@@ -307,6 +328,7 @@ const mapDispatchToProps = (dispatch: any, ownProps: TSearchListPageProps) => ({
 
 export {
 	filterSearchResults,
+	getCurrentSearchQuery,
 	getTotalUnavailableResults,
 	hasSearchResults,
 	haveSearchResultsLoaded,

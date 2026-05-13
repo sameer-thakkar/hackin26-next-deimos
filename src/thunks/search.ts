@@ -16,6 +16,8 @@ import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { receiveSearchResults, requestSearchResults } from 'Actions/search';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
+import { WORLD_WIDE_CITY_CODE } from 'Constants/constants';
+
 export const fetchSearchResults =
 	({
 		// @ts-expect-error TS(7031): Binding element 'query' implicitly has an 'any' ty... Remove this comment to see the full error message
@@ -41,7 +43,9 @@ export const fetchSearchResults =
 			}),
 		);
 		const getCityNameQuery = (code: any) =>
-			code ? `&city=${code.toLowerCase()}` : '';
+			code && code.toLowerCase() !== WORLD_WIDE_CITY_CODE
+				? `&city=${code.toLowerCase()}`
+				: '';
 		const limit = 24;
 		const type = productOnly ? 'product-cards' : 'collection-cards';
 		const currencyCode = getCurrentCurrency(getState()) || 'USD';

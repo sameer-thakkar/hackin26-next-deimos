@@ -1,6 +1,44 @@
-import { getWebPathString } from 'Utils/urlUtils';
+import type { ParsedUrlQuery } from 'querystring';
 
-import { SEARCH_DEBOUNCE_DELAY, SEARCH_ENTITY_TYPE } from 'Constants/constants';
+import { getFirstQueryValue, getWebPathString } from 'Utils/urlUtils';
+
+import {
+	DEFAULT_LANG,
+	SEARCH_DEBOUNCE_DELAY,
+	SEARCH_ENTITY_TYPE,
+	WORLD_WIDE_CITY_CODE,
+} from 'Constants/constants';
+
+/**
+ * Keeps `q` / `c` / `lang` aligned with the live URL on client navigations;
+ * `pageProps.params` can lag GSSP or shallow routing.
+ */
+export const mergeSearchPageParamsFromRouter = (
+	params: Record<string, unknown> | undefined,
+	routerQuery: ParsedUrlQuery,
+	isRouterReady: boolean,
+): Record<string, unknown> => {
+	const merged: Record<string, unknown> = { ...(params ?? {}) };
+	if (!isRouterReady) {
+		return merged;
+	}
+	if (routerQuery.q !== undefined) {
+		merged.q = getFirstQueryValue(routerQuery.q) ?? '';
+	}
+	if (routerQuery.c !== undefined) {
+		const c = getFirstQueryValue(routerQuery.c);
+		if (c !== undefined) {
+			merged.c = c;
+		}
+	}
+	if (routerQuery.lang !== undefined) {
+		const lang = getFirstQueryValue(routerQuery.lang);
+		if (lang !== undefined) {
+			merged.lang = lang;
+		}
+	}
+	return merged;
+};
 
 const doesCityMatchesQuery = ({
 	query,
@@ -199,13 +237,20 @@ export const getSearchPageUrl = ({
 	query,
 	currentCity,
 }: {
-	lang: string;
+	lang?: string | null;
 	query: string;
 	currentCity?: { displayName: string; name: string } | null;
 }) => {
-	return `${lang ? `/${lang}` : ''}/search?q=${query}&c=${getWebPathString(
-		currentCity?.name || 'worldwide',
-	)}`;
+	const normalizedLang = lang?.toLowerCase();
+	const citySlug = getWebPathString(
+		currentCity?.name || WORLD_WIDE_CITY_CODE,
+	);
+
+	if (!normalizedLang || normalizedLang === DEFAULT_LANG) {
+		return `/search?c=${citySlug}&q=${query}`;
+	}
+
+	return `/${normalizedLang}/search?c=${citySlug}&q=${query}`;
 };
 
 export const getSuggestionsLoadTime = (startTime: number) =>
