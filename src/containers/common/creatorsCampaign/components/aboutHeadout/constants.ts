@@ -8,6 +8,15 @@ import type { TIntlAdapter } from 'I18n/types';
 
 import type { TAboutCard } from './types';
 
+export const ABOUT_CARD_ALT_TEXTS = {
+	experiences: 'Your gateway to experiences',
+	globalReach: 'Headout to 196+ countries',
+	guestsSatisfaction: 'Loved by 47M+ guests',
+	trustpilot: 'Trustpilot reviews',
+} as const;
+
+export const ABOUT_CAROUSEL_SLIDE_WIDTH = '283px';
+
 export const getAboutCards = (intl: TIntlAdapter): TAboutCard[] => {
 	return [
 		{

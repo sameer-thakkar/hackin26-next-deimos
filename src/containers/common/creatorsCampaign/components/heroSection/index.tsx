@@ -10,6 +10,7 @@ import Conditional from 'Components/common/conditional';
 
 import fetch from 'Utils/fetchWrapper';
 import * as localStorageUtils from 'Utils/localStorageUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -48,6 +49,7 @@ export const HeroSection = ({
 	deepLink,
 	onClaimSuccess,
 }: THeroSectionProps) => {
+	const isDesktop = PlatformUtils.isDesktop();
 	const intl = useIntlAdapter();
 	const [isAtTop, setIsAtTop] = useState(true);
 	const [email, setEmail] = useState('');
@@ -56,6 +58,7 @@ export const HeroSection = ({
 	const [claimStatus, setClaimStatus] = useState<TClaimStatus>(null);
 	const [isSwipesheetOpen, setIsSwipesheetOpen] = useState(false);
 	const trackCampaignEvent = useCreatorCampaignTrackEvent(campaignId);
+	//
 
 	useEffect(() => {
 		if (!localStorageUtils.read(CREATORS_CAMPAIGN_DEVICE_ID)) {
@@ -214,10 +217,17 @@ export const HeroSection = ({
 					<HeroBackground isSlotAvailable={isSlotAvailable} />
 				</Box>
 				<Conditional if={isSlotAvailable}>
-					<SlotsAvailableHero />
+					<SlotsAvailableHero
+						email={email}
+						emailError={emailError}
+						isLoading={isLoading}
+						onEmailChange={handleEmailChange}
+						onEmailBlur={handleEmailBlur}
+						onClaim={handleClaim}
+					/>
 				</Conditional>
 				<Conditional if={!isSlotAvailable}>
-					<NoSlotsAvailableHero />
+					<NoSlotsAvailableHero campaignId={campaignId} />
 				</Conditional>
 			</Box>
 
@@ -234,11 +244,11 @@ export const HeroSection = ({
 				</Text>
 			</Conditional>
 
-			<Conditional if={isSlotAvailable}>
+			<Conditional if={isSlotAvailable && !isDesktop}>
 				<OffersMarquee />
 			</Conditional>
 
-			<Conditional if={isSlotAvailable}>
+			<Conditional if={isSlotAvailable && !isDesktop}>
 				<SignUpForm
 					email={email}
 					emailError={emailError}

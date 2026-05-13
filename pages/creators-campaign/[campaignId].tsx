@@ -121,7 +121,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 				...getAppCommonPageProps(common),
 				campaignId: campaignIdValue,
 				isSlotAvailable,
-				deepLink,
+				...(deepLink !== undefined ? { deepLink } : {}),
 			},
 		};
 	},
