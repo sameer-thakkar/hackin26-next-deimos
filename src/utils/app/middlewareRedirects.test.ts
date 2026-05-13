@@ -498,6 +498,14 @@ describe('middlewareRedirects', () => {
 				{ cookieLang: 'es' },
 			),
 		).toBeNull();
+		expect(
+			getCookieLanguageRedirect(
+				new URL(
+					`https://www.headout.com/hsid-provider.html/?${LANGUAGE_CODE_QUERY_PARAM}=es`,
+				),
+				{ cookieLang: 'es' },
+			),
+		).toBeNull();
 	});
 
 	it('does not browser-redirect locale injection–exempt marketing paths', () => {

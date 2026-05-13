@@ -114,6 +114,7 @@ export const LOCALE_INJECTION_EXEMPT_PATH_PREFIXES = [
 	'blog',
 	'careers',
 	'headout-reviews',
+	'hsid-provider.html',
 	'newsroom',
 ] as const;
 
