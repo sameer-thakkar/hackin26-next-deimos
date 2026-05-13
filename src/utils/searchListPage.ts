@@ -1,5 +1,12 @@
-import Router from 'next/router';
 import { getCitiesMap, getCurrentCityCode } from 'Zustand/slices/cities/utils';
+
+import type {
+	TSearchListDispatchArgs,
+	TSearchListPageProps,
+	TSearchListShowMoreArgs,
+	TSearchListUrlChangeArgs,
+	TSearchListZState,
+} from 'Containers/common/searchListPage/types';
 
 import { fetchSearchResults } from 'Thunks/search';
 
@@ -14,13 +21,9 @@ import {
 } from './stateUtils';
 import { getApiString } from './urlUtils';
 
-const getOwnPropsZState = (ownProps: any) => ownProps?.zState ?? {};
-
-const backClick = () => {
-	Router.back();
-};
-
-const isNoIndex = () => true;
+const getOwnPropsZState = (
+	ownProps: TSearchListPageProps,
+): TSearchListZState | Record<string, never> => ownProps?.zState ?? {};
 
 const getTotalUnavailableResults = (products: any) => {
 	let totalUnavailableResults = 0;
@@ -112,14 +115,6 @@ const sendAnalyticsSearchEvents = (
 const filterSearchResults = (result: any) =>
 	result.filter((x: any) => !x.isHidden);
 
-const hasAvailableSearchResults = (searchResults: any) => {
-	if (!searchResults) return false;
-	const { products } = searchResults;
-	if (!products) return false;
-	const productHits = filterSearchResults(products?.hits);
-	return productHits.length > 0;
-};
-
 export const checkSearchListResults = (
 	cityBased: any,
 	worldWide: any,
@@ -169,15 +164,12 @@ const haveSearchResultsLoaded = ({
 	);
 };
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const queryParams = ownProps.params;
+const mapStateToProps = (state: any, ownProps: TSearchListPageProps) => {
+	const queryParams = ownProps.params ?? {};
 	const query = queryParams.q || '';
 	const zState = getOwnPropsZState(ownProps);
 	const currentCityCode = getCurrentCityCode(zState);
-	const selectedCityCode =
-		queryParams.c === 'worldwide'
-			? ''
-			: queryParams.c || currentCityCode || '';
+	const selectedCityCode = currentCityCode || '';
 
 	const cityCode = getApiString(selectedCityCode);
 
@@ -217,22 +209,16 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
-	// @ts-expect-error TS(7031): Binding element 'query' implicitly has an 'any' ty... Remove this comment to see the full error message
-	onMountDispatch({ query, cityCode }) {
+const mapDispatchToProps = (dispatch: any, ownProps: TSearchListPageProps) => ({
+	onMountDispatch({ query, cityCode }: TSearchListDispatchArgs) {
+		const lang = ownProps.params?.lang;
 		if (query) {
-			if (cityCode) {
-				getOwnPropsZState(ownProps).loadCityDetail?.({
-					cityCode,
-					language: ownProps.params.lang,
-				});
-			}
 			dispatch(
 				// @ts-expect-error TS(2345): Argument of type '{ query: any; cityCode: any; lan... Remove this comment to see the full error message
 				fetchSearchResults({
 					query,
 					cityCode,
-					lang: ownProps.params.lang,
+					lang,
 				}),
 			);
 
@@ -243,14 +229,19 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 						query,
 						cityCode,
 						productOnly: false,
-						lang: ownProps.params.lang,
+						lang,
 					}),
 				);
 			}
 		}
 	},
-	// @ts-expect-error TS(7031): Binding element 'query' implicitly has an 'any' ty... Remove this comment to see the full error message
-	showMorePressed({ query, cityCode, nextPageUrl, isWorldWideSearch }) {
+	showMorePressed({
+		query,
+		cityCode,
+		nextPageUrl,
+		isWorldWideSearch,
+	}: TSearchListShowMoreArgs) {
+		const lang = ownProps.params?.lang;
 		if (query) {
 			dispatch(
 				// @ts-expect-error TS(2345): Argument of type '{ query: any; cityCode: any; nex... Remove this comment to see the full error message
@@ -258,21 +249,24 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 					query,
 					cityCode,
 					nextPageUrl,
-					lang: ownProps.params.lang,
+					lang,
 					isWorldWideSearch,
 				}),
 			);
 		}
 	},
-	// @ts-expect-error TS(7031): Binding element 'query' implicitly has an 'any' ty... Remove this comment to see the full error message
-	onUrlChange({ nextQuery: query, nextCityCode: cityCode }) {
+	onUrlChange({
+		nextQuery: query,
+		nextCityCode: cityCode,
+	}: TSearchListUrlChangeArgs) {
+		const lang = ownProps.params?.lang;
 		if (query) {
 			dispatch(
 				// @ts-expect-error TS(2345): Argument of type '{ query: any; cityCode: any; lan... Remove this comment to see the full error message
 				fetchSearchResults({
 					query,
 					cityCode,
-					lang: ownProps.params.lang,
+					lang,
 				}),
 			);
 			dispatch(
@@ -281,19 +275,19 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 					query,
 					cityCode,
 					productOnly: false,
-					lang: ownProps.params.lang,
+					lang,
 				}),
 			);
 		}
 	},
-	// @ts-expect-error TS(7031): Binding element 'query' implicitly has an 'any' ty... Remove this comment to see the full error message
-	onAddWorldWideProduct({ query }) {
+	onAddWorldWideProduct({ query }: { query: string }) {
+		const lang = ownProps.params?.lang;
 		if (query) {
 			dispatch(
 				// @ts-expect-error TS(2345): Argument of type '{ query: any; lang: any; isWorld... Remove this comment to see the full error message
 				fetchSearchResults({
 					query,
-					lang: ownProps.params.lang,
+					lang,
 					isWorldWideSearch: true,
 				}),
 			);
@@ -303,7 +297,7 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 					fetchSearchResults({
 						query,
 						productOnly: false,
-						lang: ownProps.params.lang,
+						lang,
 						isWorldWideSearch: true,
 					}),
 				);

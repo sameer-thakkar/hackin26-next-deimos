@@ -9,13 +9,17 @@ import {
 
 import withPageError from 'HOC/withPageError';
 
-import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
+import {
+	getApiString,
+	getCurrentUrl,
+	getFirstQueryValue,
+	getLocationObjectFromRouter,
+} from 'Utils/urlUtils';
 
 import { wrapper } from 'Store/configureStore';
 import { changePage } from 'Actions/page';
 
-import { PAGE_TYPE } from 'Constants/constants';
+import { DEVICE_TYPE, PAGE_TYPE } from 'Constants/constants';
 
 const SearchListPageDesktop = dynamic(
 	() =>
@@ -33,7 +37,8 @@ const SearchListPageMobile = dynamic(
 );
 
 const SearchListPageElements = (props: any) => {
-	if (PlatformUtils.isDesktop()) return <SearchListPageDesktop {...props} />;
+	if (props.deviceType === DEVICE_TYPE.DESKTOP)
+		return <SearchListPageDesktop {...props} />;
 
 	return <SearchListPageMobile {...props} />;
 };
@@ -41,8 +46,11 @@ const SearchListPageElements = (props: any) => {
 export const getServerSideProps = wrapper.getServerSideProps(
 	store => async (ctx: any) => {
 		const context = initServerContext(ctx, store);
-		const commonDataPromise = loadCommonData(context, store);
 		const { query, req } = ctx;
+		const cityCode = getApiString(getFirstQueryValue(query.c) || '');
+		const commonDataPromise = loadCommonData(context, store, {
+			skipCookieCityHydration: Boolean(cityCode),
+		});
 		const location = getLocationObjectFromRouter(
 			query,
 			context.pathname,
@@ -54,6 +62,13 @@ export const getServerSideProps = wrapper.getServerSideProps(
 		await Promise.all([
 			commonDataPromise,
 			Promise.resolve(store.dispatch(changePage(PAGE_TYPE.SEARCH_LIST))),
+			cityCode
+				? context.zStore?.getState?.()?.changeCity?.({
+						cityCode,
+						context: ctx,
+						language: lang,
+				  })
+				: Promise.resolve(),
 		]);
 
 		const common = getCommonProps(context);

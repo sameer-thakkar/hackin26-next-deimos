@@ -1,15 +1,21 @@
-import React from 'react';
+import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+
+import type {
+	TProductSectionShowMoreArgs,
+	TSearchListPageProps,
+	TSearchListZState,
+} from 'Containers/common/searchListPage/types';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
@@ -31,10 +37,16 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductCollectionSection = dynamic(
-	() => import('Containers/common/productCollectionSection'),
+	() =>
+		import(
+			/* webpackChunkName: "search-list-page-desktop-product-collection-section" */ 'Containers/common/productCollectionSection'
+		),
 );
 const NoSearchResultFound = dynamic(
-	() => import('Containers/common/noSearchResultFound'),
+	() =>
+		import(
+			/* webpackChunkName: "search-list-page-desktop-no-search-result-found" */ 'Containers/common/noSearchResultFound'
+		),
 );
 
 const SearchedQueryHeading = styled.div`
@@ -50,30 +62,18 @@ const SearchedQueryHeading = styled.div`
 	}
 `;
 
-type Props = {
-	query?: string;
-	cityCode?: string;
-	cityBasedSearchResults?: any;
-	worldWideSearchResults?: any;
-	onMountDispatch?: (...args: any[]) => any;
-	showMorePressed?: (...args: any[]) => any;
-	onAddWorldWideProduct?: (...args: any[]) => any;
-	onUrlChange?: (...args: any[]) => any;
-	citiesMap?: any;
-	cities?: any;
-	isFetchingCityBasedResults?: boolean;
-	isFetchingWorldWideResults?: boolean;
-};
+type TProps = TSearchListPageProps;
 
-type SearchListPageInnerProps = Props & {
+type TSearchListPageInnerProps = TProps & {
 	intl: TIntlAdapter;
+	zState: TSearchListZState;
 };
 
-type State = any;
+type TState = any;
 
-class SearchListPageElementsInner extends React.Component<
-	SearchListPageInnerProps,
-	State
+class SearchListPageElementsInner extends Component<
+	TSearchListPageInnerProps,
+	TState
 > {
 	state = {
 		resultFound: false,
@@ -81,38 +81,51 @@ class SearchListPageElementsInner extends React.Component<
 
 	componentDidMount = () => {
 		const { query, cityCode, onMountDispatch } = this.props;
-		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-		onMountDispatch({ query, cityCode });
+		onMountDispatch?.({ query: query ?? '', cityCode: cityCode ?? '' });
 	};
 
-	UNSAFE_componentWillUpdate(nextProps: any) {
-		const { cityCode, query, onUrlChange } = this.props;
-		if (nextProps.cityCode !== cityCode || nextProps.query !== query) {
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			onUrlChange({
-				nextCityCode: nextProps.cityCode,
-				nextQuery: nextProps.query,
-			});
-		}
-	}
+	handleShowMore = ({
+		query,
+		cityCode,
+		nextPageUrl,
+		isWorldWideSearch,
+	}: TProductSectionShowMoreArgs) => {
+		this.props.showMorePressed?.({
+			query,
+			cityCode: cityCode ?? '',
+			nextPageUrl,
+			isWorldWideSearch,
+		});
+	};
 
-	componentDidUpdate(prevProps: Props) {
+	componentDidUpdate(prevProps: TProps) {
 		const {
 			query,
 			onAddWorldWideProduct,
+			onUrlChange,
+			zState: { currentCityCode },
 			cityBasedSearchResults,
 			worldWideSearchResults,
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
-			cityCode,
 		} = this.props;
+		const cityCode = currentCityCode ?? '';
+		if (
+			prevProps.zState?.currentCityCode !== currentCityCode ||
+			prevProps.query !== query
+		) {
+			onUrlChange?.({
+				nextCityCode: cityCode,
+				nextQuery: query ?? '',
+			});
+		}
+
 		if (
 			prevProps.isFetchingCityBasedResults &&
 			!isFetchingCityBasedResults &&
 			!hasSearchResults(worldWideSearchResults)
 		) {
-			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
-			onAddWorldWideProduct({ query });
+			onAddWorldWideProduct?.({ query: query ?? '' });
 		}
 		if (
 			haveSearchResultsLoaded({
@@ -147,24 +160,24 @@ class SearchListPageElementsInner extends React.Component<
 			worldWideSearchResults,
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
-			cityCode,
-			cities,
-			showMorePressed,
+			zState: { currentCityCode, cities },
 			intl,
-			// @ts-expect-error TS(2339): Property 'helmetFunctions' does not exist on type ... Remove this comment to see the full error message
 			helmetFunctions,
 			query,
-			// @ts-expect-error TS(2339): Property 'params' does not exist on type 'Readonly... Remove this comment to see the full error message
-			params: { lang = 'en' },
+			params: { lang = 'en' } = {},
 		} = this.props;
 		const { resultFound } = this.state;
 		const cityMap = cities ?? {};
+		const cityCode = currentCityCode ?? '';
+		const searchQuery = query ?? '';
+		const isCityBasedFetching = isFetchingCityBasedResults ?? false;
+		const isWorldWideFetching = isFetchingWorldWideResults ?? false;
 
 		const isFetchingCity = cityCode && !cityMap[cityCode];
 
 		const isFetching =
 			(!resultFound || isFetchingCity) &&
-			(isFetchingCityBasedResults || isFetchingWorldWideResults);
+			(isCityBasedFetching || isWorldWideFetching);
 
 		if (isFetching) return <BrandLoader isLoading />;
 
@@ -188,16 +201,12 @@ class SearchListPageElementsInner extends React.Component<
 					<ProductCollectionSection
 						searchResults={cityBasedSearchResults}
 						isCityBasedSearch={true}
-						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 						cityCode={cityCode}
-						// @ts-expect-error TS(2322): Type '((...args: any[]) => any) | undefined' is no... Remove this comment to see the full error message
-						showMorePressed={showMorePressed}
-						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-						query={query}
+						showMorePressed={this.handleShowMore}
+						query={searchQuery}
 						citiesMap={cityMap}
 						lang={lang}
-						// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
-						isFetching={isFetchingCityBasedResults}
+						isFetching={isCityBasedFetching}
 					/>
 				</Conditional>
 
@@ -205,16 +214,12 @@ class SearchListPageElementsInner extends React.Component<
 					<ProductCollectionSection
 						searchResults={worldWideSearchResults}
 						isCityBasedSearch={false}
-						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 						cityCode={cityCode}
-						// @ts-expect-error TS(2322): Type '((...args: any[]) => any) | undefined' is no... Remove this comment to see the full error message
-						showMorePressed={showMorePressed}
-						// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-						query={query}
+						showMorePressed={this.handleShowMore}
+						query={searchQuery}
 						citiesMap={cityMap}
 						lang={lang}
-						// @ts-expect-error TS(2322): Type 'boolean | undefined' is not assignable to ty... Remove this comment to see the full error message
-						isFetching={isFetchingWorldWideResults}
+						isFetching={isWorldWideFetching}
 					/>
 				</Conditional>
 			</div>
@@ -222,22 +227,27 @@ class SearchListPageElementsInner extends React.Component<
 	}
 }
 
-const SearchListPageElements = (props: Props) => {
-	const intl = useIntlAdapter();
-	return <SearchListPageElementsInner {...props} intl={intl} />;
-};
-
 const connectSearchListPage = connect(mapStateToProps, mapDispatchToProps);
 
-const SearchListPage = withZustandStore(
-	connectSearchListPage(SearchListPageElements),
-	{
-		selector: state => ({
-			currentCityCode: getZCurrentCityCode(state),
-			cities: getZCitiesMap(state),
-			loadCityDetail: state.loadCityDetail,
-		}),
-	},
+const ConnectedSearchListPage = connectSearchListPage(
+	SearchListPageElementsInner,
 );
+
+const SearchListPage = (props: TProps) => {
+	const intl = useIntlAdapter();
+	const currentCityCode = useZStore(getZCurrentCityCode);
+	const cities = useZStore(getZCitiesMap);
+
+	return (
+		<ConnectedSearchListPage
+			{...props}
+			intl={intl}
+			zState={{
+				currentCityCode,
+				cities,
+			}}
+		/>
+	);
+};
 
 export default SearchListPage;
