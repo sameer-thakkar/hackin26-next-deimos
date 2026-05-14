@@ -348,10 +348,7 @@ const getGroupedSelectedSeats = (seatsInfo: any) => {
 	return groupedSelectedSeats;
 };
 
-const getSeatSelectionInfo = (
-	seatsSelected: any,
-	intl: TIntlAdapter,
-) => {
+const getSeatSelectionInfo = (seatsSelected: any, intl: TIntlAdapter) => {
 	return seatsSelected.length > 0
 		? intl.formatMessage(
 				seatsSelected.length > 1

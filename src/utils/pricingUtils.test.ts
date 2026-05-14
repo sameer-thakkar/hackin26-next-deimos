@@ -1,6 +1,5 @@
 import { createIntlAdapter } from 'I18n/createIntlAdapter';
-import type { TIntlMessages } from 'I18n/types';
-import type { TIntlAdapter } from 'I18n/types';
+import type { TIntlAdapter,TIntlMessages  } from 'I18n/types';
 
 import enMessages from '../i18n/messages/en.json';
 

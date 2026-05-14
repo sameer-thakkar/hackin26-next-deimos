@@ -24,7 +24,6 @@ export type TDescriptorSource = {
 };
 
 export const getFieldErrorSource = (intl: TIntlAdapter): TFieldErrorSource => {
-
 	return {
 		CPUD_ERROR_NAME: intl.getMessage<string>('CPUD_ERROR_NAME'),
 		CPUD_ERROR_EMAIL: intl.getMessage<string>('CPUD_ERROR_EMAIL'),
@@ -36,7 +35,6 @@ export const getFieldErrorSource = (intl: TIntlAdapter): TFieldErrorSource => {
 export const getFieldDescriptionSource = (
 	intl: TIntlAdapter,
 ): TFieldDescriptionSource => {
-
 	return {
 		CPUD_YOUR_TICKETS_SENT_HERE: intl.getMessage<string>(
 			'CPUD_YOUR_TICKETS_SENT_HERE',
@@ -45,10 +43,7 @@ export const getFieldDescriptionSource = (
 	};
 };
 
-export const getDescriptorSource = (
-	intl: TIntlAdapter,
-): TDescriptorSource => {
-
+export const getDescriptorSource = (intl: TIntlAdapter): TDescriptorSource => {
 	return {
 		PPD_FREE_CANCEL: intl.getMessage<string>('PPD_FREE_CANCEL'),
 		PPD_HOTEL_PICKUP: intl.getMessage<string>('PPD_HOTEL_PICKUP'),

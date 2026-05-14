@@ -9,10 +9,10 @@ import { getOpenCloseTime } from 'Utils/tourUtils';
 import { createIntlAdapter } from 'I18n/createIntlAdapter';
 import type { TIntlAdapter, TIntlMessages } from 'I18n/types';
 
-import enMessages from '../../i18n/messages/en.json';
-
 import { INVENTORY_TYPE } from 'Constants/constants';
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
+
+import enMessages from '../../i18n/messages/en.json';
 
 import TimeListItem from './timeListItem';
 
@@ -45,7 +45,11 @@ describe('TimeListItem', () => {
 			initialStateForSelectMultiDate.pricingStore.byProductId[productId]
 				.inventoryMap[selectedDate][selectedTourId][0];
 
-		const { endTime, duration } = getSchedule(tour, tourSlot, intlForHelpers);
+		const { endTime, duration } = getSchedule(
+			tour,
+			tourSlot,
+			intlForHelpers,
+		);
 		const priceTag = getPriceTag(
 			tourSlot,
 			initialStateForSelectMultiDate.pricingStore.byProductId[productId]

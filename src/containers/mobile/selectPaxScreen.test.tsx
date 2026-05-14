@@ -5,12 +5,12 @@ import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
 import { createIntlAdapter } from 'I18n/createIntlAdapter';
 import type { TIntlMessages } from 'I18n/types';
 
-import enMessages from '../../i18n/messages/en.json';
-
 import {
 	initialStateForGroupedPax,
 	initialStateForSelectMultiDate,
 } from 'Constants/mocks/booking';
+
+import enMessages from '../../i18n/messages/en.json';
 
 import SelectPaxPage from './selectPaxScreen';
 
@@ -109,11 +109,11 @@ describe('mobile >> PaxList', () => {
 		});
 		expect(container).toBeInTheDocument();
 		expect(container).toHaveTextContent(
-			(createIntlAdapter(
-				enMessages as unknown as TIntlMessages,
-			).t as (key: string) => string)(
-				'CP_SELECT_NUMBER_OF_TIX',
-			),
+			(
+				createIntlAdapter(enMessages as unknown as TIntlMessages).t as (
+					key: string,
+				) => string
+			)('CP_SELECT_NUMBER_OF_TIX'),
 		);
 	});
 

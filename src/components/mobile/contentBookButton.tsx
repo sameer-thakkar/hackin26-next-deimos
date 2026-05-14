@@ -5,6 +5,9 @@ import noop from 'lodash/noop';
 
 import { Button } from '@headout/eevee';
 
+import { buildExpClickTrackingProps } from 'Components/common/contentBookButton/helper';
+import { useCtaExperiment } from 'Components/common/contentBookButton/useCtaExperiment';
+
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
@@ -20,6 +23,7 @@ import {
 	getCalendarInventories,
 	getProduct,
 	getSelectedVariantId,
+	isBot as selectIsBot,
 } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -32,6 +36,7 @@ import {
 } from 'Constants/constants';
 
 type ContentBookButtonElementsProps = {
+	isBot?: boolean;
 	id?: string | number;
 	product?: any;
 	booking?: any;
@@ -55,6 +60,7 @@ const ContentBookButtonElements = ({
 	setLoaderView,
 	inventoryData,
 	showLoader = false,
+	isBot = false,
 }: ContentBookButtonElementsProps) => {
 	const intl = useIntlAdapter();
 	const dispatch = useDispatch();
@@ -63,6 +69,34 @@ const ContentBookButtonElements = ({
 	const isProductAvailable = () => {
 		return Boolean(product?.listingPrice);
 	};
+
+	const isMultiVariantCombo = checkIfMultiVariantComboProduct(product);
+	const isOpenDated = isTourGroupOpenDated(product);
+	const hasComboVariantsForCta = hasComboVariants(product);
+
+	const {
+		normalizedLang,
+		isCtaExperimentPending,
+		isExperimentCopy,
+		primaryLabel,
+		ctaCopyBucket,
+	} = useCtaExperiment({
+		lang: params?.lang,
+		isBot,
+		isOpenDated,
+		hasComboVariants: hasComboVariantsForCta,
+		isProductAvailable: isProductAvailable(),
+		isMultiVariantCombo,
+		selectedVariantId,
+	});
+
+	const getCtaCopyClickTrackingProps = () =>
+		buildExpClickTrackingProps({
+			normalizedLang,
+			ctaCopyBucket,
+			isExperimentCopy,
+			primaryLabel,
+		});
 
 	const handleCTAClick = () => {
 		if (!booking || !product) {
@@ -86,6 +120,7 @@ const ContentBookButtonElements = ({
 			'Experience Date': null,
 			...getExperiencePageEventCommonProperties(product),
 			...(isOpenDated && { 'Flow Type': flowType }),
+			...getCtaCopyClickTrackingProps(),
 		});
 		const productAvailable = isProductAvailable();
 		dispatch(removeAllRecommendationBookingStore(product?.id));
@@ -143,24 +178,6 @@ const ContentBookButtonElements = ({
 		);
 	};
 
-	const getCtaText = () => {
-		const isMultiVariantCombo = checkIfMultiVariantComboProduct(product);
-		const isOpenDated = isTourGroupOpenDated(product);
-
-		switch (true) {
-			case !isProductAvailable():
-				return intl.t('CMN_UNAVAILABLE');
-			case isOpenDated && !hasComboVariants(product):
-				return intl.t('CBB_BOOK_NOW');
-			case isMultiVariantCombo && !selectedVariantId:
-				return intl.t('CBB_CHECK_AVAIL');
-			default:
-				return isMultiVariantCombo
-					? intl.t('NEXT')
-					: intl.t('CBB_CHECK_AVAIL');
-		}
-	};
-
 	useEffect(() => {
 		if (isLoading && inventoryData) {
 			setLoading(false);
@@ -193,7 +210,7 @@ const ContentBookButtonElements = ({
 	let buttonState: 'loading' | 'disabled' | 'default';
 
 	switch (true) {
-		case showLoader || isLoading:
+		case isCtaExperimentPending || showLoader || isLoading:
 			buttonState = 'loading';
 			break;
 		case !isProductAvailable():
@@ -207,7 +224,8 @@ const ContentBookButtonElements = ({
 		<div className='btn-wrapper'>
 			<Button
 				as='button'
-				primaryText={getCtaText()}
+				width='100%'
+				primaryText={primaryLabel}
 				state={buttonState}
 				onClick={isProductAvailable() ? handleCTAClick : noop}
 				data-qa-marker='qaid-tour-CTA-button'
@@ -231,6 +249,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		location: ownProps.router,
 		params,
 		selectedVariantId: getSelectedVariantId(state, String(id)),
+		isBot: selectIsBot(state),
 		inventoryData:
 			getCalendarInventories(state, id) || ownProps.inventoryData,
 	};

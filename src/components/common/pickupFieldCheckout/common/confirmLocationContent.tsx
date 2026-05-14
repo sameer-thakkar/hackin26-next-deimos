@@ -191,10 +191,14 @@ const ConfirmLocationContent = ({
 				if (!minPeriod || !maxPeriod) return null;
 				const minPeriodMs = minPeriod * 60 * 1000;
 				const maxPeriodMs = maxPeriod * 60 * 1000;
-				const minPeriodFormatted =
-					formatDurationToHoursMinutes(minPeriodMs, intl);
-				const maxPeriodFormatted =
-					formatDurationToHoursMinutes(maxPeriodMs, intl);
+				const minPeriodFormatted = formatDurationToHoursMinutes(
+					minPeriodMs,
+					intl,
+				);
+				const maxPeriodFormatted = formatDurationToHoursMinutes(
+					maxPeriodMs,
+					intl,
+				);
 				return intl.formatMessage(
 					'PICKUP_FIELD_CHECKOUT.TIMING_CONTENT.RELATIVE_TIME_RANGE',
 					minPeriodFormatted,

@@ -10,6 +10,7 @@ import {
 	trackPollingCompleted,
 } from 'Utils/paymentUtils';
 import { intlAdapter } from 'I18n/intlAdapter';
+import { loadMessages } from 'I18n/loadMessages';
 
 import { triggerItineraryRequest } from 'Thunks/itinerary';
 
@@ -34,7 +35,6 @@ import {
 
 import { bookingFlowReplace, getBookingFlowUrl } from './bookingFlowUtils';
 import { getApiLanguageParameter, getPostRequest } from './fetchUtils';
-import { loadMessages } from 'I18n/loadMessages';
 import {
 	getApiBaseUrl,
 	getQueryFromURLByName,

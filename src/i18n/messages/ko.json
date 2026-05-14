@@ -51,6 +51,8 @@
 		"YOUR_PICK": "선택"
 	},
 	"CBB_CHECK_AVAIL": "가능여부 확인",
+	"CBB_CHECK_AVAIL_EXP_A": "가능여부 확인",
+	"CBB_CHECK_AVAIL_EXP_B": "가능여부 확인",
 	"CBB_BOOK_NOW": "지금 예약하기",
 	"PPSC_CONTACT_TITLE": "궁금한 점이 있으신가요?",
 	"PPSC_CONTACT_DESC": "24시간 상시 대기중인 서포트팀에 문의하세요",
@@ -3487,11 +3489,7 @@
 				]
 			},
 			"PARIS": {
-				"MWEB_ExperienceName": [
-					"에펠탑",
-					"센느강 크루즈",
-					"노트르담"
-				],
+				"MWEB_ExperienceName": ["에펠탑", "센느강 크루즈", "노트르담"],
 				"DWEB_ExperienceName": [
 					"에펠탑의 숨막히는 전망",
 					"센 강을 따라 즐기는 크루즈",

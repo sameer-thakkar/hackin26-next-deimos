@@ -213,7 +213,8 @@ const FeedbackForm = () => {
 			images: false,
 		});
 	};
-		const sendFeedbackData = useCallback(async (formData: FormData) => {
+	const sendFeedbackData = useCallback(
+		async (formData: FormData) => {
 			try {
 				const url = `${getApiBaseUrl()}${ENDPOINTS.FEEDBACK_SUBMIT}`;
 				const response = await fetchWrapper(url, {
@@ -225,7 +226,9 @@ const FeedbackForm = () => {
 			} catch (error) {
 				throw new Error('Something went wrong');
 			}
-		}, [intl]);
+		},
+		[intl],
+	);
 
 	const submitFeedbackForm = useCallback(async () => {
 		clearAllErrorMessage();

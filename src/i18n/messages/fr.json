@@ -51,6 +51,8 @@
 		"YOUR_PICK": "Votre choix"
 	},
 	"CBB_CHECK_AVAIL": "Vérifier la disponibilité",
+	"CBB_CHECK_AVAIL_EXP_A": "Voir les offres",
+	"CBB_CHECK_AVAIL_EXP_B": "Voir les dates disponibles",
 	"CBB_BOOK_NOW": "Réserver",
 	"PPSC_CONTACT_TITLE": "Vous avez des questions ?",
 	"PPSC_CONTACT_DESC": "N'hésitez pas à contacter notre service client 24h/24 et 7j/7",

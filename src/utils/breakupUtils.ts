@@ -388,10 +388,7 @@ export const getPricesBreakupBySeatId = (breakup: any) => {
 	return null;
 };
 
-export const getFeeLabel = (
-	intl: TIntlAdapter,
-	feeType: string,
-) => {
+export const getFeeLabel = (intl: TIntlAdapter, feeType: string) => {
 	const feeString = feeType.toLowerCase();
 	switch (feeString) {
 		case FEE_LABELS.CANCELLATION_INSURANCE:

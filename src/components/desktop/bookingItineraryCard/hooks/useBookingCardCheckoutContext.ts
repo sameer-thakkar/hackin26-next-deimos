@@ -27,10 +27,10 @@ import { getTour } from 'Utils/pricingUtils';
 import { getFormattedValidUntilDate } from 'Utils/productUtils';
 import { read } from 'Utils/sessionStoreUtil';
 import { getProductFeatureFlags } from 'Utils/stateUtils';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
-import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	BOOKING_FLOW_STAGE,

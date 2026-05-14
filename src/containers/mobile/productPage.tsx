@@ -470,7 +470,7 @@ const ReviewOverlayWrapper = styled.div`
 `;
 
 const getBookMapCTALangMap = () => {
-	const langMap = ['fr', 'de', 'it', 'nl', 'pt']
+	const langMap = ['fr', 'de', 'it', 'nl', 'pt', 'ru', 'pl']
 		.map((lang, index, arr) => {
 			const isLast = index === arr.length - 1;
 			return `&.lang-${lang}:not(:has(.discount-tag))${
@@ -519,11 +519,19 @@ const BookNowCTA = styled.div`
 		background-color: ${colors.WHITE};
 		box-shadow: 0 -0.125rem 0.75rem rgba(84, 84, 84, 0.1);
 
-		.product-price-section,
 		.btn-wrapper {
 			flex-grow: 1;
+			max-width: 182px;
+		}
 
-			&:has(.discount-tag) {
+		.product-price-section {
+			flex-grow: 0;
+		}
+
+		&:has(.discount-tag) {
+			.product-price-section,
+			.btn-wrapper {
+				max-width: 100%;
 				flex-basis: 100%;
 			}
 		}

@@ -103,9 +103,7 @@ export const validateUniqueFullName = ({
 		);
 	});
 
-	return hasSameFullNameValue
-		? intl.t('USER_FIELDS_UNQIUE_NAME')
-		: null;
+	return hasSameFullNameValue ? intl.t('USER_FIELDS_UNQIUE_NAME') : null;
 };
 
 export const checkEmail = (
@@ -163,10 +161,7 @@ const checkAmount = (amount: any) => {
 	return regex.test(amount) && Number(amount) > 0;
 };
 
-export const formatErrorMessage = (
-	intl: TIntlAdapter,
-	errorMessage: any,
-) => {
+export const formatErrorMessage = (intl: TIntlAdapter, errorMessage: any) => {
 	return (
 		intl.t('CPUD_ERROR') +
 		errorMessage?.[0].toLowerCase() +
@@ -186,10 +181,7 @@ export const formatMaxPaxErrorMessage = (
 		template.slice(1);
 	return intl.formatString(withPrefix, maxPax);
 };
-export const getUserFieldErrorMessage = (
-	field: any,
-	intl: TIntlAdapter,
-) => {
+export const getUserFieldErrorMessage = (field: any, intl: TIntlAdapter) => {
 	const { name } = field;
 	switch (name) {
 		case FIELD_NAME.NAME:
@@ -358,10 +350,7 @@ export const validateCardDetailsInBookingData = ({
 	if (isNonEmptyObject(paymentFieldValidities)) {
 		numberError = paymentFieldValidities[CheckoutFieldType.CARD_NUMBER]
 			? ''
-			: getPaymentFieldErrorMessage(
-					PAYMENT_FIELD_NAME.CARD_NUMBER,
-					intl,
-			  );
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_NUMBER, intl);
 		monthError = paymentFieldValidities[CheckoutFieldType.EXPIRY_DATE]
 			? ''
 			: `${getPaymentFieldErrorMessage(
@@ -380,16 +369,10 @@ export const validateCardDetailsInBookingData = ({
 	} else {
 		numberError = checkCardDetail(cardNumber, 1, 19, null, null)
 			? ''
-			: getPaymentFieldErrorMessage(
-					PAYMENT_FIELD_NAME.CARD_NUMBER,
-					intl,
-			  );
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CARD_NUMBER, intl);
 		monthError = checkCardDetail(month, 1, 2, 1, 12)
 			? ''
-			: getPaymentFieldErrorMessage(
-					PAYMENT_FIELD_NAME.MONTH,
-					intl,
-			  );
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.MONTH, intl);
 		yearError = checkCardDetail(year, 2, 2, 17, 99)
 			? ''
 			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.YEAR, intl);

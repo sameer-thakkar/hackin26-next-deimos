@@ -16,6 +16,13 @@ export const setExperimentsLoading = (isLoading: boolean) => ({
 	payload: { isLoading },
 });
 
+export const setIsClientSideExperimentResolutionPending = (
+	isPending: boolean,
+) => ({
+	type: ActionTypes.SET_IS_CLIENT_SIDE_EXPERIMENT_RESOLUTION_PENDING,
+	payload: { isPending },
+});
+
 export const setExperimentTracked = (experimentName: string) => ({
 	type: ActionTypes.EXPERIMENT_TRACKED,
 	payload: { experimentName },

@@ -1,11 +1,10 @@
 import { createIntlAdapter } from 'I18n/createIntlAdapter';
-import type { TIntlAdapter } from 'I18n/types';
-import type { TIntlMessages } from 'I18n/types';
-
-import enMessages from '../i18n/messages/en.json';
+import type { TIntlAdapter , TIntlMessages } from 'I18n/types';
 
 import { initialStateForSelect } from 'Constants/mocks/booking';
 import { comboBookingStore } from 'Constants/mocks/comboBookingStore';
+
+import enMessages from '../i18n/messages/en.json';
 
 import {
 	checkIfMultiVariantComboProduct,

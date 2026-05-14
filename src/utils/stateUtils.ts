@@ -1396,6 +1396,11 @@ export const getExperimentsLoading = (state: any): boolean => {
 	return state?.experiments?.isLoading ?? true;
 };
 
+export const getIsClientSideExperimentResolutionPending = (
+	state: any,
+): boolean =>
+	state?.experiments?.isClientSideExperimentResolutionPending ?? true;
+
 export const getExperimentVariant = (
 	state: any,
 	experimentName: string,
