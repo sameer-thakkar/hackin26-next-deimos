@@ -228,6 +228,7 @@ export const NODE_ENV = {
 	STAGE: 'stage',
 	PROD: 'production',
 	ONDEMAND: 'ondemand',
+	SANDBOX: 'sandbox',
 };
 
 export const CDN_IMGIX_BASE_SERVER = 'cdn-imgix.headout.com';
