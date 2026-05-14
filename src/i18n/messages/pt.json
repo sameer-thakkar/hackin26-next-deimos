@@ -3946,7 +3946,7 @@
 		},
 		"CLAIM_SWIPESHEET": {
 			"SUCCESS_TITLE": "₹1000 added to your account",
-			"SUCCESS_SUBTITLE": "Sign in with your email on Headout to use the reward. Valid for 1 year.",
+			"SUCCESS_SUBTITLE": "Sign in with your email on Headout to use the reward. Valid for 1 year for all bookings above $50",
 			"SUCCESS_CTA": "Download the app",
 			"BROWSE_WEBSITE": "Browse the website",
 			"DUPLICATE_TITLE": "Headout credits already claimed",
