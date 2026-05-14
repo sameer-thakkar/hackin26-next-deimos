@@ -101,7 +101,21 @@ const getSupportedBrowserLanguage = (acceptLanguageHeader: string) => {
 };
 
 const looksLikeLocaleSegment = (segment?: string) => {
-	return !!segment && /^[a-z]{2,3}(?:-[a-z]+)?$/i.test(segment);
+	if (!segment) return false;
+
+	const lower = segment.toLowerCase();
+	if (/^[a-z]{2,3}$/.test(lower)) return true;
+
+	const dashIdx = lower.indexOf('-');
+	if (dashIdx < 0) return false;
+
+	const baseLang = lower.slice(0, dashIdx);
+	const subtag = lower.slice(dashIdx + 1);
+	return (
+		/^[a-z]{2,3}$/.test(baseLang) &&
+		/^[a-z]{2,4}$/.test(subtag) &&
+		ACTIVE_LANGUAGE_CODES.some(code => code.startsWith(baseLang))
+	);
 };
 
 // Next.js data requests hit middleware with the data-bundle pathname

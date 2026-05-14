@@ -1,6 +1,7 @@
 import type { TCity } from 'Zustand/entityTypes/city';
 
 import fetch from 'Utils/fetchWrapper';
+import PlatformUtils from 'Utils/platformUtils';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 export const CITY_SORT_TYPE = {
@@ -22,6 +23,7 @@ type TFetchCitiesByParamsArgs = {
 	limit?: number;
 	offset?: number;
 	sortType?: TCitySortType;
+	platform?: 'DESKTOP' | 'WEB';
 	options?: RequestInit;
 };
 
@@ -51,6 +53,7 @@ export const fetchCitiesByParams = async <
 	limit = 100,
 	offset = 0,
 	sortType,
+	platform,
 	options = {},
 }: TFetchCitiesByParamsArgs): Promise<TCitiesByParamsResponse<TCityItem>> => {
 	const urlBase = `${getApiCDNBaseUrlV2()}/api/v3/cities/`;
@@ -63,6 +66,7 @@ export const fetchCitiesByParams = async <
 			: {}),
 		...(language ? { language } : {}),
 		...(sortType ? { 'sort-type': sortType } : {}),
+		platform: platform || (PlatformUtils.isDesktop() ? 'DESKTOP' : 'WEB'),
 	});
 
 	const response = await fetch(url, options);

@@ -1,13 +1,23 @@
 import fetch from 'Utils/fetchWrapper';
+import PlatformUtils from 'Utils/platformUtils';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { CITY_SORT_TYPE, fetchCitiesByParams } from './fetchCitiesByParams';
 
 jest.mock('Utils/fetchWrapper');
+jest.mock('Utils/platformUtils', () => ({
+	__esModule: true,
+	default: {
+		isDesktop: jest.fn(),
+	},
+}));
 jest.mock('Utils/urlUtils');
 
 describe('services/city/fetchCitiesByParams', () => {
 	const mockFetch = fetch as jest.MockedFunction<typeof fetch>;
+	const mockIsDesktop = PlatformUtils.isDesktop as jest.MockedFunction<
+		typeof PlatformUtils.isDesktop
+	>;
 	const mockAddQueryParamsToUrl = addQueryParamsToUrl as jest.MockedFunction<
 		typeof addQueryParamsToUrl
 	>;
@@ -17,6 +27,7 @@ describe('services/city/fetchCitiesByParams', () => {
 
 	beforeEach(() => {
 		jest.clearAllMocks();
+		mockIsDesktop.mockReturnValue(true);
 		mockGetApiCDNBaseUrlV2.mockReturnValue('https://api.test');
 	});
 
@@ -53,6 +64,7 @@ describe('services/city/fetchCitiesByParams', () => {
 				limit: '100',
 				offset: '0',
 				continent: 'ASIA',
+				platform: 'DESKTOP',
 			},
 		);
 		expect(mockFetch).toHaveBeenCalledWith(
@@ -97,6 +109,7 @@ describe('services/city/fetchCitiesByParams', () => {
 			{
 				limit: '100',
 				offset: '0',
+				platform: 'DESKTOP',
 			},
 		);
 	});
@@ -132,6 +145,7 @@ describe('services/city/fetchCitiesByParams', () => {
 				limit: '100',
 				offset: '0',
 				discoverable: 'false',
+				platform: 'DESKTOP',
 			},
 		);
 		expect(response.discoverableCities).toEqual([]);
@@ -168,6 +182,7 @@ describe('services/city/fetchCitiesByParams', () => {
 			{
 				limit: '500',
 				offset: '20',
+				platform: 'DESKTOP',
 			},
 		);
 		expect(mockFetch).toHaveBeenCalledTimes(1);
@@ -200,6 +215,7 @@ describe('services/city/fetchCitiesByParams', () => {
 				limit: '100',
 				offset: '0',
 				'sort-type': 'FOOTER_CITIES',
+				platform: 'DESKTOP',
 			},
 		);
 	});
@@ -317,5 +333,35 @@ describe('services/city/fetchCitiesByParams', () => {
 		expect(secondResponse.cities).toEqual([
 			{ cityCode: 'rome', discoverable: true },
 		]);
+	});
+
+	it('uses WEB platform for mobile requests', async () => {
+		mockIsDesktop.mockReturnValue(false);
+		mockAddQueryParamsToUrl.mockReturnValue(
+			'https://api.test/api/v3/cities/?limit=100&offset=0&platform=WEB',
+		);
+		mockFetch.mockResolvedValueOnce({
+			json: async () => ({
+				result: {
+					cities: {
+						items: [{ cityCode: 'paris', discoverable: true }],
+						total: 1,
+					},
+				},
+			}),
+		} as Response);
+
+		await fetchCitiesByParams({
+			discoverable: undefined,
+		});
+
+		expect(mockAddQueryParamsToUrl).toHaveBeenCalledWith(
+			'https://api.test/api/v3/cities/',
+			{
+				limit: '100',
+				offset: '0',
+				platform: 'WEB',
+			},
+		);
 	});
 });

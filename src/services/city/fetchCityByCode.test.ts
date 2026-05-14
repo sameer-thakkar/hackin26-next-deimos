@@ -1,13 +1,23 @@
 import fetch from 'Utils/fetchWrapper';
+import PlatformUtils from 'Utils/platformUtils';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { fetchCityByCode } from './fetchCityByCode';
 
 jest.mock('Utils/fetchWrapper');
+jest.mock('Utils/platformUtils', () => ({
+	__esModule: true,
+	default: {
+		isDesktop: jest.fn(),
+	},
+}));
 jest.mock('Utils/urlUtils');
 
 describe('services/city/fetchCityByCode', () => {
 	const mockFetch = fetch as jest.MockedFunction<typeof fetch>;
+	const mockIsDesktop = PlatformUtils.isDesktop as jest.MockedFunction<
+		typeof PlatformUtils.isDesktop
+	>;
 	const mockAddQueryParamsToUrl = addQueryParamsToUrl as jest.MockedFunction<
 		typeof addQueryParamsToUrl
 	>;
@@ -17,9 +27,10 @@ describe('services/city/fetchCityByCode', () => {
 
 	beforeEach(() => {
 		jest.clearAllMocks();
+		mockIsDesktop.mockReturnValue(true);
 		mockGetApiCDNBaseUrlV2.mockReturnValue('https://api.test');
 		mockAddQueryParamsToUrl.mockReturnValue(
-			'https://api.test/api/v3/cities/NEW_YORK/?language=en',
+			'https://api.test/api/v3/cities/NEW_YORK/?language=en&platform=DESKTOP',
 		);
 	});
 
@@ -60,6 +71,7 @@ describe('services/city/fetchCityByCode', () => {
 			'https://api.test/api/v3/cities/NEW_YORK/',
 			{
 				language: 'en',
+				platform: 'DESKTOP',
 			},
 		);
 		expect(firstResponse.result.city.displayName).toBe('New York');
@@ -139,6 +151,33 @@ describe('services/city/fetchCityByCode', () => {
 			'https://api.test/api/v3/cities/NEW_YORK/',
 			{
 				language: 'en',
+				platform: 'DESKTOP',
+			},
+		);
+	});
+
+	it('uses WEB platform for mobile requests', async () => {
+		mockIsDesktop.mockReturnValue(false);
+		mockFetch.mockResolvedValueOnce({
+			json: async () => ({
+				result: {
+					city: {
+						cityCode: 'NEW_YORK',
+					},
+				},
+			}),
+		} as Response);
+
+		await fetchCityByCode({
+			cityCode: 'NEW_YORK',
+			lang: 'en',
+		});
+
+		expect(mockAddQueryParamsToUrl).toHaveBeenCalledWith(
+			'https://api.test/api/v3/cities/NEW_YORK/',
+			{
+				language: 'en',
+				platform: 'WEB',
 			},
 		);
 	});
