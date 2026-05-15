@@ -16,7 +16,6 @@ import {
 import type { reducers } from 'Reducers/rootReducer';
 import type { BannersData } from 'ReduxTypes/banner';
 import type { TCategory, TSubCategory } from 'ReduxTypes/categories';
-import type { TCity } from 'ReduxTypes/city';
 import type { TCollection, TCollectionCardV2 } from 'ReduxTypes/collection';
 import type {
 	TCategory as TPersonaCategory,
@@ -34,7 +33,7 @@ import {
 	UserProfileTypes,
 } from 'Constants/constants';
 
-import type { MCartStore, MCrossSellRecommendations } from './crossSell/types';
+import type { MCartStore } from './crossSell/types';
 import { getCollectionListSortKey } from './collectionsUtils';
 
 export const getHost = (state: any) => {
@@ -65,10 +64,6 @@ export const getLazyloadOverrideStatus = (state: any) => {
 
 export const getDeviceType = (state: any) => {
 	return state?.deviceStore?.deviceType;
-};
-
-export const getCurrentCityCode = (state: any) => {
-	return state?.city?.currentCityCode;
 };
 
 export const getCurrentCurrency = (state: any) => {
@@ -102,70 +97,8 @@ export const getLanguages = (state: any) => {
 	return state?.languageStore?.languages;
 };
 
-export const getCurrentCity = (state: any) => {
-	return state?.city?.citiesMap?.[getCurrentCityCode(state)];
-};
-
-export const getCitiesMap = (state: any): Record<string, TCity> => {
-	return state?.city?.citiesMap;
-};
-
-export const getDiscoverableCitiesCount = (state: any) => {
-	return state?.city?.discoverableCitiesCount;
-};
-
-export const getTotalCitiesCount = (state: any) => {
-	return state?.city?.totalCitiesCount;
-};
-
 export const getCollectionsCodes = (state: any, urlParams: string) => {
 	return state?.collectionsList?.[urlParams]?.collectionIdList;
-};
-
-export const getCitiesCodes = (state: any, urlParams: string) => {
-	return state?.citiesList?.[urlParams]?.cityIdList;
-};
-
-export const getDiscoverableCityCodesByParams = (
-	state: any,
-	urlParams: string,
-) => {
-	return state?.citiesList?.[urlParams]?.discoverableCityIdList;
-};
-
-export const getNonDiscoverableCityCodesByParams = (
-	state: any,
-	urlParams: string,
-) => {
-	return state?.citiesList?.[urlParams]?.nonDiscoverableCityIdList;
-};
-
-export const getDiscoverableCityCodes = (state: any) => {
-	return state?.city?.discoverableCityCodes;
-};
-
-const getCollectionsList = (state: any) => {
-	return state?.collectionsList;
-};
-
-const getCitiesList = (state: any) => {
-	return state?.citiesList;
-};
-
-export const getCityCodes = (state: any) => {
-	return state?.city?.cityCodes;
-};
-
-export const getLastFetchedCitiesUrl = (state: any) => {
-	return state?.city?.lastFetchedUrl;
-};
-
-export const getCity = (state: any, cityCode: any) => {
-	return state?.city?.citiesMap?.[cityCode];
-};
-
-export const getCurrentCountryCode = (state: any) => {
-	return state?.city?.citiesMap?.[getCurrentCityCode(state)]?.country?.code;
 };
 
 export const getUserCountryCode = (state: any) =>
@@ -203,10 +136,6 @@ export const getSlots = (state: any, productId: any) => {
 
 export const getPricing = (state: any, productId: any) => {
 	return state?.pricingStore?.byProductId?.[String(productId)];
-};
-
-const getInventoryMap = (state: any, productId: any) => {
-	return getPricing(state, productId)?.inventoryMap;
 };
 
 export const getInventoryMapByTourDate = (state: any, productId: any) => {
@@ -260,8 +189,7 @@ export const getBanners = ({
 }): BannersData => {
 	const platformParam = `platform=${platform}`;
 	const placeholderBannerArray = [getPlaceholderBanner(platform)];
-	const cityKey =
-		cityCode || getCurrentCityCode(state) || BANNER_NON_CITY_KEY;
+	const cityKey = cityCode || BANNER_NON_CITY_KEY;
 	const {
 		bannersList = [],
 		isFetching,
@@ -300,10 +228,6 @@ export const getCurrentPage = (state: any) => {
  * @param state
  * @returns {string} PAGE_TYPE constant. will be undefined/null until the second page is mounted
  */
-const getPrevPage = (state: any) => {
-	return state?.page?.prevPage;
-};
-
 export const getUser = (state: any) => {
 	return state?.user?.user;
 };
@@ -341,10 +265,6 @@ export const getUserFetchStatus = (state: any) => {
 	return state?.user?.isFetchingUser;
 };
 
-const getPromoObject = (state: any, id: any) => {
-	return state?.bookings?.[String(id)]?.promoObject;
-};
-
 export const getBreakup = (state: any) => {
 	return state?.breakupStore?.breakupResponse;
 };
@@ -356,17 +276,13 @@ export const getBreakupFetchingStatus = (state: any) => {
 export const getErrorInfo = (state: any) =>
 	state?.serverStatus?.pageStatus?.info;
 
-const getServerPageStatusCode = (state: any) =>
-	state?.serverStatus?.pageStatus?.statusCode;
-
 export const getAPIServerError = (state: any) => state?.serverStatus?.APIStatus;
 
-export const getAllCollectionIds = (state: any) => {
-	const currentCity = getCurrentCity(state);
-	let currentCityCode = GLOBAL_CITY_CODE;
-	if (currentCity) {
-		currentCityCode = currentCity?.cityCode;
-	}
+export const getAllCollectionIds = (
+	state: any,
+	cityCode = GLOBAL_CITY_CODE,
+) => {
+	const currentCityCode = cityCode || GLOBAL_CITY_CODE;
 	return getCollectionCardIdsByCityCode(state, currentCityCode);
 };
 
@@ -403,28 +319,12 @@ export const getProductIdListFromTag = (state: any, tag: any) => {
 		?.productIdList;
 };
 
-const getProductIdListByCityCode = (
-	state: any,
-	cityCode: string,
-	sortingParam: string,
-) => {
-	return state?.productList?.[cityCode]?.[sortingParam]?.productIdList;
-};
-
 export const getProductIdListByCollectionId = (
 	state: any,
 	collectionId: string,
 	sortingParam: string,
 ): number[] => {
 	return state?.productList?.[collectionId]?.[sortingParam]?.productIdList;
-};
-
-const getProductListFetchingStatusByCollectionId = (
-	state: any,
-	collectionId: string,
-	sortingParam: string,
-) => {
-	return state?.productList?.[collectionId]?.[sortingParam]?.isFetching;
 };
 
 export const getProductsByCollectionId = (
@@ -533,9 +433,6 @@ export const getPaymentSessionApiLoading = (state: any) =>
 export const getPaymentSessionApiError = (state: any) =>
 	state?.paymentSessionStore?.error;
 
-const getPaymentSessionApiRequest = (state: any) =>
-	state?.paymentSessionStore?.request;
-
 export const getCustomPaymentFieldValues = (state: any) =>
 	state?.paymentGatewayStore?.customPaymentFieldValues;
 
@@ -552,10 +449,6 @@ export const getFetchingStatusFromSearchResults = (
 	return state?.searchResults?.[query]?.[cityCode || 'WORLD']?.results?.[
 		isProduct ? 'products' : 'collections'
 	]?.isFetching;
-};
-
-export const getFetchingStatusOfCityByCode = (state: any) => {
-	return state?.city?.isFetchingCityByCode;
 };
 
 export const getUserGeoLocation = (state: any) => {
@@ -582,11 +475,6 @@ export const getPriceFetchingStatus = (state: any, productId: any) => {
 	return state?.pricingStore?.status?.isFetching?.[productId];
 };
 
-export const getCurrentCityTimeZone = (state: any) => {
-	const currentCity = state?.city?.currentCityCode;
-	return state?.city?.citiesMap?.[currentCity]?.timeZone;
-};
-
 const getConfigs = (state: any) => state?.domainConfig;
 
 export const getDomainLogoConfig = (state: any) =>
@@ -607,14 +495,6 @@ export const getAvailableProductIds = (state: any, productIds: any) => {
 	return productIds.filter(
 		(id: any) => getProductCard(state, id)?.listingPrice,
 	);
-};
-
-const getCloseByCities = (state: any) => {
-	return state?.city?.closeByCities;
-};
-
-export const getNearByCityCodes = (state: any) => {
-	return state?.city?.nearByCityCodes;
 };
 
 /**
@@ -735,13 +615,6 @@ export const getCategoriesInfoByCityCode = (
 ) => {
 	return state?.categoriesStore?.byCityCode?.[cityCode];
 };
-const getSubCategoriesListByCityCode = (
-	state: any,
-	cityCode = GLOBAL_CITY_CODE,
-) => {
-	return state?.categoriesStore?.subCategoriesByCityCode?.[cityCode];
-};
-
 export const getStarredCategoriesInfoByCityCode = ({ state, cityCode }: any) =>
 	cityCode
 		? state?.categoriesStore?.starredCategoriesAndSubCategoriesByCityCode?.[
@@ -824,24 +697,8 @@ export const getProductListByParams = (
 	);
 };
 
-const getCategoryIdsByCityCode = (state: any, cityCode: any) => {
-	return state?.categoriesStore?.byCityCode?.[cityCode];
-};
-
 export const getCategoryFeedSections = (state: any, cityCode: any) => {
 	return state?.categoriesStore?.sections?.[cityCode];
-};
-
-export const getCityCodeFromCityId = ({ state, cityId }: any) => {
-	const cityCodes = state?.city?.cityCodes;
-	return cityCodes.find((cityCode: any) => {
-		const { id } = getCity(state, cityCode);
-		return Number(id) === Number(cityId);
-	});
-};
-
-export const getCityIdByCityCode = (state: any, cityCode: any) => {
-	return state?.city?.citiesMap?.[cityCode]?.id;
 };
 
 export const getCalendarInventories = (
@@ -852,20 +709,6 @@ export const getCalendarInventories = (
 	return tourId
 		? state?.calendarInvsStore?.byTourId?.[`${tourId}`]
 		: state?.calendarInvsStore?.byProductId?.[`${productId}`];
-};
-
-const getFirstAvailableDateForAllTours = (state: any): Record<string, any> => {
-	return Object.entries(state?.calendarInvsStore?.byTourId).reduce(
-		(acc, [tourId, inventories]) => {
-			// @ts-expect-error TS(2339): Property 'sortedInventoryDates' does not exist on ... Remove this comment to see the full error message
-			const { sortedInventoryDates } = inventories;
-			return {
-				...acc,
-				[tourId]: sortedInventoryDates?.[0],
-			};
-		},
-		{},
-	);
 };
 
 export const getProductVariants = ({ state, productId }: any) => {
@@ -909,26 +752,6 @@ export const getRecentlyViewedProductIds = (state: any, cityCode: string) => {
 
 export const getActiveModal = (state: any) => {
 	return state?.appStore?.activeModal;
-};
-
-const getComboUpsellScreenData = (
-	state: any,
-	tourGroupId: string,
-	tourId: string,
-) => state?.bookings?.[tourGroupId]?.comboUpsell?.data?.[tourId] ?? null;
-
-const isComboDataFetching = (state: any, tourGroupId: string, tourId: string) =>
-	Boolean(
-		state?.bookings?.[tourGroupId]?.comboUpsell?.status?.isFetching?.[
-			tourId
-		],
-	) ?? false;
-
-const getIsProductFetching = (state: any, id: number | string | null) => {
-	if (!id) {
-		return false;
-	}
-	return Boolean(state?.productStore?.status?.isFetching?.byId[id]);
 };
 
 export const getTravelerMedia = (state: any, tgid: number) => {
@@ -1097,9 +920,6 @@ export const getPoiInfo = (
 	}
 };
 
-const getSeatSvg = (state: any, id: string) =>
-	state?.seatSVGs?.[String(id)]?.svg;
-
 export const getSubCategoryFiltersDataByCategoryId = (
 	state: any,
 	categoryId: number,
@@ -1158,84 +978,6 @@ export const getFetchPoiInfoBaseApiUrl = (
 };
 
 /**
- * Cart
- */
-/**
- *
- * @param state global state
- * @returns cartRecommendation, if available from the cartStore
- */
-const getCartRecommendations = (state: {
-	[key: keyof typeof reducers]: any;
-}) => {
-	const cartRecommendations: MCrossSellRecommendations.ICrossSellRecommendations | null =
-		state?.cartStore?.cartRecommendations;
-
-	if (cartRecommendations) {
-		return cartRecommendations;
-	}
-
-	return null;
-};
-
-/**
- * Retrieves relevant cart recommendations from the state based on the tour group ID.
- *
- * @param {Object} state - The application state containing cart recommendations.
- * @param {number} tourGroupId - The tour group ID to match against the stored recommendations.
- * @returns {MCrossSellRecommendations.ICrossSellRecommendations | null} - The relevant cart recommendations or null if they need to be refetched.
- */
-const getRelevantCartRecommendations = (
-	state: { [key: keyof typeof reducers]: any },
-	tourGroupId: string | number,
-) => {
-	const cartRecommendations: MCrossSellRecommendations.ICrossSellRecommendations | null =
-		state?.cartStore?.cartRecommendations;
-	const { tourGroupId: storeTourGroupId } = cartRecommendations ?? {};
-
-	/* if the tgid is different, we need to refetch the recommendations */
-	if (String(tourGroupId) === String(storeTourGroupId)) {
-		return cartRecommendations;
-	}
-
-	return null;
-};
-
-/**
- * Retrieves bulk calendar inventories for the specified product IDs from the state.
- *
- * @param {any} state - The application state containing calendar inventories.
- * @param {Array<string | number>} productIds - The array of product IDs for which to retrieve calendar inventories.
- * @returns {Array<any>} - An array of calendar inventories corresponding to the provided product IDs.
- */
-const getBulkCalendarInventoriesByProductIds = (
-	state: any,
-	productIds: Array<string | number>,
-) => {
-	if (!productIds) {
-		return [];
-	}
-
-	const inventories = productIds?.map(id => {
-		return getCalendarInventories(state, id);
-	});
-
-	return inventories;
-};
-
-/**
- * Retrieves the calendar inventories store data from the state.
- *
- * @param {Object} state - The application state containing calendar inventories data.
- * @returns {Object} - The calendar inventories store data, or an empty object if not available.
- */
-const getCalendarInventoriesStoreData = (state: {
-	[key: keyof typeof reducers]: any;
-}) => {
-	return state?.calendarInvsStore?.byProductId ?? {};
-};
-
-/**
  * Gets the selected date for a cart item.
  *
  * @param {object} state - The state object containing the reducers.
@@ -1249,59 +991,6 @@ export const getCartItemSelectedDate = (
 	id: string | number,
 ) => {
 	return state?.cartStore?.cartSelections?.[String(id)]?.selectedDate ?? null;
-};
-
-/**
- * Gets the selected variant ID for a cart item.
- *
- * @param {object} state - The state object containing the reducers.
- * @param {string | number} id - The ID of the cart item.
- * @returns {string | null} The selected variant ID or null if not found.
- */
-const getCartItemSelectedVariant = (
-	state: {
-		[key: keyof typeof reducers]: any;
-	},
-	id: string | number,
-) => {
-	return (
-		state?.cartStore?.cartSelections?.[String(id)]?.selectedVariantId ??
-		null
-	);
-};
-
-/**
- * Gets the selected time for a cart item.
- *
- * @param {object} state - The state object containing the reducers.
- * @param {string | number} id - The ID of the cart item.
- * @returns {string | null} The selected time or null if not found.
- */
-const getCartItemSelectedTime = (
-	state: {
-		[key: keyof typeof reducers]: any;
-	},
-	id: string | number,
-) => {
-	return state?.cartStore?.cartSelections?.[String(id)]?.selectedTime ?? null;
-};
-
-/**
- * Gets the selected tour ID for a cart item.
- *
- * @param {object} state - The state object containing the reducers.
- * @param {string | number} id - The ID of the cart item.
- * @returns {string | null} The selected tour ID or null if not found.
- */
-const getCartItemSelectedTourId = (
-	state: {
-		[key: keyof typeof reducers]: any;
-	},
-	id: string | number,
-) => {
-	return (
-		state?.cartStore?.cartSelections?.[String(id)]?.selectedTourId ?? null
-	);
 };
 
 /**
@@ -1320,38 +1009,6 @@ export const getCartItemBookingEquivalent = (
 	const cartItemSelection: MCartStore.ISingularCartSelection =
 		state?.cartStore?.cartSelections?.[String(id)];
 	return cartItemSelection;
-};
-
-/**
- * Gets the selection map for a cart item.
- *
- * @param {object} state - The state object containing the reducers.
- * @param {string | number} id - The ID of the cart item.
- * @returns {object | null} The selection map or null if not found.
- */
-const getCartItemSelectionMap = (
-	state: {
-		[key: keyof typeof reducers]: any;
-	},
-	id: string | number,
-) => {
-	return state?.cartStore?.cartSelections?.[String(id)]?.selectionMap ?? null;
-};
-
-/**
- * Gets the group size for a cart item.
- *
- * @param {object} state - The state object containing the reducers.
- * @param {string | number} id - The ID of the cart item.
- * @returns {number} The group size or 0 if not found.
- */
-const getCartItemGroupSize = (
-	state: {
-		[key: keyof typeof reducers]: any;
-	},
-	id: string | number,
-) => {
-	return state?.cartStore?.cartSelections?.[String(id)]?.groupSize ?? 0;
 };
 
 export const getBookingStore = (state: {
@@ -1379,11 +1036,6 @@ export const getGuestCount = (state: any) => {
 
 export const getCollectionCitiesRanking = (state: any, cityCode: string) => {
 	return state?.collectionsStore?.collectionCitiesRanking?.[cityCode];
-};
-
-export const getCountryFromCurrentCity = (state: any) => {
-	const currentCity = getCurrentCity(state);
-	return currentCity?.country;
 };
 
 export const getGuideProfilesExperimentBucket = (

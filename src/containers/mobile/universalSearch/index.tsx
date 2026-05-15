@@ -90,7 +90,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 	}: TReduxStateProps = useSelector(state => ({
 		lang: getCurrentLanguageCode(state),
 		collectionsMap: getCollectionsMap(state),
-		collectionIds: getAllCollectionIds(state) || [],
+		collectionIds: getAllCollectionIds(state, currentCityCode) || [],
 		activeModal: getActiveModal(state),
 		currentPage: getCurrentPage(state),
 	}));

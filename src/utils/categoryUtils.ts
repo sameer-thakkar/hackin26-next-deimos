@@ -18,7 +18,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCategoriesInfoByCityCode,
 	getCategoriesInfoById,
-	getCityIdByCityCode,
 	getCollectionCardById,
 	getCollectionCardIdsByCityCode,
 	getCurrenciesMap,
@@ -352,9 +351,7 @@ export const getCategoriesAndSubCategoriesInfo = (
 	try {
 		const intlLocal = intlAdapter({ messages });
 		let categoriesByCityCode = getCategoriesInfoByCityCode(state, cityCode);
-		const cityId =
-			getZCityIdByCode(zState, cityCode) ||
-			getCityIdByCityCode(state, cityCode);
+		const cityId = getZCityIdByCode(zState, cityCode);
 		let categoriesAndSubCategoriesInfo = [];
 		const currentCityDisplayName = getZCityByCode(
 			zState,

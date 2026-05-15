@@ -9,6 +9,7 @@ import {
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
+import { normalizeSearchCityCode } from 'Utils/searchUtils';
 import { getCurrentCurrency } from 'Utils/stateUtils';
 import { getApiCDNSearchUrl } from 'Utils/urlUtils';
 
@@ -33,10 +34,11 @@ export const fetchSearchResults =
 		isWorldWideSearch = false,
 	}) =>
 	(dispatch: any, getState: any) => {
+		const normalizedCityCode = normalizeSearchCityCode(cityCode);
 		dispatch(
 			requestSearchResults({
 				query,
-				cityCode,
+				cityCode: normalizedCityCode,
 				nextPageUrl,
 				productOnly,
 				isWorldWideSearch,
@@ -44,7 +46,7 @@ export const fetchSearchResults =
 		);
 		const getCityNameQuery = (code: any) =>
 			code && code.toLowerCase() !== WORLD_WIDE_CITY_CODE
-				? `&city=${code.toLowerCase()}`
+				? `&city=${code}`
 				: '';
 		const limit = 24;
 		const type = productOnly ? 'product-cards' : 'collection-cards';
@@ -54,7 +56,7 @@ export const fetchSearchResults =
 		const url = `${getApiCDNSearchUrl()}${
 			nextPageUrl ||
 			`/api/v3/search/${type}/?query=${query}${getCityNameQuery(
-				cityCode,
+				normalizedCityCode,
 			)}&limit=${limit}${langParam}${currencyParam}`
 		}`;
 		dispatch(incrementAPICount());
@@ -90,7 +92,7 @@ export const fetchSearchResults =
 				dispatch(
 					receiveSearchResults({
 						query,
-						cityCode,
+						cityCode: normalizedCityCode,
 						results,
 						nHits,
 						tHits,

@@ -255,3 +255,10 @@ export const getSearchPageUrl = ({
 
 export const getSuggestionsLoadTime = (startTime: number) =>
 	Date.now() - startTime + SEARCH_DEBOUNCE_DELAY;
+
+export const normalizeSearchCityCode = (
+	cityCode?: string | null,
+): string | undefined => {
+	if (!cityCode) return undefined;
+	return cityCode.toUpperCase();
+};

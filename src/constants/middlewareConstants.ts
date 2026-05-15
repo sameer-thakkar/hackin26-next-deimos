@@ -113,6 +113,7 @@ export const LOCALE_INJECTION_EXEMPT_PATH_PREFIXES = [
 	'about-us',
 	'blog',
 	'careers',
+	'dex-pn',
 	'headout-reviews',
 	'hsid-provider.html',
 	'newsroom',

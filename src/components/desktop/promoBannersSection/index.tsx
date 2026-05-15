@@ -1,5 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
+import { getCurrentCityCode as getZCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
 import { ItemCarouselSection } from '@headout/espeon/components/ItemCarouselSection';
@@ -27,8 +29,13 @@ const PromoBannersSection = ({
 	cityDisplayName,
 }: TPromoBannersSectionProps) => {
 	const intl = useIntlAdapter();
+	const currentCityCode = useZStore(getZCurrentCityCode) || undefined;
 	const allBanners = useSelector(state =>
-		getBanners({ state, platform: BANNERS_PLATFORM.DESKTOP }),
+		getBanners({
+			state,
+			platform: BANNERS_PLATFORM.DESKTOP,
+			cityCode: currentCityCode,
+		}),
 	);
 
 	// allBanners[0] is the city hero used by the Masthead above — skip it

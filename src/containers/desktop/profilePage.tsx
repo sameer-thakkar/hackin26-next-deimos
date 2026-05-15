@@ -4,6 +4,8 @@ import Link from 'next/link';
 import Router from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { getCurrentCityCode as getZCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -19,7 +21,6 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
 import {
 	getCurrenciesMap,
-	getCurrentCityCode,
 	getCurrentLanguageCode,
 	getHost,
 	getProductIdListFromState,
@@ -206,6 +207,10 @@ type ProfilePageElementsProps = {
 	intl: TIntlAdapter;
 };
 
+type TConnectedProfilePageOwnProps = {
+	currentCityCode?: string;
+};
+
 class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 	componentDidMount() {
 		const { onMountDispatch, currentCityCode, cookies, user } = this.props;
@@ -352,8 +357,11 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 	}
 }
 
-const mapStateToProps = (state: any) => {
-	const currentCityCode = getCurrentCityCode(state);
+const mapStateToProps = (
+	state: any,
+	ownProps: TConnectedProfilePageOwnProps,
+) => {
+	const currentCityCode = ownProps.currentCityCode;
 	let recommendedProductIds = [];
 	if (currentCityCode) {
 		recommendedProductIds =
@@ -428,6 +436,14 @@ const ProfilePageWithIntl = (props: Omit<ProfilePageElementsProps, 'intl'>) => {
 	return <ProfilePageElements {...props} intl={intl} />;
 };
 
-const ProfilePage = connectProfilePage(ProfilePageWithIntl);
+const ConnectedProfilePage = connectProfilePage(ProfilePageWithIntl);
+
+const ProfilePage = (props: any) => {
+	const currentCityCode = useZStore(getZCurrentCityCode);
+
+	return (
+		<ConnectedProfilePage {...props} currentCityCode={currentCityCode} />
+	);
+};
 
 export default withCookies(ProfilePage);

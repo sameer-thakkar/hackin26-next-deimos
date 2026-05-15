@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+import { getCurrentCity as getZCurrentCity } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { trackEvent, trackSearchSuggestionsViewed } from 'Utils/analytics';
 import fetchWrapper from 'Utils/fetchWrapper';
 import { debounce } from 'Utils/gen';
 import { generateSuggestionsRequestId } from 'Utils/searchSession';
-import { getSuggestionsLoadTime } from 'Utils/searchUtils';
-import { getCurrentCity, getExperimentVariant } from 'Utils/stateUtils';
+import {
+	getSuggestionsLoadTime,
+	normalizeSearchCityCode,
+} from 'Utils/searchUtils';
+import { getExperimentVariant } from 'Utils/stateUtils';
 import { addQueryParamsToUrl } from 'Utils/urlUtils';
 
 import { setExperimentTracked } from 'Actions/experiments';
@@ -97,7 +102,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 	const [suggestionsRequestId, setSuggestionsRequestId] = useState<
 		string | null
 	>(null);
-	const currentCity = useSelector(state => getCurrentCity(state));
+	const currentCity = useZStore(getZCurrentCity);
 	const searchExperiments = useSelector((state: any) => {
 		const all = getExperiments(state);
 		if (!all) return undefined;
@@ -154,12 +159,15 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 
 		setStartTime(Date.now());
 		setShouldTrack(true);
+		const normalizedCityCode = normalizeSearchCityCode(
+			currentCity?.cityCode,
+		);
 
 		const urlBase = `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL_SEARCH}/api/v3/search/`;
 		const url = addQueryParamsToUrl(urlBase, {
 			query: searchQuery,
 			language: language.toLowerCase(),
-			...(currentCity?.cityCode && { city: currentCity?.cityCode }),
+			...(normalizedCityCode && { city: normalizedCityCode }),
 		});
 
 		const requestId = generateSuggestionsRequestId();

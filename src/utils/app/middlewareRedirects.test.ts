@@ -541,4 +541,28 @@ describe('middlewareRedirects', () => {
 			permanent: false,
 		});
 	});
+
+	it('does not inject locale into dex-pn paths', () => {
+		expect(
+			getCookieLanguageRedirect(
+				new URL('https://www.headout.com/dex-pn/'),
+				{ cookieLang: 'de' },
+			),
+		).toBeNull();
+		expect(
+			getBrowserLanguageRedirect(
+				new URL('https://www.headout.com/dex-pn/'),
+				{
+					acceptLanguageHeader: 'fr-CA,fr;q=0.9,en;q=0.8',
+				},
+			),
+		).toBeNull();
+		expect(
+			getLanguageRedirect(
+				new URL(
+					`https://www.headout.com/dex-pn/?${LANGUAGE_CODE_QUERY_PARAM}=es`,
+				),
+			),
+		).toBeNull();
+	});
 });

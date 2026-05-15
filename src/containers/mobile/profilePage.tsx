@@ -3,6 +3,11 @@ import { connect } from 'react-redux';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import {
+	getCitiesMap as getZCitiesMap,
+	getCurrentCity as getZCurrentCity,
+} from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { css } from '@headout/pixie/css';
@@ -27,9 +32,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
 import {
-	getCitiesMap,
 	getCurrenciesMap,
-	getCurrentCity,
 	getCurrentCurrency,
 	getCurrentLanguageCode,
 	getUser,
@@ -347,6 +350,11 @@ type ProfilePageElementsProps = {
 	isUserInfoLoading?: boolean;
 	intl: TIntlAdapter;
 };
+
+type TConnectedProfilePageOwnProps = Pick<
+	ProfilePageElementsProps,
+	'citiesMap' | 'currentCity'
+>;
 
 type ProfilePageElementsState = any;
 
@@ -926,11 +934,14 @@ class ProfilePageElements extends React.Component<
 	}
 }
 
-const mapStateToProps = (state: any) => ({
+const mapStateToProps = (
+	state: any,
+	ownProps: TConnectedProfilePageOwnProps,
+) => ({
 	languageCode: getCurrentLanguageCode(state),
 	currencyCode: getCurrentCurrency(state),
-	citiesMap: getCitiesMap(state),
-	currentCity: getCurrentCity(state),
+	citiesMap: ownProps.citiesMap,
+	currentCity: ownProps.currentCity,
 	user: getUser(state),
 	languages: state?.languageStore?.languages || {},
 	currenciesMap: getCurrenciesMap(state) || {},
@@ -963,6 +974,19 @@ const ProfilePageWithIntl = (props: Omit<ProfilePageElementsProps, 'intl'>) => {
 	return <ProfilePageElements {...props} intl={intl} />;
 };
 
-const ProfilePage = connectProfilePage(ProfilePageWithIntl);
+const ConnectedProfilePage = connectProfilePage(ProfilePageWithIntl);
+
+const ProfilePage = (props: any) => {
+	const citiesMap = useZStore(getZCitiesMap);
+	const currentCity = useZStore(getZCurrentCity);
+
+	return (
+		<ConnectedProfilePage
+			{...props}
+			citiesMap={citiesMap}
+			currentCity={currentCity}
+		/>
+	);
+};
 
 export default withCookies(ProfilePage);

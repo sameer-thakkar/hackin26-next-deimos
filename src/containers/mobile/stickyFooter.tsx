@@ -37,6 +37,8 @@ import { selectCityContext } from 'Utils/zustandUtils';
 import type { TIntlAdapter } from 'I18n/types';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
+import { DEFAULT_LANG } from 'Constants/constants';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -265,6 +267,8 @@ class StickyFooterElements extends React.Component<
 			isRootLikePublicPath(exploreUrl) || Boolean(currentCityCode);
 		const categoriesForceReload = Boolean(currentCityCode);
 		const { pathname } = location;
+		const profileLangPrefix =
+			paramLang && paramLang !== DEFAULT_LANG ? `/${paramLang}` : '';
 		const activeTab = pathname.includes('/categories')
 			? 'categories-tab'
 			: pathname.includes('/profile')
@@ -329,8 +333,7 @@ class StickyFooterElements extends React.Component<
 					</LinkWrapper>
 					<Link
 						prefetch={false}
-						href={`${paramLang ? '/[lang]' : ''}/profile`}
-						as={`${paramLang ? `/${paramLang}` : ''}/profile`}
+						href={`${profileLangPrefix}/profile`}
 						className={tabClass('account-tab')}
 					>
 						<>
