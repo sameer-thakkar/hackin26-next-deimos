@@ -1034,6 +1034,15 @@ export const normalizeUrl = (url: string): string => {
 	return url.replace(/\/$/, '');
 };
 
+/**
+ * Ensures the given URL ends with a trailing slash.
+ * Counterpart of `normalizeUrl` which strips trailing slashes.
+ */
+export const ensureTrailingSlash = (url: string): string => {
+	if (!url) return url;
+	return url.endsWith('/') ? url : `${url}/`;
+};
+
 export const shouldShowVerificationLoader = (
 	previousRoute: string,
 ): boolean => {

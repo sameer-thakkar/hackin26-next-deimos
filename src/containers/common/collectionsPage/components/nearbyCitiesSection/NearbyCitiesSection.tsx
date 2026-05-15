@@ -30,6 +30,7 @@ import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getCityUrl } from 'Utils/cityUtils';
 import { getCurrentLanguageCode, isBot } from 'Utils/stateUtils';
+import { ensureTrailingSlash } from 'Utils/urlUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
@@ -112,13 +113,22 @@ export const NearbyCitiesSection = ({
 
 	const items = useMemo(
 		() =>
-			nearbyCities.map(city => ({
-				id: city.cityCode,
-				title: intl.formatMessage('THINGS_TO_DO_IN_CITY', city.name),
-				subtitle: city.country.displayName,
-				imageUrl: city.imageURL,
-				href: getCityUrl({ city, paramLang: lang }),
-			})),
+			nearbyCities.flatMap(city => {
+				const cityUrl = getCityUrl({ city, paramLang: lang });
+				if (!cityUrl) return [];
+				return [
+					{
+						id: city.cityCode,
+						title: intl.formatMessage(
+							'THINGS_TO_DO_IN_CITY',
+							city.name,
+						),
+						subtitle: city.country.displayName,
+						imageUrl: city.imageURL,
+						href: ensureTrailingSlash(cityUrl),
+					},
+				];
+			}),
 		[intl, nearbyCities, lang],
 	);
 
@@ -132,7 +142,11 @@ export const NearbyCitiesSection = ({
 
 		const handleSeeAllClick = () => {
 			router.push(
-				lang ? `/${lang}${CITIES_SITEMAP_PATH}` : CITIES_SITEMAP_PATH,
+				ensureTrailingSlash(
+					lang
+						? `/${lang}${CITIES_SITEMAP_PATH}`
+						: CITIES_SITEMAP_PATH,
+				),
 			);
 		};
 
@@ -143,11 +157,11 @@ export const NearbyCitiesSection = ({
 						<Link
 							as={'anchor'}
 							target='_blank'
-							href={
+							href={ensureTrailingSlash(
 								lang
 									? `/${lang}${CITIES_SITEMAP_PATH}`
-									: CITIES_SITEMAP_PATH
-							}
+									: CITIES_SITEMAP_PATH,
+							)}
 							text={intl.t('CMN_SEE_ALL')}
 						/>
 						<NavigationButtons
