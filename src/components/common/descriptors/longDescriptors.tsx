@@ -4,7 +4,6 @@ import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
 
-import { Icon } from '@headout/eevee';
 import { Modal } from '@headout/espeon/components/modals/Modal';
 import DexAudio from '@headout/onix/web/category/boosters/DexAudio';
 import GuidedTourStroke from '@headout/onix/web/category/tours/GuidedTours';
@@ -17,6 +16,7 @@ import ClockStroke from '@headout/onix/web/ui/stroke/Clock';
 import HotelPickupsStroke from '@headout/onix/web/ui/stroke/HotelPickups';
 import Meal2Stroke from '@headout/onix/web/ui/stroke/Meal2';
 import ShieldTickStroke from '@headout/onix/web/ui/stroke/ShieldTick';
+import UserStroke from '@headout/onix/web/ui/stroke/User';
 import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
@@ -66,6 +66,7 @@ import { DEVICE_TYPE, SKIP_FLEXI_DESCRIPTOR_LIST } from 'Constants/constants';
 import { FlexibleCancellationInfo } from '../flexibleCancellation/flexibleCancellationInfo';
 import { infoPopupStyles } from '../flexibleCancellation/flexibleCancellationInfo/style';
 
+import DescriptorIcon from './components/DescriptorIcon';
 import {
 	getCancellationDescriptorSubtext,
 	getOperatingHoursDescriptorData,
@@ -94,6 +95,7 @@ const ComboOhTableDweb = dynamic(
 const DESCRIPTORS_RANKING = [
 	ProductDescriptor.FLEXIBLE_CANCELLATION,
 	ProductDescriptor.DURATION,
+	ProductDescriptor.AGE_LIMIT,
 	ProductDescriptor.OPERATING_HOURS,
 	ProductDescriptor.DEX_AUDIO_GUIDE,
 	ProductDescriptor.FLEXIBLE_DURATION,
@@ -185,9 +187,24 @@ const LongDescriptors = ({
 		setShowFlexibleCancellationInfo(false);
 	};
 
+	const descriptorMap = Object.fromEntries(
+		descriptors.map((descriptor: TProductDescriptor) => [
+			descriptor.code,
+			descriptor,
+		]),
+	);
+
 	const LONG_DESCRIPTORS_MAP: Record<string, TLongDescriptorData> = {
 		FLEXIBLE_CANCELLATION: {
-			icon: <Icon svg={ShieldTickStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.FLEXIBLE_CANCELLATION]
+							?.iconUrl
+					}
+					fallbackIcon={ShieldTickStroke}
+				/>
+			),
 			label: intl.t('FLEXIBLE_CANCELLATION.TITLE'),
 			subtext: (
 				<>
@@ -223,14 +240,30 @@ const LongDescriptors = ({
 			),
 		},
 		FREE_CANCELLATION: {
-			icon: <Icon svg={ShieldTickStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.FREE_CANCELLATION]
+							?.iconUrl
+					}
+					fallbackIcon={ShieldTickStroke}
+				/>
+			),
 			label: intl.t('PPD_FREE_CANCEL'),
 			subtext: cancellationPolicy
 				? getCancellationDescriptorSubtext(cancellationPolicy, intl)
 				: '',
 		},
 		EXTENDED_VALIDITY: {
-			icon: <Icon svg={CalendarPlusStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.EXTENDED_VALIDITY]
+							?.iconUrl
+					}
+					fallbackIcon={CalendarPlusStroke}
+				/>
+			),
 			label: intl.t('PPD_VALIDITY'),
 			subtext: intl.formatMessage(
 				'PPD_EXTENDED_VALIDITY',
@@ -243,12 +276,25 @@ const LongDescriptors = ({
 			),
 		},
 		FLEXIBLE_DURATION: {
-			icon: <Icon svg={ClockStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.FLEXIBLE_DURATION]
+							?.iconUrl
+					}
+					fallbackIcon={ClockStroke}
+				/>
+			),
 			label: intl.t('PPD_FLEXIBLE_DURATION'),
 			subtext: intl.t('PPD_FLEXIBLE_DURATION_SUBTEXT'),
 		},
 		DURATION: {
-			icon: <Icon svg={ClockStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={descriptorMap[ProductDescriptor.DURATION]?.iconUrl}
+					fallbackIcon={ClockStroke}
+				/>
+			),
 			label: intl.t('DURATION'),
 			boldSubtext: true,
 			subtext:
@@ -264,54 +310,119 @@ const LongDescriptors = ({
 					: '',
 		},
 		OPERATING_HOURS: {
-			icon: <Icon svg={CalendarCrossStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.OPERATING_HOURS]
+							?.iconUrl
+					}
+					fallbackIcon={CalendarCrossStroke}
+				/>
+			),
 			label: intl.t('CLOSED'),
 			actionLabel: intl.t('PPD_VIEW_TIMINGS'),
 			action: showOperatingHours,
 		},
 		AUDIO_GUIDE: {
-			icon: <Icon svg={AudioStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.AUDIO_GUIDE]?.iconUrl
+					}
+					fallbackIcon={AudioStroke}
+				/>
+			),
 			label: intl.t('PPD_AUDIO_GUIDE'),
 			subtext: intl.t('PPD_AUDIO_GUIDE_SUBTEXT'),
 		},
 		MEALS_INCLUDED: {
-			icon: <Icon svg={Meal2Stroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.MEALS_INCLUDED]?.iconUrl
+					}
+					fallbackIcon={Meal2Stroke}
+				/>
+			),
 			label: intl.t('PPD_MEALS_INCLUDED'),
 			subtext: intl.t('PPD_MEALS_INCLUDED_SUBTEXT'),
 		},
 		TRANSFERS: {
-			icon: <Icon svg={CarStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.TRANSFERS]?.iconUrl
+					}
+					fallbackIcon={CarStroke}
+				/>
+			),
 			label: intl.t('PPD_RETURN_TRANSFERS'),
 		},
 		HOTEL_PICKUP: {
-			icon: <Icon svg={HotelPickupsStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.HOTEL_PICKUP]?.iconUrl
+					}
+					fallbackIcon={HotelPickupsStroke}
+				/>
+			),
 			label: intl.t('PPD_HOTEL_PICKUP'),
 		},
 		GUIDED_TOUR: {
-			icon: <Icon svg={GuidedTourStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.GUIDED_TOUR]?.iconUrl
+					}
+					fallbackIcon={GuidedTourStroke}
+				/>
+			),
 			label: intl.t('PPD_GUIDED_TOUR'),
 		},
 		BOOK_NOW_PAY_LATER: {
-			icon: <Icon svg={BookNowPayLaterStroke} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.BOOK_NOW_PAY_LATER]
+							?.iconUrl
+					}
+					fallbackIcon={BookNowPayLaterStroke}
+				/>
+			),
 			label:
-				descriptors.find(
-					(descriptor: TProductDescriptor) =>
-						descriptor.code ===
-						ProductDescriptor.BOOK_NOW_PAY_LATER,
-				)?.displayName ||
+				descriptorMap[ProductDescriptor.BOOK_NOW_PAY_LATER]
+					?.displayName ||
 				intl.t('RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER'),
 			subtext:
-				descriptors.find(
-					(descriptor: TProductDescriptor) =>
-						descriptor.code ===
-						ProductDescriptor.BOOK_NOW_PAY_LATER,
-				)?.description ||
+				descriptorMap[ProductDescriptor.BOOK_NOW_PAY_LATER]
+					?.description ||
 				intl.t(
 					'RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT',
 				),
 		},
+		AGE_LIMIT: {
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.AGE_LIMIT]?.iconUrl
+					}
+					fallbackIcon={UserStroke}
+				/>
+			),
+			label: descriptorMap[ProductDescriptor.AGE_LIMIT]?.displayName,
+			subtext: descriptorMap[ProductDescriptor.AGE_LIMIT]?.description,
+		},
 		DEX_AUDIO_GUIDE: {
-			icon: <Icon svg={DexAudio} />,
+			icon: (
+				<DescriptorIcon
+					iconUrl={
+						descriptorMap[ProductDescriptor.DEX_AUDIO_GUIDE]
+							?.iconUrl
+					}
+					fallbackIcon={DexAudio}
+				/>
+			),
 			label: intl.t('DEX_AUDIOGUIDE.DESCRIPTOR.TITLE'),
 			subtext: intl.t('DEX_AUDIOGUIDE.DESCRIPTOR.DESCRIPTION'),
 		},
@@ -434,7 +545,10 @@ const LongDescriptors = ({
 
 		const mappedDescriptorsList = DESCRIPTORS_RANKING.filter(
 			(code: string) => availableDescriptors.includes(code),
-		).map((code: string) => LONG_DESCRIPTORS_MAP[code]);
+		).map((code: string) => ({
+			...LONG_DESCRIPTORS_MAP[code],
+			code,
+		}));
 
 		return mappedDescriptorsList;
 	}, [
@@ -471,10 +585,15 @@ const LongDescriptors = ({
 						action,
 						actionLabel,
 						labelColor,
+						code,
 					} = descriptor;
+					const descriptorCode = code
+						?.toLowerCase()
+						.replace(/_/g, '-');
 					return (
 						<Descriptor
 							key={index}
+							data-qa-marker={`descriptor-${descriptorCode}`}
 							className={classNames({
 								'is-combo':
 									!!operatingHoursTableInfo?.isCombo &&
@@ -488,6 +607,7 @@ const LongDescriptors = ({
 										? action
 										: undefined
 								}
+								data-qa-marker={`descriptor-${descriptorCode}-icon`}
 							>
 								{icon}
 							</IconWrapper>
@@ -506,7 +626,10 @@ const LongDescriptors = ({
 										!!action,
 									]}
 								>
-									<DescriptorTitle className='descriptor-label'>
+									<DescriptorTitle
+										className='descriptor-label'
+										data-qa-marker={`descriptor-${descriptorCode}-label`}
+									>
 										{label}
 									</DescriptorTitle>
 
@@ -526,7 +649,10 @@ const LongDescriptors = ({
 								</RenderOneOf>
 
 								<Conditional if={subtext}>
-									<div className='descriptor-text'>
+									<div
+										className='descriptor-text'
+										data-qa-marker={`descriptor-${descriptorCode}-text`}
+									>
 										{subtext}
 									</div>
 								</Conditional>

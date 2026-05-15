@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode, SVGProps } from 'react';
 
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
@@ -17,6 +17,7 @@ export enum ProductDescriptor {
 	GROUP_SIZE = 'GROUP_SIZE',
 	BOOK_NOW_PAY_LATER = 'BOOK_NOW_PAY_LATER',
 	DEX_AUDIO_GUIDE = 'DEX_AUDIO_GUIDE',
+	AGE_LIMIT = 'AGE_LIMIT',
 }
 
 export type TComboDaySchedule = {
@@ -32,6 +33,7 @@ export type TOperatingHoursTableInfo = {
 export type TProductDescriptor = {
 	code: ProductDescriptor;
 	name: string;
+	displayName?: string;
 	description?: string;
 	iconUrl?: string;
 };
@@ -58,4 +60,10 @@ export type TLongDescriptorData = {
 	actionLabel?: string;
 	action?: () => void;
 	reversedColumn?: boolean;
+	code?: string;
+};
+
+export type TDescriptorIconProps = {
+	iconUrl?: string;
+	fallbackIcon: (props: SVGProps<SVGSVGElement>) => ReactElement;
 };

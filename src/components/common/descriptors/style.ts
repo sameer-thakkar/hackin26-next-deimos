@@ -100,7 +100,8 @@ export const IconWrapper = styled.div`
 	box-shadow: 0 0 0 0.5px #dedede inset;
 	margin-top: 0.1875rem;
 
-	svg {
+	svg,
+	> div {
 		height: 1.125rem;
 		width: 1.125rem;
 	}
