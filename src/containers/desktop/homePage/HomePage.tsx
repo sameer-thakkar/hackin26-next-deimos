@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { connect } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -7,14 +7,13 @@ import styled from 'styled-components';
 
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
-import withCookies from 'HOC/withCookies';
-
 import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
+import LazyComponent from 'Components/common/lazyComponent';
 import ProductCardList from 'Components/common/productCardList';
 import StaticBanner from 'Components/common/staticBanner';
 import NavigationButtons from 'Components/desktop/navigationButtons';
@@ -24,12 +23,13 @@ import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackSectionViews } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
-	mapDispatchToProps,
-	mapStateToProps,
+	selectHeadoutPicksProductIds,
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
+import { changePage } from 'Actions/page';
 
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
@@ -37,9 +37,17 @@ import {
 	DEFAULT_LANG,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
+	PAGE_TYPE,
 	SEARCH_LOCATION,
 	TOP_RECOMMENDATIONS_QA_MARKER,
 } from 'Constants/constants';
+
+import {
+	TOP_ATTRACTIONS_ARIA_LABEL,
+	TOP_DESTINATIONS_ARIA_LABEL,
+	TOP_RECOMMENDATIONS_ARIA_LABEL,
+} from './constants';
+import type { THomePageProps } from './types';
 
 const ReviewsSection = dynamic(
 	() =>
@@ -65,12 +73,18 @@ const DownloadAppSection = dynamic(
 		import(
 			/* webpackChunkName: 'desktopHomeDownloadAppSection' */ 'Components/common/downloadAppSection'
 		),
+	{
+		ssr: false,
+	},
 );
 const HowHOWorksCarouselSlice = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: 'desktopHomeHowHowWorksCarouselSlice' */ 'Components/common/howHOWorksCarouselSlice'
 		),
+	{
+		ssr: false,
+	},
 );
 const ThingsToDoSection = dynamic(
 	() =>
@@ -99,32 +113,15 @@ export const SpaceBlock = styled.div<{ space: number }>`
 	height: ${props => props.space}rem;
 `;
 
-type HomePageProps = {
-	citiesMap?: any;
-	bannerImages?: any[];
-	bannerImageClickUrls?: any[];
-	inTransition?: boolean;
-	user?: any;
-	cookies?: any;
-	host?: string;
-	countryCode?: string;
-	deviceType?: string;
-	headoutPicksProductIds: number[];
-	location?: any;
-	helmetFunctions?: any;
-	languageCode: string;
-	onMountDispatch?: () => void;
-};
-
 const HomePage = ({
 	inTransition,
-	headoutPicksProductIds,
 	location,
 	helmetFunctions,
 	deviceType,
-	onMountDispatch,
-}: HomePageProps) => {
+}: THomePageProps) => {
 	const intl = useIntlAdapter();
+	const dispatch = useDispatch();
+	const headoutPicksProductIds = useSelector(selectHeadoutPicksProductIds);
 	const headoutPicksCarouselRef = useRef<TSwiperRefActions>(null);
 	const citiesCarouselRef = useRef<TSwiperRefActions>(null);
 
@@ -156,9 +153,9 @@ const HomePage = ({
 	const resolvedLocation = location ?? routerLocation;
 
 	useEffect(() => {
-		onMountDispatch?.();
+		dispatch(changePage(PAGE_TYPE.HOME));
 		sendHomePageViewEvent();
-	}, []);
+	}, [dispatch]);
 
 	if (inTransition) return null;
 
@@ -214,85 +211,99 @@ const HomePage = ({
 				<CityCardList
 					renderImagesInServer
 					isHomePage
-					ariaLabel="Explore world's top destinations carousel. Use left and right arrow keys to navigate through destinations."
+					ariaLabel={TOP_DESTINATIONS_ARIA_LABEL}
 					paramLang={lang}
 					citiesCarouselRef={citiesCarouselRef}
 					onSlideChanged={citiesSwiperProps.onSlideChanged}
 				/>
 			</div>
 
-			<div className='core-column-container'>
-				<FeedSectionHeader
+			<LazyComponent placeHolderHeight='25rem'>
+				<div className='core-column-container'>
+					<FeedSectionHeader
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+							HOME_PAGE.TOP_RECOMMENDATIONS,
+						)}
+						title={intl.t('CTP_CFP_HEADOUT_PICKS.title')}
+					>
+						<NavigationButtons
+							showLeftArrow={
+								headoutPicksSwiperProps.showLeftArrow
+							}
+							showRightArrow={
+								headoutPicksSwiperProps.showRightArrow
+							}
+							prevSlide={slideToPreviousHeadoutPick}
+							nextSlide={slideToNextHeadoutPick}
+						/>
+					</FeedSectionHeader>
+					<ProductCardList
+						productIds={headoutPicksProductIds}
+						showCityName
+						productCarouselRef={headoutPicksCarouselRef}
+						onSlideChanged={headoutPicksSwiperProps.onSlideChanged}
+						parentIdentifier={TOP_RECOMMENDATIONS_QA_MARKER}
+						ariaListLabel={TOP_RECOMMENDATIONS_ARIA_LABEL}
+					/>
+				</div>
+			</LazyComponent>
+			<LazyComponent placeHolderHeight='28.75rem'>
+				<TopAttractionSection
+					ariaListLabel={TOP_ATTRACTIONS_ARIA_LABEL}
+					lang={lang}
+					isGlobalHomePage
+					cityCode={GLOBAL_CITY_CODE}
 					onScrollIntoView={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-						HOME_PAGE.TOP_RECOMMENDATIONS,
+						HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
 					)}
-					title={intl.t('CTP_CFP_HEADOUT_PICKS.title')}
-				>
-					<NavigationButtons
-						showLeftArrow={headoutPicksSwiperProps.showLeftArrow}
-						showRightArrow={headoutPicksSwiperProps.showRightArrow}
-						prevSlide={slideToPreviousHeadoutPick}
-						nextSlide={slideToNextHeadoutPick}
-					/>
-				</FeedSectionHeader>
-				<ProductCardList
-					productIds={headoutPicksProductIds}
-					showCityName
-					productCarouselRef={headoutPicksCarouselRef}
-					onSlideChanged={headoutPicksSwiperProps.onSlideChanged}
-					parentIdentifier={TOP_RECOMMENDATIONS_QA_MARKER}
-					ariaListLabel="Headout's top recommendations carousel. Use left and right arrow keys to navigate through recommendations."
 				/>
-			</div>
-			<TopAttractionSection
-				ariaListLabel='Top Things To Do Worldwide carousel. Use left and right arrow keys to navigate through slides.'
-				lang={lang}
-				isGlobalHomePage
-				cityCode={GLOBAL_CITY_CODE}
-				onScrollIntoView={trackSectionViews(
-					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-					HOME_PAGE.TOP_THINGS_TO_DO_WORLDWIDE,
-				)}
-			/>
+			</LazyComponent>
 			<Conditional if={!lang || lang === DEFAULT_LANG}>
 				<SpaceBlock space={4} />
-				<HowHOWorksCarouselSlice
-					sectionViewedEvent={
-						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED
-					}
-				/>
+				<LazyComponent placeHolderHeight='26.5625rem'>
+					<HowHOWorksCarouselSlice
+						sectionViewedEvent={
+							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED
+						}
+					/>
+				</LazyComponent>
 				<SpaceBlock space={5} />
 			</Conditional>
-			<ReviewsSection
-				onScrollIntoView={trackSectionViews(
-					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-					HOME_PAGE.REVIEWS,
-				)}
-			/>
-			<PartnersSection
-				onScrollIntoView={trackSectionViews(
-					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-					HOME_PAGE.BEST_PARTNERS,
-				)}
-			/>
-			<ThingsToDoSection
-				isGlobalHomePage
-				cityCode={GLOBAL_CITY_CODE}
-				lang={lang}
-				onScrollIntoView={trackSectionViews(
-					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-					HOME_PAGE.BROWSE_BY_THEMES,
-				)}
-			/>
+			<LazyComponent placeHolderHeight='35.3125rem'>
+				<ReviewsSection
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.REVIEWS,
+					)}
+				/>
+			</LazyComponent>
+			<LazyComponent placeHolderHeight='18.75rem'>
+				<PartnersSection
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.BEST_PARTNERS,
+					)}
+				/>
+			</LazyComponent>
+			<LazyComponent placeHolderHeight='13.75rem'>
+				<ThingsToDoSection
+					isGlobalHomePage
+					cityCode={GLOBAL_CITY_CODE}
+					lang={lang}
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.BROWSE_BY_THEMES,
+					)}
+				/>
+			</LazyComponent>
 			<SpaceBlock space={6} />
-			<DownloadAppSection />
+			<LazyComponent placeHolderHeight='18.75rem'>
+				<DownloadAppSection />
+			</LazyComponent>
 		</div>
 	);
 };
 
-const connectPage = connect(mapStateToProps, mapDispatchToProps);
-
-const createHomePage = (comp: any) => connectPage(comp);
-
-export default createHomePage(withCookies(HomePage));
+export default HomePage;

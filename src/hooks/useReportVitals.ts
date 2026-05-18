@@ -30,7 +30,7 @@ const useReportVitalsWithOmniscient = () => {
 					event: ANALYTICS_EVENTS.WEB_VITALS_CAPTURED,
 					browser: detectBrowser(),
 					platform,
-					pageType: `${pageType.toLowerCase()}:${PAGE_SUB_TYPE}`,
+					pageType: pageType.toLowerCase(),
 					pageSubType: PAGE_SUB_TYPE,
 					service: 'next-deimos',
 					domain:

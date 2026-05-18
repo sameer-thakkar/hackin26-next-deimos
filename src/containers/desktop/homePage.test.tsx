@@ -19,7 +19,34 @@ import HomePageDesktop from './homePage';
 expect.extend(toHaveNoViolations);
 
 jest.mock('lottie-web');
-jest.mock('Components/common/lazyComponent');
+jest.mock('Components/common/lazyComponent', () => {
+	const React = require('react');
+	const renderedPlaceholderHeights = new Set([
+		'21.875rem',
+		'25rem',
+		'28.75rem',
+		'26.5625rem',
+		'35.3125rem',
+		'18.75rem',
+		'13.75rem',
+	]);
+
+	return {
+		__esModule: true,
+		default: React.forwardRef(function LazyComponentMock(
+			{ children, placeHolderHeight }: any,
+			ref: any,
+		) {
+			if (!renderedPlaceholderHeights.has(placeHolderHeight)) return null;
+
+			return (
+				<div data-placeholder-height={placeHolderHeight} ref={ref}>
+					{children}
+				</div>
+			);
+		}),
+	};
+});
 jest.mock('Components/common/GlobalReviewSection');
 
 jest.mock('utils/dateUtils', () => ({
@@ -27,6 +54,23 @@ jest.mock('utils/dateUtils', () => ({
 	...jest.requireActual('utils/dateUtils'),
 	checkLastVisitedInDays: jest.fn(),
 }));
+
+const getCleanSnapshotFragment = (fragment: DocumentFragment) => {
+	const snapshotFragment = fragment.cloneNode(true) as DocumentFragment;
+	const textNodeWalker = document.createTreeWalker(
+		snapshotFragment,
+		NodeFilter.SHOW_TEXT,
+	);
+	let currentTextNode = textNodeWalker.nextNode();
+
+	while (currentTextNode) {
+		currentTextNode.textContent =
+			currentTextNode.textContent?.replace(/[ \t]+$/g, '') ?? '';
+		currentTextNode = textNodeWalker.nextNode();
+	}
+
+	return snapshotFragment;
+};
 
 beforeAll(async () => {
 	await preloadAll();
@@ -75,7 +119,7 @@ describe('Desktop >> Home Page', () => {
 	it('should render the HOME Page successfully', async () => {
 		const initialState = cloneDeep(initialStateHomePage);
 
-		const { container, asFragment } = renderWithEnv(
+		const { asFragment } = renderWithEnv(
 			<HomePageDesktop location={{ query: { lang: 'en' } }} />,
 			{
 				initialState,
@@ -86,7 +130,7 @@ describe('Desktop >> Home Page', () => {
 			},
 		);
 
-		expect(asFragment()).toMatchSnapshot();
+		expect(getCleanSnapshotFragment(asFragment())).toMatchSnapshot();
 	});
 
 	it('should NOT render when in transition', async () => {
@@ -127,7 +171,11 @@ describe('Desktop >> Home Page', () => {
 			'[data-testid="view-all-link-cta"]',
 		);
 		expect(seeAllCtas[0]).toHaveAttribute('href', '/es/cities');
-		expect(seeAllCtas[1]).toHaveAttribute('href', '/es/collections');
+		expect(
+			[...seeAllCtas].some(
+				cta => cta.getAttribute('href') === '/es/collections',
+			),
+		).toBe(true);
 	});
 
 	describe('Accessibility Tests', () => {

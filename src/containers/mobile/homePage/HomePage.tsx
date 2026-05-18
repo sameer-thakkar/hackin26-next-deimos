@@ -23,9 +23,11 @@ import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import { trackSectionViews } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { sendHomePageViewEvent } from 'Utils/homePage';
+import {
+	selectHeadoutPicksProductIds,
+	sendHomePageViewEvent,
+} from 'Utils/homePage';
 import { getFirstValidLocale } from 'Utils/localizationUtils';
-import { getProductIdListFromTag } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { changePage } from 'Actions/page';
@@ -35,8 +37,6 @@ import {
 	BANNER_HOMEPAGE_MOBILE,
 	DEFAULT_LANG,
 	GLOBAL_CITY_CODE,
-	GLOBAL_HEADOUT_PICKS_TAG,
-	HEADOUT_PICKS_EXPERIENCES,
 	HOME_PAGE_CONTENT_START_ID,
 	PAGE_TYPE,
 } from 'Constants/constants';
@@ -107,6 +107,9 @@ const WhyHeadoutStrip = dynamic(
 		import(
 			/* webpackChunkName: 'mobileHomeWhyHeadoutStrip' */ 'Components/mobile/whyHeadoutStrip'
 		),
+	{
+		ssr: false,
+	},
 );
 const RevampedProductCardGrid = dynamic(
 	() =>
@@ -129,12 +132,6 @@ const selectHomePageZustandState = (state: TStoreState) => ({
 	cities: getZCitiesMap(state),
 	isCitiesLoading: state.isFetching,
 });
-
-const selectHeadoutPicksProductIds = (state: any) =>
-	getProductIdListFromTag(state, GLOBAL_HEADOUT_PICKS_TAG)?.slice(
-		0,
-		HEADOUT_PICKS_EXPERIENCES,
-	);
 
 const HomePage = (props: THomePageProps) => {
 	const intl = useIntlAdapter();
@@ -214,19 +211,19 @@ const HomePage = (props: THomePageProps) => {
 				</div>
 			</TrackScrollIntoView>
 
-			<TrackScrollIntoView
-				callback={trackSectionViews(
-					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-					HOME_PAGE.TOP_RECOMMENDATIONS,
-				)}
-			>
-				<div className='feed-container no-top-padding core-section-header-container'>
-					<Heading className='feed-elements-heading headout-picks-title'>
-						<Text as='h2' textStyle='heading.regular'>
-							{intl.t('CTP_CFP_HEADOUT_PICKS.title')}
-						</Text>
-					</Heading>
-					<LazyComponent placeHolderHeight='24rem'>
+			<LazyComponent placeHolderHeight='25rem'>
+				<TrackScrollIntoView
+					callback={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.TOP_RECOMMENDATIONS,
+					)}
+				>
+					<div className='feed-container no-top-padding core-section-header-container'>
+						<Heading className='feed-elements-heading headout-picks-title'>
+							<Text as='h2' textStyle='heading.regular'>
+								{intl.t('CTP_CFP_HEADOUT_PICKS.title')}
+							</Text>
+						</Heading>
 						<RevampedProductCardGrid
 							productIds={headoutPicksProductIds}
 							showCityName={false}
@@ -235,9 +232,9 @@ const HomePage = (props: THomePageProps) => {
 								intl.t('CTP_CFP_HEADOUT_PICKS.title'),
 							)}
 						/>
-					</LazyComponent>
-				</div>
-			</TrackScrollIntoView>
+					</div>
+				</TrackScrollIntoView>
+			</LazyComponent>
 			<LazyComponent placeHolderHeight='24rem'>
 				<TopAttractionSection
 					lang={lang}

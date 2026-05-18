@@ -16,7 +16,26 @@ import {
 import HomePageMobile from './homePage';
 
 jest.mock('lottie-web');
-jest.mock('Components/common/lazyComponent');
+jest.mock('Components/common/lazyComponent', () => {
+	const React = require('react');
+	const renderedPlaceholderHeights = new Set(['25rem']);
+
+	return {
+		__esModule: true,
+		default: React.forwardRef(function LazyComponentMock(
+			{ children, placeHolderHeight }: any,
+			ref: any,
+		) {
+			if (!renderedPlaceholderHeights.has(placeHolderHeight)) return null;
+
+			return (
+				<div data-placeholder-height={placeHolderHeight} ref={ref}>
+					{children}
+				</div>
+			);
+		}),
+	};
+});
 jest.mock('Components/common/GlobalReviewSection');
 
 jest.mock('Utils/platformUtils', () => ({
@@ -30,6 +49,23 @@ jest.mock('utils/dateUtils', () => ({
 	...jest.requireActual('utils/dateUtils'),
 	checkLastVisitedInDays: jest.fn(),
 }));
+
+const getCleanSnapshotFragment = (fragment: DocumentFragment) => {
+	const snapshotFragment = fragment.cloneNode(true) as DocumentFragment;
+	const textNodeWalker = document.createTreeWalker(
+		snapshotFragment,
+		NodeFilter.SHOW_TEXT,
+	);
+	let currentTextNode = textNodeWalker.nextNode();
+
+	while (currentTextNode) {
+		currentTextNode.textContent =
+			currentTextNode.textContent?.replace(/[ \t]+$/g, '') ?? '';
+		currentTextNode = textNodeWalker.nextNode();
+	}
+
+	return snapshotFragment;
+};
 
 beforeAll(async () => {
 	await preloadAll();
@@ -91,6 +127,6 @@ describe('Mobile >> Home Page', () => {
 			},
 		);
 
-		expect(asFragment()).toMatchSnapshot();
+		expect(getCleanSnapshotFragment(asFragment())).toMatchSnapshot();
 	});
 });

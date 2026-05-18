@@ -924,7 +924,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_ui.label.regular leading_[16px]"
               role="presentation"
             >
-              Search for 
+              Search for
             </span>
             <div
               aria-hidden="true"
@@ -1529,7 +1529,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                       </div>
                     </div>
@@ -1701,7 +1701,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                       </div>
                     </div>
@@ -1909,7 +1909,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                         <div
                           class="d_flex flex_row items_center transform_scaleX(0.5) opacity_opacity.0 origin_left_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_[20px] [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy! [&_div.discount-tag]:white-space_nowrap animation_discountTagReveal_0.5s_token(easings.cubic.standard)_forwards"
@@ -2101,7 +2101,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                       </div>
                     </div>
@@ -2529,7 +2529,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                       </div>
                     </div>
@@ -2731,7 +2731,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                       </div>
                     </div>
@@ -2933,7 +2933,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                       </div>
                     </div>
@@ -3135,7 +3135,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                         <div
                           class="d_flex flex_row items_center transform_scaleX(0.5) opacity_opacity.0 origin_left_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_[20px] [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy! [&_div.discount-tag]:white-space_nowrap animation_discountTagReveal_0.5s_token(easings.cubic.standard)_forwards"
@@ -3363,7 +3363,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                       </div>
                     </div>
@@ -3535,7 +3535,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                       </div>
                     </div>
@@ -3737,7 +3737,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                       </div>
                     </div>
@@ -4104,7 +4104,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                         <div
                           class="d_flex flex_row items_center transform_scaleX(0.5) opacity_opacity.0 origin_left_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_[20px] [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy! [&_div.discount-tag]:white-space_nowrap animation_discountTagReveal_0.5s_token(easings.cubic.standard)_forwards"
@@ -4332,7 +4332,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           class="tour-scratch-price"
                           data-qa-marker="qaid-product-card-scratch-price"
                         >
-                          from 
+                          from
                         </div>
                       </div>
                     </div>
@@ -4398,20 +4398,3419 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
-      class="feed-container no-top-padding core-section-header-container"
+      data-placeholder-height="25rem"
     >
       <div
-        class="heading-wrapper feed-elements-heading headout-picks-title"
-        data-qa-marker="qaid-heading"
+        class="feed-container no-top-padding core-section-header-container"
       >
         <div
-          class="heading"
+          class="heading-wrapper feed-elements-heading headout-picks-title"
+          data-qa-marker="qaid-heading"
         >
-          <h2
-            class="p_0 mx_0 my_0 text-align_initial textStyle_heading.regular"
+          <div
+            class="heading"
           >
-            Headout’s top recommendations
-          </h2>
+            <h2
+              class="p_0 mx_0 my_0 text-align_initial textStyle_heading.regular"
+            >
+              Headout’s top recommendations
+            </h2>
+          </div>
+        </div>
+        <div
+          class="product-list-wrapper "
+        >
+          <div
+            class="product-grid-wrapper"
+          >
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r10:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/athens-acropolis-tickets/entry-tickets-to-athens-acropo-and-parthenon-with-audio-guide-e-12045"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-12045"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Acropolis & Parthenon Tickets with Audio Guide media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r11:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="acropolis & parthenon tickets with audio guide-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/blog-content/image/d2cfb372cf3a129c5ee7d6d3945d0580-AdobeStock_129050920%20copy.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c31"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Acropolis & Parthenon Tickets with Audio Guide
+                      </span>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.4 out of 5 stars based on 32,764 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.4
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                32,764
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Athens
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                          <div
+                            class="d_flex flex_row items_center transform_scaleX(0.5) opacity_opacity.0 origin_left_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_[20px] [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy! [&_div.discount-tag]:white-space_nowrap animation_discountTagReveal_0.5s_token(easings.cubic.standard)_forwards"
+                          >
+                            <svg
+                              fill="none"
+                              height="20"
+                              width="10"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
+                                fill="#078842"
+                              />
+                            </svg>
+                            <div
+                              class="c30 discount-tag"
+                            >
+                              12% off
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r10:"
+              tabindex="-1"
+            >
+              Acropolis & Parthenon Tickets with Audio Guide. Rated 4.44 out of 5 from 32764 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r12:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/jungfraujoch-tickets/round-trip-tickets-to-jungfraujoch-from-interlaken-east-e-14852"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-14852"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c32"
+                    data-qa-marker="qaid-l1-booster"
+                  >
+                    Free cancellation
+                  </div>
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="From Interlaken: Jungfraujoch Top of Europe Round-Trip Train Tickets media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r13:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="from interlaken: jungfraujoch top of europe round-trip train tickets-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/fe75db7953e6637bc0db1d1b57e728fa-14852---Interlaken---From-Interlaken--Round-Trip-Train-Tickets-to-Jungfraujoch-Top-of-Europe--21.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        From Interlaken: Jungfraujoch Top of Europe Round-Trip Train Tickets
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.5 out of 5 stars based on 2,925 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.5
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                2,925
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Interlaken
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r12:"
+              tabindex="-1"
+            >
+              From Interlaken: Jungfraujoch Top of Europe Round-Trip Train Tickets. Rated 4.46 out of 5 from 2925 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r14:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/barcelona-park-guell-tickets/park-guell-timed-entry-tickets-e-7563"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-7563"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Park Güell Tickets media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r15:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="park güell tickets-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/e2f3d87cba77cc7e449b6de81032ed15-75632.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Park Güell Tickets
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.4 out of 5 stars based on 32,221 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.4
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                32,221
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Barcelona
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r14:"
+              tabindex="-1"
+            >
+              Park Güell Tickets. Rated 4.39 out of 5 from 32221 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r16:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/dubai-evening-desert-safari/premium-arabian-dunes-safari-with-bedouin-camp-experience-e-20722"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-20722"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Limited Time Buy 1 Get 1 Free Deal: Premium Arabian Dunes Desert Safari with Bedouin Camp Experience media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r17:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="limited time buy 1 get 1 free deal: premium arabian dunes desert safari with bedouin camp experience-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/ac55a357120313aa2cb3800896a02da4-20722-dubai-arabian-dunes-safari-with-bedouin-camp-experience-01.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c31"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Limited Time Buy 1 Get 1 Free Deal: Premium Arabian Dunes Desert Safari with Bedouin Camp Experience
+                      </span>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.5 out of 5 stars based on 204 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.5
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                204
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Dubai
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                          <div
+                            class="d_flex flex_row items_center transform_scaleX(0.5) opacity_opacity.0 origin_left_center [&_div.discount-tag]:rounded-tl_radius.0! [&_div.discount-tag]:rounded-br_radius.4! [&_div.discount-tag]:rounded-bl_radius.0! [&_div.discount-tag]:rounded-tr_radius.4! [&_div.discount-tag]:pl_0! [&_div.discount-tag]:d_flex [&_div.discount-tag]:items_center [&_div.discount-tag]:h_[20px] [&_div.discount-tag]:ml_-space.1 [&_div.discount-tag]:textStyle_ui.label.small.heavy! [&_div.discount-tag]:white-space_nowrap animation_discountTagReveal_0.5s_token(easings.cubic.standard)_forwards"
+                          >
+                            <svg
+                              fill="none"
+                              height="20"
+                              width="10"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M5.806 1.706A4 4 0 0 1 9.083 0H10v20h-.917a4 4 0 0 1-3.277-1.706l-4.2-6a4 4 0 0 1 0-4.588l4.2-6Z"
+                                fill="#078842"
+                              />
+                            </svg>
+                            <div
+                              class="c30 discount-tag"
+                            >
+                              50% off
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r16:"
+              tabindex="-1"
+            >
+              Limited Time Buy 1 Get 1 Free Deal: Premium Arabian Dunes Desert Safari with Bedouin Camp Experience. Rated 4.5 out of 5 from 204 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r18:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/tasmanian-devil-unzoo/tasman-island-experience-e-15583"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-15583"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c32"
+                    data-qa-marker="qaid-l1-booster"
+                  >
+                    Free cancellation
+                  </div>
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Full-Day Tasman Island Tour with Cruise and Lunch from Hobart media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r19:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="full-day tasman island tour with cruise and lunch from hobart-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/65d2a49442d7765011bd444394295a81-15583-hobart-tasman-island-experience-06.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Full-Day Tasman Island Tour with Cruise and Lunch from Hobart
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.3 out of 5 stars based on 1,603 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.3
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                1,603
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Hobart
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r18:"
+              tabindex="-1"
+            >
+              Full-Day Tasman Island Tour with Cruise and Lunch from Hobart. Rated 4.31 out of 5 from 1603 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1a:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/london-theatre-tickets/the-phantom-of-the-opera-e-3031"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-3031"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Phantom of the Opera media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1b:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="phantom of the opera-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/08c333d6c63ebd708968a1a50f93ad53-3031-london-the-phantom-of-the-opera-01.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Phantom of the Opera
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.6 out of 5 stars based on 4,225 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.6
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                4,225
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        London
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1a:"
+              tabindex="-1"
+            >
+              Phantom of the Opera. Rated 4.6 out of 5 from 4225 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1c:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/rome-to-pompeii-day-trips-private-tours/guided-tour-of-pompeii-amalfi-and-positano-with-transfers-from-rome-e-16990"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-16990"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c32"
+                    data-qa-marker="qaid-l1-booster"
+                  >
+                    Free cancellation
+                  </div>
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="From Rome: Pompeii, Amalfi Coast and Sorrento/Positano Day Trip media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1d:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="from rome: pompeii, amalfi coast and sorrento/positano day trip-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/7290e8c28c4868931e71e1cfeaae7ffb-16990---Rome---From-Rome--Pompeii--Amalfi-Coast-and-Sorrento-Positano-Day-Trip---11.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        From Rome: Pompeii, Amalfi Coast and Sorrento/Positano Day Trip
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.4 out of 5 stars based on 60 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.4
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                60
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Rome
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1c:"
+              tabindex="-1"
+            >
+              From Rome: Pompeii, Amalfi Coast and Sorrento/Positano Day Trip. Rated 4.35 out of 5 from 60 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1e:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/paris-catacombs-tour/paris-catacombs-entrance-tickets-with-audioguide-e-2920"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-2920"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Paris Catacombs Tickets with Audioguide media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1f:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="paris catacombs tickets with audioguide-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/e3f66e2c96a2093e9e9230381da5c49e-Experience-Images--1-.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Paris Catacombs Tickets with Audioguide
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.4 out of 5 stars based on 6,227 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.4
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                6,227
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Paris
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1e:"
+              tabindex="-1"
+            >
+              Paris Catacombs Tickets with Audioguide. Rated 4.43 out of 5 from 6227 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1g:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/food-tours/hunter-valley-wine-dine-tour-e-14492"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-14492"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c32"
+                    data-qa-marker="qaid-l1-booster"
+                  >
+                    Selling out fast
+                  </div>
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Hunter Valley Wine & Dine Tour media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1h:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="hunter valley wine & dine tour-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/tour/27395/TOUR-IMAGE/c6856582-a171-42d6-be09-1422e79188b6-14492-sydney-hunter-valley-scenic-wine?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Hunter Valley Wine & Dine Tour
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.5 out of 5 stars based on 723 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.5
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                723
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Hunter Valley
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1g:"
+              tabindex="-1"
+            >
+              Hunter Valley Wine & Dine Tour. Rated 4.54 out of 5 from 723 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1i:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/broadway-tickets/aladdin-tickets-e-508"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-508"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Aladdin media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1j:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="aladdin-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/tour/638/TOUR-IMAGE/d8da7ef3-6be5-4ab9-a88e-66a1cf8b5126-2.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c31"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Aladdin
+                      </span>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.5 out of 5 stars based on 2,681 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.5
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                2,681
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        New York
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1i:"
+              tabindex="-1"
+            >
+              Aladdin. Rated 4.5 out of 5 from 2681 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1k:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/sea-life-munich-ticket/sea-life-munich-ticket-e-15111"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-15111"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c32"
+                    data-qa-marker="qaid-l1-booster"
+                  >
+                    Free cancellation
+                  </div>
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="SEA LIFE Munich Ticket media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1l:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="sea life munich ticket-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/tour/28454/TOUR-IMAGE/aa1bcb4e-53de-4801-99f7-a0751f1322de-15111-munich-sea-life-munich-admission-ticket-03.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        SEA LIFE Munich Ticket
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.3 out of 5 stars based on 505 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.3
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                505
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Munich
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1k:"
+              tabindex="-1"
+            >
+              SEA LIFE Munich Ticket. Rated 4.32 out of 5 from 505 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1m:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/mexico-city-to-teotihuacan-tours/teotihuacan-at-sunrise-guided-tour-from-mexico-city-e-12404"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-12404"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c32"
+                    data-qa-marker="qaid-l1-booster"
+                  >
+                    Selling out fast
+                  </div>
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Guided Tour of Teotihuacán from Mexico City media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1n:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="guided tour of teotihuacán from mexico city-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/tour/23788/TOUR-IMAGE/37c05531-0459-4b07-916d-2048b77ed193-12404-mexico-city-from-mexico--teotihuaca-n-pyramids-early-access---liquor-tasting-tour-07.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Guided Tour of Teotihuacán from Mexico City
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.3 out of 5 stars based on 101 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.3
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                101
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Mexico City
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1m:"
+              tabindex="-1"
+            >
+              Guided Tour of Teotihuacán from Mexico City. Rated 4.34 out of 5 from 101 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1o:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/madrid-prado-museum-tickets/flexible-entry-tickets-to-prado-museum-with-extended-validity-e-3586"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-3586"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Prado Museum Tickets media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1p:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="prado museum tickets-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/tour/5543/TOUR-IMAGE/6887e480-bcac-4e23-94b0-bf265d38d64d-3586-madrid-prado-museum-timed-entry-tickets-01.jpeg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Prado Museum Tickets
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.7 out of 5 stars based on 78,935 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.7
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                78,935
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Madrid
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1o:"
+              tabindex="-1"
+            >
+              Prado Museum Tickets. Rated 4.74 out of 5 from 78935 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1q:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/brisbane-to-moreton-island-day-trips/moreton-island-shipwreck-snorkel-kayak-sandboard-adventure-tour-e-14063"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-14063"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c32"
+                    data-qa-marker="qaid-l1-booster"
+                  >
+                    Selling out fast
+                  </div>
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Moreton Island Shipwreck, Snorkel, Kayak & Sandboard Adventure Tour media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1r:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="moreton island shipwreck, snorkel, kayak & sandboard adventure tour-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/5be625585b749c5ce4bae872a9154771-14063-brisbane-moreton-island-shipwreck--snorkel--kayak---sandboard-adventure-tour-01.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Moreton Island Shipwreck, Snorkel, Kayak & Sandboard Adventure Tour
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.2 out of 5 stars based on 245 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.2
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                245
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Brisbane
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1q:"
+              tabindex="-1"
+            >
+              Moreton Island Shipwreck, Snorkel, Kayak & Sandboard Adventure Tour. Rated 4.16 out of 5 from 245 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1s:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/chateau-de-fontainebleau-tickets/skip-the-line-tickets-to-chateau-de-fontainebleau-e-2897"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-2897"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Skip the Line Tickets to Château de Fontainebleau media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1t:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="skip the line tickets to château de fontainebleau-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/f645c32f20029d3cce4fc3b23e5efeb1-2897-PalaceOfFontainebleauTickets---003.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Skip the Line Tickets to Château de Fontainebleau
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.3 out of 5 stars based on 3,229 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.3
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                3,229
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Paris
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1s:"
+              tabindex="-1"
+            >
+              Skip the Line Tickets to Château de Fontainebleau. Rated 4.3 out of 5 from 3229 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r1u:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/prague-castle-tickets/skip-the-line-guided-tour-of-prague-castle-e-8908"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-8908"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c32"
+                    data-qa-marker="qaid-l1-booster"
+                  >
+                    Free cancellation
+                  </div>
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Prague Castle Guided Tour of Interiors & Exteriors with Entry Tickets media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r1v:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="prague castle guided tour of interiors & exteriors with entry tickets-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/ef4e02df23c8586c6b9deaa7c3b7728b-8908-prague-2.5-hour-skip-the-line-guided-tour-of-prague-castle-01.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Prague Castle Guided Tour of Interiors & Exteriors with Entry Tickets
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.3 out of 5 stars based on 1,640 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.3
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                1,640
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Prague
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r1u:"
+              tabindex="-1"
+            >
+              Prague Castle Guided Tour of Interiors & Exteriors with Entry Tickets. Rated 4.25 out of 5 from 1640 ratings.
+            </span>
+            <a
+              aria-hidden="false"
+              aria-labelledby=":r20:"
+              class="focusVisible:d_block focusVisible:ring-color_core.primary.purps focusVisible:ring-width_[0.2rem] focusVisible:outline-style_solid focusVisible:ring-offset_[-0.2rem] focusVisible:shadow_none focusVisible:rounded_[0.4rem]"
+              href="/uffizi-gallery-tickets/uffizi-gallery-entrance-ticket-e-7632"
+              tabindex="0"
+            >
+              <div
+                class="c17 product-card-wrap product-card-on-visible"
+                data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-7632"
+              >
+                <div
+                  class="c18 product-card"
+                >
+                  <div
+                    class="c19 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
+                  >
+                    <div
+                      class="c20"
+                    >
+                      <div
+                        class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                        style="--blurWidth: 0;"
+                      >
+                        <div
+                          aria-keyshortcuts="ArrowLeft, ArrowRight"
+                          aria-label="Uffizi Gallery Tickets media"
+                          aria-roledescription="carousel"
+                          class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory pointer-events_none"
+                          data-swiper-slides-wrapper="true"
+                          id=":r21:"
+                          role="region"
+                          tabindex="0"
+                        >
+                          <div
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide cursor_pointer!"
+                            data-index="0"
+                            style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                          >
+                            <img
+                              alt="uffizi gallery tickets-1"
+                              class="core-carousel-image"
+                              css="[object Object]"
+                              data-nimg="1"
+                              decoding="async"
+                              height="204"
+                              loading="lazy"
+                              src="https://cdn-imgix.headout.com/media/images/d0f52e60ec0ddc77fa176b0a105d033a-AdobeStock-314314317.jpeg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
+                              style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
+                              width="327"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="c21"
+                  >
+                    <div
+                      class="c22"
+                      data-qa-marker="qaid-product-card-title"
+                    >
+                      <span
+                        class="textStyle_ui.label.large.heavy"
+                      >
+                        Uffizi Gallery Tickets
+                      </span>
+                    </div>
+                    <div
+                      class="c23"
+                      data-qa-marker="qaid-product-card-descriptors"
+                    >
+                      <div
+                        class="c24"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          fill="none"
+                          height="16"
+                          role="img"
+                          viewBox="0 0 14 16"
+                          width="14"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z"
+                            stroke="#666666"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span
+                          class="notranslate descriptor-text"
+                        >
+                          Instant confirmation
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      class="c25 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
+                    >
+                      <div
+                        class="c26"
+                      >
+                        <div
+                          aria-label="Rating: 4.1 out of 5 stars based on 13,742 reviews"
+                          class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                          data-qa-marker="star-rating"
+                          data-testid="star-rating"
+                          role="img"
+                        >
+                          <div
+                            class="d_flex flex_row items_center gap_space.2 shrink_0"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                              color="#e5006e"
+                              fill="none"
+                              height="12"
+                              viewBox="0 0 16 16"
+                              width="12"
+                            >
+                              <path
+                                d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </div>
+                          <div
+                            class="d_flex items_center gap_space.2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                              data-rating-text="true"
+                            >
+                              4.1
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            >
+                              (
+                              <span
+                                class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                                data-qa-marker="star-rating-average-rating-count"
+                              >
+                                13,742
+                              </span>
+                              )
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="c27"
+                    >
+                      <span
+                        class="dot-spacer"
+                      />
+                      <span
+                        class="notranslate l2-booster-label"
+                      >
+                        Florence
+                      </span>
+                    </div>
+                    <div
+                      class="c28"
+                      data-qa-marker="qaid-product-card-price"
+                    >
+                      <div
+                        class="w_fit-content"
+                      >
+                        <div
+                          class="c29 price-block-container"
+                        >
+                          <div
+                            class="tour-scratch-price"
+                            data-qa-marker="qaid-product-card-scratch-price"
+                          >
+                            from
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <span
+              class="p_0 mx_0 my_0 text-align_initial pos_absolute w_[1px] h_[1px] p_0 m_-space.1 overflow_hidden clip-path_inset(50%) white-space_nowrap border_0"
+              id=":r20:"
+              tabindex="-1"
+            >
+              Uffizi Gallery Tickets. Rated 4.14 out of 5 from 13742 ratings.
+            </span>
+          </div>
         </div>
       </div>
     </div>
