@@ -1822,8 +1822,8 @@
 	},
 	"TRUSTPILOT_WIDGET_CAPTION_DESKTOP": "Echte reviews van ervaringen. Vertrouwd door ontdekkingsreizigers.",
 	"TRUSTPILOT_WIDGET_CAPTION_MOBILE": "Echte reviews vertrouwd door ontdekkingsreizigers.",
-	"TRUST_TOOLTIP_HEADER": "Hoe verzamelen we reviews?",
-	"TRUST_TOOLTIP_CONTENT": "Dit zijn geverifieerde beoordelingen van Headout-gasten en onze vertrouwde partners die deze ervaring lokaal aanbieden. Alle beoordelingen zijn van echte reizigers die hebben deelgenomen aan deze ervaring.",
+	"TRUST_TOOLTIP_HEADER": "Hoe verzamelen we beoordelingen?",
+	"TRUST_TOOLTIP_CONTENT": "Dit zijn geverifieerde beoordelingen van gasten van Headout én gasten van onze lokale partners, die de ervaring aanbieden. Alle beoordelingen komen van echte reizigers die aan de ervaring hebben deelgenomen.",
 	"TOFU_VERTICAL_COLLECTION_LAYOUT": {
 		"EXPERIENCES_CARD_TITLE": "Ontdek de beste ervaringen"
 	},

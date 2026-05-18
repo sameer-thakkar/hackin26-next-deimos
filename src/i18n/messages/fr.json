@@ -1822,8 +1822,8 @@
 	},
 	"TRUSTPILOT_WIDGET_CAPTION_DESKTOP": "Des avis sincères et fiables pour les explorateurs du monde entier.",
 	"TRUSTPILOT_WIDGET_CAPTION_MOBILE": "Des avis sincères d'explorateurs du monde entier.",
-	"TRUST_TOOLTIP_HEADER": "Comment recueillons-nous les avis ?",
-	"TRUST_TOOLTIP_CONTENT": "Ces notes comprennent des avis vérifiés provenant à la fois des clients de Headout et de nos partenaires de confiance qui organisent cette expérience au niveau local. Tous les avis proviennent de personnes qui ont vécu cette expérience.",
+	"TRUST_TOOLTIP_HEADER": "Comment les avis sont-ils collectés ?",
+	"TRUST_TOOLTIP_CONTENT": "Ces notes incluent des avis vérifiés provenant à la fois de clients Headout et de nos partenaires locaux. Tous les avis proviennent de personnes ayant réellement participé à cette expérience.",
 	"TOFU_VERTICAL_COLLECTION_LAYOUT": {
 		"EXPERIENCES_CARD_TITLE": "Découvrez les meilleures expériences"
 	},

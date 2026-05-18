@@ -1822,8 +1822,8 @@
 	},
 	"TRUSTPILOT_WIDGET_CAPTION_DESKTOP": "Opiniones sinceras y fiables de visitantes de todo el mundo.",
 	"TRUSTPILOT_WIDGET_CAPTION_MOBILE": "Opiniones sinceras de visitantes de todo el mundo.",
-	"TRUST_TOOLTIP_HEADER": "¿De quién recibimos las reseñas?",
-	"TRUST_TOOLTIP_CONTENT": "Se trata de reseñas verificadas de personas que han disfrutado de la experiencia de Headout y de nuestros socios de confianza que ofrecen esta experiencia in situ. Todas las reseñas proceden de personas reales que han participado en la experiencia.",
+	"TRUST_TOOLTIP_HEADER": "¿De quién son estas reseñas?",
+	"TRUST_TOOLTIP_CONTENT": "Todas las reseñas han sido verificadas y las han escrito tanto personas que han reservado con Headout como nuestros socios locales. Todas proceden de personas reales que han participado en esta experiencia.",
 	"TOFU_VERTICAL_COLLECTION_LAYOUT": {
 		"EXPERIENCES_CARD_TITLE": "Descubre las mejores experiencias"
 	},

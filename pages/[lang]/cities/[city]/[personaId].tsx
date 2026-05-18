@@ -29,6 +29,7 @@ import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Heading from 'Components/common/heading';
 import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
+import LazyComponent from 'Components/common/lazyComponent';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
@@ -93,6 +94,21 @@ const HorizontalCityCardList = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: "HorizontalCityCardList" */ 'Components/mobile/horizontalCityCardList'
+		),
+);
+
+const DownloadAppSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "downloadAppSection" */
+			'Components/common/downloadAppSection'
+		),
+);
+const WhyHeadoutStrip = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "WhyHeadoutStrip" */
+			'Components/mobile/whyHeadoutStrip'
 		),
 );
 
@@ -294,6 +310,14 @@ const PersonaPage = ({
 				</Conditional>
 			</Conditional>
 			<Conditional if={!isDesktop}>{breadcrumbs}</Conditional>
+			<Conditional if={!isDesktop}>
+				<LazyComponent>
+					<DownloadAppSection />
+				</LazyComponent>
+				<LazyComponent>
+					<WhyHeadoutStrip />
+				</LazyComponent>
+			</Conditional>
 		</>
 	);
 };
