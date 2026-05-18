@@ -683,21 +683,19 @@ describe('pages/_app', () => {
 		expect(screen.getByTestId('brand-loader')).toHaveTextContent('false');
 	});
 
-	it('initializes coralogix RUM on mount and keeps non-critical work deferred', async () => {
+	it('initializes priority cookies on mount and keeps non-cookie work deferred', async () => {
 		renderApp();
 
 		expect(initializeCoralogixRum).toHaveBeenCalledTimes(1);
-		expect(saveAffiliateParamsToCookies).not.toHaveBeenCalled();
+		expect(saveAffiliateParamsToCookies).toHaveBeenCalledTimes(1);
 		expect(removeMultiplePageQueries).not.toHaveBeenCalled();
 		expect(trackUKExtraChargeExperiment).not.toHaveBeenCalled();
+		expect(fetchUserGeoLocation).not.toHaveBeenCalled();
 
 		act(() => {
 			flushIdleCallbacks();
 		});
 
-		await waitFor(() => {
-			expect(saveAffiliateParamsToCookies).toHaveBeenCalledTimes(1);
-		});
 		expect(removeMultiplePageQueries).toHaveBeenCalledWith([
 			'currencyCode',
 			'languageCode',
@@ -721,22 +719,16 @@ describe('pages/_app', () => {
 		expect(write).toHaveBeenCalledWith('hide-cookie-banner', true);
 	});
 
-	it('tracks and clears the magic link success cookie in deferred work', async () => {
+	it('tracks and clears the magic link success cookie on mount', () => {
 		mockedCookies.get.mockReturnValue({
 			'magic-signin-success': 'true',
 		} as Record<string, string>);
 
 		renderApp();
 
-		act(() => {
-			flushIdleCallbacks();
-		});
-
-		await waitFor(() => {
-			expect(trackEvent).toHaveBeenCalledWith({
-				eventName: 'Sign In Successful',
-				source: 'email',
-			});
+		expect(trackEvent).toHaveBeenCalledWith({
+			eventName: 'Sign In Successful',
+			source: 'email',
 		});
 		expect(mockedCookies.remove).toHaveBeenCalledWith(
 			'magic-signin-success',

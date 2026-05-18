@@ -505,6 +505,30 @@ const AppElements = (props: TAppElementsProps) => {
 		const cookiesSnapshot = Cookies.get();
 		initializeDynamicViewPorts({ isMobile: !isDesktop });
 		initGlobalLocale({ lang, cookies: cookiesSnapshot });
+		if (cookiesSnapshot?.currentCurrency)
+			setCurrencyCookie(cookiesSnapshot.currentCurrency);
+		saveAffiliateParamsToCookies();
+
+		if (cookiesSnapshot[COOKIE.LOGIN_SUCCESS_TRACKER]?.length) {
+			trackEvent({
+				eventName: LOGIN_EVENT.SUCCESSFUL,
+				source: LOGIN_OPTION.EMAIL,
+			});
+			Cookies.remove(COOKIE.LOGIN_SUCCESS_TRACKER);
+		}
+
+		const { hostname } = window.location;
+		const nakedDomain = getNakedDomain(hostname);
+		const experimentOverride = getQueryObject(window.location)?.[
+			COOKIE.EXPERIMENT_OVERRIDE
+		];
+		if (experimentOverride && typeof experimentOverride === 'string') {
+			Cookies.set(COOKIE.EXPERIMENT_OVERRIDE, experimentOverride, {
+				domain: nakedDomain,
+				path: '/',
+				expires: new Date(Date.now() + APP_DURATION_MS.ONE_HOUR),
+			});
+		}
 
 		// Set analytics custom dimensions synchronously so any child-component
 		// useEffect that fires analytics events during the same effect flush
@@ -547,8 +571,8 @@ const AppElements = (props: TAppElementsProps) => {
 			signal,
 		});
 
-		// Tier 2: non-visual setup (user fetch, cookie writes, RUM, hydration
-		// gate) — yield to browser so hydration task ends before this runs.
+		// Tier 2: non-visual setup (user fetch, RUM, hydration gate) — yield
+		// to browser so hydration task ends before this runs.
 		const rafId = requestAnimationFrame(() => {
 			initializeCoralogixRum();
 
@@ -560,8 +584,6 @@ const AppElements = (props: TAppElementsProps) => {
 			) {
 				dispatch(fetchUserDetails({ cookies: cookiesSnapshot }));
 			}
-			if (cookiesSnapshot?.currentCurrency)
-				setCurrencyCookie(cookiesSnapshot.currentCurrency);
 
 			const cookieHSID = cookiesSnapshot[COOKIE.SANDBOX_ID];
 			if (cookieHSID) {
@@ -576,7 +598,6 @@ const AppElements = (props: TAppElementsProps) => {
 
 		const cancelDeferredTask = scheduleIdleTask(() => {
 			dispatch(fetchUserGeoLocation());
-			saveAffiliateParamsToCookies();
 			removeMultiplePageQueries([
 				QUERY_PARAM.CURRENCY_CODE,
 				QUERY_PARAM.LANGUAGE_CODE,
@@ -588,28 +609,6 @@ const AppElements = (props: TAppElementsProps) => {
 				sendVariableToDataLayer({
 					name: ANALYTICS_PROPERTIES.REFERRER_COLLECTION_ID,
 					value: Number(refererCollectionId),
-				});
-			}
-
-			const latestCookies = Cookies.get();
-			if (latestCookies[COOKIE.LOGIN_SUCCESS_TRACKER]?.length) {
-				trackEvent({
-					eventName: LOGIN_EVENT.SUCCESSFUL,
-					source: LOGIN_OPTION.EMAIL,
-				});
-				Cookies.remove(COOKIE.LOGIN_SUCCESS_TRACKER);
-			}
-
-			const { hostname } = window.location;
-			const nakedDomain = getNakedDomain(hostname);
-			const experimentOverride = getQueryObject(window.location)?.[
-				COOKIE.EXPERIMENT_OVERRIDE
-			];
-			if (experimentOverride && typeof experimentOverride === 'string') {
-				Cookies.set(COOKIE.EXPERIMENT_OVERRIDE, experimentOverride, {
-					domain: nakedDomain,
-					path: '/',
-					expires: new Date(Date.now() + APP_DURATION_MS.ONE_HOUR),
 				});
 			}
 
