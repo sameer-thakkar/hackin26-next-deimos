@@ -1,0 +1,254 @@
+name: 'QA Code Coverage'
+on:
+
+  workflow_dispatch:
+    inputs:
+      sendBuildImage:
+        type: boolean
+        description: Send build image data to qa backend
+        default: false
+jobs:
+    build:
+        runs-on: ubuntu-latest-4-cores
+        env:
+            APP_ENV: 'test'
+            AWS_EB_S3_BUCKET: ${{ secrets.AWS_EB_S3_BUCKET }}
+            BACKEND_REPORT: ${{ github.event.inputs.sendBuildImage || 'false' }}
+            QA_BACKEND_URL: 'https://qa-backend.test-headout.com'
+        outputs:
+            dockerImageTag: ${{ steps.docker_meta.outputs.version }}
+        steps:
+            - name: Checkout branch
+              uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+
+            - name: Extract branch name
+              shell: bash
+              run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
+              id: extract_branch
+
+            - name: Set AWS Credentials
+              id: set-aws-credentials
+              run: |
+                  echo "AWS_REGION=ap-south-1" >> "$GITHUB_ENV"
+                  echo "AWS_ACCESS_KEY=${{ secrets.AWS_HEADOUT_TEST_ACCESS_KEY }}" >> "$GITHUB_ENV"
+                  echo "AWS_SECRET_KEY=${{ secrets.AWS_HEADOUT_TEST_SECRET_KEY }}" >> "$GITHUB_ENV"
+                  echo "STATIC_FILES_BUCKET=web-static-assets-test-1" >> "$GITHUB_ENV"
+
+            - name: Configure AWS credentials
+              uses: aws-actions/configure-aws-credentials@v4
+              with:
+                  aws-access-key-id: ${{ env.AWS_ACCESS_KEY }}
+                  aws-secret-access-key: ${{ env.AWS_SECRET_KEY }}
+                  aws-region: ${{ env.AWS_REGION }}
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '20.17.0'
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
+              with:
+                  version: 10.2.0
+
+            - name: Setup npm config
+              run: |
+                  echo "registry=https://registry.yarnpkg.com/" > .npmrc
+                  echo "@headout:registry=https://npm.pkg.github.com" >> .npmrc
+                  echo "//npm.pkg.github.com/:_authToken=${{ secrets.GH_TOKEN }}" >> .npmrc
+                  echo "always-auth=true" >> .npmrc
+                  echo "node-linker=hoisted" >> .npmrc
+
+            - name: Restore Node Modules
+              uses: actions/cache@v4
+              with:
+                  path: ./node_modules_all
+                  key: ${{ runner.os }}-nodejs-${{ hashFiles('pnpm-lock.yaml') }}
+
+            - name: Install Packages
+              run: |
+                  git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
+                  git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf git@github.com:
+                  if [ -d "./node_modules_all" ]; then
+                    mv ./node_modules_all ./node_modules
+                  fi
+                  echo 'Installing All Dependencies'
+                  pnpm install --frozen-lockfile
+
+            - name: Restore NEXT Build Cache
+              id: next-cache-test
+              uses: actions/cache/restore@v4
+              with:
+                  path: |
+                      ./.next/cache
+                  key: ${{ runner.os }}-nextjs-test-coverage-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
+                  restore-keys: |
+                      ${{ runner.os }}-nextjs-test-coverage-${{ hashFiles('pnpm-lock.yaml') }}-
+                      ${{ runner.os }}-nextjs-test-coverage-
+
+
+            - name: Install Instrumentation Plugin (Side Directory)
+              run: |
+                  mkdir -p coverage-libs
+                  cd coverage-libs && npm init -y && npm install babel-plugin-istanbul --no-save
+
+            - name: Inject Virtual Coverage Endpoint
+              run: |
+                  cat > pages/api/coverage.ts << 'EOF'
+                  import { NextApiRequest, NextApiResponse } from 'next';
+
+                  export default function handler(req: NextApiRequest, res: NextApiResponse) {
+                    if (req.method === 'GET') {
+                      res.status(200).json((globalThis as any).__coverage__ || {});
+                    } else if (req.method === 'POST') {
+                      (globalThis as any).__coverage__ = {};
+                      res.status(200).json({ status: 'cleared', timestamp: new Date().toISOString() });
+                    } else {
+                      res.setHeader('Allow', ['GET', 'POST']);
+                      res.status(405).end(`Method ${req.method} Not Allowed`);
+                    }
+                  }
+                  EOF
+
+            - name: Patch .babelrc for Coverage
+              run: |
+                # Use relative path from root to the plugin
+                PLUGIN_PATH="./coverage-libs/node_modules/babel-plugin-istanbul"
+                jq --arg path "$PLUGIN_PATH" '.env.coverage = {plugins: [ [$path, {"exclude": [], "include": ["src/**", "pages/**", "node_modules/@headout/eevee/**", "node_modules/@headout/espeon/**"]}] ]}' .babelrc > .babelrc.tmp && mv .babelrc.tmp .babelrc
+
+            - name: Disable ESLint during QA build
+              run: echo "*" > .eslintignore
+
+            - name: Build NEXT with Code Coverage
+              run: BABEL_ENV=coverage pnpm build:with-sourcemaps
+              env:
+                  CI_SOURCEMAPS: 'true'
+
+            - name: Bundle Source Context for QA Report
+              run: tar -czf source-context.tar.gz src/ pages/ node_modules/@headout/eevee node_modules/@headout/espeon
+
+            - name: Upload Source Context
+              uses: actions/upload-artifact@v4
+              with:
+                  name: source-context
+                  path: source-context.tar.gz
+
+            - name: Prepare Version Label
+              run: echo "GIT_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
+
+            - name: Cleanup Instrumentation setup
+              run: |
+                  rm -rf coverage-libs
+                  git checkout .babelrc
+
+            - name: Check Bundle-sizes
+              run: pnpm size
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v3
+
+            - name: Login to Amazon ECR
+              id: login_ecr
+              uses: aws-actions/amazon-ecr-login@v2
+
+            - name: Docker meta
+              id: docker_meta
+              uses: docker/metadata-action@v5.5.1
+              with:
+                  images: ${{ steps.login_ecr.outputs.registry }}/container-images/headout-next-deimos
+                  tags: |
+                      type=ref,event=branch,prefix=qa-coverage-,suffix=-{{sha}}-{{date 'YYYYMMDDHHmmss'}}
+
+            - name: Clean up source maps
+              run: |
+                  find .next -name "*.map" -type f -delete
+                  echo "✅ Source maps cleaned up"
+
+            - name: Prepare Node Modules required during Runtime
+              run: |
+                  mv ./node_modules ./node_modules_all
+                  pnpm install --production --frozen-lockfile --ignore-scripts
+                  rm -rf ./node_modules/@headout/eevee ./node_modules/@headout/espeon
+                  mkdir -p ./node_modules/@headout
+                  cp -R ./node_modules_all/@headout/eevee ./node_modules/@headout/eevee
+                  cp -R ./node_modules_all/@headout/espeon ./node_modules/@headout/espeon
+
+            - name: Build and Push Docker Image
+              id: docker_build
+              uses: docker/build-push-action@v6
+              with:
+                  context: .
+                  file: ci/Dockerfile
+                  push: true
+                  tags: ${{ steps.docker_meta.outputs.tags }}
+                  build-args: |
+                      APP_ENV=test
+                      NEXT_PUBLIC_APP_VERSION=${{ steps.docker_meta.outputs.version }}
+                  cache-from: type=gha,scope=${{ github.workflow }}
+                  cache-to: type=gha,mode=max,scope=${{ github.workflow }}
+                  labels: ${{ steps.docker_meta.outputs.labels }}
+
+            - name: Delete existing cache
+              if: steps.next-cache-test.outputs.cache-hit == 'true'
+              run: |
+                  curl -X DELETE -H "Accept: application/vnd.github.v3+json" \
+                    -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+                    "https://api.github.com/repos/${{ github.repository }}/actions/caches?key=${{ runner.os }}-nextjs-test-coverage-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}"
+
+            - name: Save NEXT Build Cache
+              uses: actions/cache/save@v4
+              with:
+                  path: |
+                      ./.next/cache
+                  key: ${{ runner.os }}-nextjs-test-coverage-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
+
+            - name: Register build with QA Backend
+              if: ${{ env.BACKEND_REPORT == 'true' }}
+              run: |
+                curl -sf -X POST "${{ env.QA_BACKEND_URL }}/api/qa-coverage/build" \
+                  -H "Content-Type: application/json" \
+                  -d "{
+                    \"serviceName\": \"next-deimos\",
+                    \"serviceType\": \"FE\",
+                    \"buildRunId\": \"${{ github.run_id }}\",
+                    \"imageTag\": \"${{ steps.docker_meta.outputs.version }}\",
+                    \"buildTriggeredAt\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",
+                    \"buildWorkflowUrl\": \"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"
+                  }" || echo "QA Backend registration failed — continuing"
+
+            - name: Export image tag for orchestration pipeline
+              run: echo "${{ steps.docker_meta.outputs.version }}" > coverage-image-tag.txt
+
+            - name: Upload coverage meta
+              uses: actions/upload-artifact@v4
+              with:
+                name: coverage-meta
+                path: coverage-image-tag.txt
+                retention-days: 7
+
+            - name: Post coverage build summary
+              run: |
+                IMAGE_TAG=${{ steps.docker_meta.outputs.version }}
+                RUN_ID=${{ github.run_id }}
+                echo '## QA Code Coverage Build ✓' >> $GITHUB_STEP_SUMMARY
+                echo '' >> $GITHUB_STEP_SUMMARY
+                
+                echo '### Docker Image Tag' >> $GITHUB_STEP_SUMMARY
+                echo '```' >> $GITHUB_STEP_SUMMARY
+                echo "${IMAGE_TAG}" >> $GITHUB_STEP_SUMMARY
+                echo '```' >> $GITHUB_STEP_SUMMARY
+                echo '' >> $GITHUB_STEP_SUMMARY
+                
+                echo '### Source Context Artifact' >> $GITHUB_STEP_SUMMARY
+                echo 'Artifact name: **`source-context`** (download from Artifacts section above)' >> $GITHUB_STEP_SUMMARY
+                echo 'Contains `source-context.tar.gz` → extracts `src/` & `pages/` for line-accurate report highlighting' >> $GITHUB_STEP_SUMMARY
+                echo '' >> $GITHUB_STEP_SUMMARY
+                
+                echo '### How to trigger coverage report in Celium' >> $GITHUB_STEP_SUMMARY
+                echo '1. Go to **QA Coverage Report** workflow in `headout/celium`' >> $GITHUB_STEP_SUMMARY
+                echo '2. Set **getCoverageReport** → `true`' >> $GITHUB_STEP_SUMMARY
+                echo '3. Set **repo-name** → `next-deimos`' >> $GITHUB_STEP_SUMMARY
+                echo '4. Set **actionRunId** → `'"${RUN_ID}"'`' >> $GITHUB_STEP_SUMMARY
+                echo '' >> $GITHUB_STEP_SUMMARY
