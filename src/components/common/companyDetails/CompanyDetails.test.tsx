@@ -5,6 +5,8 @@ import PlatformUtils from 'Utils/platformUtils';
 
 import CompanyDetails from './index';
 
+jest.mock('next/router', () => require('next-router-mock'));
+
 jest.mock('Utils/helmetUtils', () => ({
 	__esModule: true,
 	default: () => <div data-testid='mock-helmet-utilities' />,

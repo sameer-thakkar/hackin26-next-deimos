@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Online-Streitbeilegung (ODR)",
 			"content": "Headout ist weder bereit noch verpflichtet, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Gemäß den EU-Vorschriften können Sie jedoch über den folgenden Link auf die Plattform der Europäischen Kommission zur Online-Streitbeilegung (ODR) zugreifen:"
+		},
+		"DSA": {
+			"title": "Informationen zum Gesetz über digitale Dienste (GdD)",
+			"content": "Der Durchschnitt der monatlich aktiven Nutzer von Headout in der EU, berechnet gemäß Artikel 24 (2) des Gesetzes über digitale Dienste, lag in den letzten sechs Monaten unter 45 Millionen. Diese Angaben werden in Übereinstimmung mit dem GdD regelmäßig aktualisiert.",
+			"asOf": "Stand: April 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

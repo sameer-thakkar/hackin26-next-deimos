@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Risoluzione online controversie (ODR)",
 			"content": "Headout non è disposta né obbligata a partecipare a procedure di risoluzione controversie dinanzi a un collegio arbitrale dei consumatori. In conformità con la normativa UE, è possibile accedere alla piattaforma di risoluzione online controversie (ODR) della Commissione europea tramite questo link:"
+		},
+		"DSA": {
+			"title": "Informazioni ai sensi della legge sui servizi digitali (Digital Services Act)",
+			"content": "Il numero medio mensile di utenti attivi (average monthly active recipient, AMAR) di Headout nell'Unione europea, calcolato in conformità all'articolo 24, paragrafo 2, della legge sui servizi digitali (DSA, Digital Services Act), è stato inferiore a 45 milioni nel semestre precedente. Tali informazioni saranno aggiornate periodicamente in conformità con il DSA.",
+			"asOf": "A partire da: aprile 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

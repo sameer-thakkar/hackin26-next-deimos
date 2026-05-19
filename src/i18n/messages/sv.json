@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Tvistlösning online (ODR)",
 			"content": "Headout är varken villig eller skyldig att delta i tvistlösningsförfaranden inför en konsumentskiljenämnd. I enlighet med EU-förordningar kan du dock få tillgång till Europeiska kommissionens plattform för tvistlösning online (ODR) via följande länk:"
+		},
+		"DSA": {
+			"title": "Information enligt lagen om digitala tjänster (DSA)",
+			"content": "Det genomsnittliga antalet månatliga aktiva mottagare (AMAR) för Headout i Europeiska unionen, beräknat i enlighet med artikel 24.2 i lagen om digitala tjänster (DSA), understeg 45 miljoner under den föregående sexmånadersperioden. Denna information kommer att uppdateras regelbundet i enlighet med DSA.",
+			"asOf": "Per: april 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

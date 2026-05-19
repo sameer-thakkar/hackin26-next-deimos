@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Onlinegeschillenbeslechting (ODR)",
 			"content": "Headout is niet bereid of verplicht om deel te nemen aan geschillenbeslechtingsprocedures voor een consumenten-arbitragecommissie. In overeenstemming met de EU-regelgeving kunt u echter via de volgende link toegang krijgen tot het ODR-platform (Onlinegeschillenbeslechting) van de Europese Commissie:"
+		},
+		"DSA": {
+			"title": "Informatie overeenkomstig de Verordening digitale diensten (Digital Services Act)",
+			"content": "Het gemiddelde aantal maandelijkse actieve gebruikers van Headout in de Europese Unie, berekend overeenkomstig artikel 24, lid 2, van de Verordening digitale diensten (Digital Services Act, DSA), bedroeg in de afgelopen zes maanden minder dan 45 miljoen. Deze informatie wordt periodiek bijgewerkt in overeenstemming met de DSA.",
+			"asOf": "Stand: april 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

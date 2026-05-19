@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Çevrimiçi Uyuşmazlık Çözümü (ODR)",
 			"content": "Headout, herhangi bir tüketici hakem heyeti önünde uyuşmazlık çözümüne katılma yükümlülüğü altında değildir ve bu yönde bir taahhütte bulunmamaktadır. Ancak, AB mevzuatı uyarınca, tüketiciler Avrupa Komisyonu'nun Çevrimiçi Uyuşmazlık Çözümü Platformu'na (ODR) bu bağlantı üzerinden erişim sağlayabilirler:"
+		},
+		"DSA": {
+			"title": "Dijital Hizmetler Yasası (DSA) Uyarınca Bilgiler",
+			"content": "Dijital Hizmetler Yasası'nın (DSA) 24(2). Maddesi uyarınca hesaplanan Headout'un Avrupa Birliği'ndeki aylık ortalama aktif alıcı sayısı (AMAR), önceki altı aylık dönemde 45 milyonun altındaydı. Bu bilgiler, DSA kapsamında periyodik olarak güncellenecektir.",
+			"asOf": "İtibaren: Nisan 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

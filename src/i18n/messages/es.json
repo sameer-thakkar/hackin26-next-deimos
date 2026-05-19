@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Resolución de litigios en línea",
 			"content": "Headout no está dispuesta ni obligada a participar en procedimientos de resolución de litigios ante una junta arbitral de consumo. No obstante, de acuerdo con la normativa de la UE, puede acceder a la plataforma de resolución de litigios en línea de la Comisión Europea a través del siguiente enlace:"
+		},
+		"DSA": {
+			"title": "Información conforme a la Ley de Servicios Digitales (DSA)",
+			"content": "El número medio mensual de destinatarios activos (AMAR) de Headout en la Unión Europea, calculado de conformidad con el artículo 24 (apartado 2) de la Ley de Servicios Digitales, fue inferior a 45 millones durante el semestre anterior. Esta información se actualizará periódicamente de conformidad con la DSA.",
+			"asOf": "Fecha: abril de 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

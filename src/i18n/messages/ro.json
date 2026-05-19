@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Soluționare online a litigiilor (ODR)",
 			"content": "Headout nu dorește și nu este obligată să participe la proceduri de soluționare a litigiilor în fața unei comisii de arbitraj pentru consumatori. Cu toate acestea, în conformitate cu reglementările UE, puteți accesa platforma Comisiei Europene pentru Soluționarea Online a Litigiilor (ODR) la următorul link:"
+		},
+		"DSA": {
+			"title": "Informații conform Regulamentului privind serviciile digitale (DSA)",
+			"content": "Numărul mediu lunar de destinatari activi (AMAR) ai Headout în Uniunea Europeană, calculat în conformitate cu articolul 24 alineatul (2) din Regulamentul privind serviciile digitale (DSA), a fost sub 45 de milioane în perioada anterioară de șase luni. Aceste informații vor fi actualizate periodic în conformitate cu DSA.",
+			"asOf": "La data de: aprilie 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

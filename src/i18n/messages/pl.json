@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Internetowe rozstrzyganie sporów (ODR)",
 			"content": "Firma Headout nie jest skłonna ani zobowiązana do udziału w postępowaniu w sprawie rozstrzygania sporów przed komisją arbitrażową ds. konsumentów. Jednakże, zgodnie z przepisami UE, użytkownik może uzyskać dostęp do platformy internetowego rozstrzygania sporów (ODR) Komisji Europejskiej za pośrednictwem poniższego łącza:"
+		},
+		"DSA": {
+			"title": "Informacje zgodnie z Aktem o usługach cyfrowych (DSA)",
+			"content": "Średnia miesięczna liczba aktywnych odbiorców (AMAR) Headout w Unii Europejskiej, obliczona zgodnie z art. 24 ust. 2 Aktu o usługach cyfrowych (DSA), wynosiła poniżej 45 milionów w poprzednim półrocznym okresie. Informacje te będą aktualizowane okresowo zgodnie z DSA.",
+			"asOf": "Stan na: kwiecień 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

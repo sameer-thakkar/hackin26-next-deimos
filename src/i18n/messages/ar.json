@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Online Dispute Resolution (ODR)",
 			"content": "Headout is neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board. However, in accordance with EU regulations, you may access the European Commission’s Online Dispute Resolution (ODR) platform via the following link:"
+		},
+		"DSA": {
+			"title": "معلومات وفقاً لقانون الخدمات الرقمية (DSA)",
+			"content": "كان متوسط عدد المستلمين النشطين شهرياً (AMAR) لـ Headout في الاتحاد الأوروبي، المحسوب وفقاً للمادة 24(2) من قانون الخدمات الرقمية (DSA)، أقل من 45 مليوناً خلال فترة الستة أشهر السابقة. سيتم تحديث هذه المعلومات بشكل دوري وفقاً لـ DSA.",
+			"asOf": "اعتباراً من: أبريل 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

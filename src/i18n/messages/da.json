@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Online tvistbilæggelse (ODR)",
 			"content": "Headout er hverken villig eller forpligtet til at deltage i tvistbilæggelsesprocedurer for et forbrugervoldgiftsnævn. I overensstemmelse med EU-reglerne kan du dog få adgang til Europa-Kommissionens platform for onlinetvistbilæggelse (ODR) via følgende link:"
+		},
+		"DSA": {
+			"title": "Oplysninger i henhold til loven om digitale tjenester (DSA)",
+			"content": "Den gennemsnitlige månedlige aktive modtager (AMAR) for Headout i Den Europæiske Union, beregnet i overensstemmelse med artikel 24, stk. 2, i loven om digitale tjenester (DSA), var under 45 millioner i den foregående seksmånedersperiode. Disse oplysninger vil blive opdateret periodisk i overensstemmelse med DSA.",
+			"asOf": "Pr.: april 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

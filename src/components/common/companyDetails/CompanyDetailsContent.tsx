@@ -64,6 +64,7 @@ const LegalListValue: React.FC<TLegalListValueProps> = ({
 
 const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 	const intl = useIntlAdapter();
+
 	return (
 		<Box className={styles.pageWrapper}>
 			<Conditional if={region === 'ROW'}>
@@ -151,6 +152,19 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 						linkType='primary'
 						heavy
 					/>
+				</Box>
+			</Conditional>
+			<Conditional if={region === 'ROW'}>
+				<Box className={styles.section}>
+					<Text as='h2' className={styles.sectionTitle}>
+						{intl.t('COMPANY_DETAILS_CONTENT.DSA.title')}
+					</Text>
+					<Text className={styles.content}>
+						{intl.t('COMPANY_DETAILS_CONTENT.DSA.content')}
+					</Text>
+					<Text className={styles.content}>
+						{intl.t('COMPANY_DETAILS_CONTENT.DSA.asOf')}
+					</Text>
 				</Box>
 			</Conditional>
 		</Box>

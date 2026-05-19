@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Resolução de Litígios Online (RLO)",
 			"content": "A Headout não se dispõe nem é obrigada a participar de procedimentos de resolução de litígios perante um órgão de defesa dos consumidores. No entanto, conforme as regulamentações da União Europeia, você pode acessar a plataforma de Resolução de Litígios Online (RLO) da Comissão Europeia através do seguinte link:"
+		},
+		"DSA": {
+			"title": "Informações conforme o Regulamento dos Serviços Digitais",
+			"content": "O número médio mensal de destinatários ativos (AMAR) da Headout na União Europeia, calculado de acordo com o Artigo 24(2) do Regulamento dos Serviços Digitais (RSD), foi inferior a 45 milhões durante o semestre anterior. Essas informações serão atualizadas periodicamente em conformidade com o RSD.",
+			"asOf": "Data: Abril de 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

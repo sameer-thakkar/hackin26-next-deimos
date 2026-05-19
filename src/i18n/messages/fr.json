@@ -1948,6 +1948,11 @@
 		"ODR": {
 			"title": "Règlement en ligne des litiges (RLL)",
 			"content": "Headout n'a ni la volonté ni l'obligation de participer à une procédure de résolution des litiges devant une commission d'arbitrage des consommateurs. Cependant, conformément à la réglementation européenne, vous pouvez accéder à la plateforme de règlement en ligne des litiges (RLL) de la Commission européenne via :"
+		},
+		"DSA": {
+			"title": "Informations relatives au règlement sur les services numériques (DSA)",
+			"content": "Le nombre mensuel moyen d'utilisateurs actifs de Headout dans l'Union européenne, calculé conformément à l'article 24 (2) du règlement sur les services numériques (Digital Services Act ou DSA), était inférieur à 45 millions au cours des six derniers mois. Ces informations seront mises à jour régulièrement, conformément au DSA.",
+			"asOf": "Mise à jour : avril 2026"
 		}
 	},
 	"PRIOR_TERMS_OF_USE_CONTENT": {

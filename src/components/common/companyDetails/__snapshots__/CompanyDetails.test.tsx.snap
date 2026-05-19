@@ -223,6 +223,25 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
         </div>
       </a>
     </div>
+    <div
+      class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
+    >
+      <h2
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
+      >
+        Information as per Digital Services Act
+      </h2>
+      <p
+        class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
+      >
+        The average monthly active recipient (AMAR) of Headout in the European Union, calculated in accordance with Article 24(2) of the Digital Services Act (DSA), was below 45 million during the preceding six-month period. This information will be updated periodically in compliance with the DSA.
+      </p>
+      <p
+        class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
+      >
+        As of: April 2026
+      </p>
+    </div>
   </div>
 </div>
 `;
@@ -449,6 +468,25 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
           </span>
         </div>
       </a>
+    </div>
+    <div
+      class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
+    >
+      <h2
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
+      >
+        Information as per Digital Services Act
+      </h2>
+      <p
+        class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
+      >
+        The average monthly active recipient (AMAR) of Headout in the European Union, calculated in accordance with Article 24(2) of the Digital Services Act (DSA), was below 45 million during the preceding six-month period. This information will be updated periodically in compliance with the DSA.
+      </p>
+      <p
+        class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
+      >
+        As of: April 2026
+      </p>
     </div>
   </div>
 </div>
