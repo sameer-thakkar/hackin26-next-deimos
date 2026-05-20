@@ -116,7 +116,7 @@ jobs:
               run: |
                 # Use relative path from root to the plugin
                 PLUGIN_PATH="./coverage-libs/node_modules/babel-plugin-istanbul"
-                jq --arg path "$PLUGIN_PATH" '.env.coverage = {plugins: [ [$path, {"exclude": [], "include": ["src/**", "pages/**", "node_modules/@headout/eevee/**", "node_modules/@headout/espeon/**"]}] ]}' .babelrc > .babelrc.tmp && mv .babelrc.tmp .babelrc
+                jq --arg path "$PLUGIN_PATH" '.env.coverage = {plugins: [ [$path, {"exclude": ["src/constants/hostAllowlist.ts", "src/constants/middlewareConstants.ts", "src/utils/app/middlewareRedirects.ts"], "include": ["src/**", "pages/**", "node_modules/@headout/eevee/**", "node_modules/@headout/espeon/**"]}] ]}' .babelrc > .babelrc.tmp && mv .babelrc.tmp .babelrc
 
             - name: Disable ESLint during QA build
               run: echo "*" > .eslintignore
