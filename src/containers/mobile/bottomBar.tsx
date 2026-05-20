@@ -85,6 +85,9 @@ const StyledBottomBar = styled.div<{
 	position: fixed;
 	bottom: 0;
 	left: 0;
+	transform: translate3d(0, var(--fixed-bottom-viewport-translate-y, 0), 0);
+	will-change: transform;
+	backface-visibility: hidden;
 	padding: 0.875rem 1rem;
 
 	&.bottom-bar-show {

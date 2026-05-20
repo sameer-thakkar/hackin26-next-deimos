@@ -221,6 +221,104 @@ describe('commonServerContext', () => {
 		});
 	});
 
+	it('redirects invalid route language params to the content language after middleware', async () => {
+		mockGet.mockReturnValue({
+			[COOKIE.CONTENT_LANG]: 'de',
+		});
+
+		const store = {
+			dispatch: jest.fn(),
+			getState: jest.fn(() => ({
+				languageStore: { code: 'en' },
+			})),
+		} as any;
+		const res = {
+			end: jest.fn(),
+			setHeader: jest.fn(),
+			statusCode: 200,
+		};
+		const ctx = {
+			req: {
+				headers: {
+					host: 'www.headout.com',
+					'user-agent': 'jest',
+				},
+			},
+			query: {
+				lang: 'xx',
+			},
+			res,
+			resolvedUrl: '/xx/things-to-do-city-dubai',
+		} as any;
+
+		const context = initServerContext(ctx, store);
+
+		expect(context.lang).toBe('de');
+		expect(context.redirect).toEqual({
+			destination: '/de/things-to-do-city-dubai',
+			statusCode: 302,
+		});
+		expect(res.statusCode).toBe(302);
+		expect(res.setHeader).toHaveBeenCalledWith(
+			'Location',
+			'/de/things-to-do-city-dubai',
+		);
+		expect(res.end).toHaveBeenCalled();
+
+		await loadCommonData(context, store);
+
+		expect(mockInitializeServerRequestContext).not.toHaveBeenCalled();
+		expect(mockGetCommonData).not.toHaveBeenCalled();
+		expect(mockLoadCommonMessages).not.toHaveBeenCalled();
+		expect(store.dispatch).not.toHaveBeenCalled();
+	});
+
+	it('redirects invalid route language params to English when content language is invalid', () => {
+		mockGet.mockReturnValue({
+			[COOKIE.CONTENT_LANG]: 'not-active',
+		});
+
+		const store = {
+			dispatch: jest.fn(),
+			getState: jest.fn(() => ({
+				languageStore: { code: 'de' },
+			})),
+		} as any;
+		const res = {
+			end: jest.fn(),
+			setHeader: jest.fn(),
+			statusCode: 200,
+		};
+		const ctx = {
+			req: {
+				headers: {
+					host: 'www.headout.com',
+					'user-agent': 'jest',
+				},
+			},
+			query: {
+				lang: 'xx',
+			},
+			res,
+			resolvedUrl: '/xx/things-to-do-city-dubai',
+		} as any;
+
+		const context = initServerContext(ctx, store);
+
+		expect(context.lang).toBe('en');
+		expect(context.redirect).toEqual({
+			destination: '/things-to-do-city-dubai',
+			statusCode: 302,
+		});
+		expect(res.statusCode).toBe(302);
+		expect(res.setHeader).toHaveBeenCalledWith(
+			'Location',
+			'/things-to-do-city-dubai',
+		);
+		expect(res.end).toHaveBeenCalled();
+		expect(store.dispatch).not.toHaveBeenCalled();
+	});
+
 	it('passes skipCookieCityHydration through to shared bootstrap', async () => {
 		mockGet.mockReturnValue({
 			[COOKIE.CONTENT_LANG]: 'fr',

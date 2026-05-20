@@ -122,13 +122,6 @@ const CollectionsPage = (props: any) => {
 	} = props;
 	const { lang = 'en' } = query;
 
-	useEffect(() => {
-		const cancel = scheduleIdleTask(() => {
-			window.scrollTo(0, 0);
-		});
-		return cancel;
-	}, [id]);
-
 	const { collection, collectionRank } = useZStore(state => {
 		const rank = state.collectionRankingsByCity[cityCode]?.[Number(id)];
 		return {

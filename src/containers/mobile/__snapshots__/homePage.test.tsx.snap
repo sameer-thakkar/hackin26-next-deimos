@@ -2,11 +2,11 @@
 
 exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 <DocumentFragment>
-  .c33 {
+  .c32 {
   height: 2rem;
 }
 
-.c34 {
+.c33 {
   height: 3rem;
 }
 
@@ -28,12 +28,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 .c5 video {
   grid-row: 1 / 2;
   grid-column: 1 / 2;
-}
-
-.c6 {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .c0 {
@@ -99,6 +93,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   overflow: hidden;
 }
 
+.c4 .video-container {
+  height: 100%;
+}
+
 .c4 video {
   height: 414px;
   object-fit: cover;
@@ -116,7 +114,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   object-fit: cover;
 }
 
-.c7 {
+.c6 {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -247,7 +245,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   stroke: #444444;
 }
 
-.c8 {
+.c7 {
   min-height: 8.25rem;
   display: -webkit-box;
   display: -webkit-flex;
@@ -273,11 +271,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   padding: 2rem 1rem 2.625rem;
 }
 
-.c8::-webkit-scrollbar {
+.c7::-webkit-scrollbar {
   display: none;
 }
 
-.c9 {
+.c8 {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -298,7 +296,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   overflow: visible;
 }
 
-.c10 {
+.c9 {
   width: 2.25rem;
   height: 2.25rem;
   font-size: 1.125rem;
@@ -320,7 +318,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   z-index: 1;
 }
 
-.c11 {
+.c10 {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 16px;
   font-weight: 500;
@@ -336,7 +334,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   z-index: 1;
 }
 
-.c12 {
+.c11 {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 14px;
   font-weight: 300;
@@ -351,7 +349,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   color: #666666;
 }
 
-.c13 {
+.c12 {
   position: absolute;
   left: 0;
   top: 0;
@@ -363,7 +361,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   background: radial-gradient( 5rem 5rem at 35% 35%, #00C4EB 0%, #00C4EB 50%, rgba(255,255,255,0) 50% ), radial-gradient( 5rem 5rem at 20% 60%, #00C4EB 0%, #00C4EB 50%, rgba(255,255,255,0) 50% );
 }
 
-.c14 {
+.c13 {
   position: absolute;
   left: 0;
   top: 0;
@@ -375,7 +373,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   background: radial-gradient( 5rem 5rem at 35% 35%, #088943 0%, #088943 50%, rgba(255,255,255,0) 50% ), radial-gradient( 5rem 5rem at 20% 60%, #088943 0%, #088943 50%, rgba(255,255,255,0) 50% );
 }
 
-.c15 {
+.c14 {
   position: absolute;
   left: 0;
   top: 0;
@@ -387,7 +385,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   background: radial-gradient( 5rem 5rem at 35% 35%, #E5006E 0%, #E5006E 50%, rgba(255,255,255,0) 50% ), radial-gradient( 5rem 5rem at 20% 60%, #E5006E 0%, #E5006E 50%, rgba(255,255,255,0) 50% );
 }
 
-.c16 {
+.c15 {
   position: absolute;
   left: 0;
   top: 0;
@@ -399,7 +397,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   background: radial-gradient( 5rem 5rem at 35% 35%, #FFF266 0%, #FFF266 50%, rgba(255,255,255,0) 50% ), radial-gradient( 5rem 5rem at 20% 60%, #FFF266 0%, #FFF266 50%, rgba(255,255,255,0) 50% );
 }
 
-.c32 {
+.c31 {
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
@@ -427,7 +425,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   z-index: 10;
 }
 
-.c29 {
+.c28 {
   display: grid;
   grid-template-areas: 'scratch scratch' 'price saved';
   -webkit-box-pack: left;
@@ -444,7 +442,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   margin-right: 0.625rem;
 }
 
-.c29 .tour-price {
+.c28 .tour-price {
   grid-area: price;
   color: #222222;
   margin-right: 0.125rem;
@@ -460,7 +458,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   letter-spacing: 0px;
 }
 
-.c29 .tour-scratch-price {
+.c28 .tour-scratch-price {
   grid-area: scratch;
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -476,7 +474,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   text-transform: lowercase;
 }
 
-.c29 .tour-scratch-price > span {
+.c28 .tour-scratch-price > span {
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
@@ -493,7 +491,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   text-decoration: line-through;
 }
 
-.c30 {
+.c29 {
   padding: 0.125rem 0.375rem 0.1875rem 0.25rem;
   color: #ffffff;
   border-radius: 0.25rem;
@@ -516,7 +514,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   text-align: center;
 }
 
-.c20 {
+.c19 {
   position: relative;
   height: 100%;
   -webkit-user-select: none;
@@ -525,28 +523,28 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   user-select: none;
 }
 
-.c20 .slider-container {
+.c19 .slider-container {
   height: 100%;
 }
 
-.c20 .slider-frame {
+.c19 .slider-frame {
   height: 100% !important;
 }
 
-.c20 .slider-list {
+.c19 .slider-list {
   height: 100%;
 }
 
-.c20 .slider-list img {
+.c19 .slider-list img {
   height: 100% !important;
   object-fit: cover;
 }
 
-.c20 ul {
+.c19 ul {
   list-style: none;
 }
 
-.c17 {
+.c16 {
   position: relative;
   display: -webkit-box;
   display: -webkit-flex;
@@ -561,11 +559,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   transition: transform 0.35s ease-in-out 0s;
 }
 
-.c17 a {
+.c16 a {
   color: #444;
 }
 
-.c18 {
+.c17 {
   display: grid;
   grid-row-gap: 0.5rem;
   grid-template-rows: 11rem auto;
@@ -576,7 +574,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   position: relative;
 }
 
-.c19 {
+.c18 {
   overflow: hidden;
   isolation: isolate;
   position: relative;
@@ -586,25 +584,25 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   position: relative;
 }
 
-.c19 img {
+.c18 img {
   background: linear-gradient( 249.08deg, #e6e5e5 25.57%, rgba(249,247,247,0.55) 97.08% );
 }
 
-.c21 {
+.c20 {
   display: grid;
   grid-gap: 4px 6px;
   grid-template-columns: auto minmax(0,1fr);
   grid-template-areas: 'tour-rating tour-l2booster' 'tour-name tour-name' 'tour-descriptors tour-descriptors' 'next-available-date next-available-date' 'tour-price tour-price';
 }
 
-.c31 {
+.c30 {
   display: grid;
   grid-gap: 4px 6px;
   grid-template-columns: auto minmax(0,1fr);
   grid-template-areas: 'tour-rating tour-l2booster' 'tour-name tour-name'  'next-available-date next-available-date' 'tour-price tour-price';
 }
 
-.c27 {
+.c26 {
   grid-area: tour-l2booster;
   display: -webkit-box;
   display: -webkit-flex;
@@ -618,7 +616,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   overflow: hidden;
 }
 
-.c27 .dot-spacer {
+.c26 .dot-spacer {
   width: 3px;
   height: 3px;
   border-radius: 10px;
@@ -629,7 +627,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   margin-top: 2px;
 }
 
-.c27 .l2-booster-label {
+.c26 .l2-booster-label {
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
@@ -650,7 +648,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   min-width: 0;
 }
 
-.c25 {
+.c24 {
   grid-area: tour-rating;
   display: -webkit-box;
   display: -webkit-flex;
@@ -664,7 +662,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   margin-right: auto;
 }
 
-.c26 {
+.c25 {
   display: grid;
   grid-template-columns: auto auto;
   -webkit-align-items: center;
@@ -673,13 +671,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   align-items: center;
 }
 
-.c28 {
+.c27 {
   margin-top: 0.5rem;
   grid-area: tour-price;
   color: #666666;
 }
 
-.c23 {
+.c22 {
   grid-area: tour-descriptors;
   display: grid;
   -webkit-align-items: flex-start;
@@ -690,7 +688,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   margin: 0.25rem 0 0.0625rem 0;
 }
 
-.c24 {
+.c23 {
   display: grid;
   grid-template-columns: 1rem auto;
   grid-column-gap: 0.25rem;
@@ -700,7 +698,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   align-items: end;
 }
 
-.c24 .descriptor-text {
+.c23 .descriptor-text {
   color: #666666;
   font-size: 0.875rem;
   line-height: 1rem;
@@ -708,18 +706,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   font-weight: 300;
 }
 
-.c24 svg {
+.c23 svg {
   height: 1rem;
   width: 1rem;
 }
 
-.c22 {
+.c21 {
   grid-area: tour-name;
   width: 100%;
   overflow: hidden;
 }
 
-.c22 span {
+.c21 span {
   overflow: hidden;
   white-space: break-spaces;
   display: -webkit-box !important;
@@ -733,13 +731,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 
 @media (min-width:768px) {
   .c5 {
-    width: 100%;
-    height: 414px;
-  }
-}
-
-@media (min-width:768px) {
-  .c6 {
     width: 100%;
     height: 414px;
   }
@@ -792,7 +783,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (min-width:768px) {
-  .c8 {
+  .c7 {
     min-height: 9.375rem;
     width: 100%;
     max-width: 75rem;
@@ -803,13 +794,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (min-width:768px) {
-  .c9 {
+  .c8 {
     width: 17.625rem;
   }
 }
 
 @media (min-width:768px) {
-  .c10 {
+  .c9 {
     width: 2.625rem;
     height: 2.625rem;
     font-size: 1.5rem;
@@ -818,7 +809,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (min-width:768px) {
-  .c11 {
+  .c10 {
     font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size: 21px;
     font-weight: 500;
@@ -833,7 +824,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (min-width:768px) {
-  .c12 {
+  .c11 {
     font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size: 15px;
     font-weight: 300;
@@ -852,24 +843,24 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c17 {
+  .c16 {
     margin: 0;
     width: 17rem;
   }
 }
 
 @media (min-width:768px) {
-  .c17 {
+  .c16 {
     top: 0;
     -webkit-transition: top 0.2s ease-in-out 0s;
     transition: top 0.2s ease-in-out 0s;
   }
 
-  .c17:hover {
+  .c16:hover {
     top: -0.1875rem;
   }
 
-  .c17:hover::after {
+  .c16:hover::after {
     content: '';
     position: absolute;
     bottom: -0.37rem;
@@ -879,13 +870,13 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
-  .c18 {
+  .c17 {
     grid-template-rows: 10.5rem auto;
   }
 }
 
 @media (max-width:768px) {
-  .c19 {
+  .c18 {
     width: 17rem;
     min-height: 10.5rem;
   }
@@ -1013,119 +1004,104 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             style="color: transparent; max-width: 100%; height: auto;"
             width="450"
           />
-          <video
-            aria-label="Various cities and experiences showcase"
-            autoplay=""
-            class="c6"
-            disablepictureinpicture=""
-            height="414"
-            loop=""
-            playsinline=""
-            width="450"
-          >
-            <source
-              data-src="https://cdn-imgix.headout.com/media/videos/6303cabfd424e79083f458a3fddb367f-Global%20Banner%20Video%20Mobile%20Version.mp4"
-              type="video/mp4"
-            />
-          </video>
         </div>
       </div>
       <div
-        class="c7"
+        class="c6"
       />
     </div>
     <div
       id="home-page-content-start"
     />
     <section
-      class="c8"
+      class="c7"
     >
       <div
-        class="c9"
+        class="c8"
       >
         <div
           aria-hidden="true"
-          class="c10"
+          class="c9"
           role="presentation"
         />
         <h2
-          class="c11 block"
+          class="c10 block"
         >
           Only the finest
         </h2>
         <p
-          class="c12 block"
+          class="c11 block"
         >
           At Headout, you only find the best. We do the hard work so you don’t have to.
+        </p>
+        <div
+          class="c12"
+        />
+      </div>
+      <div
+        class="c8"
+      >
+        <div
+          aria-hidden="true"
+          class="c9"
+          role="presentation"
+        />
+        <h2
+          class="c10 block"
+        >
+          Greed is good
+        </h2>
+        <p
+          class="c11 block"
+        >
+          With quality, you also get lowest prices, last-minute availability, and 24/7 support.
         </p>
         <div
           class="c13"
         />
       </div>
       <div
-        class="c9"
+        class="c8"
       >
         <div
           aria-hidden="true"
-          class="c10"
+          class="c9"
           role="presentation"
         />
         <h2
-          class="c11 block"
+          class="c10 block"
         >
-          Greed is good
+          Experience every flavour
         </h2>
         <p
-          class="c12 block"
+          class="c11 block"
         >
-          With quality, you also get lowest prices, last-minute availability, and 24/7 support.
+          Offbeat or mainstream, a tour or a show, a game or a museum - we have ‘em all.
         </p>
         <div
           class="c14"
         />
       </div>
       <div
-        class="c9"
+        class="c8"
       >
         <div
           aria-hidden="true"
-          class="c10"
+          class="c9"
           role="presentation"
         />
         <h2
-          class="c11 block"
-        >
-          Experience every flavour
-        </h2>
-        <p
-          class="c12 block"
-        >
-          Offbeat or mainstream, a tour or a show, a game or a museum - we have ‘em all.
-        </p>
-        <div
-          class="c15"
-        />
-      </div>
-      <div
-        class="c9"
-      >
-        <div
-          aria-hidden="true"
-          class="c10"
-          role="presentation"
-        />
-        <h2
-          class="c11 block"
+          class="c10 block"
         >
           No pain, only gain
         </h2>
         <p
-          class="c12 block"
+          class="c11 block"
         >
           Didn’t love it? We’ll give you your money back. Not cocky, just confident.
         </p>
         <div
-          class="c16"
+          class="c15"
         />
       </div>
     </section>
@@ -1161,19 +1137,19 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-0"
               data-unique-id="CONTINUE_BOOKING-28984"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -1212,10 +1188,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -1225,11 +1201,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -1255,11 +1231,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.2 out of 5 stars based on 6,240 reviews"
@@ -1314,7 +1290,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -1326,14 +1302,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1354,7 +1330,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                             />
                           </svg>
                           <div
-                            class="c30 discount-tag"
+                            class="c29 discount-tag"
                           >
                             10% off
                           </div>
@@ -1381,19 +1357,19 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-1"
               data-unique-id="CONTINUE_BOOKING-6732"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -1432,10 +1408,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c31"
+                  class="c30"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -1445,11 +1421,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.3 out of 5 stars based on 27,436 reviews"
@@ -1504,7 +1480,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -1516,14 +1492,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1553,25 +1529,25 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-2"
               data-unique-id="CONTINUE_BOOKING-17700"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c32"
+                  class="c31"
                   data-qa-marker="qaid-l1-booster"
                 >
                   Free cancellation
                 </div>
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -1610,10 +1586,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -1623,11 +1599,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -1653,11 +1629,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="NEW"
@@ -1676,7 +1652,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -1688,14 +1664,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1725,25 +1701,25 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-3"
               data-unique-id="CONTINUE_BOOKING-16683"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c32"
+                  class="c31"
                   data-qa-marker="qaid-l1-booster"
                 >
                   Free cancellation
                 </div>
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -1782,10 +1758,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -1795,11 +1771,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -1825,11 +1801,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.8 out of 5 stars based on 853 reviews"
@@ -1884,7 +1860,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -1896,14 +1872,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1926,7 +1902,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                             />
                           </svg>
                           <div
-                            class="c30 discount-tag"
+                            class="c29 discount-tag"
                           >
                             10% off
                           </div>
@@ -1953,25 +1929,25 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-4"
               data-unique-id="CONTINUE_BOOKING-27320"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c32"
+                  class="c31"
                   data-qa-marker="qaid-l1-booster"
                 >
                   Free cancellation
                 </div>
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -2010,10 +1986,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -2023,11 +1999,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -2053,11 +2029,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="NEW"
@@ -2076,7 +2052,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -2088,14 +2064,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2125,25 +2101,25 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-5"
               data-unique-id="CONTINUE_BOOKING-25938"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c32"
+                  class="c31"
                   data-qa-marker="qaid-l1-booster"
                 >
                   Free cancellation
                 </div>
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -2182,10 +2158,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -2195,11 +2171,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -2225,11 +2201,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.3 out of 5 stars based on 553 reviews"
@@ -2284,7 +2260,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -2296,14 +2272,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2324,7 +2300,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                             />
                           </svg>
                           <div
-                            class="c30 discount-tag"
+                            class="c29 discount-tag"
                           >
                             49% off
                           </div>
@@ -2351,19 +2327,19 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-6"
               data-unique-id="CONTINUE_BOOKING-2903"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -2402,10 +2378,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -2415,11 +2391,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -2445,11 +2421,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.5 out of 5 stars based on 84 reviews"
@@ -2504,7 +2480,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -2516,14 +2492,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2553,19 +2529,19 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-7"
               data-unique-id="CONTINUE_BOOKING-17854"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -2604,10 +2580,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -2617,11 +2593,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -2647,11 +2623,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.2 out of 5 stars based on 340 reviews"
@@ -2706,7 +2682,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -2718,14 +2694,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2755,19 +2731,19 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-8"
               data-unique-id="CONTINUE_BOOKING-13402"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -2806,10 +2782,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -2819,11 +2795,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -2849,11 +2825,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.7 out of 5 stars based on 1,160 reviews"
@@ -2908,7 +2884,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -2920,14 +2896,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2957,19 +2933,19 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-9"
               data-unique-id="CONTINUE_BOOKING-17447"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -3008,10 +2984,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3021,11 +2997,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -3051,11 +3027,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 3.0 out of 5 stars based on 37 reviews"
@@ -3110,7 +3086,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -3122,14 +3098,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -3152,7 +3128,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                             />
                           </svg>
                           <div
-                            class="c30 discount-tag"
+                            class="c29 discount-tag"
                           >
                             3% off
                           </div>
@@ -3179,25 +3155,25 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-10"
               data-unique-id="CONTINUE_BOOKING-1866"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c32"
+                  class="c31"
                   data-qa-marker="qaid-l1-booster"
                 >
                   Free cancellation
                 </div>
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -3236,10 +3212,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3249,11 +3225,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -3279,11 +3255,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.2 out of 5 stars based on 21,247 reviews"
@@ -3338,7 +3314,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -3350,14 +3326,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -3387,25 +3363,25 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-11"
               data-unique-id="CONTINUE_BOOKING-6028"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c32"
+                  class="c31"
                   data-qa-marker="qaid-l1-booster"
                 >
                   Free cancellation
                 </div>
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -3444,10 +3420,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3457,11 +3433,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -3487,11 +3463,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="NEW"
@@ -3510,7 +3486,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -3522,14 +3498,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -3559,19 +3535,19 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-12"
               data-unique-id="CONTINUE_BOOKING-3241"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -3610,10 +3586,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3623,11 +3599,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -3653,11 +3629,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.4 out of 5 stars based on 1,790 reviews"
@@ -3712,7 +3688,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -3724,14 +3700,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -3761,19 +3737,19 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-13"
               data-unique-id="CONTINUE_BOOKING-27940"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -3812,10 +3788,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3825,11 +3801,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -3855,11 +3831,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="NEW"
@@ -3878,7 +3854,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -3890,14 +3866,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       />
                     </div>
                   </div>
@@ -3920,25 +3896,25 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-14"
               data-unique-id="CONTINUE_BOOKING-3022"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c32"
+                  class="c31"
                   data-qa-marker="qaid-l1-booster"
                 >
                   Free cancellation
                 </div>
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -3977,10 +3953,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -3990,11 +3966,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -4020,11 +3996,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.2 out of 5 stars based on 7,691 reviews"
@@ -4079,7 +4055,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -4091,14 +4067,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -4121,7 +4097,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                             />
                           </svg>
                           <div
-                            class="c30 discount-tag"
+                            class="c29 discount-tag"
                           >
                             14% off
                           </div>
@@ -4148,25 +4124,25 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             tabindex="0"
           >
             <div
-              class="c17 product-card-wrap product-card-v2 product-card-on-visible"
+              class="c16 product-card-wrap product-card-v2 product-card-on-visible"
               data-qa-marker="recently-viewed-product-card-15"
               data-unique-id="CONTINUE_BOOKING-3336"
             >
               <div
-                class="c18 product-card"
+                class="c17 product-card"
               >
                 <div
-                  class="c32"
+                  class="c31"
                   data-qa-marker="qaid-l1-booster"
                 >
                   Free cancellation
                 </div>
                 <div
-                  class="c19 product-card-image"
+                  class="c18 product-card-image"
                   data-qa-marker="qaid-product-card-image"
                 >
                   <div
-                    class="c20"
+                    class="c19"
                   >
                     <div
                       class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -4205,10 +4181,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                 </div>
                 <div
-                  class="c21"
+                  class="c20"
                 >
                   <div
-                    class="c22"
+                    class="c21"
                     data-qa-marker="qaid-product-card-title"
                   >
                     <span
@@ -4218,11 +4194,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c23"
+                    class="c22"
                     data-qa-marker="qaid-product-card-descriptors"
                   >
                     <div
-                      class="c24"
+                      class="c23"
                     >
                       <svg
                         aria-hidden="true"
@@ -4248,11 +4224,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c25 product-review-wrapper"
+                    class="c24 product-review-wrapper"
                     data-qa-marker="qaid-product-card-rating"
                   >
                     <div
-                      class="c26"
+                      class="c25"
                     >
                       <div
                         aria-label="Rating: 4.4 out of 5 stars based on 9,348 reviews"
@@ -4307,7 +4283,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c27"
+                    class="c26"
                   >
                     <span
                       class="dot-spacer"
@@ -4319,14 +4295,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </span>
                   </div>
                   <div
-                    class="c28"
+                    class="c27"
                     data-qa-marker="qaid-product-card-price"
                   >
                     <div
                       class="w_fit-content"
                     >
                       <div
-                        class="c29 price-block-container"
+                        class="c28 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -4431,18 +4407,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-12045"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -4481,10 +4457,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c31"
+                    class="c30"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -4494,11 +4470,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.4 out of 5 stars based on 32,764 reviews"
@@ -4553,7 +4529,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -4565,14 +4541,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -4595,7 +4571,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                               />
                             </svg>
                             <div
-                              class="c30 discount-tag"
+                              class="c29 discount-tag"
                             >
                               12% off
                             </div>
@@ -4622,24 +4598,24 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-14852"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c32"
+                    class="c31"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -4678,10 +4654,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -4691,11 +4667,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -4721,11 +4697,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.5 out of 5 stars based on 2,925 reviews"
@@ -4780,7 +4756,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -4792,14 +4768,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -4829,18 +4805,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-7563"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -4879,10 +4855,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -4892,11 +4868,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -4922,11 +4898,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.4 out of 5 stars based on 32,221 reviews"
@@ -4981,7 +4957,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -4993,14 +4969,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -5030,18 +5006,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-20722"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -5080,10 +5056,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c31"
+                    class="c30"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -5093,11 +5069,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.5 out of 5 stars based on 204 reviews"
@@ -5152,7 +5128,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -5164,14 +5140,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -5194,7 +5170,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                               />
                             </svg>
                             <div
-                              class="c30 discount-tag"
+                              class="c29 discount-tag"
                             >
                               50% off
                             </div>
@@ -5221,24 +5197,24 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-15583"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c32"
+                    class="c31"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -5277,10 +5253,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -5290,11 +5266,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -5320,11 +5296,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.3 out of 5 stars based on 1,603 reviews"
@@ -5379,7 +5355,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -5391,14 +5367,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -5428,18 +5404,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-3031"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -5478,10 +5454,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -5491,11 +5467,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -5521,11 +5497,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.6 out of 5 stars based on 4,225 reviews"
@@ -5580,7 +5556,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -5592,14 +5568,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -5629,24 +5605,24 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-16990"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c32"
+                    class="c31"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -5685,10 +5661,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -5698,11 +5674,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -5728,11 +5704,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.4 out of 5 stars based on 60 reviews"
@@ -5787,7 +5763,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -5799,14 +5775,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -5836,18 +5812,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-2920"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -5886,10 +5862,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -5899,11 +5875,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -5929,11 +5905,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.4 out of 5 stars based on 6,227 reviews"
@@ -5988,7 +5964,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -6000,14 +5976,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -6037,24 +6013,24 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-14492"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c32"
+                    class="c31"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Selling out fast
                   </div>
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -6093,10 +6069,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -6106,11 +6082,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -6136,11 +6112,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.5 out of 5 stars based on 723 reviews"
@@ -6195,7 +6171,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -6207,14 +6183,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         />
                       </div>
                     </div>
@@ -6237,18 +6213,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-508"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -6287,10 +6263,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c31"
+                    class="c30"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -6300,11 +6276,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.5 out of 5 stars based on 2,681 reviews"
@@ -6359,7 +6335,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -6371,14 +6347,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -6408,24 +6384,24 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-15111"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c32"
+                    class="c31"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -6464,10 +6440,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -6477,11 +6453,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -6507,11 +6483,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.3 out of 5 stars based on 505 reviews"
@@ -6566,7 +6542,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -6578,14 +6554,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         />
                       </div>
                     </div>
@@ -6608,24 +6584,24 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-12404"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c32"
+                    class="c31"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Selling out fast
                   </div>
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -6664,10 +6640,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -6677,11 +6653,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -6707,11 +6683,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.3 out of 5 stars based on 101 reviews"
@@ -6766,7 +6742,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -6778,14 +6754,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         />
                       </div>
                     </div>
@@ -6808,18 +6784,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-3586"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -6858,10 +6834,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -6871,11 +6847,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -6901,11 +6877,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.7 out of 5 stars based on 78,935 reviews"
@@ -6960,7 +6936,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -6972,14 +6948,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -7009,24 +6985,24 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-14063"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c32"
+                    class="c31"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Selling out fast
                   </div>
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -7065,10 +7041,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -7078,11 +7054,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -7108,11 +7084,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.2 out of 5 stars based on 245 reviews"
@@ -7167,7 +7143,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -7179,14 +7155,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         />
                       </div>
                     </div>
@@ -7209,18 +7185,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-2897"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -7259,10 +7235,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -7272,11 +7248,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -7302,11 +7278,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.3 out of 5 stars based on 3,229 reviews"
@@ -7361,7 +7337,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -7373,14 +7349,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -7410,24 +7386,24 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-8908"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c32"
+                    class="c31"
                     data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -7466,10 +7442,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -7479,11 +7455,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -7509,11 +7485,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.3 out of 5 stars based on 1,640 reviews"
@@ -7568,7 +7544,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -7580,14 +7556,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -7617,18 +7593,18 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               tabindex="0"
             >
               <div
-                class="c17 product-card-wrap product-card-on-visible"
+                class="c16 product-card-wrap product-card-on-visible"
                 data-unique-id="HEADOUT’S_TOP_RECOMMENDATIONS-7632"
               >
                 <div
-                  class="c18 product-card"
+                  class="c17 product-card"
                 >
                   <div
-                    class="c19 product-card-image"
+                    class="c18 product-card-image"
                     data-qa-marker="qaid-product-card-image"
                   >
                     <div
-                      class="c20"
+                      class="c19"
                     >
                       <div
                         class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -7667,10 +7643,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                   </div>
                   <div
-                    class="c21"
+                    class="c20"
                   >
                     <div
-                      class="c22"
+                      class="c21"
                       data-qa-marker="qaid-product-card-title"
                     >
                       <span
@@ -7680,11 +7656,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c23"
+                      class="c22"
                       data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
-                        class="c24"
+                        class="c23"
                       >
                         <svg
                           aria-hidden="true"
@@ -7710,11 +7686,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c25 product-review-wrapper"
+                      class="c24 product-review-wrapper"
                       data-qa-marker="qaid-product-card-rating"
                     >
                       <div
-                        class="c26"
+                        class="c25"
                       >
                         <div
                           aria-label="Rating: 4.1 out of 5 stars based on 13,742 reviews"
@@ -7769,7 +7745,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </div>
                     </div>
                     <div
-                      class="c27"
+                      class="c26"
                     >
                       <span
                         class="dot-spacer"
@@ -7781,14 +7757,14 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       </span>
                     </div>
                     <div
-                      class="c28"
+                      class="c27"
                       data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="w_fit-content"
                       >
                         <div
-                          class="c29 price-block-container"
+                          class="c28 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -7815,10 +7791,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
-      class="c33"
+      class="c32"
     />
     <div
-      class="c34"
+      class="c33"
     />
   </div>
 </DocumentFragment>

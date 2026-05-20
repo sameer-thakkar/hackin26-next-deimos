@@ -46,7 +46,11 @@ import TYPE_LABELS from 'Static/typography/labels';
 const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 	position: fixed;
 	bottom: 0;
+	left: 0;
 	width: 100%;
+	transform: translate3d(0, var(--fixed-bottom-viewport-translate-y, 0), 0);
+	will-change: transform;
+	backface-visibility: hidden;
 	background-color: #fff;
 	z-index: 100;
 	border-top: 1px solid #e2e2e2;

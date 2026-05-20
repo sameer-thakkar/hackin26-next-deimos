@@ -115,15 +115,22 @@ describe('middlewareRedirects', () => {
 		expect(redirect).toBeNull();
 	});
 
-	it('removes invalid locale-like prefixes without a language cookie', () => {
+	it('does not strip three-letter slug prefixes as invalid locales', () => {
 		const redirect = getLanguageRedirect(
-			new URL('https://www.headout.com/xx/privacy-policy/?foo=bar'),
+			new URL(
+				'https://www.headout.com/spa/traditional-moroccan-steam-hammam-and-spa-massage-e-14257/',
+			),
 		);
 
-		expect(redirect).toEqual({
-			destination: '/privacy-policy/?foo=bar',
-			permanent: false,
-		});
+		expect(redirect).toBeNull();
+	});
+
+	it('does not strip unsupported two-letter slug prefixes as invalid locales', () => {
+		const redirect = getLanguageRedirect(
+			new URL('https://www.headout.com/xx/things-to-do-city-dubai/'),
+		);
+
+		expect(redirect).toBeNull();
 	});
 
 	it('keeps /voucher/ routes on indexable languages', () => {
@@ -206,6 +213,22 @@ describe('middlewareRedirects', () => {
 		});
 	});
 
+	it('cookie-redirects without stripping slug prefixes that look like unsupported language codes', () => {
+		const redirect = getMiddlewareRedirect(
+			new URL(
+				'https://www.headout.com/spa/traditional-moroccan-steam-hammam-and-spa-massage-e-14257/',
+			),
+			'www.headout.com',
+			{ cookieLang: 'de' },
+		);
+
+		expect(redirect).toEqual({
+			destination:
+				'/de/spa/traditional-moroccan-steam-hammam-and-spa-massage-e-14257/',
+			permanent: false,
+		});
+	});
+
 	it('does not cookie-redirect when the URL already has an explicit lang prefix', () => {
 		const redirect = getCookieLanguageRedirect(
 			new URL('https://www.headout.com/fr/search/'),
@@ -242,15 +265,32 @@ describe('middlewareRedirects', () => {
 		expect(redirect).toBeNull();
 	});
 
-	it('does not browser-redirect when the path starts with an explicit locale-like segment', () => {
+	it('does not browser-redirect when the path starts with an explicit supported locale segment', () => {
 		const redirect = getBrowserLanguageRedirect(
-			new URL('https://www.headout.com/xx/privacy-policy/'),
+			new URL('https://www.headout.com/fr/privacy-policy/'),
 			{
-				acceptLanguageHeader: 'fr-CA,fr;q=0.9,en;q=0.8',
+				acceptLanguageHeader: 'de-DE,de;q=0.9,en;q=0.8',
 			},
 		);
 
 		expect(redirect).toBeNull();
+	});
+
+	it('browser-redirects slug prefixes that look like language codes but are unsupported', () => {
+		const redirect = getBrowserLanguageRedirect(
+			new URL(
+				'https://www.headout.com/spa/traditional-moroccan-steam-hammam-and-spa-massage-e-14257/',
+			),
+			{
+				acceptLanguageHeader: 'de-DE,de;q=0.9,en;q=0.8',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination:
+				'/de/spa/traditional-moroccan-steam-hammam-and-spa-massage-e-14257/',
+			permanent: false,
+		});
 	});
 
 	it('does not browser-redirect bots', () => {
@@ -356,6 +396,40 @@ describe('middlewareRedirects', () => {
 		});
 	});
 
+	it('affiliate: cookie lang replaces an existing locale prefix', () => {
+		const redirect = getCookieLanguageRedirect(
+			new URL(
+				'https://www.headout.com/fr/billets-delphinarium-dubai-c-111/?affiliate_code=2HpAZU&utm_content=link&utm_medium=affiliate&utm_source=https%3A%2F%2Fktasim.com',
+			),
+			{
+				cookieLang: 'de',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination:
+				'/de/billets-delphinarium-dubai-c-111/?affiliate_code=2HpAZU&utm_content=link&utm_medium=affiliate&utm_source=https%3A%2F%2Fktasim.com',
+			permanent: false,
+		});
+	});
+
+	it('affiliate: default cookie lang removes an existing locale prefix', () => {
+		const redirect = getCookieLanguageRedirect(
+			new URL(
+				'https://www.headout.com/fr/billets-delphinarium-dubai-c-111/?affiliate_code=2HpAZU&utm_content=link&utm_medium=affiliate&utm_source=https%3A%2F%2Fktasim.com',
+			),
+			{
+				cookieLang: 'en',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination:
+				'/billets-delphinarium-dubai-c-111/?affiliate_code=2HpAZU&utm_content=link&utm_medium=affiliate&utm_source=https%3A%2F%2Fktasim.com',
+			permanent: false,
+		});
+	});
+
 	it('affiliate: no redirect loop when cookie matches locale prefix', () => {
 		const redirect = getBrowserLanguageRedirect(
 			new URL(
@@ -363,6 +437,19 @@ describe('middlewareRedirects', () => {
 			),
 			{
 				acceptLanguageHeader: 'nl,en;q=0.9',
+				cookieLang: 'nl',
+			},
+		);
+
+		expect(redirect).toBeNull();
+	});
+
+	it('affiliate: cookie lang does not redirect when it matches the locale prefix', () => {
+		const redirect = getCookieLanguageRedirect(
+			new URL(
+				'https://www.headout.com/nl/crazy-horse-paris-tickets-c-238/?affiliate_code=2HpAZU&languageCode=en&currencyCode=USD',
+			),
+			{
 				cookieLang: 'nl',
 			},
 		);
@@ -427,6 +514,60 @@ describe('middlewareRedirects', () => {
 
 		expect(redirect).toEqual({
 			destination: '/fr/grand-egyptian-museum-tickets-c-5223/',
+			permanent: false,
+		});
+	});
+
+	it('affiliate: middleware redirects to non-English browser lang when cookie is absent', () => {
+		const redirect = getMiddlewareRedirect(
+			new URL(
+				'https://www.headout.com/billets-delphinarium-dubai-c-111/?affiliate_code=2HpAZU&utm_content=link&utm_medium=affiliate&utm_source=https%3A%2F%2Fktasim.com',
+			),
+			'www.headout.com',
+			{
+				acceptLanguageHeader: 'de-DE,de;q=0.9,en;q=0.8',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination:
+				'/de/billets-delphinarium-dubai-c-111/?affiliate_code=2HpAZU&utm_content=link&utm_medium=affiliate&utm_source=https%3A%2F%2Fktasim.com',
+			permanent: false,
+		});
+	});
+
+	it('affiliate: middleware replaces affiliate locale prefix with non-English browser lang when cookie is absent', () => {
+		const redirect = getMiddlewareRedirect(
+			new URL(
+				'https://www.headout.com/fr/billets-delphinarium-dubai-c-111/?affiliate_code=2HpAZU&utm_content=link&utm_medium=affiliate&utm_source=https%3A%2F%2Fktasim.com',
+			),
+			'www.headout.com',
+			{
+				acceptLanguageHeader: 'de-DE,de;q=0.9,en;q=0.8',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination:
+				'/de/billets-delphinarium-dubai-c-111/?affiliate_code=2HpAZU&utm_content=link&utm_medium=affiliate&utm_source=https%3A%2F%2Fktasim.com',
+			permanent: false,
+		});
+	});
+
+	it('affiliate: middleware removes non-English locale prefix when browser lang is English and cookie is absent', () => {
+		const redirect = getMiddlewareRedirect(
+			new URL(
+				'https://www.headout.com/fr/billets-delphinarium-dubai-c-111/?affiliate_code=2HpAZU&utm_content=link&utm_medium=affiliate&utm_source=https%3A%2F%2Fktasim.com',
+			),
+			'www.headout.com',
+			{
+				acceptLanguageHeader: 'en-US,en;q=0.9,de;q=0.8',
+			},
+		);
+
+		expect(redirect).toEqual({
+			destination:
+				'/billets-delphinarium-dubai-c-111/?affiliate_code=2HpAZU&utm_content=link&utm_medium=affiliate&utm_source=https%3A%2F%2Fktasim.com',
 			permanent: false,
 		});
 	});
@@ -529,17 +670,14 @@ describe('middlewareRedirects', () => {
 		).toBeNull();
 	});
 
-	it('strips an invalid locale prefix from exempt paths without prepending cookie language', () => {
+	it('does not inject cookie language into locale-prefixed exempt paths', () => {
 		const redirect = getMiddlewareRedirect(
-			new URL('https://www.headout.com/xx/about-us/?foo=bar'),
+			new URL('https://www.headout.com/fr/about-us/?foo=bar'),
 			'www.headout.com',
 			{ cookieLang: 'de' },
 		);
 
-		expect(redirect).toEqual({
-			destination: '/about-us/?foo=bar',
-			permanent: false,
-		});
+		expect(redirect).toBeNull();
 	});
 
 	it('does not inject locale into dex-pn paths', () => {

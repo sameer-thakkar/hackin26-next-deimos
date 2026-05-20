@@ -41,6 +41,10 @@ export interface VideoTypeProps {
 	preventVideoClickEventPropagation?: boolean;
 	imageDensity?: number;
 	priortizeImage?: boolean;
+	/**
+	 * Defers mounting the video until the fallback image has painted. This only
+	 * defers correctly when fallbackImage is provided and useVideoPoster is false.
+	 */
 	deferVideoLoad?: boolean;
 }
 
@@ -68,6 +72,7 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 	deferVideoLoad = false,
 }) => {
 	const videoRef = useRef<HTMLVideoElement | null>(null);
+	const isMountedRef = useRef(true);
 	const [isAutoplayDisabled, setIsAutoplayDisabled] = useState(false);
 	const [isPaused, setIsPaused] = useState(true);
 	const [videoLoaded, setVideoLoaded] = useState(false);
@@ -79,6 +84,9 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 
 	useEffect(() => {
 		appMountTime = new Date().getTime();
+		return () => {
+			isMountedRef.current = false;
+		};
 	}, []);
 
 	useEffect(() => {
@@ -176,6 +184,13 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 		}
 	}, [isOnScreen]);
 
+	useEffect(() => {
+		if (!deferVideoLoad || shouldLoadVideo) return;
+		if (fallbackImage && !useVideoPoster) return;
+
+		setShouldLoadVideo(true);
+	}, [deferVideoLoad, fallbackImage, shouldLoadVideo, useVideoPoster]);
+
 	const handleVideoClick = (e: any) => {
 		if (preventVideoClickEventPropagation) {
 			e.stopPropagation();
@@ -201,8 +216,15 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 
 	const { url: fallbackImageUrl, altText: imageAltText } =
 		fallbackImage ?? {};
-	const handleFallbackImageLoad = () => {
-		if (deferVideoLoad) setShouldLoadVideo(true);
+	const handleFallbackImageSettled = () => {
+		if (!deferVideoLoad) return;
+		// Wait past the next paint so the prioritized fallback image is captured
+		// as LCP before the video element enters the DOM and starts painting.
+		// If the image fails, this still releases the video from deferred state.
+		requestAnimationFrame(() => {
+			if (!isMountedRef.current) return;
+			setShouldLoadVideo(true);
+		});
 	};
 
 	return (
@@ -223,7 +245,8 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 					height={height}
 					alt={imageAltText || ''}
 					onClick={handleVideoClick}
-					onLoad={handleFallbackImageLoad}
+					onLoad={handleFallbackImageSettled}
+					onError={handleFallbackImageSettled}
 					layout={responsive ? undefined : 'responsive'}
 					priority={priortizeImage}
 					density={imageDensity}
@@ -234,7 +257,7 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 					<PlaySvg />
 				</PlayButton>
 			</Conditional>
-			<Conditional if={url}>
+			<Conditional if={!!url && shouldLoadVideo}>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<StyledVideo
 					ref={videoRef}

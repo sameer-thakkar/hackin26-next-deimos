@@ -45,6 +45,10 @@ export type TServerRequestContext = {
 	deviceType: string;
 	lang: TSupportedLanguageCode;
 	zStore: ReturnType<typeof createServerZustandStore>;
+	redirect?: {
+		destination: string;
+		statusCode: number;
+	};
 	/**
 	 * Loaded next-intl translation catalog. Null until loadCommonData assigns it.
 	 */

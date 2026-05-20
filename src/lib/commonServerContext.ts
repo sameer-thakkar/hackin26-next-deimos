@@ -19,6 +19,7 @@ import {
 	getFirstValidLocale,
 } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { redirectTo } from 'Utils/redirectUtils';
 import { startServerSpan, traceSync } from 'Utils/serverTrace';
 import { getCurrentPage } from 'Utils/stateUtils';
 import {
@@ -35,7 +36,12 @@ import type { TIntlMessages } from 'I18n/types';
 import { changeLanguage } from 'Actions/language';
 import { setCurrentRequestPath } from 'Actions/serverStatus';
 
-import { COOKIE, DEFAULT_LANG, PAGE_TYPE } from 'Constants/constants';
+import {
+	ACTIVE_LANGUAGE_CODES,
+	COOKIE,
+	DEFAULT_LANG,
+	PAGE_TYPE,
+} from 'Constants/constants';
 
 import type {
 	TCommonServerProps,
@@ -119,6 +125,59 @@ const getNormalizedOriginalPath = (
 	return search ? `${routePath}?${search}` : routePath;
 };
 
+const escapeRegExp = (value: string) =>
+	value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const removeLeadingPathSegment = (asPath: string, segment: string) => {
+	const pathWithoutSegment =
+		asPath.replace(
+			new RegExp(`^/${escapeRegExp(segment)}(?=/|\\?|$)`, 'i'),
+			'',
+		) || '/';
+
+	return pathWithoutSegment.startsWith('?')
+		? `/${pathWithoutSegment}`
+		: pathWithoutSegment;
+};
+
+const getInvalidRouteLanguageRedirect = ({
+	asPath,
+	cookieLang,
+	pathname,
+	queryLang,
+}: {
+	asPath: string;
+	cookieLang?: string;
+	pathname: string;
+	queryLang?: string;
+}) => {
+	if (!queryLang || ACTIVE_LANGUAGE_CODES.includes(queryLang)) {
+		return null;
+	}
+
+	const firstPathSegment = pathname.split('/').filter(Boolean)[0];
+	if (firstPathSegment?.toLowerCase() !== queryLang) {
+		return null;
+	}
+
+	const normalizedCookieLang = cookieLang?.toLowerCase();
+	const fallbackLang =
+		normalizedCookieLang &&
+		ACTIVE_LANGUAGE_CODES.includes(normalizedCookieLang)
+			? normalizedCookieLang
+			: DEFAULT_LANG;
+	const pathWithoutInvalidLang = removeLeadingPathSegment(asPath, queryLang);
+	const destination =
+		fallbackLang === DEFAULT_LANG
+			? pathWithoutInvalidLang
+			: `/${fallbackLang}${pathWithoutInvalidLang}`;
+
+	return {
+		destination,
+		lang: fallbackLang,
+	};
+};
+
 /**
  * Synchronous bootstrap: cookies, locale, Zustand store, sync Redux promo helpers.
  * Does not perform network I/O.
@@ -156,6 +215,12 @@ export const initServerContext = (
 	const paramLang =
 		(queryLangRaw && queryLangRaw.length > 0 ? queryLangRaw : undefined) ??
 		getActiveLanguageCodeFromPathname(pathname);
+	const invalidRouteLanguageRedirect = getInvalidRouteLanguageRedirect({
+		asPath,
+		cookieLang,
+		pathname,
+		queryLang: queryLangRaw,
+	});
 	const isRewriteFallbackLang = Boolean(query.isRWFallbackLang);
 	const isAffiliateTraffic = !!query.affiliate_code;
 	const cookieHSID = cookies?.[COOKIE.SANDBOX_ID];
@@ -164,11 +229,48 @@ export const initServerContext = (
 	const isUABot = req?.headers?.['x-bot'] === 'true';
 	const deviceType = PlatformUtils.cdnDetectDevice(req);
 	const zStore = createServerZustandStore();
-	const lang = getFirstValidLocale([
-		paramLang || '',
-		cookieLang || '',
-		DEFAULT_LANG,
-	]) as TSupportedLanguageCode;
+	const redirect = invalidRouteLanguageRedirect
+		? {
+				destination: invalidRouteLanguageRedirect.destination,
+				statusCode: 302,
+		  }
+		: undefined;
+	const lang = (
+		invalidRouteLanguageRedirect
+			? invalidRouteLanguageRedirect.lang
+			: getFirstValidLocale([
+					paramLang || '',
+					cookieLang || '',
+					DEFAULT_LANG,
+			  ])
+	) as TSupportedLanguageCode;
+
+	if (invalidRouteLanguageRedirect) {
+		redirectTo(ctx.res, invalidRouteLanguageRedirect.destination);
+		return {
+			ctx,
+			req,
+			query,
+			resolvedUrl,
+			asPath,
+			pathname,
+			cookies,
+			location,
+			cookieLang,
+			paramLang,
+			isRewriteFallbackLang,
+			isAffiliateTraffic,
+			cookieHSID,
+			host,
+			userAgent,
+			isUABot,
+			deviceType,
+			lang,
+			zStore,
+			redirect,
+			messages: null,
+		};
+	}
 
 	// Keep SSR experiment state and request-path based API routing aligned with
 	// the latest main-branch behavior, but do it in the migrated server bootstrap
@@ -223,6 +325,7 @@ export const initServerContext = (
 		deviceType,
 		lang,
 		zStore,
+		redirect,
 		messages: null,
 	};
 };
@@ -236,6 +339,10 @@ export const loadCommonData = async (
 	store: Store,
 	options?: TLoadCommonDataOptions,
 ): Promise<void> => {
+	if (context.redirect) {
+		return;
+	}
+
 	const {
 		ctx,
 		req,

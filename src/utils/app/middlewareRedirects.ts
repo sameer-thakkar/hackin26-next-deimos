@@ -103,19 +103,7 @@ const getSupportedBrowserLanguage = (acceptLanguageHeader: string) => {
 const looksLikeLocaleSegment = (segment?: string) => {
 	if (!segment) return false;
 
-	const lower = segment.toLowerCase();
-	if (/^[a-z]{2,3}$/.test(lower)) return true;
-
-	const dashIdx = lower.indexOf('-');
-	if (dashIdx < 0) return false;
-
-	const baseLang = lower.slice(0, dashIdx);
-	const subtag = lower.slice(dashIdx + 1);
-	return (
-		/^[a-z]{2,3}$/.test(baseLang) &&
-		/^[a-z]{2,4}$/.test(subtag) &&
-		ACTIVE_LANGUAGE_CODES.some(code => code.startsWith(baseLang))
-	);
+	return ACTIVE_LANGUAGE_CODES.includes(segment.toLowerCase());
 };
 
 // Next.js data requests hit middleware with the data-bundle pathname
@@ -186,14 +174,21 @@ const buildBrowserLanguageRedirectPath = ({
 		return `/${supportedLang}${asPath}`;
 	}
 
-	// Affiliate flow strips an existing locale prefix from the pathname. Only do
-	// that when the first segment is actually a supported locale — otherwise we
-	// match collection/tour slugs (e.g. `/tour-name-c-238/`) and delete them.
+	// Affiliate links can arrive with a partner-selected locale prefix, e.g.
+	// `/fr/foo/?affiliate_code=...`. Treat that prefix as replaceable visitor
+	// targeting, not as an explicit user choice. Browser `de` should become
+	// `/de/foo/`; browser `en` should become `/foo/` because English is default.
+	// Only strip when the segment is a real locale so collection slugs like
+	// `/tour-name-c-238/` do not get truncated accidentally.
 	const pathWithoutLang =
 		paramLang && ACTIVE_LANGUAGE_CODES.includes(paramLang)
 			? asPath.replace(`/${paramLang}/`, '/')
 			: asPath;
-	const [path, qs] = `/${supportedLang}${pathWithoutLang}`.split('?');
+	const localizedPath =
+		supportedLang === DEFAULT_LANGUAGE_CODE
+			? pathWithoutLang
+			: `/${supportedLang}${pathWithoutLang}`;
+	const [path, qs] = localizedPath.split('?');
 	if (!qs) {
 		return path;
 	}
@@ -248,10 +243,7 @@ const hasCanonicalLangInPath = (
 	);
 };
 
-export const getLanguageRedirect = (
-	url: URL,
-	options?: TBrowserLanguageRedirectOptions,
-): TRedirectResult | null => {
+export const getLanguageRedirect = (url: URL): TRedirectResult | null => {
 	const pathname = getPagePathFromUrl(url.pathname);
 	const pathnameHasTrailingSlash = hasTrailingSlash(pathname);
 	const pathSegments = getPathSegments(pathname);
@@ -288,43 +280,6 @@ export const getLanguageRedirect = (
 		!paramLang ||
 		!ACTIVE_LANGUAGE_CODES.includes(paramLang)
 	) {
-		if (firstSegment && paramLang && looksLikeLocaleSegment(firstSegment)) {
-			const normalizedCookieLang = options?.cookieLang?.toLowerCase();
-			const fallbackLang =
-				normalizedCookieLang &&
-				normalizedCookieLang !== DEFAULT_LANGUAGE_CODE &&
-				ACTIVE_LANGUAGE_CODES.includes(normalizedCookieLang)
-					? normalizedCookieLang
-					: null;
-			const pathWithoutInvalidLang = buildPathname(
-				pathSegments.slice(1),
-				pathnameHasTrailingSlash,
-			);
-
-			if (isLocaleInjectionExemptPath(pathWithoutInvalidLang)) {
-				return {
-					destination: buildDestination(
-						pathWithoutInvalidLang,
-						url.searchParams,
-					),
-					permanent: false,
-				};
-			}
-
-			return {
-				destination: fallbackLang
-					? `/${fallbackLang}${buildDestination(
-							pathWithoutInvalidLang,
-							url.searchParams,
-					  )}`
-					: buildDestination(
-							pathWithoutInvalidLang,
-							url.searchParams,
-					  ),
-				permanent: false,
-			};
-		}
-
 		return null;
 	}
 
@@ -388,24 +343,53 @@ export const getCookieLanguageRedirect = (
 	const isConfirmedLocale =
 		firstSegment &&
 		ACTIVE_LANGUAGE_CODES.includes(firstSegment.toLowerCase());
+	const affiliatePathLang =
+		isAffiliateTraffic && isConfirmedLocale
+			? firstSegment.toLowerCase()
+			: null;
+	// For normal traffic, `/fr/foo/` is an explicit locale and the cookie should
+	// not override it. For affiliate traffic, `/fr/foo/?affiliate_code=...` may
+	// have been supplied by the partner, so the visitor's `content_lang` cookie
+	// still wins over that prefix.
 	const hasExplicitLangInUrl =
-		looksLikeLocaleSegment(firstSegment) &&
-		(!isAffiliateTraffic || isConfirmedLocale);
+		looksLikeLocaleSegment(firstSegment) && !isAffiliateTraffic;
 
 	if (hasExplicitLangInUrl) {
 		return null;
 	}
 
 	const normalizedCookieLang = cookieLang.toLowerCase();
-	if (
-		normalizedCookieLang === DEFAULT_LANGUAGE_CODE ||
-		!ACTIVE_LANGUAGE_CODES.includes(normalizedCookieLang)
-	) {
+	// When the cookie replaces an affiliate prefix, remove the old prefix before
+	// adding the cookie language. Example: cookie `de` + `/fr/foo/` -> `/de/foo/`,
+	// never `/de/fr/foo/`.
+	const redirectPath =
+		affiliatePathLang && affiliatePathLang !== normalizedCookieLang
+			? buildPathname(pathSegments.slice(1), hasTrailingSlash(pagePath))
+			: pagePath;
+
+	if (!ACTIVE_LANGUAGE_CODES.includes(normalizedCookieLang)) {
+		return null;
+	}
+
+	if (normalizedCookieLang === DEFAULT_LANGUAGE_CODE) {
+		if (!affiliatePathLang || affiliatePathLang === DEFAULT_LANGUAGE_CODE) {
+			return null;
+		}
+
+		// English is represented by the unprefixed canonical path, so cookie `en`
+		// strips a partner-supplied `/fr/` prefix instead of redirecting to `/en/`.
+		return {
+			destination: `${redirectPath}${url.search}`,
+			permanent: false,
+		};
+	}
+
+	if (affiliatePathLang === normalizedCookieLang) {
 		return null;
 	}
 
 	return {
-		destination: `/${normalizedCookieLang}${pagePath}${url.search}`,
+		destination: `/${normalizedCookieLang}${redirectPath}${url.search}`,
 		permanent: false,
 	};
 };
@@ -513,7 +497,7 @@ export const getMiddlewareRedirect = (
 ) =>
 	getAmpRedirect(url) ||
 	getAudioGuideRedirect(url.pathname) ||
-	getLanguageRedirect(url, options) ||
+	getLanguageRedirect(url) ||
 	getCookieLanguageRedirect(url, options) ||
 	getBrowserLanguageRedirect(url, options) ||
 	getWhitelabelRedirect(host, url.pathname);

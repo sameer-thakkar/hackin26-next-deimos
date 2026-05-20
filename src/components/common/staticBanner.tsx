@@ -97,6 +97,9 @@ const StyledVideoContainer = styled.div`
 	left: 0;
 	right: 0;
 	overflow: hidden;
+	.video-container {
+		height: 100%;
+	}
 	video {
 		height: ${MWEB_HEIGHT}px;
 		object-fit: cover;
