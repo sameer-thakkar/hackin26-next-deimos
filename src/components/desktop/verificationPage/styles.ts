@@ -1,5 +1,3 @@
-import { defineKeyframes } from '@pandacss/dev';
-
 import { css } from '@headout/pixie/css';
 
 import {
@@ -243,7 +241,7 @@ export const loaderWrapperStyles = css({
 	},
 });
 
-export const verificationPageKeyframeTokens = defineKeyframes({
+export const verificationPageKeyframeTokens = {
 	standardPaymentThisExperienceTextSlideUpFadeIn,
 	paymentInProgressTextShineWave,
 	paymentInProgressSlideUpScaleDown,
@@ -284,4 +282,4 @@ export const verificationPageKeyframeTokens = defineKeyframes({
 	successIconScaleUpFadeIn,
 	successIconScaleDownFadeOut,
 	upcomingExperienceMessageTextSlideUpFadeIn,
-});
+};

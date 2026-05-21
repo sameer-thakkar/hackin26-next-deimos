@@ -285,6 +285,13 @@ The project supports small, per-pod server-side API caches through `src/utils/se
 - **Requirements**: Keyboard navigation, screen reader support, semantic HTML
 - **Detailed Guide**: See `docs/accessibility.mdc` for comprehensive guidelines, patterns, and examples
 
+### Dependency Security
+- **Quarantine**: Third-party deps less than 14 days old are blocked at install via pnpm's `minimumReleaseAge` policy
+- **Exclusions**: `@headout/*` (internal) and `@formatjs/*` (multi-maintainer monorepo) bypass quarantine; others require PR review
+- **Build-script approval**: Only packages in `pnpm-workspace.yaml#allowBuilds` may run install/postinstall scripts (pnpm 11 `strictDepBuilds`)
+- **Emergency overrides**: Pin a specific version into `minimumReleaseAgeExclude` via a reviewed PR — never bypass with env vars in CI
+- **Detailed Guide**: See `docs/dependency-security-policy.mdc` for the full policy, exemption process, and anti-patterns
+
 ## Key Architectural Decisions
 
 1. **Multi-Platform Components**: Separate mobile/desktop component hierarchies for optimal UX

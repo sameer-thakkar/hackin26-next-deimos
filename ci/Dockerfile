@@ -1,4 +1,4 @@
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 
 ARG APP_ENV
 ARG ALT_CANCEL_SLACK_BOT_TOKEN

@@ -105,7 +105,9 @@ module.exports = async () => ({
 		'@headout/espeon$':
 			'<rootDir>/node_modules/@headout/espeon/dist/components/index.js',
 	},
-	transformIgnorePatterns: [`<rootDir>/node_modules/(?!${esModules})`],
+	transformIgnorePatterns: [
+		`<rootDir>/node_modules/(?!(?:\\.pnpm/.+/node_modules/)?(?:${esModules})/)`,
+	],
 	testEnvironment: 'jsdom',
 	coverageThreshold: {
 		global: {

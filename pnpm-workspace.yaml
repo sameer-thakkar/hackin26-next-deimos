@@ -1,0 +1,57 @@
+# Packages allowed to run install/postinstall/prepare scripts. pnpm 11
+# defaults to blocking these unless explicitly approved (strictDepBuilds).
+# All entries below are well-known native-binding or codegen packages
+# (Datadog APM, SWC, esbuild, fsevents, etc.) that legitimately need
+# their build scripts to function. Add new entries only after reviewing
+# the package's install script.
+allowBuilds:
+  '@datadog/native-appsec': true
+  '@datadog/native-iast-taint-tracking': true
+  '@datadog/native-metrics': true
+  '@datadog/pprof': true
+  '@parcel/watcher': true
+  '@sentry/cli': true
+  '@swc/core': true
+  core-js: true
+  cpu-features: true
+  dd-trace: true
+  dtrace-provider: true
+  esbuild: true
+  fsevents: true
+  msw: true
+  protobufjs: true
+  react-native-inappbrowser-reborn: true
+  ssh2: true
+  unrs-resolver: true
+
+# Block transitive dependencies from resolving via exotic sources
+# (git URLs, direct tarballs, etc.). Only direct deps may use exotic
+# sources. Defends against transitive packages introducing
+# unaudited fetch targets into the install graph. Currently pnpm's
+# default, but pinned here so we never lose it to a future flip.
+blockExoticSubdeps: true
+
+# Quarantine third-party packages for 14 days after publish to defend
+# against supply-chain attacks that publish a malicious version and
+# unpublish shortly after.
+minimumReleaseAge: 20160
+minimumReleaseAgeExclude:
+  # Internal packages — no quarantine, deploy immediately.
+  - '@headout/*'
+
+  # FormatJS is a multi-maintainer monorepo (~10M weekly downloads) that
+  # publishes every sub-package in lock-step. After any release, every
+  # @formatjs/* transitive of next-intl sits inside the 14-day window
+  # simultaneously, blocking installs across the team. Pinning each
+  # affected version individually was rejected as unmaintainable.
+  #
+  # REMOVE THIS EXCLUSION IF: FormatJS ever has a supply-chain incident,
+  # or we drop next-intl / move off the FormatJS dependency tree.
+  - '@formatjs/*'
+
+overrides:
+  # Migrated from package.json#resolutions (yarn-era, dead under pnpm 11).
+  # Pinning here preserves the original behaviour added in PR #1502 (Dec 2022)
+  # for the Headout logo lottie animation. Safe to remove if lottie-web is
+  # ever bumped intentionally — verify the logo animation still renders.
+  lottie-web: 5.10.0

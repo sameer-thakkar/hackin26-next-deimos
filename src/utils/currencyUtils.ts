@@ -1,5 +1,4 @@
 import Router from 'next/router';
-import { isNumber } from 'util';
 
 import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
 import type { ICurrency } from 'Constants/currency';
@@ -87,7 +86,10 @@ export const getPricingTrimRule = (
 	let currentTruncateRule = TRIM_RULES.NONE;
 	priceArr.forEach(priceObj => {
 		Object.values(TRIM_RULES).some(trimRule => {
-			if (isNumber(trimRule) && trimRule >= currentTruncateRule) {
+			if (
+				typeof trimRule === 'number' &&
+				trimRule >= currentTruncateRule
+			) {
 				const isValidRule = isValidFormatWithTrim(
 					priceObj.price,
 					priceObj.currency,

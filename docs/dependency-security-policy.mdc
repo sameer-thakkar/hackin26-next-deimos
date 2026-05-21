@@ -1,0 +1,113 @@
+---
+description: Supply-chain security policy for third-party JavaScript dependencies. Documents the 14-day minimumReleaseAge quarantine, scope and version exclusion rules, the emergency exemption process (PR-reviewed, not env-var bypass), pnpm 11 strictDepBuilds approval workflow, and the blockExoticSubdeps transitive guarantee. Read before bumping deps, adding a new package, or responding to a CVE.
+alwaysApply: false
+---
+
+# Dependency Security Policy
+
+This project applies defense-in-depth controls against npm supply-chain attacks. The policy is declarative — all of it lives in `pnpm-workspace.yaml` and is enforced by pnpm during install. CI and local dev share the same configuration so there is no "works on my machine" gap.
+
+## At a glance
+
+| Control | Setting | Effect |
+|---|---|---|
+| Quarantine new versions | `minimumReleaseAge: 20160` | Any third-party package version less than 14 days old is rejected at install time. |
+| Scoped exemptions | `minimumReleaseAgeExclude` | `@headout/*` (internal) and `@formatjs/*` (multi-maintainer monorepo, publishes in lock-step) bypass the quarantine. |
+| Native build approval | `allowBuilds` | pnpm 11's `strictDepBuilds` is on. Only packages explicitly listed may run install/postinstall/prepare scripts. |
+| Block exotic transitives | `blockExoticSubdeps: true` | Transitive dependencies cannot resolve from git URLs or raw tarballs — only registries, workspace links, and trusted runtimes (node, bun, deno). |
+| Single source of truth | `packageManager` in `package.json`, `.node-version` | pnpm and Node versions are read by every workflow and the Dockerfile so dev and CI never drift. |
+
+## The 14-day quarantine (`minimumReleaseAge`)
+
+Attackers who compromise an npm maintainer account typically publish a malicious version and unpublish it within hours or days, before the community catches on. A 14-day delay catches almost every documented incident of this type — recent examples include `eslint-config-prettier 8.10.1` and `chalk-template 1.1.2`.
+
+The value is in the long tail. The policy is most effective when it applies to packages we have no special trust relationship with — random transitive dependencies of dependencies. Excluding a high-trust scope like `@headout/*` does not weaken the protection elsewhere.
+
+The unit is minutes. `20160` is 14 days × 24 hours × 60 minutes.
+
+## Exclusions
+
+Two kinds of exclusion live in `minimumReleaseAgeExclude`:
+
+1. **Scope globs.** Use for organisations whose risk profile does not match the policy. Currently:
+   - `@headout/*` — internal packages. Quarantining ourselves serves no security purpose.
+   - `@formatjs/*` — a well-known multi-maintainer monorepo that publishes every sub-package together. Without this exclusion, every release of any `@formatjs/*` package blocks `pnpm install` for the entire team until the window passes.
+
+2. **Pinned versions.** Use for one-off emergency overrides. Syntax: `pkg-name@1.2.3` (exact version). Each version that needs exemption requires a separate entry.
+
+**Adding a new exclusion is a security decision.** It must land via a reviewed PR with a justification in the diff. Anyone reading `pnpm-workspace.yaml` should understand why each line is there.
+
+## Emergency exemption process
+
+When a CVE-affected package needs to be installed within the 14-day window:
+
+1. Add a **pinned version** to `minimumReleaseAgeExclude` in `pnpm-workspace.yaml` (not a blanket package or scope). Example:
+   ```yaml
+   minimumReleaseAgeExclude:
+     - 'vulnerable-pkg@1.2.4'   # CVE-2026-XXXXX; reviewed and confirmed as the published fix
+   ```
+2. With the exemption in place locally, run `pnpm update <vulnerable-pkg>` so pnpm re-resolves and locks the patched version.
+3. Open a PR committing **both** the `pnpm-workspace.yaml` change and the updated `pnpm-lock.yaml` together. CI uses `pnpm install --frozen-lockfile` and only installs what is in the committed lockfile — adding the exemption alone does not change what CI installs.
+4. Link the CVE or advisory in the PR description.
+5. Reviewer confirms the pinned version is the patched version, not a typosquat, and that the lockfile diff matches.
+6. Merge → CI's frozen-lockfile install now picks up the patched version from the updated lockfile.
+7. Once a newer version exits the 14-day window naturally, remove the pinned exemption.
+
+**Never bypass the policy with environment variables.** Specifically, do not set `npm_config_minimum_release_age=0` in CI secrets or workflow inputs — that silently neuters the whole policy with no audit trail. The PR-and-pin approach gives the same unblock speed with a reviewed, reversible commit.
+
+## Build-script approval (`allowBuilds` + `strictDepBuilds`)
+
+pnpm 11 ships `strictDepBuilds: true` as a default. Packages that declare `scripts.install`, `scripts.preinstall`, or `scripts.postinstall` are blocked unless explicitly approved in `allowBuilds`.
+
+Why this matters: malicious packages historically use postinstall scripts to exfiltrate tokens, mine cryptocurrency, or persist a beacon. Approving each entry is an audit step.
+
+Our current approvals are all well-known native-binding or codegen packages (Datadog APM, SWC, esbuild, fsevents, ssh2, etc.). When adding a new entry:
+
+- Read the package's install script. Confirm it does what its README describes (downloading a prebuilt binary, compiling a native addon, generating types).
+- Prefer packages with provenance attestations on npm.
+- If the script does anything you don't recognise, do not approve it.
+
+The list is order-insensitive but keep it alphabetised for review-friendliness.
+
+## Blocking exotic transitives (`blockExoticSubdeps`)
+
+`blockExoticSubdeps: true` means transitive (non-root) dependencies cannot resolve from anything other than the configured registry, local file paths, workspace links, or trusted runtime repositories (node, bun, deno). Specifically, a transitive cannot pull from:
+
+- arbitrary git URLs
+- raw `.tgz` URLs
+- GitHub tarballs of non-trusted repositories
+
+Root dependencies remain free to use exotic sources. We use this for `@headout/aer`, which is pinned to a Headout GitHub SHA. That stays valid because `aer` is a direct dep, not a transitive.
+
+This is currently pnpm 11's default. We pin it explicitly so a future default flip doesn't silently relax the guarantee.
+
+## Where each setting lives
+
+| Setting | File | Reason |
+|---|---|---|
+| `minimumReleaseAge`, `minimumReleaseAgeExclude` | `pnpm-workspace.yaml` | pnpm 11 reads supply-chain configs from here only — not `.npmrc`, not `package.json#pnpm`. |
+| `overrides` | `pnpm-workspace.yaml` | Same. The yarn-style `resolutions` field and `package.json#pnpm.overrides` are ignored under pnpm 11. |
+| `allowBuilds` | `pnpm-workspace.yaml` | Same. Supersedes the legacy `package.json#pnpm.onlyBuiltDependencies`. |
+| `blockExoticSubdeps` | `pnpm-workspace.yaml` | Same. |
+| Registry, scope mapping, auth tokens | `.npmrc` | `.npmrc` is gitignored because it contains a GitHub PAT. Devs put their token in `~/.npmrc` or via the `NPM_TOKEN` env var. |
+| pnpm version | `package.json#packageManager` | Read by `pnpm/action-setup@v4` in CI and by Corepack locally. |
+| Node version | `.node-version` | Read by `actions/setup-node@v4` via `node-version-file`. The Dockerfile pins the same major version. |
+
+If you find yourself editing the same setting in two places, something is wrong — there should be exactly one source of truth for each.
+
+## Anti-patterns
+
+Things that look like they would work but undermine the policy:
+
+- **`npm_config_minimum_release_age=0` in CI.** Silently disables the quarantine for every install. There is no commit, no review, no audit trail.
+- **A blanket `package-name` entry in `minimumReleaseAgeExclude` for a CVE fix.** That exempts the package from the policy forever, not just for the patched version. Use the pinned `package-name@1.2.4` form.
+- **Adding `node-linker=hoisted` to bypass a phantom-dep build error.** That hides the bug. The real fix is to declare the dep directly in `package.json`. Phantom transitives are a maintenance hazard — they break silently when the parent removes the dep.
+- **Importing a build-time-only utility from a `devDependency` in code that flows to the server bundle.** Example we hit: `import { defineKeyframes } from '@pandacss/dev'` inside a component-layer `styles.ts`. Under pnpm 10's hoisted layout, webpack tree-shook the unused identity function and the require never reached `.next/server/pages/_app.js`. Under pnpm 11's isolated symlinked layout, webpack is more conservative — the require gets bundled, and at runtime the production container (which pruned devDeps via `pnpm install --production --ignore-scripts`) fails with `Cannot find module`. Rule of thumb: anything from a `*/dev`, `*-cli`, `*-codegen` package, or anything ending in `defineConfig` / `defineKeyframes` / `defineTokens` belongs in `panda.config.ts`, `*.config.ts`, build scripts, or test files — not in code that any page or `_app` can import. If a future bundler-tree-shaker regression is the *only* thing keeping prod alive, it's already broken.
+- **Bypassing `strictDepBuilds` globally with `unsafe-perm` or similar.** Approve each script-running package individually in `allowBuilds`.
+- **Skipping the lockfile.** `pnpm install --frozen-lockfile` is the contract that makes the policy reproducible across environments. The lockfile encodes the resolved versions that passed the quarantine at install time.
+
+## References
+
+- pnpm settings — [`minimumReleaseAge`](https://pnpm.io/settings#minimumreleaseage), [`minimumReleaseAgeExclude`](https://pnpm.io/settings#minimumreleaseageexclude), [`blockExoticSubdeps`](https://pnpm.io/settings#blockexoticsubdeps)
+- npm — [`min-release-age`](https://docs.npmjs.com/cli/v11/using-npm/config#min-release-age) (npm 11 has the setting but no exclusion mechanism yet; tracked in [npm/cli#9175](https://github.com/npm/cli/pull/9175))
+- Pilot rollout PR: see git history for the introduction of this policy (`security-pnpm-minimum-release-age` branch, PLT-5321 Epic)
