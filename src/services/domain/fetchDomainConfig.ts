@@ -2,11 +2,11 @@ import { isProductionEnvironment } from 'Utils/envUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
-import { CUSTOM_HEADER, HEADOUT_HOST } from 'Constants/constants';
+import { CUSTOM_HEADER, HEADOUT_DOMAIN } from 'Constants/constants';
 
-const getFinalDomain = (domain: string) => {
+export const getDomainConfigRequestOrigin = (domain: string) => {
 	if (!isProductionEnvironment()) {
-		return `https://${HEADOUT_HOST}`;
+		return `https://${HEADOUT_DOMAIN}`;
 	}
 
 	return domain;
@@ -14,10 +14,10 @@ const getFinalDomain = (domain: string) => {
 
 export const fetchDomainConfig = async ({ domain }: { domain: string }) => {
 	const url = `${getApiCDNBaseUrlV2()}/api/domain/`;
-	const finalDomain = getFinalDomain(domain);
+	const requestOrigin = getDomainConfigRequestOrigin(domain);
 	const customHeaders = new Headers();
 
-	customHeaders.append(CUSTOM_HEADER.ORIGIN, finalDomain);
+	customHeaders.append(CUSTOM_HEADER.ORIGIN, requestOrigin);
 
 	return fetch(url, {
 		headers: customHeaders,
