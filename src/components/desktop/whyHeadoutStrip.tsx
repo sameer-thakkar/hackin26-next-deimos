@@ -25,7 +25,7 @@ import {
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
-import { FALLBACK_GUEST_COUNT } from 'Constants/constants';
+import { FALLBACK_GUEST_COUNT, HEADOUT_HOST } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -187,7 +187,7 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 		}
 
 		return (
-			(host?.includes('headout.com') && !showWhyHeadoutBlock) ||
+			(host?.includes(HEADOUT_HOST) && !showWhyHeadoutBlock) ||
 			doesCurrentRouteIncludeString('svg-tours', location) ||
 			doesCurrentRouteIncludeString('seatmap-tours', location) ||
 			doesCurrentRouteIncludeString('help', location) ||

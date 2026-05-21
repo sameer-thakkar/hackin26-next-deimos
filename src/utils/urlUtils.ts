@@ -15,6 +15,7 @@ import {
 	FILTER_AND_SORT_KEYS,
 	FILTER_SORT_AND_OFFSET_KEYS,
 	FLEXIBLE_START_TIME,
+	HEADOUT_HOST,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	QUERY_PARAM,
 	REWRITE_NORMALISED_HREF_MAP,
@@ -800,7 +801,7 @@ export const getHostName = (url: string) => {
 export const replaceTestingEnvURLwithProductionURL = (url: string) => {
 	const hostName = getHostName(url);
 	if (hostName) {
-		return url.replace(hostName, 'headout.com');
+		return url.replace(hostName, HEADOUT_HOST);
 	}
 	return url;
 };

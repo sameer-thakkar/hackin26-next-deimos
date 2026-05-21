@@ -1031,6 +1031,8 @@ export const FOOTER_CITIES_COUNT = 7;
 
 export const HEADOUT_DOMAIN = 'www.headout.com';
 
+export const HEADOUT_HOST = 'headout.com';
+
 export const DESCRIPTORS = {
 	INSTANT_CONFIRMATION: 'INSTANT_CONFIRMATION',
 	FREE_CANCELLATION: 'FREE_CANCELLATION',

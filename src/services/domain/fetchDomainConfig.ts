@@ -1,17 +1,12 @@
-import { isDevelopmentEnvironment, isOnDemandEnv } from 'Utils/envUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
-import { CUSTOM_HEADER } from 'Constants/constants';
+import { CUSTOM_HEADER, HEADOUT_HOST } from 'Constants/constants';
 
 const getFinalDomain = (domain: string) => {
-	if (isDevelopmentEnvironment()) {
-		return process.env.NEXT_PUBLIC_BASE_URL || domain;
-	}
-
-	if (isOnDemandEnv()) {
-		// Weirdly formatted to avoid ODE replacements.
-		return `https://WWW.test-headout.com`.toLowerCase();
+	if (!isProductionEnvironment()) {
+		return `https://${HEADOUT_HOST}`;
 	}
 
 	return domain;
