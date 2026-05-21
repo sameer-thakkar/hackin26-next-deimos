@@ -463,6 +463,7 @@ export const ANALYTICS_EVENTS = {
 		DROPDOWN_SHOWN: 'Header Dropdown Shown',
 		TOP_COLLECTION_CLICKED: 'Header Top Collection Clicked',
 		DROPDOWN_OPTION_CLICKED: 'Header Dropdown Option Clicked',
+		SUPPLIER_PORTAL_CTA_CLICKED: 'Supplier Portal CTA Clicked',
 	},
 	BLOCKS: {
 		ACCORDION_TOGGLED: 'Accordion Item Toggled',

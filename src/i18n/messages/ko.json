@@ -924,7 +924,8 @@
 			"PARTNER": "파트너",
 			"ABOUT_US": "헤드아웃 알아보기",
 			"DOWNLOAD_APP": "앱 다운로드"
-		}
+		},
+		"SELL_ON_HEADOUT": "Sell on Headout"
 	},
 	"SELECT_OPTION": "옵션 선택",
 	"SELECT_YOUR_OPTION": "옵션 선택",
@@ -3494,7 +3495,11 @@
 				]
 			},
 			"PARIS": {
-				"MWEB_ExperienceName": ["에펠탑", "센느강 크루즈", "노트르담"],
+				"MWEB_ExperienceName": [
+					"에펠탑",
+					"센느강 크루즈",
+					"노트르담"
+				],
 				"DWEB_ExperienceName": [
 					"에펠탑의 숨막히는 전망",
 					"센 강을 따라 즐기는 크루즈",

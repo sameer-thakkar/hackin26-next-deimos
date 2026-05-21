@@ -171,8 +171,8 @@ const HeaderLogin = ({
 			<Button
 				as={'button'}
 				size={'small'}
-				variant={secondaryButton ? 'secondary' : 'primary'}
-				btnType={'white'}
+				variant='primary'
+				btnType={secondaryButton ? 'white' : 'black'}
 				state={'default'}
 				primaryText={intl.t('CMN_SIGN_IN')}
 				onClick={handleSignInButtonClick}

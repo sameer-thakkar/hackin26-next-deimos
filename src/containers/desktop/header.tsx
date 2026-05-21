@@ -29,6 +29,7 @@ import Loader from 'Components/common/loader';
 import HelpButton from 'Components/desktop/HelpButton';
 import HoverLink from 'Components/desktop/hoverLink';
 import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/languageCurrencyPicker';
+import SupplierPortalButton from 'Components/desktop/SupplierPortalButton';
 
 import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
 import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
@@ -1295,6 +1296,10 @@ class HeaderElementsInner extends React.Component<
 										transparentBar={transparentBar}
 									/>
 								</Conditional>
+
+								<SupplierPortalButton
+									isTransparentHeader={isTransparentHeader}
+								/>
 
 								<Conditional if={!this.hideSignUpBox()}>
 									<HeaderLoginBox
