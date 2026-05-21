@@ -132,7 +132,7 @@ const LongDescriptors = ({
 	excludedDescriptors,
 }: TLongDescriptorsProps) => {
 	const intl = useIntlAdapter();
-	const {
+	let {
 		descriptors,
 		cancellationPolicyV2: cancellationPolicy,
 		minDuration,
@@ -141,6 +141,14 @@ const LongDescriptors = ({
 		city,
 		id,
 	} = product;
+
+	//TODO: filter out duration descriptor if present from backend, only being done till backend starts serving this and we start consuming in a separate PR.
+	descriptors = descriptors.filter(
+		(descriptor: TProductDescriptor) =>
+			descriptor.code !== ProductDescriptor.DURATION &&
+			descriptor.code !== ProductDescriptor.FLEXIBLE_DURATION,
+	);
+
 	const { timeZone: experienceTimezone } = city;
 	const { ticketValidityUntilDate, ticketValidityUntilDaysFromPurchase } =
 		ticketValidity;
