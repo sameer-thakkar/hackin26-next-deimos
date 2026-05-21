@@ -485,13 +485,14 @@ const FooterElements = (props: FooterElementsProps) => {
 			icon: <Icon svg={Help} height={12} width={12} />,
 			onClick: onInitiateHelp,
 		},
-		{
-			label: intl.t('FT_CHAT'),
-			href: '',
-			rel: 'noreferrer noopener',
-			icon: <Icon svg={Chatbox} height={12} width={12} />,
-			onClick: onInitiateChat,
-		},
+		// Disabling chat on discovery pages
+		// {
+		// 	label: intl.t('FT_CHAT'),
+		// 	href: '',
+		// 	rel: 'noreferrer noopener',
+		// 	icon: <Icon svg={Chatbox} height={12} width={12} />,
+		// 	onClick: onInitiateChat,
+		// },
 		{
 			label: intl.t('FT_CALL'),
 			href: '',
