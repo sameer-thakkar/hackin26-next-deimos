@@ -7,7 +7,10 @@ import { UrgencyBannerSticky } from '@headout/aqua';
 import { getProductIdFromLocation } from 'Utils/productUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
-import { HARDCODED_BILINKS } from 'Constants/constants';
+import {
+	CREATORS_CAMPAIGN_ROUTE,
+	HARDCODED_BILINKS,
+} from 'Constants/constants';
 
 const BiLinkBanner = ({
 	location,
@@ -30,7 +33,8 @@ const BiLinkBanner = ({
 		checkRouteMatch('/apps', location) ||
 		checkRouteMatch('/recommendations', location) ||
 		checkRouteMatch('/choose-alternative', location) ||
-		checkRouteMatch('/payment', location)
+		checkRouteMatch('/payment', location) ||
+		checkRouteMatch(CREATORS_CAMPAIGN_ROUTE, location)
 	);
 
 	if (!canCurrentPageShowSticky) {
