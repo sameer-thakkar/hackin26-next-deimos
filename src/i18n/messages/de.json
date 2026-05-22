@@ -954,7 +954,7 @@
 			"EXPERIENCE_ONLY_THE_BEST": "{0}: Die besten Erlebnisse",
 			"OUT_OF": "Platz {0} von {1} in {2}",
 			"TOP_RANKING": "Top-Erlebnisse in {0}",
-			"DESCRIPTION": "Um Ihnen die Entscheidung zu erleichtern, haben wir aus Hunderten von Erlebnissen die besten {0} für Sie ausgewählt.",
+			"DESCRIPTION": "Tickets, Touren und Erlebnisse kuratiert von Headout, einem globalen Unternehmen für Erlebnisse. Einfach entdecken, sorgenfrei buchen.",
 			"RATINGS_LABEL": "Von über {0} Reisenden weltweit empfohlen",
 			"RATINGS_DESCRIPTION": "Lesen Sie aktuelle Bewertungen",
 			"OVERVIEW_LABEL": "Alles auf einen Blick",
@@ -3994,5 +3994,16 @@
 		"VALID_TICKET_DESC": "Sie erhalten Ihre Tickets rechtzeitig für das gebuchte Erlebnis.",
 		"SUPPORT_TITLE": "100%iger Support",
 		"SUPPORT_DESC": "Vor, während und nach Ihrem Erlebnis verfügbar."
+	},
+	"BRAND_POSITION": {
+		"HEADING": "Why head out with Headout",
+		"AVAILABILITY_TITLE": "Book anytime",
+		"AVAILABILITY_DESCRIPTION": "Plan ahead or book the night before. There's always a slot when you need one.",
+		"BEST_PRICES_TITLE": "Best price, always",
+		"BEST_PRICES_DESCRIPTION": "We shop around so you don't have to. The best price is right here.",
+		"CURATION_TITLE": "Curated, not crowded",
+		"CURATION_DESCRIPTION": "We bring you experiences worth your time, not hundreds of options to sort through.",
+		"PROMISE_TITLE": "Our guarantee",
+		"PROMISE_DESCRIPTION": "Every experience is vetted for quality. If something falls short, we fix it."
 	}
 }

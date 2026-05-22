@@ -16,6 +16,7 @@ import { Masthead } from '@headout/espeon/components/Masthead';
 
 import withCookies from 'HOC/withCookies';
 
+import BrandPositionCarousel from 'Components/common/BrandPositionCarousel';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
@@ -436,6 +437,10 @@ const CitiesPageElements = ({
 							/>
 						</div>
 					) : null}
+					<BrandPositionCarousel
+						lang={lang}
+						heading={intl.t('BRAND_POSITION.HEADING')}
+					/>
 					{!lang || lang === DEFAULT_LANG ? (
 						<div className='core-column-container'>
 							<PromoBannersSection

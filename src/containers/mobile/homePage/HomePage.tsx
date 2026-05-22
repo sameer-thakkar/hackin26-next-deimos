@@ -50,13 +50,6 @@ const ReviewsSection = dynamic(
 			/* webpackChunkName: "reviews-section" */ 'Components/common/GlobalReviewSection'
 		),
 );
-const WhyHeadoutSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'mobileHomeWhyHeadoutSection' */ 'Components/common/globalHeadoutPerksSection'
-		),
-);
-
 const PartnersSection = dynamic(
 	() =>
 		import(
@@ -115,6 +108,12 @@ const RevampedProductCardGrid = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: 'mobileHomeRevampedProductCardGrid' */ 'Components/mobile/revampedProductCardGrid'
+		),
+);
+const BrandPositionCarousel = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'mobileHomeBrandPositionCarousel' */ 'Components/common/BrandPositionCarousel'
 		),
 );
 const RecentlyViewedProductList = dynamic(
@@ -179,7 +178,11 @@ const HomePage = (props: THomePageProps) => {
 				deviceType={deviceType}
 			/>
 			<div id={HOME_PAGE_CONTENT_START_ID} />
-			<WhyHeadoutSection />
+			<BrandPositionCarousel
+				isMobile
+				lang={lang}
+				variant='globalHomeMweb'
+			/>
 			<RecentlyViewedProductList
 				onScrollIntoView={trackSectionViews(
 					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,

@@ -16,6 +16,8 @@ export type TGetBannerBadgesParams = {
 	isPartner?: boolean;
 	lang: string;
 	intl: TMastheadIntl;
+	showBrandPositionPill?: boolean;
+	onBrandPositionClick?: () => void;
 };
 
 export type TUseMastheadDataOptions = {

@@ -954,7 +954,7 @@
 			"EXPERIENCE_ONLY_THE_BEST": "{0} : les meilleures expériences",
 			"OUT_OF": "N°{0} sur {1} à {2}",
 			"TOP_RANKING": "Activités populaires à {0}",
-			"DESCRIPTION": "Nous avons fait le travail pour vous : voici notre sélection des {0} meilleures expériences parmi des centaines d'autres.",
+			"DESCRIPTION": "Headout est une marque internationale proposant des billets, des visites guidées et des expériences choisies avec soin. Réservez la vôtre en toute simplicité !",
 			"RATINGS_LABEL": "Recommandé par plus de {0} personnes",
 			"RATINGS_DESCRIPTION": "Voir les avis récents",
 			"OVERVIEW_LABEL": "Aperçu",
@@ -3994,5 +3994,16 @@
 		"VALID_TICKET_DESC": "Recevez les billets à temps, pour l’expérience que vous avez réservée.",
 		"SUPPORT_TITLE": "Assistance garantie à 100 %",
 		"SUPPORT_DESC": "Avant, pendant et après votre expérience, dans la langue de votre choix."
+	},
+	"BRAND_POSITION": {
+		"HEADING": "Why head out with Headout",
+		"AVAILABILITY_TITLE": "Book anytime",
+		"AVAILABILITY_DESCRIPTION": "Plan ahead or book the night before. There's always a slot when you need one.",
+		"BEST_PRICES_TITLE": "Best price, always",
+		"BEST_PRICES_DESCRIPTION": "We shop around so you don't have to. The best price is right here.",
+		"CURATION_TITLE": "Curated, not crowded",
+		"CURATION_DESCRIPTION": "We bring you experiences worth your time, not hundreds of options to sort through.",
+		"PROMISE_TITLE": "Our guarantee",
+		"PROMISE_DESCRIPTION": "Every experience is vetted for quality. If something falls short, we fix it."
 	}
 }

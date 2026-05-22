@@ -954,7 +954,7 @@
 			"EXPERIENCE_ONLY_THE_BEST": "{0} – doświadcz tego, co najlepsze",
 			"OUT_OF": "#{0} z {1} w: {2}",
 			"TOP_RANKING": "Popularne atrakcje: {0}",
-			"DESCRIPTION": "Wykonaliśmy trudną robotę za Ciebie – wybraliśmy tylko najlepsze wycieczki w: {0}, żeby ułatwić Ci wybór.",
+			"DESCRIPTION": "Stworzone przez Headout, globalne biuro podróży oferujące wyselekcjonowane wycieczki, bilety i aktywności. Odkrywaj z łatwością, rezerwuj ze spokojem.",
 			"RATINGS_LABEL": "Uwielbiane przez ponad {0}+ podróżników z całego świata",
 			"RATINGS_DESCRIPTION": "Przeczytaj nasze ostatnie recenzje",
 			"OVERVIEW_LABEL": "Przewodnik dla odwiedzających",
@@ -3994,5 +3994,16 @@
 		"VALID_TICKET_DESC": "Otrzymuj bilety na zarezerwowaná wycieczkę na czas.",
 		"SUPPORT_TITLE": "100% gwarancja pomocy",
 		"SUPPORT_DESC": "Dostępne przed, w trakcie i po Twojej wycieczce, we wszystkich językach."
+	},
+	"BRAND_POSITION": {
+		"HEADING": "Why head out with Headout",
+		"AVAILABILITY_TITLE": "Book anytime",
+		"AVAILABILITY_DESCRIPTION": "Plan ahead or book the night before. There's always a slot when you need one.",
+		"BEST_PRICES_TITLE": "Best price, always",
+		"BEST_PRICES_DESCRIPTION": "We shop around so you don't have to. The best price is right here.",
+		"CURATION_TITLE": "Curated, not crowded",
+		"CURATION_DESCRIPTION": "We bring you experiences worth your time, not hundreds of options to sort through.",
+		"PROMISE_TITLE": "Our guarantee",
+		"PROMISE_DESCRIPTION": "Every experience is vetted for quality. If something falls short, we fix it."
 	}
 }

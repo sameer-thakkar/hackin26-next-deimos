@@ -9,10 +9,10 @@ import type { TSwiperRefActions } from '@headout/espeon/components/common/Custom
 
 import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
+import BrandPositionCarousel from 'Components/common/BrandPositionCarousel';
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import LazyComponent from 'Components/common/lazyComponent';
 import ProductCardList from 'Components/common/productCardList';
 import StaticBanner from 'Components/common/staticBanner';
@@ -175,7 +175,7 @@ const HomePage = ({
 				}}
 			/>
 			<SpaceBlock id={HOME_PAGE_CONTENT_START_ID} space={4} />
-			<WhyHeadoutSection />
+			<BrandPositionCarousel lang={lang} />
 			<SpaceBlock space={4} />
 			<RecentlyViewedProductList
 				lang={lang}

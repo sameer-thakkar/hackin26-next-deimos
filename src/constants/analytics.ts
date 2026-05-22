@@ -286,6 +286,7 @@ export const ANALYTICS_EVENTS = {
 		BANNER_CARD_CLICKED: 'Banner Card Clicked',
 		RANKED_IN_CITY_CLICKED: 'Ranked In City Clicked',
 		CITY_CARD_CLICKED: 'City Card Clicked',
+		BRAND_POSITION_CLICKED: 'Brand Position Clicked',
 	},
 	OFFER_OPT_OUT_POSITION: {
 		CHECKOUT_FORM: 'Checkout Form',

@@ -34,8 +34,10 @@ export const getBannerBadges = ({
 	isPartner,
 	lang,
 	intl,
+	showBrandPositionPill,
+	onBrandPositionClick,
 }: TGetBannerBadgesParams): TBannerBadgeConfig[] => {
-	const badges = [];
+	const badges: TBannerBadgeConfig[] = [];
 	const formattedRatingCount = ratingsInfo
 		? COMPACT_FORMAT_LANGS.includes(lang)
 			? getLocalizedBannerRatingsCount(
@@ -64,6 +66,14 @@ export const getBannerBadges = ({
 			badgeText: authorisedText,
 			badgeSubtitle: '',
 			type: EBannerBadgeType.Authorised,
+		});
+	}
+
+	if (showBrandPositionPill) {
+		badges.push({
+			type: EBannerBadgeType.BrandPosition,
+			badgeText: intl.t('BRAND_POSITION.HEADING'),
+			onClick: onBrandPositionClick,
 		});
 	}
 
@@ -107,18 +117,6 @@ export const getHeadingText = (
 				collection.displayName,
 		  )
 		: collection.displayName;
-};
-
-export const getDescriptionText = (
-	collection: { content?: { subtext?: string } } | undefined,
-	isCurated: boolean,
-	poiCount: number,
-	intl: TMastheadIntl,
-) => {
-	if (!collection) return '';
-	return isCurated
-		? intl.formatMessage('COLLECTIONS_PAGE.HEADER.DESCRIPTION', poiCount)
-		: collection.content?.subtext || '';
 };
 
 export const getRankingText = (

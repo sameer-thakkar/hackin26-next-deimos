@@ -954,7 +954,7 @@
 			"EXPERIENCE_ONLY_THE_BEST": "최고의 기능만을 경험하세요 {0}",
 			"OUT_OF": "#{0} 에서 {1} 으로 {2}",
 			"TOP_RANKING": "인기 즐길 거리 {0}",
-			"DESCRIPTION": "수백 개의 체험 중에서 최고의 {0} 체험만을 엄선하여 쉽게 선택할 수 있도록 노력했습니다.",
+			"DESCRIPTION": "Crafted by Headout, a global experiences brand offering curated tours, tickets & experiences. Discover with ease, book with peace.",
 			"RATINGS_LABEL": "전 세계 {0}+ 여행객이 선택했어요",
 			"RATINGS_DESCRIPTION": "고객 의견 보기",
 			"OVERVIEW_LABEL": "방문자 가이드",
@@ -3994,5 +3994,16 @@
 		"VALID_TICKET_DESC": "Receive tickets on time, for the experience you’ve booked.",
 		"SUPPORT_TITLE": "100% assistance guarantee",
 		"SUPPORT_DESC": "Available before, during, and after your trip."
+	},
+	"BRAND_POSITION": {
+		"HEADING": "Why head out with Headout",
+		"AVAILABILITY_TITLE": "Book anytime",
+		"AVAILABILITY_DESCRIPTION": "Plan ahead or book the night before. There's always a slot when you need one.",
+		"BEST_PRICES_TITLE": "Best price, always",
+		"BEST_PRICES_DESCRIPTION": "We shop around so you don't have to. The best price is right here.",
+		"CURATION_TITLE": "Curated, not crowded",
+		"CURATION_DESCRIPTION": "We bring you experiences worth your time, not hundreds of options to sort through.",
+		"PROMISE_TITLE": "Our guarantee",
+		"PROMISE_DESCRIPTION": "Every experience is vetted for quality. If something falls short, we fix it."
 	}
 }

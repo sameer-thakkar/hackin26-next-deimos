@@ -30,7 +30,8 @@ export const CityPageSection: React.FC<TCityPageSectionProps> = ({
 		getApiCurrencyParameter(state, currentCurrency),
 	);
 	const isBot = useSelector(isBotSelector);
-	const { Component, componentPropsSelector, ComponentLoader } = section;
+	const { Component, componentPropsSelector, ComponentLoader } =
+		section ?? {};
 
 	const props = useMemo(() => {
 		if (!componentPropsSelector) return {};
@@ -79,12 +80,12 @@ export const CityPageSection: React.FC<TCityPageSectionProps> = ({
 	);
 
 	const rStoreSelector = useMemo(
-		() => section.rStoreLoadedDataPropsSelector ?? (() => ({})),
-		[section.rStoreLoadedDataPropsSelector],
+		() => section?.rStoreLoadedDataPropsSelector ?? (() => ({})),
+		[section?.rStoreLoadedDataPropsSelector],
 	);
 	const zStoreSelector = useMemo(
-		() => section.zStoreLoadedDataPropsSelector ?? (() => ({})),
-		[section.zStoreLoadedDataPropsSelector],
+		() => section?.zStoreLoadedDataPropsSelector ?? (() => ({})),
+		[section?.zStoreLoadedDataPropsSelector],
 	);
 
 	const storeLoadedDataProps = useSelector(rStoreSelector);
@@ -99,7 +100,7 @@ export const CityPageSection: React.FC<TCityPageSectionProps> = ({
 	);
 
 	const fetcher = useCallback(async () => {
-		if (!sectionConfig) return Promise.resolve();
+		if (!sectionConfig || !section) return Promise.resolve();
 		const res =
 			(await section.dataLoader?.({
 				section: sectionConfig,
@@ -136,7 +137,7 @@ export const CityPageSection: React.FC<TCityPageSectionProps> = ({
 		},
 	);
 
-	if (error) {
+	if (error || !Component) {
 		return null;
 	}
 

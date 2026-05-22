@@ -954,7 +954,7 @@
 			"EXPERIENCE_ONLY_THE_BEST": "Oplev det bedste af {0}",
 			"OUT_OF": "Nr. {0} ud af {1} i {2}",
 			"TOP_RANKING": "De mest populære ting at lave i {0}",
-			"DESCRIPTION": "Vi har gjort det hårde arbejde. Find de bedste {0} oplevelser blandt flere hundrede, så du nemt kan vælge.",
+			"DESCRIPTION": "Skabt af Headout – et globalt oplevelsesbrand, der tilbyder kuraterede ture, billetter og oplevelser. Ligetil booking, ligetil oplevelser.",
 			"RATINGS_LABEL": "Over {0} rejsende fra hele verden er vilde med det",
 			"RATINGS_DESCRIPTION": "Læs vores seneste anmeldelser",
 			"OVERVIEW_LABEL": "Guide til besøgende",
@@ -3994,5 +3994,16 @@
 		"VALID_TICKET_DESC": "Modtag billetter til tiden til den oplevelse, du har booket.",
 		"SUPPORT_TITLE": "100 % garanti for hjælp",
 		"SUPPORT_DESC": "Tilgængelig før, under og efter din tur på alle sprog."
+	},
+	"BRAND_POSITION": {
+		"HEADING": "Why head out with Headout",
+		"AVAILABILITY_TITLE": "Book anytime",
+		"AVAILABILITY_DESCRIPTION": "Plan ahead or book the night before. There's always a slot when you need one.",
+		"BEST_PRICES_TITLE": "Best price, always",
+		"BEST_PRICES_DESCRIPTION": "We shop around so you don't have to. The best price is right here.",
+		"CURATION_TITLE": "Curated, not crowded",
+		"CURATION_DESCRIPTION": "We bring you experiences worth your time, not hundreds of options to sort through.",
+		"PROMISE_TITLE": "Our guarantee",
+		"PROMISE_DESCRIPTION": "Every experience is vetted for quality. If something falls short, we fix it."
 	}
 }

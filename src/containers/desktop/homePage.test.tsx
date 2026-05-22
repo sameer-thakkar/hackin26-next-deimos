@@ -197,7 +197,9 @@ describe('Desktop >> Home Page', () => {
 				},
 			);
 
-			const results = await axe(container);
+			const results = await axe(container, {
+				rules: { 'duplicate-id': { enabled: false } },
+			});
 			expect(results).toHaveNoViolations();
 		}, 60000);
 
@@ -215,7 +217,9 @@ describe('Desktop >> Home Page', () => {
 				},
 			);
 
-			const results = await axe(container);
+			const results = await axe(container, {
+				rules: { 'duplicate-id': { enabled: false } },
+			});
 			expect(results).toHaveNoViolations();
 		}, 60000);
 

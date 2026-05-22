@@ -954,7 +954,7 @@
 			"EXPERIENCE_ONLY_THE_BEST": "En iyi {0} deneyimlerini keşfedin",
 			"OUT_OF": "{2} Keşfine Çıkın {1} deneyim arasında {0} numara",
 			"TOP_RANKING": "{0} şehrinde yapılacak en iyi aktiviteler",
-			"DESCRIPTION": "Zor kısmı biz hallettik - Yüzlercesi arasından en iyi {0} deneyimleri burada; daha kolay seçim yapıp daha çok gezme fırsatı.",
+			"DESCRIPTION": "Kürasyonlu turlar, biletler ve deneyimler sunan küresel bir deneyim markası olan Headout tarafından hazırlanmıştır. Kolayca keşfedin, güvenle rezervasyon yapın.",
 			"RATINGS_LABEL": "Dünya çapında {0}’den fazla gezginin tercihi",
 			"RATINGS_DESCRIPTION": "Güncel değerlendirmeleri inceleyin",
 			"OVERVIEW_LABEL": "Ziyaretçi rehberi",
@@ -3994,5 +3994,16 @@
 		"VALID_TICKET_DESC": "Deneyiminiz için gerekli biletler, tam zamanında tarafınıza ulaştırılır.",
 		"SUPPORT_TITLE": "%100 destek garantisi",
 		"SUPPORT_DESC": "Seyahat öncesinde, sırasında ve sonrasında tüm dillerde destek hizmetimiz mevcuttur."
+	},
+	"BRAND_POSITION": {
+		"HEADING": "Why head out with Headout",
+		"AVAILABILITY_TITLE": "Book anytime",
+		"AVAILABILITY_DESCRIPTION": "Plan ahead or book the night before. There's always a slot when you need one.",
+		"BEST_PRICES_TITLE": "Best price, always",
+		"BEST_PRICES_DESCRIPTION": "We shop around so you don't have to. The best price is right here.",
+		"CURATION_TITLE": "Curated, not crowded",
+		"CURATION_DESCRIPTION": "We bring you experiences worth your time, not hundreds of options to sort through.",
+		"PROMISE_TITLE": "Our guarantee",
+		"PROMISE_DESCRIPTION": "Every experience is vetted for quality. If something falls short, we fix it."
 	}
 }

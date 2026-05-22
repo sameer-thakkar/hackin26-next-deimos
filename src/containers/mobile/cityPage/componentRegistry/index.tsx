@@ -108,6 +108,22 @@ const LfcWrapper = dynamic(() =>
 	).then(mod => mod.LfcWrapper),
 );
 
+const BrandPositionCarousel = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'BrandCarouselSection' */ 'Components/common/BrandPositionCarousel'
+		),
+);
+
+const BrandCarouselSection = ({ sectionTitle }: { sectionTitle?: string }) => (
+	<BrandPositionCarousel
+		isMobile
+		variant='cityPageMweb'
+		heading={sectionTitle}
+	/>
+);
+BrandCarouselSection.displayName = 'BrandCarouselSection';
+
 /**
  * Component registry for mobile city page sections. This registry stores the complete configuration
  * for each section type, including React components, data loading logic, and state management utilities.
@@ -252,5 +268,8 @@ export const ComponentRegistry: TComponentRegistry = {
 	},
 	LFC: {
 		Component: LfcWrapper,
+	},
+	BRAND_CAROUSEL: {
+		Component: BrandCarouselSection,
 	},
 };
