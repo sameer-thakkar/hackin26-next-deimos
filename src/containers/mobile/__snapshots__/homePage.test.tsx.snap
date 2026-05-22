@@ -810,7 +810,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       data-qa-marker="qaid-page-section"
     >
       <div
-        class="d_flex flex_column w_100% [@media_(max-width:_768px)]:m_0_token(spacing.space.16) mobile:m_[0]"
+        class="d_flex flex_column w_100% [@media_(max-width:_768px)]:m_0_token(spacing.space.16) mobile:m_[0] mobile:ms_[0]"
         data-qa-marker="qaid-page-section-content-container"
       >
         <div

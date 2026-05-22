@@ -441,13 +441,13 @@ const CitiesPageElements = ({
 						lang={lang}
 						heading={intl.t('BRAND_POSITION.HEADING')}
 					/>
-					{!lang || lang === DEFAULT_LANG ? (
+					<Conditional if={!lang || lang === DEFAULT_LANG}>
 						<div className='core-column-container'>
 							<PromoBannersSection
 								cityDisplayName={cityDisplayName}
 							/>
 						</div>
-					) : null}
+					</Conditional>
 					<LazyComponent>
 						<TopAttractionSection
 							lang={lang}
