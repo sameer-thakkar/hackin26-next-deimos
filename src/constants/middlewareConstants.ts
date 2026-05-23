@@ -106,8 +106,14 @@ export const ACTIVE_LANGUAGE_CODES = [
 export const DEFAULT_LANGUAGE_CODE = 'en';
 
 /**
- * First URL segments proxied to external CMS/careers/blog — do not inject a
- * leading locale from cookie, browser language, or `languageCode` query.
+ * First URL segments that must not receive a leading locale from cookie,
+ * browser language, or `languageCode` query.
+ *
+ * Includes:
+ * - External CMS/careers/blog proxies (e.g. `about-us`, `careers`, `newsroom`)
+ * - Internal routes whose handlers or rewrites only match unprefixed paths
+ *   (e.g. `login` — `/login/token/` rewrites to `/api/login/token`; prefixing
+ *   `/fr/login/token/` skips that rewrite and 404s)
  */
 export const LOCALE_INJECTION_EXEMPT_PATH_PREFIXES = [
 	'about-us',
@@ -116,6 +122,7 @@ export const LOCALE_INJECTION_EXEMPT_PATH_PREFIXES = [
 	'dex-pn',
 	'headout-reviews',
 	'hsid-provider.html',
+	'login',
 	'newsroom',
 ] as const;
 
