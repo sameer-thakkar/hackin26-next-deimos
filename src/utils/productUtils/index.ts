@@ -1,55 +1,32 @@
 import Router from 'next/router';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
-import groupBy from 'lodash.groupby';
 
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
-import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import dayjs from 'Utils/dayjsUtil';
-import {
-	getApiCurrencyParameter,
-	getApiLanguageParameter,
-} from 'Utils/fetchUtils';
-import fetch from 'Utils/fetchWrapper';
-import { getImgixImageUrlFixed, sanitiseURLProtocol } from 'Utils/imageUtils';
-import { getLocalizedPercentage } from 'Utils/localizationUtils';
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { intlAdapter } from 'I18n/intlAdapter';
 import type { TIntlAdapter, TIntlMessages } from 'I18n/types';
-
-import { fetchVariants } from 'Thunks/product';
-import { modifyProductJson } from 'Reducers/product';
 
 import {
 	BOOKING_FLOW_TYPE,
 	BROADWAY_COLLECTION_ID,
 	DEFAULT_LANG,
 	DESCRIPTORS_RANKING_LOGIC,
-	FLEXIBLE_START_TIME,
 	getDescriptorsMap,
 	GLOBAL_CITY_CODE,
 	LTD_COLLECTION_ID,
 	MAX_DESCRIPTORS_DISPLAYED,
 	PAGE_TYPE,
-	PROFILE_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
-	SORT_ORDER,
-	SORT_TYPE,
 	SUFFIX_PRODUCT_NAME,
 	TICKETS_CATEGORY,
 	TOUR_TYPE,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
 
-import {
-	getFlexiTours,
-	isComboVariant,
-	isSeatmap,
-	isTourGroupOpenDated,
-} from '../bookingFlowUtils';
-import { getPriceProfile } from '../bookingUtils';
-import { getExtraChargesList } from '../breakupUtils';
+import { isTourGroupOpenDated } from '../bookingFlowUtils';
 import { getAllPlacesToVisitURL } from '../categoryUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from '../cityUtils';
 import { formatPrice } from '../currencyUtils';
@@ -60,7 +37,6 @@ import {
 	formatDurationToHoursMinutes,
 	getCancellationDayAndTime,
 	getCurrentDateInTimezone,
-	getDayJSLocaleAndHumanReadableDate,
 	getDurationInDays,
 	getDurationInHours,
 	getHumanReadableDate,
@@ -69,10 +45,8 @@ import {
 	isDateValid,
 } from '../dateUtils';
 import { generateFilterKey } from '../gen';
-import { getPaxPriceDetails, getPriceTag } from '../pricingUtils';
 import { getTrailingText } from '../timeLocaleSuffix';
 import {
-	getApiCDNBaseUrlV2,
 	getApiString,
 	getBaseUrl,
 	getHostName,
@@ -544,11 +518,6 @@ const isOneTimeEvent = (product: any) => {
 		: false;
 };
 
-const getProductListingPriceValue = (product: any) => {
-	const { listingPrice } = product;
-	return listingPrice?.finalPrice;
-};
-
 export const getPrimaryCollectionId = (product: any) =>
 	product?.primaryCollection ? product?.primaryCollection?.id : null;
 
@@ -598,335 +567,13 @@ const getIndividualReviewSchema = (reviewDetails: any, name: any) => {
 	};
 };
 
-const getGroupedSelectedSeats = (seatsInfo: any) => {
-	let groupedSelectedSeats = {};
-	seatsInfo.forEach((seat: any) => {
-		let seatDetails = {};
-		seatDetails = { ...seatDetails, count: 1, price: seat.price };
-		groupedSelectedSeats = {
-			...groupedSelectedSeats,
-			[seat.id]: seatDetails,
-		};
-	});
-	return groupedSelectedSeats;
-};
-
-const getPaxDetails = ({ booking, pricing }: any) => {
-	const { selectionMap, seatMapInfo, groupSize, selectedVariantId } = booking;
-	const priceProfile = getPriceProfile(pricing, booking);
-	if (!priceProfile || isComboVariant(pricing, selectedVariantId)) {
-		return null;
-	}
-	const profileType =
-		priceProfile?.priceProfileType || PROFILE_TYPE.PER_PERSON;
-	let paxDetails;
-	if (profileType === PROFILE_TYPE.PER_PERSON && !isSeatmap(pricing)) {
-		paxDetails = getPaxPriceDetails(selectionMap, priceProfile);
-	} else if (profileType === PROFILE_TYPE.PER_GROUP) {
-		paxDetails = {
-			groupSize,
-		};
-	} else {
-		paxDetails = getGroupedSelectedSeats(seatMapInfo);
-	}
-
-	return paxDetails;
-};
-
-const getStructuredFilters = (
-	filters: any,
-	intl?: TIntlAdapter,
-	messages?: TIntlMessages,
-) => {
-	const { POPULARITY, PRICE } = SORT_TYPE;
-	const { ASC } = SORT_ORDER;
-	const intlLocal = resolveIntl({ intl, messages });
-	if (filters?.['sort-type']) {
-		const sortOrder = filters?.['sort-order'];
-		const sortType = filters?.['sort-type'];
-		let sortLabel: string;
-		switch (sortType) {
-			case POPULARITY:
-				sortLabel = intlLocal.t('CP_SORT_POPULARITY');
-				break;
-			case PRICE:
-				if (sortOrder === ASC) {
-					sortLabel = intlLocal.t('CP_PRICE_LOW_HIGH');
-				} else {
-					sortLabel = intlLocal.t('CP_PRICE_HIGH_LOW');
-				}
-				break;
-			default:
-				sortLabel = intlLocal.t('CP_PICKED_FOR_YOU');
-				break;
-		}
-		return {
-			isSortedFilter: true,
-			sortType: sortLabel,
-		};
-	} else {
-		let structuredFilter = {};
-		let priceFilter = {};
-		let timeFilter = {};
-		let dateFilter = {};
-
-		// structuring the price filter
-		if (filters?.['filter-price-high']) {
-			priceFilter = {
-				...priceFilter,
-				selected: true,
-				minPrice: filters?.['filter-price-low'],
-				maxPrice: filters?.['filter-price-high'],
-			};
-		} else {
-			priceFilter = {
-				...priceFilter,
-				selected: false,
-			};
-		}
-
-		// structuring the date filter
-		if (filters?.['filter-dates[]']) {
-			dateFilter = {
-				...dateFilter,
-				selected: true,
-				datesSelected: filters?.['filter-dates[]'],
-			};
-		} else {
-			dateFilter = {
-				...dateFilter,
-				selected: false,
-			};
-		}
-
-		// structuring the time filter
-		if (filters?.['filter-times[]']) {
-			timeFilter = {
-				...timeFilter,
-				selected: true,
-				timeSelected: filters?.['filter-times[]'],
-			};
-		} else {
-			timeFilter = {
-				...timeFilter,
-				selected: false,
-			};
-		}
-
-		structuredFilter = {
-			...structuredFilter,
-			priceFilter: priceFilter,
-			timeFilter,
-			dateFilter,
-		};
-		return structuredFilter;
-	}
-};
-
-const getStructuredTourList = (
-	selectedDate: any,
-	selectedTime: any,
-	pricing: any,
-) => {
-	const { inventoryMap, inventoryMapByDateTime, tourMap, currency } = pricing;
-	const allKeys = Object.keys(tourMap);
-	// @ts-expect-error TS(7034): Variable 'toursList' implicitly has type 'any[]' i... Remove this comment to see the full error message
-	const toursList = [];
-	if (selectedDate && selectedTime) {
-		const datedInventory = inventoryMap?.[selectedDate];
-		if (selectedTime === FLEXIBLE_START_TIME) {
-			const flexiTours = getFlexiTours(tourMap);
-			const tourIdsWithFlexibleTime = Object.keys(flexiTours);
-			Object.keys(datedInventory)
-				.filter(x => tourIdsWithFlexibleTime.indexOf(String(x)) !== -1)
-				.forEach(tourKey => {
-					const tourId = String(tourKey);
-					const inv = datedInventory?.[tourId];
-					const inventoryType = tourMap?.[tourId]?.[0]?.inventoryType;
-					// @ts-expect-error TS(2339): Property 'price' does not exist on type '{ price: ... Remove this comment to see the full error message
-					const { price, originalPrice } = getPriceTag(
-						inv?.[0],
-						currency,
-						// @ts-expect-error TS(2554): Expected 2 arguments, but got 3.
-						inventoryType,
-					);
-					toursList.push({
-						id: tourId,
-						availability: true,
-						netPrice: formatPrice(price, currency),
-						originalPrice: formatPrice(originalPrice, currency),
-					});
-				});
-		} else {
-			const filteredInventoryByTime = inventoryMapByDateTime?.[
-				selectedDate
-			]?.[selectedTime]
-				? inventoryMapByDateTime?.[selectedDate]?.[selectedTime]
-				: [];
-			if (filteredInventoryByTime) {
-				filteredInventoryByTime.forEach((inv: any) => {
-					const tourId = String(inv?.tourId);
-					const inventoryType = tourMap?.[tourId]?.[0]?.inventoryType;
-					// @ts-expect-error TS(2339): Property 'price' does not exist on type '{ price: ... Remove this comment to see the full error message
-					const { price, originalPrice } = getPriceTag(inv, currency);
-					toursList.push({
-						id: tourId,
-						availability: true,
-						netPrice: formatPrice(price, currency),
-						originalPrice: formatPrice(originalPrice, currency),
-						inventoryType,
-					});
-				});
-			}
-		}
-		// @ts-expect-error TS(7005): Variable 'toursList' implicitly has an 'any[]' typ... Remove this comment to see the full error message
-		const availableToursKeys = toursList.map(tour => tour.id);
-		const unavailableToursKeys = allKeys.filter(
-			x => !availableToursKeys.includes(x),
-		);
-		unavailableToursKeys.forEach(id => {
-			const tourId = String(id);
-			toursList.push({
-				id: tourId,
-				availability: false,
-			});
-		});
-	}
-	// @ts-expect-error TS(7005): Variable 'toursList' implicitly has an 'any[]' typ... Remove this comment to see the full error message
-	return groupBy(toursList, 'id');
-};
-
-const getStructuredTourListMobile = (selectedDate: any, pricing: any) => {
-	const { inventoryMap, tourMap, currency } = pricing;
-	const allKeys = Object.keys(tourMap);
-	// @ts-expect-error TS(7034): Variable 'toursList' implicitly has type 'any[]' i... Remove this comment to see the full error message
-	const toursList = [];
-	if (selectedDate) {
-		const datedInventory = inventoryMap?.[selectedDate];
-		const availableKeys = Object.keys(datedInventory);
-		Object.keys(datedInventory)
-			.filter(x => availableKeys.indexOf(String(x)) !== -1)
-			.forEach(tourKey => {
-				const tourId = String(tourKey);
-				const inv = datedInventory?.[tourId];
-				const inventoryType = tourMap?.[tourId]?.[0]?.inventoryType;
-				// @ts-expect-error TS(2339): Property 'price' does not exist on type '{ price: ... Remove this comment to see the full error message
-				const { price, originalPrice } = getPriceTag(
-					inv?.[0],
-					currency,
-				);
-				toursList.push({
-					id: tourId,
-					availability: true,
-					netPrice: formatPrice(price, currency),
-					originalPrice: formatPrice(originalPrice, currency),
-					inventoryType,
-				});
-			});
-		// @ts-expect-error TS(7005): Variable 'toursList' implicitly has an 'any[]' typ... Remove this comment to see the full error message
-		const availableToursKeys = toursList.map(tour => tour.id);
-		const unavailableToursKeys = allKeys.filter(
-			x => !availableToursKeys.includes(x),
-		);
-		unavailableToursKeys.forEach(id => {
-			const tourId = String(id);
-			toursList.push({
-				id: tourId,
-				availability: false,
-			});
-		});
-	}
-	// @ts-expect-error TS(7005): Variable 'toursList' implicitly has an 'any[]' typ... Remove this comment to see the full error message
-	return groupBy(toursList, 'id');
-};
-
-const getExtraCharges = (breakup: any) => {
-	if (!breakup) return null;
-	let extraCharges = 0;
-	getExtraChargesList(breakup).forEach((item: any) => {
-		extraCharges += item?.value;
-	});
-	return extraCharges;
-};
-
-const getProductPropertiesForConversionEvent = (product: any) => {
-	const { id, name, listingPrice } = product;
-	const properties = {
-		id,
-		name,
-		productId: id, // Note: Ideally productId and productName should be removed, keeping them for backward compatibility reasons
-		productName: name,
-		tourGroupID: id,
-		tourGroupName: name,
-		currency: product?.currency?.code,
-		cityCode: getTourCityCode(product),
-		categoryId: product?.primaryCollection?.id,
-		category: product?.primaryCollection?.displayName,
-		list: product?.primaryCollection?.displayName,
-		list_name: product?.primaryCollection?.displayName,
-		brand: getCityDisplayName(product),
-	};
-	if (listingPrice) {
-		const { bestDiscount, cashbackValue, cashbackType } = listingPrice;
-		return {
-			...properties,
-			discountPercentage: bestDiscount,
-			cashbackValue,
-			cashbackType,
-		};
-	}
-	return properties;
-};
-
-const getPrimaryImageUrl = (product: any) => product?.imageUploads?.[0]?.url;
-
 export const getTourCountryCode = (product: any): string =>
 	product?.city?.country?.code;
-
-const getTourCountryDisplayName = (product: any): string =>
-	product?.city?.country?.displayName;
 
 export const getTourCityCode = (product: any) => product?.city?.code;
 
 export const getCityDisplayName = (product: any): string =>
 	product?.city?.displayName;
-
-const getCashbackString = (
-	product: any,
-	stringTemplate?: string,
-	intl?: TIntlAdapter,
-) => {
-	// show max cashbackValue available
-	const { language, listingPrice } = product ?? {};
-
-	if (!listingPrice) return null;
-
-	const intlLocal = resolveIntl({ intl });
-	const { cashbackValue, cashbackType } = listingPrice;
-	if (cashbackValue && cashbackValue > 0) {
-		if (cashbackType === 'ABSOLUTE') {
-			const { currency } = product;
-			const priceAsString = formatPrice(cashbackValue, currency);
-
-			return intlLocal.formatString(
-				stringTemplate ?? intlLocal.getTemplate('GET_CASHBACK'),
-				priceAsString,
-			);
-		} else if (cashbackType === 'PERCENTAGE') {
-			const formattedCashback = getLocalizedPercentage(
-				cashbackValue,
-				language,
-			);
-
-			return intlLocal.formatString(
-				stringTemplate ?? intlLocal.getTemplate('GET_CASHBACK'),
-				formattedCashback,
-			);
-		}
-	}
-
-	return null;
-};
 
 // @ts-expect-error TS(7031): Binding element 'descriptorType' implicitly has an... Remove this comment to see the full error message
 export const getDescriptorByType = ({ descriptorType, descriptors = [] }) =>
@@ -1013,18 +660,6 @@ export const getProductCashback = (product: any) => {
 	return null;
 };
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-const getExperiencePageUrl = ({ id, lang = 'en', query = '' }) => {
-	const langPrefix = `/${lang}`;
-	const routeWithId = `/e-${id}`;
-	return `${langPrefix}${routeWithId}${query}`;
-};
-
-const getExperienceLinkHref = (lang: any) => {
-	const langPrefix = lang ? `/[lang]` : '';
-	return `${langPrefix}/e-[id]`;
-};
-
 export const getSavingsPercent = ({ originalPrice, finalPrice }: any) =>
 	Number((((originalPrice - finalPrice) / originalPrice) * 100).toFixed(2));
 
@@ -1080,11 +715,6 @@ export const hasComboVariants = (product: any) =>
 		(variant: any) => variant?.tours?.length > 1,
 	);
 
-const hasComboVariantsInPricing = (pricing: any) =>
-	getAvailableVariants(pricing)?.some(
-		(variant: any) => variant?.tours?.length > 1,
-	);
-
 export const checkIfMultiVariantComboProduct = (product: any) =>
 	hasMultipleAvailableVariants(product) && hasComboVariants(product);
 
@@ -1116,17 +746,6 @@ export const getSuffixNameFromTag = ({
 				suffixProductTag,
 		  )}`
 		: '';
-};
-
-const getProductImage = ({ product }: any) => {
-	const imageUrl = getPrimaryImageUrl(product);
-
-	return getImgixImageUrlFixed({
-		url: imageUrl,
-		width: 400,
-		height: 300,
-		compression: 30,
-	});
 };
 
 const productCardBoosterOrder = ({
@@ -1166,29 +785,6 @@ export const productHasSpecialOffer = ({ microBrandsHighlight }: any) => {
 	const closingDate = match[1];
 	const offerStillValid = new Date(closingDate).getTime() > Date.now();
 	return offerStillValid && specialOfferExists;
-};
-
-const getHohoDescriptors = (microBrandsHighlight: string) => {
-	const operatingHoursRegex =
-		/operating hours DoNotTranslate\s*([\d\w\s\-:]+)\s*/;
-	const frequencyRegex = /frequency DoNotTranslate\s*([\d\w\s\-]+)\s*/;
-	const startingStop = /starting stop DoNotTranslate\s*([\d\w\s\-,\.]+)\s*/;
-
-	const operatingHoursMatch = operatingHoursRegex.exec(microBrandsHighlight);
-	const frequencyMatch = frequencyRegex.exec(microBrandsHighlight);
-	const startingStopMatch = startingStop.exec(microBrandsHighlight);
-
-	const operatingHours = operatingHoursMatch
-		? operatingHoursMatch[1]?.trim()
-		: null;
-	const frequency = frequencyMatch ? frequencyMatch[1]?.trim() : null;
-	const startStop = startingStopMatch ? startingStopMatch[1]?.trim() : null;
-
-	return {
-		frequency,
-		operatingHours,
-		startStop,
-	};
 };
 
 export const getBookPageInstructions = (product: any) =>
@@ -1481,9 +1077,7 @@ export const getCancellationPolicyContent = ({
 	intl: providedIntl,
 }: TCancellationPolicyContentOptions) => {
 	const intlLocal = providedIntl ?? intlAdapter({ messages });
-	return `
-	<h2>${intlLocal.t('CANCELLATION_POLICY_HEADING')}</h2>
-	<p>${getCancellationPolicyString({
+	return `<p>${getCancellationPolicyString({
 		cancellationPolicy,
 		reschedulePolicy,
 		ticketValidity,
@@ -1609,25 +1203,6 @@ export const getOpenDatedValidity = ({
 			}),
 		);
 	else return '';
-};
-
-const getNextAvailableDateInHumanReadableFormat = ({
-	nextAvailableDate,
-	lang,
-	messages,
-}: any) => {
-	const today = dayjs().format('YYYY-MM-DD');
-	const tomorrow = dayjs().add(1, 'days').format('YYYY-MM-DD');
-
-	const intlLocal = intlAdapter({ messages });
-	switch (true) {
-		case nextAvailableDate === today:
-			return intlLocal.t('VPDB_TODAY');
-		case nextAvailableDate === tomorrow:
-			return intlLocal.t('VPDB_TOM');
-		default:
-			return getDayJSLocaleAndHumanReadableDate(nextAvailableDate, lang);
-	}
 };
 
 export const getProductBoosters = ({
@@ -1760,32 +1335,6 @@ export const getFirstAvailableTour = ({
 	}
 
 	return null;
-};
-
-const getUniqueRandomOutputs = ({
-	numArraySize = 0,
-	outputCount,
-	sampleArray,
-}: {
-	numArraySize?: number;
-	outputCount: number;
-	sampleArray?: any[];
-}) => {
-	if (
-		sampleArray
-			? outputCount > sampleArray.length
-			: outputCount > numArraySize
-	)
-		return;
-	const numbers =
-		sampleArray ?? Array.from({ length: numArraySize + 1 }, (_, i) => i);
-	const selectedOutputs = [];
-	while (selectedOutputs.length < outputCount) {
-		const randomIndex = Math.floor(Math.random() * numbers.length);
-		const selectedOutput = numbers.splice(randomIndex, 1)[0];
-		selectedOutputs.push(selectedOutput);
-	}
-	return selectedOutputs;
 };
 
 export const shouldUseSuffixWithHypen = (primaryCollectionId: number) => {
@@ -2101,10 +1650,6 @@ export const getThumbnailFromYTVideoUrl = (videoUrl: string) => {
 export const isLttCollectionId = (product: any) =>
 	getPrimaryCollectionId(product) === LTD_COLLECTION_ID;
 
-const isHopOnHopOffRevampEligible = (product: any) =>
-	getPrimarySubCategoryId(product) === 1011 ||
-	getPrimarySubCategoryId(product) === 1009;
-
 export const getProductFeedSortKey = (options: {
 	sortType: string;
 	ids: (string | number)[];
@@ -2115,66 +1660,11 @@ export const getProductFeedSortKey = (options: {
 	return `${baseKey}-${generateFilterKey(...[...ids].sort()) || 'ALL'}`;
 };
 
-const fetchBulkProducts = async ({
-	tgids,
-	lang,
-	currencyCode,
-	state,
-	dispatch,
-}: {
-	tgids: (number | string)[];
-	lang: string;
-	currencyCode: string;
-	state: any;
-	dispatch: any;
-}) => {
-	if (tgids.length < 1) return {};
-	const hostName = getApiCDNBaseUrlV2();
-	const currencyParam = getApiCurrencyParameter(state, currencyCode);
-	const langParam = getApiLanguageParameter(lang, true);
-
-	// Fetch products
-	const productFetchPromises = tgids.map(tgid =>
-		fetch(
-			`${hostName}${ENDPOINTS.PRODUCT}${tgid}/?${langParam}${currencyParam}`,
-		),
-	);
-
-	// Fetch bulk variants
-	const variantsFetchPromise = dispatch(
-		fetchVariants({
-			tourGroupIds: tgids,
-			lang,
-			currencyCode,
-			populateTours: true,
-		}),
-	);
-
-	const [productResponses, variantsData] = await Promise.all([
-		Promise.all(productFetchPromises),
-		variantsFetchPromise,
-	]);
-
-	const productsData = await Promise.all(
-		productResponses.map(response => response.json()),
-	);
-
-	const productsObject = productsData.reduce((acc, curr) => {
-		const modifiedProduct = modifyProductJson(curr, variantsData);
-		return { ...acc, [curr.id]: modifiedProduct };
-	}, {});
-
-	return productsObject;
-};
-
 export const isGuidedTourFlow = (product: any) =>
 	product?.flowType === BOOKING_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION;
 
 export const isFilterPropertiesFlow = (product: any) =>
 	product?.flowType === BOOKING_FLOW_TYPE.PROPERTY_SELECTION;
-
-const isHopOnHopOffFlow = (product: any) =>
-	product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF;
 
 export const getPropertyTypeLocalisation = ({
 	product,

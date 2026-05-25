@@ -1464,6 +1464,9 @@ class ProductPageElements extends ProductPageBase {
 								>
 									<AccordionContentSection
 										containerDataQAMarker='qaid-product-page-cancellation-policy-section'
+										heading={intl.getMessage<string>(
+											'CANCELLATION_POLICY_HEADING',
+										)}
 										sectionLabel={
 											PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
 										}
