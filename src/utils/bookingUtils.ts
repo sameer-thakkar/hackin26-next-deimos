@@ -1,5 +1,5 @@
 import Cookies from 'js-cookie';
-import find from 'lodash/find';
+import { find } from 'lodash-es';
 import type {
 	customUserFieldModelType,
 	customUserFieldType,

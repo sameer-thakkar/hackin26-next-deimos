@@ -1,19 +1,72 @@
-import dateFormat from 'dateformat';
 import type { Dayjs } from 'dayjs';
 
 import dayjs from 'Utils/dayjsUtil';
 import type { TIntlAdapter } from 'I18n/types';
 
+const DATEFORMAT_TO_DAYJS_EXACT: Record<string, string> = {
+	'yyyy-mm-dd': 'YYYY-MM-DD',
+	'dd, mmmm, yyyy': 'DD, MMMM, YYYY',
+	'd mmm, yyyy': 'D MMM, YYYY',
+	'd mmm, dddd': 'D MMM, dddd',
+	'h:MM tt': 'h:mm a',
+	'h:MM TT': 'h:mm A',
+};
+
+/** Maps legacy dateformat tokens to dayjs format strings. */
+const dateformatPatternToDayjs = (pattern: string): string => {
+	if (DATEFORMAT_TO_DAYJS_EXACT[pattern]) {
+		return DATEFORMAT_TO_DAYJS_EXACT[pattern];
+	}
+
+	const placeholders: string[] = [];
+	const tokenMap: [string, string][] = [
+		['yyyy', 'YYYY'],
+		['yy', 'YY'],
+		['mmmm', 'MMMM'],
+		['mmm', 'MMM'],
+		['dddd', 'dddd'],
+		['ddd', 'ddd'],
+		['dd', 'DD'],
+		['HH', 'HH'],
+		['hh', 'hh'],
+		['MM', 'mm'],
+		['mm', 'MM'],
+		['TT', 'A'],
+		['tt', 'a'],
+		['ss', 'ss'],
+		['s', 's'],
+		['d', 'D'],
+		['m', 'M'],
+		['h', 'h'],
+		['H', 'H'],
+		['M', 'm'],
+	];
+
+	let result = pattern;
+	tokenMap.forEach(([from, to], index) => {
+		const placeholder = `__DF_${index}__`;
+		placeholders[index] = to;
+		result = result.split(from).join(placeholder);
+	});
+
+	placeholders.forEach((to, index) => {
+		result = result.split(`__DF_${index}__`).join(to);
+	});
+
+	return result;
+};
+
 /**
  * Converts the given date to format provided
  * @param date jsDate or any date string that can be parsed by Date.parse() in javascript
- * @param formatAsString reference: https://github.com/felixge/node-dateformat
- * @param timeZone City Timezone, pass 'true' for UTC
+ * @param formatAsString legacy dateformat pattern (see dateformatPatternToDayjs)
+ * @param timeZone pass true for UTC
  */
 export const format = (date: any, formatAsString: any, timeZone?: boolean) => {
 	if (!date || !formatAsString) return '';
 
-	return dateFormat(date, formatAsString, timeZone);
+	const dayjsDate = timeZone ? dayjs(date).utc() : dayjs(date);
+	return dayjsDate.format(dateformatPatternToDayjs(formatAsString));
 };
 
 /**

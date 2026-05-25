@@ -1,5 +1,4 @@
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'lodash.clonedeep'
-import cloneDeep from 'lodash.clonedeep';
+import { cloneDeep } from 'lodash-es';
 import { renderHookWithEnv } from 'Tests/helper';
 
 import { getQueryFromURLByName } from 'Utils/urlUtils';
@@ -23,7 +22,7 @@ describe('useBookingReqProcessingStatus', () => {
 		...initialStateForSelectMultiDate.bookings['9379'],
 		bookingResponse: { status: BOOKING_STATUS.PENDING },
 		paymentError: null,
-	});
+	}) as any;
 
 	beforeEach(() => {
 		jest.clearAllMocks();

@@ -1,5 +1,4 @@
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
-import groupBy from 'lodash.groupby';
+import { groupBy } from 'lodash-es';
 import type { customUserFieldType } from 'Models/customField';
 
 import { concatenateUniqueAvailabilities } from 'Utils/pricingUtils';

@@ -30,7 +30,12 @@ import {
 	HOME_PAGE_CONTENT_START_ID,
 } from 'Constants/constants';
 
-const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
+const DesktopHeader = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'DesktopHeader' */ 'Containers/desktop/header'
+		),
+);
 const StickyHeaderFooter = dynamic(
 	() =>
 		import(
@@ -241,21 +246,24 @@ const CommonHeader = (props: any) => {
 		? isAtTop
 		: transparentBar;
 
-	const desktopHeader = !shouldHideDesktopHeader({
-		currentPage,
-		location,
-	}) && (
-		<DesktopHeader
-			key='desktop-header'
-			location={location}
-			paramLang={lang}
-			transparentBar={effectiveTransparentBar}
-			isAtTop={isAtTop}
-			hideHeader={hideHeader}
-		/>
-	);
+	if (isDesktop) {
+		if (shouldHideDesktopHeader({ currentPage, location })) {
+			return null;
+		}
 
-	const mobileHeader = (
+		return (
+			<DesktopHeader
+				key='desktop-header'
+				location={location}
+				paramLang={lang}
+				transparentBar={effectiveTransparentBar}
+				isAtTop={isAtTop}
+				hideHeader={hideHeader}
+			/>
+		);
+	}
+
+	return (
 		<StickyHeaderFooter
 			key='mobile-header'
 			show={shouldShowStickyHeaderFooter(location)}
@@ -270,8 +278,6 @@ const CommonHeader = (props: any) => {
 			hideHeader={hideHeader}
 		/>
 	);
-
-	return <>{isDesktop ? desktopHeader : mobileHeader}</>;
 };
 
 export default withRouter(CommonHeader);

@@ -1,8 +1,7 @@
 import userEvent from '@testing-library/user-event';
 // @ts-ignore
 import preloadAll from 'jest-next-dynamic';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
-import cloneDeep from 'lodash.clonedeep';
+import { cloneDeep } from 'lodash-es';
 import * as store from 'store';
 import { renderWithEnv } from 'Tests/helper';
 

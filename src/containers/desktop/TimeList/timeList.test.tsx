@@ -1,7 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-// @ts-expect-error no types
-import cloneDeep from 'lodash.clonedeep';
+import { cloneDeep } from 'lodash-es';
 import { renderWithEnv } from 'Tests/helper';
 
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';

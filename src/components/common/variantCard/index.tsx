@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import noop from 'lodash/noop';
+import { noop } from 'lodash-es';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 

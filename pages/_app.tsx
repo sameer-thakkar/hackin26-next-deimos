@@ -119,6 +119,12 @@ const LoginModal = dynamic(
 		ssr: false,
 	},
 );
+const RtlStyleSheetManager = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'RtlStyleSheetManager' */ 'Components/common/rtlStyleSheetManager'
+		),
+);
 const ConditionalBiLinkBanner = dynamic(
 	() =>
 		import(
@@ -382,14 +388,6 @@ const AppElements = (props: TAppElementsProps) => {
 		errorContextRef.current = { host, asPath };
 	}, [analyticsZState, asPath, customDimensionProps, host, location]);
 
-	const rtlPlugin = useMemo(
-		() =>
-			RTL_LANGUAGE_CODES.includes(lang)
-				? require('stylis-plugin-rtl').default
-				: null,
-		[lang],
-	);
-
 	// Stable reference: registered once in the mount effect and never re-bound.
 	// Reads host/asPath from errorContextRef so post-navigation errors log the
 	// correct path instead of the mount-time closure values.
@@ -616,11 +614,11 @@ const AppElements = (props: TAppElementsProps) => {
 				setShowCookieBanner(!read(HIDE_COOKIE_BANNER_KEY, false));
 				write(HIDE_COOKIE_BANNER_KEY, true);
 			}
-		}, 3000);
+		});
 
 		const cancelDeferredClientWidgets = scheduleIdleTask(() => {
 			setShouldLoadDeferredClientWidgets(true);
-		}, 3000);
+		});
 
 		return () => {
 			cancelAnimationFrame(rafId);
@@ -675,140 +673,144 @@ const AppElements = (props: TAppElementsProps) => {
 		showVerificationLoader,
 	});
 	const shouldRenderLoaderOverlays = isHydrated || !pageLoaded;
+	const shouldUseRtlStyleSheetManager = RTL_LANGUAGE_CODES.includes(lang);
 
-	return (
-		<StyleSheetManager stylisPlugins={rtlPlugin ? [rtlPlugin] : []}>
-			<QueryClientProvider client={queryClient}>
-				<ZustandProvider initState={zStore}>
-					<NextIntlClientProvider
-						locale={lang}
-						messages={messages}
-						timeZone={DEFAULT_INTL_TIME_ZONE}
-					>
-						<ToastProvider>
-							<ExperimentProvider>
-								{getLanguageBasedGlobalStyling(lang)}
-								<AccessibilityGlobalStyle />
-								<GlobalFocusStyle />
-								<Analytics host={host} />
-								<ProductCardProvider>
-									<Conditional if={hsidReady}>
-										<SiftAnalytics cookies={cookies} />
-									</Conditional>
-									<Conditional
-										if={
-											shouldLoadDeferredClientWidgets &&
-											!isSignedIn(cookies)
-										}
-									>
-										<GoogleOneTapSignin />
-									</Conditional>
-									{/*
+	const appElements = (
+		<QueryClientProvider client={queryClient}>
+			<ZustandProvider initState={zStore}>
+				<NextIntlClientProvider
+					locale={lang}
+					messages={messages}
+					timeZone={DEFAULT_INTL_TIME_ZONE}
+				>
+					<ToastProvider>
+						<ExperimentProvider>
+							{getLanguageBasedGlobalStyling(lang)}
+							<AccessibilityGlobalStyle />
+							<GlobalFocusStyle />
+							<Analytics host={host} />
+							<ProductCardProvider>
+								<Conditional if={hsidReady}>
+									<SiftAnalytics cookies={cookies} />
+								</Conditional>
+								<Conditional
+									if={
+										shouldLoadDeferredClientWidgets &&
+										!isSignedIn(cookies)
+									}
+								>
+									<GoogleOneTapSignin />
+								</Conditional>
+								{/*
 									Keep loader overlays out of the SSR/first hydration
 									tree when the page is already loaded. Otherwise their
 									hidden markup can briefly take layout space before CSS
 									hydrates, causing a visible flash on direct loads.
 								*/}
-									<Conditional
-										if={shouldRenderLoaderOverlays}
-									>
-										<VerificationLoaderOverlay
-											isVisible={
-												showVerificationLoader &&
-												!pageLoaded
-											}
-										/>
-										<BrandLoaderOverlay
-											isVisible={
-												!showVerificationLoader &&
-												!pageLoaded
-											}
-										/>
-									</Conditional>
-									<ConditionalBiLinkBanner
-										showBiLinkBanner={pageLoaded}
-										location={location}
-										setShowTimerPopUp={setShowTimerPopUp}
-									/>
-									<Conditional
-										if={pageLoaded && !hideCommonHeader}
-									>
-										<CommonHeader
-											currentPage={currentPage}
-										/>
-									</Conditional>
-									<Conditional
-										if={shouldLoadDeferredClientWidgets}
-									>
-										<ZendeskChat
-											isBot={isBot}
-											location={location}
-											isZendeskChatEnabled={
-												isZendeskChatEnabled
-											}
-										/>
-									</Conditional>
-
-									<main
-										key='content-main'
-										className={mainContentClass}
-										ref={selfRef}
-									>
-										{!hasError && (
-											<PageComponent
-												{...pageProps}
-												deviceType={deviceType}
-											/>
-										)}
-									</main>
-									<Conditional if={hasError}>
-										<Error
-											statusCode={statusCode}
-											location={location}
-											query={location?.query}
-											err={err}
-										/>
-									</Conditional>
-
-									<BiLinkPopup
-										showTimerPopUp={showTimerPopUp}
-										setShowTimerPopUp={setShowTimerPopUp}
-									/>
-
-									<HasOffers key='has-offers' />
-
-									<Conditional
-										if={
-											pageLoaded &&
-											!hideCommonFooter &&
-											!hasError
+								<Conditional if={shouldRenderLoaderOverlays}>
+									<VerificationLoaderOverlay
+										isVisible={
+											showVerificationLoader &&
+											!pageLoaded
 										}
-									>
-										<Conditional if={!hideWhyHeadoutStrip}>
-											<WhyHeadoutStrip key='whyHeadoutStrip' />
-										</Conditional>
-										<Footer />
-									</Conditional>
-									<ServiceWorker key='service-worker' />
-									<Conditional
-										if={shouldLoadDeferredClientWidgets}
-									>
-										<LoginModal location={location} />
-									</Conditional>
-								</ProductCardProvider>
-								<HSIDProvider onReady={onHSIDReady} />
-								<div id='modal-root' />
-								<Clarity />
-								<Conditional if={!isDev}>
-									<ConsentBanner isPageLoaded={pageLoaded} />
+									/>
+									<BrandLoaderOverlay
+										isVisible={
+											!showVerificationLoader &&
+											!pageLoaded
+										}
+									/>
 								</Conditional>
-								<PerformanceMonitor />
-							</ExperimentProvider>
-						</ToastProvider>
-					</NextIntlClientProvider>
-				</ZustandProvider>
-			</QueryClientProvider>
-		</StyleSheetManager>
+								<ConditionalBiLinkBanner
+									showBiLinkBanner={pageLoaded}
+									location={location}
+									setShowTimerPopUp={setShowTimerPopUp}
+								/>
+								<Conditional
+									if={pageLoaded && !hideCommonHeader}
+								>
+									<CommonHeader currentPage={currentPage} />
+								</Conditional>
+								<Conditional
+									if={
+										shouldLoadDeferredClientWidgets &&
+										isZendeskChatEnabled
+									}
+								>
+									<ZendeskChat
+										isBot={isBot}
+										location={location}
+										isZendeskChatEnabled={
+											isZendeskChatEnabled
+										}
+									/>
+								</Conditional>
+
+								<main
+									key='content-main'
+									className={mainContentClass}
+									ref={selfRef}
+								>
+									{!hasError && (
+										<PageComponent
+											{...pageProps}
+											deviceType={deviceType}
+										/>
+									)}
+								</main>
+								<Conditional if={hasError}>
+									<Error
+										statusCode={statusCode}
+										location={location}
+										query={location?.query}
+										err={err}
+									/>
+								</Conditional>
+
+								<BiLinkPopup
+									showTimerPopUp={showTimerPopUp}
+									setShowTimerPopUp={setShowTimerPopUp}
+								/>
+
+								<HasOffers key='has-offers' />
+
+								<Conditional
+									if={
+										pageLoaded &&
+										!hideCommonFooter &&
+										!hasError
+									}
+								>
+									<Conditional if={!hideWhyHeadoutStrip}>
+										<WhyHeadoutStrip key='whyHeadoutStrip' />
+									</Conditional>
+									<Footer />
+								</Conditional>
+								<ServiceWorker key='service-worker' />
+								<Conditional
+									if={shouldLoadDeferredClientWidgets}
+								>
+									<LoginModal location={location} />
+								</Conditional>
+							</ProductCardProvider>
+							<HSIDProvider onReady={onHSIDReady} />
+							<div id='modal-root' />
+							<Clarity />
+							<Conditional if={!isDev}>
+								<ConsentBanner isPageLoaded={pageLoaded} />
+							</Conditional>
+							<PerformanceMonitor />
+						</ExperimentProvider>
+					</ToastProvider>
+				</NextIntlClientProvider>
+			</ZustandProvider>
+		</QueryClientProvider>
+	);
+
+	return shouldUseRtlStyleSheetManager ? (
+		<RtlStyleSheetManager>{appElements}</RtlStyleSheetManager>
+	) : (
+		<StyleSheetManager>{appElements}</StyleSheetManager>
 	);
 };
 

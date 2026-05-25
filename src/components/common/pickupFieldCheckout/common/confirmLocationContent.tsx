@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import { cloneDeep } from 'lodash-es';
 import type { Booking, TimingConfig } from 'src/types/booking';
 
 import { Banner, Box, Button, Icon, Text } from '@headout/eevee';
@@ -94,7 +94,7 @@ const ConfirmLocationContent = ({
 		const tourUserFields = getTourUserFields(booking, tourId);
 		if (!tourUserFields) return;
 
-		const updatedTourUserFields = _.cloneDeep(tourUserFields);
+		const updatedTourUserFields = cloneDeep(tourUserFields);
 		const pickupField = getPickupLocationField(updatedTourUserFields[0]);
 		const pickupFieldIndex = getPickupLocationFieldIndex(
 			updatedTourUserFields[0],
@@ -136,7 +136,7 @@ const ConfirmLocationContent = ({
 
 		if (!pickupField || isInvalidSelectedLocation()) return;
 
-		const updatedUserFields = _.cloneDeep(userFields);
+		const updatedUserFields = cloneDeep(userFields);
 
 		updatedUserFields[0][pickupFieldIndex].value = addressContent;
 		updatedUserFields[0][pickupFieldIndex].address =

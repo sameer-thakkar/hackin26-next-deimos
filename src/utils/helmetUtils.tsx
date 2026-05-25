@@ -44,6 +44,7 @@ const HelmetUtilities = (props: any) => {
 		nextUrl,
 		prevUrl,
 		heroImagePreloadUrls = [],
+		heroVideoPreloadUrls = [],
 	} = props;
 
 	const intl = useIntlAdapter();
@@ -121,6 +122,15 @@ const HelmetUtilities = (props: any) => {
 					as='image'
 					href={url}
 					fetchPriority='high'
+				/>
+			))}
+			{heroVideoPreloadUrls?.map((url: string) => (
+				<link
+					key={url}
+					rel='preload'
+					as='video'
+					href={url}
+					type='video/mp4'
 				/>
 			))}
 			<title translate='no'>{title || 'Headout'}</title>

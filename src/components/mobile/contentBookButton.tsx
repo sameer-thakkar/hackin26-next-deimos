@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import { withRouter } from 'next/router';
-import noop from 'lodash/noop';
+import { noop } from 'lodash-es';
 
 import { Button } from '@headout/eevee';
 

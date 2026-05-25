@@ -12,7 +12,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import classNames from 'classnames';
-import isEqual from 'lodash.isequal';
+import { isEqual } from 'lodash-es';
 import {
 	getCityByCode,
 	getCurrentCityCode as getZCurrentCityCode,

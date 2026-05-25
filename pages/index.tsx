@@ -15,7 +15,13 @@ import type { THomePageProps } from 'Containers/mobile/homePage';
 import { BrandLoader } from 'Components/common/brandLoader';
 
 import { isValidCookieValue } from 'Utils/cookieUtils';
-import { getMetaDescription, getMetaTags, getTitle } from 'Utils/homePage';
+import {
+	getHomeHeroImagePreloadUrl,
+	getHomeHeroMedia,
+	getMetaDescription,
+	getMetaTags,
+	getTitle,
+} from 'Utils/homePage';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { isInvalidLocalizedHomeRoute } from 'Utils/localizedHomeRoute';
 import {
@@ -80,7 +86,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 	store => async (ctx: any) => {
 		const context = initServerContext(ctx, store);
 		const { query, req } = ctx;
-		const { asPath, pathname, lang, zStore } = context;
+		const { asPath, pathname, lang, zStore, deviceType } = context;
 		const [path] = asPath?.split('?') || [];
 		const currentUrl = getCurrentUrl(req);
 		if (isInvalidLocalizedHomeRoute({ pathname, query })) {
@@ -190,6 +196,12 @@ export const getServerSideProps = wrapper.getServerSideProps(
 		/* PreRender Server Functions */
 		await Promise.all(pagePromises);
 
+		const isMobile = deviceType !== DEVICE_TYPE.DESKTOP;
+		const heroImagePreloadUrl = getHomeHeroImagePreloadUrl({ isMobile });
+		const heroVideoPreloadUrls = isMobile
+			? []
+			: [getHomeHeroMedia({ isMobile: false }).videoUrl];
+
 		return {
 			props: {
 				...getAppCommonPageProps(common),
@@ -199,6 +211,10 @@ export const getServerSideProps = wrapper.getServerSideProps(
 					metaDescription: getMetaDescription({ lang }),
 					metaTags: getMetaTags(),
 					currentUrl,
+					// Preload hero poster in head; video preload is desktop-only so
+					// mweb bandwidth stays focused on the LCP image.
+					heroImagePreloadUrls: [heroImagePreloadUrl],
+					heroVideoPreloadUrls,
 				},
 				params: query,
 				location,

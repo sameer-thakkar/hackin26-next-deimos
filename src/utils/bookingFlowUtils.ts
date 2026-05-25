@@ -1,6 +1,5 @@
 import Router from 'next/router';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
-import groupBy from 'lodash.groupby';
+import { groupBy } from 'lodash-es';
 import Cookies from 'nookies';
 
 import type { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
@@ -1814,21 +1813,23 @@ export const getSeatMapTicketDescription = (booking: any) => {
 	const groupedSeatSelections = groupBy(seatMapInfo, 'seatSection');
 	Object.keys(groupedSeatSelections).forEach(seatSection => {
 		const seatInfo = groupedSeatSelections[seatSection];
-		const seatInfoString = seatInfo.map(
-			(
-				{
-					seatRow,
-					seatNumber,
-				}: {
-					seatRow: string;
-					seatNumber: string;
-				},
-				idx: number,
-			) =>
-				` ${seatRow}${seatNumber}${
-					idx !== seatInfo.length - 1 ? ',' : ''
-				}`,
-		);
+		const seatInfoString = seatInfo
+			.map(
+				(
+					{
+						seatRow,
+						seatNumber,
+					}: {
+						seatRow: string;
+						seatNumber: string;
+					},
+					idx: number,
+				) =>
+					` ${seatRow}${seatNumber}${
+						idx !== seatInfo.length - 1 ? ',' : ''
+					}`,
+			)
+			.join('');
 
 		seatsList.push([`${seatSection}:`, seatInfoString]);
 	});

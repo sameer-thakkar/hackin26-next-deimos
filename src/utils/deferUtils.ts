@@ -16,10 +16,10 @@ export default isServer() ? () => {} : defer.bind(window);
 // single idle slot, producing a long synchronous block that Lighthouse measures
 // as Total Blocking Time (TBT).
 //
-// Fix: funnel every task through one shared queue.  The queue is kicked off on
-// the first idle frame and then advances one task per 50 ms.  Each task gets
-// its own JS frame, keeping individual execution units well below the 50 ms
-// "long-task" threshold that drives TBT.
+// Fix: funnel every task through one shared queue. Between tasks we wait for
+// the next idle frame via `requestIdleCallback` so the browser interleaves
+// input, paint, and other high-priority work. Falls back to setTimeout(50) on
+// Safari (no rIC support).
 // ─────────────────────────────────────────────────────────────────────────────
 
 type TIdleWin = Window & {
@@ -29,43 +29,55 @@ type TIdleWin = Window & {
 	) => number;
 };
 
+type TTaskFn = () => void;
+
 /** Tasks waiting to run. */
-const idleQueue: Array<() => void> = [];
+const idleQueue: TTaskFn[] = [];
 let isQueueRunning = false;
 
-function drainQueue(): void {
-	if (idleQueue.length === 0) {
-		isQueueRunning = false;
-		return;
+/**
+ * Wait for the next idle slot. Uses `requestIdleCallback` where supported
+ * (Chrome, Edge, Firefox); falls back to setTimeout(50) on Safari — the same
+ * gap the previous implementation used.
+ */
+const waitForIdle = (): Promise<void> => {
+	const win = window as TIdleWin;
+	if (win.requestIdleCallback) {
+		return new Promise(resolve =>
+			win.requestIdleCallback!(() => resolve(), { timeout: 1000 }),
+		);
 	}
-	const task = idleQueue.shift()!;
-	task();
-	// 50 ms gap: each subsequent task lands in a separate JS frame, preventing
-	// a pile-up that would inflate TBT.
-	window.setTimeout(drainQueue, 50);
+	return new Promise(resolve => window.setTimeout(resolve, 50));
+};
+
+async function drainQueue(): Promise<void> {
+	while (idleQueue.length > 0) {
+		const task = idleQueue.shift()!;
+		try {
+			task();
+		} catch (_) {
+			// Swallow per-task errors so one bad callback doesn't stall the queue.
+		}
+		// Yield back to the browser for one idle frame between tasks.
+		await waitForIdle();
+	}
+	isQueueRunning = false;
 }
 
 function kickQueue(): void {
 	if (isQueueRunning) return;
 	isQueueRunning = true;
-
-	const win = window as TIdleWin;
-	if (win.requestIdleCallback) {
-		// Wait for a genuine idle frame before starting to drain.
-		win.requestIdleCallback(drainQueue, { timeout: 1000 });
-	} else {
-		window.setTimeout(drainQueue, 0);
-	}
+	// Drain starts on the next idle frame so we don't extend the current task.
+	void waitForIdle().then(drainQueue);
 }
 
 /**
- * Schedules a callback through a shared idle-task queue (backed by
- * requestIdleCallback / setTimeout) and returns a cleanup function to cancel
- * it before execution.
+ * Schedules a callback through a shared idle-task queue and returns a cleanup
+ * function to cancel it before execution.
  *
- * Tasks are drained one-by-one with a 50 ms gap between them so they each land
- * in their own JS frame, preventing the thundering-herd TBT spike that occurs
- * when many components register independent idle callbacks during hydration.
+ * Tasks are drained one-by-one with a `requestIdleCallback`-based yield
+ * between them (or a 50 ms setTimeout fallback on Safari), so input and paint
+ * can preempt the drain.
  *
  * When `delay` is provided, the task is held behind a real setTimeout for that
  * many milliseconds before entering the shared queue. Use this to push work
@@ -81,7 +93,7 @@ function kickQueue(): void {
  * }, [dep]);
  */
 export const scheduleIdleTask = (
-	callback: () => void,
+	callback: TTaskFn,
 	delay = 0,
 ): (() => void) => {
 	if (isServer()) return () => {};

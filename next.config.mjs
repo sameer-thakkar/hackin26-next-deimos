@@ -149,6 +149,11 @@ const nextConfig = {
 				tls: false,
 				winston: false,
 				colors: false,
+				stream: false,
+				http: false,
+				buffer: false,
+				util: false,
+				events: false,
 				// `dd-trace` (pulled in via server-only `require` in shared modules) needs these
 				// Node built-ins stubbed so the client compiler does not try to bundle them.
 				worker_threads: false,

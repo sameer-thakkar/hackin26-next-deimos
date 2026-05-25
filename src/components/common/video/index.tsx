@@ -40,7 +40,7 @@ export interface VideoTypeProps {
 	};
 	preventVideoClickEventPropagation?: boolean;
 	imageDensity?: number;
-	priortizeImage?: boolean;
+	prioritizeImage?: boolean;
 	/**
 	 * Defers mounting the video until the fallback image has painted. This only
 	 * defers correctly when fallbackImage is provided and useVideoPoster is false.
@@ -68,7 +68,7 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 	useVideoPoster = false,
 	preventVideoClickEventPropagation = true,
 	imageDensity = DEFAULT_IMAGE_DENSITY,
-	priortizeImage = false,
+	prioritizeImage = false,
 	deferVideoLoad = false,
 }) => {
 	const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -248,7 +248,7 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 					onLoad={handleFallbackImageSettled}
 					onError={handleFallbackImageSettled}
 					layout={responsive ? undefined : 'responsive'}
-					priority={priortizeImage}
+					priority={prioritizeImage}
 					density={imageDensity}
 				/>
 			</Conditional>

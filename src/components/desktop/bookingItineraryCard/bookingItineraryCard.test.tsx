@@ -1,7 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
-import cloneDeep from 'lodash.clonedeep';
+import { cloneDeep } from 'lodash-es';
 import { renderWithEnv } from 'Tests/helper';
 
 import { airportTransferState } from 'Constants/mocks/airportTransferState';
@@ -13,7 +12,7 @@ import { BookingItineraryCard } from './bookingItineraryCard';
 
 describe('bookingItineraryCard', () => {
 	it('should render the itinerary card', async () => {
-		const initialState = cloneDeep(initialStateForSelect);
+		const initialState = cloneDeep(initialStateForSelect) as any;
 		initialState.bookings[9379].selectedDate = '2023-09-22';
 		initialState.bookings[9379].selectedTime = '19:00:00';
 		initialState.breakupStore.breakupResponse.priceBreakup.variantBookingPriceBreakupList[0].bookingPriceBreakupList[0].pricePayableBreakup[2] =

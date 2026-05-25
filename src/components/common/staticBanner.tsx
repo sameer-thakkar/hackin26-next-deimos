@@ -7,15 +7,13 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Video from 'Components/common/video';
 
+import { getHomeHeroMedia } from 'Utils/homePage';
 import PlatformUtils from 'Utils/platformUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import {
 	DEVICE_TYPE,
-	HOME_PAGE_FALLBACK_BANNER_DWEB,
-	HOME_PAGE_FALLBACK_BANNER_MWEB,
-	HOME_PAGE_VIDEO_BANNER_DWEB,
-	HOME_PAGE_VIDEO_BANNER_MWEB,
+	HOME_PAGE_BANNER_IMAGE_DENSITY,
 	SEARCH_LOCATION,
 } from 'Constants/constants';
 
@@ -27,10 +25,10 @@ const UniversalSearch = dynamic(
 	() => import('Containers/desktop/universalSearch'),
 );
 
-const DWEB_WIDTH = 1440;
-const DWEB_HEIGHT = 640;
-const MWEB_WIDTH = 450;
-const MWEB_HEIGHT = 414;
+const DESKTOP_HOME_HERO_MEDIA = getHomeHeroMedia({ isMobile: false });
+const MOBILE_HOME_HERO_MEDIA = getHomeHeroMedia({ isMobile: true });
+const DWEB_HEIGHT = DESKTOP_HOME_HERO_MEDIA.height;
+const MWEB_HEIGHT = MOBILE_HOME_HERO_MEDIA.height;
 
 const StaticBannerStyled = styled.div`
 	position: relative;
@@ -146,6 +144,9 @@ const StaticBanner = ({ deviceType, searchBarProps }: Props) => {
 		deviceType != null
 			? deviceType !== DEVICE_TYPE.DESKTOP
 			: !PlatformUtils.isDesktop();
+	const heroMedia = isMobile
+		? MOBILE_HOME_HERO_MEDIA
+		: DESKTOP_HOME_HERO_MEDIA;
 
 	useEffect(() => {
 		if (!bannerRef.current) return;
@@ -192,22 +193,16 @@ const StaticBanner = ({ deviceType, searchBarProps }: Props) => {
 			</BannerTextContainer>
 			<StyledVideoContainer>
 				<Video
-					url={
-						isMobile
-							? HOME_PAGE_VIDEO_BANNER_MWEB
-							: HOME_PAGE_VIDEO_BANNER_DWEB
-					}
+					url={heroMedia.videoUrl}
 					isLooped
 					isMuted
 					shouldAutoPlay={true}
 					currentlyPlaying={true}
 					isBanner
-					width={isMobile ? MWEB_WIDTH : DWEB_WIDTH}
-					height={isMobile ? MWEB_HEIGHT : DWEB_HEIGHT}
+					width={heroMedia.width}
+					height={heroMedia.height}
 					fallbackImage={{
-						url: isMobile
-							? HOME_PAGE_FALLBACK_BANNER_MWEB
-							: HOME_PAGE_FALLBACK_BANNER_DWEB,
+						url: heroMedia.imageUrl,
 						altText:
 							"The world's best experiences curated just for you.",
 					}}
@@ -215,8 +210,8 @@ const StaticBanner = ({ deviceType, searchBarProps }: Props) => {
 					aria={{
 						label: 'Various cities and experiences showcase',
 					}}
-					imageDensity={1.2}
-					priortizeImage={true}
+					imageDensity={HOME_PAGE_BANNER_IMAGE_DENSITY}
+					prioritizeImage={true}
 					deferVideoLoad={true}
 				/>
 			</StyledVideoContainer>

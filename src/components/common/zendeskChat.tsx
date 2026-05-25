@@ -78,17 +78,19 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 	};
 
 	useEffect(() => {
-		if (isBot) return;
+		if (isBot || !isZendeskChatEnabled) return;
 		initializeZenchat(onZenchatSilentLoad);
-	}, [isBot]);
+	}, [isBot, isZendeskChatEnabled]);
 
 	useEffect(() => {
+		if (!isZendeskChatEnabled) return;
+
 		if (shouldHideZenchatWidget) {
 			hideWidget();
 		} else {
 			showWidget();
 		}
-	}, [shouldHideZenchatWidget]);
+	}, [shouldHideZenchatWidget, isZendeskChatEnabled]);
 
 	return null;
 };

@@ -1,7 +1,7 @@
 // more node_modules could be part of this
 const esModules = [
+	'lodash-es',
 	'@headout/aer',
-	'dateformat',
 	'react-native',
 	'@headout/brok',
 	'@headout/eevee',

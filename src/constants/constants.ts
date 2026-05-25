@@ -2197,6 +2197,19 @@ export const HOME_PAGE_FALLBACK_BANNER_DWEB =
 export const HOME_PAGE_FALLBACK_BANNER_MWEB =
 	'https://cdn-imgix.headout.com/media/images/102cf59506488691a790d5f65b6ac093-default_1.1.1.jpg';
 
+export const HOME_PAGE_BANNER_IMAGE_DENSITY = 1.2;
+
+export const HOME_PAGE_BANNER_DIMENSIONS = {
+	mobile: {
+		width: 450,
+		height: 414,
+	},
+	desktop: {
+		width: 1440,
+		height: 640,
+	},
+};
+
 export const HEART_URL =
 	'https://cdn-imgix-open.headout.com/home/lottie-json/heart.json';
 

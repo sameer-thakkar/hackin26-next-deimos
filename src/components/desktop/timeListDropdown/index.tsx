@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'lodash.groupby'. Remove this comment to see the full error message
-import groupBy from 'lodash.groupby';
+import { groupBy } from 'lodash-es';
 
 import { Dropdown, Text } from '@headout/eevee';
 import { css, cx } from '@headout/pixie/css';

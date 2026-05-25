@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import _ from 'lodash';
+import { debounce } from 'lodash-es';
 
 const useGooglePlaceAutocomplete = (
 	query: string,
@@ -70,7 +70,7 @@ const useGooglePlaceAutocomplete = (
 
 	// Create a debounced version of fetchPredictions
 	const debouncedFetchPredictions = useCallback(
-		_.debounce(fetchPredictions, debounceDelay),
+		debounce(fetchPredictions, debounceDelay),
 		[], // Empty deps array - function is stable
 	);
 

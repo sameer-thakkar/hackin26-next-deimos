@@ -64,70 +64,17 @@ describe('createIntlAdapter — translation', () => {
 	});
 });
 
-describe('createIntlAdapter — custom translate option', () => {
-	it('t() delegates to provided translate function', () => {
-		const translate = jest.fn().mockReturnValue('custom');
-		const intl = createIntlAdapter(MESSAGES, { translate });
-		expect(intl.t('GREETING' as never)).toBe('custom');
-		expect(translate).toHaveBeenCalledWith('GREETING', undefined);
-	});
+describe('createIntlAdapter — missing key fallback', () => {
+	const intl = createIntlAdapter(MESSAGES);
 
-	it('t() passes values to the translate function', () => {
-		const translate = jest.fn().mockReturnValue('ok');
-		const intl = createIntlAdapter(MESSAGES, { translate });
-		intl.t('WELCOME' as never, { name: 'Bob' });
-		expect(translate).toHaveBeenCalledWith('WELCOME', { name: 'Bob' });
-	});
-
-	it('t() skips translate for legacy positional templates', () => {
-		const translate = jest.fn().mockReturnValue('custom');
-		const intl = createIntlAdapter(MESSAGES, { translate });
-
-		expect(intl.t('COUNT' as never)).toBe('{0} items');
-		expect(translate).not.toHaveBeenCalled();
-	});
-
-	it('t() falls back to the local template when translate returns undefined', () => {
-		const translate = jest.fn().mockReturnValue(undefined);
-		const intl = createIntlAdapter(MESSAGES, {
-			translate: translate as any,
-		});
-
-		expect(intl.t('WELCOME' as never, { name: 'Bob' })).toBe(
-			'Welcome, Bob!',
-		);
-	});
-
-	it('t() returns key path when translate throws (e.g. next-intl MISSING_MESSAGE)', () => {
-		const translate = jest.fn().mockImplementation(() => {
-			throw new Error('MISSING_MESSAGE');
-		});
-		const intl = createIntlAdapter(MESSAGES, { translate });
+	it('t() returns the key path when the message is absent', () => {
 		expect(intl.t('MISSING_KEY' as never)).toBe('MISSING_KEY');
-		expect(() => intl.t('MISSING_KEY' as never)).not.toThrow();
 	});
 
-	it('t() falls back to the local template when translate throws for an existing key', () => {
-		const translate = jest.fn().mockImplementation(() => {
-			throw new Error('MISSING_MESSAGE');
-		});
-		const intl = createIntlAdapter(MESSAGES, { translate });
-
-		expect(intl.t('WELCOME' as never, { name: 'Bob' })).toBe(
-			'Welcome, Bob!',
+	it('t() returns the key path when the message is absent and values are passed', () => {
+		expect(intl.t('MISSING_KEY' as never, { name: 'Bob' })).toBe(
+			'MISSING_KEY',
 		);
-	});
-
-	it('t() calls translate first; when translate throws and no local template, returns key', () => {
-		const translate = jest.fn((k: string) => {
-			if (k === 'MISSING_KEY') {
-				throw new Error('MISSING_MESSAGE');
-			}
-			return 'custom';
-		});
-		const intl = createIntlAdapter(MESSAGES, { translate });
-		expect(intl.t('MISSING_KEY' as never)).toBe('MISSING_KEY');
-		expect(translate).toHaveBeenCalledWith('MISSING_KEY', undefined);
 	});
 });
 

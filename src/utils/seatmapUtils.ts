@@ -1,5 +1,4 @@
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
-import groupBy from 'lodash.groupby';
+import { groupBy } from 'lodash-es';
 import type { Booking } from 'src/types/booking';
 import type { BreakupResponse } from 'src/types/breakup';
 import type { Pricing } from 'src/types/pricing';
@@ -304,7 +303,7 @@ export const getSeatDetails = ({
 	const availableSeats = filteredSeats?.availableSeats;
 	const groupedRows = groupBy(availableSeats, 'rowName');
 	let index = 0;
-	const validRow = groupedRows.find((items: any) => {
+	const validRow = Object.values(groupedRows).find((items: any) => {
 		const { beginIndex, maxCount } = getMaxSubarrayIncreasingByN(
 			1,
 			items.map((item: any) => item?.rowNumber),
