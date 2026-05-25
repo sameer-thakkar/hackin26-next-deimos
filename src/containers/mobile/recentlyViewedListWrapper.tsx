@@ -5,6 +5,7 @@ import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import { getCurrentCityCode as getZCurrentCityCode } from 'Zustand/slices/cities/utils';
 
 import { Text } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import DummyProductCard from 'Components/common/dummyProductCard';
 import Heading from 'Components/common/heading';
@@ -21,6 +22,10 @@ import { fetchRecentProductIdList } from 'Thunks/productList';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
+
+const headingStyles = css({
+	marginBlockStart: '[0]!',
+});
 
 type Props = {
 	onScrollIntoView: any;
@@ -101,7 +106,7 @@ const RecentlyViewedListWrapper = ({
 			>
 				<Heading
 					dataQAMarker='recently-viewed-list-header'
-					className='feed-elements-heading '
+					className={`feed-elements-heading ${headingStyles}`}
 				>
 					<Text as='h2' textStyle='heading.regular'>
 						{pageHeading}

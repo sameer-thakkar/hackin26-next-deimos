@@ -1453,7 +1453,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       id="home-page-content-start"
     />
     <section
-      class="d_flex flex_column w_100% gap_space.0 pos_relative mb_[0] [@media_(max-width:_768px)]:gap_space.16 desktop:max-w_[75rem] desktop:mx_auto mobile:overflow-x_hidden"
+      class="d_flex flex_column w_100% gap_space.0 pos_relative mb_space.64 [@media_(max-width:_768px)]:gap_space.16 desktop:max-w_[75rem] desktop:mx_auto mobile:overflow-x_hidden"
       data-qa-marker="qaid-page-section"
     >
       <div
@@ -2756,9 +2756,6 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         </div>
       </div>
     </section>
-    <div
-      class="c8"
-    />
     <section
       class="core-column-container"
       data-qa-marker="qaid-recently-viewed-list-wrapper"

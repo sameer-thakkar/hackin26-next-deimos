@@ -178,6 +178,7 @@ const HomePage = (props: THomePageProps) => {
 				deviceType={deviceType}
 			/>
 			<div id={HOME_PAGE_CONTENT_START_ID} />
+			<SpaceBlock space={2} />
 			<BrandPositionCarousel
 				isMobile
 				lang={lang}

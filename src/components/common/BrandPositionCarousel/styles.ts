@@ -28,19 +28,23 @@ export const brandPositionCarouselStyles = sva({
 				},
 				content: {
 					_mobile: {
-						marginInlineStart: '[0]',
+						marginInlineStart: '[0]!',
 					},
 				},
 			},
 			globalHomeMweb: {
 				root: {
-					marginBlockStart: 'space.24',
 					marginBlockEnd: 'space.48',
 				},
 				content: {
 					_mobile: {
-						marginInlineStart: '[0]',
+						marginInlineStart: '[0]!',
 					},
+				},
+			},
+			globalHomeDesktop: {
+				root: {
+					marginBlockEnd: 'space.64',
 				},
 			},
 		},

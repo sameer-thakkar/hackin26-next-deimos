@@ -383,7 +383,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
     data-qa-marker="recently-viewed-list-wrapper"
   >
     <div
-      class="heading-wrapper feed-elements-heading "
+      class="heading-wrapper feed-elements-heading mt_[0]!"
       data-qa-marker="recently-viewed-list-header"
     >
       <div

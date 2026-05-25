@@ -3,7 +3,8 @@ import type { TBrandPosItem } from '@headout/espeon/components/BrandPosition';
 export type TBrandPositionCarouselVariant =
 	| 'default'
 	| 'cityPageMweb'
-	| 'globalHomeMweb';
+	| 'globalHomeMweb'
+	| 'globalHomeDesktop';
 
 export type TBrandPositionCarouselProps = {
 	isMobile?: boolean;

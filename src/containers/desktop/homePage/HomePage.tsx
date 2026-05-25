@@ -175,8 +175,7 @@ const HomePage = ({
 				}}
 			/>
 			<SpaceBlock id={HOME_PAGE_CONTENT_START_ID} space={4} />
-			<BrandPositionCarousel lang={lang} />
-			<SpaceBlock space={4} />
+			<BrandPositionCarousel lang={lang} variant='globalHomeDesktop' />
 			<RecentlyViewedProductList
 				lang={lang}
 				className='home-page'
