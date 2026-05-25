@@ -1297,9 +1297,15 @@ class HeaderElementsInner extends React.Component<
 									/>
 								</Conditional>
 
-								<SupplierPortalButton
-									isTransparentHeader={isTransparentHeader}
-								/>
+								<Conditional
+									if={!isExternalWhitelabel({ host })}
+								>
+									<SupplierPortalButton
+										isTransparentHeader={
+											isTransparentHeader
+										}
+									/>
+								</Conditional>
 
 								<Conditional if={!this.hideSignUpBox()}>
 									<HeaderLoginBox
