@@ -65,7 +65,7 @@ const dateformatPatternToDayjs = (pattern: string): string => {
 export const format = (date: any, formatAsString: any, timeZone?: boolean) => {
 	if (!date || !formatAsString) return '';
 
-	const dayjsDate = timeZone ? dayjs(date).utc() : dayjs(date);
+	const dayjsDate = timeZone ? dayjs.utc(date) : dayjs(date);
 	return dayjsDate.format(dateformatPatternToDayjs(formatAsString));
 };
 
