@@ -51,8 +51,8 @@
 		"YOUR_PICK": "Jouw keuze"
 	},
 	"CBB_CHECK_AVAIL": "Bekijk beschikbaarheid",
-	"CBB_CHECK_AVAIL_EXP_A": "Plan je ervaring",
-	"CBB_CHECK_AVAIL_EXP_B": "Kies je tickets",
+	"CBB_CHECK_AVAIL_EXP_A": "Bekijk tickets",
+	"CBB_CHECK_AVAIL_EXP_B": "Bekijk beschikbaarheid",
 	"CBB_BOOK_NOW": "Reserveer nu",
 	"PPSC_CONTACT_TITLE": "Vragen?",
 	"PPSC_CONTACT_DESC": "Onze klantenservice is 24x7 beschikbaar",
@@ -3346,10 +3346,7 @@
 							{
 								"text": "Uw Persoonsgegevens worden op onze servers bewaard gedurende de periode die nodig is voor het doel waarvoor deze gegevens zijn verzameld. Wij kunnen uw Persoonsgegevens echter voor een langere periode bewaren, indien de wet dit vereist. Hier vindt u een schema voor het bewaren van gegevens waarin de bewaarperiode voor elke categorie van informatie die van u wordt verzameld verder wordt uitgelegd:",
 								"tableData": {
-									"headers": [
-										"Informatie",
-										"Bewaarperiode"
-									],
+									"headers": ["Informatie", "Bewaarperiode"],
 									"rows": [
 										[
 											"Boekingsgegevens, check-in gegevens, gegevens over speciale verzoeken",
@@ -3874,9 +3871,7 @@
 			},
 			{
 				"title": "Diskwalificatie",
-				"items": [
-					"Frauduleus gedrag kan leiden tot diskwalificatie."
-				]
+				"items": ["Frauduleus gedrag kan leiden tot diskwalificatie."]
 			},
 			{
 				"title": "Beperking van aansprakelijkheid",

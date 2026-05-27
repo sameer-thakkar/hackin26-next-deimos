@@ -21,7 +21,7 @@ const USER_RECORDING_SCRIPT_RANDOMIZATION =
 const USER_FIELDS_REVAMP = 'User Fields Revamp';
 const CARD_CURRENCY_CHARGE_EXPERIMENT = 'card-currency-charge';
 const CALENDAR_OPEN_ON_SELECT_PAGE = 'calendar-open-on-select-page';
-const CTA_COPY_LOCALE_EXPERIMENT = 'deimos-cta-copy-locale-experiment';
+const CTA_COPY_LOCALE_EXPERIMENT = 'deimos-cta-copy-locale-experiment-v2';
 
 export const EXPERIMENT_NAMES = {
 	CALENDAR_OPEN_ON_SELECT_PAGE,

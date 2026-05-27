@@ -1,32 +1,19 @@
 import type {
 	TCtaCopyConfig,
 	TCtaCopyCtaType,
- TCtaSupportedLocale } from 'src/types/ctaCopyExperiment';
+	TCtaSupportedLocale,
+} from 'src/types/ctaCopyExperiment';
 
 export type { TCtaCopyConfig, TCtaCopyCtaType };
 
-export const CTA_SUPPORTED_LOCALES = [
-	'fr',
-	'de',
-	'it',
-	'pt',
-	'es',
-	'nl',
-	'ro',
-	'sv',
-	'ru',
-	'no',
-	'da',
-	'tr',
-	'pl',
-] as const;
+export const CTA_SUPPORTED_LOCALES = ['fr', 'de', 'it', 'nl'] as const;
 
 const CHECK_AVAILABILITY_HAS_TREATMENT_B: Partial<
 	Record<TCtaSupportedLocale, boolean>
 > = {
-	de: true,
-	it: true,
-	nl: true,
+	de: false,
+	it: false,
+	nl: false,
 	fr: true,
 };
 

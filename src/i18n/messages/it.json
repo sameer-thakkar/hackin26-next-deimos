@@ -51,8 +51,8 @@
 		"YOUR_PICK": "La tua scelta"
 	},
 	"CBB_CHECK_AVAIL": "Verifica la disponibilità",
-	"CBB_CHECK_AVAIL_EXP_A": "Controlla la disponibilità",
-	"CBB_CHECK_AVAIL_EXP_B": "Vai ai biglietti",
+	"CBB_CHECK_AVAIL_EXP_A": "Mostra biglietti",
+	"CBB_CHECK_AVAIL_EXP_B": "Verifica la disponibilità",
 	"CBB_BOOK_NOW": "Prenota ora",
 	"PPSC_CONTACT_TITLE": "Hai dei dubbi?",
 	"PPSC_CONTACT_DESC": "Non esitare a contattare il nostro servizio clienti operativo 24 su 24, 7 giorni su 7",

@@ -50,9 +50,9 @@
 		"SAVE": "Ahorra {0} %",
 		"YOUR_PICK": "Tu elección"
 	},
-	"CBB_CHECK_AVAIL": "Ver disponibilidad",
+	"CBB_CHECK_AVAIL": "Ver fechas disponibles",
 	"CBB_CHECK_AVAIL_EXP_A": "Ver fechas disponibles",
-	"CBB_CHECK_AVAIL_EXP_B": "Ver disponibilidad",
+	"CBB_CHECK_AVAIL_EXP_B": "Ver fechas disponibles",
 	"CBB_BOOK_NOW": "Reserva ahora",
 	"PPSC_CONTACT_TITLE": "¿Tienes alguna pregunta?",
 	"PPSC_CONTACT_DESC": "No dudes en contactar a nuestro equipo de atención al cliente, disponible 24/7",
