@@ -262,6 +262,7 @@ const SeatmapDateTimeSelectionDrawer = ({
 									{getTimeSlotHeading()}
 								</div>
 								<FilterTime
+									id={id}
 									pricing={pricing}
 									date={tempSelectedDate}
 									onConfirm={onConfirm}

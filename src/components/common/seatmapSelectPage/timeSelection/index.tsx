@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
-import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
+import { useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 
 import { Button } from '@headout/eevee';
 
@@ -89,11 +89,12 @@ class FilterTimeComponent extends Component<FilterTimeComponentProps> {
 			pricing,
 			date,
 			fetchPricing,
-			product: { id },
+			product,
 			lang,
 			autoSelect = true,
 		} = this.props;
-		if (!pricing) return;
+		if (!pricing || !product) return;
+		const { id } = product;
 		const { availabilities } = pricing;
 		const allTimes = getDistinctTimes(availabilities, { date });
 
@@ -123,9 +124,11 @@ class FilterTimeComponent extends Component<FilterTimeComponentProps> {
 			autoSelect,
 			date,
 			onTimeChange,
-			product: { id },
+			product,
 			handleTimeChange,
 		} = this.props;
+		if (!product || !pricing) return;
+		const { id } = product;
 		const { availabilities } = pricing;
 		const allTimes = getDistinctTimes(availabilities, { date });
 		const timeFromUrl = getTimeFromUrl(location);
@@ -158,14 +161,11 @@ class FilterTimeComponent extends Component<FilterTimeComponentProps> {
 	};
 
 	onFilterTimeClick = ({ time, defaultSelection }: any) => {
-		const {
-			onTimeChange,
-			product: { id },
-			handleTimeChange,
-		} = this.props;
+		const { onTimeChange, product, handleTimeChange } = this.props;
+		if (!product) return;
 
 		handleTimeChange?.();
-		onTimeChange?.({ id, time, defaultSelection });
+		onTimeChange?.({ id: product.id, time, defaultSelection });
 	};
 
 	routeToBookingFlow = (selectedTime: any, reload = false) => {
@@ -270,7 +270,7 @@ class FilterTimeComponent extends Component<FilterTimeComponentProps> {
 		// Harry Potter hardcoded data begins
 		const {
 			intl,
-			product: { id, currency },
+			product,
 			showContinueButton,
 			isInCalendar,
 			isInDateTimeDrawer,
@@ -280,6 +280,8 @@ class FilterTimeComponent extends Component<FilterTimeComponentProps> {
 			lang,
 			isBroadwayTimeSlot,
 		} = this.props;
+		if (!product) return null;
+		const { id, currency } = product;
 		const { selectedDate } = booking ?? {};
 		const isHarryPotterTgid = String(id) === HARRY_POTTER_CURSED_CHILD_TGID;
 
@@ -525,12 +527,18 @@ class FilterTimeComponent extends Component<FilterTimeComponentProps> {
 			isInCalendar,
 			lang,
 			fetchPricing,
-			product: { id },
+			product,
+			location,
 		} = this.props;
 		const { showLoader, isFetchingPricing } = this.state;
 
-		if (showSpinningLoader && (showLoader || !date || !pricing)) {
-			if (date && !pricing && fetchPricing && !isFetchingPricing) {
+		const id = product?.id ?? location?.query?.id;
+
+		if (
+			showSpinningLoader &&
+			(showLoader || !date || !pricing || !product)
+		) {
+			if (date && !pricing && fetchPricing && !isFetchingPricing && id) {
 				this.setState({ isFetchingPricing: true });
 				fetchPricing({
 					id,
@@ -561,37 +569,32 @@ class FilterTimeComponent extends Component<FilterTimeComponentProps> {
 	}
 }
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const {
-		router: { query, pathname, asPath },
-	} = ownProps;
-	const { id } = query;
-	const inventoryData = getCalendarInventories(state, id);
-	const product = getProduct(state, id);
-	const pricing = getPricing(state, id);
-	const booking = getBooking(state, id);
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	return {
-		product,
-		pricing,
-		booking,
-		location,
-		inventoryData,
-	};
-};
-
-const mapDispatchToProps = {
-	onTimeChange: setBookingTime,
-};
-
-const ConnectedFilterTime = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(FilterTimeComponent),
-);
-
 const FilterTime = (props: FilterTimeProps) => {
 	const intl = useIntlAdapter();
+	const dispatch = useDispatch();
+	const { query, pathname, asPath } = useRouter();
+	const id = props.id ?? query.id;
 
-	return <ConnectedFilterTime {...props} intl={intl} />;
+	const inventoryData = useSelector(state =>
+		getCalendarInventories(state, id),
+	);
+	const product = useSelector(state => getProduct(state, id));
+	const pricing = useSelector(state => getPricing(state, id));
+	const booking = useSelector(state => getBooking(state, id));
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+
+	return (
+		<FilterTimeComponent
+			{...props}
+			intl={intl}
+			product={product}
+			pricing={pricing}
+			booking={booking}
+			location={location}
+			inventoryData={inventoryData}
+			onTimeChange={payload => dispatch(setBookingTime(payload))}
+		/>
+	);
 };
 
 export default FilterTime;

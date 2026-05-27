@@ -138,6 +138,8 @@ class ProductPageElements extends ProductPageBase {
 
 		super.componentDidMount();
 
+		if (!product) return;
+
 		const { id, name, urlSlugs, imageUploads, experienceVideo } =
 			product ?? {};
 		const { host } = location;
@@ -162,7 +164,7 @@ class ProductPageElements extends ProductPageBase {
 				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 		}
 
-		const isFlexibleCancellationProduct = product.insuranceConfigs?.length;
+		const isFlexibleCancellationProduct = product?.insuranceConfigs?.length;
 
 		if (referrerCollectionId) {
 			sendVariableToDataLayer({
@@ -179,7 +181,7 @@ class ProductPageElements extends ProductPageBase {
 			),
 			...(isOpenDated && { 'Flow Type': flowType }),
 			[ANALYTICS_PROPERTIES.EXPERIENCE_CONTENT_TYPE]:
-				product.contentMachineTranslated ? 'MT' : 'HT',
+				product?.contentMachineTranslated ? 'MT' : 'HT',
 			...(query?.clusterId !== null &&
 				query?.clusterId !== undefined && {
 					'Cluster ID': query.clusterId,

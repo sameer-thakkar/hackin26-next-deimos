@@ -812,6 +812,7 @@ const RegularCalendar = ({
 										: intl.t('LTT.AVAILABLE_TIME')}
 								</div>
 								<FilterTime
+									id={id}
 									pricing={pricing}
 									autoSelect={
 										!isBroadwayTimeSlot

@@ -107,8 +107,9 @@ class ProductPageElements extends Component<TProductPageElementsProps> {
 			resetBookingStore,
 		} = this.props;
 		changePage(PAGE_TYPE.EXPERIENCE);
+		if (!id) return;
 		// Use linked calendar fetch for linked TGIDs
-		const linkedConfig = id ? getLinkedTgidConfig(id) : null;
+		const linkedConfig = getLinkedTgidConfig(id);
 		if (linkedConfig) {
 			fetchLinkedCalendarInventories({ id, shouldFetchLivePrice: true });
 		} else {

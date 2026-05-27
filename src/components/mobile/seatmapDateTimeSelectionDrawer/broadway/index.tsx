@@ -270,6 +270,7 @@ const BroadwayDateTimeSelectionDrawer = ({
 								</DatesContainer>
 								<TimeContainer>
 									<FilterTime
+										id={id}
 										isExperimantalTimeSlot={true}
 										pricing={pricing}
 										date={tempSelectedDate}

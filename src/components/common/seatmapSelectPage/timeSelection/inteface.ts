@@ -1,4 +1,5 @@
 export type FilterTimeProps = {
+	id?: string | number;
 	product?: any;
 	pricing?: any;
 	date?: string;
