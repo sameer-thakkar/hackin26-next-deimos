@@ -51,17 +51,13 @@ import { ChevronRightSvg } from 'Assets/svg/collections';
 
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import {
-	formatDurationToHoursMinutes,
-	getDurationInDays,
-	getDurationInHours,
-} from 'Utils/dateUtils';
+import { getDurationInDays, getDurationInHours } from 'Utils/dateUtils';
 import { getOperatingHoursInfo } from 'Utils/productUtils';
 import { getDeviceType, getProduct } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { DEVICE_TYPE, SKIP_FLEXI_DESCRIPTOR_LIST } from 'Constants/constants';
+import { DEVICE_TYPE } from 'Constants/constants';
 
 import { FlexibleCancellationInfo } from '../flexibleCancellation/flexibleCancellationInfo';
 import { infoPopupStyles } from '../flexibleCancellation/flexibleCancellationInfo/style';
@@ -132,22 +128,13 @@ const LongDescriptors = ({
 	excludedDescriptors,
 }: TLongDescriptorsProps) => {
 	const intl = useIntlAdapter();
-	let {
+	const {
 		descriptors,
 		cancellationPolicyV2: cancellationPolicy,
-		minDuration,
-		maxDuration,
 		ticketValidity,
 		city,
 		id,
 	} = product;
-
-	//TODO: filter out duration descriptor if present from backend, only being done till backend starts serving this and we start consuming in a separate PR.
-	descriptors = descriptors.filter(
-		(descriptor: TProductDescriptor) =>
-			descriptor.code !== ProductDescriptor.DURATION &&
-			descriptor.code !== ProductDescriptor.FLEXIBLE_DURATION,
-	);
 
 	const { timeZone: experienceTimezone } = city;
 	const { ticketValidityUntilDate, ticketValidityUntilDaysFromPurchase } =
@@ -293,8 +280,10 @@ const LongDescriptors = ({
 					fallbackIcon={ClockStroke}
 				/>
 			),
-			label: intl.t('PPD_FLEXIBLE_DURATION'),
-			subtext: intl.t('PPD_FLEXIBLE_DURATION_SUBTEXT'),
+			label: descriptorMap[ProductDescriptor.FLEXIBLE_DURATION]
+				?.displayName,
+			subtext:
+				descriptorMap[ProductDescriptor.FLEXIBLE_DURATION]?.description,
 		},
 		DURATION: {
 			icon: (
@@ -303,19 +292,9 @@ const LongDescriptors = ({
 					fallbackIcon={ClockStroke}
 				/>
 			),
-			label: intl.t('DURATION'),
 			boldSubtext: true,
-			subtext:
-				maxDuration && minDuration && maxDuration !== minDuration
-					? `${formatDurationToHoursMinutes(
-							minDuration,
-							intl,
-					  )} - ${formatDurationToHoursMinutes(maxDuration, intl)}`
-					: maxDuration
-					? formatDurationToHoursMinutes(maxDuration, intl)
-					: minDuration
-					? formatDurationToHoursMinutes(minDuration, intl)
-					: '',
+			label: descriptorMap[ProductDescriptor.DURATION]?.displayName,
+			subtext: descriptorMap[ProductDescriptor.DURATION]?.description,
 		},
 		OPERATING_HOURS: {
 			icon: (
@@ -512,14 +491,6 @@ const LongDescriptors = ({
 			availableDescriptors.splice(extendedValidityIndex, 1);
 		}
 
-		if (!minDuration || !maxDuration) {
-			if (!SKIP_FLEXI_DESCRIPTOR_LIST.includes(id)) {
-				availableDescriptors.push(ProductDescriptor.FLEXIBLE_DURATION);
-			}
-		} else {
-			availableDescriptors.push(ProductDescriptor.DURATION);
-		}
-
 		const hasOperatingHours =
 			poiInfo?.length &&
 			poiInfo.some(
@@ -564,9 +535,6 @@ const LongDescriptors = ({
 		product,
 		excludedDescriptors,
 		descriptors,
-		minDuration,
-		maxDuration,
-		id,
 		hasFlexibleCancellation,
 		cancellationPolicy,
 		showOperatingHours,

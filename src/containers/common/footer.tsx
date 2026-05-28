@@ -16,7 +16,6 @@ import { useZStore } from 'Zustand/ZustandProvider';
 import tokens from '@headout/aer/src/tokens/index';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Icon } from '@headout/eevee';
-import Chatbox from '@headout/onix/web/ui/stroke/Chatbox';
 import Help from '@headout/onix/web/ui/stroke/Help';
 import Mail from '@headout/onix/web/ui/stroke/Mail';
 import Phone from '@headout/onix/web/ui/stroke/Phone';

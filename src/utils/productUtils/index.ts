@@ -13,11 +13,9 @@ import {
 	BOOKING_FLOW_TYPE,
 	BROADWAY_COLLECTION_ID,
 	DEFAULT_LANG,
-	DESCRIPTORS_RANKING_LOGIC,
 	getDescriptorsMap,
 	GLOBAL_CITY_CODE,
 	LTD_COLLECTION_ID,
-	MAX_DESCRIPTORS_DISPLAYED,
 	PAGE_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	SUFFIX_PRODUCT_NAME,
@@ -26,7 +24,6 @@ import {
 	VALIDITY_TYPES,
 } from 'Constants/constants';
 
-import { isTourGroupOpenDated } from '../bookingFlowUtils';
 import { getAllPlacesToVisitURL } from '../categoryUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from '../cityUtils';
 import { formatPrice } from '../currencyUtils';
@@ -34,7 +31,6 @@ import {
 	addDay,
 	checkIfDateInBetweenDateRange,
 	format,
-	formatDurationToHoursMinutes,
 	getCancellationDayAndTime,
 	getCurrentDateInTimezone,
 	getDurationInDays,
@@ -585,62 +581,6 @@ export const getDescriptorObject = (descriptor: any, intl: TIntlAdapter) => {
 	const descriptorMap = getDescriptorsMap(intl);
 	// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 	return descriptorMap[descriptor];
-};
-
-const rankDescriptorList = (descriptorList: any) => {
-	const rankedDescriptorList = descriptorList.sort(
-		(a: any, b: any) =>
-			DESCRIPTORS_RANKING_LOGIC.indexOf(a?.icon) -
-			DESCRIPTORS_RANKING_LOGIC.indexOf(b?.icon),
-	);
-	return rankedDescriptorList;
-};
-
-export const getDescriptorList = (product: any, intl?: TIntlAdapter) => {
-	const intlLocal = resolveIntl({ intl });
-	const ppdValidityLabel = intlLocal.t('PPD_VALIDITY');
-	const { minDuration, maxDuration, descriptors } = product;
-	let durationText;
-
-	if (!minDuration || !maxDuration) {
-		durationText = intlLocal.t('FLEXIBLE_DURATION');
-	} else {
-		const durationMin = formatDurationToHoursMinutes(
-			minDuration,
-			intlLocal,
-		);
-		const durationMax = formatDurationToHoursMinutes(
-			maxDuration,
-			intlLocal,
-		);
-		if (minDuration === maxDuration) {
-			durationText = `${durationMin}`;
-		} else {
-			durationText = `${durationMin} - ${durationMax}`;
-		}
-	}
-	const descriptorList: { icon: string; label: string }[] = (
-		descriptors as { code: string; name: string }[]
-	).map(descriptor => getDescriptorObject(descriptor.code, intlLocal));
-	if (
-		isTourGroupOpenDated(product) &&
-		!descriptorList.find(
-			({ label }) =>
-				label.toLowerCase() === ppdValidityLabel.toLowerCase(),
-		)
-	) {
-		const ValidityDescriptor = {
-			icon: 'validity',
-			label: ppdValidityLabel,
-		};
-		descriptorList.push(ValidityDescriptor);
-	}
-	if (!hasComboVariants(product)) {
-		const DurationDescriptor = { icon: 'clock', label: durationText };
-		descriptorList.push(DurationDescriptor);
-	}
-	const rankedDescriptorList = rankDescriptorList(descriptorList);
-	return rankedDescriptorList.slice(0, MAX_DESCRIPTORS_DISPLAYED);
 };
 
 export const getProductCashback = (product: any) => {

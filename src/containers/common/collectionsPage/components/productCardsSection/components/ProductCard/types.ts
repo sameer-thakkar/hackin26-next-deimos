@@ -19,9 +19,6 @@ export type TProductCardLabels = {
 		FREE_CANCELLATION: string;
 		BOOK_NOW_PAY_LATER: string;
 		EXTENDED_VALIDITY: string;
-		DURATION: string;
-		FLEXIBLE_DURATION: string;
-		FLEXIBLE_DURATION_LABEL: string;
 		AUDIO_GUIDE: string;
 		GUIDED_TOUR: string;
 		TRANSFERS: string;
@@ -32,7 +29,6 @@ export type TProductCardLabels = {
 		FREE_CANCELLATION_HOURS: string;
 		FREE_CANCELLATION_DAYS: string;
 		EXTENDED_VALIDITY: string;
-		FLEXIBLE_DURATION: string;
 		BOOK_NOW_PAY_LATER_SUBTEXT: string;
 	};
 };
