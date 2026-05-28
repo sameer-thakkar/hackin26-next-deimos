@@ -392,6 +392,11 @@ const externalRewrites = [
 		source: '/termsofuse/:path*',
 		destination: 'https://headout.framer.website/termsofuse/:path*',
 	},
+	//hub
+	{
+		source: '/hub/magic-listing/',
+		destination: 'https://headout.framer.website/hub/magic-listing',
+	},
 ];
 
 const oldURLToNewURLRedirects = [
