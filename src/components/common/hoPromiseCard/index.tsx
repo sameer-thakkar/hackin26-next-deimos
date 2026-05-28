@@ -95,6 +95,7 @@ export const HOPromiseCard = () => {
 			ref={cardRef}
 			role='button'
 			tabIndex={0}
+			data-qa-marker='headout-promise-card'
 			onClick={handleClickPromiseCard}
 			onKeyDown={e => {
 				if (e.key === 'Enter' || e.key === ' ') {
@@ -153,13 +154,30 @@ export const HOPromiseCard = () => {
 				</div>
 			</div>
 
-			<div className={css(styles.cardContent)}>
+			<div
+				className={css(styles.cardContent)}
+				data-qa-marker='headout-promise-content'
+			>
 				{promiseItems.map(({ icon, title, description }) => (
-					<div key={title} className={css(styles.cardItem)}>
+					<div
+						key={title}
+						className={css(styles.cardItem)}
+						data-qa-marker='headout-promise-item'
+					>
 						<div className='content-icon'>{icon}</div>
 						<div className='content-text'>
-							<p className={css(styles.contentTitle)}>{title}</p>
-							<p className='content-description'>{description}</p>
+							<p
+								className={css(styles.contentTitle)}
+								data-qa-marker='headout-promise-item-title'
+							>
+								{title}
+							</p>
+							<p
+								className='content-description'
+								data-qa-marker='headout-promise-item-description'
+							>
+								{description}
+							</p>
 						</div>
 					</div>
 				))}
