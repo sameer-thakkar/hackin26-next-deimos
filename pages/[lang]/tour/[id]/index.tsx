@@ -37,7 +37,6 @@ import {
 	sendVariableToDataLayer,
 	trackPageView,
 } from 'Utils/analytics';
-import { handleAffiliateRedirect } from 'Utils/app/serverBootstrap/redirects';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
@@ -53,7 +52,7 @@ import {
 	isNoIndex,
 } from 'Utils/productUtils';
 import { getServerTracer } from 'Utils/serverTrace';
-import { getCurrentPage, getProduct, getSlots } from 'Utils/stateUtils';
+import { getProduct, getSlots } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getBaseUrl,
@@ -495,14 +494,6 @@ export const getServerSideProps = wrapper.getServerSideProps(
 			if (!product) {
 				return { notFound: true };
 			}
-
-			handleAffiliateRedirect({
-				host: context.host,
-				currentPage: getCurrentPage(store.getState()),
-				query: context.query,
-				res: ctx.res,
-				state: store.getState(),
-			});
 
 			const country = currentCity?.country;
 			const countryCode = country?.code ?? null;

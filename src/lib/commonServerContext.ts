@@ -359,6 +359,7 @@ export const loadCommonData = async (
 		zStore,
 		lang,
 		pathname,
+		resolvedUrl,
 	} = context;
 
 	const assignMessages = async () => {
@@ -426,9 +427,11 @@ export const loadCommonData = async (
 	});
 
 	const currentPage = getCurrentPage(store.getState());
+	const tourOrCollectionPattern = /\/(?:tour|collection)\//;
 	const shouldDeferAffiliateRedirect =
 		currentPage === PAGE_TYPE.HOME &&
-		/\/(?:tour|collection)\//.test(pathname);
+		(tourOrCollectionPattern.test(pathname) ||
+			tourOrCollectionPattern.test(resolvedUrl));
 
 	if (!shouldDeferAffiliateRedirect) {
 		handleAffiliateRedirect({

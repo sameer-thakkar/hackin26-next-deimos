@@ -35,7 +35,6 @@ import { ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_OFFSET } from 'Containe
 import { BrandLoader } from 'Components/common/brandLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
-import { handleAffiliateRedirect } from 'Utils/app/serverBootstrap/redirects';
 import {
 	getOpenGraphImageParamters,
 	getPaginationParams,
@@ -45,12 +44,7 @@ import { scheduleIdleTask } from 'Utils/deferUtils';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { isExternalWhitelabel } from 'Utils/hostUtils';
-import {
-	getCurrentCurrency,
-	getCurrentPage,
-	getDeviceType,
-	getHost,
-} from 'Utils/stateUtils';
+import { getCurrentCurrency, getDeviceType, getHost } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
 	getApiString,
@@ -292,14 +286,6 @@ export const getServerSideProps = wrapper.getServerSideProps(
 					store.dispatch(changePage(PAGE_TYPE.COLLECTION)),
 				]),
 			]);
-
-			handleAffiliateRedirect({
-				host: context.host,
-				currentPage: getCurrentPage(store.getState()),
-				query: context.query,
-				res: ctx.res,
-				state: store.getState(),
-			});
 		} catch (err: any) {
 			const statusCode = err?.status || 500;
 			ctx.res.statusCode = statusCode;
