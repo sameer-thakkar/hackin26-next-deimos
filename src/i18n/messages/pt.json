@@ -774,7 +774,9 @@
 	"MORE_CURRENCIES": "Outras moedas",
 	"SELECT_LANGUAGE": "Selecionar idioma",
 	"SELECT_CURRENCY": "Selecionar moeda",
+	"CURRENCY": "Moeda",
 	"SEARCH_BAR": {
+		"SEARCH": "Pesquisar",
 		"SELECT": "Selecionar cidade"
 	},
 	"UPP_TABS": {
@@ -3346,10 +3348,7 @@
 							{
 								"text": "Seus Dados Pessoais são mantido em nossos servidores pelo período necessário para atender à finalidade para a qual foram coletados. No entanto, podemos reter Seus Dados Pessoais por um período mais longo, caso seja exigido por lei. Aqui está o cronograma de retenção de dados que explica melhor o período de retenção para cada categoria dos Seus dados coletados:",
 								"tableData": {
-									"headers": [
-										"Dado",
-										"Período de retenção"
-									],
+									"headers": ["Dado", "Período de retenção"],
 									"rows": [
 										[
 											"Dados de reserva, dados de check-in, dados de solicitações especiais",
@@ -3969,6 +3968,7 @@
 			"BROWSER_LIMIT_CTA": "Try again"
 		}
 	},
+	"SUGGESTED_FOR_YOU": "Sugeridas",
 	"FEATURED_BANNER_TITLE": "Featured experiences",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",

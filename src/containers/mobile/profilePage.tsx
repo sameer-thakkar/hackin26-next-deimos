@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -10,6 +11,7 @@ import {
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import type { TActiveTab } from '@headout/espeon/components/common/LanguageAndCurrencyPicker';
 import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
@@ -20,7 +22,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
 import { SavedCardCount } from 'Components/common/profileSection/savedCardSection/SavedCardCount';
 import SocialMedia from 'Components/common/socialMedia';
-import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { GiftSvg, RightNoTailArrow } from 'Assets/svg/profilePage';
 
@@ -31,6 +32,7 @@ import { debounce } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
+import { removeBodyScroll } from 'Utils/scrollUtils';
 import {
 	getCurrenciesMap,
 	getCurrentCurrency,
@@ -38,11 +40,7 @@ import {
 	getUser,
 	getUserFetchStatus,
 } from 'Utils/stateUtils';
-import {
-	changePageQuery,
-	getSelectorModalFromUrl,
-	removePageQuery,
-} from 'Utils/urlUtils';
+import { getSelectorModalFromUrl, removePageQuery } from 'Utils/urlUtils';
 import { openZendeskChatWidget } from 'Utils/zenchatUtils';
 import type { TIntlAdapter } from 'I18n/types';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -62,8 +60,13 @@ import {
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import CurrencySelector from './currencySelector';
-import LanguageSelector from './languageSelector';
+const LocalePickerWrapper = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'LocalePickerWrapper' */ 'Components/common/LocalePickerWrapper'
+		).then(mod => mod.LocalePickerWrapper),
+	{ ssr: false },
+);
 
 const ProfilePageWrapper = styled.div`
 	margin-bottom: 3.125rem;
@@ -366,6 +369,9 @@ class ProfilePageElements extends React.Component<
 
 	state = {
 		activeModal: PROFILE_PAGE_MODAL.NONE,
+		isLocalePickerOpen: false,
+		hasOpenedLocalePicker: false,
+		activeTab: 'language' as TActiveTab,
 	};
 
 	async componentDidMount() {
@@ -388,10 +394,15 @@ class ProfilePageElements extends React.Component<
 		const modalToActivate = getSelectorModalFromUrl(location);
 		if (modalToActivate) {
 			const modal = String(modalToActivate).toUpperCase();
-			if (Object.values(PROFILE_PAGE_MODAL).includes(modal)) {
-				this.setState({
-					activeModal: modal,
-				});
+			if (
+				modal === PROFILE_PAGE_MODAL.CURRENCY ||
+				modal === PROFILE_PAGE_MODAL.LANGUAGE
+			) {
+				this.openLocalePicker(
+					modal === PROFILE_PAGE_MODAL.LANGUAGE
+						? 'language'
+						: 'currency',
+				);
 			} else {
 				removePageQuery(QUERY_PARAM.SELECTOR);
 			}
@@ -739,35 +750,8 @@ class ProfilePageElements extends React.Component<
 		);
 	};
 
-	getCurrencySelectorModal() {
-		return (
-			<PopUpSlide
-				visible={this.state.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
-				ContainerClassName='confirmation-popup-content currency-popup-content'
-				onClose={this.deactivateModal}
-				isSelectorModal
-			>
-				<CurrencySelector deactivateModal={this.deactivateModal} />
-			</PopUpSlide>
-		);
-	}
-
-	getLanguageSelectorModal() {
-		return (
-			<PopUpSlide
-				visible={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
-				ContainerClassName='confirmation-popup-content language-popup-content'
-				onClose={this.deactivateModal}
-				isSelectorModal
-				zIndex={100002}
-			>
-				<LanguageSelector deactivateModal={this.deactivateModal} />
-			</PopUpSlide>
-		);
-	}
-
 	getChangeCurrency = () => {
-		const { currencyCode, currentCity } = this.props;
+		const { currencyCode, currentCity, intl } = this.props;
 		if (!currentCity) {
 			return null;
 		}
@@ -782,7 +766,7 @@ class ProfilePageElements extends React.Component<
 				onClick={this.changeCurrencyOnClick}
 			>
 				<div className='left-side'>
-					<span>Currency</span>
+					<span>{intl.t('CURRENCY')}</span>
 				</div>
 				{currentCurrencyCode ? (
 					<div className='right-side'>
@@ -824,38 +808,29 @@ class ProfilePageElements extends React.Component<
 		);
 	};
 
+	openLocalePicker = (tab: TActiveTab) => {
+		this.setState({
+			isLocalePickerOpen: true,
+			hasOpenedLocalePicker: true,
+			activeTab: tab,
+		});
+		removeBodyScroll(true);
+	};
+
+	closeLocalePicker = () => {
+		removePageQuery(QUERY_PARAM.SELECTOR);
+		this.setState({ isLocalePickerOpen: false });
+		removeBodyScroll(false);
+	};
+
 	changeCurrencyOnClick = () => {
 		this.trackPageEventHandler(ANALYTICS_EVENTS.PROFILE_PAGE.CURRENCY);
-		changePageQuery(
-			{
-				[QUERY_PARAM.SELECTOR]:
-					PROFILE_PAGE_MODAL.CURRENCY.toLowerCase(),
-			},
-			false,
-			false,
-		);
-		this.setState({ activeModal: PROFILE_PAGE_MODAL.CURRENCY });
-		window.document.body.style.overflow = 'hidden';
+		this.openLocalePicker('currency');
 	};
 
 	changeLanguageOnClick = () => {
 		this.trackPageEventHandler(ANALYTICS_EVENTS.PROFILE_PAGE.LANGUAGE);
-		changePageQuery(
-			{
-				[QUERY_PARAM.SELECTOR]:
-					PROFILE_PAGE_MODAL.LANGUAGE.toLowerCase(),
-			},
-			false,
-			false,
-		);
-		this.setState({ activeModal: PROFILE_PAGE_MODAL.LANGUAGE });
-		window.document.body.style.overflow = 'hidden';
-	};
-
-	deactivateModal = () => {
-		removePageQuery(QUERY_PARAM.SELECTOR);
-		this.setState({ activeModal: PROFILE_PAGE_MODAL.NONE });
-		window.document.body.style.overflow = 'auto';
+		this.openLocalePicker('language');
 	};
 
 	render() {
@@ -927,8 +902,16 @@ class ProfilePageElements extends React.Component<
 						</>
 					)}
 				</ProfilePageBody>
-				{this.getCurrencySelectorModal()}
-				{this.getLanguageSelectorModal()}
+				<Conditional if={this.state.hasOpenedLocalePicker}>
+					<LocalePickerWrapper
+						variant={'MOBILE'}
+						isOpen={this.state.isLocalePickerOpen}
+						defaultActiveTab={this.state.activeTab}
+						onClose={this.closeLocalePicker}
+						location={this.props.location}
+						paramLang={params.lang || 'en'}
+					/>
+				</Conditional>
 			</ProfilePageWrapper>
 		);
 	}

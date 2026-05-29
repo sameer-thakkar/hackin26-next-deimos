@@ -774,7 +774,9 @@
 	"MORE_CURRENCIES": "Meer valuta",
 	"SELECT_LANGUAGE": "Taal selecteren",
 	"SELECT_CURRENCY": "Valuta selecteren",
+	"CURRENCY": "Valuta",
 	"SEARCH_BAR": {
+		"SEARCH": "Zoeken",
 		"SELECT": "Selecteer Stad"
 	},
 	"UPP_TABS": {
@@ -3964,6 +3966,7 @@
 			"BROWSER_LIMIT_CTA": "Try again"
 		}
 	},
+	"SUGGESTED_FOR_YOU": "Suggesties",
 	"FEATURED_BANNER_TITLE": "Featured experiences",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",

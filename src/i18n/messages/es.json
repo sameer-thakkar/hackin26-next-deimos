@@ -774,7 +774,9 @@
 	"MORE_CURRENCIES": "Otras monedas",
 	"SELECT_LANGUAGE": "Selecciona el idioma",
 	"SELECT_CURRENCY": "Selecciona la moneda",
+	"CURRENCY": "Monedas",
 	"SEARCH_BAR": {
+		"SEARCH": "Buscar",
 		"SELECT": "Selecciona una ciudad"
 	},
 	"UPP_TABS": {
@@ -3970,6 +3972,7 @@
 		}
 	},
 	"FEATURED_BANNER_TITLE": "Featured experiences",
+	"SUGGESTED_FOR_YOU": "Sugerencias",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",
 		"HERO_TITLE": "Your tickets include Dex, an interactive audioguide",

@@ -19,15 +19,11 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchCurrencies =
 	({
-		cookieCurrency,
 		countryCode,
-		currencyFromUrl,
 		skipLocationBased = false,
 		spanContext,
 	}: {
-		cookieCurrency?: string;
 		countryCode?: string;
-		currencyFromUrl?: string;
 		skipLocationBased?: boolean;
 		spanContext?: any;
 	} = {}) =>
@@ -84,12 +80,7 @@ export const fetchCurrencies =
 		};
 
 		const fetchPromisesArr = [fetchCurrencyMap];
-		if (
-			!skipLocationBased &&
-			!currencyFromUrl &&
-			!cookieCurrency &&
-			countryCode
-		) {
+		if (!skipLocationBased && countryCode) {
 			fetchPromisesArr.push(fetchUserLocationCurrency);
 		}
 

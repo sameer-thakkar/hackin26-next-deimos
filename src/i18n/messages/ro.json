@@ -774,7 +774,9 @@
 	"MORE_CURRENCIES": "Mai multe monede",
 	"SELECT_LANGUAGE": "Selectați limba",
 	"SELECT_CURRENCY": "Selectați moneda",
+	"CURRENCY": "Monedă",
 	"SEARCH_BAR": {
+		"SEARCH": "Căutare",
 		"SELECT": "Selectați orașul"
 	},
 	"UPP_TABS": {
@@ -3969,6 +3971,7 @@
 			"BROWSER_LIMIT_CTA": "Try again"
 		}
 	},
+	"SUGGESTED_FOR_YOU": "Recomandate pentru dvs",
 	"FEATURED_BANNER_TITLE": "Featured experiences",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",

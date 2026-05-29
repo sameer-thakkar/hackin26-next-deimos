@@ -168,9 +168,7 @@ export async function getCommonData({
 			dispatch(fetchGuestCount()),
 			dispatch(
 				fetchCurrencies({
-					cookieCurrency,
 					countryCode,
-					currencyFromUrl,
 					skipLocationBased: isUABot,
 					spanContext: parallelFetchesSpan?.context?.(),
 				}),

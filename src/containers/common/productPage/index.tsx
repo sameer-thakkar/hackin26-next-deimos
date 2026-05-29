@@ -330,7 +330,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		},
 	);
 	const languages = getLanguages(state);
-	const langDisplayName = languages.find(
+	const langDisplayName = languages?.find(
 		(language: any) => language.code === lang,
 	)?.name;
 	const isBot = checkIfBot(state);

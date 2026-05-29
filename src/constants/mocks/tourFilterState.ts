@@ -3,7 +3,7 @@ export const initialStateForGuidedTour = {
 		currentCurrencyCode: 'EUR',
 		locationCurrencyCode: null,
 		isFetching: false,
-		geolocationCurrency: 'INR',
+
 		currenciesMap: {
 			EUR: {
 				code: 'EUR',
@@ -111927,7 +111927,7 @@ const initialStateForSingleLanguageGuidedTour = {
 		currentCurrencyCode: 'EUR',
 		locationCurrencyCode: null,
 		isFetching: false,
-		geolocationCurrency: 'INR',
+
 		currenciesMap: {
 			EUR: {
 				code: 'EUR',

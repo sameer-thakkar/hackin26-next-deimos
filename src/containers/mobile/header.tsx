@@ -11,6 +11,8 @@ import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import type { TCityContext } from 'Zustand/type';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box, Text } from '@headout/eevee';
+import { cva } from '@headout/pixie/css';
 import { token } from '@headout/pixie/tokens';
 
 import Logo from 'Containers/common/logo';
@@ -18,7 +20,6 @@ import Logo from 'Containers/common/logo';
 import Conditional from 'Components/common/conditional';
 
 import { Chevron } from 'Assets/commonSvgs';
-import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
 import { SearchIcon } from 'Assets/svg/header/SearchIcon';
 
 import { trackEvent } from 'Utils/analytics';
@@ -75,29 +76,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import { SHOW_CONTENT_PAGE_HASH } from './cityPage';
 
-const PopUpSlide = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'popUpSlide' */ 'Components/mobile/popUpSlide'
-		),
-	{
-		ssr: false,
-	},
-);
-const CurrencySelector = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'CurrencySelector' */ 'Containers/mobile/currencySelector'
-		),
-	{ ssr: false },
-);
-const LanguageSelector = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'LanguageSelector' */ 'Containers/mobile/languageSelector'
-		),
-	{ ssr: false },
-);
 const UniversalSearch = dynamic(
 	() =>
 		import(
@@ -114,6 +92,14 @@ const CurrencyDisclaimerTooltip = dynamic(
 	{
 		ssr: false,
 	},
+);
+
+const LocalePickerWrapper = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'LocalePickerWrapper' */ 'Components/common/LocalePickerWrapper'
+		).then(mod => mod.LocalePickerWrapper),
+	{ ssr: false },
 );
 
 const transparentBgGradient = `linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);`;
@@ -360,6 +346,46 @@ const HowItWorksSection = styled.span`
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 `;
 
+const languageCurrencySelectorStyles = cva({
+	base: {
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'center',
+		gap: 'space.4',
+		borderRadius: 'radius.6',
+		padding: 'space.6',
+		height: '[32px]',
+		textStyle: 'ui.label.medium.heavy',
+		_hover: {
+			backgroundColor: 'core.black.a10',
+		},
+		_active: {
+			backgroundColor: 'core.black.a10',
+		},
+	},
+	variants: {
+		isTransparentHeader: {
+			true: {
+				_hover: {
+					backgroundColor: 'core.black.a10',
+				},
+				_active: {
+					backgroundColor: 'core.black.a10',
+				},
+				color: 'semantic.cta.white',
+			},
+			false: {
+				_hover: {
+					backgroundColor: 'core.grey.100',
+				},
+				_active: {
+					backgroundColor: 'core.grey.100',
+				},
+			},
+		},
+	},
+});
+
 type HeaderElementsProps = {
 	currencyCode?: string;
 	currentPage?: string;
@@ -384,6 +410,8 @@ class HeaderElementsInner extends Component<
 	HeaderElementsState
 > {
 	state = {
+		isLocalePickerOpen: false,
+		hasOpenedLocalePicker: false,
 		additionalPopupNodeLoaded: false,
 		showHowItWorksSection: false,
 		shouldLoadNonCriticalWidgets: false,
@@ -582,16 +610,15 @@ class HeaderElementsInner extends Component<
 
 	selfRef = createRef();
 
-	changeCurrencyOnClick = () => {
-		const { setActiveModal } = this.props;
-		setActiveModal(PROFILE_PAGE_MODAL.CURRENCY);
-		removeBodyScroll(true);
+	openLocalePicker = () => {
+		this.setState({
+			isLocalePickerOpen: true,
+			hasOpenedLocalePicker: true,
+		});
 	};
 
-	changeLanguageOnClick = () => {
-		const { setActiveModal } = this.props;
-		setActiveModal(PROFILE_PAGE_MODAL.LANGUAGE);
-		removeBodyScroll(true);
+	closeLocalePicker = () => {
+		this.setState({ isLocalePickerOpen: false });
 	};
 
 	deactivateModal = () => {
@@ -600,50 +627,10 @@ class HeaderElementsInner extends Component<
 		removeBodyScroll(false);
 	};
 
-	getCurrencySelectorModal() {
-		return (
-			<PopUpSlide
-				visible={this.props.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
-				ContainerClassName='confirmation-popup-content currency-popup-content'
-				onClose={this.deactivateModal}
-				isSelectorModal
-				allowTouchEvents
-			>
-				<CurrencySelector
-					deactivateModal={this.deactivateModal}
-					isHeader
-				/>
-			</PopUpSlide>
-		);
-	}
-
 	showHeaderLanguageOnly = () => {
 		const { location } = this.props;
 		return doesCurrentRouteIncludeString('/audio-guide', location);
 	};
-
-	getLanguageSelectorModal() {
-		const {
-			zState: { cities, currentCityCode },
-		} = this.props;
-
-		return (
-			<PopUpSlide
-				visible={this.props.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
-				ContainerClassName='confirmation-popup-content language-popup-content'
-				onClose={this.deactivateModal}
-				isSelectorModal
-				allowTouchEvents
-			>
-				<LanguageSelector
-					deactivateModal={this.deactivateModal}
-					isHeader
-					citiesMap={cities}
-					currentCityCode={currentCityCode ?? undefined}
-				/>
-			</PopUpSlide>
-		);
-	}
 
 	searchIconClicked = () => {
 		const { setActiveModal } = this.props;
@@ -737,6 +724,10 @@ class HeaderElementsInner extends Component<
 			activeModal === PROFILE_PAGE_MODAL.LANGUAGE;
 		const isSearchModalActive = activeModal === PROFILE_PAGE_MODAL.SEARCH;
 
+		const languageSelectorStyles = languageCurrencySelectorStyles({
+			isTransparentHeader: transparentBar && !travelGuidePage,
+		});
+
 		return (
 			<StyledMobileHeader
 				className={classNames('mobile-header', className)}
@@ -807,37 +798,6 @@ class HeaderElementsInner extends Component<
 								</HowItWorksSection>
 							</HeaderElementSection>
 						</Conditional>
-						<HeaderElementSection
-							$whiteText={transparentBar && !travelGuidePage}
-							onClick={this.changeLanguageOnClick}
-							data-qa-marker='language-selector'
-							aria-label={languageText}
-						>
-							<Conditional
-								if={
-									!isErrorPage &&
-									!isGuaranteePage &&
-									(!isStudentDiscountPage ||
-										this.showHeaderLanguageOnly()) &&
-									!isCreatorsCampaignPage
-								}
-							>
-								<GlobeIcon
-									isMobile={true}
-									className='descriptionIcon'
-									stroke={
-										transparentBar &&
-										!travelGuidePage &&
-										colors.WHITE
-									}
-									role='img'
-									aria-label={this.props.intl.t('LANGUAGE')}
-								/>
-								<span className='elementText'>
-									{languageText}
-								</span>
-							</Conditional>
-						</HeaderElementSection>
 						<Conditional
 							if={
 								!isGuaranteePage &&
@@ -846,45 +806,43 @@ class HeaderElementsInner extends Component<
 								!isCreatorsCampaignPage
 							}
 						>
-							<HeaderElementSection
-								$whiteText={transparentBar && !travelGuidePage}
-								onClick={this.changeCurrencyOnClick}
+							<button
 								data-qa-marker='currency-selector'
-								aria-label={currencyLocalSymbol}
+								onClick={() => this.openLocalePicker()}
+								aria-label={`Language and Currency - ${languageText} | ${currency}`}
+								className={languageSelectorStyles}
+								aria-haspopup='dialog'
+								aria-expanded={this.state.isLocalePickerOpen}
 							>
-								<span className='elementText no-margin currency-local-symbol'>
-									{currencyLocalSymbol}
-								</span>
-								<Conditional
-									if={
-										currencyLocalSymbol.trim() !==
-										currency.trim()
+								<Text as='span'>{languageText}</Text>
+								<Box
+									width={1}
+									height={'14px'}
+									backgroundColor={
+										transparentBar && !travelGuidePage
+											? 'core.grey.600'
+											: 'core.grey.400'
 									}
-								>
-									<span className='elementText'>
-										{currency}
-									</span>
-								</Conditional>
-								<Conditional if={shouldLoadNonCriticalWidgets}>
-									<CurrencyDisclaimerTooltip isMobile />
-								</Conditional>
-							</HeaderElementSection>
+								/>
+								<Text as='span'>{currency}</Text>
+							</button>
+							<CurrencyDisclaimerTooltip isMobile />
 						</Conditional>
 					</div>
-					{!isErrorPage &&
-						(!isStudentDiscountPage ||
-							this.showHeaderLanguageOnly()) &&
-						isLanguageModalActive &&
-						this.getLanguageSelectorModal()}
-					{!isStudentDiscountPage &&
-						isCurrencyModalActive &&
-						this.getCurrencySelectorModal()}
-					<Conditional if={isSearchModalActive}>
-						<UniversalSearch
-							visible={isSearchModalActive}
-							onClose={this.deactivateModal}
+					<Conditional if={this.state.hasOpenedLocalePicker}>
+						<LocalePickerWrapper
+							variant={'MOBILE'}
+							isOpen={this.state.isLocalePickerOpen}
+							onClose={this.closeLocalePicker}
+							location={location}
+							paramLang={lang || 'en'}
+							currentPage={currentPage}
 						/>
 					</Conditional>
+					<UniversalSearch
+						visible={activeModal === PROFILE_PAGE_MODAL.SEARCH}
+						onClose={this.deactivateModal}
+					/>
 				</HeaderFirstRow>
 			</StyledMobileHeader>
 		);

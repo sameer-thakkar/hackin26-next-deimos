@@ -774,7 +774,9 @@
 	"MORE_CURRENCIES": "더 많은 통화",
 	"SELECT_LANGUAGE": "언어 선택",
 	"SELECT_CURRENCY": "통화 선택",
+	"CURRENCY": "통화",
 	"SEARCH_BAR": {
+		"SEARCH": "검색",
 		"SELECT": "도시 선택"
 	},
 	"UPP_TABS": {
@@ -3495,11 +3497,7 @@
 				]
 			},
 			"PARIS": {
-				"MWEB_ExperienceName": [
-					"에펠탑",
-					"센느강 크루즈",
-					"노트르담"
-				],
+				"MWEB_ExperienceName": ["에펠탑", "센느강 크루즈", "노트르담"],
 				"DWEB_ExperienceName": [
 					"에펠탑의 숨막히는 전망",
 					"센 강을 따라 즐기는 크루즈",
@@ -3969,6 +3967,7 @@
 			"BROWSER_LIMIT_CTA": "Try again"
 		}
 	},
+	"SUGGESTED_FOR_YOU": "Suggested for you",
 	"FEATURED_BANNER_TITLE": "Featured experiences",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",

@@ -774,7 +774,9 @@
 	"MORE_CURRENCIES": "より多くの通貨",
 	"SELECT_LANGUAGE": "言語を選択",
 	"SELECT_CURRENCY": "通貨を選択",
+	"CURRENCY": "通貨",
 	"SEARCH_BAR": {
+		"SEARCH": "検索",
 		"SELECT": "都市を選択"
 	},
 	"UPP_TABS": {
@@ -3969,6 +3971,7 @@
 			"BROWSER_LIMIT_CTA": "Try again"
 		}
 	},
+	"SUGGESTED_FOR_YOU": "Suggested for you",
 	"FEATURED_BANNER_TITLE": "Featured experiences",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",

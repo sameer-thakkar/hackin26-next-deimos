@@ -6,7 +6,6 @@ export const getCurrencies = (currentCurrencyCode: string = 'INR') => ({
 	currentCurrencyCode: currentCurrencyCode,
 	locationCurrencyCode: null,
 	isFetching: false,
-	geolocationCurrency: null,
 	currenciesMap: {
 		EUR: {
 			code: 'EUR',

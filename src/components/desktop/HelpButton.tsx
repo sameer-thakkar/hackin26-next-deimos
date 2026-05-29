@@ -2,9 +2,8 @@ import React, { useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { Button, Icon } from '@headout/eevee';
-import Help from '@headout/onix/web/ui/stroke/Help';
-import { css } from '@headout/pixie/css';
+import { Box, Icon, Text } from '@headout/eevee';
+import { sva } from '@headout/pixie/css';
 
 import { trackEvent, trackHelpInitiated } from 'Utils/analytics';
 import { isWhitelabel } from 'Utils/hostUtils';
@@ -18,9 +17,57 @@ import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { SUPPORT_EVENT_SOURCE } from 'Constants/analytics';
 
-const helpIconStylesOverride = css({
-	'& svg': {
-		marginBottom: 'space.2',
+const helpButtonStyles = sva({
+	slots: ['container', 'iconWrapper', 'label'],
+	base: {
+		container: {
+			display: 'flex',
+			alignItems: 'center',
+			justifyContent: 'center',
+			gap: 'space.6',
+			borderRadius: 'radius.6',
+			padding: 'space.12',
+			height: '[40px]',
+			textDecoration: 'none',
+			color: 'inherit',
+			_hover: {
+				backgroundColor: 'core.grey.100',
+			},
+			_active: {
+				backgroundColor: 'core.grey.100',
+			},
+			_focusVisible: {
+				outline: '[2px solid]',
+				outlineColor: 'semantic.cta.primary',
+				outlineOffset: 'space.2',
+			},
+		},
+		iconWrapper: {
+			display: 'flex',
+			alignItems: 'center',
+			paddingTop: 'space.2',
+		},
+		label: {
+			textStyle: 'ui.label.medium.heavy',
+		},
+	},
+	variants: {
+		isTransparentHeader: {
+			true: {
+				container: {
+					color: 'semantic.cta.white',
+					_hover: {
+						backgroundColor: 'core.black.a10',
+					},
+					_active: {
+						backgroundColor: 'core.black.a10',
+					},
+					_focusVisible: {
+						outlineColor: 'semantic.cta.white',
+					},
+				},
+			},
+		},
 	},
 });
 
@@ -47,8 +94,7 @@ const HelpButton = ({
 	});
 
 	const isTransparentHeader =
-		transparentBar && isHomePageUrl(router.pathname);
-	const isDarkPurpleBg = isAppTicketsPage;
+		(transparentBar && isHomePageUrl(router.pathname)) || isAppTicketsPage;
 
 	const isWhiteLabelConfirmationPage =
 		isWhitelabel({ host }) && isConfirmationPage;
@@ -63,9 +109,10 @@ const HelpButton = ({
 		});
 	}, [router.pathname]);
 
+	const styles = helpButtonStyles({ isTransparentHeader });
+
 	return (
-		<Button
-			as='anchor'
+		<a
 			href={
 				isWhiteLabelConfirmationPage
 					? 'https://www.headout.com/help'
@@ -79,23 +126,13 @@ const HelpButton = ({
 			rel='noreferrer'
 			data-qa-marker='help-button'
 			onClick={onHelpClick}
-			primaryText={intl.t('CMN_CONTACT.help')}
-			icon={
-				<Icon
-					svg={Help}
-					height={14}
-					width={16}
-					className={helpIconStylesOverride}
-				/>
-			}
-			iconPosition='leading'
-			width='fit-content'
-			btnType='transparent'
-			variant={
-				isTransparentHeader || isDarkPurpleBg ? 'tertiary' : 'primary'
-			}
-			size='small'
-		/>
+			className={styles.container}
+		>
+			<Box as='span' className={styles.iconWrapper}>
+				<Icon iconName='Help' height={16} width={16} />
+			</Box>
+			<Text className={styles.label}>{intl.t('CMN_CONTACT.help')}</Text>
+		</a>
 	);
 };
 

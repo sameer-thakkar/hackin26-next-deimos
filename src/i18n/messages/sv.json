@@ -774,7 +774,9 @@
 	"MORE_CURRENCIES": "Fler valutor",
 	"SELECT_LANGUAGE": "Välj språk",
 	"SELECT_CURRENCY": "Välj valuta",
+	"CURRENCY": "Valuta",
 	"SEARCH_BAR": {
+		"SEARCH": "Sök",
 		"SELECT": "Välj stad"
 	},
 	"UPP_TABS": {
@@ -3970,6 +3972,7 @@
 		}
 	},
 	"FEATURED_BANNER_TITLE": "Featured experiences",
+	"SUGGESTED_FOR_YOU": "Förslag till dig",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",
 		"HERO_TITLE": "Your tickets include Dex, an interactive audioguide",

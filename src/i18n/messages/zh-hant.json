@@ -770,11 +770,13 @@
 		"INPUT_PLACEHOLDER": "Your email"
 	},
 	"LANGUAGE": "語言",
+	"CURRENCY": "貨幣",
 	"POPULAR_CURRENCIES": "Popular currencies",
 	"MORE_CURRENCIES": "More currencies",
 	"SELECT_LANGUAGE": "Select language",
 	"SELECT_CURRENCY": "Select currency",
 	"SEARCH_BAR": {
+		"SEARCH": "搜尋",
 		"SELECT": "選擇城市"
 	},
 	"UPP_TABS": {
@@ -3969,6 +3971,7 @@
 			"BROWSER_LIMIT_CTA": "Try again"
 		}
 	},
+	"SUGGESTED_FOR_YOU": "Suggested for you",
 	"FEATURED_BANNER_TITLE": "Featured experiences",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",

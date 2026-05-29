@@ -61,6 +61,10 @@ export const getCurrentCountryCode = (
 	state: TCityUtilsState,
 ): string | undefined => getCurrentCity(state)?.country?.code;
 
+export const getDestinationCurrencyCode = (
+	state: TCityUtilsState,
+): string | undefined => getCurrentCity(state)?.country?.currency?.code;
+
 export const getRankedCitiesByKey = (
 	state: TCityUtilsState,
 	key: string,

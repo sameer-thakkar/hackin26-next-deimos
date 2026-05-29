@@ -774,7 +774,9 @@
 	"MORE_CURRENCIES": "Więcej walut",
 	"SELECT_LANGUAGE": "Wybierz język",
 	"SELECT_CURRENCY": "Wybierz walutę",
+	"CURRENCY": "Waluta",
 	"SEARCH_BAR": {
+		"SEARCH": "Szukaj",
 		"SELECT": "Wybierz miasto"
 	},
 	"UPP_TABS": {
@@ -3969,6 +3971,7 @@
 			"BROWSER_LIMIT_CTA": "Try again"
 		}
 	},
+	"SUGGESTED_FOR_YOU": "Polecane dla Ciebie",
 	"FEATURED_BANNER_TITLE": "Featured experiences",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",

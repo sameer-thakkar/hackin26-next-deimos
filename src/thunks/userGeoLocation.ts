@@ -5,7 +5,7 @@ import { error } from 'Utils/logUtils';
 import { getCurrencyCodesList } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
-import { setGeoLocationCurrency } from 'Actions/currency';
+import { changeLocationCurrency } from 'Actions/currency';
 import {
 	receivedUserCountry,
 	requestUserCountry,
@@ -28,8 +28,13 @@ export const fetchUserGeoLocation =
 
 			dispatch(receivedUserCountry(country, currentCountryCode));
 
-			if (getCurrencyCodesList(getState()).includes(currencyCode)) {
-				dispatch(setGeoLocationCurrency({ currencyCode }));
+			const locationCurrency =
+				getState()?.currencies?.locationCurrencyCode;
+			if (
+				!locationCurrency &&
+				getCurrencyCodesList(getState()).includes(currencyCode)
+			) {
+				dispatch(changeLocationCurrency({ currencyCode }));
 			}
 		} catch (err) {
 			error(err);

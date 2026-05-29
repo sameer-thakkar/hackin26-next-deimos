@@ -16,8 +16,8 @@ import {
 	getCurrentCurrency,
 	getCustomPaymentFieldValues,
 	getDomainConfig,
-	getGeolocationCurrency,
 	getHost,
+	getLocationCurrency,
 	getPaymentGatewayCredentials,
 	getPriceFetchingStatus,
 	getPricing,
@@ -402,7 +402,7 @@ export type mappedStateTypes = {
 	selectedSeatsValidationDetails?: any;
 	productTags?: any;
 	isDigitalExperienceProduct?: any;
-	geolocationCurrency?: any;
+	locationCurrency?: any;
 	domainConfig?: any;
 	isPriceFetchInProgress?: any;
 	isReservationKeyFetchInProgress?: any;
@@ -463,7 +463,7 @@ export const mapStateToProps = (
 	const hsid = getSandboxID(state);
 	const isBot = isBotfromStateUtils(state);
 	const userGeoLocation = getUserGeoLocation(state);
-	const geolocationCurrency = getGeolocationCurrency(state);
+	const locationCurrency = getLocationCurrency(state);
 	const selectedSeatsValidationDetails =
 		getSelectedSeatsValidationDetails(state);
 	const productTags = getProductTags(state, id, booking);
@@ -509,7 +509,7 @@ export const mapStateToProps = (
 		isBot,
 		selectedSeatsValidationDetails,
 		productTags,
-		geolocationCurrency,
+		locationCurrency,
 		domainConfig,
 		isPriceFetchInProgress,
 		isReservationKeyFetchInProgress,

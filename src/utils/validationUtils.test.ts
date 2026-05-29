@@ -1,5 +1,5 @@
 import { createIntlAdapter } from 'I18n/createIntlAdapter';
-import type { TIntlAdapter,TIntlMessages  } from 'I18n/types';
+import type { TIntlAdapter, TIntlMessages } from 'I18n/types';
 
 import { initialStateForSelectMultiDate } from 'Constants/mocks/booking';
 

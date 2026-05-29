@@ -15,8 +15,9 @@ import {
 } from 'Zustand/slices/cities/utils';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button } from '@headout/eevee';
-import { css } from '@headout/pixie/css';
+import { Box, Icon, Text } from '@headout/eevee';
+import { sva } from '@headout/pixie/css';
+import { token } from '@headout/pixie/tokens';
 
 import Logo from 'Containers/common/logo';
 import { HeaderExperimentLinks } from 'Containers/desktop/HeaderExperimentLinks';
@@ -28,7 +29,6 @@ import LinkCTA from 'Components/common/linkCTA';
 import Loader from 'Components/common/loader';
 import HelpButton from 'Components/desktop/HelpButton';
 import HoverLink from 'Components/desktop/hoverLink';
-import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/languageCurrencyPicker';
 import SupplierPortalButton from 'Components/desktop/SupplierPortalButton';
 
 import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
@@ -127,6 +127,14 @@ const CurrencyDisclaimerTooltip = dynamic(
 	},
 );
 
+const LocalePickerWrapper = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'LocalePickerWrapper' */ 'Components/common/LocalePickerWrapper'
+		).then(mod => mod.LocalePickerWrapper),
+	{ ssr: false },
+);
+
 const OverflowAnimation = keyframes`
   0% {
     overflow: hidden;
@@ -203,6 +211,12 @@ const HeaderWrapperStyled = styled.header<{
 			.header-element-section-wrapper {
 				display: flex;
 				align-items: center;
+				gap: ${token('spacing.space.4')};
+			}
+
+			.header-login-box-wrapper {
+				margin-left: 0px;
+				transform: translateX(4px);
 			}
 
 			.sign-out-link {
@@ -598,16 +612,84 @@ const AppDownloadSection = styled.div`
 	}
 `;
 
-const languageCurrencySelectorLightStylesOverride = css({
-	_focus: {
-		backgroundColor: 'core.grey.100',
+const languageCurrencySelectorStyles = sva({
+	slots: ['container', 'iconRow', 'text'],
+	base: {
+		container: {
+			display: 'flex',
+			alignItems: 'center',
+			justifyContent: 'center',
+			gap: 'space.6',
+			borderRadius: 'radius.6',
+			padding: 'space.12',
+			height: '[40px]',
+			_hover: {
+				backgroundColor: 'core.black.a10',
+			},
+			_active: {
+				backgroundColor: 'core.black.a10',
+			},
+		},
+		iconRow: {
+			display: 'flex',
+			alignItems: 'center',
+			justifyContent: 'center',
+			gap: 'space.6',
+		},
+		text: {
+			textStyle: 'ui.label.medium.heavy',
+			display: 'flex',
+			alignItems: 'center',
+			justifyContent: 'center',
+			gap: 'space.8',
+		},
 	},
-});
-
-const languageCurrencySelectorDarkStylesOverride = css({
-	_focus: {
-		backgroundColor: 'core.black.a10',
+	variants: {
+		isTransparentHeader: {
+			true: {
+				container: {
+					_hover: {
+						backgroundColor: 'core.black.a10',
+					},
+					_active: {
+						backgroundColor: 'core.black.a10',
+					},
+				},
+				text: {
+					color: 'semantic.cta.white',
+				},
+			},
+			false: {
+				container: {
+					_hover: {
+						backgroundColor: 'core.grey.100',
+					},
+					_active: {
+						backgroundColor: 'core.grey.100',
+					},
+				},
+			},
+		},
+		isPopupOpen: {
+			true: {},
+		},
 	},
+	compoundVariants: [
+		{
+			isPopupOpen: true,
+			isTransparentHeader: true,
+			css: {
+				container: { backgroundColor: 'core.black.a10' },
+			},
+		},
+		{
+			isPopupOpen: true,
+			isTransparentHeader: false,
+			css: {
+				container: { backgroundColor: 'core.grey.100' },
+			},
+		},
+	],
 });
 
 type HeaderElementsProps = {
@@ -660,8 +742,12 @@ class HeaderElementsInner extends React.Component<
 		selectedCategoryId: ALL_COLLECTIONS,
 		isHeaderCollectionsScrolled: false,
 		isHeaderCollectionScrollable: false,
+		localeAnchorPosition: undefined as
+			| { top: number; left: number }
+			| undefined,
 	};
 	collectionHeaderListRef = createRef<HTMLDivElement>();
+	localeTriggerRef = createRef<HTMLDivElement>();
 
 	shouldFetchHeaderCategories = (cityCode?: string) => {
 		const { categoriesByCityCode } = this.props;
@@ -828,11 +914,18 @@ class HeaderElementsInner extends React.Component<
 	}
 
 	setShowLanguageDropdown = (languageDisplayOverrideFlag?: boolean) => {
+		const nextOpen =
+			languageDisplayOverrideFlag ?? !this.state.showLanguageDropdown;
+		const rect = nextOpen
+			? this.localeTriggerRef.current?.getBoundingClientRect()
+			: undefined;
 		this.setState({
 			showCurrencyDropdown: false,
-			showLanguageDropdown:
-				languageDisplayOverrideFlag ?? !this.state.showLanguageDropdown,
+			showLanguageDropdown: nextOpen,
 			showAppDownloadDropdown: false,
+			localeAnchorPosition: rect
+				? { top: rect.bottom, left: rect.right - 650 }
+				: undefined,
 		});
 	};
 
@@ -1126,6 +1219,7 @@ class HeaderElementsInner extends React.Component<
 			showLanguageDropdown,
 			showAppDownloadDropdown,
 			isHeaderCollectionScrollable,
+			localeAnchorPosition,
 		} = this.state;
 		const {
 			location,
@@ -1151,12 +1245,11 @@ class HeaderElementsInner extends React.Component<
 			currentCity?.country?.currency?.code ||
 			USD_CURRENCY_CODE;
 		const languageText =
-			// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-			languageMap.find(({ code }) => code === languageCode)
+			languageMap?.find(({ code }) => code === languageCode)
 				?.displayName || this.props.intl.t('LANGUAGE');
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
-		const isExternalWhitelabelHiddenNav =
+		const _isExternalWhitelabelHiddenNav =
 			isExternalWhitelabel({ host }) &&
 			!showHelpLink &&
 			!showLoginWrapper;
@@ -1178,6 +1271,10 @@ class HeaderElementsInner extends React.Component<
 		const isCollectionPage = currentPage === PAGE_TYPE.COLLECTION;
 		const showOutline =
 			isCollectionPage || (!isAtTop && !isTransparentHeader);
+		const languageSelectorStyles = languageCurrencySelectorStyles({
+			isTransparentHeader,
+			isPopupOpen: showLanguageDropdown,
+		});
 
 		return (
 			<HeaderWrapperStyled
@@ -1227,62 +1324,66 @@ class HeaderElementsInner extends React.Component<
 									className={`notranslate ${
 										showLanguageDropdown ? 'selected' : ''
 									}`}
+									ref={this.localeTriggerRef}
 								>
-									<Button
+									<button
 										data-qa-marker='language-currency-selector'
-										as='button'
-										btnType='transparent'
-										iconPosition='leading'
 										onClick={() =>
 											this.setShowLanguageDropdown()
 										}
-										primaryText={`${languageText} | ${currency}`}
 										aria-label={`Language and Currency - ${languageText} | ${currency}`}
-										size='small'
-										state='default'
-										variant={
-											isTransparentHeader
-												? 'tertiary'
-												: 'primary'
-										}
-										width='fit-content'
 										className={
-											isTransparentHeader
-												? languageCurrencySelectorDarkStylesOverride
-												: languageCurrencySelectorLightStylesOverride
+											languageSelectorStyles.container
 										}
-										aria-haspopup='listbox' // tells screen readers this triggers a dropdown
+										aria-haspopup='dialog'
 										aria-expanded={showLanguageDropdown}
-									/>
-									<CurrencyDisclaimerTooltip />
-									<DropdownContainer
-										className={`currency-language-selector ${
-											isExternalWhitelabelHiddenNav
-												? 'external-whitelabel-language-currency-dropdown'
-												: ''
-										} ${
-											!showLanguageDropdown
-												? 'hidden'
-												: ''
-										}`}
 									>
-										<LanguageCurrencyPicker
-											location={location}
-											paramLang={paramLang}
-											languageCode={languageCode}
-											currencyCode={currency}
-											isOpen={showLanguageDropdown}
-											isExternalWhitelabelHiddenNav={
-												isExternalWhitelabelHiddenNav
+										<Box
+											className={
+												languageSelectorStyles.text
 											}
-											onCloseModal={() =>
-												this.setShowLanguageDropdown(
-													false,
-												)
-											}
-										/>
-									</DropdownContainer>
+										>
+											<Box
+												className={
+													languageSelectorStyles.iconRow
+												}
+											>
+												<Box paddingTop={'space.2'}>
+													<Icon
+														iconName='Globe'
+														width={16}
+														height={16}
+													/>
+												</Box>
+												<Text as='span'>
+													{languageText}
+												</Text>
+											</Box>
+											<Box
+												width={1}
+												height={'18px'}
+												backgroundColor={
+													isTransparentHeader
+														? 'core.grey.600'
+														: 'core.grey.400'
+												}
+											/>
+											<Text as='span'>{currency}</Text>
+										</Box>
+									</button>
+									<CurrencyDisclaimerTooltip />
 								</HeaderElementSection>
+								<LocalePickerWrapper
+									variant={'DESKTOP'}
+									isOpen={showLanguageDropdown}
+									onClose={() =>
+										this.setShowLanguageDropdown(false)
+									}
+									location={location}
+									paramLang={paramLang}
+									currentPage={currentPage}
+									anchorPosition={localeAnchorPosition}
+								/>
 							</Conditional>
 
 							<Conditional

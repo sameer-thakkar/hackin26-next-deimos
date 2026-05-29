@@ -17,6 +17,7 @@ import type { reducers } from 'Reducers/rootReducer';
 import type { BannersData } from 'ReduxTypes/banner';
 import type { TCategory, TSubCategory } from 'ReduxTypes/categories';
 import type { TCollection, TCollectionCardV2 } from 'ReduxTypes/collection';
+import type { TLanguage } from 'ReduxTypes/language';
 import type {
 	TCategory as TPersonaCategory,
 	TReduxState as TPersonaReduxState,
@@ -73,8 +74,8 @@ export const getCurrentCurrency = (state: any) => {
 	);
 };
 
-export const getGeolocationCurrency = (state: any) => {
-	return state?.currencies?.geolocationCurrency;
+export const getLocationCurrency = (state: any) => {
+	return state?.currencies?.locationCurrencyCode;
 };
 
 export const getCurrenciesMap = (state: any) => {
@@ -93,7 +94,7 @@ export const getCurrentLanguageCode = (state: any) => {
 	return state?.languageStore?.code || 'en';
 };
 
-export const getLanguages = (state: any) => {
+export const getLanguages = (state: any): TLanguage[] | undefined => {
 	return state?.languageStore?.languages;
 };
 

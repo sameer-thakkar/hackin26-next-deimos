@@ -1,5 +1,5 @@
 import { createIntlAdapter } from 'I18n/createIntlAdapter';
-import type { TIntlAdapter , TIntlMessages } from 'I18n/types';
+import type { TIntlAdapter, TIntlMessages } from 'I18n/types';
 
 import { initialStateForSelect } from 'Constants/mocks/booking';
 import { comboBookingStore } from 'Constants/mocks/comboBookingStore';

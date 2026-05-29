@@ -774,7 +774,9 @@
 	"MORE_CURRENCIES": "更多货币",
 	"SELECT_LANGUAGE": "选择语言",
 	"SELECT_CURRENCY": "选择货币",
+	"CURRENCY": "货币",
 	"SEARCH_BAR": {
+		"SEARCH": "搜索",
 		"SELECT": "选择城市"
 	},
 	"UPP_TABS": {
@@ -3969,6 +3971,7 @@
 			"BROWSER_LIMIT_CTA": "Try again"
 		}
 	},
+	"SUGGESTED_FOR_YOU": "Suggested for you",
 	"FEATURED_BANNER_TITLE": "Featured experiences",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",

@@ -775,7 +775,7 @@ export const ERROR_LOG_TAGS = {
 	FINGERPRINT_ERROR: 'FINGERPRINT_ERROR',
 };
 
-export const TOP_CURRENCIES = ['EUR', 'USD', 'AED', 'SGD', 'INR', 'GBP'];
+export const TOP_CURRENCIES = ['EUR', 'GBP', 'USD', 'AED', 'JPY', 'SGD'];
 
 export const LANGUAGE_SORT_ORDER = [
 	'en',

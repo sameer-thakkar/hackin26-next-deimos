@@ -774,7 +774,9 @@
 	"MORE_CURRENCIES": "More currencies",
 	"SELECT_LANGUAGE": "Pilih Bahasa",
 	"SELECT_CURRENCY": "Pilih Mata Uang",
+	"CURRENCY": "Mata Uang",
 	"SEARCH_BAR": {
+		"SEARCH": "Search",
 		"SELECT": "Pilih Kota"
 	},
 	"UPP_TABS": {
@@ -3969,6 +3971,7 @@
 			"BROWSER_LIMIT_CTA": "Try again"
 		}
 	},
+	"SUGGESTED_FOR_YOU": "Suggested for you",
 	"FEATURED_BANNER_TITLE": "Featured experiences",
 	"DEX_PN_PAGE": {
 		"PAGE_TITLE": "Dex Audio Guide",
