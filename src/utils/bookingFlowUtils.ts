@@ -9,6 +9,7 @@ import { notify } from 'Components/common/notify';
 
 import type { LiveInventoryPropsType } from 'Hooks/useLiveInventorySupport';
 import { trackEvent } from 'Utils/analytics';
+import { APP_ROUTES } from 'Utils/app/constants';
 import {
 	getPriceProfile,
 	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
@@ -477,7 +478,8 @@ export const hideMobileStickyFooter = ({ currentPage, location }: any) =>
 	doesCurrentRouteIncludeString(DEX_PN_ROUTE, location) ||
 	doesCurrentRouteIncludeString('/audio-guide', location) ||
 	doesCurrentRouteIncludeString('/confirmation', location) ||
-	doesCurrentRouteIncludeString(CREATORS_CAMPAIGN_ROUTE, location);
+	doesCurrentRouteIncludeString(CREATORS_CAMPAIGN_ROUTE, location) ||
+	doesCurrentRouteIncludeString(APP_ROUTES.GUARANTEE, location);
 
 const getTitle = ({ store, params }: any) => {
 	getProductPageTitle(

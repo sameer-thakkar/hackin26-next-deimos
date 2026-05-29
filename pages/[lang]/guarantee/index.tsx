@@ -7,12 +7,14 @@ import { GuaranteeTemplate } from '@headout/espeon/components/GuaranteeTemplate'
 import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
 
 import {
+	getGuaranteeReviewsData,
 	getGuaranteeTemplateStrings,
 	type TGuaranteeTemplateStrings,
 } from 'Utils/guaranteeIntlUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import type { TIntlMessages } from 'I18n/types';
+import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { DEVICE_TYPE } from 'Constants/constants';
 
@@ -25,10 +27,16 @@ const GuaranteePage = ({
 }: TGuaranteePageProps) => {
 	const lang = useSelector(getCurrentLanguageCode);
 	const messages = useMessages() as TIntlMessages;
+	const intl = useIntlAdapter();
 	const guaranteeStrings = useMemo<TGuaranteeTemplateStrings>(
 		() => getGuaranteeTemplateStrings({ messages }),
 		[lang, messages],
 	);
+	const reviewsData = useMemo(
+		() => getGuaranteeReviewsData(intl),
+		[intl, lang],
+	);
+
 	const isMobile = deviceType !== DEVICE_TYPE.DESKTOP;
 
 	return (
@@ -39,6 +47,7 @@ const GuaranteePage = ({
 				strings={guaranteeStrings}
 				isMobile={isMobile}
 				lang={getSupportedLanguage(lang)}
+				reviewsData={reviewsData}
 			/>
 		</>
 	);

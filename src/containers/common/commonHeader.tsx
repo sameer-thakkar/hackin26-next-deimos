@@ -240,11 +240,15 @@ const CommonHeader = (props: any) => {
 		};
 	}, []);
 
-	// For creators campaign page, transparent bar should only show when at top (scroll = 0)
-	// Other pages use IntersectionObserver to determine when to show transparent bar
+	// Creators campaign page: transparent only when scrolled to top
+	const creatorsCampaignTransparent = isCreatorsCampaignPage && isAtTop;
+	// Guarantee page on mobile: always white (never transparent)
+	const guaranteeMobileTransparent =
+		isGuaranteePage && !isDesktop ? false : transparentBar;
+
 	const effectiveTransparentBar = isCreatorsCampaignPage
-		? isAtTop
-		: transparentBar;
+		? creatorsCampaignTransparent
+		: guaranteeMobileTransparent;
 
 	if (isDesktop) {
 		if (shouldHideDesktopHeader({ currentPage, location })) {

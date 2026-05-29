@@ -1,10 +1,15 @@
 import type { ComponentProps } from 'react';
+import { getLocalisedReviews, getReviewsStrings } from 'Lib/guarantee/utils';
 
 import type { GuaranteeTemplate } from '@headout/espeon/components/GuaranteeTemplate';
 
 import { intlAdapter } from 'I18n/intlAdapter';
 import { getMessageByPath } from 'I18n/messageUtils';
-import type { TIntlMessages } from 'I18n/types';
+import type { TIntlAdapter, TIntlMessages } from 'I18n/types';
+
+type TGuaranteeTemplateReviewsData = NonNullable<
+	ComponentProps<typeof GuaranteeTemplate>['reviewsData']
+>;
 
 export type TGuaranteeTemplateStrings = ComponentProps<
 	typeof GuaranteeTemplate
@@ -63,3 +68,11 @@ export const getGuaranteeTemplateStrings = ({
 			'GUARANTEE_PAGE',
 		),
 	);
+
+export const getGuaranteeReviewsData = (
+	intl: TIntlAdapter,
+): TGuaranteeTemplateReviewsData => ({
+	reviews: getLocalisedReviews(intl),
+	strings: getReviewsStrings(intl),
+	trackingContext: {},
+});

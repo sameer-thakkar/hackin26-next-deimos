@@ -80,6 +80,7 @@ export function getPageChromeState(
 	return {
 		isHomePage,
 		isRescheduleFlow,
+		isGuaranteePage,
 		hideCommonFooter: isDexPnPage,
 		hideWhyHeadoutStrip:
 			isGuaranteePage || isCreatorsCampaignPage || isDexPnPage,

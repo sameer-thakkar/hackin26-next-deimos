@@ -659,6 +659,7 @@ const AppElements = (props: TAppElementsProps) => {
 	const {
 		isHomePage,
 		isRescheduleFlow,
+		isGuaranteePage,
 		hideCommonFooter,
 		hideWhyHeadoutStrip,
 		hideCommonHeader,
@@ -696,7 +697,8 @@ const AppElements = (props: TAppElementsProps) => {
 								<Conditional
 									if={
 										shouldLoadDeferredClientWidgets &&
-										!isSignedIn(cookies)
+										!isSignedIn(cookies) &&
+										!isGuaranteePage
 									}
 								>
 									<GoogleOneTapSignin />
