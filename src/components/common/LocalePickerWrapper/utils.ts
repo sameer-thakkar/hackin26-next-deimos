@@ -63,7 +63,10 @@ export const getLanguageAsPath = (
 		return `/${code}${pathWithSearch}`;
 	}
 
-	return pathWithSearch.replace(`/${targetParamLang}/`, `/${code}/`);
+	return pathWithSearch.replace(
+		`/${targetParamLang}/`,
+		code === 'en' ? '/' : `/${code}/`,
+	);
 };
 
 export const buildLanguageOptions = (

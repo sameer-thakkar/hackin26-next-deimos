@@ -1,6 +1,8 @@
 import type { TCollectionBasicInfo } from 'Zustand/entityTypes/collectionBasicInfo';
 import type { TStoreState } from 'Zustand/type';
 
+import type { TCollectionBasicInfoSliceState } from './types';
+
 /**
  * Get collection basic info by ID
  */
@@ -24,12 +26,12 @@ export const getCollectionBasicInfosByIds = (
 };
 
 /**
- * Get all collection basic infos as an array
+ * Get all collection basic infos
  */
 export const getAllCollectionBasicInfos = (
 	state: TStoreState,
-): TCollectionBasicInfo[] => {
-	return Object.values(state.collectionBasicInfo);
+): TCollectionBasicInfoSliceState['collectionBasicInfo'] => {
+	return state.collectionBasicInfo;
 };
 
 /**

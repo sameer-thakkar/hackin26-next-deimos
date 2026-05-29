@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Router, { useRouter } from 'next/router';
 import { getDestinationCurrencyCode } from 'Zustand/slices/cities/utils';
+import { getAllCollectionBasicInfos } from 'Zustand/slices/collectionBasicInfo';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import type {
@@ -22,6 +23,7 @@ import {
 	getLanguages,
 	getLocationCurrency,
 } from 'Utils/stateUtils';
+import { selectCityLookupContext } from 'Utils/zustandUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { changeCurrency } from 'Actions/currency';
@@ -65,10 +67,16 @@ export const LocalePickerWrapper = ({
 	const locationCurrency = useSelector(getLocationCurrency);
 	const currentCurrencyCode = useSelector(getCurrentCurrency);
 	const destinationCurrency = useZStore(getDestinationCurrencyCode);
+	const { cities, cityCodes } = useZStore(selectCityLookupContext);
+	const collectionBasicInfo = useZStore(getAllCollectionBasicInfos);
 	const languageMap = useSelector(getLanguages);
 	const languageCode = useSelector(getCurrentLanguageCode);
 	const pageData = useSelector((state: any) =>
-		getPageDataFromLocation(state, location),
+		getPageDataFromLocation(state, location, {
+			cities,
+			cityCodes,
+			collectionBasicInfo,
+		}),
 	);
 	const urlSlugsLanguageMap = pageData?.urlSlugs;
 

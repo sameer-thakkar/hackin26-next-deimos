@@ -2,6 +2,7 @@ import {
 	getCityByCode as getZCityByCode,
 	getCityCodeById as getZCityCodeById,
 } from 'Zustand/slices/cities/utils';
+import { getCollectionBasicInfoById } from 'Zustand/slices/collectionBasicInfo';
 
 import { getCityFromLocationObject } from 'Utils/categoryUtils';
 import { getProductIdFromLocation } from 'Utils/productUtils';
@@ -52,7 +53,9 @@ export const getPageDataFromLocation = (
 		}
 		case NEXT_LOCATION_PAGE_PATH.COLLECTION_PAGE: {
 			const { id: collectionId } = location?.query ?? {};
-			return state?.collectionsStore?.byId?.[collectionId];
+			if (!collectionId || !zState || !zState.collectionBasicInfo)
+				return null;
+			return getCollectionBasicInfoById(zState, collectionId);
 		}
 		case NEXT_LOCATION_PAGE_PATH.SUB_CATEGORY_PAGE: {
 			const { id: subCategoryId, cityId } = location?.query ?? {};
