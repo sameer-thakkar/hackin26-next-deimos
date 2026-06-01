@@ -143,6 +143,27 @@ const rootReducer = (
 			}
 		}
 
+		// Experiments are resolved client-side from `statsig_` cookies after
+		// mount, and that resolution runs only once (App stays mounted across
+		// client-side navigations). The server can never resolve client cookies,
+		// so its payload always carries `isClientSideExperimentResolutionPending:
+		// true`. A blanket merge would reset the already-resolved client flag back
+		// to "pending" on every GSSP navigation (e.g. a language switch), leaving
+		// experiment-gated UI — stuck in a loading state forever. Once the client
+		// has resolved experiments, keep its slice. Before resolution (first hydration)
+		// the server payload still wins, preserving SSR experiment-gated rendering.
+		const clientExperiments = state?.experiments;
+		if (
+			clientExperiments &&
+			!(
+				clientExperiments as {
+					isClientSideExperimentResolutionPending?: boolean;
+				}
+			).isClientSideExperimentResolutionPending
+		) {
+			nextState.experiments = clientExperiments;
+		}
+
 		return nextState;
 	}
 

@@ -136,6 +136,69 @@ describe('rootReducer', () => {
 			);
 		});
 
+		it('preserves client-resolved "experiments" so a GSSP navigation does not reset resolution to pending', () => {
+			// Client has resolved experiments from cookies after mount.
+			const current = {
+				...baseState(),
+				experiments: {
+					experiments: { CTA_COPY_LOCALE_EXPERIMENT: 'Treatment' },
+					experimentTracked: {},
+					isLoading: false,
+					isClientSideExperimentResolutionPending: false,
+				},
+			};
+			// Server payload (e.g. from a language switch) is always unresolved.
+			const next = rootReducer(current as any, {
+				type: HYDRATE,
+				payload: {
+					experiments: {
+						experiments: {},
+						experimentTracked: {},
+						isLoading: true,
+						isClientSideExperimentResolutionPending: true,
+					},
+				},
+			});
+
+			expect(
+				(next as any).experiments
+					.isClientSideExperimentResolutionPending,
+			).toBe(false);
+			expect(
+				(next as any).experiments.experiments
+					.CTA_COPY_LOCALE_EXPERIMENT,
+			).toBe('Treatment');
+		});
+
+		it('lets server "experiments" win on the first (still-pending) hydration', () => {
+			// Before client resolution, the flag is still pending — server wins so
+			// SSR experiment-gated rendering is preserved (no hydration mismatch).
+			const current = {
+				...baseState(),
+				experiments: {
+					experiments: {},
+					experimentTracked: {},
+					isLoading: true,
+					isClientSideExperimentResolutionPending: true,
+				},
+			};
+			const next = rootReducer(current as any, {
+				type: HYDRATE,
+				payload: {
+					experiments: {
+						experiments: { SOME_EXPERIMENT: 'Control' },
+						experimentTracked: {},
+						isLoading: false,
+						isClientSideExperimentResolutionPending: true,
+					},
+				},
+			});
+
+			expect((next as any).experiments.experiments.SOME_EXPERIMENT).toBe(
+				'Control',
+			);
+		});
+
 		it('handles HYDRATE with undefined state (first server render)', () => {
 			const next = rootReducer(undefined, {
 				type: HYDRATE,

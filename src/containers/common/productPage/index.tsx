@@ -136,8 +136,14 @@ class ProductPageElements extends Component<TProductPageElementsProps> {
 	}
 
 	componentDidUpdate(prevProps: TProductPageElementsProps) {
-		const { id } = this.props;
-		if (id !== prevProps.id) {
+		const { id, lang } = this.props;
+		// A language switch is a same-route GSSP navigation: `id` is unchanged
+		// but the HYDRATE it triggers wipes client-only slices like the calendar
+		// inventory (never populated by GSSP, not preserved across HYDRATE).
+		// Without refetching, the BookButtonCard CTA waits forever on inventory
+		// that never arrives. Re-initialise client data whenever id OR lang
+		// changes so the inventory (and booking store) are repopulated.
+		if (id !== prevProps.id || lang !== prevProps.lang) {
 			this.onComponentMount();
 		}
 
