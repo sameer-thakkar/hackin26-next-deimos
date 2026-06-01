@@ -18,7 +18,6 @@ import {
 	HEADOUT_HOST,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	QUERY_PARAM,
-	REWRITE_NORMALISED_HREF_MAP,
 	SORT_FILTER_KEYS,
 } from 'Constants/constants';
 
@@ -489,38 +488,179 @@ export const keepKeysBasedOnConstant = (
 	return newQuery;
 };
 
+const getCurrentPublicPathname = (url: string) => {
+	try {
+		return new URL(
+			url,
+			typeof window !== 'undefined' ? window.location.origin : undefined,
+		).pathname;
+	} catch {
+		return url.split('?')[0];
+	}
+};
+
+const getDynamicRouteParamKeys = (pathname = '') =>
+	Array.from(
+		pathname.matchAll(/\[(?:\.\.\.)?([^\]]+)\]/g),
+		match => match[1],
+	);
+
 /**
- * Maps dynamic Next.js URLs to their corresponding canonical URL patterns for rewrite normalization.
- * This function analyzes the href path and returns the appropriate pattern from REWRITE_NORMALISED_HREF_MAP.
+ * Builds the query object that Next keeps for the current route.
  *
- * When adding new page types, ensure you:
- * 1. Add a regex pattern here to detect the route (e.g., /tour/, /cities/)
- * 2. Map it to the corresponding pattern in REWRITE_NORMALISED_HREF_MAP
- *
- * PS: Incase you face the back button issue on a page, adding the regex pattern here should fix it :)
- *
- * Examples:
- * - '/tour/paris-eiffel-tower' → '/:lang/:slug/(.*)e-:id(\\d+)/' (EXPERIENCE_PAGE)
- * - '/cities/paris' → '/:lang/(.*)city-:city/' (CITY_PAGE)
- * - '/category/museums' → '/:lang/(.*)ca-:id(\\d+)/' (CATEGORY_PAGE)
+ * Query-only product/listing updates should expose the new public query params
+ * while preserving dynamic route params like `[lang]` and `[id]`. Those dynamic
+ * params are not always part of the visible URL query string, but many
+ * connected components still read them from `Router.query`.
  */
-const getRewriteNormalisedHrefFromCurrentHref = (href: string) => {
-	if (/tour\//.test(href)) return REWRITE_NORMALISED_HREF_MAP.EXPERIENCE_PAGE;
+const getRouterQueryWithDynamicParams = (query: Record<string, any>) => {
+	const dynamicRouteParamKeys = getDynamicRouteParamKeys(Router.pathname);
 
-	if (/cities\//.test(href)) return REWRITE_NORMALISED_HREF_MAP.CITY_PAGE;
+	return dynamicRouteParamKeys.reduce(
+		(acc, key) => {
+			if (Router.query?.[key] !== undefined) {
+				acc[key] = Router.query[key];
+			}
 
-	if (/category\//.test(href))
-		return REWRITE_NORMALISED_HREF_MAP.CATEGORY_PAGE;
+			return acc;
+		},
+		{ ...query },
+	);
+};
 
-	// Handle collection pages
-	if (/collection\//.test(href))
-		return REWRITE_NORMALISED_HREF_MAP.COLLECTION_PAGE;
+/**
+ * Keeps Next's client router in sync after a manual history update.
+ *
+ * We intentionally avoid `Router.replace(..., { shallow: true })` for
+ * query-only updates because it creates a Next route transition. Product pages
+ * can immediately hand over to Zapdos `/book` after updating the query; queuing
+ * that handoff behind a shallow transition can delay or block the navigation.
+ *
+ * In the current Next runtime, public fields like `router.asPath` and
+ * `router.query` are getter-backed. The mutable source those getters read from
+ * is `router.state`, so update that first. The direct assignment path is only a
+ * legacy fallback for older router shapes.
+ */
+const syncNextRouterState = (
+	asPath: string,
+	routerQuery: Record<string, any>,
+) => {
+	if (!Router.router) return;
 
-	// Handle places-to-visit pages
-	if (/places-to-visit\//.test(href))
-		return REWRITE_NORMALISED_HREF_MAP.PLACES_TO_VISIT_PAGE;
+	const router = Router.router as any;
 
-	return href;
+	if (router.state) {
+		try {
+			router.state = {
+				...router.state,
+				asPath,
+				query: routerQuery,
+			};
+			return;
+		} catch {
+			try {
+				router.state.asPath = asPath;
+				router.state.query = routerQuery;
+				return;
+			} catch {
+				// Fall through to legacy mutable router fields below.
+			}
+		}
+	}
+
+	try {
+		router.asPath = asPath;
+		router.query = routerQuery;
+	} catch {
+		// Next exposes these as getter-only fields in newer builds. The browser
+		// history state is already updated, so avoid breaking follow-up navigation.
+	}
+};
+
+/**
+ * Writes a query-only URL update without starting a Next route transition.
+ *
+ * `history.state.url` stores the concrete Next route plus dynamic params so
+ * back/forward navigation can reconstruct the same route state. `asPath` stays
+ * as the public URL shown in the address bar.
+ */
+const updateBrowserHistoryState = (
+	method: 'pushState' | 'replaceState',
+	url: string,
+	asPath: string,
+	routerQuery: Record<string, any>,
+) => {
+	if (typeof window === 'undefined') return;
+
+	const currentState = window.history.state ?? {};
+	const nextHistoryState = {
+		...currentState,
+		as: asPath,
+		options: {
+			...currentState.options,
+			shallow: true,
+		},
+		url,
+		__N: true,
+	};
+
+	// Keep query-only sync synchronous so follow-up navigations, such as the
+	// Zapdos `/book` handoff, are not queued behind a shallow Next transition.
+	window.history[method](nextHistoryState, '', asPath);
+	syncNextRouterState(asPath, routerQuery);
+};
+
+type TPageQueryNavigationMethod = 'push' | 'replace';
+
+type TUpdatePageQueryParams = {
+	historyMethod: 'pushState' | 'replaceState';
+	options?: Record<string, any>;
+	publicPathname: string;
+	query: Record<string, any>;
+	refreshPage?: boolean;
+	routerMethod: TPageQueryNavigationMethod;
+};
+
+/**
+ * Shared query-navigation core for `replacePageQuery` and `pushPageQuery`.
+ *
+ * It builds both URLs that Next needs:
+ * - `nextPath`: the public URL shown in the browser address bar.
+ * - `nextRoute`: the internal Next route, including dynamic route params.
+ *
+ * For query-only updates, this writes browser history synchronously and then
+ * updates Next router state manually. For `refreshPage`, it delegates to the
+ * requested Router method so the page can perform a full navigation.
+ */
+const updatePageQuery = ({
+	historyMethod,
+	options,
+	publicPathname,
+	query,
+	refreshPage = false,
+	routerMethod,
+}: TUpdatePageQueryParams) => {
+	const routerQuery = getRouterQueryWithDynamicParams(query);
+	const queryString = getStringifiedQueryFromObject(query, options);
+	const routeQueryString = getStringifiedQueryFromObject(
+		routerQuery,
+		options,
+	);
+	const nextRoute = `${Router.pathname}${
+		routeQueryString ? `?${routeQueryString}` : ''
+	}`;
+	const nextPath = `${publicPathname}${queryString ? `?${queryString}` : ''}`;
+
+	if (refreshPage) {
+		Router[routerMethod](nextPath);
+	} else {
+		updateBrowserHistoryState(
+			historyMethod,
+			nextRoute,
+			nextPath,
+			routerQuery,
+		);
+	}
 };
 
 /**
@@ -534,42 +674,28 @@ export const replacePageQuery = (
 	refreshPage = false,
 	options?: Record<string, any>,
 ) => {
-	const locationPathName = Router.asPath.split('?')[0];
-	const locationHref = Router.pathname;
-	if (refreshPage) {
-		Router.replace(
-			{
-				pathname: locationHref,
-				query,
-			},
-			{ pathname: locationPathName, query },
-			{ shallow: true },
-		);
-	} else {
-		const queryString = getStringifiedQueryFromObject(query, options);
-		const url = `${locationHref}${queryString ? `?${queryString}` : ''}`;
-		const asPath = `${locationPathName}${
-			queryString ? `?${queryString}` : ''
-		}`;
-
-		// NextJS internally handles routes for popState using this object (nextHistoryState), and renders the page accordingly.
-		// if for any reason popState misbehaves, its probably because NextJS has changed
-		// something under the hood (at the time of writing this NextJS was v9.5),
-		// check the router module in NextJS and reverify the logic there and match it here.
-		const nextHistoryState = {
-			as: asPath,
-			options: {
-				shallow: true,
-			},
-			url: getRewriteNormalisedHrefFromCurrentHref(url),
-			__N: true,
-		};
-		history.replaceState(nextHistoryState, '', asPath);
-	}
+	updatePageQuery({
+		historyMethod: 'replaceState',
+		options,
+		publicPathname: Router.asPath.split('?')[0],
+		query,
+		refreshPage,
+		routerMethod: 'replace',
+	});
 };
 
-// @ts-expect-error TS(7006): Parameter 'query' implicitly has an 'any' type.
-export const pushPageQuery = (query, refreshPage = false, options) => {
+/**
+ * Pushes a query update while preserving the current public query params.
+ *
+ * This is useful for additive booking/filter flows where the caller supplies
+ * only the changed query keys. Use `refreshPage: true` only when the new query
+ * must be fetched through a full Next navigation.
+ */
+export const pushPageQuery = (
+	query: Record<string, any>,
+	refreshPage = false,
+	options?: Record<string, any>,
+) => {
 	const url =
 		typeof window !== 'undefined' ? window.location?.href : Router.asPath;
 	const currentQuery = getQueryObjectFromUrl(url);
@@ -577,39 +703,15 @@ export const pushPageQuery = (query, refreshPage = false, options) => {
 		...currentQuery,
 		...query,
 	};
-	const locationPathName = url.split('?')[0];
-	const locationHref = Router.pathname;
-	if (refreshPage) {
-		Router.push(
-			{
-				pathname: locationHref,
-				query: newQuery,
-			},
-			{ pathname: locationPathName, query: newQuery },
-			{ shallow: true },
-		);
-	} else {
-		const queryString = getStringifiedQueryFromObject(newQuery, options);
-		const url = `${locationHref}${queryString ? `?${queryString}` : ''}`;
-		const asPath = `${locationPathName}${
-			queryString ? `?${queryString}` : ''
-		}`;
 
-		// NextJS internally handles routes for popState using this object (nextHistoryState), and renders the page accordingly.
-		// if for any reason popState misbehaves, its probably because NextJS has changed
-		// something under the hood (at the time of writing this NextJS was v9.5),
-		// check the router module in NextJS and reverify the logic there and match it here.
-		const nextHistoryState = {
-			as: asPath,
-			options: {
-				shallow: true,
-			},
-			url: getRewriteNormalisedHrefFromCurrentHref(url),
-			__N: true,
-		};
-
-		history.pushState(nextHistoryState, '', asPath);
-	}
+	updatePageQuery({
+		historyMethod: 'pushState',
+		options,
+		publicPathname: getCurrentPublicPathname(url),
+		query: newQuery,
+		refreshPage,
+		routerMethod: 'push',
+	});
 };
 
 export const changePageQuery = (

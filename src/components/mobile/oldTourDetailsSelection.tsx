@@ -233,7 +233,6 @@ const TourDetailsSelection = ({
 				false,
 				false,
 			);
-			// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 			pushPageQuery(
 				{
 					[dateQueryParam]: selectedTourDate,
@@ -374,7 +373,6 @@ const TourDetailsSelection = ({
 					false,
 					false,
 				);
-				// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 				pushPageQuery(getSanitizedTourPaxQuery(people, tourId), false);
 				jumpToStep(currentStep + 1);
 				jumpToSubstep(COMBO_SUBSTEP.DATE_TIME);

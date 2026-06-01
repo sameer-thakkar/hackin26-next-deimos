@@ -1,3 +1,4 @@
+import Router from 'next/router';
 import MockDate from 'mockdate';
 
 import {
@@ -12,7 +13,32 @@ import {
 	getTourFromUrl,
 	getVariantFromUrl,
 	isQueryValid,
+	pushPageQuery,
+	replacePageQuery,
 } from './urlUtils';
+
+jest.mock('next/router', () => ({
+	__esModule: true,
+	default: {
+		asPath: '/',
+		pathname: '/',
+		query: {},
+		push: jest.fn(),
+		replace: jest.fn(),
+		router: {
+			state: {
+				asPath: '/',
+				query: {},
+			},
+			get asPath() {
+				return this.state.asPath;
+			},
+			get query() {
+				return this.state.query;
+			},
+		},
+	},
+}));
 
 const getLocationObject = ({
 	date = '2024-03-14',
@@ -50,6 +76,7 @@ describe('test urlUtils', () => {
 
 	afterEach(() => {
 		MockDate.reset();
+		jest.restoreAllMocks();
 	});
 
 	it('util > isQueryValid', () => {
@@ -99,6 +126,121 @@ describe('test urlUtils', () => {
 		expect(getLocationObjectFromRouter(query, pathname, asPath)).toEqual(
 			expected,
 		);
+	});
+
+	describe('page query navigation helpers', () => {
+		const productPath =
+			'/en/london-theatre-tickets/lion-king-tickets-e-3023';
+
+		beforeEach(() => {
+			Object.assign(Router, {
+				asPath: `${productPath}?date=2026-06-01`,
+				pathname: '/[lang]/tour/[id]',
+				query: {
+					id: '3023',
+					lang: 'en',
+					date: '2026-06-01',
+				},
+			});
+			Object.assign((Router.router as any).state, {
+				asPath: `${productPath}?date=2026-06-01`,
+				query: {
+					id: '3023',
+					lang: 'en',
+					date: '2026-06-01',
+				},
+			});
+
+			window.location.href = `http://localhost${productPath}?date=2026-06-01`;
+		});
+
+		it('util > replacePageQuery syncs query state without starting a Next route transition', () => {
+			const replaceSpy = jest
+				.spyOn(Router, 'replace')
+				.mockResolvedValue(true);
+			const replaceStateSpy = jest.spyOn(window.history, 'replaceState');
+
+			replacePageQuery(
+				{ date: '2026-06-02', time: '19:30:00' },
+				false,
+				{},
+			);
+
+			expect(replaceSpy).not.toHaveBeenCalled();
+			expect(replaceStateSpy).toHaveBeenCalledWith(
+				{
+					as: `${productPath}?date=2026-06-02&time=19%3A30%3A00`,
+					options: {
+						shallow: true,
+					},
+					url: '/[lang]/tour/[id]?date=2026-06-02&id=3023&lang=en&time=19%3A30%3A00',
+					__N: true,
+				},
+				'',
+				`${productPath}?date=2026-06-02&time=19%3A30%3A00`,
+			);
+			expect(Router.router?.asPath).toBe(
+				`${productPath}?date=2026-06-02&time=19%3A30%3A00`,
+			);
+			expect(Router.router?.query).toEqual({
+				date: '2026-06-02',
+				id: '3023',
+				lang: 'en',
+				time: '19:30:00',
+			});
+		});
+
+		it('util > replacePageQuery can refresh page data without shallow routing', () => {
+			const replaceSpy = jest
+				.spyOn(Router, 'replace')
+				.mockResolvedValue(true);
+
+			replacePageQuery({ date: '2026-06-02' }, true, {});
+
+			expect(replaceSpy).toHaveBeenCalledWith(
+				`${productPath}?date=2026-06-02`,
+			);
+		});
+
+		it('util > pushPageQuery preserves current query without starting a Next route transition', () => {
+			const pushSpy = jest.spyOn(Router, 'push').mockResolvedValue(true);
+			const pushStateSpy = jest.spyOn(window.history, 'pushState');
+
+			pushPageQuery({ time: '20:00:00' }, false, {});
+
+			expect(pushSpy).not.toHaveBeenCalled();
+			expect(pushStateSpy).toHaveBeenCalledWith(
+				{
+					as: `${productPath}?date=2026-06-01&time=20%3A00%3A00`,
+					options: {
+						shallow: true,
+					},
+					url: '/[lang]/tour/[id]?date=2026-06-01&id=3023&lang=en&time=20%3A00%3A00',
+					__N: true,
+				},
+				'',
+				`${productPath}?date=2026-06-01&time=20%3A00%3A00`,
+			);
+			expect(Router.router?.asPath).toBe(
+				`${productPath}?date=2026-06-01&time=20%3A00%3A00`,
+			);
+			expect(Router.router?.query).toEqual({
+				date: '2026-06-01',
+				id: '3023',
+				lang: 'en',
+				time: '20:00:00',
+			});
+		});
+
+		it('util > pushPageQuery can refresh page data without shallow routing', () => {
+			const pushSpy = jest.spyOn(Router, 'push').mockResolvedValue(true);
+
+			pushPageQuery({ time: '20:00:00' }, true, {});
+
+			expect(pushSpy).toHaveBeenCalledWith(
+				`${productPath}?date=2026-06-01&time=20%3A00%3A00`,
+			);
+		});
 	});
 
 	it('util > getDateFromUrl', () => {

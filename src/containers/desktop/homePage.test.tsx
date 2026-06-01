@@ -171,7 +171,7 @@ describe('Desktop >> Home Page', () => {
 		);
 		expect(seeAllCtas[0]).toHaveAttribute('href', '/es/cities');
 		expect(
-			[...seeAllCtas].some(
+			Array.from(seeAllCtas).some(
 				cta => cta.getAttribute('href') === '/es/collections',
 			),
 		).toBe(true);

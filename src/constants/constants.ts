@@ -1527,14 +1527,6 @@ export const SECURITY_COMPLIANCE_SVG =
 
 export const SEARCHABLE_MODAL_MIN_ITEMS = 10;
 
-export const REWRITE_NORMALISED_HREF_MAP = {
-	EXPERIENCE_PAGE: '/:lang/:slug/(.*)e-:id(\\d+)/',
-	CATEGORY_PAGE: '/:lang/(.*)ca-:id(\\d+)/',
-	COLLECTION_PAGE: '/:lang/(.*)c-:id(\\d+)/',
-	PLACES_TO_VISIT_PAGE: '/:lang/(.*)pv-:city/',
-	CITY_PAGE: '/:lang/(.*)city-:city/',
-};
-
 export const CITIES_SITEMAP_PATH = '/cities';
 
 export const NEXT_LOCATION_PAGE_PATH = {
