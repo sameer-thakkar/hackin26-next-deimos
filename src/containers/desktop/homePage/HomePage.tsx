@@ -9,7 +9,6 @@ import type { TSwiperRefActions } from '@headout/espeon/components/common/Custom
 
 import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
-import BrandPositionCarousel from 'Components/common/BrandPositionCarousel';
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
@@ -48,6 +47,13 @@ import {
 	TOP_RECOMMENDATIONS_ARIA_LABEL,
 } from './constants';
 import type { THomePageProps } from './types';
+
+const BrandPositionCarousel = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'desktopHomeBrandPositionCarousel' */ 'Components/common/BrandPositionCarousel'
+		),
+);
 
 const ReviewsSection = dynamic(
 	() =>

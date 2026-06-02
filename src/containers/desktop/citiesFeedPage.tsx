@@ -16,7 +16,6 @@ import { Masthead } from '@headout/espeon/components/Masthead';
 
 import withCookies from 'HOC/withCookies';
 
-import BrandPositionCarousel from 'Components/common/BrandPositionCarousel';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import HowHOWorksCarouselSlice from 'Components/common/howHOWorksCarouselSlice';
@@ -79,6 +78,13 @@ import {
 	PAGE_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
+
+const BrandPositionCarousel = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'desktopCitiesBrandPositionCarousel' */ 'Components/common/BrandPositionCarousel'
+		),
+);
 
 const BlogsSection = dynamic(
 	() =>
