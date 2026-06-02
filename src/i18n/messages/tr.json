@@ -964,7 +964,8 @@
 			"RATINGS_DESCRIPTION": "Güncel değerlendirmeleri inceleyin",
 			"OVERVIEW_LABEL": "Ziyaretçi rehberi",
 			"AUTHORISED_LABEL": "Headout is an authorized and trusted partner of this venue",
-			"OVERVIEW_DESCRIPTION": "Mutlaka görmeniz gerekenler ve önemli bilgiler"
+			"OVERVIEW_DESCRIPTION": "Mutlaka görmeniz gerekenler ve önemli bilgiler",
+			"CURATED_DESCRIPTION": "Zor kısmı biz hallettik - Yüzlercesi arasından en iyi {0} deneyimleri burada; daha kolay seçim yapıp daha çok gezme fırsatı."
 		}
 	},
 	"TOP_ATTRACTION": {

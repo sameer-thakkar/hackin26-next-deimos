@@ -964,7 +964,8 @@
 			"RATINGS_DESCRIPTION": "看看他们怎么说",
 			"OVERVIEW_LABEL": "游客指南",
 			"AUTHORISED_LABEL": "Headout is an authorized and trusted partner of this venue",
-			"OVERVIEW_DESCRIPTION": "必看亮点& 关键信息"
+			"OVERVIEW_DESCRIPTION": "必看亮点& 关键信息",
+			"CURATED_DESCRIPTION": "我们已经完成了艰巨的工作--从数百个{0} 体验中找出最佳体验，让您轻松选择。"
 		}
 	},
 	"TOP_ATTRACTION": {

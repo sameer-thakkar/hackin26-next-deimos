@@ -964,7 +964,8 @@
 			"RATINGS_DESCRIPTION": "Leggi le ultime recensioni",
 			"OVERVIEW_LABEL": "Panoramica",
 			"AUTHORISED_LABEL": "Headout is an authorized and trusted partner of this venue",
-			"OVERVIEW_DESCRIPTION": "{0}: tutto quello che devi sapere"
+			"OVERVIEW_DESCRIPTION": "{0}: tutto quello che devi sapere",
+			"CURATED_DESCRIPTION": "Ci abbiamo pensato noi. Ecco {0} esperienze top selezionate su centinaia."
 		}
 	},
 	"TOP_ATTRACTION": {

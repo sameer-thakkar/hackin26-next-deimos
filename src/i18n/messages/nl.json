@@ -964,7 +964,8 @@
 			"RATINGS_DESCRIPTION": "Lees onze recente beoordelingen",
 			"OVERVIEW_LABEL": "Overzicht",
 			"AUTHORISED_LABEL": "Headout is an authorized and trusted partner of this venue",
-			"OVERVIEW_DESCRIPTION": "Alles wat je moet weten over {0}"
+			"OVERVIEW_DESCRIPTION": "Alles wat je moet weten over {0}",
+			"CURATED_DESCRIPTION": "Wij hebben ons best gedaan. Hier zijn {0} topervaringen geselecteerd uit honderden."
 		}
 	},
 	"TOP_ATTRACTION": {
@@ -3351,7 +3352,10 @@
 							{
 								"text": "Uw Persoonsgegevens worden op onze servers bewaard gedurende de periode die nodig is voor het doel waarvoor deze gegevens zijn verzameld. Wij kunnen uw Persoonsgegevens echter voor een langere periode bewaren, indien de wet dit vereist. Hier vindt u een schema voor het bewaren van gegevens waarin de bewaarperiode voor elke categorie van informatie die van u wordt verzameld verder wordt uitgelegd:",
 								"tableData": {
-									"headers": ["Informatie", "Bewaarperiode"],
+									"headers": [
+										"Informatie",
+										"Bewaarperiode"
+									],
 									"rows": [
 										[
 											"Boekingsgegevens, check-in gegevens, gegevens over speciale verzoeken",
@@ -3876,7 +3880,9 @@
 			},
 			{
 				"title": "Diskwalificatie",
-				"items": ["Frauduleus gedrag kan leiden tot diskwalificatie."]
+				"items": [
+					"Frauduleus gedrag kan leiden tot diskwalificatie."
+				]
 			},
 			{
 				"title": "Beperking van aansprakelijkheid",

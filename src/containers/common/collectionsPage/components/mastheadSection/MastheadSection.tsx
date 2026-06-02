@@ -33,6 +33,7 @@ export const MastheadSection = ({
 	const {
 		collection,
 		headingText,
+		descriptionText,
 		imageUrl,
 		videoUrl,
 		ratingsInfo,
@@ -102,7 +103,7 @@ export const MastheadSection = ({
 		<>
 			<Masthead
 				headingText={headingText}
-				descriptionText={intl.t('COLLECTIONS_PAGE.HEADER.DESCRIPTION')}
+				descriptionText={descriptionText}
 				dataQAPrefix='qaid-collection-header'
 				badges={bannerBadges}
 				bannerImageAlt={collection.displayName ?? ''}

@@ -964,7 +964,8 @@
 			"RATINGS_DESCRIPTION": "Прочитать свежие отзывы",
 			"OVERVIEW_LABEL": "Путеводитель путешественника",
 			"AUTHORISED_LABEL": "Headout is an authorized and trusted partner of this venue",
-			"OVERVIEW_DESCRIPTION": "Основные достопримечательности и важная информация"
+			"OVERVIEW_DESCRIPTION": "Основные достопримечательности и важная информация",
+			"CURATED_DESCRIPTION": "Мы всё подготовили - посетите {0}, мы подобрали лучшие развлечения чтобы вам было проще выбрать."
 		}
 	},
 	"TOP_ATTRACTION": {

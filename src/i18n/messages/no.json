@@ -964,7 +964,8 @@
 			"RATINGS_DESCRIPTION": "Les de nyligste anmeldelsene",
 			"OVERVIEW_LABEL": "Besøksguide",
 			"AUTHORISED_LABEL": "Headout is an authorized and trusted partner of this venue",
-			"OVERVIEW_DESCRIPTION": "Høydepunkter og viktig informasjon"
+			"OVERVIEW_DESCRIPTION": "Høydepunkter og viktig informasjon",
+			"CURATED_DESCRIPTION": "Vi har tatt grovarbeidet. Finn bare de beste {0} opplevelsene av flere hundre, slik at det blir lett for deg å velge."
 		}
 	},
 	"TOP_ATTRACTION": {

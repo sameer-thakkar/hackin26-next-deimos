@@ -964,7 +964,8 @@
 			"RATINGS_DESCRIPTION": "Citiți recenziile noastre recente",
 			"OVERVIEW_LABEL": "Ghid pentru vizitatori",
 			"AUTHORISED_LABEL": "Headout is an authorized and trusted partner of this venue",
-			"OVERVIEW_DESCRIPTION": "Atracții de neratat & informații esențiale"
+			"OVERVIEW_DESCRIPTION": "Atracții de neratat & informații esențiale",
+			"CURATED_DESCRIPTION": "Am făcut noi munca grea – găsiți doar cele mai bune experiențe {0} dintre sute de opțiuni, pentru ca dvs. să alegeți cu ușurință."
 		}
 	},
 	"TOP_ATTRACTION": {

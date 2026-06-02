@@ -119,6 +119,21 @@ export const getHeadingText = (
 		: collection.displayName;
 };
 
+export const getDescriptionText = (
+	collection: { content?: { subtext?: string } } | undefined,
+	isCurated: boolean,
+	poiCount: number,
+	intl: TMastheadIntl,
+) => {
+	if (!collection) return '';
+	return isCurated
+		? intl.formatMessage(
+				'COLLECTIONS_PAGE.HEADER.CURATED_DESCRIPTION',
+				poiCount,
+		  )
+		: collection.content?.subtext || '';
+};
+
 export const getRankingText = (
 	cityDisplayName: string | undefined,
 	hasRanking: boolean,

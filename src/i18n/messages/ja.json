@@ -964,7 +964,8 @@
 			"RATINGS_DESCRIPTION": "彼らのコメントを見る",
 			"OVERVIEW_LABEL": "ビジターガイド",
 			"AUTHORISED_LABEL": "Headout is an authorized and trusted partner of this venue",
-			"OVERVIEW_DESCRIPTION": "必見のハイライト主要情報"
+			"OVERVIEW_DESCRIPTION": "必見のハイライト主要情報",
+			"CURATED_DESCRIPTION": "数百の体験談の中から、最高の{0} 体験談だけを見つけ、簡単に選ぶことができます。"
 		}
 	},
 	"TOP_ATTRACTION": {

@@ -964,7 +964,8 @@
 			"RATINGS_DESCRIPTION": "고객 의견 보기",
 			"OVERVIEW_LABEL": "방문자 가이드",
 			"AUTHORISED_LABEL": "Headout is an authorized and trusted partner of this venue",
-			"OVERVIEW_DESCRIPTION": "꼭 봐야 할 하이라이트 & 주요 정보"
+			"OVERVIEW_DESCRIPTION": "꼭 봐야 할 하이라이트 & 주요 정보",
+			"CURATED_DESCRIPTION": "수백 개의 체험 중에서 최고의 {0} 체험만을 엄선하여 쉽게 선택할 수 있도록 노력했습니다."
 		}
 	},
 	"TOP_ATTRACTION": {
@@ -3500,7 +3501,11 @@
 				]
 			},
 			"PARIS": {
-				"MWEB_ExperienceName": ["에펠탑", "센느강 크루즈", "노트르담"],
+				"MWEB_ExperienceName": [
+					"에펠탑",
+					"센느강 크루즈",
+					"노트르담"
+				],
 				"DWEB_ExperienceName": [
 					"에펠탑의 숨막히는 전망",
 					"센 강을 따라 즐기는 크루즈",

@@ -964,7 +964,8 @@
 			"RATINGS_DESCRIPTION": "Przeczytaj nasze ostatnie recenzje",
 			"OVERVIEW_LABEL": "Przewodnik dla odwiedzających",
 			"AUTHORISED_LABEL": "Headout is an authorized and trusted partner of this venue",
-			"OVERVIEW_DESCRIPTION": "Obowiązkowe atrakcje i ważne informacje"
+			"OVERVIEW_DESCRIPTION": "Obowiązkowe atrakcje i ważne informacje",
+			"CURATED_DESCRIPTION": "Wykonaliśmy trudną robotę za Ciebie – wybraliśmy tylko najlepsze wycieczki w: {0}, żeby ułatwić Ci wybór."
 		}
 	},
 	"TOP_ATTRACTION": {

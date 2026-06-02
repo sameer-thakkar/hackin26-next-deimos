@@ -2,11 +2,13 @@ import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { shallow } from 'zustand/shallow';
 import { getCityByCode, getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { generateProductListKey } from 'Zustand/slices/productList/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import type { TUseMastheadDataOptions } from 'Containers/common/collectionsPage/components/mastheadSection/types';
 import {
 	getCollectionRanking,
+	getDescriptionText,
 	getHeadingText,
 	getRankingText,
 	hasTopRanking,
@@ -25,6 +27,7 @@ import {
 	CURATED_HEADER_COLLECTION_IDS,
 	DEVICE_TYPE,
 	FALLBACK_GUEST_COUNT,
+	SORT_MODE_KEY,
 } from 'Constants/constants';
 
 export const useMastheadData = ({
@@ -126,9 +129,27 @@ export const useMastheadData = ({
 			? FALLBACK_GUEST_COUNT
 			: Math.floor(guestCount / 1e6);
 
+	const productListKey = useMemo(
+		() =>
+			generateProductListKey({
+				identifier: collectionId,
+				sortType: SORT_MODE_KEY.POPULARITY,
+			}),
+		[collectionId],
+	);
+
+	const poiCount = useZStore(
+		state => state.productList[productListKey]?.length || 0,
+	);
+
 	const headingText = useMemo(
 		() => getHeadingText(collection, isCurated, intl),
 		[collection, isCurated, intl],
+	);
+
+	const descriptionText = useMemo(
+		() => getDescriptionText(collection, isCurated, poiCount, intl),
+		[collection, isCurated, poiCount, intl],
 	);
 
 	const ratingsInfo = collection?.ratings
@@ -157,6 +178,7 @@ export const useMastheadData = ({
 	return {
 		collection,
 		headingText,
+		descriptionText,
 		imageUrl,
 		videoUrl,
 		ratingsInfo,
