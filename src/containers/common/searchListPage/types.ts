@@ -40,7 +40,10 @@ export type TSearchListPageProps = {
 	worldWideSearchResults?: any;
 	onMountDispatch?: (args: TSearchListDispatchArgs) => void;
 	showMorePressed?: (args: TSearchListShowMoreArgs) => void;
-	onAddWorldWideProduct?: (args: { query: string }) => void;
+	onAddWorldWideProduct?: (args: {
+		query: string;
+		cityHasResults?: boolean;
+	}) => void;
 	onUrlChange?: (args: TSearchListUrlChangeArgs) => void;
 	zState?: TSearchListZState;
 	isFetchingCityBasedResults?: boolean;

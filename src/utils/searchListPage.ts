@@ -307,7 +307,13 @@ const mapDispatchToProps = (dispatch: any, ownProps: TSearchListPageProps) => ({
 			);
 		}
 	},
-	onAddWorldWideProduct({ query }: { query: string }) {
+	onAddWorldWideProduct({
+		query,
+		cityHasResults = true,
+	}: {
+		query: string;
+		cityHasResults?: boolean;
+	}) {
 		const lang = ownProps.params?.lang;
 		if (query) {
 			dispatch(
@@ -316,7 +322,11 @@ const mapDispatchToProps = (dispatch: any, ownProps: TSearchListPageProps) => ({
 					query,
 					lang,
 					isWorldWideSearch: true,
-					limit: SEARCH_SECONDARY_EXPERIENCES_LIMIT,
+					// When the city search returns nothing, worldwide becomes the
+					// primary (split) section, so fetch the larger primary limit.
+					limit: cityHasResults
+						? SEARCH_SECONDARY_EXPERIENCES_LIMIT
+						: SEARCH_PRIMARY_EXPERIENCES_LIMIT,
 				}),
 			);
 			if (PlatformUtils.isDesktop())

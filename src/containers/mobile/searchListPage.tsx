@@ -134,7 +134,11 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 			!isFetchingCityBasedResults &&
 			!hasSearchResults(worldWideSearchResults)
 		) {
-			onAddWorldWideProduct?.({ query: query ?? '' });
+			const cityHasResults = !!(
+				cityBasedSearchResults?.products?.hits?.length ||
+				cityBasedSearchResults?.collections?.hits?.length
+			);
+			onAddWorldWideProduct?.({ query: query ?? '', cityHasResults });
 		}
 		if (
 			haveSearchResultsLoaded({

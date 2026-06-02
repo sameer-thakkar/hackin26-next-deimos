@@ -116,7 +116,11 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 			!isFetchingCityBasedResults &&
 			!hasSearchResults(worldWideSearchResults)
 		) {
-			onAddWorldWideProduct?.({ query: query ?? '' });
+			const cityHasResults = !!(
+				cityBasedSearchResults?.products?.hits?.length ||
+				cityBasedSearchResults?.collections?.hits?.length
+			);
+			onAddWorldWideProduct?.({ query: query ?? '', cityHasResults });
 		}
 		if (
 			haveSearchResultsLoaded({
@@ -161,6 +165,11 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 			  hasSearchResults(worldWideSearchResults)
 			: hasSearchResults(worldWideSearchResults);
 
+		const hasCityBasedSearchResults = !!(
+			cityBasedSearchResults?.collections?.hits?.length ||
+			cityBasedSearchResults?.products?.hits?.length
+		);
+
 		const resultFound =
 			hasResponseForCurrentQuery &&
 			checkSearchListResults(
@@ -192,7 +201,7 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 					</SearchedQueryHeading>
 				</Conditional>
 
-				<Conditional if={!!cityBasedSearchResults}>
+				<Conditional if={!!hasCityBasedSearchResults}>
 					<ProductCollectionSection
 						searchResults={cityBasedSearchResults}
 						isCityBasedSearch={true}
@@ -218,9 +227,9 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 						citiesMap={cityMap}
 						lang={lang}
 						isFetching={isWorldWideFetching}
-						hideCollectionSection={!cityBasedSearchResults}
-						hasCitySearchResults={!!cityBasedSearchResults}
-						splitExperiences={!cityBasedSearchResults}
+						hideCollectionSection={!hasCityBasedSearchResults}
+						hasCitySearchResults={!!hasCityBasedSearchResults}
+						splitExperiences={!hasCityBasedSearchResults}
 					/>
 				</Conditional>
 			</div>
