@@ -455,8 +455,9 @@ export const CUSTOM_HEADER = {
 	SEARCH_SORT_CAT_SUB_CAT: 'x-headout-search-sort-cat-subcat',
 };
 
-const CHANNEL_NAME_ID_MAP = {
+export const CHANNEL_NAME_ID_MAP = {
 	TTD: '6',
+	OPENAI: '13',
 };
 
 export const HEADER = {

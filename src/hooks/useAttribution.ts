@@ -4,7 +4,12 @@ import Cookies from 'nookies';
 import { partialObjectEquals } from 'Utils/gen';
 import { getNakedDomain } from 'Utils/urlUtils';
 
-import { COOKIE, QUERY_PARAM, TIME } from 'Constants/constants';
+import {
+	CHANNEL_NAME_ID_MAP,
+	COOKIE,
+	QUERY_PARAM,
+	TIME,
+} from 'Constants/constants';
 
 type THOAttribution = {
 	ci?: string | null; // Channel Id
@@ -23,6 +28,8 @@ type THOAttribution = {
 const MAX_ATTRIBUTION_LENGTH = 10;
 const BLACK_LISTED_ROUTES = ['/book/'];
 const CM_SEPARATOR = '_';
+// utm_source values that identify OpenAI ads traffic (campaign-driven).
+const OPENAI_UTM_SOURCES = ['openai', 'chatgpt'];
 
 const useAttribution = () => {
 	const onAttemptAttribution = useCallback(() => {
@@ -52,6 +59,12 @@ const useAttribution = () => {
 		const adgroupId = searchParams.get(QUERY_PARAM.ADGROUP_ID);
 		const device = searchParams.get(QUERY_PARAM.DEVICE);
 		const keywordParam = searchParams.get(QUERY_PARAM.KEYWORD);
+		// OpenAI ads traffic is identified by a campaign `utm_source` of
+		// openai/chatgpt; stamp our channel id for it.
+		const isOpenAiUtmSource =
+			!!utmSource && OPENAI_UTM_SOURCES.includes(utmSource.toLowerCase());
+		const effectiveCi =
+			ci ?? (isOpenAiUtmSource ? CHANNEL_NAME_ID_MAP.OPENAI : null);
 
 		const currentHost = getNakedDomain(host);
 
@@ -148,9 +161,9 @@ const useAttribution = () => {
 				break;
 			}
 			// external traffic
-			case !isInlinkTraffic && !!ci?.length:
+			case !isInlinkTraffic && !!effectiveCi?.length:
 				currentAttr.push({
-					ci,
+					ci: effectiveCi,
 					...(referrer && { ref: referrer }),
 					...(cm && { cm }),
 					lp: queryStrippedHref,
@@ -161,9 +174,9 @@ const useAttribution = () => {
 
 			// Direct Traffic but has some channel identifers.
 			// or referrer hidden / blocked.
-			case isDirectTraffic && (!!ci?.length || !!cm?.length):
+			case isDirectTraffic && (!!effectiveCi?.length || !!cm?.length):
 				currentAttr.push({
-					...(ci && { ci }),
+					...(effectiveCi && { ci: effectiveCi }),
 					...(cm && { cm }),
 					lp: queryStrippedHref,
 					ts: Date.now(),
