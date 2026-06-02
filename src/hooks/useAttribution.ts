@@ -23,6 +23,7 @@ type THOAttribution = {
 	adgroupId?: string | null; // Adgroup ID
 	device?: string | null; // Device
 	keyword?: string | null; // Keyword
+	oppref?: string | null; // Organic Partner Preference (forwarded from URL)
 };
 
 const MAX_ATTRIBUTION_LENGTH = 10;
@@ -65,6 +66,10 @@ const useAttribution = () => {
 			!!utmSource && OPENAI_UTM_SOURCES.includes(utmSource.toLowerCase());
 		const effectiveCi =
 			ci ?? (isOpenAiUtmSource ? CHANNEL_NAME_ID_MAP.OPENAI : null);
+
+		// OpenAI populates `oppref` automatically in the landing URL.
+		// Forward it to h-attr only when the utm_source eligibility is met.
+		const opprefParam = searchParams.get(QUERY_PARAM.OPPREF);
 
 		const currentHost = getNakedDomain(host);
 
@@ -157,6 +162,7 @@ const useAttribution = () => {
 					ts: Date.now(),
 					...(referrer && { ref: referrer }),
 					lp: queryStrippedHref,
+					...(isOpenAiUtmSource && opprefParam && { oppref: opprefParam }),
 				});
 				break;
 			}
@@ -169,6 +175,7 @@ const useAttribution = () => {
 					lp: queryStrippedHref,
 					ts: Date.now(),
 					...campaignIdsMap,
+					...(isOpenAiUtmSource && opprefParam && { oppref: opprefParam }),
 				});
 				break;
 
@@ -181,6 +188,7 @@ const useAttribution = () => {
 					lp: queryStrippedHref,
 					ts: Date.now(),
 					...campaignIdsMap,
+					...(isOpenAiUtmSource && opprefParam && { oppref: opprefParam }),
 				});
 				break;
 
@@ -191,6 +199,7 @@ const useAttribution = () => {
 					ts: Date.now(),
 					ref: referrer,
 					...campaignIdsMap,
+					...(isOpenAiUtmSource && opprefParam && { oppref: opprefParam }),
 				});
 				break;
 
@@ -200,6 +209,7 @@ const useAttribution = () => {
 					lp: queryStrippedHref,
 					ts: Date.now(),
 					...campaignIdsMap,
+					...(isOpenAiUtmSource && opprefParam && { oppref: opprefParam }),
 				});
 		}
 
