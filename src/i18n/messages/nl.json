@@ -807,6 +807,9 @@
 	"SEARCH_LIST_PAGE": {
 		"WORLD_COLLECTION": "Wereldwijde Collecties",
 		"WORLD_EXPERIENCES": "Wereldwijde Ervaringen",
+		"BROWSE_EXPERIENCES": "Ervaringen ontdekken",
+		"BROWSE_EXPERIENCES_IN": "Ervaringen in {cityName} ontdekken",
+		"SIMILAR_EXPERIENCES": "Vergelijkbare ervaringen die je geweldig zult vinden",
 		"SHOWING_RESULTS": "Toon resultaten voor",
 		"NO_RESULT_FOUND": "Geen resulaten gevonden",
 		"NO_RESULT_TITLE": "We zijn net zo verbaasd als jij",

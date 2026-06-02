@@ -1560,6 +1560,12 @@ export const PERSONA_PAGE_SECTIONS = {
 
 export const GLOBAL_CITY_CODE = 'GLOBAL';
 export const WORLD_WIDE_CITY_CODE = 'worldwide';
+
+// Search list page experiences fetch/split sizing
+export const SEARCH_PRIMARY_EXPERIENCES_LIMIT = 16; // split section initial fetch
+export const SEARCH_SECONDARY_EXPERIENCES_LIMIT = 8; // secondary worldwide fetch
+export const SEARCH_EXPERIENCES_BROWSE_COUNT = 8; // first-N shown under "Browse"
+
 export const ALL_COLLECTIONS = 'ALL_COLLECTIONS';
 export const ALL_SUB_CATEGORIES = 'ALL_SUB_CATEGORIES';
 export const BOOKING_API_FLOW_EVENTS = {

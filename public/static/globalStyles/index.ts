@@ -450,7 +450,7 @@ export const globalStyles = defineGlobalStyles({
 		justifyContent: 'center',
 		width: '1.875rem',
 	},
-	'.search-page-wrapper': { paddingTop: '1.25rem' },
+	// '.search-page-wrapper': { paddingTop: '1.25rem' },
 	'.core-dropdown-wrapper .core-dropdown': { position: 'relative' },
 	'.core-dropdown-wrapper .core-dropdown .selected-list-item': {
 		alignItems: 'center',

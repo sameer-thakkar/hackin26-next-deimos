@@ -32,6 +32,7 @@ export const fetchSearchResults =
 		// @ts-expect-error TS(7031): Binding element 'req' implicitly has an 'any' type... Remove this comment to see the full error message
 		req,
 		isWorldWideSearch = false,
+		limit = 24,
 	}) =>
 	(dispatch: any, getState: any) => {
 		const normalizedCityCode = normalizeSearchCityCode(cityCode);
@@ -48,7 +49,6 @@ export const fetchSearchResults =
 			code && code.toLowerCase() !== WORLD_WIDE_CITY_CODE
 				? `&city=${code}`
 				: '';
-		const limit = 24;
 		const type = productOnly ? 'product-cards' : 'collection-cards';
 		const currencyCode = getCurrentCurrency(getState()) || 'USD';
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);

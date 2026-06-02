@@ -807,6 +807,9 @@
 	"SEARCH_LIST_PAGE": {
 		"WORLD_COLLECTION": "Koleksi di Seluruh Dunia",
 		"WORLD_EXPERIENCES": "Pengalaman di Seluruh Dunia",
+		"BROWSE_EXPERIENCES": "Jelajahi pengalaman",
+		"BROWSE_EXPERIENCES_IN": "Jelajahi pengalaman di {cityName}",
+		"SIMILAR_EXPERIENCES": "Pengalaman serupa yang akan Anda sukai",
 		"SHOWING_RESULTS": "Menampilkan hasil untuk",
 		"NO_RESULT_FOUND": "Hmm, no results found.",
 		"NO_RESULT_TITLE": "We're as puzzled as you are",

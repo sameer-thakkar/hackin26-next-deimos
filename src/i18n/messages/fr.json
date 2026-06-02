@@ -807,6 +807,9 @@
 	"SEARCH_LIST_PAGE": {
 		"WORLD_COLLECTION": "Collections dans le monde entier",
 		"WORLD_EXPERIENCES": "Expériences dans le monde entier",
+		"BROWSE_EXPERIENCES": "Découvrir des expériences",
+		"BROWSE_EXPERIENCES_IN": "Découvrir des expériences à {cityName}",
+		"SIMILAR_EXPERIENCES": "Des expériences similaires qui vous plairont",
 		"SHOWING_RESULTS": "Résultats pour",
 		"NO_RESULT_FOUND": "Aucun résultat trouvé",
 		"NO_RESULT_TITLE": "Nous sommes aussi confus que vous...",

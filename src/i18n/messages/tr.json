@@ -807,6 +807,9 @@
 	"SEARCH_LIST_PAGE": {
 		"WORLD_COLLECTION": "Dünya Çapındaki Koleksiyonlar",
 		"WORLD_EXPERIENCES": "Dünya Çapındaki Deneyimler",
+		"BROWSE_EXPERIENCES": "Deneyimleri keşfedin",
+		"BROWSE_EXPERIENCES_IN": "{cityName} konumundaki deneyimleri keşfedin",
+		"SIMILAR_EXPERIENCES": "Hoşunuza gidecek benzer deneyimler",
 		"SHOWING_RESULTS": "Arama sonuçları",
 		"NO_RESULT_FOUND": "Maalesef bir sonuç bulunamadı.",
 		"NO_RESULT_TITLE": "Biz de sizin kadar şaşkınız",

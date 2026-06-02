@@ -807,6 +807,9 @@
 	"SEARCH_LIST_PAGE": {
 		"WORLD_COLLECTION": "전세계 콜렉션",
 		"WORLD_EXPERIENCES": "전세계 상품",
+		"BROWSE_EXPERIENCES": "체험 둘러보기",
+		"BROWSE_EXPERIENCES_IN": "{cityName}의 체험 둘러보기",
+		"SIMILAR_EXPERIENCES": "마음에 들 만한 비슷한 체험",
 		"SHOWING_RESULTS": "검색 결과:",
 		"NO_RESULT_FOUND": "결과가 없습니다",
 		"NO_RESULT_TITLE": "We're as puzzled as you are",

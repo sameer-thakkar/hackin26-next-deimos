@@ -807,6 +807,9 @@
 	"SEARCH_LIST_PAGE": {
 		"WORLD_COLLECTION": "Samlinger fra hele verden",
 		"WORLD_EXPERIENCES": "Oplevelser i hele verden",
+		"BROWSE_EXPERIENCES": "Udforsk oplevelser",
+		"BROWSE_EXPERIENCES_IN": "Udforsk oplevelser i {cityName}",
+		"SIMILAR_EXPERIENCES": "Lignende oplevelser, du vil elske",
 		"SHOWING_RESULTS": "Viser resultater for",
 		"NO_RESULT_FOUND": "Hmm, der blev ikke fundet nogen resultater.",
 		"NO_RESULT_TITLE": "Vi er lige så forundrede som dig",

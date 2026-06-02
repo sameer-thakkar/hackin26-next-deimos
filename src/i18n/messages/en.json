@@ -805,9 +805,12 @@
 		"MOBILE_BANNER_TITLE": "Get Your Free Tour"
 	},
 	"SEARCH_LIST_PAGE": {
-		"WORLD_COLLECTION": "World Wide Collections",
-		"WORLD_EXPERIENCES": "World Wide Experiences",
-		"SHOWING_RESULTS": "Showing results for",
+		"WORLD_COLLECTION": "Worldwide collections",
+		"WORLD_EXPERIENCES": "Worldwide experiences",
+		"BROWSE_EXPERIENCES": "Browse experiences",
+		"BROWSE_EXPERIENCES_IN": "Browse experiences in {cityName}",
+		"SIMILAR_EXPERIENCES": "Similar experiences you’d love",
+		"SHOWING_RESULTS": "Showing search results for",
 		"NO_RESULT_FOUND": "Hmm, no results found.",
 		"NO_RESULT_TITLE": "We're as puzzled as you are",
 		"NO_RESULT_SUBTITLE": "Try different keywords or explore our top experiences instead.",

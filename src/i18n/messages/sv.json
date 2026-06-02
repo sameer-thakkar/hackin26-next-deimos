@@ -807,6 +807,9 @@
 	"SEARCH_LIST_PAGE": {
 		"WORLD_COLLECTION": "Samlingar från hela världen",
 		"WORLD_EXPERIENCES": "Världsomspännande upplevelser",
+		"BROWSE_EXPERIENCES": "Utforska upplevelser",
+		"BROWSE_EXPERIENCES_IN": "Utforska upplevelser i {cityName}",
+		"SIMILAR_EXPERIENCES": "Liknande upplevelser du kommer att gilla",
 		"SHOWING_RESULTS": "Visar resultat för",
 		"NO_RESULT_FOUND": "Hmm, inga resultat hittades.",
 		"NO_RESULT_TITLE": "Vi är lika förbryllade som du.",

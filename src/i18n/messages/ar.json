@@ -807,6 +807,9 @@
 	"SEARCH_LIST_PAGE": {
 		"WORLD_COLLECTION": "مجموعات عالمية",
 		"WORLD_EXPERIENCES": "تجارب عالمية",
+		"BROWSE_EXPERIENCES": "استكشف التجارب",
+		"BROWSE_EXPERIENCES_IN": "استكشف التجارب في {cityName}",
+		"SIMILAR_EXPERIENCES": "تجارب مشابهة ستعجبك",
 		"SHOWING_RESULTS": "عرض النتائج ل",
 		"NO_RESULT_FOUND": "لا توجد نتائج",
 		"NO_RESULT_TITLE": "We're as puzzled as you are",

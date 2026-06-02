@@ -224,6 +224,9 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 						citiesMap={cityMap}
 						lang={lang}
 						isFetching={isCityBasedFetching}
+						hasCitySearchResults={true}
+						splitExperiences={true}
+						hideCollectionSection={true}
 					/>
 				</Conditional>
 
@@ -237,6 +240,9 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 						citiesMap={cityMap}
 						lang={lang}
 						isFetching={isWorldWideFetching}
+						hasCitySearchResults={hasCityBasedSearchResults}
+						splitExperiences={!hasCityBasedSearchResults}
+						hideCollectionSection={!hasCityBasedSearchResults}
 					/>
 				</Conditional>
 			</SearchPageWrapper>

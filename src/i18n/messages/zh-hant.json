@@ -807,6 +807,9 @@
 	"SEARCH_LIST_PAGE": {
 		"WORLD_COLLECTION": "世界範圍内的收集",
 		"WORLD_EXPERIENCES": "全球體驗",
+		"BROWSE_EXPERIENCES": "瀏覽體驗",
+		"BROWSE_EXPERIENCES_IN": "瀏覽{cityName}的體驗",
+		"SIMILAR_EXPERIENCES": "你可能喜歡的相似體驗",
 		"SHOWING_RESULTS": "Showing results for",
 		"NO_RESULT_FOUND": "Hmm, no results found.",
 		"NO_RESULT_TITLE": "We're as puzzled as you are",

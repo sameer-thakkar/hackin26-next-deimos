@@ -10,6 +10,7 @@ import {
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { token } from '@headout/pixie/tokens';
 
 import type {
 	TProductSectionShowMoreArgs,
@@ -34,7 +35,6 @@ import {
 import type { TIntlAdapter } from 'I18n/types';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
-import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductCollectionSection = dynamic(
@@ -52,10 +52,10 @@ const NoSearchResultFound = dynamic(
 
 const SearchedQueryHeading = styled.div`
 	width: 75rem;
-	margin: 1.5rem auto 0;
+	margin: 1.5rem auto 1rem;
 	h2 {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)}
-		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
+		color: ${token('colors.semantic.text.grey.1')};
 		span.bold-text {
 			font-size: inherit;
 			font-weight: 500;
@@ -202,6 +202,9 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 						citiesMap={cityMap}
 						lang={lang}
 						isFetching={isCityBasedFetching}
+						hasCitySearchResults={true}
+						hideCollectionSection={true}
+						splitExperiences={true}
 					/>
 				</Conditional>
 
@@ -215,6 +218,9 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 						citiesMap={cityMap}
 						lang={lang}
 						isFetching={isWorldWideFetching}
+						hideCollectionSection={!cityBasedSearchResults}
+						hasCitySearchResults={!!cityBasedSearchResults}
+						splitExperiences={!cityBasedSearchResults}
 					/>
 				</Conditional>
 			</div>

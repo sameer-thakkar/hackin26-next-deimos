@@ -11,7 +11,11 @@ import type {
 import { fetchSearchResults } from 'Thunks/search';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { WORLD_WIDE_CITY_CODE } from 'Constants/constants';
+import {
+	SEARCH_PRIMARY_EXPERIENCES_LIMIT,
+	SEARCH_SECONDARY_EXPERIENCES_LIMIT,
+	WORLD_WIDE_CITY_CODE,
+} from 'Constants/constants';
 
 import { trackEvent } from './analytics';
 import PlatformUtils from './platformUtils';
@@ -240,6 +244,7 @@ const mapDispatchToProps = (dispatch: any, ownProps: TSearchListPageProps) => ({
 					query,
 					cityCode,
 					lang,
+					limit: SEARCH_PRIMARY_EXPERIENCES_LIMIT,
 				}),
 			);
 
@@ -288,6 +293,7 @@ const mapDispatchToProps = (dispatch: any, ownProps: TSearchListPageProps) => ({
 					query,
 					cityCode,
 					lang,
+					limit: SEARCH_PRIMARY_EXPERIENCES_LIMIT,
 				}),
 			);
 			dispatch(
@@ -310,6 +316,7 @@ const mapDispatchToProps = (dispatch: any, ownProps: TSearchListPageProps) => ({
 					query,
 					lang,
 					isWorldWideSearch: true,
+					limit: SEARCH_SECONDARY_EXPERIENCES_LIMIT,
 				}),
 			);
 			if (PlatformUtils.isDesktop())

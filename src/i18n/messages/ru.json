@@ -807,6 +807,9 @@
 	"SEARCH_LIST_PAGE": {
 		"WORLD_COLLECTION": "Коллекции по всему миру",
 		"WORLD_EXPERIENCES": "Мероприятия по всему миру",
+		"BROWSE_EXPERIENCES": "Выберите впечатления",
+		"BROWSE_EXPERIENCES_IN": "Выберите впечатления в {cityName}",
+		"SIMILAR_EXPERIENCES": "Похожие впечатления, которые вам понравятся",
 		"SHOWING_RESULTS": "Показать результаты для",
 		"NO_RESULT_FOUND": "Хм, поиск не дал результатов.",
 		"NO_RESULT_TITLE": "Мы озадачены так же, как и вы",
