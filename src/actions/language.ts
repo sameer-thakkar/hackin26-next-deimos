@@ -1,6 +1,10 @@
 import cookie from 'nookies';
 
-import { getBaseUrl, getNakedDomain } from 'Utils/urlUtils';
+import {
+	getBaseUrl,
+	getNakedDomain,
+	getPublicHostFromHeaders,
+} from 'Utils/urlUtils';
 
 import { ActionTypes } from 'Actions/actions';
 
@@ -28,10 +32,10 @@ export const changeLanguage = ({
 		sanitizedCode = 'en';
 	}
 	const host = context?.req
-		? context.req.headers.host
+		? getPublicHostFromHeaders(context.req.headers, getBaseUrl() ?? '')
 		: typeof window !== 'undefined'
 		? window.location.host
-		: getBaseUrl();
+		: getBaseUrl() ?? '';
 	const nakedDomain = getNakedDomain(host);
 	const cookies = cookie.get(context);
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];

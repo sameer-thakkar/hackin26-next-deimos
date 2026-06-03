@@ -156,7 +156,7 @@ app.prepare().then(() => {
 		const path = params?.[0];
 
 		if (path && !path.includes('-e-')) {
-			const host = headers.host;
+			const host = headers['x-forwarded-host'] ?? headers.host;
 			const protocol = req.secure ? 'https://' : 'http://';
 			const langParam = params?.lang ? `${params.lang}/` : '';
 			const redirectUrl = `${protocol}${host}/${langParam}places-to-visit/${path}`;

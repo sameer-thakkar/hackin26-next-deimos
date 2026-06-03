@@ -25,6 +25,7 @@ import { getCurrentPage } from 'Utils/stateUtils';
 import {
 	getApiCDNBaseUrlV2,
 	getLocationObjectFromRouter,
+	getPublicHostFromHeaders,
 } from 'Utils/urlUtils';
 import {
 	loadCommonMessages,
@@ -224,7 +225,7 @@ export const initServerContext = (
 	const isRewriteFallbackLang = Boolean(query.isRWFallbackLang);
 	const isAffiliateTraffic = !!query.affiliate_code;
 	const cookieHSID = cookies?.[COOKIE.SANDBOX_ID];
-	const host = req?.headers?.host ?? '';
+	const host = getPublicHostFromHeaders(req?.headers);
 	const userAgent = req?.headers?.['user-agent'] ?? '';
 	const isUABot = req?.headers?.['x-bot'] === 'true';
 	const deviceType = PlatformUtils.cdnDetectDevice(req);

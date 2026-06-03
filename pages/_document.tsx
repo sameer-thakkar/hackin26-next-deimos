@@ -27,6 +27,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getHost } from 'Utils/stateUtils';
 import {
 	getFaviconUrl,
+	getPublicHostFromHeaders,
 	getSEOLanguageLabel,
 	getWhiteLabelFaviconUrl,
 } from 'Utils/urlUtils';
@@ -91,10 +92,7 @@ class MyDocument extends Document {
 					typeof locale === 'string' ? locale.toLowerCase() : '',
 				),
 			) || DEFAULT_LANG;
-		const requestHostHeader = req?.headers?.host;
-		const requestHost = Array.isArray(requestHostHeader)
-			? requestHostHeader[0]
-			: requestHostHeader;
+		const requestHost = getPublicHostFromHeaders(req?.headers) || undefined;
 		// Only import dd-trace on server-side to avoid client bundle bloat
 		const tracer = isServer ? require('dd-trace') : null;
 		// Get the active span (automatic HTTP request trace) to attach our custom spans to it

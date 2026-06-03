@@ -32,6 +32,7 @@ import {
 import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
+	getPublicHostFromHeaders,
 	getWebPathString,
 } from 'Utils/urlUtils';
 import { getZState } from 'Utils/zustandUtils';
@@ -120,7 +121,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 		// a same-host `Referer` cover hard navigations from logo clicks that
 		// happen before React hydrates — without these the server still sees
 		// the city cookie and redirects to /:lang/-city-<code>/.
-		const reqHost = (req?.headers?.host ?? '').toLowerCase();
+		const reqHost = getPublicHostFromHeaders(req?.headers).toLowerCase();
 		const referer = String(req?.headers?.referer ?? '').toLowerCase();
 		let refererHost = '';
 		try {

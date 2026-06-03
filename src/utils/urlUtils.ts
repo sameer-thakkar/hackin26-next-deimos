@@ -32,6 +32,17 @@ import { fromEntries } from './gen';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
 
+export const getFirstHeaderValue = (value?: string | string[]) =>
+	Array.isArray(value) ? value[0] : value;
+
+export const getPublicHostFromHeaders = (
+	headers?: Record<string, string | string[] | undefined>,
+	fallback = '',
+) =>
+	getFirstHeaderValue(headers?.['x-forwarded-host']) ??
+	getFirstHeaderValue(headers?.host) ??
+	fallback;
+
 export const getWebPathString = (str?: string) =>
 	str && replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
 
@@ -940,7 +951,10 @@ export const getLocationObjectFromRouter = (
 });
 
 export const getCurrentUrl = (req: any) =>
-	req && `${req.protocol}://${req.headers.host}${req.originalUrl}`;
+	req &&
+	`${req.protocol}://${getPublicHostFromHeaders(req.headers)}${
+		req.originalUrl
+	}`;
 
 export const addFilterAndSortingKeys = (query: Record<string, any>) => {
 	const newQuery = {};

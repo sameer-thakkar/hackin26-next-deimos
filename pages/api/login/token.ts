@@ -3,7 +3,11 @@ import cookie from 'nookies';
 
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetchWrapper from 'Utils/fetchWrapper';
-import { getApiBaseUrl, getNakedDomain } from 'Utils/urlUtils';
+import {
+	getApiBaseUrl,
+	getNakedDomain,
+	getPublicHostFromHeaders,
+} from 'Utils/urlUtils';
 
 import { COOKIE } from 'Constants/constants';
 
@@ -22,7 +26,9 @@ function handler(req: NextApiRequest, res: NextApiResponse) {
 
 		// By default, res.cookie sets encoded value due to limited character set.
 		// Setting it to return string. As ideal solution, we should have encoded cookies.
-		const nakedDomain = getNakedDomain(req?.headers?.host || '');
+		const nakedDomain = getNakedDomain(
+			getPublicHostFromHeaders(req?.headers),
+		);
 		cookie.set({ res }, COOKIE.HEADOUT_ACCESS_TOKEN, accessToken, {
 			domain: nakedDomain,
 			path: '/',
