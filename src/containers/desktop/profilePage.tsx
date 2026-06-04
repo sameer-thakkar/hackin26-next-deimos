@@ -18,7 +18,6 @@ import VerticalProductCards from 'Components/desktop/verticalProductCards';
 
 import { trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
 import {
 	getCurrenciesMap,
 	getCurrentLanguageCode,
@@ -269,7 +268,6 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 			host,
 			intl,
 		} = this.props;
-		if (getWhitelistedCategoryIds({ host })) return null;
 		return (
 			<div className='profile-right-section'>
 				<div className='section-title'>

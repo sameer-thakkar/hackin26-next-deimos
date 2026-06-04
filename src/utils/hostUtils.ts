@@ -1,30 +1,7 @@
-import { LTD_COLLECTION_ID } from 'Constants/constants';
 import {
 	NON_WHITELABEL_HOST_MARKERS,
 	NON_WHITELABEL_HOSTS,
 } from 'Constants/hostAllowlist';
-
-import { isDevelopmentEnvironment } from './envUtils';
-import { getBaseUrl } from './urlUtils';
-
-export const getWhitelistedCategoryIds = ({ host }: any) => {
-	const resolvedHost = isDevelopmentEnvironment()
-		? new URL(getBaseUrl() ?? '').host // for local development
-		: host;
-	const subdomain = resolvedHost?.split('.')[0];
-
-	if (!subdomain) {
-		return null;
-	}
-	switch (subdomain) {
-		case 'margotickets':
-		case 'evanevans':
-		case 'theatreland':
-			return [String(LTD_COLLECTION_ID)];
-		default:
-			return null;
-	}
-};
 
 export const isWhitelabel = ({ host }: { host?: string }) => {
 	if (!host) {

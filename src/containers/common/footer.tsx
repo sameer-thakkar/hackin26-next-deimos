@@ -39,7 +39,6 @@ import {
 	trackEmailInitiated,
 	trackHelpInitiated,
 } from 'Utils/analytics';
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentLanguageCode,
@@ -577,14 +576,7 @@ const FooterElements = (props: FooterElementsProps) => {
 			<Conditional if={hideFooterLists}>
 				<FooterHeader>
 					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; whitewash: false; }' is ... Remove this comment to see the full error message */}
-					<Logo
-						clickUrl={
-							getWhitelistedCategoryUrl({ host }) ||
-							landingUrl ||
-							'/'
-						}
-						whitewash={false}
-					/>
+					<Logo clickUrl={landingUrl || '/'} whitewash={false} />
 				</FooterHeader>
 
 				<FooterContent>

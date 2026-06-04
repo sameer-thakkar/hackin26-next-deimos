@@ -35,7 +35,6 @@ import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
 import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
 
 import { trackEvent } from 'Utils/analytics';
-import { showCategories } from 'Utils/categoryUtils';
 import { isCityCodeNotGlobal } from 'Utils/cityUtils';
 import {
 	getCollectionLimit,
@@ -1023,8 +1022,6 @@ class HeaderElementsInner extends React.Component<
 			router,
 		} = this.props;
 		const productClickUrl = this.getProductClickUrl();
-
-		if (!showCategories({ host })) return null;
 
 		const showBestSellers =
 			!isBotFromProps && isCityCodeNotGlobal(currentCityCode);

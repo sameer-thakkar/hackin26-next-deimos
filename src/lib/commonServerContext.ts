@@ -13,7 +13,6 @@ import {
 	syncSandboxIdCookie,
 	syncTtdPromoState,
 } from 'Utils/app/serverBootstrap/promo';
-import { handleAffiliateRedirect } from 'Utils/app/serverBootstrap/redirects';
 import {
 	getActiveLanguageCodeFromPathname,
 	getFirstValidLocale,
@@ -21,7 +20,6 @@ import {
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import { startServerSpan, traceSync } from 'Utils/serverTrace';
-import { getCurrentPage } from 'Utils/stateUtils';
 import {
 	getApiCDNBaseUrlV2,
 	getLocationObjectFromRouter,
@@ -41,7 +39,6 @@ import {
 	ACTIVE_LANGUAGE_CODES,
 	COOKIE,
 	DEFAULT_LANG,
-	PAGE_TYPE,
 } from 'Constants/constants';
 
 import type {
@@ -426,23 +423,6 @@ export const loadCommonData = async (
 		},
 		skipCookieCityHydration: options?.skipCookieCityHydration,
 	});
-
-	const currentPage = getCurrentPage(store.getState());
-	const tourOrCollectionPattern = /\/(?:tour|collection)\//;
-	const shouldDeferAffiliateRedirect =
-		currentPage === PAGE_TYPE.HOME &&
-		(tourOrCollectionPattern.test(pathname) ||
-			tourOrCollectionPattern.test(resolvedUrl));
-
-	if (!shouldDeferAffiliateRedirect) {
-		handleAffiliateRedirect({
-			host,
-			currentPage,
-			query,
-			res: ctx.res,
-			state: store.getState(),
-		});
-	}
 
 	const messageLocale = normalizeBundledLangKey(lang);
 	const currentLangCode = store.getState().languageStore?.code;

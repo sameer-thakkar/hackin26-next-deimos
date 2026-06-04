@@ -46,7 +46,6 @@ import {
 } from 'Constants/constants';
 
 import { isServer } from './envUtils';
-import { getWhitelistedCategoryIds } from './hostUtils';
 
 const getOwnPropsZState = (ownProps: OwnPropsType) => ownProps?.zState ?? {};
 
@@ -123,17 +122,6 @@ const getCategoryMetaTags = ({ category }: any) => {
 	});
 	return tags;
 };
-
-export const getWhitelistedCategoryUrl = ({ host }: any) => {
-	const whitelistedCategoryIds = getWhitelistedCategoryIds({ host });
-	if (whitelistedCategoryIds) {
-		return `/category/${whitelistedCategoryIds[0]}`;
-	}
-	return null;
-};
-
-export const showCategories = ({ host }: any) =>
-	!getWhitelistedCategoryIds({ host });
 
 export const getDetailedCollectionData = (
 	collectionIds: any,

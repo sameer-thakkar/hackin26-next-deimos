@@ -2,10 +2,8 @@ import type { TAppDispatch } from 'src/types/app/types';
 
 import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
 
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import { getProduct } from 'Utils/stateUtils';
 
 import { changeLanguage } from 'Actions/language';
 
@@ -13,8 +11,6 @@ import {
 	ACTIVE_LANGUAGE_CODES,
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
-	LTD_COLLECTION_ID,
-	PAGE_TYPE,
 	QUERY_PARAM,
 	SEO_INDEXABLE_LANGUAGE_CODES,
 	TGID_INDEPENDENT_BOOKING_FLOW_STAGES,
@@ -22,7 +18,7 @@ import {
 
 import { APP_ROUTES } from '../constants';
 
-import type { TAppBootstrapQuery, TLanguageRedirectArgs } from './types';
+import type { TLanguageRedirectArgs } from './types';
 
 const escapeRegExp = (value: string) =>
 	value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -185,50 +181,6 @@ export function handleWhitelabelRedirect({
 	}
 
 	return null;
-}
-
-export function handleAffiliateRedirect({
-	host,
-	currentPage,
-	query,
-	res,
-	state,
-}: {
-	host: string;
-	currentPage: string;
-	query: TAppBootstrapQuery;
-	res: any;
-	state: Record<string, unknown>;
-}) {
-	const whitelistedCategoryUrl = getWhitelistedCategoryUrl({ host });
-	if (!whitelistedCategoryUrl) {
-		return null;
-	}
-
-	switch (currentPage) {
-		case PAGE_TYPE.EXPERIENCE: {
-			const product = getProduct(state, query?.id);
-			if (!product) {
-				return null;
-			}
-
-			const { primaryCollection } = product;
-			return primaryCollection?.id !== LTD_COLLECTION_ID
-				? redirectTo(res, whitelistedCategoryUrl, 301)
-				: null;
-		}
-		case PAGE_TYPE.COLLECTION:
-			return Number(query?.id) !== LTD_COLLECTION_ID
-				? redirectTo(res, whitelistedCategoryUrl, 301)
-				: null;
-		case PAGE_TYPE.CITY:
-		case PAGE_TYPE.HOME:
-		case PAGE_TYPE.CATEGORY:
-		case PAGE_TYPE.SUB_CATEGORY:
-			return redirectTo(res, whitelistedCategoryUrl, 301);
-		default:
-			return null;
-	}
 }
 
 function hasCanonicalLangInPath(languageFromUrl?: string, langParam?: string) {
