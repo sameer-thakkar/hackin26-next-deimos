@@ -22,7 +22,11 @@ import {
 import { receiveProducts } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import { GLOBAL_CITY_CODE } from 'Constants/constants';
+import {
+	AUTOMATED_PRODUCT_RANKING_VERSION,
+	GLOBAL_CITY_CODE,
+	QUERY_PARAM,
+} from 'Constants/constants';
 
 export const fetchCategoriesByCityCode =
 	({
@@ -64,7 +68,9 @@ export const fetchCategoryFeed =
 		const langParam = getApiLanguageParameter(lang);
 		const cityCodeParam =
 			cityCode && cityCode !== GLOBAL_CITY_CODE ? cityCode : '';
-		const url = `${getApiCDNBaseUrlV2()}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}`;
+		const url = `${getApiCDNBaseUrlV2()}/api/v2/city/${cityCodeParam}/sections?${currencyParam}${langParam}&${
+			QUERY_PARAM.SRC_VERSION
+		}=${AUTOMATED_PRODUCT_RANKING_VERSION}`;
 
 		const options = getBaseRequestOptions(getState());
 
