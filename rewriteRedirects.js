@@ -387,7 +387,7 @@ const externalRewrites = [
 		destination:
 			'https://headout.framer.website/partnership/mastercard/:path*',
 	},
-	// ad-hoc TnCs
+	// non-standard TnCs
 	{
 		source: '/termsofuse/:path*',
 		destination: 'https://headout.framer.website/termsofuse/:path*',
@@ -396,6 +396,26 @@ const externalRewrites = [
 	{
 		source: '/hub/magic-listing/',
 		destination: 'https://headout.framer.website/hub/magic-listing',
+	},
+	//partnerships
+	{
+		source: '/goniyo/',
+		destination: 'https://headout.framer.website/partnership/goniyo',
+	},
+	{
+		source: '/cityrama/',
+		destination:
+			'https://headout.framer.website/partnership/cityrama/lisbon',
+	},
+	{
+		source: '/cityrama/lisbon/',
+		destination:
+			'https://headout.framer.website/partnership/cityrama/lisbon',
+	},
+	{
+		source: '/cityrama/porto/',
+		destination:
+			'https://headout.framer.website/partnership/cityrama/porto',
 	},
 ];
 
