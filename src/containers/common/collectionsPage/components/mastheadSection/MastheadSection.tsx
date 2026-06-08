@@ -18,7 +18,6 @@ import { scheduleIdleTask } from 'Utils/deferUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { DEFAULT_LANG } from 'Constants/constants';
 
 import type { TMastheadSectionProps } from './types';
 import { getBannerBadges } from './utils';
@@ -66,11 +65,9 @@ export const MastheadSection = ({
 		collectionRanking,
 	]);
 
-	const showBrandPosition = !language || language === DEFAULT_LANG;
-
 	const brandPositionCards = useMemo(
-		() => (showBrandPosition ? getBrandPositionCards(intl) : []),
-		[intl, showBrandPosition],
+		() => getBrandPositionCards(intl),
+		[intl],
 	);
 
 	const bannerBadges = useMemo(
@@ -79,7 +76,7 @@ export const MastheadSection = ({
 				ratingsInfo,
 				lang: language,
 				intl,
-				showBrandPositionPill: showBrandPosition,
+				showBrandPositionPill: true,
 				onBrandPositionClick: () => {
 					scheduleIdleTask(() =>
 						trackEvent({
@@ -92,7 +89,7 @@ export const MastheadSection = ({
 					setIsBrandPositionOpen(true);
 				},
 			}),
-		[ratingsInfo, language, intl, showBrandPosition, collectionId],
+		[ratingsInfo, language, intl, collectionId],
 	);
 
 	if (loading || !collection || error) {
@@ -125,13 +122,7 @@ export const MastheadSection = ({
 					bannerVideoUrl: videoUrl,
 				})}
 			/>
-			<RenderOneOf
-				positionalConditions={[
-					showBrandPosition && isMobile,
-					showBrandPosition && !isMobile,
-				]}
-				noDefault
-			>
+			<RenderOneOf positionalConditions={[isMobile, !isMobile]} noDefault>
 				<BrandPositionSwipesheet
 					open={isBrandPositionOpen}
 					onOpenChange={setIsBrandPositionOpen}

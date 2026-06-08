@@ -4017,14 +4017,14 @@
 		"SUPPORT_DESC": "Seyahat öncesinde, sırasında ve sonrasında tüm dillerde destek hizmetimiz mevcuttur."
 	},
 	"BRAND_POSITION": {
-		"HEADING": "Why head out with Headout",
-		"AVAILABILITY_TITLE": "Book anytime",
-		"AVAILABILITY_DESCRIPTION": "Plan ahead or book the night before. There's always a slot when you need one.",
-		"BEST_PRICES_TITLE": "Best price, always",
-		"BEST_PRICES_DESCRIPTION": "We shop around so you don't have to. The best price is right here.",
-		"CURATION_TITLE": "Curated, not crowded",
-		"CURATION_DESCRIPTION": "We bring you experiences worth your time, not hundreds of options to sort through.",
-		"PROMISE_TITLE": "Our guarantee",
-		"PROMISE_DESCRIPTION": "Every experience is vetted for quality. If something falls short, we fix it."
+		"HEADING": "Headout ile Yola Çıkmanın Avantajları",
+		"AVAILABILITY_TITLE": "Her an rezervasyon",
+		"AVAILABILITY_DESCRIPTION": "Önceden rezervasyon yapın ya da bir gece önce karar verin; ihtiyacınız olduğunda size özel bir yer her zaman hazır.",
+		"BEST_PRICES_TITLE": "Her zaman en iyi fiyat",
+		"BEST_PRICES_DESCRIPTION": "Fiyatları sizin için biz araştırdık. En iyi fiyata burada ulaşırsınız.",
+		"CURATION_TITLE": "Özenli seçimler",
+		"CURATION_DESCRIPTION": "Yüzlerce seçenek arasında kaybolmak yerine, zamanınıza gerçekten değecek deneyimlerle karşınızdayız.",
+		"PROMISE_TITLE": "Güvence veriyoruz",
+		"PROMISE_DESCRIPTION": "Her deneyim, kalite açısından titizlikle denetlenmektedir. Bir aksaklık yaşanması durumunda çözümü biz üstleniriz."
 	}
 }

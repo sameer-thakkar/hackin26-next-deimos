@@ -179,11 +179,7 @@ const HomePage = (props: THomePageProps) => {
 			/>
 			<div id={HOME_PAGE_CONTENT_START_ID} />
 			<SpaceBlock space={2} />
-			<BrandPositionCarousel
-				isMobile
-				lang={lang}
-				variant='globalHomeMweb'
-			/>
+			<BrandPositionCarousel isMobile variant='globalHomeMweb' />
 			<RecentlyViewedProductList
 				onScrollIntoView={trackSectionViews(
 					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,

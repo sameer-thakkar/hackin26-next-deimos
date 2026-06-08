@@ -4017,14 +4017,14 @@
 		"SUPPORT_DESC": "Disponible en todos los idiomas antes, durante y después de tu experiencia."
 	},
 	"BRAND_POSITION": {
-		"HEADING": "Why head out with Headout",
-		"AVAILABILITY_TITLE": "Book anytime",
-		"AVAILABILITY_DESCRIPTION": "Plan ahead or book the night before. There's always a slot when you need one.",
-		"BEST_PRICES_TITLE": "Best price, always",
-		"BEST_PRICES_DESCRIPTION": "We shop around so you don't have to. The best price is right here.",
-		"CURATION_TITLE": "Curated, not crowded",
-		"CURATION_DESCRIPTION": "We bring you experiences worth your time, not hundreds of options to sort through.",
-		"PROMISE_TITLE": "Our guarantee",
-		"PROMISE_DESCRIPTION": "Every experience is vetted for quality. If something falls short, we fix it."
+		"HEADING": "Por qué elegir Headout",
+		"AVAILABILITY_TITLE": "Reserva en cualquier momento",
+		"AVAILABILITY_DESCRIPTION": "Tanto si planificas con antelación como si reservas a última hora, siempre encontrarás disponibilidad.",
+		"BEST_PRICES_TITLE": "Los mejores precios",
+		"BEST_PRICES_DESCRIPTION": "Nosotros buscamos las mejores ofertas para que tú solo tengas que disfrutar de la experiencia.",
+		"CURATION_TITLE": "Experiencias seleccionadas para ti",
+		"CURATION_DESCRIPTION": "Solo encontrarás experiencias que realmente merecen la pena.",
+		"PROMISE_TITLE": "Calidad garantizada",
+		"PROMISE_DESCRIPTION": "Verificamos todas las experiencias. Si algo no sale como esperabas, lo solucionaremos."
 	}
 }

@@ -47,6 +47,11 @@ export const brandPositionCarouselStyles = sva({
 					marginBlockEnd: 'space.64',
 				},
 			},
+			cityPageDesktop: {
+				root: {
+					marginBlockEnd: 'space.64',
+				},
+			},
 		},
 	},
 	defaultVariants: {

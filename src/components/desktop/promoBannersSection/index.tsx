@@ -22,12 +22,7 @@ import {
 import { BANNERS_PLATFORM, PROMO_BANNERS_QA_MARKER } from 'Constants/constants';
 
 import { AUTO_PLAY_TIME_MS, BANNER_HEIGHT_PX } from './constants';
-import {
-	rootStyles,
-	sectionSpacing,
-	skeletonWrapper,
-	slideStyles,
-} from './styles';
+import { rootStyles, skeletonWrapper, slideStyles } from './styles';
 import type { TPromoBannersSectionProps } from './types';
 
 const PromoBannersSection = ({
@@ -99,10 +94,7 @@ const PromoBannersSection = ({
 	}
 
 	return (
-		<PageSection
-			trackingContext={{ onSectionViewed }}
-			overrideStyles={{ root: sectionSpacing }}
-		>
+		<PageSection trackingContext={{ onSectionViewed }}>
 			<ItemCarouselSection
 				className='core-section-header-container'
 				data-qa-marker={PROMO_BANNERS_QA_MARKER}

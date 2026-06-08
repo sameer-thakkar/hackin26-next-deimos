@@ -4,12 +4,12 @@ export type TBrandPositionCarouselVariant =
 	| 'default'
 	| 'cityPageMweb'
 	| 'globalHomeMweb'
-	| 'globalHomeDesktop';
+	| 'globalHomeDesktop'
+	| 'cityPageDesktop';
 
 export type TBrandPositionCarouselProps = {
 	isMobile?: boolean;
 	variant?: TBrandPositionCarouselVariant;
 	heading?: string;
 	cards?: TBrandPosItem[];
-	lang?: string;
 };

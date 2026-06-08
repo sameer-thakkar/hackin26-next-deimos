@@ -4,10 +4,6 @@ const layoutBase = {
 	maxWidth: '[75rem]',
 };
 
-export const sectionSpacing = css.raw({
-	marginBlockStart: 'space.64',
-});
-
 export const rootStyles = css.raw({ ...layoutBase, gap: 'space.24' });
 
 export const slideStyles = css.raw({
@@ -16,4 +12,4 @@ export const slideStyles = css.raw({
 	overflow: 'hidden',
 });
 
-export const skeletonWrapper = css({ ...layoutBase, ...sectionSpacing });
+export const skeletonWrapper = css({ ...layoutBase });

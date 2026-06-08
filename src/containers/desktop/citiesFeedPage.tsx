@@ -444,7 +444,7 @@ const CitiesPageElements = ({
 						</div>
 					) : null}
 					<BrandPositionCarousel
-						lang={lang}
+						variant='cityPageDesktop'
 						heading={intl.t('BRAND_POSITION.HEADING')}
 					/>
 					<Conditional if={!lang || lang === DEFAULT_LANG}>
