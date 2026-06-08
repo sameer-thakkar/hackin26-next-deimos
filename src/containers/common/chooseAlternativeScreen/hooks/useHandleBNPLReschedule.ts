@@ -26,7 +26,7 @@ export const useHandleBNPLReschedule = ({
 	const chargeCancellationDeadlineHours =
 		booking?.itineraryDetails?.bnpl?.chargeBeforeCancellationDeadlineHours;
 
-	const firstEligibleDate = inventoryData.sortedInventoryDates?.find(
+	const firstEligibleDate = inventoryData?.sortedInventoryDates?.find(
 		(date: string) =>
 			dayjs().toDate() <=
 			dayjs(date)

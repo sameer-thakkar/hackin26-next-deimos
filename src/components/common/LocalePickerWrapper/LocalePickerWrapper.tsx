@@ -92,14 +92,19 @@ export const LocalePickerWrapper = ({
 
 			dispatch(changeLanguage({ code: targetCode }));
 
-			Router.replace(
-				getLanguageAsPath(
-					location,
-					urlSlugsLanguageMap,
-					resolvedParamLang,
-					targetCode,
-				),
+			const newLanguagePath = getLanguageAsPath(
+				location,
+				urlSlugsLanguageMap,
+				resolvedParamLang,
+				targetCode,
 			);
+
+			// Patch to handle choose alternative screen breaking until it is shifted to zapdos
+			if (location?.pathname?.includes?.('/choose-alternative')) {
+				window.location.href = newLanguagePath;
+			}
+			else
+				router.replace(newLanguagePath);
 
 			notify.showConfirmation({
 				text: intl.formatMessage(
