@@ -129,7 +129,8 @@ describe('commonServerContext', () => {
 		const ctx = {
 			req: {
 				headers: {
-					host: 'www.headout.com',
+					host: 'headout-next-deimos.headout-next-deimos.svc.cluster.local',
+					'x-forwarded-host': 'www.headout.com',
 					'user-agent': 'jest',
 					'x-bot': 'false',
 				},
@@ -194,7 +195,8 @@ describe('commonServerContext', () => {
 		const ctx = {
 			req: {
 				headers: {
-					host: 'www.headout.com',
+					host: 'headout-next-deimos.headout-next-deimos.svc.cluster.local',
+					'x-forwarded-host': 'www.headout.com',
 					'user-agent': 'jest',
 				},
 			},
@@ -240,7 +242,8 @@ describe('commonServerContext', () => {
 		const ctx = {
 			req: {
 				headers: {
-					host: 'www.headout.com',
+					host: 'headout-next-deimos.headout-next-deimos.svc.cluster.local',
+					'x-forwarded-host': 'www.headout.com',
 					'user-agent': 'jest',
 				},
 			},
@@ -292,7 +295,8 @@ describe('commonServerContext', () => {
 		const ctx = {
 			req: {
 				headers: {
-					host: 'www.headout.com',
+					host: 'headout-next-deimos.headout-next-deimos.svc.cluster.local',
+					'x-forwarded-host': 'www.headout.com',
 					'user-agent': 'jest',
 				},
 			},
@@ -334,7 +338,8 @@ describe('commonServerContext', () => {
 		const ctx = {
 			req: {
 				headers: {
-					host: 'www.headout.com',
+					host: 'headout-next-deimos.headout-next-deimos.svc.cluster.local',
+					'x-forwarded-host': 'www.headout.com',
 					'user-agent': 'jest',
 				},
 			},
@@ -370,7 +375,8 @@ describe('commonServerContext', () => {
 		const ctx = {
 			req: {
 				headers: {
-					host: 'www.headout.com',
+					host: 'headout-next-deimos.headout-next-deimos.svc.cluster.local',
+					'x-forwarded-host': 'www.headout.com',
 					'user-agent': 'jest',
 					'x-nextjs-data': '1',
 					'x-original-path':
@@ -416,7 +422,8 @@ describe('commonServerContext', () => {
 		const ctx = {
 			req: {
 				headers: {
-					host: 'www.headout.com',
+					host: 'headout-next-deimos.headout-next-deimos.svc.cluster.local',
+					'x-forwarded-host': 'www.headout.com',
 					'user-agent': 'jest',
 					'x-nextjs-data': '1',
 					'x-original-path':
@@ -453,7 +460,8 @@ describe('commonServerContext', () => {
 		const ctx = {
 			req: {
 				headers: {
-					host: 'www.headout.com',
+					host: 'headout-next-deimos.headout-next-deimos.svc.cluster.local',
+					'x-forwarded-host': 'www.headout.com',
 					'user-agent': 'jest',
 					'x-bot': 'false',
 				},

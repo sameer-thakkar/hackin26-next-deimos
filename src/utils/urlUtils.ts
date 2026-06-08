@@ -39,9 +39,7 @@ export const getPublicHostFromHeaders = (
 	headers?: Record<string, string | string[] | undefined>,
 	fallback = '',
 ) =>
-	getFirstHeaderValue(headers?.['x-forwarded-host']) ??
-	getFirstHeaderValue(headers?.host) ??
-	fallback;
+	getFirstHeaderValue(headers?.['x-forwarded-host']) ?? fallback;
 
 export const getWebPathString = (str?: string) =>
 	str && replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
