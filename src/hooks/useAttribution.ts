@@ -162,7 +162,8 @@ const useAttribution = () => {
 					ts: Date.now(),
 					...(referrer && { ref: referrer }),
 					lp: queryStrippedHref,
-					...(isOpenAiUtmSource && opprefParam && { oppref: opprefParam }),
+					...(isOpenAiUtmSource &&
+						opprefParam && { oppref: opprefParam }),
 				});
 				break;
 			}
@@ -175,7 +176,8 @@ const useAttribution = () => {
 					lp: queryStrippedHref,
 					ts: Date.now(),
 					...campaignIdsMap,
-					...(isOpenAiUtmSource && opprefParam && { oppref: opprefParam }),
+					...(isOpenAiUtmSource &&
+						opprefParam && { oppref: opprefParam }),
 				});
 				break;
 
@@ -188,7 +190,8 @@ const useAttribution = () => {
 					lp: queryStrippedHref,
 					ts: Date.now(),
 					...campaignIdsMap,
-					...(isOpenAiUtmSource && opprefParam && { oppref: opprefParam }),
+					...(isOpenAiUtmSource &&
+						opprefParam && { oppref: opprefParam }),
 				});
 				break;
 
@@ -199,7 +202,8 @@ const useAttribution = () => {
 					ts: Date.now(),
 					ref: referrer,
 					...campaignIdsMap,
-					...(isOpenAiUtmSource && opprefParam && { oppref: opprefParam }),
+					...(isOpenAiUtmSource &&
+						opprefParam && { oppref: opprefParam }),
 				});
 				break;
 
@@ -209,7 +213,8 @@ const useAttribution = () => {
 					lp: queryStrippedHref,
 					ts: Date.now(),
 					...campaignIdsMap,
-					...(isOpenAiUtmSource && opprefParam && { oppref: opprefParam }),
+					...(isOpenAiUtmSource &&
+						opprefParam && { oppref: opprefParam }),
 				});
 		}
 

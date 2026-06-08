@@ -21,7 +21,7 @@ import {
 } from 'Constants/analytics';
 import { BANNERS_PLATFORM, PROMO_BANNERS_QA_MARKER } from 'Constants/constants';
 
-import { BANNER_HEIGHT_PX } from './constants';
+import { AUTO_PLAY_TIME_MS, BANNER_HEIGHT_PX } from './constants';
 import {
 	rootStyles,
 	sectionSpacing,
@@ -84,6 +84,8 @@ const PromoBannersSection = ({
 	// If data has loaded but there are no promo banners, skip the skeleton entirely
 	if (!isFetching && banners.length === 0) return null;
 
+	const shouldAutoPlay = banners.length >= 2;
+
 	if (isFetching) {
 		return (
 			<div className={skeletonWrapper}>
@@ -111,6 +113,10 @@ const PromoBannersSection = ({
 				slidesToScrollBy={1}
 				slideWidth='75rem'
 				showScrollArrows={banners.length > 1}
+				autoPlay={shouldAutoPlay}
+				autoPlayTimeMs={AUTO_PLAY_TIME_MS}
+				pauseAutoPlayOnHover={shouldAutoPlay}
+				loop={shouldAutoPlay}
 				showSeeAll={false}
 				labels={{ seeAll: intl.t('CMN_SEE_ALL') }}
 				trackingContext={{ onArrowClick }}
