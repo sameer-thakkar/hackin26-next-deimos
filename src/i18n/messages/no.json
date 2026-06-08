@@ -50,6 +50,20 @@
 		"SAVE": "Spar {0} %",
 		"YOUR_PICK": "Ditt valg"
 	},
+	"TTD_GRID_PAGE": {
+		"TITLE": "Viser beste treff for {0}"
+	},
+	"TRUST_MARKERS": {
+		"BOOKING_PROTECTION_TITLE": "100 % bestillingsbeskyttelse",
+		"BOOKING_PROTECTION_SUBTEXT": "Du er fullstendig beskyttet fra ende til ende. Hvis noe er feil, fikser vi det eller refunderer pengene dine.",
+		"KNOW_MORE_LABEL": "Finn ut mer",
+		"FLEXIBLE_BOOKINGS_TITLE": "Fleksibel bestilling",
+		"FLEXIBLE_BOOKINGS_SUBTEXT": "Bestill uten stress med gratis avbestilling og mulighet for å betale senere på utvalgte opplevelser.",
+		"TRIP_SUPPORT_TITLE": "24/7 reisestøtte",
+		"TRIP_SUPPORT_SUBTEXT": "Vi er alltid bare et tastetrykk unna – før, under og etter reisen, på alle språk.",
+		"TRUSTPILOT_SUBTEXT": "Bekreftede anmeldelser fra ekte brukere. Tiltrodd av gjester over hele verden.",
+		"TRUSTED_BY_GUEST_COUNT": "Tiltrodd av over {0} millioner gjester over hele verden"
+	},
 	"CBB_CHECK_AVAIL": "Sjekk tilgjengelighet",
 	"CBB_CHECK_AVAIL_EXP_A": "Se tilgjengelighet",
 	"CBB_CHECK_AVAIL_EXP_B": "Sjekk tilgjengelighet",

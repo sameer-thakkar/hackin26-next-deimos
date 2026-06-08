@@ -200,6 +200,7 @@ export const ANALYTICS_PROPERTIES = {
 	SUB_STOP: 'Sub Stop',
 	ZOOM_TYPE: 'Zoom Type',
 	NUMBER_OF_RATINGS: 'Number Of Ratings',
+	PRICE: 'Price',
 	LINK: 'Link',
 	NUMBER_OF_TGID_IN_CART: 'Number of TGIDs in cart',
 	PIN_TYPE: 'Pin Type',
@@ -229,6 +230,7 @@ export const ANALYTICS_PROPERTIES = {
 	},
 	HEADOUT_PICKS: 'Headout Picks',
 	EXPERIENCES_SHOWN: 'Experiences Shown',
+	CLUSTER_ID: 'Cluster ID',
 	HEADER: {
 		OPTION_TEXT: 'Option Text',
 		RANKING: 'Ranking',
@@ -257,6 +259,14 @@ export const ANALYTICS_PROPERTIES = {
 		FAILURE_REASON: 'Failure Reason',
 		SESSION_ID: 'Session Id',
 		CITY: 'City',
+	},
+	TTD_GRID: {
+		NUM_PRODUCTS_RETURNED_BY_RANKING_API:
+			'Num Products Returned By Ranking API',
+		NUM_PRODUCTS_RETURNED_BY_CITY_API: 'Num Products Returned By City API',
+		CLICKED_TGID: 'Clicked TGID',
+		IS_AD_PRODUCT: 'Is Ad Product',
+		PRODUCT_SOURCE: 'Product Source',
 	},
 	SCREEN_NAME: 'Screen Name',
 };
@@ -514,6 +524,11 @@ export const ANALYTICS_EVENTS = {
 	},
 	WEB_VITALS_CAPTURED: 'Web Vitals Captured',
 	GUARANTEE_PROGRAM_CLICKED: 'Guarantee Program Clicked',
+	TTD_GRID: {
+		PAGE_VIEWED: 'TTD Grid Landing Page Viewed',
+		SECTION_VIEWED: 'TTD Grid Page Section Viewed',
+	},
+	SHOW_MORE_CLICKED: 'Show More Clicked',
 };
 
 export const SELECT_PAGE = {

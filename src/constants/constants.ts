@@ -201,6 +201,7 @@ export const PAGE_TYPE = {
 	CREATORS_CAMPAIGN: 'Creators Campaign Page',
 	PAYMENT_VERIFICATION: 'Payment Verification Page',
 	DEX_PN: 'Dex PN Page',
+	TTD_LANDING_PAGE: 'TTD Landing Page',
 };
 
 export const COLLECTION_TYPE = {
@@ -2905,7 +2906,7 @@ const HOHO_ORDERED_ATTRACTIONS: Record<number, string[]> = {
 
 const HOME_CURRENCY_COUNTRY_LIST = ['US', 'GB', 'FR', 'DE', 'IT', 'ES', 'PT'];
 
-export const FALLBACK_GUEST_COUNT = 45;
+export const FALLBACK_GUEST_COUNT = 51;
 
 export const DEFAULT_LANG = DEFAULT_LANGUAGE;
 

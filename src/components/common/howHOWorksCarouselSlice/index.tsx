@@ -1,7 +1,6 @@
 import dynamic from 'next/dynamic';
 
 import LazyComponent from 'Components/common/lazyComponent';
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 
@@ -11,6 +10,7 @@ import {
 	HOME_PAGE,
 } from 'Constants/analytics';
 
+import { HOW_HO_WORKS_CAROUSEL_HEADING } from './constants';
 import type { THowHOWorksCarouselSliceProps } from './types';
 
 const HowHOWorksCarousel = dynamic(() =>
@@ -22,25 +22,31 @@ const HowHOWorksCarousel = dynamic(() =>
 const HowHOWorksCarouselSlice = ({
 	isMobile,
 	sectionViewedEvent,
+	className,
+	overrideStyles,
+	sectionRank,
 }: THowHOWorksCarouselSliceProps) => (
-	<TrackScrollIntoView
-		callback={trackSectionViews(sectionViewedEvent, HOME_PAGE.HOW_HO_WORKS)}
-	>
-		<LazyComponent placeHolderHeight='417px'>
-			<HowHOWorksCarousel
-				heading='How Headout makes choosing experiences effortless'
-				isMobile={isMobile}
-				onNavigationClick={(direction: 'prev' | 'next') => {
-					trackEvent({
-						eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
-						[ANALYTICS_PROPERTIES.DIRECTION]:
-							direction === 'prev' ? 'Backward' : 'Forward',
-						[ANALYTICS_PROPERTIES.SECTION]: HOME_PAGE.HOW_HO_WORKS,
-					});
-				}}
-			/>
-		</LazyComponent>
-	</TrackScrollIntoView>
+	<LazyComponent placeHolderHeight='417px'>
+		<HowHOWorksCarousel
+			heading={HOW_HO_WORKS_CAROUSEL_HEADING}
+			isMobile={isMobile}
+			className={className}
+			overrideStyles={overrideStyles}
+			onScrollIntoView={trackSectionViews(
+				sectionViewedEvent,
+				HOME_PAGE.HOW_HO_WORKS,
+				sectionRank,
+			)}
+			onNavigationClick={(direction: 'prev' | 'next') => {
+				trackEvent({
+					eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+					[ANALYTICS_PROPERTIES.DIRECTION]:
+						direction === 'prev' ? 'Backward' : 'Forward',
+					[ANALYTICS_PROPERTIES.SECTION]: HOME_PAGE.HOW_HO_WORKS,
+				});
+			}}
+		/>
+	</LazyComponent>
 );
 
 export default HowHOWorksCarouselSlice;

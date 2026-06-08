@@ -50,6 +50,20 @@
 		"SAVE": "Economisiți {0}%",
 		"YOUR_PICK": "Alegerea dumneavoastră"
 	},
+	"TTD_GRID_PAGE": {
+		"TITLE": "Cele mai bune rezultate pentru {0}"
+	},
+	"TRUST_MARKERS": {
+		"BOOKING_PROTECTION_TITLE": "100% protecție a rezervării",
+		"BOOKING_PROTECTION_SUBTEXT": "Sunteți complet protejat, de la început până la final. Dacă ceva nu este în regulă, îl vom repara sau vă vom rambursa banii.",
+		"KNOW_MORE_LABEL": "Aflați mai multe",
+		"FLEXIBLE_BOOKINGS_TITLE": "Rezervări flexibile",
+		"FLEXIBLE_BOOKINGS_SUBTEXT": "Rezervați fără stres, cu anulare gratuită și opțiuni de plată ulterioară pentru experiențele eligibile.",
+		"TRIP_SUPPORT_TITLE": "Asistență 24/7",
+		"TRIP_SUPPORT_SUBTEXT": "Suntem întotdeauna la un click distanță – înainte, în timpul și după călătorie, în toate limbile.",
+		"TRUSTPILOT_SUBTEXT": "Recenzii verificate de la călători reali. De încredere pentru oaspeții din întreaga lume.",
+		"TRUSTED_BY_GUEST_COUNT": "Peste {0} de milioane de oaspeți din întreaga lume au încredere în noi"
+	},
 	"CBB_CHECK_AVAIL": "Verificați disponibilitatea",
 	"CBB_CHECK_AVAIL_EXP_A": "Verificare disponibilitate",
 	"CBB_CHECK_AVAIL_EXP_B": "Verificați disponibilitatea",

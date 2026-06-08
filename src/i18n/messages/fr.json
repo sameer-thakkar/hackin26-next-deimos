@@ -50,6 +50,20 @@
 		"SAVE": "Économisez {0} %",
 		"YOUR_PICK": "Votre choix"
 	},
+	"TTD_GRID_PAGE": {
+		"TITLE": "Meilleures expériences à {0}"
+	},
+	"TRUST_MARKERS": {
+		"BOOKING_PROTECTION_TITLE": "Réservation sans risque",
+		"BOOKING_PROTECTION_SUBTEXT": "Vous bénéficiez d'une protection maximale. Si quelque chose ne va pas, nous y remédierons ou vous rembourserons.",
+		"KNOW_MORE_LABEL": "En savoir plus",
+		"FLEXIBLE_BOOKINGS_TITLE": "Réservation flexible",
+		"FLEXIBLE_BOOKINGS_SUBTEXT": "Réservez sans stress grâce à l'annulation gratuite et au paiement différé sur les expériences éligibles.",
+		"TRIP_SUPPORT_TITLE": "Assistance 24h/24, 7j/7",
+		"TRIP_SUPPORT_SUBTEXT": "À votre disposition avant, pendant et après votre expérience, dans la langue de votre choix.",
+		"TRUSTPILOT_SUBTEXT": "Des avis sincères et fiables par de vrais voyageurs.",
+		"TRUSTED_BY_GUEST_COUNT": "{0} millions de personnes nous font déjà confiance"
+	},
 	"CBB_CHECK_AVAIL": "Voir les dates disponibles",
 	"CBB_CHECK_AVAIL_EXP_A": "Voir les disponibilités",
 	"CBB_CHECK_AVAIL_EXP_B": "Voir les options",

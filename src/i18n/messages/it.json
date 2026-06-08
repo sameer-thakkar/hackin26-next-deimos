@@ -50,6 +50,20 @@
 		"SAVE": "Risparmi il {0}%",
 		"YOUR_PICK": "La tua scelta"
 	},
+	"TTD_GRID_PAGE": {
+		"TITLE": "Scopri le migliori cose da fare a {0}"
+	},
+	"TRUST_MARKERS": {
+		"BOOKING_PROTECTION_TITLE": "Protezione completa della prenotazione",
+		"BOOKING_PROTECTION_SUBTEXT": "La protezione è completa. Se ci sono problemi, li risolveremo o ti rimborseremo.",
+		"KNOW_MORE_LABEL": "Scopri di piu",
+		"FLEXIBLE_BOOKINGS_TITLE": "Prenotazioni flessibili",
+		"FLEXIBLE_BOOKINGS_SUBTEXT": "Prenota senza stress con cancellazione gratuita e possibilità di pagare in seguito per le esperienze idonee.",
+		"TRIP_SUPPORT_TITLE": "Assistenza per il viaggio 24/7",
+		"TRIP_SUPPORT_SUBTEXT": "Siamo sempre a portata di mano - prima, durante e dopo il tuo viaggio, in tutte le lingue.",
+		"TRUSTPILOT_SUBTEXT": "Recensioni verificate di viaggiatori reali. Ci hanno scelto viaggiatori di tutto il mondo.",
+		"TRUSTED_BY_GUEST_COUNT": "Siamo stati scelti da oltre {0} milioni di ospiti in tutto il mondo"
+	},
 	"CBB_CHECK_AVAIL": "Verifica la disponibilità",
 	"CBB_CHECK_AVAIL_EXP_A": "Mostra biglietti",
 	"CBB_CHECK_AVAIL_EXP_B": "Verifica la disponibilità",

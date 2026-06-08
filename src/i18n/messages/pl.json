@@ -50,6 +50,20 @@
 		"SAVE": "Zaoszczędź {0}%",
 		"YOUR_PICK": "Twój wybór"
 	},
+	"TTD_GRID_PAGE": {
+		"TITLE": "Najlepsze wyniki dla: {0}"
+	},
+	"TRUST_MARKERS": {
+		"BOOKING_PROTECTION_TITLE": "100% ochrona rezerwacji",
+		"BOOKING_PROTECTION_SUBTEXT": "Masz pełną ochronę od początku do końca. Jeśli coś będzie nie tak, naprawimy to lub zwrócimy Ci pieniądze.",
+		"KNOW_MORE_LABEL": "Dowiedz się więcej",
+		"FLEXIBLE_BOOKINGS_TITLE": "Rezerwuj elastycznie",
+		"FLEXIBLE_BOOKINGS_SUBTEXT": "Rezerwuj bez stresu z darmowym anulowaniem i opcją późniejszej płatności dla kwalifikujących się atrakcji.",
+		"TRIP_SUPPORT_TITLE": "Wsparcie w podróży 24/7",
+		"TRIP_SUPPORT_SUBTEXT": "Zawsze jesteśmy na wyciągnięcie ręki – przed, w trakcie i po Twojej podróży, we wszystkich językach.",
+		"TRUSTPILOT_SUBTEXT": "Zweryfikowane opinie od prawdziwych podróżnych. Ufają nam podróżnicy z całego świata.",
+		"TRUSTED_BY_GUEST_COUNT": "Zaufało nam ponad {0} mln podróżników na całym świecie"
+	},
 	"CBB_CHECK_AVAIL": "Sprawdź dostępność",
 	"CBB_CHECK_AVAIL_EXP_A": "Sprawdź dostępność",
 	"CBB_CHECK_AVAIL_EXP_B": "Sprawdź dostępność",

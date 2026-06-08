@@ -50,6 +50,20 @@
 		"SAVE": "保存{0}%",
 		"YOUR_PICK": "您的选择"
 	},
+	"TTD_GRID_PAGE": {
+		"TITLE": "Showing top results for {0}"
+	},
+	"TRUST_MARKERS": {
+		"BOOKING_PROTECTION_TITLE": "100% Booking protection",
+		"BOOKING_PROTECTION_SUBTEXT": "Your money is always safe. If things go off-track, we'll fix it or refund you.",
+		"KNOW_MORE_LABEL": "Know more",
+		"FLEXIBLE_BOOKINGS_TITLE": "Enjoy flexible bookings",
+		"FLEXIBLE_BOOKINGS_SUBTEXT": "Book stress-free with free cancellation and pay-later options.",
+		"TRIP_SUPPORT_TITLE": "24/7 trip support",
+		"TRIP_SUPPORT_SUBTEXT": "Always a tap away - before, during and after your trip, in all languages. ",
+		"TRUSTPILOT_SUBTEXT": "Real reviews of real experiences. Trusted by explorers everywhere.",
+		"TRUSTED_BY_GUEST_COUNT": "Trusted by over {0}M+ guest worldwide"
+	},
 	"CBB_CHECK_AVAIL": "查看有效期",
 	"CBB_CHECK_AVAIL_EXP_A": "查看有效期",
 	"CBB_CHECK_AVAIL_EXP_B": "查看有效期",

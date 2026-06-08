@@ -50,6 +50,20 @@
 		"SAVE": "%{0} Tasarruf Edin",
 		"YOUR_PICK": "Seçiminiz"
 	},
+	"TTD_GRID_PAGE": {
+		"TITLE": "Öne çıkan {0} sonuçları"
+	},
+	"TRUST_MARKERS": {
+		"BOOKING_PROTECTION_TITLE": "%100 rezervasyon koruması",
+		"BOOKING_PROTECTION_SUBTEXT": "Uçtan uca tamamen korunuyorsunuz. Bir problem oluşursa, sorunu çözer veya ücret iadenizi gerçekleştiririz.",
+		"KNOW_MORE_LABEL": "Daha fazla bilgi edinin.",
+		"FLEXIBLE_BOOKINGS_TITLE": "Esnek Rezervasyon Avantajı",
+		"FLEXIBLE_BOOKINGS_SUBTEXT": "Uygun deneyimlerde ücretsiz iptal ve sonra ödeme seçenekleriyle stressiz rezervasyon yapın.",
+		"TRIP_SUPPORT_TITLE": "7/24 seyahat desteği",
+		"TRIP_SUPPORT_SUBTEXT": "Seyahat öncesinde, sırasında ve sonrasında tüm dillerde destek hizmetimiz bir tık uzağınızda.",
+		"TRUSTPILOT_SUBTEXT": "Gerçek gezginlerin gerçek yorumları. Dünya çapındaki gezginler bize güveniyor.",
+		"TRUSTED_BY_GUEST_COUNT": "Dünya çapında {0} milyondan fazla misafir güveniyor"
+	},
 	"CBB_CHECK_AVAIL": "Rezervasyon ara",
 	"CBB_CHECK_AVAIL_EXP_A": "Rezervasyon ara",
 	"CBB_CHECK_AVAIL_EXP_B": "Rezervasyon ara",

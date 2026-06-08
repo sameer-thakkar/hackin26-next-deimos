@@ -75,6 +75,9 @@ export function getPageChromeState(
 		CREATORS_CAMPAIGN_ROUTE,
 		location,
 	);
+	const isTTDPage =
+		doesCurrentRouteIncludeString(APP_ROUTES.TTD, location) ||
+		doesCurrentRouteIncludeString(APP_ROUTES.TTD_LANDING, location);
 	const shouldShowCookieBanner = showCookieBanner && !isPrivacyPolicyPage;
 
 	return {
@@ -83,7 +86,10 @@ export function getPageChromeState(
 		isGuaranteePage,
 		hideCommonFooter: isDexPnPage,
 		hideWhyHeadoutStrip:
-			isGuaranteePage || isCreatorsCampaignPage || isDexPnPage,
+			isGuaranteePage ||
+			isCreatorsCampaignPage ||
+			isDexPnPage ||
+			isTTDPage,
 		hideCommonHeader: isFeedbackPage || isDexPnPage,
 		isZendeskChatEnabled: !isSupplyPartnerPage && !shouldShowCookieBanner,
 	};

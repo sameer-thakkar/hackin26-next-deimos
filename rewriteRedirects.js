@@ -109,6 +109,16 @@ const internalRewrites = [
 		destination:
 			'/_next/data/:buildId/en/subcategory/:id.json?isRWFallbackLang=true',
 	},
+	// TTD Grid Landing Pages
+	{
+		source: '/_next/data/:buildId/:lang/(.*)-ttd-:id(\\d+).json',
+		destination: '/_next/data/:buildId/:lang/ttd/:id.json',
+	},
+	{
+		source: '/_next/data/:buildId/(.*)-ttd-:id(\\d+).json',
+		destination:
+			'/_next/data/:buildId/en/ttd/:id.json?isRWFallbackLang=true',
+	},
 	// cities sitemap (lang) — longest match first
 	{
 		source: '/_next/data/:buildId/:lang/cities/filter-:filter/p-:page(\\d+).json',
@@ -236,6 +246,15 @@ const internalRewrites = [
 	{
 		source: '/(.*)-glsc-:id(\\d+)',
 		destination: '/en/subcategory/:id?isRWFallbackLang=true',
+	},
+	// TTD Grid Landing Pages
+	{
+		source: '/:lang/(.*)-ttd-:id(\\d+)',
+		destination: '/:lang/ttd/:id',
+	},
+	{
+		source: '/(.*)-ttd-:id(\\d+)',
+		destination: '/en/ttd/:id?isRWFallbackLang=true',
 	},
 	// Cities Sitemap Pages
 	{

@@ -50,6 +50,20 @@
 		"SAVE": "Bespaar {0}%",
 		"YOUR_PICK": "Jouw keuze"
 	},
+	"TTD_GRID_PAGE": {
+		"TITLE": "Geliefde ervaringen in {0}"
+	},
+	"TRUST_MARKERS": {
+		"BOOKING_PROTECTION_TITLE": "100% beschermde boeking",
+		"BOOKING_PROTECTION_SUBTEXT": "Je bent helemaal beschermd, van begin tot eind. Als er iets niet klopt, lossen we het op of krijg je je geld terug.",
+		"KNOW_MORE_LABEL": "Meer info",
+		"FLEXIBLE_BOOKINGS_TITLE": "Flexibel boeken",
+		"FLEXIBLE_BOOKINGS_SUBTEXT": "Haal de stress uit het boeken dankzij gratis annulering en latere betaling voor geselecteerde ervaringen.",
+		"TRIP_SUPPORT_TITLE": "24/7 reisondersteuning",
+		"TRIP_SUPPORT_SUBTEXT": "We zijn altijd maar een tik verwijderd voor, tijdens en na je reis, in alle talen.",
+		"TRUSTPILOT_SUBTEXT": "Echte beoordelingen van echte reizigers. Vertrouwd door gasten wereldwijd.",
+		"TRUSTED_BY_GUEST_COUNT": "Vertrouwd door meer dan {0} miljoen gasten wereldwijd"
+	},
 	"CBB_CHECK_AVAIL": "Bekijk beschikbaarheid",
 	"CBB_CHECK_AVAIL_EXP_A": "Bekijk tickets",
 	"CBB_CHECK_AVAIL_EXP_B": "Bekijk beschikbaarheid",

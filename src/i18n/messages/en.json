@@ -50,6 +50,20 @@
 		"SAVE": "Save {0}%",
 		"YOUR_PICK": "Your pick"
 	},
+	"TTD_GRID_PAGE": {
+		"TITLE": "Showing top results for {0}"
+	},
+	"TRUST_MARKERS": {
+		"BOOKING_PROTECTION_TITLE": "100% booking protection",
+		"BOOKING_PROTECTION_SUBTEXT": "You are fully protected end-to-end. If anything is off, we'll fix it or refund you.",
+		"KNOW_MORE_LABEL": "Know more",
+		"FLEXIBLE_BOOKINGS_TITLE": "Book with flexibility",
+		"FLEXIBLE_BOOKINGS_SUBTEXT": "Book stress-free with free cancellation and pay-later options on most experiences.",
+		"TRIP_SUPPORT_TITLE": "24/7 trip support",
+		"TRIP_SUPPORT_SUBTEXT": "We're always a tap away - before, during and after your trip, in all languages.",
+		"TRUSTPILOT_SUBTEXT": "Verified reviews from real travellers. Trusted by guests worldwide.",
+		"TRUSTED_BY_GUEST_COUNT": "Trusted by over {0} million guests worldwide"
+	},
 	"CBB_CHECK_AVAIL": "Check availability",
 	"CBB_CHECK_AVAIL_EXP_A": "Check availability",
 	"CBB_CHECK_AVAIL_EXP_B": "Check availability",

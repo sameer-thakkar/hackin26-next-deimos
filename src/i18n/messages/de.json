@@ -50,6 +50,20 @@
 		"SAVE": "{0} % Rabatt",
 		"YOUR_PICK": "Ihre Auswahl"
 	},
+	"TTD_GRID_PAGE": {
+		"TITLE": "Top-Ergebnisse für {0}"
+	},
+	"TRUST_MARKERS": {
+		"BOOKING_PROTECTION_TITLE": "100%iger Buchungsschutz",
+		"BOOKING_PROTECTION_SUBTEXT": "Jeder Buchungsschritt ist geschützt. Wenn etwas nicht stimmt, beheben wir das Problem oder erstatten Ihnen den Betrag.",
+		"KNOW_MORE_LABEL": "Weitere Infos",
+		"FLEXIBLE_BOOKINGS_TITLE": "Flexibel buchen",
+		"FLEXIBLE_BOOKINGS_SUBTEXT": "Stressfrei buchen mit kostenloser Stornierung und späterer Zahlung für berechtigte Erlebnisse.",
+		"TRIP_SUPPORT_TITLE": "24-Stunden-Support",
+		"TRIP_SUPPORT_SUBTEXT": "Wir sind immer nur einen Fingertipp entfernt – vor, während und nach Ihrer Reise.",
+		"TRUSTPILOT_SUBTEXT": "Geprüfte Bewertungen von echten Reisenden. Beliebt bei Gästen aus aller Welt.",
+		"TRUSTED_BY_GUEST_COUNT": "Über {0} Millionen glückliche Gäste"
+	},
 	"CBB_CHECK_AVAIL": "Verfügbarkeit prüfen",
 	"CBB_CHECK_AVAIL_EXP_A": "Tickets ansehen",
 	"CBB_CHECK_AVAIL_EXP_B": "Verfügbarkeit prüfen",
