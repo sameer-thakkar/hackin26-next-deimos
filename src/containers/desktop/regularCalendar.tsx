@@ -11,6 +11,7 @@ import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button, Text } from '@headout/eevee';
+import ZapFilled from '@headout/onix/web/ui/fill/ZapFilled';
 import { css } from '@headout/pixie/css';
 
 import DateBig from 'Containers/common/dateBig';
@@ -36,6 +37,10 @@ import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getDistinctTimes } from 'Utils/pricingUtils';
+import {
+	isCalendarDateScarce,
+	isSomeCalendarDateScarce,
+} from 'Utils/scarcityBoosters/common';
 import { getCurrenciesMap, getCurrentCurrency } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -217,20 +222,31 @@ const StyledFootNote = styled.div`
 	margin: 0 2.75rem 1rem;
 	svg {
 		g {
-			stroke: ${colors.GREY_DS.G3};
+			stroke: ${colors.GREY_DS.G2};
 		}
 	}
 
 	.calendar-footnote {
-		color: ${colors.GREY_DS.G3};
+		color: ${colors.GREY_DS.G2};
 		display: flex;
 		flex-direction: row;
 		span {
 			margin-right: 12px;
 			display: flex;
 			align-items: center;
+			background-color: ${colors.GREY_DS.G8};
+			padding: 6px;
+			border-radius: 6px;
 			svg {
 				margin-right: 4px;
+			}
+		}
+
+		.scarcity-legend {
+			background-color: var(--colors-core-candy-100);
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+			svg {
+				margin-top: 2px;
 			}
 		}
 	}
@@ -376,6 +392,8 @@ const RegularCalendar = ({
 	const [dateSelectedInSecondMonth, setDateSelectedInSecondMonth] =
 		useState(false);
 
+	const shouldShowScarcityBooster = isSomeCalendarDateScarce(inventoryMap);
+
 	useEffect(() => {
 		if (isBroadwayTimeSlot && selectedDate) {
 			setTimeSlotsVisible(true);
@@ -473,6 +491,7 @@ const RegularCalendar = ({
 					const selectedDateAsString = String(selectedDate);
 					const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 					const inventory = inventoryMap[date];
+					const showScarcity = isCalendarDateScarce(inventory);
 					const { listingPrice, retailPrice, discountAvailable } =
 						inventory ?? {};
 					let displayCurrency,
@@ -525,6 +544,7 @@ const RegularCalendar = ({
 							}}
 							selectedDate={selectedDateAsString}
 							hidePrice={hidePrice}
+							showScarcity={showScarcity}
 						/>
 					);
 				})}
@@ -549,11 +569,10 @@ const RegularCalendar = ({
 						<span>
 							<PromoIcon />
 							<Text
-								textStyle='subheading.small'
-								color='semantic.text.grey.3'
+								textStyle='ui.label.small.heavy'
+								color='core.grey.800'
 								className={css({
 									marginLeft: '3px',
-									fontWeight: '400',
 								})}
 							>
 								{intl.t('DISCOUNTED_SEATS_AVAILABLE')}
@@ -562,7 +581,7 @@ const RegularCalendar = ({
 					)}
 					<span
 						className={css({
-							textStyle: 'subheading.small',
+							textStyle: 'ui.label.small.heavy',
 						})}
 					>
 						<InfoIcon />
@@ -571,6 +590,18 @@ const RegularCalendar = ({
 							`${currencyName} (${symbol})`,
 						)}
 					</span>
+					<Conditional if={shouldShowScarcityBooster}>
+						<span className='scarcity-legend'>
+							<ZapFilled
+								width={12}
+								height={12}
+								color={colors.CANDY_1}
+							/>
+							{intl.t(
+								'SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT.SELLING_OUT_FAST',
+							)}
+						</span>
+					</Conditional>
 				</span>
 			</StyledFootNote>
 		);

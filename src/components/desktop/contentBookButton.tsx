@@ -26,6 +26,7 @@ import {
 	hasComboVariants,
 	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
+import { isSomeCalendarDateScarce } from 'Utils/scarcityBoosters/common';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -156,6 +157,9 @@ const ContentBookButton = ({
 			trackEvent({
 				eventName: 'Check Availability Clicked',
 				'Experience Date': selectedDate,
+				isScarce: isSomeCalendarDateScarce(
+					inventoryData?.inventoryMap ?? {},
+				),
 				...getExperiencePageEventCommonProperties(product),
 				...(isOpenDated && { 'Flow Type': flowType }),
 				...getCtaCopyClickTrackingProps(),

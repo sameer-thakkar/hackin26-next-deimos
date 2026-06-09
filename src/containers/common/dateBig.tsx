@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import ZapFilled from '@headout/onix/web/ui/fill/ZapFilled';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -41,7 +42,7 @@ const DateBigWrapper = styled.div`
 	box-shadow: none;
 	cursor: pointer;
 	transition: all 0.6 ease;
-
+	position: relative;
 	.date-label {
 		margin-top: 0.8125rem;
 		margin-bottom: 0.125rem;
@@ -49,9 +50,9 @@ const DateBigWrapper = styled.div`
 		flex-direction: row-reverse;
 		justify-content: center;
 		svg {
-			margin-left: 1px;
-			height: 8x;
-			width: 9px;
+			position: absolute;
+			top: 0.25rem;
+			right: 0.25rem;
 		}
 	}
 
@@ -240,6 +241,7 @@ interface DateBigProps {
 	selectedDate?: string;
 	hidePrice?: boolean;
 	highlightSelectedDate?: boolean;
+	showScarcity?: boolean;
 }
 
 const DateBig = ({
@@ -255,6 +257,7 @@ const DateBig = ({
 	fullDate,
 	selectedDate,
 	hidePrice,
+	showScarcity,
 	// @ts-expect-error TS(2339): Property 'hasDiscount' does not exist on type 'Rea... Remove this comment to see the full error message
 	hasDiscount,
 	highlightSelectedDate = true,
@@ -321,6 +324,15 @@ const DateBig = ({
 				<Conditional if={hasDiscount && isAvailable}>
 					<span className='promo-icon'>
 						<PromoIcon />
+					</span>
+				</Conditional>
+				<Conditional if={showScarcity && isAvailable}>
+					<span className='scarcity-span'>
+						<ZapFilled
+							width={12}
+							height={12}
+							color={colors.CANDY_1}
+						/>
 					</span>
 				</Conditional>
 				<LSpan>{dateAsString}</LSpan>

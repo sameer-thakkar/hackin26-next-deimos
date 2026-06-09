@@ -3,7 +3,9 @@ import { Fragment, useEffect, useState } from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Box, Icon, Text } from '@headout/eevee';
+import { Text } from '@headout/eevee';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
+import ZapFilled from '@headout/onix/web/ui/fill/ZapFilled';
 import SvgInfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 import { css } from '@headout/pixie/css';
 
@@ -22,6 +24,10 @@ import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { isLttCollectionId } from 'Utils/productUtils';
+import {
+	isCalendarDateScarce,
+	isSomeCalendarDateScarce,
+} from 'Utils/scarcityBoosters/common';
 import { getCurrenciesMap, getProduct } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -246,7 +252,8 @@ const NoEarlyDatesStrip = styled.div`
 
 const StyledFootNote = styled.div`
 	padding: 1.1875rem 1.5rem 1.25rem;
-	background: ${colors.GREY_DS.G7};
+	background: ${colors.WHITE};
+	border-top: 1px solid ${colors.GREY.F0};
 	display: flex;
 	justify-content: start;
 	position: sticky;
@@ -255,15 +262,33 @@ const StyledFootNote = styled.div`
 
 	svg {
 		g {
-			stroke: ${colors.GREY_DS.G3};
+			stroke: ${colors.GREY.F0};
 		}
 	}
 
 	.calendar-footnote {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-		color: ${colors.GREY_DS.G3};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+		color: var(--colors-core-grey-800);
 		display: flex;
-		flex-direction: column;
+		flex-direction: row;
+		gap: 0.75rem;
+
+		span {
+			display: flex;
+			align-items: center;
+			background-color: ${colors.GREY_DS.G8};
+			padding: 0.4375rem 0.375rem 0.375rem 0.375rem;
+			border-radius: 0.375rem;
+			gap: 0.25rem;
+		}
+
+		.scarcity-legend {
+			background-color: var(--colors-core-candy-100);
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+			svg {
+				margin-top: 2px;
+			}
+		}
 	}
 `;
 
@@ -286,7 +311,7 @@ type CalendarInventoryItem = {
  * @param invs - Inventory items for the first calendar month, sourced from `inventoryListsMap`.
  * @returns A new array with leading unavailable rows removed and trailing empty cells appended.
  */
-function processFirstMonthInventory(
+export function processFirstMonthInventory(
 	invs: CalendarInventoryItem[],
 ): CalendarInventoryItem[] {
 	let result = invs;
@@ -362,6 +387,7 @@ const Calendar = ({
 
 	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 	const isLtt = isLttCollectionId(product);
+	const shouldShowScarcityBooster = isSomeCalendarDateScarce(inventoryMap);
 
 	const toggleBodyOverflow = (overflow: any) => {
 		if (window?.document?.body)
@@ -401,8 +427,9 @@ const Calendar = ({
 
 	const getFootNote = () => {
 		const {
-			currency: { currencyName, symbol },
+			currency: { code: currencyCode },
 		} = product;
+		const symbol = currenciesMap?.[currencyCode]?.localSymbol;
 		let showDiscountsLegend =
 			Object.values(inventoryMap).some(
 				// @ts-expect-error TS(2345): Argument of type '({ discountAvailable }: { discou... Remove this comment to see the full error message
@@ -416,40 +443,50 @@ const Calendar = ({
 						<span className='promo-legend'>
 							<PromoIcon />
 							<Text
-								textStyle='ui.label.small'
-								color='semantic.text.grey.3'
+								textStyle='ui.label.small.heavy'
+								color='core.grey.800'
 								className={css({
 									marginLeft: '3px',
-									fontWeight: '400',
 								})}
 							>
 								{intl.t('DISCOUNTED_SEATS_AVAILABLE')}
 							</Text>
 						</span>
 					)}
-					<Box
+					<span
 						className={css({
 							display: 'flex',
 							alignItems: 'center',
 							gap: 'space.4',
 						})}
 					>
-						<Icon
-							svg={SvgInfoCircle}
+						<SvgInfoCircle
 							width={14}
 							height={14}
-							color='semantic.text.grey.3'
+							color='core.grey.800'
 						/>
 						<Text
-							textStyle='ui.label.small'
-							color='semantic.text.grey.3'
+							textStyle='ui.label.small.heavy'
+							color='core.grey.800'
 						>
 							{intl.formatMessage(
 								'HORIZONTAL_DATE_LIST.FOOTNOTE',
-								`${currencyName} (${symbol})`,
+								`${currencyCode} (${symbol})`,
 							)}
 						</Text>
-					</Box>
+					</span>
+					<Conditional if={shouldShowScarcityBooster}>
+						<span className='scarcity-legend'>
+							<ZapFilled
+								width={12}
+								height={12}
+								color={colors.CANDY_1}
+							/>
+							{intl.t(
+								'SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT.SELLING_OUT_FAST',
+							)}
+						</span>
+					</Conditional>
 				</span>
 			</StyledFootNote>
 		);
@@ -532,6 +569,7 @@ const Calendar = ({
 			{truncatedInvListsMap.get(month).map(invDetails => {
 				const { priceTag, date } = invDetails;
 				const inventory = inventoryMap[date];
+				const showScarcity = isCalendarDateScarce(inventory);
 				const { listingPrice, retailPrice, discountAvailable } =
 					inventory ?? {};
 
@@ -585,6 +623,7 @@ const Calendar = ({
 							selectedDate={selectedDateAsString}
 							hidePrice={hidePrice}
 							hasDiscount={hasDiscount}
+							showScarcity={showScarcity}
 						/>
 					</DateWrapper>
 				);
