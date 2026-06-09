@@ -10,7 +10,6 @@ const DexPn = () => {
 	return (
 		<>
 			<HelmetUtilities
-				// @ts-expect-error TS(2322): Type '{ title: string; isNoIndex: boolean; }' is not assignable to type 'IntrinsicAttributes & Omit<any, string | number | symbol>'.
 				title={intl.t('DEX_PN_PAGE.PAGE_TITLE')}
 				isNoIndex={true}
 			/>

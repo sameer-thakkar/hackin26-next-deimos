@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -10,6 +9,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { GreenTickSvg } from 'Assets/svg/productPage';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -127,4 +127,11 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	isSwitchedToOriginalLang: ownProps.isSwitchedToOriginalLang,
 });
 
-export default withRouter(connect(mapStateToProps, null)(HeadoutPitch));
+const ConnectedHeadoutPitch = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	return <HeadoutPitch {...ownProps} {...stateProps} />;
+};
+
+export default withRouter(ConnectedHeadoutPitch);

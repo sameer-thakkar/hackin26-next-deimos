@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -7,6 +6,7 @@ import Conditional from 'Components/common/conditional';
 
 import { ErrorSvg } from 'Assets/svg/alert/ErrorSvg';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import { getErrorInfo } from 'Utils/stateUtils';
 
@@ -67,6 +67,9 @@ const mapStateToProps = (state: any) => ({
 	errorInfo: getErrorInfo(state),
 });
 
-const Error = connect(mapStateToProps)(ErrorElements);
+const Error = () => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	return <ErrorElements {...stateProps} />;
+};
 
 export default Error;

@@ -1,5 +1,4 @@
 import { useCallback, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -10,6 +9,7 @@ import SvgChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
 
 import { getProductListParamKey } from 'Containers/mobile/cityPage/utils';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getWebPathString } from 'Utils/urlUtils';
@@ -60,7 +60,7 @@ const ExperiencesSection = ({
 		state => state.productList[paramKey] || [],
 	);
 
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 
 	const cityCode = useZStore(getCurrentCityCode) || '';
 

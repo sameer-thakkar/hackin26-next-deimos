@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import { Text } from '@headout/eevee';
@@ -13,6 +12,8 @@ import { TMultiSelectionFilterPosition } from 'Components/common/multiSelectionF
 import ProductCardGrid from 'Components/common/productCardGrid';
 import RenderOneOf from 'Components/common/renderOneOf';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 import {
@@ -53,6 +54,18 @@ const ProductListSortAndCount = dynamic(() =>
 );
 
 const FILTERS_TO_SHOW_OUTSIDE = 5;
+type TCityCategoryLocation = NonNullable<
+	TCityCategoryTopExperienceProps['location']
+>;
+
+const EMPTY_LOCATION_QUERY: TCityCategoryLocation['query'] = {};
+const EMPTY_LOCATION = {
+	asPath: '',
+	href: '',
+	pathname: '',
+	search: '',
+	query: EMPTY_LOCATION_QUERY,
+} as TCityCategoryLocation;
 
 const CityCategoryTopExperiences = ({
 	categoryId,
@@ -71,9 +84,11 @@ const CityCategoryTopExperiences = ({
 
 	const MOB_COLLAPSE_PRODUCT_GRID_SCROLL_OFFSET = subCategoryId ? 20 : 82;
 	const hasProductListCityCode = Boolean(cityCode);
+	const safeLocation = location ?? EMPTY_LOCATION;
+	const locationQuery = safeLocation.query ?? EMPTY_LOCATION_QUERY;
 
-	const dispatch = useDispatch();
-	const { subCategoryFiltersData, language } = useSelector(state => ({
+	const dispatch = useAppDispatch();
+	const { subCategoryFiltersData, language } = useAppSelector(state => ({
 		subCategoryFiltersData: getSubCategoryFiltersDataByCategoryId(
 			state,
 			Number(categoryId),
@@ -98,7 +113,7 @@ const CityCategoryTopExperiences = ({
 		[subCategoryFiltersData.toString(), selectedSubCategories.toString()],
 	);
 
-	const { isLoading, productIds, nextOffset, totalItems } = useSelector(
+	const { isLoading, productIds, nextOffset, totalItems } = useAppSelector(
 		state =>
 			isSubCategoryPage
 				? getProductListBySubCategoryId(
@@ -300,8 +315,8 @@ const CityCategoryTopExperiences = ({
 	useEffect(() => {
 		if (!hasProductListCityCode) return;
 
-		fetchTopExperiencesProducts(location.query ?? {});
-	}, [fetchTopExperiencesProducts, hasProductListCityCode, location.query]);
+		fetchTopExperiencesProducts(locationQuery);
+	}, [fetchTopExperiencesProducts, hasProductListCityCode, locationQuery]);
 
 	useEffect(() => {
 		if (!isLoading) {
@@ -349,7 +364,7 @@ const CityCategoryTopExperiences = ({
 					totalItems={totalItems}
 					cityCode={cityCode}
 					productIds={productIds}
-					location={location}
+					location={safeLocation}
 					pageSortingParams={pageSortingParams}
 					setPageSortingParams={setPageSortingParams}
 					fetchTopExperiencesProducts={
@@ -363,7 +378,7 @@ const CityCategoryTopExperiences = ({
 				<RenderOneOf positionalConditions={[!isRefetch, isRefetch]}>
 					<ProductCardGrid
 						cityCode={cityCode}
-						location={location}
+						location={safeLocation}
 						pageSortingParams={pageSortingParams}
 						setPageSortingParams={setPageSortingParams}
 						productIds={productIds}

@@ -1,5 +1,4 @@
 import React, { useCallback, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -9,6 +8,7 @@ import {
 	MiniProductCard as EspeonMiniProductCard,
 } from '@headout/espeon/components/MiniProductCard';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import {
 	getCityParamForProductUrl,
@@ -43,8 +43,8 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 }) => {
 	const intl = useIntlAdapter();
 	const currentCityCode = useZStore(getCurrentCityCode) || '';
-	const currentLang = useSelector(getCurrentLanguageCode);
-	const currenciesMap = useSelector(getCurrenciesMap);
+	const currentLang = useAppSelector(getCurrentLanguageCode);
+	const currenciesMap = useAppSelector(getCurrenciesMap);
 	const router = useRouter();
 
 	const paramCity = useMemo(

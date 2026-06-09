@@ -9,7 +9,6 @@ export {
 } from './layout';
 export type {
 	TAppDimensionProps,
-	TAppDispatch,
 	TAppElementsProps,
 	TAppLocation,
 } from 'src/types/app/types';

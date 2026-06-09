@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { useZStore } from 'Zustand/ZustandProvider';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getCurrentCurrency, getCurrentLanguageCode } from 'Utils/stateUtils';
 
@@ -15,8 +15,8 @@ export const useSectionsTabCarouselData = ({
 	collectionId,
 }: UseSectionsTabCarouselDataOptions) => {
 	// Redux selectors
-	const language = useSelector(getCurrentLanguageCode);
-	const currency = useSelector(getCurrentCurrency);
+	const language = useAppSelector(getCurrentLanguageCode);
+	const currency = useAppSelector(getCurrentCurrency);
 
 	// Zustand selectors
 	const sectionsMetadata = useZStore(

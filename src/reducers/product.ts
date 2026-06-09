@@ -1,5 +1,3 @@
-import type { DefaultRootState } from 'react-redux';
-
 import type { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types';
 
 import { combineUnique, customMergeDeep } from 'Utils/gen';
@@ -11,7 +9,7 @@ import {
 	type TMedia,
 } from 'ReduxTypes/generics';
 
-export interface State extends DefaultRootState {
+export interface State {
 	byId: object;
 	byCardId: object;
 	byCardIdV2: { [id: number]: TProductCardDataV2 };

@@ -1,5 +1,3 @@
-import type { RootStateOrAny } from 'react-redux';
-
 import { notify } from 'Components/common/notify';
 import { getTourGroupIdFromState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
@@ -14,6 +12,7 @@ import {
 	requestCheckoutMetadata,
 } from 'Actions/checkoutMetadata';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import type { TAppDispatch, TRootState } from 'ReduxTypes/rootState';
 
 export interface TTourIdRequestTypes {
 	tourId: number;
@@ -33,7 +32,7 @@ const triggerFetchCancellationPolicy = ({
 	additionalParams,
 }: {
 	requestArray: Array<TTourIdRequestTypes>;
-	state: RootStateOrAny;
+	state: TRootState;
 	additionalParams?: Record<string, any>;
 }) => {
 	const url = `${getApiBaseUrl()}/api/v1/checkout-page-info`;
@@ -51,7 +50,7 @@ const triggerFetchCancellationPolicy = ({
 
 export const fetchCheckoutMetadata =
 	({ id, requestArray }: TfetchCheckoutMetadataParams) =>
-	(dispatch: any, getState: any) => {
+	(dispatch: TAppDispatch, getState: () => TRootState) => {
 		const url = `${getApiBaseUrl()}/api/v1/checkout-page-info`;
 		// Prevent any "Malformed request" i.e. request without any of - tourId, date or time.
 		if (

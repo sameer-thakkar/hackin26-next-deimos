@@ -1,5 +1,3 @@
-import { useSelector } from 'react-redux';
-
 import { Box } from '@headout/eevee';
 
 import ExperiencesSection from 'Components/desktop/experiencesSection';
@@ -7,6 +5,7 @@ import ExperiencesSection from 'Components/desktop/experiencesSection';
 import TopOffersBackgroundLeft from 'Assets/svg/cityPage/TopOffersBackgroundLeft';
 import TopOffersBackgroundRight from 'Assets/svg/cityPage/TopOffersBackgroundRight';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getProductFeedSortKey } from 'Utils/productUtils';
 import {
 	getProductCardV2,
@@ -34,12 +33,12 @@ const TopOffersSection = ({ cityCode, lang }: TTopOffersSectionProps) => {
 		ids: [CITY_FILTER_TYPE.CITY_TOP_OFFERS],
 	});
 
-	const productListData = useSelector((state: any) =>
+	const productListData = useAppSelector(state =>
 		getProductListDataByCityCode(state, cityCode, paramKey),
 	);
 	const productIdList: number[] = productListData?.productIdList ?? [];
 
-	const availableProductIds = useSelector((state: any) =>
+	const availableProductIds = useAppSelector(state =>
 		productIdList.filter(
 			(id: number) => getProductCardV2(state, id)?.listingPrice,
 		),

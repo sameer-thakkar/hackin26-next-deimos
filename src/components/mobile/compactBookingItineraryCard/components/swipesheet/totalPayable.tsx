@@ -1,5 +1,4 @@
 import type { MutableRefObject } from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -14,6 +13,7 @@ import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks
 import { Info } from 'Assets/svg/checkout/Info';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useItineraryInfo } from 'Hooks/useItineararyInfo';
 import { getSelectedTourId } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -168,7 +168,7 @@ export const TotalPayable = ({
 }) => {
 	const intl = useIntlAdapter();
 	const { priceAsString: breakupPriceAsString } = useBreakupContext({ id });
-	const { selectedTourId } = useSelector(state => ({
+	const { selectedTourId } = useAppSelector(state => ({
 		selectedTourId: getSelectedTourId(state, id),
 	}));
 	const { pricePayableToday } = useRnpl();

@@ -1,5 +1,3 @@
-import { useDispatch, useSelector } from 'react-redux';
-
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
@@ -7,6 +5,8 @@ import SingleTypePaxSelector from 'Components/common/singleTypePaxSelector';
 
 import { BottomsheetBack } from 'Assets/svg/bottomsheetBack';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import { getHumanReadableDate, getHumanReadableTime } from 'Utils/dateUtils';
 import {
@@ -87,13 +87,13 @@ export const BroadwayPaxSelection = ({
 	routeToSelectScreen,
 }: IBroadwayPaxSelectionProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
-	const lang = useSelector((state: any) => getCurrentLanguageCode(state));
-	const { selectedDate, selectedTime } = useSelector((state: any) =>
+	const lang = useAppSelector(state => getCurrentLanguageCode(state));
+	const { selectedDate, selectedTime } = useAppSelector(state =>
 		getBooking(state, id),
 	);
-	const product = useSelector((state: any) => getProduct(state, id));
+	const product = useAppSelector(state => getProduct(state, id));
 
 	const onPeopleChange = ({ id, pricing, people, booking }: any) => {
 		dispatch(setBookingPeople({ id, pricing, people }));

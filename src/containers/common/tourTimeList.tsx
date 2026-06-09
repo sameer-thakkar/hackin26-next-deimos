@@ -1,9 +1,9 @@
-import { Component } from 'react';
-import { connect } from 'react-redux';
+import { Component, useMemo } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import { getCitiesMap as getZCitiesMap } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import TabularDropdown from '@headout/aer/src/atoms/DropdownList';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -14,6 +14,8 @@ import TourTimeListItem from 'Components/common/tourTimeListItem';
 
 import { Chevron } from 'Assets/commonSvgs';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -736,13 +738,31 @@ const TourTimeListWithIntl = (props: Omit<TourTimeListProps, 'intl'>) => {
 	return <TourTimeList {...props} intl={intl} />;
 };
 
-const ConnectedTourTimeListWrapper = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(TourTimeListWithIntl);
-
-export default withZustandStore(ConnectedTourTimeListWrapper, {
-	selector: state => ({
-		cities: getZCitiesMap(state),
-	}),
+const selectTourTimeListZState = (state: TStoreState) => ({
+	cities: getZCitiesMap(state),
 });
+
+const ConnectedTourTimeListWrapper = (ownProps: any) => {
+	const zState = useZStore(selectTourTimeListZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<TourTimeListWithIntl
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+export default ConnectedTourTimeListWrapper;

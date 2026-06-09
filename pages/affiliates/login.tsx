@@ -11,7 +11,6 @@ const getCanonicalUrl = () => `${getBaseUrl()}/affiliates/login`;
 
 const AffiliatesLogin = () => (
 	<>
-		{/* @ts-expect-error TS(2322): Type '{ title: string; canonicalUrl: string; }' is... Remove this comment to see the full error message */}
 		<HelmetUtilities title={getTitle()} canonicalUrl={getCanonicalUrl()} />
 		<AffiliatesLoginPage />
 	</>

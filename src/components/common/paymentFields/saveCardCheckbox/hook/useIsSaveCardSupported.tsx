@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { useSelector } from 'react-redux';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { mapBrandToBackendReceivedBrand } from 'Utils/cardUtils';
 import type { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import { getSupportedPaymentMethods } from 'Utils/stateUtils';
@@ -12,7 +12,7 @@ import { PAYMENT_METHOD } from 'Constants/constants';
  * @returns The card payment method or undefined if not found
  */
 const useCardPaymentMethod = () => {
-	const supportedPaymentMethods: TSupportedPaymentMethods = useSelector(
+	const supportedPaymentMethods: TSupportedPaymentMethods = useAppSelector(
 		state => getSupportedPaymentMethods(state),
 	);
 
@@ -40,7 +40,7 @@ export const useIsSaveCardEnabled = (): boolean => {
  * @param brand - The card brand (e.g., 'visa', 'mastercard')
  */
 export const useIsSaveCardSupportedForBrand = (brand: string = ''): boolean => {
-	const supportedPaymentMethods: TSupportedPaymentMethods = useSelector(
+	const supportedPaymentMethods: TSupportedPaymentMethods = useAppSelector(
 		state => getSupportedPaymentMethods(state),
 	);
 	const mappedBrand = mapBrandToBackendReceivedBrand(brand);

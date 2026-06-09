@@ -1,6 +1,5 @@
 import React from 'react';
 import AnimateHeight from 'react-animate-height';
-import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -12,6 +11,7 @@ import Conditional from 'Components/common/conditional';
 import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 import { ChevronDownSvg } from 'Assets/svg/productPage';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getBookingPriceBreakupList } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/currencyUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
@@ -209,4 +209,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-export default withRouter(connect(mapStateToProps, null)(BookingFeeSection));
+const ConnectedBookingFeeSection = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	return <BookingFeeSection {...ownProps} {...stateProps} />;
+};
+
+export default withRouter(ConnectedBookingFeeSection) as React.ComponentType<{
+	id?: string | number;
+}>;

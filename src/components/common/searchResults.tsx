@@ -1,4 +1,3 @@
-import { connect } from 'react-redux';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -7,6 +6,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import {
@@ -235,6 +235,9 @@ const mapStateToProps = (state: any) => ({
 	lang: getCurrentLanguageCode(state),
 });
 
-const SearchResults = connect(mapStateToProps, null)(SearchResultsElements);
+const SearchResults = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	return <SearchResultsElements {...ownProps} {...stateProps} />;
+};
 
 export default SearchResults;

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getAdditionalProperty,
 	getFilterVsTourIdMapping,
@@ -48,14 +48,13 @@ export const useVariantOrdering = ({
 		Check for case where it is Single Tour + Flexi Start
 	*/
 
-	const { selectedDate, pricing, inventoryData, isGuidedTour } = useSelector(
-		state => ({
+	const { selectedDate, pricing, inventoryData, isGuidedTour } =
+		useAppSelector(state => ({
 			selectedDate: getSelectedDate(state, tgid),
 			pricing: getPricing(state, tgid),
 			inventoryData: getCalendarInventories(state, tgid),
 			isGuidedTour: isGuidedTourFlow(getProduct(state, tgid)),
-		}),
-	);
+		}));
 
 	const { priorityFilterType } = usePriorityFilter({ id: tgid });
 	const getClosestDatesAvailable = (id: any) => {

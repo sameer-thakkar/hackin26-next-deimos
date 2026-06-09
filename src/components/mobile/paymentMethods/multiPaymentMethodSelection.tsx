@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react';
 import React, { useEffect, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import type { TSavedCard } from 'src/types/pricing';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -25,6 +24,7 @@ import {
 } from 'Components/common/paymentMethods/savedCardSelection';
 import { RadioButton } from 'Components/common/radioButton';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { onEnterKeyPress } from 'Utils/gen';
@@ -187,7 +187,7 @@ const MobileMultiPaymentMethodSelection = ({
 		supportedPaymentMethods,
 		paymentMethod: selectedPaymentMethod ?? null,
 	});
-	const { bnplSavedCard } = useSelector((state: any) => ({
+	const { bnplSavedCard } = useAppSelector(state => ({
 		bnplSavedCard: getBnplSavedCard(
 			state,
 			paymentMethodInfo?.paymentGatewayType as TPaymentGatewayType,
@@ -342,7 +342,7 @@ const OtherPaymentMethodSelection = ({
 	const isSingleCardPayment = hasNoSavedCards && hasOnlySinglePaymentMethod;
 	const isReserveNowFlow = hasNoSavedCards && isReserveNowPayLaterSelected;
 	const shouldUseSimplifiedStyling = isSingleCardPayment || isReserveNowFlow;
-	const isCheckoutFlowSDKEnabledForCard = useSelector(
+	const isCheckoutFlowSDKEnabledForCard = useAppSelector(
 		hasCheckoutFlowSDKEnabledForCard,
 	);
 

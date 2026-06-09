@@ -1,5 +1,4 @@
 import React, { useCallback, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -10,6 +9,7 @@ import Spark from '@headout/onix/web/ui/stroke/Spark';
 
 import type { TProductCardWrapperProps } from 'Components/mobile/experiencesSection/types';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getIntlProductCardLabels } from 'Utils/productCardIntlUtils';
 import {
 	getCityParamForProductUrl,
@@ -69,9 +69,9 @@ export const ProductCardWrapper: React.FC<TProductCardWrapperProps> = ({
 			) ?? [],
 		[productData?.medias],
 	);
-	const currenciesMap = useSelector(state => getCurrenciesMap(state));
-	const currentLang = useSelector(state => getCurrentLanguageCode(state));
-	const pageType = useSelector(state => getCurrentPage(state));
+	const currenciesMap = useAppSelector(state => getCurrenciesMap(state));
+	const currentLang = useAppSelector(state => getCurrentLanguageCode(state));
+	const pageType = useAppSelector(state => getCurrentPage(state));
 	const router = useRouter();
 
 	const cardData = useMemo(

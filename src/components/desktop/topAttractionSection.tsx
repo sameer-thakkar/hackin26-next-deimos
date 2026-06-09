@@ -1,5 +1,4 @@
 import { useCallback, useRef } from 'react';
-import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -14,6 +13,8 @@ import NavigationButtons from 'Components/desktop/navigationButtons';
 import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import { getAllPlacesToVisitURL } from 'Utils/categoryUtils';
@@ -229,4 +230,18 @@ const mapStateToProps = (state: any, ownProps: TopAttractionSectionProps) => {
 	return { collectionIds };
 };
 
-export default connect(mapStateToProps)(TopAttractionSection);
+const ConnectedTopAttractionSection = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<TopAttractionSection
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
+
+export default ConnectedTopAttractionSection;

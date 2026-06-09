@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -20,6 +19,8 @@ import Conditional from 'Components/common/conditional';
 import LinkWrapper from 'Components/common/linkWrapper';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
 import {
@@ -402,6 +403,20 @@ const mapStateToProps = (state: any) => ({
 	showLoginWrapper: getDomainConfig(state)?.login?.showWrapper ?? true,
 });
 
-const StickyFooter = withRouter(connect(mapStateToProps)(StickyFooterWithIntl));
+const ConnectedStickyFooter = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	const dispatch = useAppDispatch();
+	return (
+		<StickyFooterWithIntl
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
 
-export default StickyFooter;
+const StickyFooter = withRouter(
+	ConnectedStickyFooter as React.ComponentType<any>,
+);
+
+export default StickyFooter as React.ComponentType<any>;

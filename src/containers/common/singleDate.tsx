@@ -1,5 +1,4 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -7,6 +6,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import dayjs from 'Utils/dayjsUtil';
 import { getCalendarInventories, getInventory } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
@@ -133,9 +134,26 @@ const mapDispatchToProps = {
 	changeTime: setBookingTime,
 };
 
-const SingleTourDate = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(SingleTourDateSection);
+const SingleTourDate = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<SingleTourDateSection
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
 
 export default SingleTourDate;

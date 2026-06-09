@@ -42,6 +42,9 @@ export const getPayloadLongFormContent = async ({
 			metaData: { error, uid, draft },
 			category: LOG_CATEGORIES.API_ERROR,
 		});
-		return { error };
+		// Return a serializable error flag rather than the raw Error instance.
+		// This value can flow into GSSP props and React state, so it must be
+		// JSON-serializable and stable in shape; consumers only check truthiness.
+		return { error: true };
 	}
 };

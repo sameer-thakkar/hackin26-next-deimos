@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import {
@@ -7,6 +6,8 @@ import {
 	getTimeSlotsList,
 } from 'Components/desktop/timeListDropdown';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
@@ -39,7 +40,7 @@ export const useDvtPicker = () => {
 		variantId: variantIdFromQuery,
 		tourId: tourIdFromQuery,
 	} = query;
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const {
 		selectedDate,
 		selectedTime,
@@ -48,7 +49,7 @@ export const useDvtPicker = () => {
 		product,
 		booking,
 		isSelectPageExperimentalFlow,
-	} = useSelector(state => {
+	} = useAppSelector(state => {
 		const selectedDate = getSelectedDate(state, String(id));
 		const pricing = getPricing(state, id);
 		const inventoryData = getCalendarInventories(state, id);

@@ -1,11 +1,10 @@
-import type { TAppDispatch } from 'src/types/app/types';
-
 import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
 
 import { isWhitelabel } from 'Utils/hostUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 
 import { changeLanguage } from 'Actions/language';
+import type { TAppDispatch } from 'ReduxTypes/rootState';
 
 import {
 	ACTIVE_LANGUAGE_CODES,

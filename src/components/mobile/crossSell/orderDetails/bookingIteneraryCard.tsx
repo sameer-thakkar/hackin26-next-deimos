@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -21,6 +20,8 @@ import { ImageRowLayout } from 'Components/mobile/compactBookingItineraryCard/co
 import { CoversionLayout } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/totalPayable';
 import { DeleteConfirmationState } from 'Components/mobile/crossSell/orderDetails/deleteStateCard';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getBookingPriceBreakup, getCurrency } from 'Utils/breakupUtils';
 import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
 import { formatPrice } from 'Utils/currencyUtils';
@@ -124,7 +125,7 @@ export const BookingItineraryCard = ({
 	const { updateCartItems } = useUpsertCart();
 	const { getBookingCardInfo } = useBookingCardCheckoutContext({ id: tgid });
 	const { imageUrl, name } = getBookingCardInfo();
-	const { selectedTourId, breakup, currency } = useSelector(state => {
+	const { selectedTourId, breakup, currency } = useAppSelector(state => {
 		const breakup = getBreakup(state);
 		return {
 			breakup,
@@ -161,7 +162,7 @@ export const BookingItineraryCard = ({
 	const [isDeleteState, toggleDeleteState] = useState(false);
 	const [isCollapsing, toggleCollapsing] = useState(false);
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const {
 		trackOrderDetailsCTAClicked,
 		trackKeepExperienceCTAClicked,

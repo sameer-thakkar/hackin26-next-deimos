@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
@@ -9,6 +8,8 @@ import {
 	getTimeSlotsList,
 } from 'Components/desktop/timeListDropdown';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { cleanupVariantInfo } from 'Utils/bookingFlowUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getFirstAvailableTour } from 'Utils/productUtils';
@@ -38,11 +39,11 @@ import { styles } from './styles';
 
 const SingleTimeSingleVariantCard = () => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const { query } = useRouter();
 	const routeTgId = Array.isArray(query.id) ? query.id[0] : query.id;
 
-	const { booking, product, pricing, tgId } = useSelector(state => {
+	const { booking, product, pricing, tgId } = useAppSelector(state => {
 		const tgId = routeTgId || getBookingTgids(state)?.[0] || '';
 
 		return {

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useDispatch } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { shallow } from 'zustand/shallow';
 import { getCurrentCity } from 'Zustand/slices/cities/utils';
@@ -17,6 +16,7 @@ import { TopShows } from 'Containers/common/entertainmentCollectionPage/componen
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { usePopupTracking } from 'Hooks/usePopupTracking';
 import { trackPageView } from 'Utils/analytics';
 import { getSectionContainerId } from 'Utils/cityUtils';
@@ -75,7 +75,7 @@ const CollectionDescriptionSwipesheet = dynamic(
 const EntertainmentCollectionPage = (
 	props: TEntertainmentCollectionPageProps,
 ) => {
-	const dispatch = useDispatch<any>();
+	const dispatch = useAppDispatch();
 	const intl = useIntlAdapter();
 	const isDesktop = PlatformUtils.isDesktop();
 	const collectionWrapperRef = useRef<HTMLDivElement>(null);

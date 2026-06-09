@@ -1,5 +1,4 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -10,6 +9,7 @@ import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import Video from 'Components/common/video';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackCityBannerClick } from 'Utils/analytics';
 import { getBannerDimensions } from 'Utils/gen';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
@@ -92,7 +92,7 @@ const Banner = ({
 	imageHeight,
 }: Props) => {
 	const intl = useIntlAdapter();
-	const { currentPage }: { currentPage: string } = useSelector(state => ({
+	const { currentPage }: { currentPage: string } = useAppSelector(state => ({
 		currentPage: getCurrentPage(state),
 	}));
 

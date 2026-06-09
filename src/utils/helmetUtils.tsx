@@ -1,8 +1,8 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import Head from 'next/head';
 import stringToReactElement from 'htmr';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getBannerImage,
 	getTwitterCardAndOGImageMetaTags,
@@ -179,4 +179,9 @@ const mapStateToProps = (state: any) => ({
 	host: getHost(state),
 });
 
-export default connect(mapStateToProps, null)(HelmetUtilities);
+const ConnectedHelmetUtilities = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	return <HelmetUtilities {...ownProps} {...stateProps} />;
+};
+
+export default ConnectedHelmetUtilities;

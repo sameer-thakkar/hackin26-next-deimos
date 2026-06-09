@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
-import { connect } from 'react-redux';
+import { useEffect, useMemo } from 'react';
+
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 
 import { changePage } from 'Actions/page';
 
@@ -771,9 +772,18 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-const connectTermsOfUsePage = connect(null, mapDispatchToProps);
-
-const createTermsOfUsePage = (comp: any) => connectTermsOfUsePage(comp);
+const createTermsOfUsePage = (Inner: any) => {
+	const ConnectedTermsOfUsePage = (ownProps: any) => {
+		const dispatch = useAppDispatch();
+		const dispatchProps = useMemo(
+			() => mapDispatchToProps(dispatch),
+			// eslint-disable-next-line react-hooks/exhaustive-deps
+			[dispatch],
+		);
+		return <Inner {...ownProps} {...dispatchProps} />;
+	};
+	return ConnectedTermsOfUsePage;
+};
 
 const TermsOfUseUKTheatre = createTermsOfUsePage(TermsOfUseElements);
 

@@ -1,5 +1,4 @@
 import { useCallback } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { useMutation } from '@tanstack/react-query';
 import cookie from 'nookies';
@@ -9,6 +8,8 @@ import type { CartItem } from 'src/types/cart';
 
 import { notify } from 'Components/common/notify';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { getPriceProfile } from 'Utils/bookingUtils';
@@ -310,7 +311,7 @@ export const useUpsertCart = () => {
 		router.asPath,
 	) as Record<string, string>;
 	const { bookingStore, pricingStore, stateCurrencyCode, language, hsid } =
-		useSelector(state => ({
+		useAppSelector(state => ({
 			bookingStore: getBookingStore(state) as Record<string, Booking>,
 			pricingStore: getPricingStore(state) as Record<string, any>,
 			language: getCurrentLanguageCode(state).toUpperCase(),
@@ -318,7 +319,7 @@ export const useUpsertCart = () => {
 			hsid: getSandboxID(state),
 		}));
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const cookies = cookie.get();
 	const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];

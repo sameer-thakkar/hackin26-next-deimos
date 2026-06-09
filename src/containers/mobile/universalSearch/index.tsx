@@ -1,6 +1,5 @@
 import type { MutableRefObject } from 'react';
 import React, { useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
@@ -23,6 +22,8 @@ import { ChevronBack } from 'Assets/commonSvgs';
 import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { SearchIcon } from 'Assets/svg/header/SearchIcon';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import useFetchCloseByCities from 'Hooks/useFetchCloseByCities';
 import useSearchResults from 'Hooks/useSearchResults';
@@ -87,14 +88,14 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		collectionIds,
 		activeModal,
 		currentPage,
-	}: TReduxStateProps = useSelector(state => ({
+	}: TReduxStateProps = useAppSelector(state => ({
 		lang: getCurrentLanguageCode(state),
 		collectionsMap: getCollectionsMap(state),
 		collectionIds: getAllCollectionIds(state, currentCityCode) || [],
 		activeModal: getActiveModal(state),
 		currentPage: getCurrentPage(state),
 	}));
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const inputRef = useRef() as MutableRefObject<HTMLInputElement>;
 	const resultsContainerRef = useRef() as MutableRefObject<HTMLDivElement>;

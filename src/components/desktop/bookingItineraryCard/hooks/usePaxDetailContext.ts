@@ -1,5 +1,4 @@
-import { useSelector } from 'react-redux';
-
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getPricesWithSelection } from 'Utils/bookingFlowUtils';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { getAvailableInventory } from 'Utils/pricingUtils';
@@ -18,7 +17,7 @@ export const usePaxDetailContext = ({
 	const bookingDetails = useBookingCardCheckoutContext({ seatNumbers, id });
 	const { selectedDate, selectedTime, selectedTourId } =
 		bookingDetails.booking;
-	const paxTypes = useSelector(getAllPaxTypes);
+	const paxTypes = useAppSelector(getAllPaxTypes);
 
 	const getPriceBreakupByPaxType = () =>
 		getBookingPriceBreakupByPaxType(bookingDetails.breakup, selectedTourId);

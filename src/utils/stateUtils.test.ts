@@ -1,4 +1,5 @@
 import {
+	getCollectionsCodes,
 	getProductListByCategoryIdWithSubCategoryFilter,
 	getProductListBySubCategoryId,
 } from './stateUtils';
@@ -52,5 +53,53 @@ describe('stateUtils product list selectors', () => {
 				totalItems: 1,
 			}),
 		);
+	});
+
+	it('returns an empty loading product list when city code is missing', () => {
+		const state = {
+			productList: {
+				GLOBAL: {
+					'subCategoryId=1140': {
+						isFetching: false,
+						productIdList: ['101'],
+						lastUpdatedPageInfo: {
+							total: 1,
+						},
+					},
+				},
+			},
+		};
+
+		const firstResult = getProductListBySubCategoryId(
+			state,
+			1140,
+			undefined,
+		);
+		const secondResult = getProductListBySubCategoryId(
+			state,
+			1140,
+			undefined,
+		);
+
+		expect(firstResult).toBe(secondResult);
+		expect(firstResult.productIds).toBe(secondResult.productIds);
+		expect(firstResult).toEqual(
+			expect.objectContaining({
+				isLoading: true,
+				productIds: [],
+				totalItems: undefined,
+			}),
+		);
+	});
+
+	it('returns an empty collection code list when sitemap params are missing', () => {
+		expect(
+			getCollectionsCodes(
+				{
+					collectionsList: {},
+				},
+				'start=a&end=e&limit=102&offset=102',
+			),
+		).toEqual([]);
 	});
 });

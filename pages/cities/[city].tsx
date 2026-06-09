@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import {
 	getAppCommonPageProps,
@@ -20,6 +19,7 @@ import withPageError from 'HOC/withPageError';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useCSRLongform from 'Hooks/useCSRLongform';
 import { findBlock } from 'Utils/blockUtils';
 import {
@@ -81,7 +81,7 @@ const CityPageMobile = dynamic(() => import('Containers/mobile/cityPage'), {
 
 const CityPage = (props: any) => {
 	const currentCity = useZStore(getZCurrentCity);
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 	const { payloadLongFormUID } = props;
 	const { serverPayloadLongFormContent, ...pagePropsWithoutLFC } = props;
 

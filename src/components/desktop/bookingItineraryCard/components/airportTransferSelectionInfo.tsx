@@ -1,5 +1,3 @@
-import type { RootStateOrAny } from 'react-redux';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import dayjs from 'dayjs';
 /* eslint-disable-next-line no-restricted-imports */
@@ -20,6 +18,7 @@ import { CircleSVG } from 'Assets/svg/airportTransfers/checkoutPage';
 
 import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
 import { useVehicleCategory } from 'Hooks/privateAirportTransfers/useVechileCategory';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	formatUsingDayJS,
 	getDateDayAndMonth,
@@ -29,6 +28,7 @@ import type { TIntlAdapter } from 'I18n/types';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TRootState } from 'ReduxTypes/rootState';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -37,8 +37,8 @@ import { useBookingState } from '../hooks/useBookingState';
 
 export const AirportTransferSelectionInfo = () => {
 	const intl = useIntlAdapter();
-	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
-		state => state.airportTransfersBookingDataStore,
+	const state = useAppSelector(
+		(state: TRootState) => state.airportTransfersBookingDataStore,
 	);
 	const { pricing } = useBookingState();
 

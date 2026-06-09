@@ -1,6 +1,28 @@
 import { isServer } from './envUtils';
 import { getSmartLookKey } from './keyUtils';
 
+/** Keep in this util (not the React component) to avoid analytics ↔ store circular imports. */
+export const identifySmartLookUser = (userTraits: {
+	email?: string;
+	userId?: string;
+	name?: string;
+	emailId?: string;
+}) => {
+	if (
+		!isServer() &&
+		(window as any).smartlook &&
+		(window as any).smartlook.identify &&
+		userTraits.email &&
+		userTraits.userId
+	) {
+		(window as any)?.smartlook?.identify(userTraits.userId, {
+			displayName: userTraits.name,
+			email: userTraits.email,
+			userTraits,
+		});
+	}
+};
+
 export const getSmartLookUrl = () => {
 	if (isServer()) {
 		return null;

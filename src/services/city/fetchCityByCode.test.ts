@@ -78,6 +78,54 @@ describe('services/city/fetchCityByCode', () => {
 		expect(secondResponse.result.city.displayName).toBe('NYC');
 	});
 
+	it('resolves missing city ids from the caller-provided URL fallback', async () => {
+		mockFetch.mockResolvedValueOnce({
+			json: async () => ({
+				result: {
+					city: {
+						id: null,
+						cityCode: 'SINGAPORE',
+						displayName: 'Singapore',
+					},
+				},
+			}),
+		} as Response);
+
+		const response = await fetchCityByCode({
+			cityCode: 'SINGAPORE',
+			lang: 'it',
+			cityId: '23209',
+		});
+
+		expect(response.result.city).toEqual({
+			id: 23209,
+			cityCode: 'SINGAPORE',
+			displayName: 'Singapore',
+		});
+	});
+
+	it('keeps the API city id when it is already present', async () => {
+		mockFetch.mockResolvedValueOnce({
+			json: async () => ({
+				result: {
+					city: {
+						id: 21553,
+						cityCode: 'NEW_YORK',
+						displayName: 'New York',
+					},
+				},
+			}),
+		} as Response);
+
+		const response = await fetchCityByCode({
+			cityCode: 'NEW_YORK',
+			lang: 'en',
+			cityId: '999',
+		});
+
+		expect(response.result.city.id).toBe(21553);
+	});
+
 	it('passes request options through to fetch', async () => {
 		mockFetch
 			.mockResolvedValueOnce({

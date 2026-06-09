@@ -1,6 +1,4 @@
 import { useCallback } from 'react';
-import type { RootStateOrAny } from 'react-redux';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -21,6 +19,7 @@ import { CalendarSmall } from 'Assets/svg/checkout/Calendar';
 
 import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
 import { useVehicleCategory } from 'Hooks/privateAirportTransfers/useVechileCategory';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	formatUsingDayJS,
 	getDateDayAndMonth,
@@ -28,7 +27,7 @@ import {
 } from 'Utils/dateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
-import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TRootState } from 'ReduxTypes/rootState';
 
 import {
 	CHECKOUT_DATE_TIME_DELIMITER,
@@ -92,10 +91,9 @@ export const AirportTransferItinerary = ({
 	viewOnSwipesheet?: boolean;
 }) => {
 	const intl = useIntlAdapter();
-	const airportTransferState = useSelector<
-		RootStateOrAny,
-		TAirportTransfersSearchFormState
-	>(state => state.airportTransfersBookingDataStore);
+	const airportTransferState = useAppSelector(
+		(state: TRootState) => state.airportTransfersBookingDataStore,
+	);
 	const { pricing } = useBookingState();
 
 	const {

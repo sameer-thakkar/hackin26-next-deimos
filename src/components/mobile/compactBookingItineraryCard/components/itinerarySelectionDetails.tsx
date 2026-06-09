@@ -1,5 +1,4 @@
 import { useCallback } from 'react';
-import { useSelector } from 'react-redux';
 
 import { Icon } from '@headout/eevee';
 import SvgDirectionalArrowTopRight from '@headout/onix/web/ui/arrow/stroke/DirectionalArrowTopRight';
@@ -19,6 +18,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import { getAddressLine } from 'Components/common/variantCard/utils';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import type { TServicePoint } from 'Hooks/useVariantDescriptors';
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
@@ -92,7 +92,7 @@ export const ItinerarySelectionDetails = ({
 		product,
 		isAddOnFlow,
 	} = useBookingCardCheckoutContext({ seatNumbers, id });
-	const paxTypes = useSelector(getAllPaxTypes);
+	const paxTypes = useAppSelector(getAllPaxTypes);
 	const hasSingleVariant = !hasMultipleAvailableVariants(product);
 	const { tourFilters, ticketDescription } = getBookingCardInfo(true);
 	const description =

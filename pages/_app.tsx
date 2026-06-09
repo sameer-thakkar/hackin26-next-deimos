@@ -1,16 +1,19 @@
 import type { ComponentType } from 'react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+	startTransition,
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import { Provider } from 'react-redux';
 import dynamic from 'next/dynamic';
 import AppRouter, { useRouter } from 'next/router';
 import { NextIntlClientProvider } from 'next-intl';
 import { QueryClientProvider } from '@tanstack/react-query';
 import Cookies from 'js-cookie';
-import type {
-	TAppDispatch,
-	TAppElementsProps,
-	TAppLocation,
-} from 'src/types/app/types';
+import type { TAppElementsProps, TAppLocation } from 'src/types/app/types';
 /* eslint-disable-next-line no-restricted-imports */
 import { StyleSheetManager } from 'styled-components';
 import type { TStoreState } from 'Zustand/type';
@@ -85,6 +88,7 @@ import { fetchUserDetails } from 'Thunks/user';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { setSandboxID } from 'Actions/user';
 import { getExperiments } from 'Reducers/experiments';
+import type { TAppDispatch } from 'ReduxTypes/rootState';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -455,6 +459,22 @@ const AppElements = (props: TAppElementsProps) => {
 		[dispatch, store],
 	);
 
+	const setRouteLoadingState = useCallback(
+		({
+			pageLoaded: nextPageLoaded,
+			showVerificationLoader: nextShowVerificationLoader,
+		}: {
+			pageLoaded: boolean;
+			showVerificationLoader: boolean;
+		}) => {
+			startTransition(() => {
+				setShowVerificationLoader(nextShowVerificationLoader);
+				setPageLoaded(nextPageLoaded);
+			});
+		},
+		[],
+	);
+
 	const routeStartHandler = useCallback(
 		(_url: string, { shallow }: { shallow: boolean }) => {
 			if (!shallow) {
@@ -467,16 +487,20 @@ const AppElements = (props: TAppElementsProps) => {
 					left: 0,
 					behavior: 'smooth',
 				});
-				setShowVerificationLoader(showVerificationLoaderValue);
-				setPageLoaded(false);
+				setRouteLoadingState({
+					pageLoaded: false,
+					showVerificationLoader: showVerificationLoaderValue,
+				});
 			}
 		},
-		[],
+		[setRouteLoadingState],
 	);
 
 	const routeStopHandler = useCallback(() => {
-		setShowVerificationLoader(false);
-		setPageLoaded(true);
+		setRouteLoadingState({
+			pageLoaded: true,
+			showVerificationLoader: false,
+		});
 		setCustomDimensionFn(
 			customDimensionPropsRef.current,
 			store,
@@ -489,11 +513,13 @@ const AppElements = (props: TAppElementsProps) => {
 	const routeErrorHandler = useCallback(
 		(error: Error & { cancelled?: boolean }) => {
 			if (error.cancelled) {
-				setShowVerificationLoader(false);
-				setPageLoaded(true);
+				setRouteLoadingState({
+					pageLoaded: true,
+					showVerificationLoader: false,
+				});
 			}
 		},
-		[],
+		[setRouteLoadingState],
 	);
 
 	useEffect(() => {

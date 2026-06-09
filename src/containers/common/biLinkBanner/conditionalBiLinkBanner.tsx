@@ -1,10 +1,10 @@
 import type { FC } from 'react';
 import React from 'react';
-import { useSelector } from 'react-redux';
 import type { BaseRouter } from 'next/dist/shared/lib/router/router';
 import cookies from 'nookies';
 
 import { useBookingReqProcessingStatus } from 'Hooks/bookingRequestStatus/useBookingReqProcessingStatus';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getBooking,
 	getPricing,
@@ -27,14 +27,13 @@ const ConditionalBiLinkBanner: FC<ConditionalBiLinkBannerProps> = ({
 }) => {
 	const { id } = location?.query ?? {};
 
-	const { booking, product, pricing, supportedPaymentMethods } = useSelector(
-		(state: any) => ({
+	const { booking, product, pricing, supportedPaymentMethods } =
+		useAppSelector(state => ({
 			booking: getBooking(state, id),
 			product: getProduct(state, id) ?? {},
 			pricing: getPricing(state, id),
 			supportedPaymentMethods: getSupportedPaymentMethods(state),
-		}),
-	);
+		}));
 
 	const Cookies = cookies.get();
 

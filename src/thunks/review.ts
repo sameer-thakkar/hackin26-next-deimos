@@ -37,8 +37,7 @@ export const fetchReviewsByTgid =
 		limit = 20,
 		filterType = 'TOP',
 	}: TReviewThunkTGIDParam) =>
-	(dispatch: any, getState: any) => {
-		const state = getState();
+	(dispatch: any) => {
 		const url = `${getApiCDNBaseUrlV2()}/api/v2/review/tour-group/id/${tgId}?language=${lang.toUpperCase()}&limit=${limit}`;
 
 		dispatch(requestReviewsByTgid({ tgId, filterType }));
@@ -209,8 +208,7 @@ export const fetchReviewsByCityAndSubCategory =
 
 export const fetchPinnedReviewsByTgid =
 	({ tgId, lang = 'en' }: Omit<TReviewThunkTGIDParam, 'filterType'>) =>
-	(dispatch: any, getState: any) => {
-		const state = getState();
+	(dispatch: any) => {
 		const apiCDNBaseUrl = getApiCDNBaseUrlV2();
 		const urlBase = `${apiCDNBaseUrl}/api/v6/tour-groups/${tgId}/pinned-reviews/`;
 		const url = addQueryParamsToUrl(urlBase, {
@@ -224,6 +222,7 @@ export const fetchPinnedReviewsByTgid =
 			.then(json => {
 				dispatch(
 					receivePinnedReviewsByTgid({
+						lang,
 						tgId,
 						result: json.result,
 					}),

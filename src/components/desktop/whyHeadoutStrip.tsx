@@ -1,4 +1,3 @@
-import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter, withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -13,6 +12,7 @@ import { CustomerSupportLogoSvg } from 'Assets/svg/trust/CustomerSupportLogoSvg'
 import { FeatureMediaSvg } from 'Assets/svg/trust/FeatureMediaSvg';
 import { HappyCustomersSvg } from 'Assets/svg/trust/HappyCustomersSvg';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getBookingTgids,
@@ -108,14 +108,14 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 	const intl = useIntlAdapter();
 	const router = useRouter();
 	const { id: routeId } = router.query || {};
-	const guestCount = useSelector(state => {
+	const guestCount = useAppSelector(state => {
 		return getGuestCount(state);
 	});
-	const lang = useSelector(state => {
+	const lang = useAppSelector(state => {
 		return getCurrentLanguageCode(state);
 	});
 	const isDesktop = PlatformUtils.isDesktop();
-	const isNewSelectPage = useSelector(state => {
+	const isNewSelectPage = useAppSelector(state => {
 		const id = routeId || getBookingTgids(state)?.[0];
 		const { desktop, mweb } = getSelectPageExperimentFlow(state, id) ?? {};
 		return desktop || mweb;
@@ -249,4 +249,11 @@ const mapStateToProps = (state: any) => ({
 	showWhyHeadoutBlock: getDomainConfig(state)?.['showWhyHeadoutBlock'],
 });
 
-export default withRouter(connect(mapStateToProps, null)(WhyHeadoutStrip));
+const ConnectedWhyHeadoutStrip = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	return <WhyHeadoutStrip {...ownProps} {...stateProps} />;
+};
+
+export default withRouter(
+	ConnectedWhyHeadoutStrip as any,
+) as React.ComponentType<WhyHeadoutStripProps>;

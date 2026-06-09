@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { noop } from 'lodash-es';
 /* eslint-disable-next-line no-restricted-imports */
@@ -10,6 +9,8 @@ import { Button } from '@headout/eevee';
 import { buildExpClickTrackingProps } from 'Components/common/contentBookButton/helper';
 import { useCtaExperiment } from 'Components/common/contentBookButton/useCtaExperiment';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
@@ -48,7 +49,7 @@ type ContentBookButtonProps = {
 	isBot?: boolean;
 	id?: string | number;
 	product?: any;
-	booking: any;
+	booking?: any;
 	inventoryData?: any;
 	openDateCalendar: (...args: any[]) => any;
 	scrollToVariantSection?: (...args: any[]) => any;
@@ -279,4 +280,16 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-export default withRouter(connect(mapStateToProps)(ContentBookButton));
+const ConnectedContentBookButton = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<ContentBookButton {...ownProps} {...stateProps} dispatch={dispatch} />
+	);
+};
+
+export default withRouter(
+	ConnectedContentBookButton,
+) as React.ComponentType<ContentBookButtonProps>;

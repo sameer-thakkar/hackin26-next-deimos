@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
 import { Box, Text } from '@headout/eevee';
 import {
@@ -16,6 +15,7 @@ import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import HeartBlimp from 'Assets/svg/HeartBlimp';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { createTrackingHandler } from 'Utils/analytics';
 import {
 	getCityCategoryReviews,
@@ -44,7 +44,7 @@ const ReviewSection = ({
 	onScrollIntoView,
 }: TReviewSectionProps) => {
 	const intl = useIntlAdapter();
-	const { reviewsData } = useSelector(state => {
+	const { reviewsData } = useAppSelector(state => {
 		let reviewsData;
 		if (collectionId) {
 			reviewsData = getCollectionReviews(state, collectionId);

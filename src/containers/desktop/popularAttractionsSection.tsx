@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -12,6 +11,7 @@ import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -36,7 +36,7 @@ const PopularAttractionSection = ({
 	const collectionsCarouselRef = useRef<TSwiperRefActions>(null);
 	const collectionsSwiperProps = useSwiperArrows();
 
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 	const cityCode = useZStore(getCurrentCityCode);
 	const intl = useIntlAdapter();
 

@@ -1,12 +1,12 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import { getCitiesMap } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import withCookies from 'HOC/withCookies';
 
@@ -19,6 +19,8 @@ import ContentBookButton from 'Components/desktop/contentBookButton';
 
 import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	checkIsMicroband,
 	getExperiencePageEventCommonProperties,
@@ -517,20 +519,30 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-const BookButtonCard = withRouter(
-	withCookies(
-		withZustandStore(
-			connect(
-				mapStateToProps,
-				mapDispatchToProps,
-			)(BookButtonCardElements),
-			{
-				selector: state => ({
-					cities: getCitiesMap(state),
-				}),
-			},
-		),
-	),
-);
+const selectBookButtonCardZState = (state: TStoreState) => ({
+	cities: getCitiesMap(state),
+});
 
-export default BookButtonCard;
+const ConnectedBookButtonCardElements = (ownProps: any) => {
+	const zState = useZStore(selectBookButtonCardZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return (
+		<BookButtonCardElements
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+const BookButtonCard = withRouter(withCookies(ConnectedBookButtonCardElements));
+
+export default BookButtonCard as React.ComponentType<any>;

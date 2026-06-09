@@ -13,7 +13,6 @@ const CreditsPolicyPage = () => {
 	return (
 		<>
 			<HelmetUtilities
-				// @ts-expect-error TS(2322): Type '{ title: string; canonicalUrl: string; }' is... Remove this comment to see the full error message
 				title={getTitle()}
 				canonicalUrl={getCanonicalUrl()}
 			/>

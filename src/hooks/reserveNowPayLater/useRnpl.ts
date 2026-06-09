@@ -1,10 +1,10 @@
 import { useCallback, useEffect } from 'react';
-import type { RootStateOrAny } from 'react-redux';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import {
 	getCancellationPolicyByTourId,
@@ -57,7 +57,7 @@ export type TCancellationPolicy = {
 export const useRnpl = (shouldTrack = false) => {
 	const intl = useIntlAdapter();
 	const isDesktop = PlatformUtils.isDesktop();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const {
 		selectedDate,
 		product,
@@ -74,15 +74,13 @@ export const useRnpl = (shouldTrack = false) => {
 		!isDesktop && asPath?.includes('/select/pax/');
 	const isRetryPage = asPath?.includes('/payment/retry/');
 
-	const { lang, cancellationPolicyInfo } = useSelector(
-		(state: RootStateOrAny) => ({
-			lang: getCurrentLanguageCode(state),
-			cancellationPolicyInfo: getCheckoutMetadataById({
-				state,
-				id,
-			}) as Record<string, TCancellationPolicy>,
-		}),
-	);
+	const { lang, cancellationPolicyInfo } = useAppSelector(state => ({
+		lang: getCurrentLanguageCode(state),
+		cancellationPolicyInfo: getCheckoutMetadataById({
+			state,
+			id,
+		}) as Record<string, TCancellationPolicy>,
+	}));
 	const differenceBetweenSelectedAndCurrentDate =
 		countNoOfDaysFromToday(selectedDate);
 

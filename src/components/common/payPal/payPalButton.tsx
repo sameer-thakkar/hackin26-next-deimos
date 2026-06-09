@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
 import { css } from '@headout/pixie/css';
 
 import { usePayPalFunctions } from 'Hooks/payment/usePayPalFunctions';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { embedPaypalSDKScript } from 'Utils/paymentUtils';
 import { getSupportedPaymentMethods } from 'Utils/stateUtils';
 
@@ -26,7 +26,7 @@ const PayPalButton = ({
 	shouldRedirectToRetryPage,
 	resetBookingResponseOnError,
 }: PaypalButtonPropsType) => {
-	const supportedPaymentMethods = useSelector(getSupportedPaymentMethods);
+	const supportedPaymentMethods = useAppSelector(getSupportedPaymentMethods);
 
 	const { createOrder, onApprove, onCancel, onError, onClick } =
 		usePayPalFunctions({

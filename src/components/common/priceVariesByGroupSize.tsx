@@ -1,11 +1,11 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 
 import { Text } from '@headout/eevee';
 import { sva } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -47,7 +47,7 @@ const PriceVariesByGroupSize = ({
 	paxProfileType,
 }: PriceVariesByGroupSizeProps) => {
 	const intl = useIntlAdapter();
-	const languageCode = useSelector(state => getCurrentLanguageCode(state));
+	const languageCode = useAppSelector(state => getCurrentLanguageCode(state));
 	const isEnLang = languageCode === 'en';
 	const styles = priceVariesTextRecipe({
 		isEnLang,

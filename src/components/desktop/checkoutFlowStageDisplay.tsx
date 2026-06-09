@@ -1,11 +1,11 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 
 import Container from '@headout/aer/src/layout/Container';
 import { Breadcrumb } from '@headout/eevee';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import {
 	getBookingFlowRoutes,
@@ -211,6 +211,18 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
+const ConnectedCheckoutFlowStageDisplay = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	return <CheckoutFlowStageDisplay {...ownProps} {...stateProps} />;
+};
+
 export default withRouter(
-	connect(mapStateToProps, null)(CheckoutFlowStageDisplay),
-);
+	ConnectedCheckoutFlowStageDisplay,
+) as React.ComponentType<
+	Pick<
+		CheckoutFlowStageDisplayProps,
+		'id' | 'location' | 'productName' | 'host' | 'urlSlugs'
+	>
+>;

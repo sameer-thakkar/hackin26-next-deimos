@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import {
 	getAppCommonPageProps,
@@ -34,6 +33,7 @@ import { ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_OFFSET } from 'Containe
 
 import { BrandLoader } from 'Components/common/brandLoader';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useCSRLongform from 'Hooks/useCSRLongform';
 import {
 	getOpenGraphImageParamters,
@@ -125,7 +125,7 @@ const CollectionsPage = (props: any) => {
 	});
 	const currentCity = useZStore(getZCurrentCity);
 
-	const { isDesktop, isExternalWhitelabelHost } = useSelector(state => {
+	const { isDesktop, isExternalWhitelabelHost } = useAppSelector(state => {
 		const host = getHost(state);
 
 		return {

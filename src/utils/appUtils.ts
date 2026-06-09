@@ -30,7 +30,7 @@ export const getPageDataFromLocation = (
 	location: any,
 	zState?: any,
 ) => {
-	switch (location.pathname) {
+	switch (location?.pathname) {
 		case NEXT_LOCATION_PAGE_PATH.CATEGORY_PAGE: {
 			const { id: categoryId, cityId } = location?.query ?? {};
 			const cityCode = cityId

@@ -1,10 +1,10 @@
 import React, { useCallback } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { Box, Icon, Text } from '@headout/eevee';
 import { sva } from '@headout/pixie/css';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent, trackHelpInitiated } from 'Utils/analytics';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getCurrentLanguageCode, getHost } from 'Utils/stateUtils';
@@ -78,7 +78,7 @@ const HelpButton = ({
 }) => {
 	const intl = useIntlAdapter();
 	const router = useRouter();
-	const { host, paramLang } = useSelector(state => ({
+	const { host, paramLang } = useAppSelector(state => ({
 		host: getHost(state),
 		paramLang: getCurrentLanguageCode(state),
 	}));

@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { shallow } from 'zustand/shallow';
 import { getCityByCode, getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { generateProductListKey } from 'Zustand/slices/productList/utils';
@@ -14,6 +13,7 @@ import {
 	hasTopRanking,
 } from 'Containers/common/collectionsPage/components/mastheadSection/utils';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getCityUrl } from 'Utils/cityUtils';
 import {
@@ -35,9 +35,9 @@ export const useMastheadData = ({
 	secondaryCityCode,
 	intl,
 }: TUseMastheadDataOptions) => {
-	const language = useSelector(getCurrentLanguageCode);
+	const language = useAppSelector(getCurrentLanguageCode);
 	const currentCityCode = useZStore(getCurrentCityCode) || '';
-	const currency = useSelector(getCurrentCurrency);
+	const currency = useAppSelector(getCurrentCurrency);
 
 	const loadCollection = useZStore(state => state.loadCollection);
 	const loadCollectionRankingsByCity = useZStore(
@@ -49,7 +49,7 @@ export const useMastheadData = ({
 		shallow,
 	);
 
-	const { deviceType, guestCount } = useSelector(state => ({
+	const { deviceType, guestCount } = useAppSelector(state => ({
 		deviceType: getDeviceType(state),
 		guestCount: getGuestCount(state),
 	}));

@@ -1,6 +1,5 @@
 import type { ComponentProps, ComponentType } from 'react';
-import React, { Component } from 'react';
-import { connect } from 'react-redux';
+import React, { Component, useMemo } from 'react';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -13,6 +12,8 @@ import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { notify } from 'Components/common/notify';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getHost } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
@@ -186,10 +187,25 @@ const mapDispatchToProps = {
 	sendLoginEmail: requestEmailLoginLink,
 };
 
-const ConnectedEmailLoginBox = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(EmailLoginBoxSection);
+const ConnectedEmailLoginBox = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<EmailLoginBoxSection
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
 
 function EmailLoginBoxWithIntl(
 	props: Omit<ComponentProps<typeof ConnectedEmailLoginBox>, 'intl'>,

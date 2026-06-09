@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
 import { Box } from '@headout/eevee';
 import type { TBlogCardItem } from '@headout/espeon/components/BlogCardCarousel';
@@ -13,6 +12,7 @@ import {
 } from 'Containers/common/collectionsPage/components/blogsSection/styles';
 import { useBlogsByCollection } from 'Containers/common/collectionsPage/hooks/useBlogsByCollection';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { isBot } from 'Utils/stateUtils';
@@ -30,7 +30,7 @@ export const BlogsSection = ({
 	heading,
 	isMobile = false,
 }: TBlogsSectionProps) => {
-	const isBotRequest = useSelector(isBot);
+	const isBotRequest = useAppSelector(isBot);
 	const { blogs, loading, error } = useBlogsByCollection(collectionId, {
 		enabled: !isBotRequest,
 	});

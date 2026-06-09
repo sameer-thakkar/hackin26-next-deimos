@@ -57,7 +57,7 @@ export const citiesStoreLoaders: TStateCreator<TCitiesSliceLoaders> = (
 				set({ isFetching: false });
 			}
 		},
-		loadCityDetail: async ({ cityCode, language }) => {
+		loadCityDetail: async ({ cityCode, cityId, language }) => {
 			const resolvedLanguage = language || DEFAULT_LANG;
 			const cityDetailLoadKey = getCityDetailLoadKey(
 				cityCode,
@@ -83,6 +83,7 @@ export const citiesStoreLoaders: TStateCreator<TCitiesSliceLoaders> = (
 					const { mergeCityFields, addCity, cities } = get();
 					const response = await fetchCityByCode({
 						cityCode,
+						...(cityId ? { cityId } : {}),
 						lang: resolvedLanguage,
 					});
 					const city = response?.result?.city;
@@ -124,19 +125,21 @@ export const citiesStoreLoaders: TStateCreator<TCitiesSliceLoaders> = (
 				});
 
 				if (!city?.cityCode) {
-					return;
+					return undefined;
 				}
 
 				cityCode = city.cityCode;
 
 				if (cities[cityCode]) {
 					mergeCityFields(cityCode, city);
-					return;
+					return city;
 				}
 
 				addCity(city);
+				return city;
 			} catch (err) {
 				error(err);
+				return undefined;
 			} finally {
 				if (cityCode) {
 					set(state => {

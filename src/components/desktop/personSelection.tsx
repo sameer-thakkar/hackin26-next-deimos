@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 // eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
 
@@ -8,6 +7,8 @@ import Container from '@headout/aer/src/layout/Container';
 
 import { notify } from 'Components/common/notify';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getSelectedNumberFromMap } from 'Utils/bookingUtils';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/currencyUtils';
@@ -310,9 +311,17 @@ const mapStateToProps = (state: any) => ({
 	lang: getCurrentLanguageCode(state),
 });
 
-const ConnectedPersonSelection = connect(mapStateToProps)(
-	PersonSelectionElements,
-) as React.ComponentType<Omit<Props, 'paxTypes'>>;
+const ConnectedPersonSelection = ((ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	const dispatch = useAppDispatch();
+	return (
+		<PersonSelectionElements
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+}) as React.ComponentType<Omit<Props, 'paxTypes'>>;
 
 const PersonSelection = (props: Omit<Props, 'intl' | 'paxTypes'>) => {
 	const intl = useIntlAdapter() as TIntlAdapter<string, string>;

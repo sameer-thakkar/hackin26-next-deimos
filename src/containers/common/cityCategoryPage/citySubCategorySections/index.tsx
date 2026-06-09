@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
@@ -25,6 +24,8 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { ChevronRightSvg } from 'Assets/svg/collections';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
@@ -35,13 +36,17 @@ import {
 	getSubCategoryFiltersDataByCategoryId,
 	isBot,
 } from 'Utils/stateUtils';
+import { getApiString } from 'Utils/urlUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchCollections } from 'Thunks/collections';
 import type { TCollection } from 'ReduxTypes/collection';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { TICKET_CATEGORY_PAGE_SUBCATEGORIES_SECTION_INITIAL_FETCH_COUNT } from 'Constants/constants';
+import {
+	DEFAULT_LANG,
+	TICKET_CATEGORY_PAGE_SUBCATEGORIES_SECTION_INITIAL_FETCH_COUNT,
+} from 'Constants/constants';
 
 const LateralCarousel = dynamic(
 	() =>
@@ -64,8 +69,8 @@ const CitySubCategorySections = ({
 	lang,
 }: TCitySubCategorySectionsProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
-	const isUser = useSelector(state => !isBot(state));
-	const subCategoriesSectionsData = useSelector(state =>
+	const isUser = useAppSelector(state => !isBot(state));
+	const subCategoriesSectionsData = useAppSelector(state =>
 		getSubCategoryFiltersDataByCategoryId(state, Number(categoryId), true),
 	);
 
@@ -130,7 +135,7 @@ const SubCategorySection = ({
 	);
 	const sectionRef = useRef<HTMLDivElement>(null);
 	const carouselRef = useRef<CarouselRefActions>(null);
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const isOnScreen = useOnScreen({
 		ref: sectionRef,
@@ -139,9 +144,9 @@ const SubCategorySection = ({
 		},
 		disconnectAfterOneIntersection: true,
 	});
-	const href = urlSlugs[lang.toUpperCase()];
+	const href = urlSlugs?.[getApiString(lang) || getApiString(DEFAULT_LANG)];
 
-	const collectionsData = useSelector(state => {
+	const collectionsData = useAppSelector(state => {
 		const ids = getCollectionCardIdsBySubcategoryId(state, id) ?? [];
 
 		return ids.map((collectionId: number) =>

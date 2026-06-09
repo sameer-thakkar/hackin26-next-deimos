@@ -1,15 +1,17 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap,
 	getCurrentCity,
 	getCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { CallSvg, ChatSvg, MailSvg } from 'Assets/svg/product';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { openChat } from 'Utils/chatUtils';
 import {
 	getPhoneNumber,
@@ -120,17 +122,28 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const connectConciergeOnRequest = connect(mapStateToProps)(
-	ConciergeOnRequestElements,
-);
+const selectConciergeOnRequestZState = (state: TStoreState) => ({
+	currentCityCode: getCurrentCityCode(state),
+	cities: getCitiesMap(state),
+});
+
+const ConnectedConciergeOnRequestElements = (ownProps: any) => {
+	const zState = useZStore(selectConciergeOnRequestZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<ConciergeOnRequestElements
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
 
 const ConciergeOnRequestConnected = withRouter(
-	withZustandStore(connectConciergeOnRequest, {
-		selector: state => ({
-			currentCityCode: getCurrentCityCode(state),
-			cities: getCitiesMap(state),
-		}),
-	}),
+	ConnectedConciergeOnRequestElements,
 );
 
 export default function ConciergeOnRequest(props: any) {

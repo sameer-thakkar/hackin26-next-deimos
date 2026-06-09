@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import type { RootStateOrAny } from 'react-redux';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import Cookies from 'js-cookie';
 
@@ -9,6 +7,8 @@ import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/u
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
 import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useItineraryInfo } from 'Hooks/useItineararyInfo';
 import { identifyGuestUser, trackEvent } from 'Utils/analytics';
 import { getBookingFlowUrl, isComboVariant } from 'Utils/bookingFlowUtils';
@@ -53,6 +53,7 @@ import {
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
 import { madeBooking, setBookingStage } from 'Actions/booking';
+import type { TRootState } from 'ReduxTypes/rootState';
 
 import {
 	ANALYTICS_EVENTS,
@@ -95,7 +96,7 @@ export const useInvokeBookingRequest = ({
 	isPaymentPage?: boolean;
 }) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const { query, push } = useRouter();
 	const {
 		booking,
@@ -153,12 +154,19 @@ export const useInvokeBookingRequest = ({
 		paymentGatewayCredentials,
 		availableSeatsMap,
 		isCheckoutFlowSDKEnabledForCard,
-	} = useSelector((state: RootStateOrAny) => ({
+	} = useAppSelector((state: TRootState) => ({
 		paymentCard: state?.paymentCard,
 		supportedPaymentMethods: getSupportedPaymentMethods(state),
 		customPaymentFieldValues: getCustomPaymentFieldValues(state),
 		paymentGatewayCredentials: getPaymentGatewayCredentialsFromState(state),
-		availableSeatsMap: state?.seatMap?.[Number(product?.id)] ?? null,
+		availableSeatsMap: ((
+			state as TRootState & {
+				seatMap?: Record<number, Record<string, unknown>>;
+			}
+		)?.seatMap?.[Number(product?.id)] ?? null) as Record<
+			string,
+			unknown
+		> | null,
 		isCheckoutFlowSDKEnabledForCard:
 			hasCheckoutFlowSDKEnabledForCard(state),
 	}));

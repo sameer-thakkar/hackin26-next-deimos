@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -20,6 +19,8 @@ import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import {
 	trackBookingFlowCTAClick,
@@ -122,7 +123,7 @@ const TotalPayable = styled.div<{ $allTourDatesSelected?: boolean }>`
 
 const ComboSelectScreen = () => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const router = useRouter();
 	const { id, couponCode } = router.query as Record<string, string>;
 	const [pageLoadTracked, setPageLoaded] = useState(false);
@@ -137,7 +138,7 @@ const ComboSelectScreen = () => {
 		checkoutMetadata,
 		selectedVariantId,
 		hsid,
-	} = useSelector(state => ({
+	} = useAppSelector(state => ({
 		pricing: getPricing(state, id),
 		product: getProduct(state, id),
 		booking: getBooking(state, id),

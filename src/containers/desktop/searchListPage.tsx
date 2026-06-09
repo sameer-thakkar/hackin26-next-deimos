@@ -1,5 +1,4 @@
-import React, { Component } from 'react';
-import { connect } from 'react-redux';
+import React, { Component, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -22,6 +21,8 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	checkSearchListResults,
@@ -237,11 +238,24 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 	}
 }
 
-const connectSearchListPage = connect(mapStateToProps, mapDispatchToProps);
-
-const ConnectedSearchListPage = connectSearchListPage(
-	SearchListPageElementsInner,
-);
+const ConnectedSearchListPage = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch, ownProps),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return (
+		<SearchListPageElementsInner
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
 
 const SearchListPage = (props: TProps) => {
 	const intl = useIntlAdapter();

@@ -1,10 +1,10 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { getDefaultPaxType } from 'Utils/bookingFlowUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
@@ -124,7 +124,7 @@ const SingleTypePaxSelector = ({
 	const defaultPaxType = React.useMemo(() => getDefaultPaxType(pricing), []);
 	const selectedPax = selectionMap?.[defaultPaxType];
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const handleClick = (paxNum: any) => {
 		const updatedSelectionMap = {

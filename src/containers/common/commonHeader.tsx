@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
@@ -8,6 +7,7 @@ import {
 	DESKTOP_SCROLL_DISTANCE_FACTOR,
 } from 'src/lib/guarantee/constants';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
@@ -71,7 +71,7 @@ const CommonHeader = (props: any) => {
 		currentPage,
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const storeLang = useSelector(getCurrentLanguageCode);
+	const storeLang = useAppSelector(getCurrentLanguageCode);
 	const lang = useMemo(
 		() => String(storeLang || 'en').toLowerCase(),
 		[storeLang],

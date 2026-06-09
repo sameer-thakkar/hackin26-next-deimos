@@ -1,4 +1,3 @@
-import type { RootStateOrAny } from 'react-redux';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { cloneDeep } from 'lodash-es';
@@ -14,11 +13,13 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 
+import type { TRootState } from 'ReduxTypes/rootState';
+
 import { initialStateForSelect } from 'Constants/mocks/booking';
 
 import PersonSelection from './personSelection';
 
-const getPropsFromState = (state: RootStateOrAny) => {
+const getPropsFromState = (state: TRootState) => {
 	const product = getProduct(state, '9379');
 	const pricing = getPricing(state, '9379');
 	const booking = getBooking(state, '9379');
@@ -51,7 +52,7 @@ describe('Desktop > PersonSelection', () => {
 		initialState.bookings[9379].selectedDate = '2023-09-22';
 		initialState.bookings[9379].selectedTime = '19:00:00';
 		initialState.productStore.byId[9379].livePricingSupported = 'YES';
-		const props = getPropsFromState(initialState);
+		const props = getPropsFromState(initialState as unknown as TRootState);
 		const onPersonSelectionChange = jest.fn();
 
 		renderWithEnv(
@@ -125,7 +126,9 @@ describe('Desktop > PersonSelection', () => {
 	});
 
 	it('increment and decrement buttons should be disabled by default if pax is not available', () => {
-		const props = getPropsFromState(initialStateForSelect);
+		const props = getPropsFromState(
+			initialStateForSelect as unknown as TRootState,
+		);
 		const onPersonSelectionChange = jest.fn();
 
 		renderWithEnv(

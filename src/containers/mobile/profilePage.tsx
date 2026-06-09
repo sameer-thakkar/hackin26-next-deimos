@@ -1,5 +1,4 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
@@ -25,6 +24,8 @@ import SocialMedia from 'Components/common/socialMedia';
 
 import { GiftSvg, RightNoTailArrow } from 'Assets/svg/profilePage';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import { getDefaultCurrency } from 'Utils/cityUtils';
 import { convertibleFormatPrice } from 'Utils/currencyUtils';
@@ -950,14 +951,25 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-const connectProfilePage = connect(mapStateToProps, mapDispatchToProps);
-
 const ProfilePageWithIntl = (props: Omit<ProfilePageElementsProps, 'intl'>) => {
 	const intl = useIntlAdapter();
 	return <ProfilePageElements {...props} intl={intl} />;
 };
 
-const ConnectedProfilePage = connectProfilePage(ProfilePageWithIntl);
+const ConnectedProfilePage = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return (
+		<ProfilePageWithIntl {...ownProps} {...stateProps} {...dispatchProps} />
+	);
+};
 
 const ProfilePage = (props: any) => {
 	const citiesMap = useZStore(getZCitiesMap);

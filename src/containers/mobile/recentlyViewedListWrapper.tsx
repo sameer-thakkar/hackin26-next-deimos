@@ -1,8 +1,8 @@
-import React, { useEffect, useRef } from 'react';
-import { connect } from 'react-redux';
+import React, { useEffect, useMemo, useRef } from 'react';
 import classNames from 'classnames';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import { getCurrentCityCode as getZCurrentCityCode } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
@@ -12,6 +12,8 @@ import Heading from 'Components/common/heading';
 import ProductCardComponent from 'Components/common/productCardComponent';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import { getProductCard, getRecentlyViewedProductIds } from 'Utils/stateUtils';
@@ -185,11 +187,28 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-export default withZustandStore(
-	connect(mapStateToProps, mapDispatchToProps)(RecentlyViewedListWrapper),
-	{
-		selector: state => ({
-			currentCityCode: getZCurrentCityCode(state),
-		}),
-	},
-);
+const selectRecentlyViewedListWrapperZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+});
+
+const ConnectedRecentlyViewedListWrapper = (ownProps: any) => {
+	const zState = useZStore(selectRecentlyViewedListWrapperZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return (
+		<RecentlyViewedListWrapper
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+export default ConnectedRecentlyViewedListWrapper;

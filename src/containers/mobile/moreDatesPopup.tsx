@@ -1,5 +1,4 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 import { withRouter } from 'next/router';
 
 import DateBig from 'Containers/common/dateBig';
@@ -8,6 +7,8 @@ import DatePickerBigBase from 'Components/common/datePickerBig';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SelectScreenPopupHeader from 'Components/mobile/popupHeader';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { format } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getBooking, getPricing, getSelectedDate } from 'Utils/stateUtils';
@@ -187,7 +188,24 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-const BookingCalendar = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(BookingCalendarPopupWithIntl),
-);
+const ConnectedBookingCalendarPopup = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return (
+		<BookingCalendarPopupWithIntl
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+const BookingCalendar = withRouter(ConnectedBookingCalendarPopup);
 export default BookingCalendar;

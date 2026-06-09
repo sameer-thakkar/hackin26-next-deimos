@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { isPropertySelectionFlow } from 'Utils/bookingUtils';
 import { isGuidedTourFlow } from 'Utils/productUtils';
@@ -9,7 +9,7 @@ import { getProduct } from 'Utils/stateUtils';
 import { TOUR_PROPERTIES } from 'Constants/constants';
 
 const usePriorityFilter = ({ id }: { id: string | number }) => {
-	const product = useSelector(state => getProduct(state, id));
+	const product = useAppSelector(state => getProduct(state, id));
 	const { priorityFilterType, skipFilterSelection } = useMemo(() => {
 		if (!isGuidedTourFlow(product) && !isPropertySelectionFlow(product)) {
 			return { skipFilterSelection: true };

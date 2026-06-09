@@ -1,6 +1,5 @@
 // @ts-nocheck
 import React from 'react';
-import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 /* eslint-disable-next-line no-restricted-imports */
@@ -8,6 +7,8 @@ import styled from 'styled-components';
 
 import CollectionCard from 'Components/mobile/collectionCard';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
@@ -142,9 +143,19 @@ const mapStateToProps = (state, ownProps) => {
 	return { collectionIds };
 };
 
-const TopAttractionCarousel = connect(mapStateToProps)(
-	TopAttractionCarouselElement,
-);
+const TopAttractionCarousel = ownProps => {
+	const stateProps = useAppSelector(state =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<TopAttractionCarouselElement
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
 
 TopAttractionCarousel.propTypes = {
 	renderImagesInServer: PropTypes.bool,
@@ -155,6 +166,14 @@ TopAttractionCarousel.propTypes = {
 	isCategoriesPage: PropTypes.bool,
 	parentIdentifier: PropTypes.string,
 	useSimilarCollections: PropTypes.bool,
+	cityCode: PropTypes.string,
+	personaId: PropTypes.number,
+	categoryId: PropTypes.string,
+	subCategoryId: PropTypes.string,
+	currentCollectionId: PropTypes.string,
+	showNewCollectionCard: PropTypes.bool,
+	showPrice: PropTypes.bool,
+	attractionsCountLimit: PropTypes.number,
 };
 
 TopAttractionCarousel.defaultProps = {

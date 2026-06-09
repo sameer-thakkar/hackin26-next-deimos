@@ -1,9 +1,9 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import type { BaseRouter } from 'next/dist/shared/lib/router/router';
 
 import { UrgencyBannerSticky } from '@headout/aqua';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getProductIdFromLocation } from 'Utils/productUtils';
 import { checkRouteMatch } from 'Utils/urlUtils';
 
@@ -62,4 +62,9 @@ const mapStateToProps = (state: any) => ({
 	isBiLinkCouponApplied: state?.biLinkStore?.isBiLinkCouponApplied,
 });
 
-export default connect(mapStateToProps, null)(BiLinkBanner);
+const ConnectedBiLinkBanner = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	return <BiLinkBanner {...ownProps} {...stateProps} />;
+};
+
+export default ConnectedBiLinkBanner;

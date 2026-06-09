@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
-import { connect, useSelector } from 'react-redux';
+import { useEffect, useMemo } from 'react';
 
 import TourGroupSelection from 'Components/common/groupSelection';
 import TourPersonSelection from 'Components/common/oldTourPersonSelection';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getPeopleSelectionsFromProduct, getTour } from 'Utils/pricingUtils';
@@ -61,7 +62,7 @@ const TourPeopleSection = ({
 		);
 	}
 
-	const paxTypes = useSelector(state => getAllPaxTypes(state));
+	const paxTypes = useAppSelector(state => getAllPaxTypes(state));
 
 	useEffect(() => {
 		if (!inventory || tourSelectionMap || tourGroupSize) return;
@@ -169,9 +170,22 @@ const mapDispatchToProps = {
 	changeTourPeople: setTourPeople,
 };
 
-const TourPeopleSectionWrapper = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(TourPeopleSection);
+const TourPeopleSectionWrapper = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<TourPeopleSection {...ownProps} {...stateProps} {...dispatchProps} />
+	);
+};
 
 export default TourPeopleSectionWrapper;

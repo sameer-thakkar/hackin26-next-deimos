@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { getCityByCode } from 'Zustand/slices/cities/utils';
@@ -29,6 +28,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import SubCategoryCarousel from 'Components/common/subCategoryCarousel';
 import { SubCategoryCarouselTabVariant } from 'Components/common/subCategoryCarousel/interface';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	sendVariableToDataLayer,
 	trackEvent,
@@ -84,17 +84,17 @@ const CitySubCategoryPage = ({
 		pageSortingParamsProp,
 	);
 
-	const categoryDetails = useSelector(state =>
+	const categoryDetails = useAppSelector(state =>
 		getCategoriesInfoById(state, categoryId, cityCode),
 	);
-	const subCategoryDetails = useSelector(state =>
+	const subCategoryDetails = useAppSelector(state =>
 		getSubCategoriesInfoById(state, subCategoryId, cityCode),
 	);
-	const collectionCardIds = useSelector(
+	const collectionCardIds = useAppSelector(
 		state =>
 			getCollectionCardIdsBySubcategoryId(state, subCategoryId) ?? [],
 	);
-	const isBot = useSelector(state => isBotFromStateUtils(state));
+	const isBot = useAppSelector(state => isBotFromStateUtils(state));
 	const PRODUCT_LIST_LIMIT = isBot
 		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
 		: isDesktop

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { connect } from 'react-redux';
 
 import { Text } from '@headout/eevee';
 import { applyStylesOverride } from '@headout/espeon/utils/css';
@@ -8,6 +7,8 @@ import CategoriesAndSubCategories from 'Components/common/categoriesAndSubCatego
 import RenderOneOf from 'Components/common/renderOneOf';
 import StarredCategories from 'Components/common/starredCategories';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
@@ -233,4 +234,14 @@ const mapStateToProps = (state: object, ownProps: any) => ({
 	}),
 });
 
-export default connect(mapStateToProps)(ThingsToDoSection);
+const ConnectedThingsToDoSection = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<ThingsToDoSection {...ownProps} {...stateProps} dispatch={dispatch} />
+	);
+};
+
+export default ConnectedThingsToDoSection;

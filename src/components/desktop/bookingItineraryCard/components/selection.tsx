@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -24,6 +23,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import { getAddressLine } from 'Components/common/variantCard/utils';
 import { overflowWithLineClamp } from 'Components/mobile/compactBookingItineraryCard/components/style';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import type { TServicePoint } from 'Hooks/useVariantDescriptors';
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
@@ -464,7 +464,7 @@ export const Selection = ({
 		},
 	);
 
-	const { host } = useSelector((state: any) => ({
+	const { host } = useAppSelector(state => ({
 		host: getHost(state),
 	}));
 

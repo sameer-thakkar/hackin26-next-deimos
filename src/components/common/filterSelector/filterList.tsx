@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import { FilterListItem } from 'Components/common/filterSelector/filterListItem';
 import type { commonProps } from 'Components/common/filterSelector/inteface';
@@ -8,6 +7,8 @@ import {
 	SingleFilter,
 } from 'Components/common/filterSelector/styles';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -49,8 +50,8 @@ export const FilterList = ({
 	isDesktop,
 }: commonProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
-	const currentLanguageCode = useSelector(state =>
+	const dispatch = useAppDispatch();
+	const currentLanguageCode = useAppSelector(state =>
 		getCurrentLanguageCode(state),
 	);
 
@@ -66,7 +67,7 @@ export const FilterList = ({
 		pricing,
 		product,
 		booking: { filterValue },
-	} = useSelector(state => ({
+	} = useAppSelector(state => ({
 		selectedDate: getSelectedDate(state, id),
 		selectedVariantId: getSelectedVariantId(state, id),
 		selectedTourId: getSelectedTourId(state, id),

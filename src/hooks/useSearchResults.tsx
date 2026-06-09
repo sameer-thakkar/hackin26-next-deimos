@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+import { shallowEqual } from 'react-redux';
 import { getCurrentCity as getZCurrentCity } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent, trackSearchSuggestionsViewed } from 'Utils/analytics';
 import fetchWrapper from 'Utils/fetchWrapper';
 import { debounce } from 'Utils/gen';
@@ -103,7 +105,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		string | null
 	>(null);
 	const currentCity = useZStore(getZCurrentCity);
-	const searchExperiments = useSelector((state: any) => {
+	const searchExperiments = useAppSelector(state => {
 		const all = getExperiments(state);
 		if (!all) return undefined;
 		const entries = Object.entries(all).filter(
@@ -113,16 +115,16 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 			? (Object.fromEntries(entries) as Record<string, string>)
 			: undefined;
 	}, shallowEqual);
-	const searchSortCatSubCatVariant = useSelector(state =>
+	const searchSortCatSubCatVariant = useAppSelector(state =>
 		getExperimentVariant(state, EXPERIMENT_NAMES.SEARCH_SORT_CAT_SUB_CAT),
 	);
 	const searchSortCatSubCatRef = useRef(searchSortCatSubCatVariant);
 	searchSortCatSubCatRef.current = searchSortCatSubCatVariant;
-	const trackedExperiments = useSelector(
-		(state: any) => state?.experiments?.experimentTracked ?? {},
+	const trackedExperiments = useAppSelector(
+		state => state?.experiments?.experimentTracked ?? {},
 		shallowEqual,
 	);
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	// Fire "Experiment Viewed" once per search experiment when its variant becomes available.
 	// TODO(tech-debt): migrate experimentTracked from Redux to Zustand (shared state with useInitialCalendarStateOnSelect).

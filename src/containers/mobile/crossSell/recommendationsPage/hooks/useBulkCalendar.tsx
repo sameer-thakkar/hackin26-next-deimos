@@ -1,11 +1,12 @@
 import { useCallback } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { useQuery } from '@tanstack/react-query';
 import cookie from 'nookies';
 
 import { notify } from 'Components/common/notify';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import {
 	getFormattedBulkCalendarFetchUrl,
@@ -120,13 +121,13 @@ const useBulkCalendar = ({
 	toDate?: string | null;
 	enabled?: boolean;
 }) => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const router = useRouter();
 	const { currencyCode } = getQueryObjectFromUrl(router.asPath) as Record<
 		string,
 		string
 	>;
-	const { state, stateCurrencyCode } = useSelector(state => ({
+	const { state, stateCurrencyCode } = useAppSelector(state => ({
 		stateCurrencyCode: getCurrentCurrency(state),
 		state,
 	}));

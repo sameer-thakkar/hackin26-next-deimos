@@ -1,8 +1,7 @@
-import { useSelector } from 'react-redux';
-
 import ExpandableSliderCard from 'Components/common/expandableCard';
 import type { TPopularCollectionsCarouselProps } from 'Components/common/popularCollectionsSection/interface';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCollectionCardById } from 'Utils/stateUtils';
@@ -35,7 +34,7 @@ const PopularCollectionsSection = ({
 	const isDesktop = PlatformUtils.isDesktop();
 	const intl = useIntlAdapter();
 
-	const topCollections = useSelector(state => {
+	const topCollections = useAppSelector(state => {
 		const ids = getTopCollectionIds(state, {
 			collectionsIds,
 			subcategoryId,

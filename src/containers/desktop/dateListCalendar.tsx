@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
-import { connect } from 'react-redux';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
 import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format, getHumanReadableDate } from 'Utils/dateUtils';
@@ -247,4 +248,12 @@ const mapStateToProps = (state: any) => ({
 	currenciesMap: getCurrenciesMap(state),
 });
 
-export default connect(mapStateToProps)(DateListCalendar);
+const ConnectedDateListCalendar = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	const dispatch = useAppDispatch();
+	return (
+		<DateListCalendar {...ownProps} {...stateProps} dispatch={dispatch} />
+	);
+};
+
+export default ConnectedDateListCalendar;

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -18,6 +17,8 @@ import StaticBanner from 'Components/common/staticBanner';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackSectionViews } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -126,8 +127,8 @@ const HomePage = ({
 	deviceType,
 }: THomePageProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
-	const headoutPicksProductIds = useSelector(selectHeadoutPicksProductIds);
+	const dispatch = useAppDispatch();
+	const headoutPicksProductIds = useAppSelector(selectHeadoutPicksProductIds);
 	const headoutPicksCarouselRef = useRef<TSwiperRefActions>(null);
 	const citiesCarouselRef = useRef<TSwiperRefActions>(null);
 

@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import { shallow } from 'zustand/shallow';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -9,6 +8,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import ExperiencesSection from 'Components/mobile/experiencesSection';
 import { ExperiencesSectionLoader } from 'Components/mobile/experiencesSection/components/ExperiencesSectionLoader';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import { getCurrentCurrency, getCurrentLanguageCode } from 'Utils/stateUtils';
 import { selectCurrentCityContext } from 'Utils/zustandUtils';
@@ -27,11 +27,11 @@ export const TopExperiencesSection = () => {
 	);
 	const cityCode = currentCityCode ?? '';
 	const cityDisplayName = currentCity?.displayName ?? '';
-	const currency = useSelector(getCurrentCurrency);
-	const currencyParam = useSelector(state =>
+	const currency = useAppSelector(getCurrentCurrency);
+	const currencyParam = useAppSelector(state =>
 		getApiCurrencyParameter(state, currency),
 	);
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 	const paramKey = getProductListParamKey({
 		entityType: ENTITY_TYPE.CITY,
 		entityId: cityCode,

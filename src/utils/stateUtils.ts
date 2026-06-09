@@ -13,7 +13,7 @@ import {
 	getApiCDNBaseUrlV2,
 } from 'Utils/urlUtils';
 
-import type { reducers } from 'Reducers/rootReducer';
+import type { State as ProductStoreState } from 'Reducers/product';
 import type { BannersData } from 'ReduxTypes/banner';
 import type { TCategory, TSubCategory } from 'ReduxTypes/categories';
 import type { TCollection, TCollectionCardV2 } from 'ReduxTypes/collection';
@@ -24,6 +24,7 @@ import type {
 } from 'ReduxTypes/persona';
 import type { TPOIThunkParams, TReduxState } from 'ReduxTypes/poi';
 import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
+import type { TRootState } from 'ReduxTypes/rootState';
 
 import type { BANNERS_PLATFORM } from 'Constants/constants';
 import {
@@ -36,6 +37,30 @@ import {
 
 import type { MCartStore } from './crossSell/types';
 import { getCollectionListSortKey } from './collectionsUtils';
+
+/**
+ * Shared empty references for selector fallbacks.
+ *
+ * Returning these (instead of a fresh `{}` / `[]` literal on every call) keeps
+ * the selected reference stable for the same state. Under react-redux v8
+ * `useSelector` (+ `shallowEqual`) an unstable empty fallback makes the field
+ * compare unequal on every store tick, which can spiral into a React #185
+ * ("Maximum update depth exceeded") re-render loop during client-side SPA
+ * transitions. Treat the returned value as READ-ONLY - these are shared
+ * singletons, so mutating them would corrupt every other consumer.
+ */
+export const EMPTY_ARRAY: any[] = [];
+export const EMPTY_OBJECT: Record<string, any> = {};
+const EMPTY_PRODUCT_LIST_DETAILS: ReturnType<typeof getProductListDetails> = {
+	isLoading: true,
+	nextPageUrl: undefined,
+	prevPageUrl: undefined,
+	productIds: EMPTY_ARRAY,
+	totalItems: undefined,
+	totalExperiencesWithoutFilters: undefined,
+	nextOffset: undefined,
+	prevOffset: undefined,
+};
 
 export const getHost = (state: any) => {
 	const host = state?.deviceStore?.host;
@@ -99,7 +124,7 @@ export const getLanguages = (state: any): TLanguage[] | undefined => {
 };
 
 export const getCollectionsCodes = (state: any, urlParams: string) => {
-	return state?.collectionsList?.[urlParams]?.collectionIdList;
+	return state?.collectionsList?.[urlParams]?.collectionIdList ?? EMPTY_ARRAY;
 };
 
 export const getUserCountryCode = (state: any) =>
@@ -479,7 +504,7 @@ export const getPriceFetchingStatus = (state: any, productId: any) => {
 const getConfigs = (state: any) => state?.domainConfig;
 
 export const getDomainLogoConfig = (state: any) =>
-	getConfigs(state)?.logo ?? {};
+	getConfigs(state)?.logo ?? EMPTY_OBJECT;
 
 export const showGoogleLoginButton = (state: any) =>
 	getConfigs(state)?.login?.showGoogleLoginButton;
@@ -492,10 +517,33 @@ export const shouldEnableApplePay = (state: any) =>
 
 export const getDomainConfig = (state: any) => getConfigs(state);
 
+let availableProductIdsCache: {
+	byCardId: unknown;
+	productIds: unknown;
+	result: any[];
+} | null = null;
+
 export const getAvailableProductIds = (state: any, productIds: any) => {
-	return productIds.filter(
+	if (!productIds || productIds.length === 0) {
+		return EMPTY_ARRAY;
+	}
+
+	const byCardId = state?.productStore?.byCardId;
+	const cache = availableProductIdsCache;
+	if (
+		cache &&
+		cache.byCardId === byCardId &&
+		cache.productIds === productIds
+	) {
+		return cache.result;
+	}
+
+	const result = productIds.filter(
 		(id: any) => getProductCard(state, id)?.listingPrice,
 	);
+	availableProductIdsCache = { byCardId, productIds, result };
+
+	return result;
 };
 
 /**
@@ -632,23 +680,29 @@ export const getProductListByCityCode = (
 
 export const getProductListByPersona = (
 	state: any,
-	cityCode: string,
+	cityCode: string | null | undefined,
 	personaAffinityId: number,
 	categories: number[] = [],
 ) => {
 	const key = `pa-${personaAffinityId}-${
 		generateFilterKey(...categories.sort()) || 'DEFAULT'
 	}`;
-	return state?.productList?.[cityCode.toUpperCase()]?.[key];
+	const normalizedCityCode = cityCode?.toUpperCase();
+	if (!normalizedCityCode) return EMPTY_OBJECT;
+
+	return state?.productList?.[normalizedCityCode]?.[key];
 };
 
 export const getProductListByCategoryIdWithSubCategoryFilter = (
 	state: any,
 	categoryId: number,
-	cityCode: string,
+	cityCode: string | null | undefined,
 	pageSortingParams?: string,
 	subCategoryIds: Array<number> = [],
 ) => {
+	const normalizedCityCode = cityCode?.toUpperCase();
+	if (!normalizedCityCode) return EMPTY_PRODUCT_LIST_DETAILS;
+
 	let params = pageSortingParams ?? '';
 	if (!params.includes('categoryId')) {
 		params = addQueryParamToString(params, {
@@ -663,7 +717,7 @@ export const getProductListByCategoryIdWithSubCategoryFilter = (
 	}
 
 	return getProductListDetails(
-		state?.productList?.[cityCode.toUpperCase()],
+		state?.productList?.[normalizedCityCode],
 		params,
 	);
 };
@@ -671,9 +725,12 @@ export const getProductListByCategoryIdWithSubCategoryFilter = (
 export const getProductListBySubCategoryId = (
 	state: any,
 	subCategoryId: number,
-	cityCode: string,
+	cityCode: string | null | undefined,
 	pageSortingParams?: string,
 ) => {
+	const normalizedCityCode = cityCode?.toUpperCase();
+	if (!normalizedCityCode) return EMPTY_PRODUCT_LIST_DETAILS;
+
 	let params = pageSortingParams ?? '';
 	if (!params.includes('subCategoryId')) {
 		params = addQueryParamToString(params, {
@@ -682,18 +739,21 @@ export const getProductListBySubCategoryId = (
 	}
 
 	return getProductListDetails(
-		state?.productList?.[cityCode.toUpperCase()],
+		state?.productList?.[normalizedCityCode],
 		params,
 	);
 };
 
 export const getProductListByParams = (
 	state: any,
-	cityCode: string,
+	cityCode: string | null | undefined,
 	params: any,
 ) => {
+	const normalizedCityCode = cityCode?.toUpperCase();
+	if (!normalizedCityCode) return EMPTY_PRODUCT_LIST_DETAILS;
+
 	return getProductListDetails(
-		state?.productList?.[cityCode.toUpperCase()],
+		state?.productList?.[normalizedCityCode],
 		params,
 	);
 };
@@ -717,11 +777,14 @@ export const getProductVariants = ({ state, productId }: any) => {
 };
 
 export const getBlogsByCityCode = ({ state, cityCode }: any) => {
-	return state?.blogPostsStore?.byCityCode[cityCode] ?? [];
+	return state?.blogPostsStore?.byCityCode[cityCode] ?? EMPTY_ARRAY;
 };
 
 export const getBlogsByCategoryId = ({ state, categoryId, city }: any) => {
-	return state?.blogPostsStore?.byCategoryId[`${city}-${categoryId}`] ?? [];
+	return (
+		state?.blogPostsStore?.byCategoryId[`${city}-${categoryId}`] ??
+		EMPTY_ARRAY
+	);
 };
 
 export const getBlogsBySubCategoryId = ({
@@ -730,12 +793,13 @@ export const getBlogsBySubCategoryId = ({
 	city,
 }: any) => {
 	return (
-		state?.blogPostsStore?.bySubCategoryId[`${city}-${subCategoryId}`] ?? []
+		state?.blogPostsStore?.bySubCategoryId[`${city}-${subCategoryId}`] ??
+		EMPTY_ARRAY
 	);
 };
 
 export const getBlogsByCollectionId = ({ state, collectionId }: any) => {
-	return state?.blogPostsStore?.byCollectionId[collectionId] ?? [];
+	return state?.blogPostsStore?.byCollectionId[collectionId] ?? EMPTY_ARRAY;
 };
 
 export const getCheckoutMetadataById = ({ state, id }: any) => {
@@ -986,12 +1050,14 @@ export const getFetchPoiInfoBaseApiUrl = (
  * @returns {string | null} The selected date or null if not found.
  */
 export const getCartItemSelectedDate = (
-	state: {
-		[key: keyof typeof reducers]: any;
-	},
+	state: TRootState,
 	id: string | number,
 ) => {
-	return state?.cartStore?.cartSelections?.[String(id)]?.selectedDate ?? null;
+	return (
+		(state.cartStore as MCartStore.ICartGlobalState)?.cartSelections?.[
+			String(id)
+		]?.selectedDate ?? null
+	);
 };
 
 /**
@@ -1002,33 +1068,34 @@ export const getCartItemSelectedDate = (
  * @returns {MCartStore.ISingularCartSelection | undefined} The cart item selection or undefined if not found.
  */
 export const getCartItemBookingEquivalent = (
-	state: {
-		[key: keyof typeof reducers]: any;
-	},
+	state: TRootState,
 	id: string | number,
 ) => {
-	const cartItemSelection: MCartStore.ISingularCartSelection =
-		state?.cartStore?.cartSelections?.[String(id)];
+	const cartItemSelection: MCartStore.ISingularCartSelection = (
+		state.cartStore as MCartStore.ICartGlobalState
+	)?.cartSelections?.[String(id)];
 	return cartItemSelection;
 };
 
-export const getBookingStore = (state: {
-	[key: keyof typeof reducers]: any;
-}): object | null => {
+export const getBookingStore = (state: TRootState): object | null => {
 	return state?.bookings ?? null;
 };
 
-export const getPricingStore = (state: {
-	[key: keyof typeof reducers]: any;
-}): Record<string, Pricing> | null => {
+export const getPricingStore = (
+	state: TRootState,
+): Record<string, Pricing> | null => {
 	return state?.pricingStore?.byProductId ?? null;
 };
 
 export const getProductFeatureFlags = (
-	state: Record<keyof typeof reducers, any>,
+	state: TRootState,
 	id: string | number,
 ): Record<string, boolean> => {
-	return state?.productStore?.productFeatureFlags?.[String(id)] || {};
+	return (
+		(state.productStore as ProductStoreState)?.productFeatureFlags?.[
+			String(id)
+		] || {}
+	);
 };
 
 export const getGuestCount = (state: any) => {

@@ -2,14 +2,20 @@ import type { TBilinkConfig } from 'Containers/common/biLinkPopup';
 
 import { ActionTypes } from 'Actions/actions';
 
-const initialState = {
+type TBiLinkState = {
+	shouldRemoveUrgencyBanner: boolean;
+	isBiLinkCouponApplied: boolean;
+	byProductId: Record<string, unknown>;
+};
+
+const initialState: TBiLinkState = {
 	shouldRemoveUrgencyBanner: false,
 	isBiLinkCouponApplied: false,
 	byProductId: {},
 };
 
 export const biLinkStore = (
-	state = initialState,
+	state: TBiLinkState = initialState,
 	action: {
 		type: string;
 		payload: {
@@ -18,19 +24,19 @@ export const biLinkStore = (
 			tgidBilinkData?: TBilinkConfig;
 		};
 	},
-) => {
+): TBiLinkState => {
 	switch (action.type) {
 		case ActionTypes.REMOVE_URGENCY_BANNER:
 			return {
 				...state,
 				shouldRemoveUrgencyBanner:
-					action.payload.shouldRemoveUrgencyBanner,
+					action.payload.shouldRemoveUrgencyBanner ?? false,
 			};
 		case ActionTypes.BILINK_COUPON_APPLIED:
 			return {
 				...state,
 				isBiLinkCouponApplied:
-					action.payload.isUrgencyBannerCouponApplied,
+					action.payload.isUrgencyBannerCouponApplied ?? false,
 			};
 		case ActionTypes.REQUEST_TGID_BILINK_CONFIG:
 			return {

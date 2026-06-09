@@ -1,13 +1,12 @@
 import type { ComponentType } from 'react';
 import type { NextComponentType } from 'next';
 import type { BaseRouter } from 'next/dist/shared/lib/router/router';
-import type { Store } from 'redux';
 import type { TStoreState } from 'Zustand/type';
 
 import type { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import type { TIntlMessages } from 'I18n/types';
 
-export type TAppDispatch = Store['dispatch'] & ((action: unknown) => unknown);
+import type { TAppStore } from 'Store/configureStore';
 
 export type TAppLocation = ReturnType<typeof getLocationObjectFromRouter> &
 	Pick<BaseRouter, 'route' | 'basePath' | 'isLocaleDomain'>;
@@ -32,7 +31,7 @@ export type TAppPageProps = Record<string, unknown> & {
 };
 
 export type TAppElementsProps = {
-	store: Store;
+	store: TAppStore;
 	Component: NextComponentType & ComponentType<Record<string, unknown>>;
 	pageProps: TAppPageProps;
 	err?: Error;

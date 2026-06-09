@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import classNames from 'classnames';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -9,6 +8,7 @@ import LinkWrapper from 'Components/common/linkWrapper';
 
 import { PoweredByHeadout } from 'Assets/svg/header/PoweredByHeadout';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
@@ -139,6 +139,9 @@ const mapStateToProps = (state: any): IMapStateToProps => ({
 	logo: getDomainLogoConfig(state),
 });
 
-const Logo = connect(mapStateToProps, null)(LogoSection);
+const Logo = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	return <LogoSection {...ownProps} {...stateProps} />;
+};
 
 export default Logo;

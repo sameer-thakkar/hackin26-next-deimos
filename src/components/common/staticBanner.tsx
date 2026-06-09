@@ -151,6 +151,8 @@ const StaticBanner = ({ deviceType, searchBarProps }: Props) => {
 	useEffect(() => {
 		if (!bannerRef.current) return;
 		const videoElement = (bannerRef.current as any).querySelector('video');
+
+		if (!videoElement) return;
 		let isVisible = false;
 		let scrollPosY = 0;
 		const observer = new IntersectionObserver(

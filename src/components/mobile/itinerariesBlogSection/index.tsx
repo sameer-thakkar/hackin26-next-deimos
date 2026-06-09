@@ -1,11 +1,11 @@
 import React, { useCallback } from 'react';
-import { useSelector } from 'react-redux';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
 import { ItineraryBlogCard } from '@headout/espeon/components/ItineraryBlogCard';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -35,7 +35,7 @@ type TProps = {
 const ItinerariesBlogSection = ({ onScrollIntoView, sectionTitle }: TProps) => {
 	const intl = useIntlAdapter();
 	const currentCityCode = useZStore(getCurrentCityCode) || '';
-	const currentLang = useSelector(getCurrentLanguageCode);
+	const currentLang = useAppSelector(getCurrentLanguageCode);
 	const cityBlogs = useZStore(state => state.itineraries[currentCityCode]);
 
 	const handleClick = useCallback(

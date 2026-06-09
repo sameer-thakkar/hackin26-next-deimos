@@ -1,14 +1,14 @@
 import React, { useEffect, useRef } from 'react';
-import { connect, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCityCode as getZCurrentCityCode,
 	getCurrentCityTimeZone as getZCurrentCityTimeZone,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Button } from '@headout/eevee';
@@ -21,6 +21,8 @@ import { notify } from 'Components/common/notify';
 
 import { WalletSmall } from 'Assets/svg/rnpl';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
@@ -265,7 +267,7 @@ const BottomBarElements = ({
 }: any) => {
 	const intl = useIntlAdapter();
 	const router = useRouter();
-	const lang = useSelector(getCurrentLanguageCode) || 'en';
+	const lang = useAppSelector(getCurrentLanguageCode) || 'en';
 	const {
 		isLiveInventoryCheckInProgress,
 		requestLiveInventoryCheckByProduct,
@@ -275,7 +277,7 @@ const BottomBarElements = ({
 		tourGroupId: Number(id),
 	});
 	const isFGT = isFreeGuidedTour(String(id), booking?.selectedTourId);
-	const selectPageExperimentFlow = useSelector((state: any) =>
+	const selectPageExperimentFlow = useAppSelector(state =>
 		getSelectPageExperimentFlow(state, id),
 	);
 
@@ -285,7 +287,7 @@ const BottomBarElements = ({
 		tourId: booking?.selectedTourId,
 	});
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const onClick = async () => {
 		if (maxPaxException) {
 			notify.show({
@@ -610,12 +612,19 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	checkoutMetadata: getCheckoutMetadataById({ state, id: ownProps.id }),
 });
 
-const ConnectedBottomBar = connect(mapStateToProps)(BottomBarElements);
-const BottomBar = withZustandStore(ConnectedBottomBar, {
-	selector: state => ({
-		currentCityCode: getZCurrentCityCode(state),
-		cities: getZCitiesMap(state),
-	}),
+const selectBottomBarZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+	cities: getZCitiesMap(state),
 });
 
-export default BottomBar;
+const ConnectedBottomBar = (ownProps: any) => {
+	const zState = useZStore(selectBottomBarZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<BottomBarElements {...ownProps} {...stateProps} dispatch={dispatch} />
+	);
+};
+export default ConnectedBottomBar;

@@ -1,10 +1,10 @@
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import cookies from 'nookies';
 
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import { useBookingReqProcessingStatus } from 'Hooks/bookingRequestStatus/useBookingReqProcessingStatus';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getSupportedPaymentMethods } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -14,7 +14,7 @@ export const useGetButtonState = () => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 
 	const { pricing, product, booking } = useBookingState();
-	const { supportedPaymentMethods } = useSelector((state: any) => ({
+	const { supportedPaymentMethods } = useAppSelector(state => ({
 		supportedPaymentMethods: getSupportedPaymentMethods(state),
 	}));
 

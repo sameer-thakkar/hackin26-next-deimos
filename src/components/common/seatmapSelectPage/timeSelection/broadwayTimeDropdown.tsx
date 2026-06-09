@@ -5,7 +5,6 @@ import React, {
 	useRef,
 	useState,
 } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { Box, Icon, Text } from '@headout/eevee';
@@ -14,6 +13,7 @@ import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getBooking, getCurrentLanguageCode } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -128,11 +128,11 @@ export const BroadwayTimeDropdown: React.FC<BroadwayTimeDropdownProps> = ({
 	const dropdownRef = useRef<HTMLDivElement>(null);
 	const triggerRef = useRef<HTMLDivElement>(null);
 
-	const { selectedTime }: BookingState = useSelector((state: any) =>
+	const { selectedTime }: BookingState = useAppSelector(state =>
 		getBooking(state, id),
 	);
 	const router = useRouter();
-	const currentLanguageCode = useSelector(getCurrentLanguageCode);
+	const currentLanguageCode = useAppSelector(getCurrentLanguageCode);
 	const currentLang = (router.query.lang as string) || currentLanguageCode;
 
 	const displayText = useMemo(() => {

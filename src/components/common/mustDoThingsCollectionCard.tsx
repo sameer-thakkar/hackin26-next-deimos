@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -19,6 +18,7 @@ import {
 
 import { ChevronRight, ChevronRightCitiesPage } from 'Assets/svg/feedPage';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
@@ -269,7 +269,7 @@ const MustDoThingsCollectionCard = ({
 
 	const topAttrVariant = variant === 'top-attraction';
 
-	const currenciesMap = useSelector((state: any) => getCurrenciesMap(state));
+	const currenciesMap = useAppSelector(state => getCurrenciesMap(state));
 	let collectionStartingPrice = '';
 	if (startingPrice) {
 		const { listingPrice, currency } = startingPrice;

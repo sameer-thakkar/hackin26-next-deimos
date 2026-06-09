@@ -1,6 +1,5 @@
 // @ts-nocheck
 import React from 'react';
-import { connect } from 'react-redux';
 import Router from 'next/router';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
@@ -15,6 +14,8 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { ChevronRight } from 'Assets/svg/productCard';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	categoryDropdownProps,
 	getSubCategoriesInfoByCategoryId,
@@ -405,4 +406,18 @@ const CategoriesDropdownInformation = (props: Props) => {
 	);
 };
 
-export default connect(categoryDropdownProps)(CategoriesDropdownInformation);
+const ConnectedCategoriesDropdownInformation = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		categoryDropdownProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<CategoriesDropdownInformation
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
+
+export default ConnectedCategoriesDropdownInformation;

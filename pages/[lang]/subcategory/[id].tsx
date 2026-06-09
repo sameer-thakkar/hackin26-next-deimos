@@ -6,10 +6,7 @@ import {
 	initServerContext,
 	loadCommonData,
 } from 'Lib/commonServerContext';
-import {
-	getCitiesMap as getZCitiesMap,
-	getCityCodeById,
-} from 'Zustand/slices/cities/utils';
+import { getCitiesMap as getZCitiesMap } from 'Zustand/slices/cities/utils';
 
 import {
 	DEFAULT_LANGUAGE,
@@ -25,6 +22,7 @@ import useCSRLongform from 'Hooks/useCSRLongform';
 import { findBlock } from 'Utils/blockUtils';
 import {
 	getCatSubCatOGImageParams,
+	getCityIdFromFilterViewUrlSlug,
 	getSubCategoryCanonicalUrl,
 	removeCategoryDefaultParamsKeys,
 } from 'Utils/categoryUtils';
@@ -143,23 +141,45 @@ export const getServerSideProps = wrapper.getServerSideProps(
 		const asPath = context.asPath;
 		const pathname = context.pathname;
 		const zStore = context.zStore;
-		await loadCommonData(context, store, {
+		const { id, cityId } = query;
+		const lang = (context.lang || DEFAULT_LANGUAGE) as TLanguages;
+		const apiLang = getApiString(lang) || getApiString(DEFAULT_LANGUAGE);
+		const resolvedCityId = isValidCityId(cityId)
+			? cityId
+			: getCityIdFromFilterViewUrlSlug(asPath);
+		const hasCityId = isValidCityId(resolvedCityId);
+		const resolvedQuery =
+			hasCityId && !isValidCityId(cityId)
+				? { ...query, cityId: resolvedCityId }
+				: query;
+		const commonDataPromise = loadCommonData(context, store, {
 			skipCookieCityHydration: true,
 		});
+		const cityFromUrlPromise = hasCityId
+			? zStore.getState().loadCityDetailById({
+					cityId: resolvedCityId,
+					language: apiLang,
+			  })
+			: Promise.resolve(undefined);
+		const [, cityFromUrl] = await Promise.all([
+			commonDataPromise,
+			cityFromUrlPromise,
+		]);
 
 		const currentUrl = getCurrentUrl(req);
 		const currentUrlPath = pathname;
-		const location = getLocationObjectFromRouter(query, pathname, asPath);
-		const { id, cityId } = query;
+		const location = getLocationObjectFromRouter(
+			resolvedQuery,
+			pathname,
+			asPath,
+		);
 
 		const common = getCommonProps(context);
 		let zustandState = getZState(zStore);
-		const lang = (common.lang || DEFAULT_LANGUAGE) as TLanguages;
-		const apiLang = getApiString(lang) || getApiString(DEFAULT_LANGUAGE);
 		const isBotUser = common.isBot;
 
-		const cityCode: string | undefined = isValidCityId(cityId)
-			? getCityCodeById(zustandState, cityId)
+		const cityCode: string | undefined = hasCityId
+			? cityFromUrl?.cityCode
 			: GLOBAL_CITY_CODE;
 
 		if (!cityCode) {
@@ -167,7 +187,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 		}
 
 		const sanitizedQueryParams: Record<string, string> =
-			getSanitizedQueryParams(query, [
+			getSanitizedQueryParams(resolvedQuery, [
 				QUERY_PARAM.LIMIT,
 				QUERY_PARAM.OFFSET,
 			]);
@@ -198,6 +218,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 				Promise.resolve(
 					changeCity?.({
 						cityCode,
+						cityId: hasCityId ? resolvedCityId : undefined,
 						context: ctx,
 						language: lang,
 					}),
@@ -303,7 +324,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
 			if (normalizedCurrentPath !== normalizedCorrectUrl) {
 				const redirectQueryParams =
-					getPayloadPreviewRedirectQueryParams(query);
+					getPayloadPreviewRedirectQueryParams(resolvedQuery);
 
 				return {
 					redirect: {
@@ -317,7 +338,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 			}
 		}
 		const queryParamsString = getStringifiedQueryFromObject(
-			removeCategoryDefaultParamsKeys(query),
+			removeCategoryDefaultParamsKeys(resolvedQuery),
 		);
 		const overrideNoIndexForOldQueryParams = isOldQueryParameter(
 			getQueryParamsFromPath(asPath),
@@ -339,7 +360,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 				...getAppCommonPageProps(common),
 				categoryId,
 				location,
-				query,
+				query: resolvedQuery,
 				lang,
 				pageSortingParams,
 				cityCode,
@@ -374,7 +395,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 						getListPageScriptMeta({
 							store,
 							zState: zustandState,
-							params: query,
+							params: resolvedQuery,
 							listPageInfo: subCategoryInfo,
 							pageType: FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY,
 							messages: common.messages,

@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 
 import type { LanguageVariantSwipeSheetProps } from 'Components/mobile/languageVariantCardsSwipesheet/interface';
 import { VariantListWrapper } from 'Components/mobile/languageVariantCardsSwipesheet/styles';
 import { VariantCard } from 'Components/mobile/languageVariantCardsSwipesheet/variantCards';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
@@ -17,7 +17,7 @@ export const LanguageVariantSwipeSheet = ({
 	langSelected,
 	id,
 }: LanguageVariantSwipeSheetProps) => {
-	const { pricing, product } = useSelector(state => ({
+	const { pricing, product } = useAppSelector(state => ({
 		pricing: getPricing(state, id),
 		product: getProduct(state, id),
 	}));

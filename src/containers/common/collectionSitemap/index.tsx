@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
@@ -10,6 +9,8 @@ import Paginator from 'Components/common/paginator';
 import DwebCollectionCard from 'Components/desktop/collectionCard';
 import MwebCollectionCard from 'Components/mobile/collectionCard';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import {
 	getCollectionSitemapBaseHref,
@@ -114,7 +115,7 @@ const CollectionSitemap: React.FC<
 	const isMobile = !PlatformUtils.isDesktop();
 	const router = useRouter();
 	const { total } =
-		useSelector((state: any) => state?.collectionsList?.[urlParams]) ?? {};
+		useAppSelector(state => state?.collectionsList?.[urlParams]) ?? {};
 	const totalPages = Math.ceil(total / SITEMAP_PAGE_LIMIT);
 
 	const { query } = router;
@@ -163,7 +164,6 @@ const CollectionSitemap: React.FC<
 		<MainContainer>
 			<HelmetUtilities
 				{...helmetFunctions}
-				//@ts-expect-error
 				nextUrl={getPaginatedNextUrl({
 					filter: filterSlug,
 					page: pageSlug,
@@ -272,4 +272,14 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	collectionCodes: getCollectionsCodes(state, ownProps.urlParams),
 });
 
-export default connect(mapStateToProps)(CollectionSitemap);
+const ConnectedCollectionSitemap = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<CollectionSitemap {...ownProps} {...stateProps} dispatch={dispatch} />
+	);
+};
+
+export default ConnectedCollectionSitemap;

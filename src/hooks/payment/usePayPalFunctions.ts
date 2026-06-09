@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef } from 'react';
-import type { RootStateOrAny } from 'react-redux';
-import { useDispatch, useSelector } from 'react-redux';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { sendException } from 'Utils/coralogix/log';
 import fetch from 'Utils/fetchWrapper';
 import { pollPaymentStatusService } from 'Utils/paymentServices';
@@ -46,13 +46,11 @@ export const usePayPalFunctions = ({
 		}),
 		[intl],
 	);
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const shouldInvokeErrorFlow = useRef<boolean>(true);
 	const pollingCountRef = useRef<number>(0);
 
-	const hostName = useSelector((state: RootStateOrAny) =>
-		getApiCDNBaseUrl({ state }),
-	);
+	const hostName = useAppSelector(state => getApiCDNBaseUrl({ state }));
 
 	const onFail = useCallback(
 		(err: Record<string, string | number>) => {

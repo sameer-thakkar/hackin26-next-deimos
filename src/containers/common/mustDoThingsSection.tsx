@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -12,6 +11,8 @@ import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import CollectionCard from 'Components/common/mustDoThingsCollectionCard';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import {
@@ -171,4 +172,18 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-export default connect(mapStateToProps)(MustDoThingsSection);
+const ConnectedMustDoThingsSection = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<MustDoThingsSection
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
+
+export default ConnectedMustDoThingsSection;

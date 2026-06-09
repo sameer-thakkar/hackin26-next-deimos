@@ -1,9 +1,9 @@
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { useQuery } from '@tanstack/react-query';
 import type { TSavedCard, TSavedCardsResponse } from 'src/types/pricing';
 import { getUser } from 'src/utils/stateUtils';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { fetchSavedCardsApi } from 'Utils/paymentServices';
 
 interface UseGetSavedCardsResult {
@@ -22,7 +22,7 @@ export const useGetSavedCards = (): UseGetSavedCardsResult => {
 	const {
 		query: { lang },
 	} = useRouter();
-	const user = useSelector((state: any) => getUser(state));
+	const user = useAppSelector(state => getUser(state));
 
 	const QUERY_KEYS = ['savedCards', lang, user?.userId];
 

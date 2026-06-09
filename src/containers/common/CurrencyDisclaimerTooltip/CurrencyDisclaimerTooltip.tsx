@@ -1,8 +1,8 @@
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { getCurrentCity as getZCurrentCity } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useCurrencyDisclaimerTooltip } from 'Hooks/useCurrencyDisclaimerTooltip';
 import { getCurrentCurrency } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -25,7 +25,7 @@ export const CurrencyDisclaimerTooltip = ({
 	isMobile = false,
 }: TCurrencyDisclaimerTooltip) => {
 	const intl = useIntlAdapter();
-	const currencyCode = useSelector(getCurrentCurrency);
+	const currencyCode = useAppSelector(getCurrentCurrency);
 	const currentCity = useZStore(getZCurrentCity);
 	const currentCountryCode = currentCity?.country?.code;
 	const currency =

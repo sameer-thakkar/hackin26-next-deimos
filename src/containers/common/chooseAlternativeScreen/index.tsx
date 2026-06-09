@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { connect, useDispatch } from 'react-redux';
 // eslint-disable-next-line import/no-named-as-default
 import Router, { withRouter } from 'next/router';
 import { getCurrentCityTimeZone } from 'Zustand/slices/cities/utils';
@@ -11,6 +10,8 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { notify } from 'Components/common/notify';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import {
 	bookingFlowPush,
@@ -80,7 +81,7 @@ const ChooseAlternativePage = ({
 	const [isPageReady, togglePageState] = useState(false);
 	const [slotConfirmed, toggleConfirmationState] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const timeZone = useZStore(getCurrentCityTimeZone);
 
 	const isBnplBooking = !!booking?.itineraryDetails?.bnpl;
@@ -581,8 +582,28 @@ const mapDispatchToProps = {
 	rescheduleBooking,
 };
 
-const ChooseAlternativeScreen = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(ChooseAlternativePage),
-);
+const ConnectedChooseAlternativePage = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<ChooseAlternativePage
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+const ChooseAlternativeScreen = withRouter(ConnectedChooseAlternativePage);
 
 export default ChooseAlternativeScreen;

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
 import dayjs from 'dayjs';
+
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 
 import { removeDateFromInventory } from 'Actions/calendar';
 
@@ -15,7 +16,7 @@ export const useHandleBNPLReschedule = ({
 	inventoryData,
 	id,
 }: useHandleBNPLRescheduleProps) => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const bnplDetail = booking?.itineraryDetails?.bnpl;
 	const isBNPLBooking = !!bnplDetail;
 

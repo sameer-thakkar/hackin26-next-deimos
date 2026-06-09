@@ -21,7 +21,7 @@ export type TAssignMessages = (spanParent?: unknown) => Promise<void>;
 
 export type TBootstrapLoaders = Pick<
 	TCitiesSliceLoaders,
-	'loadCitiesByParams' | 'loadCityDetailById'
+	'loadCitiesByParams'
 > &
 	Pick<TCitiesSliceActions, 'changeCity'>;
 

@@ -1,3 +1,4 @@
+import { type ComponentPropsWithoutRef, forwardRef } from 'react';
 import Link from 'next/link';
 
 import {
@@ -8,17 +9,31 @@ import {
 
 type LinkProps<Tag extends TLinkElementTypes> = Omit<
 	TLinkProps<Tag extends 'anchor' ? typeof Link : Tag>,
-	'as'
+	'as' | 'prefetch'
 > & {
 	isExternalLink?: boolean;
 	as: Tag;
+	nextAs?: string;
+	prefetch?: ComponentPropsWithoutRef<typeof Link>['prefetch'];
 };
+
+type TNextLinkWithAsProps = ComponentPropsWithoutRef<typeof Link> & {
+	nextAs?: string;
+};
+
+const NextLinkWithAs = forwardRef<HTMLAnchorElement, TNextLinkWithAsProps>(
+	({ nextAs, ...props }, ref) => <Link {...props} as={nextAs} ref={ref} />,
+);
+
+NextLinkWithAs.displayName = 'NextLinkWithAs';
 
 function LinkCTA<Tag extends TLinkElementTypes>({
 	isExternalLink = false,
 	as,
 	href,
+	nextAs,
 	text,
+	prefetch = false,
 	...restProps
 }: LinkProps<Tag>) {
 	if (isExternalLink) {
@@ -42,15 +57,16 @@ function LinkCTA<Tag extends TLinkElementTypes>({
 
 	return (
 		<EeveeLink
-			as={Link}
+			as={NextLinkWithAs}
 			href={{
 				// Separate pathname and query to prevent ? from being encoded as %3F
 				pathname,
 				query: queryParams,
 			}}
+			nextAs={nextAs}
 			text={text}
 			{...restProps}
-			prefetch={false}
+			prefetch={prefetch}
 		/>
 	);
 }

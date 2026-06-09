@@ -132,6 +132,7 @@ export const citiesStoreActions: TStateCreator<TCitiesSliceActions> = (
 		}),
 	changeCity: async ({
 		cityCode,
+		cityId,
 		context = {},
 		language,
 		loadDetail = true,
@@ -190,6 +191,7 @@ export const citiesStoreActions: TStateCreator<TCitiesSliceActions> = (
 
 		await state.loadCityDetail({
 			cityCode: nextCityCode,
+			cityId,
 			language,
 		});
 	},

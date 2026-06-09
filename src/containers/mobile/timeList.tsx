@@ -5,7 +5,6 @@ import React, {
 	useRef,
 	useState,
 } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
 /* eslint-disable-next-line no-restricted-imports */
@@ -16,6 +15,8 @@ import { Button } from '@headout/eevee';
 import { BrandLoader } from 'Components/common/brandLoader';
 import TimeListItem from 'Components/common/timeListItem';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
@@ -94,7 +95,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	trackTimeChangeFunc,
 }) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 	const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -109,7 +110,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 		pricing,
 		product,
 		booking,
-	} = useSelector(state => {
+	} = useAppSelector(state => {
 		return {
 			booking: getBooking(state, id),
 			pricing: getPricing(state, id),

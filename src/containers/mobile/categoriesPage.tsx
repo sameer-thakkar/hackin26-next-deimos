@@ -1,14 +1,14 @@
 // @ts-nocheck
 import React, { useMemo } from 'react';
-import { connect } from 'react-redux';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCityByCode,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -19,6 +19,8 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackSectionViews } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -250,10 +252,17 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const ConnectedCategoriesPage = connect(mapStateToProps)(CategoriesPage);
-
-export default withZustandStore(ConnectedCategoriesPage, {
-	selector: state => ({
-		cities: getZCitiesMap(state),
-	}),
+const selectCategoriesPageZState = (state: TStoreState) => ({
+	cities: getZCitiesMap(state),
 });
+
+const ConnectedCategoriesPage = (ownProps: any) => {
+	const zState = useZStore(selectCategoriesPageZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	return <CategoriesPage {...ownProps} {...stateProps} dispatch={dispatch} />;
+};
+
+export default ConnectedCategoriesPage;

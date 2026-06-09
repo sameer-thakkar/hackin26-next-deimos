@@ -1,9 +1,12 @@
 import { useCallback } from 'react';
-import { type RootStateOrAny, shallowEqual, useSelector } from 'react-redux';
+import { shallowEqual } from 'react-redux';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getListingPrice, getPriceTag } from 'Utils/pricingUtils';
 import { getSavingsPercent } from 'Utils/productUtils';
 import { getBooking, getPricing } from 'Utils/stateUtils';
+
+import type { TRootState } from 'ReduxTypes/rootState';
 
 import type { ProductListingPrice, SelectedInventory } from '../types';
 
@@ -22,8 +25,8 @@ interface Slot {
 export const useGetPriceAndDiscount = ({
 	productID,
 }: UseGetPriceAndDiscountProps) => {
-	const { pricing, booking } = useSelector(
-		(state: RootStateOrAny) => ({
+	const { pricing, booking } = useAppSelector(
+		(state: TRootState) => ({
 			pricing: getPricing(state, productID),
 			booking: getBooking(state, productID),
 		}),

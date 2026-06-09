@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -11,6 +10,7 @@ import {
 import { Paginator } from 'Components/common/slickWrapper/paginator';
 import Banner from 'Components/desktop/banner';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getBanners } from 'Utils/stateUtils';
 
 import { BANNERS_PLATFORM } from 'Constants/constants';
@@ -44,13 +44,16 @@ type Props = {
 };
 
 const BannerCarousel = ({ cityDisplayName, cityCode }: Props) => {
-	const { banners } = useSelector(state => ({
-		banners: getBanners({
+	// Return the array directly (not wrapped in an object) so the default
+	// shallowEqual in useAppSelector compares it element-wise and stays stable
+	// across renders when the underlying banners are unchanged.
+	const banners = useAppSelector(state =>
+		getBanners({
 			state,
 			platform: BANNERS_PLATFORM.DESKTOP,
 			cityCode,
 		}),
-	}));
+	);
 
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [currentPaginatorIndex, setCurrentPaginatorIndex] = useState(0);

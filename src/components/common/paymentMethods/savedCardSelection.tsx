@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import type { TOnSelectPaymentMethodProps } from 'src/components/common/paymentMethods/multiPaymentMethodSelection';
 import { RadioButton } from 'src/components/common/radioButton';
 import type { TSavedCard } from 'src/types/pricing';
@@ -12,6 +11,7 @@ import Conditional from 'Components/common/conditional';
 import { CvvInputBox } from 'Components/common/paymentMethods/cvvInputBox';
 import type { TCvvInputParams } from 'Components/mobile/paymentMethods/multiPaymentMethodSelection';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getBrandIcon } from 'Utils/cardUtils';
 import { formatExpiryDate } from 'Utils/dateUtils';
 import { getUser } from 'Utils/stateUtils';
@@ -49,7 +49,7 @@ export const SavedCardSelection = ({
 	isBnplSavedCard = false,
 }: TSavedCardSelectionProps) => {
 	const isSaveCardEnabled = useIsSaveCardEnabled();
-	const user = useSelector((state: any) => getUser(state));
+	const user = useAppSelector(state => getUser(state));
 
 	if (
 		(!savedCards?.length || !isSaveCardEnabled || !user) &&

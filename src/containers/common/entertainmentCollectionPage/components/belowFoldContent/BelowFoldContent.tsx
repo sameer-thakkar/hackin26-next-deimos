@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import { Box } from '@headout/eevee';
@@ -12,6 +11,7 @@ import {
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -67,7 +67,7 @@ export const BelowFoldContent = ({
 	breadcrumbLinkUrls = [],
 }: TBelowFoldContentProps) => {
 	const intl = useIntlAdapter();
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 	const shouldShowHeadoutBranding =
 		lang === DEFAULT_LANG && !hideHeadoutCarousel;
 	const { payloadData } = payloadLongFormContent || {};

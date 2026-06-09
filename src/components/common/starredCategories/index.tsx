@@ -40,6 +40,7 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 							actualName,
 							isCategory,
 							heading,
+							href,
 						},
 						rank,
 					}) => {
@@ -57,7 +58,9 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 							<StyledSubCategoryLinkCTA key={as}>
 								<LinkCTA
 									as='anchor'
-									href={as!}
+									href={href || as!}
+									nextAs={href ? as : undefined}
+									prefetch={true}
 									text={subCategoryText}
 									underline
 									onClick={() => {

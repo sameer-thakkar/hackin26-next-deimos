@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
@@ -49,6 +48,7 @@ import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { ChevronRightSvg } from 'Assets/svg/collections';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getDurationInDays, getDurationInHours } from 'Utils/dateUtils';
@@ -143,11 +143,11 @@ const LongDescriptors = ({
 	const [showOhTable, setShowOhTable] = useState(false);
 	const [operatingHoursTableInfo, setOperatingHoursTableInfo] =
 		useState<TOperatingHoursTableInfo | null>(null);
-	const isMobile = useSelector(
+	const isMobile = useAppSelector(
 		state => getDeviceType(state) === DEVICE_TYPE.MOBILE,
 	);
 
-	const insuranceConfig = useSelector(state => {
+	const insuranceConfig = useAppSelector(state => {
 		const product = getProduct(state, id);
 		return product?.insuranceConfigs?.[0];
 	});

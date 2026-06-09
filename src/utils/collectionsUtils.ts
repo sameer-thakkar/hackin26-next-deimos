@@ -7,6 +7,7 @@ import type {
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from 'Utils/cityUtils';
 import { getBannerImage } from 'Utils/metaTagUtils';
 import {
+	EMPTY_ARRAY,
 	getCollectionCardById,
 	getCollectionCardIdsByCityCode,
 } from 'Utils/stateUtils';
@@ -36,6 +37,12 @@ export const getCollectionUrlAsPath = ({
 	return slug;
 };
 
+let topCollectionCardInfoCache: {
+	collectionCardsById: unknown;
+	collectionIds: unknown;
+	result: any[];
+} | null = null;
+
 export const getTopCollectionCardInfoByCityCode = (
 	state: any,
 	cityCode: any,
@@ -45,15 +52,31 @@ export const getTopCollectionCardInfoByCityCode = (
 		cityCode || GLOBAL_CITY_CODE,
 	);
 
-	return (
-		collectionIds &&
-		collectionIds.length > 0 &&
-		collectionIds
-			.slice(0, 3)
-			.map((collectionId: any) =>
-				getCollectionCardById(state, collectionId),
-			)
-	);
+	if (!collectionIds || collectionIds.length === 0) {
+		return EMPTY_ARRAY;
+	}
+
+	const collectionCardsById = state?.collectionsStore?.byCardIds;
+	const cache = topCollectionCardInfoCache;
+	if (
+		cache &&
+		cache.collectionIds === collectionIds &&
+		cache.collectionCardsById === collectionCardsById
+	) {
+		return cache.result;
+	}
+
+	const result = collectionIds
+		.slice(0, 3)
+		.map((collectionId: any) => getCollectionCardById(state, collectionId));
+
+	topCollectionCardInfoCache = {
+		collectionCardsById,
+		collectionIds,
+		result,
+	};
+
+	return result;
 };
 export const getPaginationParams = ({ query, id, type }: any) => {
 	const { limit, offset } = query;

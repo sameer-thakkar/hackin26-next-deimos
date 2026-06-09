@@ -1,14 +1,14 @@
 import React, { useEffect } from 'react';
-import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCity as getZCurrentCity,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import Logo from 'Containers/common/logo';
 
@@ -17,6 +17,7 @@ import { getTourGroupIdFromState } from 'Components/desktop/bookingItineraryCard
 import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDisplay';
 import HelpButton from 'Components/desktop/HelpButton';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getCityUrl } from 'Utils/cityUtils';
 import { debounce } from 'Utils/gen';
 import {
@@ -148,7 +149,6 @@ const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
 		>
 			<HeaderContainer>
 				<div>
-					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 					<Logo clickUrl={getFeedClickUrl()} />
 				</div>
 
@@ -213,13 +213,19 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const BookingFlowHeader = withRouter(
-	withZustandStore(connect(mapStateToProps, null)(BookingFlowHeaderElement), {
-		selector: state => ({
-			currentCityCode: getZCurrentCityCode(state),
-			cities: getZCitiesMap(state),
-		}),
-	}),
-);
+const selectBookingFlowHeaderZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+	cities: getZCitiesMap(state),
+});
+
+const ConnectedBookingFlowHeaderElement = (ownProps: any) => {
+	const zState = useZStore(selectBookingFlowHeaderZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	return <BookingFlowHeaderElement {...ownProps} {...stateProps} />;
+};
+
+const BookingFlowHeader = withRouter(ConnectedBookingFlowHeaderElement);
 
 export default BookingFlowHeader;

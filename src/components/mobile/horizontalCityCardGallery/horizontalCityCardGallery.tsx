@@ -1,5 +1,4 @@
 import React, { useCallback, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { getCitiesMap, getCurrentCityCode } from 'Zustand/slices/cities/utils';
@@ -12,6 +11,7 @@ import SvgChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getCityUrl } from 'Utils/cityUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
@@ -40,7 +40,7 @@ export const HorizontalCityCardGallery = ({
 }: THorizontalCityCardGallery) => {
 	const intl = useIntlAdapter();
 	const currentCityCode = useZStore(getCurrentCityCode) || '';
-	const paramLang = useSelector(getCurrentLanguageCode);
+	const paramLang = useAppSelector(getCurrentLanguageCode);
 	const router = useRouter();
 
 	const nearbyCities = useZStore(state => {

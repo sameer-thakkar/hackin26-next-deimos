@@ -1,8 +1,9 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import cookie from 'nookies';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { error } from 'Utils/logUtils';
 
 import {
@@ -52,6 +53,14 @@ class HasOffers extends React.Component<HasOffersProps> {
 const mapStateToProps = (state, ownProps) => ({
 	location: ownProps.router,
 });
-const connectHasOffers = withRouter(connect(mapStateToProps)(HasOffers));
+const ConnectedHasOffers = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return <HasOffers {...ownProps} {...stateProps} dispatch={dispatch} />;
+};
+
+const connectHasOffers = withRouter(ConnectedHasOffers);
 
 export default connectHasOffers;

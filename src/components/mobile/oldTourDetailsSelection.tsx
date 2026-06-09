@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import Router from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -20,6 +19,7 @@ import type { TToastType } from 'Components/common/notify';
 import { notify } from 'Components/common/notify';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import { trackBookingFlowCTAClick, trackEvent } from 'Utils/analytics';
 import {
@@ -161,11 +161,14 @@ const TourDetailsSelection = ({
 	const intl = useIntlAdapter();
 	const activeTab = useRef(null);
 	const { inventoryMapByTourDate, tourMap } = pricing;
-	const { tourMinInventoryData, product, booking } = useSelector(state => ({
-		tourMinInventoryData: getCalendarInventories(state, id, tourId) ?? {},
-		product: getProduct(state, id),
-		booking: getBooking(state, id),
-	}));
+	const { tourMinInventoryData, product, booking } = useAppSelector(
+		state => ({
+			tourMinInventoryData:
+				getCalendarInventories(state, id, tourId) ?? {},
+			product: getProduct(state, id),
+			booking: getBooking(state, id),
+		}),
+	);
 	const { sortedInventoryDates } = tourMinInventoryData;
 	const isSingleDate = sortedInventoryDates?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(

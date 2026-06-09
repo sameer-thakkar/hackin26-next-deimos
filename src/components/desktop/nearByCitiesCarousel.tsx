@@ -1,5 +1,4 @@
 import { useCallback, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -13,6 +12,7 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import { getCitiesHref, getCitiesUrl } from 'Utils/cityUtils';
@@ -34,7 +34,7 @@ const NearByCitiesCarousel = ({ onScrollIntoView }: TProps) => {
 		return state.nearByCities[currentCityCode] || [];
 	});
 
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 
 	const handleSeeAllClick = useCallback(() => {
 		trackEvent({

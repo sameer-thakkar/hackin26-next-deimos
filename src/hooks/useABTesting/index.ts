@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getIsClientSideExperimentResolutionPending } from 'Utils/stateUtils';
 
@@ -37,14 +38,14 @@ export function useABTesting({
 	additionalEventProps,
 	customEligibilityCheckFn,
 }: TUseAbTesting) {
-	const dispatch = useDispatch();
-	const variant = useSelector((state: any) =>
+	const dispatch = useAppDispatch();
+	const variant = useAppSelector(state =>
 		getExperiment(state, experimentName),
 	);
-	const tracked = useSelector((state: any) =>
+	const tracked = useAppSelector(state =>
 		getExperimentTracked(state, experimentName),
 	);
-	const clientSideResolutionPending = useSelector(
+	const clientSideResolutionPending = useAppSelector(
 		getIsClientSideExperimentResolutionPending,
 	);
 

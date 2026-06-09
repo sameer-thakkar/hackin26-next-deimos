@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { type RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 
 import { Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
@@ -13,6 +12,8 @@ import type {
 } from 'Components/common/paymentFields/interface';
 import { FormWrapper } from 'Components/common/paymentFields/styles';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
@@ -24,6 +25,7 @@ import {
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { setCardBin } from 'Actions/booking';
+import type { TRootState } from 'ReduxTypes/rootState';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAYMENT_GATEWAY_TYPE, PAYMENT_METHOD } from 'Constants/constants';
@@ -90,21 +92,20 @@ const CheckoutFlowPaymentFields = ({
 	// Track component mount time for load time measurement
 	const componentMountTimeRef = useRef<number>(performance.now());
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const onFieldFocusCbRef = useRef(onFieldFocusCb);
 
-	const paymentSessionData = useSelector(getPaymentSessionApiData);
-	const isPaymentSessionLoading = useSelector(getPaymentSessionApiLoading);
-	const paymentSessionError = useSelector(getPaymentSessionApiError);
-	const isCardValid = useSelector(
-		(state: RootStateOrAny) =>
-			(state?.paymentCard as TPaymentCard)?.isValid,
+	const paymentSessionData = useAppSelector(getPaymentSessionApiData);
+	const isPaymentSessionLoading = useAppSelector(getPaymentSessionApiLoading);
+	const paymentSessionError = useAppSelector(getPaymentSessionApiError);
+	const isCardValid = useAppSelector(
+		(state: TRootState) => (state?.paymentCard as TPaymentCard)?.isValid,
 	);
 	const { cardHolderName, saveCardCheckboxState } = paymentCard;
 	const isSaveCardSupportedForBrand = useIsSaveCardSupportedForBrand(brand);
-	const isClientCurrencyDifferentFromChargeCurrency = useSelector(
-		(state: RootStateOrAny) => {
+	const isClientCurrencyDifferentFromChargeCurrency = useAppSelector(
+		(state: TRootState) => {
 			const breakup = getBreakup(state);
 			const priceBreakupCurrencyCode =
 				breakup?.priceBreakup?.currency?.code;
@@ -128,8 +129,8 @@ const CheckoutFlowPaymentFields = ({
 			isClientCurrencyDifferentFromChargeCurrency;
 	}, [isCardValid, isClientCurrencyDifferentFromChargeCurrency]);
 
-	const localizedContentLanguageCode = useSelector(
-		(state: any) => state.languageStore.localizedContentLanguageCode,
+	const localizedContentLanguageCode = useAppSelector(
+		state => state.languageStore.localizedContentLanguageCode,
 	);
 
 	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore({

@@ -1,17 +1,17 @@
 /* eslint-disable import/namespace */
 import { useCallback, useEffect, useRef } from 'react';
-import { connect } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
 	getCurrentCityTimeZone,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -20,6 +20,7 @@ import { Button } from '@headout/eevee';
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
@@ -407,16 +408,17 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const ConnectedTourSelectionBar = connect(
-	mapStateToProps,
-	null,
-)(TourSelectionBarElements);
-
-const TourSelectionBar = withZustandStore(ConnectedTourSelectionBar, {
-	selector: state => ({
-		currentCityCode: getCurrentCityCode(state),
-		cities: getCitiesMap(state),
-	}),
+const selectTourSelectionBarZState = (state: TStoreState) => ({
+	currentCityCode: getCurrentCityCode(state),
+	cities: getCitiesMap(state),
 });
 
-export default TourSelectionBar;
+const ConnectedTourSelectionBar = (ownProps: any) => {
+	const zState = useZStore(selectTourSelectionBarZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	return <TourSelectionBarElements {...ownProps} {...stateProps} />;
+};
+
+export default ConnectedTourSelectionBar;

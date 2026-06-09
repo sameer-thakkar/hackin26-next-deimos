@@ -5,12 +5,14 @@ import type { TIntlMessages } from 'I18n/types';
 
 import type { FILTER_VIEW_PAGE_TYPE } from 'Constants/constants';
 
+type TCategoryPageLocation = ReturnType<typeof getLocationObjectFromRouter>;
+
 export type TCategoryPageProps = {
 	cityCode: string;
 	query: string;
 	categoryId: string;
 	pageType: keyof typeof FILTER_VIEW_PAGE_TYPE;
-	location: ReturnType<typeof getLocationObjectFromRouter>;
+	location: TCategoryPageLocation;
 	helmetFunctions: any;
 	pageSortingParams: string;
 	lang: string;
@@ -32,7 +34,7 @@ export type TCategoryRatingsProps = {
 export type TCityCategoryTopExperienceProps = {
 	cityCode: string;
 	categoryId: string;
-	location: ReturnType<typeof getLocationObjectFromRouter>;
+	location?: TCategoryPageLocation;
 	pageSortingParams: string;
 	setPageSortingParams: Dispatch<SetStateAction<string>>;
 	isDesktop: boolean;

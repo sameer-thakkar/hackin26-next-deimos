@@ -1,18 +1,17 @@
 /* eslint-disable react/no-is-mounted */
-import React, { createRef } from 'react';
-import { connect } from 'react-redux';
+import React, { createRef, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import type { NextRouter } from 'next/router';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCity as getZCurrentCity,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Icon, Text } from '@headout/eevee';
@@ -34,6 +33,8 @@ import SupplierPortalButton from 'Components/desktop/SupplierPortalButton';
 import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
 import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { isCityCodeNotGlobal } from 'Utils/cityUtils';
 import {
@@ -852,7 +853,7 @@ class HeaderElementsInner extends React.Component<
 				this.props?.currencyCode ||
 				this.props?.currentCity?.country?.currency?.code ||
 				USD_CURRENCY_CODE;
-			this.props.changeCurrency({ currencyCode });
+			this.props.changeCurrency?.({ currencyCode });
 		}
 		this.checkCollectionHeaderDivOverflow();
 	}
@@ -971,12 +972,7 @@ class HeaderElementsInner extends React.Component<
 	};
 
 	getTopCollectionsLink = () => {
-		const {
-			topCollectionsInfoByCityCode,
-			paramLang: lang,
-			isBot,
-			router,
-		} = this.props;
+		const { topCollectionsInfoByCityCode, paramLang: lang } = this.props;
 		return (
 			topCollectionsInfoByCityCode &&
 			topCollectionsInfoByCityCode.map((collectionCardInfo: any) => {
@@ -985,28 +981,29 @@ class HeaderElementsInner extends React.Component<
 				const url = urlSlugs
 					? getCollectionUrlAsPath({ urlSlugs, lang })
 					: getCollectionPageUrl(id);
+				const href = `/[lang]/collection/[id]?id=${id}&lang=${
+					lang || 'en'
+				}`;
 				return (
 					<LinkCTA
-						as={isBot ? 'anchor' : 'button'}
+						as='anchor'
+						href={href}
+						nextAs={url}
+						prefetch={true}
 						key={id}
 						underline={false}
 						size='medium'
 						className={'header-element-wrapper'}
 						text={displayName}
-						{...(isBot
-							? { href: url }
-							: {
-									onClick: () => {
-										trackEvent({
-											eventName:
-												ANALYTICS_EVENTS.HEADER
-													.TOP_COLLECTION_CLICKED,
-											[ANALYTICS_PROPERTIES.HEADER
-												.OPTION_TEXT]: displayName,
-										});
-										router.push(url);
-									},
-							  })}
+						onClick={() => {
+							trackEvent({
+								eventName:
+									ANALYTICS_EVENTS.HEADER
+										.TOP_COLLECTION_CLICKED,
+								[ANALYTICS_PROPERTIES.HEADER.OPTION_TEXT]:
+									displayName,
+							});
+						}}
 					/>
 				);
 			})
@@ -1019,16 +1016,28 @@ class HeaderElementsInner extends React.Component<
 			currentPage,
 			currentCityCode,
 			isBot: isBotFromProps,
-			router,
 		} = this.props;
 		const productClickUrl = this.getProductClickUrl();
 
 		const showBestSellers =
 			!isBotFromProps && isCityCodeNotGlobal(currentCityCode);
+		const productClickHref = `${
+			this.props.paramLang && this.props.paramLang !== 'en'
+				? '/[lang]'
+				: ''
+		}/tours/[city]?city=${getWebPathString(
+			currentCityCode || 'NEW_YORK',
+		)}&sort-type=${SORT_TYPE.POPULARITY}${
+			this.props.paramLang && this.props.paramLang !== 'en'
+				? `&lang=${this.props.paramLang}`
+				: ''
+		}`;
 
 		const bestSellers = (
 			<LinkCTA
-				as='button'
+				as='anchor'
+				href={productClickHref}
+				nextAs={productClickUrl}
 				onClick={() => {
 					trackEvent({
 						eventName:
@@ -1036,7 +1045,6 @@ class HeaderElementsInner extends React.Component<
 						[ANALYTICS_PROPERTIES.HEADER.OPTION_TEXT]:
 							this.props.intl.t('HD_BEST_SELLERS'),
 					});
-					router.push(productClickUrl);
 				}}
 				key='best-sellers'
 				underline={false}
@@ -1102,20 +1110,19 @@ class HeaderElementsInner extends React.Component<
 				isHeaderDropdown
 			>
 				<CategoriesDropdownInformation
-					// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
 					lang={paramLang}
 					cityCode={currentCityCode || GLOBAL_CITY_CODE}
 					citiesMap={cities}
 					selectedCategoryId={selectedCategoryId}
 					setSelectedCategoryId={changeCategory}
 					isHeaderDropdown
-					onCategoryClick={(category, index) => {
+					onCategoryClick={(category: any, index: number) => {
 						trackDropdownItemClick(category, index, '1');
 					}}
-					onSubCategoryClick={(subCategory, index) => {
+					onSubCategoryClick={(subCategory: any, index: number) => {
 						trackDropdownItemClick(subCategory, index, '2');
 					}}
-					onCollectionClick={(collection, index) => {
+					onCollectionClick={(collection: any, index: number) => {
 						trackDropdownItemClick(collection, index, '2');
 					}}
 				/>
@@ -1286,7 +1293,6 @@ class HeaderElementsInner extends React.Component<
 			>
 				<div className={`header ${headerClass}`.trim()}>
 					<div className='header-first-row'>
-						{/* @ts-expect-error TS(2739): Type '{ forceFullyWhitewash: any; clickUrl: string... Remove this comment to see the full error message */}
 						<Logo
 							forceFullyWhitewash={isTransparentHeader}
 							opaqueBgOnWhitewash={isTheatrelandHost}
@@ -1496,37 +1502,55 @@ const HeaderElements = (props: Omit<HeaderElementsProps, 'intl'>) => {
 	return <HeaderElementsInner {...props} intl={intl} />;
 };
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const zCurrentCityCode = getZCurrentCityCode(ownProps?.zState as any);
-	const currentCityCode =
-		typeof zCurrentCityCode === 'string' ? zCurrentCityCode : undefined;
-	const currentCity = getZCurrentCity(ownProps?.zState as any);
-	const cities = getZCitiesMap(ownProps?.zState as any);
+const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
+	onFetchCategoriesByCityCode: (params: any) =>
+		dispatch(fetchCategoriesByCityCode(params)),
+	onCitySelected: (params: { cityCode: string; context?: any }) =>
+		ownProps?.zState?.changeCity?.(params),
+	onFetchCollections: (params: any) => dispatch(fetchCollections(params)),
+	changeCurrency: (params: any) => dispatch(changeCurrency(params)),
+});
+
+/**
+ * Hook-based replacement for `connect(mapStateToProps, mapDispatchToProps)`.
+ * Individual selectors are combined into props so the header only re-renders
+ * when a value it uses changes, and it stays out of react-redux's `connect`
+ * nested-subscription tree (`notifyNestedSubs`) which loops (React #185) when
+ * next-redux-wrapper dispatches HYDRATE during render on client navigation.
+ */
+const ConnectedHeader = (ownProps: any) => {
 	const { location, paramLang: paramLangProp } = ownProps;
-	const storeLang = getCurrentLanguageCode(state);
-	const paramLang = String(
-		(typeof paramLangProp === 'string' && paramLangProp.length > 0
-			? paramLangProp
-			: storeLang) || 'en',
-	).toLowerCase();
-	const user = getUser(state);
-	const localizedContentLanguageCode = getLocalizedContentLanguageCode(state);
-	return {
-		currentCityCode,
-		currentCity,
-		user,
-		query: location.query,
-		paramLang,
-		location,
-		localizedContentLanguageCode,
+
+	// Subscribe to the zustand store directly (replaces the withZustandStore HOC
+	// and the previous ownProps.zState reads). useZStore defaults to `shallow`
+	// equality, so this combined selector only re-renders on real changes.
+	const { currentCityCode, currentCity, cities, changeCity } = useZStore(
+		state => {
+			const zCurrentCityCode = getZCurrentCityCode(state);
+			return {
+				currentCityCode:
+					typeof zCurrentCityCode === 'string'
+						? zCurrentCityCode
+						: undefined,
+				currentCity: getZCurrentCity(state),
+				cities: getZCitiesMap(state),
+				changeCity: state.changeCity,
+			};
+		},
+	);
+
+	// Combined redux selector (useAppSelector defaults to shallowEqual). Using
+	// hooks keeps this component out of react-redux's `connect` nested-
+	// subscription tree (`notifyNestedSubs`), which loops (React #185) when
+	// next-redux-wrapper dispatches HYDRATE during render on client navigation.
+	const stateProps = useAppSelector(state => ({
+		user: getUser(state),
+		localizedContentLanguageCode: getLocalizedContentLanguageCode(state),
 		currentPage: getCurrentPage(state),
 		languageCode: getCurrentLanguageCode(state),
 		currencyCode: getCurrentCurrency(state),
-		currentCityPhoneNumber:
-			currentCity?.phoneNumber || HEADOUT_SUPPORT_LINE,
 		fetchingStatus: getFetchingStatus(state),
 		languageMap: getLanguages(state),
-		cities,
 		host: getHost(state),
 		landingUrl: getUserLandingUrl(state),
 		currenciesMap: getCurrenciesMap(state),
@@ -1544,31 +1568,49 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		showSearch: getDomainConfig(state)?.['showSearch'],
 		showHelpLink: getDomainConfig(state)?.['showHelpLink'] ?? true,
 		showLoginWrapper: getDomainConfig(state)?.login?.showWrapper ?? true,
-	};
+	}));
+
+	const paramLang = String(
+		(typeof paramLangProp === 'string' && paramLangProp.length > 0
+			? paramLangProp
+			: stateProps.languageCode) || 'en',
+	).toLowerCase();
+
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() =>
+			mapDispatchToProps(dispatch, {
+				...ownProps,
+				zState: { changeCity },
+			}),
+		// dispatch is stable; recompute when changeCity / ownProps change
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch, changeCity, ownProps],
+	);
+
+	return (
+		<HeaderElements
+			{...ownProps}
+			{...stateProps}
+			currentCityCode={currentCityCode}
+			currentCity={currentCity}
+			cities={cities}
+			query={location?.query}
+			paramLang={paramLang}
+			location={location}
+			currentCityPhoneNumber={
+				currentCity?.phoneNumber || HEADOUT_SUPPORT_LINE
+			}
+			{...dispatchProps}
+		/>
+	);
 };
 
-const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
-	onFetchCategoriesByCityCode: (params: any) =>
-		dispatch(fetchCategoriesByCityCode(params)),
-	onCitySelected: (params: { cityCode: string; context?: any }) =>
-		ownProps?.zState?.changeCity?.(params),
-	onFetchCollections: (params: any) => dispatch(fetchCollections(params)),
-	changeCurrency: (params: any) => dispatch(changeCurrency(params)),
-});
-
-const ConnectedHeader = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(HeaderElements);
-
-const HeaderWithZStore = withZustandStore(ConnectedHeader, {
-	selector: state => ({
-		currentCityCode: getZCurrentCityCode(state) || undefined,
-		cities: getZCitiesMap(state),
-		changeCity: state.changeCity,
-	}),
-});
-
-const Header = withRouter(HeaderWithZStore);
+const Header = withRouter(ConnectedHeader) as unknown as React.ComponentType<
+	Partial<Omit<HeaderElementsProps, 'intl' | 'router'>> & {
+		className?: string;
+		cookies?: any;
+	}
+>;
 
 export default Header;

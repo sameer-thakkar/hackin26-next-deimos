@@ -1,11 +1,11 @@
 import { Fragment } from 'react';
-import { useDispatch } from 'react-redux';
 import Link from 'next/link';
 
 import { Box, Button } from '@headout/eevee';
 import { Image } from '@headout/espeon/components/common/Image';
 import { css } from '@headout/pixie/css';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { trackEvent } from 'Utils/analytics';
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { getApiBaseUrl } from 'Utils/urlUtils';
@@ -28,7 +28,7 @@ export const DeleteConfirmationContent = ({
 	onStateChange,
 }: DeleteConfirmationContainerProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const handleDeleteAccount = () => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.ACCOUNT_DELETION_INITIATED,

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import Icon from '@headout/aer/src/atoms/Icon';
 import Image from '@headout/aer/src/atoms/Image';
@@ -32,6 +31,8 @@ import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/h
 
 import { ErrorIcon } from 'Assets/svg/checkout/error';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent, trackPaymentFieldAdded } from 'Utils/analytics';
 import {
 	getBrandIcon,
@@ -131,12 +132,12 @@ const CheckoutPaymentFields = ({
 	const isCVVFieldActive = activeField === CheckoutFieldType.CVV;
 	const customFormWrapperWidth = !isMobile ? '62%' : null;
 	const isSaveCardSupportedForBrand = useIsSaveCardSupportedForBrand(brand);
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const previousCardBinRef = useRef('');
 	const cardBinFromStoreRef = useRef('');
 	const isCardNumberValidRef = useRef(false);
-	const cardBinFromStore = useSelector(
-		(state: any) => state?.paymentCard?.cardBin,
+	const cardBinFromStore = useAppSelector(
+		state => state?.paymentCard?.cardBin,
 	);
 
 	// Track component mount time for load time measurement
@@ -151,8 +152,8 @@ const CheckoutPaymentFields = ({
 		skipExperimentTracking: true,
 	});
 
-	const isUnderCardCurrencyChargeExperimentRef = useRef(
-		cardCurrencyChargeExperiment,
+	const isUnderCardCurrencyChargeExperimentRef = useRef<boolean>(
+		!!cardCurrencyChargeExperiment,
 	);
 
 	const trackPaymentFieldLoadRef = useRef(trackPaymentFieldLoad);

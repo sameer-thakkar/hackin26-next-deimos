@@ -251,6 +251,7 @@ const CategoriesAndSubCategories = forwardRef<
 												name,
 												id,
 												as,
+												href,
 												actualName,
 												heading,
 											}) => {
@@ -269,7 +270,13 @@ const CategoriesAndSubCategories = forwardRef<
 													>
 														<LinkCTA
 															as='anchor'
-															href={as!}
+															href={href || as!}
+															nextAs={
+																href
+																	? as
+																	: undefined
+															}
+															prefetch={true}
 															text={
 																subCategoryText!
 															}
@@ -313,7 +320,11 @@ const CategoriesAndSubCategories = forwardRef<
 										)}
 									<LinkCTA
 										as='anchor'
-										href={as!}
+										href={entityDetails.href || as!}
+										nextAs={
+											entityDetails.href ? as : undefined
+										}
+										prefetch={true}
 										text={viewAllText}
 										underline
 										onClick={() => {

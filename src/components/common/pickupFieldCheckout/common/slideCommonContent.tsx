@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSelector } from 'react-redux';
 
 import { Banner, Box, Icon, Text } from '@headout/eevee';
 import MenuIcon from '@headout/onix/web/ui/stroke/miscellaneous/Menu';
@@ -27,6 +26,7 @@ import type { TPickupCommonContentProps } from 'Components/common/pickupFieldChe
 
 import useGooglePlaceAutocomplete from 'Hooks/smartPickup/useGooglePlaceAutocomplete';
 import useSessionToken from 'Hooks/smartPickup/useSessionToken';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { useGoogleMapsScript } from 'Utils/common/googleMapsScriptLoader';
 import {
@@ -70,7 +70,7 @@ const SlideCommonContent = ({
 		null,
 	);
 	const productId = booking?.id;
-	const product = useSelector(state =>
+	const product = useAppSelector(state =>
 		productId ? getProduct(state, productId) : null,
 	);
 	const [sessionToken, setSessionToken] = useSessionToken(

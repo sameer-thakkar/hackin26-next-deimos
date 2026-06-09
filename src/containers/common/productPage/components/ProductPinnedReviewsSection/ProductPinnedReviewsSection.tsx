@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import { Box } from '@headout/eevee';
 import {
@@ -10,13 +9,15 @@ import type { TSupportedLanguageCode } from '@headout/espeon/constants/localisat
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import {
 	getPinnedReviewsCardTrackingContext,
 	getPinnedReviewsTrackingContext,
 } from 'Utils/analytics';
 import {
-	evaluateReviewStoreKey,
+	evaluatePinnedReviewStoreKey,
 	getPinnedReviewsConfig,
 	getReviewsFromStore,
 } from 'Utils/reviewUtils';
@@ -24,6 +25,7 @@ import { isBot as selectIsBot } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { fetchPinnedReviewsByTgid } from 'Thunks/review';
+import type { TReviewState } from 'ReduxTypes/review';
 
 import type { TProductPinnedReviewsSectionProps } from './types';
 
@@ -40,20 +42,20 @@ export const ProductPinnedReviewsSection = ({
 	topSpacerHeight,
 }: TProductPinnedReviewsSectionProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch<any>();
-	const isBotRequest = useSelector(selectIsBot);
-	const pinnedReviews = useSelector((state: any) =>
-		getReviewsFromStore(state?.reviewStore, id, 'pinned'),
+	const dispatch = useAppDispatch();
+	const isBotRequest = useAppSelector(selectIsBot);
+	const pinnedReviews = useAppSelector(state =>
+		getReviewsFromStore(state?.reviewStore, id, 'pinned', lang),
 	);
-	const pinnedReviewsConfig = useSelector((state: any) =>
-		getPinnedReviewsConfig(state, id),
+	const pinnedReviewsConfig = useAppSelector(state =>
+		getPinnedReviewsConfig(state, id, lang),
 	);
-	const isPinnedReviewsLoading = useSelector(
-		(state: any) =>
-			state?.reviewStore?.status?.isFetching?.byTgIdAndFilter?.[
-				evaluateReviewStoreKey(id, 'pinned')
-			],
-	);
+	const isPinnedReviewsLoading = useAppSelector(state => {
+		const reviewStore = state.reviewStore as TReviewState | undefined;
+		return reviewStore?.status?.isFetching?.byTgIdAndFilter?.[
+			evaluatePinnedReviewStoreKey(id, lang)
+		];
+	});
 
 	const { loading } = useFetchQuery(
 		[id, lang],

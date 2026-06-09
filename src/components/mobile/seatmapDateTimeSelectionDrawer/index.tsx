@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import Calendar from 'Containers/common/calendar';
 import HorizontalDateList from 'Containers/common/horizontalDateList';
@@ -16,6 +15,8 @@ import {
 	TimeContainer,
 } from 'Components/mobile/seatmapDateTimeSelectionDrawer/styles';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { isLttShow } from 'Utils/bookingUtils';
 import { getDateWeekRange, getDistinctTimes } from 'Utils/pricingUtils';
 import { removeBodyScroll } from 'Utils/scrollUtils';
@@ -53,12 +54,12 @@ const SeatmapDateTimeSelectionDrawer = ({
 	const intl = useIntlAdapter();
 	const drawerRef = useRef<HTMLDivElement>(null);
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
-	const pricing = useSelector(state => getPricing(state, id));
-	const booking = useSelector(state => getBooking(state, id));
-	const host = useSelector(state => getHost(state));
-	const inventoryData = useSelector(state =>
+	const pricing = useAppSelector(state => getPricing(state, id));
+	const booking = useAppSelector(state => getBooking(state, id));
+	const host = useAppSelector(state => getHost(state));
+	const inventoryData = useAppSelector(state =>
 		getCalendarInventories(state, id),
 	);
 

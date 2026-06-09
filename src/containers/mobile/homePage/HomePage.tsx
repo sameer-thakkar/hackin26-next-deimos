@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { CITY_SORT_TYPE } from 'Services/city/fetchCitiesByParams';
 import {
@@ -20,6 +19,8 @@ import { SpaceBlock } from 'Components/common/spaceBlock';
 import StaticBanner from 'Components/common/staticBanner';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackSectionViews } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -134,7 +135,7 @@ const selectHomePageZustandState = (state: TStoreState) => ({
 
 const HomePage = (props: THomePageProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const {
 		deviceType,
 		params,
@@ -152,7 +153,7 @@ const HomePage = (props: THomePageProps) => {
 	const lang =
 		getFirstValidLocale([appLang || '', queryLang, DEFAULT_LANG]) ??
 		DEFAULT_LANG;
-	const headoutPicksProductIds = useSelector(selectHeadoutPicksProductIds);
+	const headoutPicksProductIds = useAppSelector(selectHeadoutPicksProductIds);
 	const { cityCodes, cities, isCitiesLoading } = useZStore(
 		selectHomePageZustandState,
 	);

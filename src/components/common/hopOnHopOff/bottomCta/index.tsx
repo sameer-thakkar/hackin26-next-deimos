@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import Button from '@headout/aer/src/atoms/Button';
@@ -14,6 +13,7 @@ import { SlideInAnimate } from 'Components/common/slideInAnimate';
 import { EditIcon } from 'Assets/svg/edit';
 import { VariantIcon } from 'Assets/svg/variant';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useDvtPicker } from 'Hooks/useDvtPicker';
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
@@ -57,7 +57,7 @@ const BottomCta = ({
 
 	const scrollOffset = 100;
 
-	const { product, selectedVariantId, selectedTourId, host } = useSelector(
+	const { product, selectedVariantId, selectedTourId, host } = useAppSelector(
 		state => {
 			const id = routeId || getBookingTgids(state)?.[0];
 

@@ -1,5 +1,3 @@
-import type { RootStateOrAny } from 'react-redux';
-
 import type {
 	PaxType,
 	PaxTypes,
@@ -50,12 +48,17 @@ export const paxTypesReducer = (
 	}
 };
 
+type TPaxSelectorState = {
+	paxStore: PaxTypesState;
+};
+
 // Selectors
 const getPaxType = (
-	state: RootStateOrAny,
+	state: TPaxSelectorState,
 	paxCode: string,
 ): PaxType | undefined => state.paxStore.paxTypes[paxCode];
-const getIsFetching = (state: RootStateOrAny): boolean =>
+const getIsFetching = (state: TPaxSelectorState): boolean =>
 	state.paxStore.isFetching;
-export const getAllPaxTypes = (state: RootStateOrAny): PaxTypes | undefined =>
-	state.paxStore.paxTypes;
+export const getAllPaxTypes = (
+	state: TPaxSelectorState,
+): PaxTypes | undefined => state.paxStore.paxTypes;

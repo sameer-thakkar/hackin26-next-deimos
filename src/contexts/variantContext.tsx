@@ -7,12 +7,13 @@ import {
 	useMemo,
 	useState,
 } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
@@ -126,15 +127,15 @@ const VariantCardProvider: React.FC<IVariantCardProvider> = ({
 
 	const toggleCalendar = (state: boolean) => setShowCalendar(state);
 
-	const bookingDetails = useSelector(state =>
+	const bookingDetails = useAppSelector(state =>
 		getBooking(state, id as string, isCrossSell),
 	);
-	const product = useSelector(state => getProduct(state, id));
-	const pricing = useSelector(state => getPricing(state, id));
-	const lang = useSelector(state => getCurrentLanguageCode(state));
+	const product = useAppSelector(state => getProduct(state, id));
+	const pricing = useAppSelector(state => getPricing(state, id));
+	const lang = useAppSelector(state => getCurrentLanguageCode(state));
 	const intl = useIntlAdapter();
-	const groupSize = useSelector(state => getGroupSize(state, id));
-	const isPriceFetchInProgress = useSelector(state =>
+	const groupSize = useAppSelector(state => getGroupSize(state, id));
+	const isPriceFetchInProgress = useAppSelector(state =>
 		getPriceFetchingStatus(state, id),
 	);
 
@@ -207,7 +208,7 @@ const VariantCardProvider: React.FC<IVariantCardProvider> = ({
 		paxError = intl.getMessage<string>('CP_VALIDATION_TEXT.SINGULAR');
 	}
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const clearBookingSelection = useCallback(() => {
 		dispatch(

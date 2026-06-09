@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { shallow } from 'zustand/shallow';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
@@ -14,6 +13,7 @@ import {
 
 import RenderOneOf from 'Components/common/renderOneOf';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import {
 	getCurrenciesMap,
@@ -45,7 +45,7 @@ const TopExperiencesSection = dynamic(() =>
 const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 	const intl = useIntlAdapter();
 	const cityCode = useZStore(getCurrentCityCode) || '';
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 	const collectionIds = useZStore(state => {
 		return state.collectionList[
 			COLLECTION_STORE_KEYS.CITY_TOP_COLLECTIONS
@@ -98,10 +98,10 @@ const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 		[intl],
 	);
 
-	const isBot = useSelector(checkIfBot);
+	const isBot = useAppSelector(checkIfBot);
 
-	const currencyCode = useSelector(getCurrentCurrency);
-	const currencyParam = useSelector(state =>
+	const currencyCode = useAppSelector(getCurrentCurrency);
+	const currencyParam = useAppSelector(state =>
 		getApiCurrencyParameter(state, currencyCode),
 	);
 
@@ -117,7 +117,7 @@ const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 		lang,
 	});
 
-	const currenciesMap = useSelector(getCurrenciesMap);
+	const currenciesMap = useAppSelector(getCurrenciesMap);
 	const allCollectionProducts = useCollectionProducts(filteredCollections);
 
 	const collectionsKey = useMemo(

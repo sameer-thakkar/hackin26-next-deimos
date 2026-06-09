@@ -1,10 +1,11 @@
 import { type FC, useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 // eslint-disable-next-line no-restricted-imports
 import { Checkbox, Link, Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getUser } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -62,12 +63,12 @@ export const SaveCardCheckbox: FC<SaveCardCheckboxProps> = ({
 	isCardNumberValid = false,
 }) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const [openSaveCardInfo, setOpenSaveCardInfo] = useState(false);
 	const [pendingLoginCheck, setPendingLoginCheck] = useState(false);
 
-	const user = useSelector((state: any) => getUser(state));
+	const user = useAppSelector(state => getUser(state));
 
 	const onSaveCardStateChange = useCallback(
 		(shouldSave: boolean) => {

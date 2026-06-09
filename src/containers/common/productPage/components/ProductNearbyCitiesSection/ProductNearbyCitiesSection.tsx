@@ -1,4 +1,3 @@
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -8,6 +7,7 @@ import { useZStore } from 'Zustand/ZustandProvider';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { isBot as selectIsBot } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -60,7 +60,7 @@ export const ProductNearbyCitiesSection = ({
 	onScrollIntoView,
 }: TProductNearbyCitiesSectionProps) => {
 	const intl = useIntlAdapter();
-	const isBotRequest = useSelector(selectIsBot);
+	const isBotRequest = useAppSelector(selectIsBot);
 	const citiesMap = useZStore(getZCitiesMap);
 	const nearByCityCodes = useZStore(state =>
 		cityCode ? state.nearByCities[cityCode] || [] : [],

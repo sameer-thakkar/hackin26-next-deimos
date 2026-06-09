@@ -13,8 +13,6 @@ import {
 	setDefaultReduxStateForHydration,
 } from './hydrationState';
 
-export let store: any = {};
-
 let hasInitializedHydrationDefaults = false;
 
 const initializeHydrationDefaults = () => {
@@ -54,16 +52,29 @@ const createConfiguredStore = (preloadedState?: any) => {
 	);
 };
 
-export const setStoreReference = (nextStore: any) => {
-	store = nextStore;
-	return store;
+// Exported as a usable name for downstream code (e.g. `setStoreReference` callers,
+// `wrapper.useWrappedStore` consumers). Kept narrow only on `store`; factories stay
+// loose so `wrapper.getServerSideProps((store) => ...)` callbacks aren't forced
+// into TAppStore typing — that would propagate strict dispatch typing into GSSP
+// code that mixes thunks and sync actions in `Promise[]` arrays.
+export type TAppStore = ReturnType<typeof createConfiguredStore>;
+
+export let store = {} as TAppStore;
+
+// All factory return types are widened to `any` so `createWrapper(makeStore, …)`
+// infers `S = any`, keeping `wrapper.getServerSideProps((store) => …)` callbacks
+// loose. The module-level `store` export remains TAppStore-typed for callers that
+// want it (e.g. fetchWrapper, coralogix).
+export const setStoreReference = (nextStore: any): any => {
+	store = nextStore as TAppStore;
+	return nextStore;
 };
 
-export const configureStore = (preloadedState: any) => {
+export const configureStore = (preloadedState?: any): any => {
 	return setStoreReference(createConfiguredStore(preloadedState));
 };
 
-export const makeStore = () => {
+export const makeStore = (): any => {
 	return setStoreReference(createConfiguredStore());
 };
 

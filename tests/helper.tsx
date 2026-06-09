@@ -1,5 +1,4 @@
 import type { PropsWithChildren, ReactElement } from 'react';
-import type { RootStateOrAny } from 'react-redux';
 import { Provider } from 'react-redux';
 import mockRouter from 'next-router-mock';
 import type { UrlObject } from 'next-router-mock/dist/MemoryRouter';
@@ -21,7 +20,7 @@ jest.mock('next/router', () => require('next-router-mock'));
 export function renderWithEnv(
 	ui: ReactElement,
 	options: {
-		initialState?: RootStateOrAny;
+		initialState?: Parameters<typeof configureStore>[0];
 		store?: ReturnType<typeof configureStore>;
 		initialRoute?: string | UrlObject;
 	} = {},
@@ -52,7 +51,7 @@ export function renderHookWithEnv<S>(
 	hook: (param: S) => any,
 	param: S,
 	options: {
-		initialState?: RootStateOrAny;
+		initialState?: Parameters<typeof configureStore>[0];
 		store?: ReturnType<typeof configureStore>;
 		initialRoute?: string | UrlObject;
 	} = {},

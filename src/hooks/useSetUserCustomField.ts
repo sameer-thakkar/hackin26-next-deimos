@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { getBooking, getPricing } from 'Utils/stateUtils';
 
@@ -8,7 +9,7 @@ import { fetchAndSetCustomFieldsToPricingStore } from 'Thunks/pricing';
 import { setBookingUserFields } from 'Actions/booking';
 
 export const useSetUserCustomField = ({ id }: { id: string }) => {
-	const state = useSelector(state => state);
+	const state = useAppSelector(state => state);
 	const {
 		selectedTourId,
 		userFields: bookingObjectUserFields,
@@ -16,7 +17,7 @@ export const useSetUserCustomField = ({ id }: { id: string }) => {
 		selectedVariantId,
 		selectedDate,
 	} = getBooking(state, id) ?? {};
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const pricing = getPricing(state, id);
 	const isCombo = isComboVariant(pricing, selectedVariantId);
 

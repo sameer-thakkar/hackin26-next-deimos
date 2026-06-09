@@ -259,7 +259,7 @@ describe('test > payloadUtils', () => {
 				uid: 'network-uid',
 			});
 
-			expect(result).toEqual({ error: networkError });
+			expect(result).toEqual({ error: true });
 			expect(mockSendCoralogixLog).toHaveBeenCalledWith({
 				title: 'Error fetching Payload LFC',
 				severity: LOG_LEVELS.ERROR,
@@ -287,7 +287,7 @@ describe('test > payloadUtils', () => {
 				uid: 'json-error-uid',
 			});
 
-			expect(result).toEqual({ error: jsonError });
+			expect(result).toEqual({ error: true });
 			expect(mockSendCoralogixLog).toHaveBeenCalledWith({
 				title: 'Error fetching Payload LFC',
 				severity: LOG_LEVELS.ERROR,
@@ -459,7 +459,7 @@ describe('test > payloadUtils', () => {
 				uid: 'timeout-uid',
 			});
 
-			expect(result).toEqual({ error: timeoutError });
+			expect(result).toEqual({ error: true });
 			expect(mockSendCoralogixLog).toHaveBeenCalledWith(
 				expect.objectContaining({
 					metaData: expect.objectContaining({

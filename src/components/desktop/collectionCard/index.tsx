@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -20,6 +19,7 @@ import {
 	getCollectionCardDetailsV2,
 } from 'Components/desktop/collectionCard/utils';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import {
 	getCollectionCardById,
@@ -165,8 +165,8 @@ const CollectionCard = ({
 	...rest
 }: TCollectionCardDataProps) => {
 	const currentCityCode = useZStore(getCurrentCityCode);
-	const currenciesMap = useSelector(getCurrenciesMap);
-	const storeLang = useSelector(getCurrentLanguageCode);
+	const currenciesMap = useAppSelector(getCurrenciesMap);
+	const storeLang = useAppSelector(getCurrentLanguageCode);
 	const lang = useMemo(
 		() =>
 			String(
@@ -176,7 +176,7 @@ const CollectionCard = ({
 			).toLowerCase(),
 		[pageLang, storeLang],
 	);
-	const collectionCardInfo = useSelector((state: any) =>
+	const collectionCardInfo = useAppSelector(state =>
 		useV2CollectionFormat
 			? getCollectionCardByIdV2(state, id)
 			: getCollectionCardById(state, id),
@@ -209,8 +209,8 @@ const SearchCollectionCard = ({
 	...rest
 }: TSearchCollectionCardProps) => {
 	const currentCityCode = useZStore(getCurrentCityCode);
-	const currenciesMap = useSelector(getCurrenciesMap);
-	const storeLang = useSelector(getCurrentLanguageCode);
+	const currenciesMap = useAppSelector(getCurrenciesMap);
+	const storeLang = useAppSelector(getCurrentLanguageCode);
 	const lang = useMemo(
 		() =>
 			String(

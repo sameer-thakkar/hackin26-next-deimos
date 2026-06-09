@@ -1,5 +1,4 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -12,6 +11,8 @@ import FormElement from '@headout/aer/src/molecules/FormElement';
 import AcceptedCreditCards from 'Components/common/acceptedCreditCards';
 import Conditional from 'Components/common/conditional';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackPaymentFieldAdded } from 'Utils/analytics';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
@@ -437,10 +438,18 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 	}
 }
 
-const connectPaymentCardComponent = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
+const connectPaymentCardComponent = (Inner: any) => (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch, ownProps),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return <Inner {...ownProps} {...stateProps} {...dispatchProps} />;
+};
 
 const createTermsOfUsePage = (comp: any) => connectPaymentCardComponent(comp);
 

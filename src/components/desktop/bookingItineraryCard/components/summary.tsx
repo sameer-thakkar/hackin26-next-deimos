@@ -1,5 +1,4 @@
 import { type ReactNode, useState } from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -22,6 +21,7 @@ import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import { VendorDetailCard } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/vendorDetailCard';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useItineraryInfo } from 'Hooks/useItineararyInfo';
 import type { TSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import { useSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
@@ -221,7 +221,7 @@ export const Summary = ({
 		minNumberofPax,
 		id,
 	});
-	const { host, isBreakupLoading } = useSelector((state: any) => ({
+	const { host, isBreakupLoading } = useAppSelector(state => ({
 		host: getHost(state),
 		isBreakupLoading: getBreakupFetchingStatus(state),
 	}));

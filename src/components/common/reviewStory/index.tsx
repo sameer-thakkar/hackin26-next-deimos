@@ -1,11 +1,11 @@
 import { forwardRef } from 'react';
-import { useSelector } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Rating from 'Components/common/rating';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useWindowSize from 'Hooks/useWindowSize';
 import dayjs from 'Utils/dayjsUtil';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
@@ -66,7 +66,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 		);
 
 		const { height } = useWindowSize();
-		const currentPage = useSelector(state => getCurrentPage(state));
+		const currentPage = useAppSelector(state => getCurrentPage(state));
 		const hideCountryFlag = currentPage === PAGE_TYPE.EXPERIENCE;
 
 		return (

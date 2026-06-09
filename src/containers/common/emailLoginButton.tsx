@@ -1,10 +1,10 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 
 import { Button } from '@headout/eevee';
 
 import { EmailIconSvg } from 'Assets/svg/signIn';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { trackEvent } from 'Utils/analytics';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -43,9 +43,17 @@ const mapDispatchToProps = {
 	openModal: openLoginModal,
 };
 
-const EmailLoginButton = connect(
-	null,
-	mapDispatchToProps,
-)(EmailLoginButtonElements);
+const EmailLoginButton = (ownProps: any) => {
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return <EmailLoginButtonElements {...ownProps} {...dispatchProps} />;
+};
 
 export default EmailLoginButton;

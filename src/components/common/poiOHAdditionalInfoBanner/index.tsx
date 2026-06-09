@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
 import ListItem from 'Components/common/poiOHAdditionalInfoBanner/components/ListItem';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getHumanReadableDate } from 'Utils/dateUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -16,7 +16,7 @@ const PoiOHAdditionalInfoBanner = ({
 	freeEntryDays = [],
 }: TPoiHolidayBannerProps) => {
 	const intl = useIntlAdapter();
-	const lang = useSelector(state => getCurrentLanguageCode(state));
+	const lang = useAppSelector(state => getCurrentLanguageCode(state));
 	const bannerStyles = poiOHAdditionalInfoBannerStylesRecipe();
 
 	const formattedHolidaysString = useMemo(() => {

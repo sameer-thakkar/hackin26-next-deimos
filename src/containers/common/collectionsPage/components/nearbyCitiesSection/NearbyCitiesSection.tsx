@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { shallow } from 'zustand/shallow';
 import {
@@ -26,6 +25,7 @@ import {
 	pageSectionOverrideStyles,
 } from 'Containers/common/collectionsPage/components/nearbyCitiesSection/styles';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getCityUrl } from 'Utils/cityUtils';
@@ -51,8 +51,8 @@ export const NearbyCitiesSection = ({
 	const router = useRouter();
 	const swiperRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
-	const lang = useSelector(getCurrentLanguageCode);
-	const isBotRequest = useSelector(isBot);
+	const lang = useAppSelector(getCurrentLanguageCode);
+	const isBotRequest = useAppSelector(isBot);
 	const nearbyCityCodes = useZStore(
 		state => getZNearByCityCodes(state, cityCode),
 		shallow,

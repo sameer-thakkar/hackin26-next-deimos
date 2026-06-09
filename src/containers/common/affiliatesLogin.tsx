@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
 
 import withCookies from 'HOC/withCookies';
 
@@ -7,13 +6,14 @@ import Logo from 'Containers/common/logo';
 
 import Button from 'Components/common/button';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { authenticateAffiliate } from 'Thunks/user';
 
 const AffiliatesLogin = ({ cookies }: any) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
 	const [attemptingAuth, setAuthAttemptLock] = useState(false);
@@ -36,7 +36,6 @@ const AffiliatesLogin = ({ cookies }: any) => {
 		<div className='affiliates-login-container'>
 			<div className='card'>
 				<div className='text-center logo-container'>
-					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 					<Logo clickUrl='/' />
 
 					<h3 className='text-muted affiliates-login-title'>

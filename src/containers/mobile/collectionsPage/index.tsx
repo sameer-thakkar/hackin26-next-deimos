@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { shallow } from 'zustand/shallow';
 import { getCityByCode, getCurrentCity } from 'Zustand/slices/cities/utils';
@@ -27,6 +26,7 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFloatingActionButton } from 'Hooks/useFloatingActionButton';
 import { usePopupTracking } from 'Hooks/usePopupTracking';
 import { storeLastVisitedCollection, trackEvent } from 'Utils/analytics';
@@ -208,8 +208,8 @@ const CollectionsPage = ({
 			cityUrlSlugs: city?.urlSlugs,
 		};
 	}, shallow);
-	const isBot = useSelector(isBotSelector);
-	const host = useSelector(getHost);
+	const isBot = useAppSelector(isBotSelector);
+	const host = useAppSelector(getHost);
 	const isExternalWhitelabelHost = isExternalWhitelabel({ host });
 	const { payloadData } = payloadLongFormContent || {};
 	const payloadBlocks = payloadData?.data?.content?.blocks;

@@ -1,11 +1,11 @@
 import type { ChangeEvent, MutableRefObject } from 'react';
 import React, { useEffect, useRef, useState } from 'react';
-import { connect, useDispatch } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import { getCurrentCityCode as getZCurrentCityCode } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -14,6 +14,8 @@ import SearchPlaceholder from 'Components/common/searchPlaceholder';
 
 import { SearchBoxIcon } from 'Assets/svg/feedPage/SearchBoxIcon';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { handleSearchBarDropdownEvent, trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { searchInputFocusHandler } from 'Utils/searchUtils';
@@ -120,7 +122,7 @@ const SearchInputWrapper = styled.div<{
 `;
 
 type SearchBoxElementsProps = {
-	currentPage: string;
+	currentPage?: string;
 	showSearchAsButton?: boolean;
 	registerOnSubmit?: (...args: any[]) => any;
 	placeholder?: string;
@@ -148,7 +150,7 @@ const SearchBoxElements = ({
 	className,
 }: SearchBoxElementsProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const searchFieldRef = useRef() as MutableRefObject<HTMLInputElement>;
 	const [query, setQuery] = useState('');
 
@@ -301,13 +303,21 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const SearchBox = withZustandStore(
-	connect(mapStateToProps)(SearchBoxElements),
-	{
-		selector: state => ({
-			currentCityCode: getZCurrentCityCode(state),
-		}),
-	},
-);
+const selectSearchBoxZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+});
 
-export default withRouter(SearchBox);
+const ConnectedSearchBoxElements = (ownProps: any) => {
+	const zState = useZStore(selectSearchBoxZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<SearchBoxElements {...ownProps} {...stateProps} dispatch={dispatch} />
+	);
+};
+
+export default withRouter(
+	ConnectedSearchBoxElements as any,
+) as React.ComponentType<SearchBoxElementsProps>;

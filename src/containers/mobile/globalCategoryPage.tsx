@@ -1,16 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { createGlobalStyle } from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCityByCode,
 	getCurrentCityCode as getZCurrentCityCode,
 	getCurrentCountryCode as getZCurrentCountryCode,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -36,6 +35,8 @@ import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 import { CrossSvg } from 'Assets/svg/crossIcon';
 import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackPageView } from 'Utils/analytics';
 import {
 	getBreadCrumbsForFilterViewPage,
@@ -339,7 +340,7 @@ const GlobalCategoryPageElements = ({
 	const [pageSortingParams, setPageSortingParams] = useState(
 		props.pageSortingParams,
 	);
-	const isBot = useSelector(state => isBotFromStateUtils(state));
+	const isBot = useAppSelector(state => isBotFromStateUtils(state));
 	const countryCode = useZStore(getZCurrentCountryCode);
 
 	useEffect(() => {
@@ -897,17 +898,32 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => {
 	};
 };
 
-const connectGlobalCategoryPage = connect(mapStateToProps, mapDispatchToProps);
+const GlobalCategoryPageWithCookies = withCookies(GlobalCategoryPageElements);
 
-const GlobalCategoryPageWithZStore = withZustandStore(
-	connectGlobalCategoryPage(withCookies(GlobalCategoryPageElements)),
-	{
-		selector: state => ({
-			cities: getZCitiesMap(state),
-			nearByCities: state.nearByCities,
-			currentCityCode: getZCurrentCityCode(state),
-		}),
-	},
-);
+const selectGlobalCategoryPageZState = (state: TStoreState) => ({
+	cities: getZCitiesMap(state),
+	nearByCities: state.nearByCities,
+	currentCityCode: getZCurrentCityCode(state),
+});
 
-export default GlobalCategoryPageWithZStore;
+const ConnectedGlobalCategoryPage = (ownProps: any) => {
+	const zState = useZStore(selectGlobalCategoryPageZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch, ownProps),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return (
+		<GlobalCategoryPageWithCookies
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+export default ConnectedGlobalCategoryPage;

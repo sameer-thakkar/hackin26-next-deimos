@@ -1,9 +1,10 @@
 import React from 'react';
-import { connect } from 'react-redux';
 
 import HorizontalTourDateList from 'Containers/common/horizontalTourDateList';
 import SingleTourDate from 'Containers/common/singleTourDate';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getCalendarInventories } from 'Utils/stateUtils';
 
@@ -63,4 +64,18 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 		getCalendarInventories(state, ownProps.id, ownProps.tourId) || {},
 });
 
-export default connect(mapStateToProps)(TourDateListWrapper);
+const ConnectedTourDateListWrapper = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<TourDateListWrapper
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
+
+export default ConnectedTourDateListWrapper;

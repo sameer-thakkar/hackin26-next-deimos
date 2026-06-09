@@ -1,6 +1,5 @@
 import type { ComponentProps } from 'react';
-import { Component, createRef } from 'react';
-import { connect } from 'react-redux';
+import { Component, createRef, useMemo } from 'react';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
 import { groupBy } from 'lodash-es';
@@ -16,6 +15,8 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import TimeButton from 'Components/desktop/timeButton';
 import TimeListDropdown from 'Components/desktop/timeListDropdown';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	doesCurrentTimeslotHaveLikelyToSellOutBooster,
 	doesCurrentTimeslotHaveTicketsRemainingBooster,
@@ -741,10 +742,21 @@ const mapDispatchToProps = {
 	onTimeChange: setBookingTime,
 };
 
-const ConnectedTimeList = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(TimeList);
+const ConnectedTimeList = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return <TimeList {...ownProps} {...stateProps} {...dispatchProps} />;
+};
 
 function TimeListWithIntl(
 	props: Omit<ComponentProps<typeof ConnectedTimeList>, 'intl'>,

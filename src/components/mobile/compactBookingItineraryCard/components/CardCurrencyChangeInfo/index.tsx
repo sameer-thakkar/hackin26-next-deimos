@@ -1,4 +1,3 @@
-import { useSelector } from 'react-redux';
 import { CurrencyDecisionSource } from 'src/types/booking';
 
 import { Box, Icon, Text } from '@headout/eevee';
@@ -8,6 +7,7 @@ import { css } from '@headout/pixie/css';
 
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getCurrencyDecisionSource } from 'Utils/breakupUtils';
 import { getBreakup } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -30,7 +30,7 @@ export const CardCurrencyChangeInfo = ({
 	openSwipeSheet,
 }: CardCurrencyChangeInfoProps) => {
 	const intl = useIntlAdapter();
-	const { currency, currencyDecisionSource, clientCurrency } = useSelector(
+	const { currency, currencyDecisionSource, clientCurrency } = useAppSelector(
 		state => ({
 			currency: getBreakup(state)?.userBillablePriceV2?.currency,
 			currencyDecisionSource: getCurrencyDecisionSource(

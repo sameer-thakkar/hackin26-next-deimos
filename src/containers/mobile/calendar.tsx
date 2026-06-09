@@ -1,5 +1,4 @@
 import { Fragment, useEffect, useState } from 'react';
-import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -16,6 +15,8 @@ import DummyCalendar from 'Components/mobile/dummyCalendar';
 import { CalendarNewSvg } from 'Assets/svg/calendar';
 import { PromoIcon } from 'Assets/svg/promoIcon';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
 import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format } from 'Utils/dateUtils';
@@ -715,4 +716,12 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	currenciesMap: getCurrenciesMap(state),
 });
 
-export default connect(mapStateToProps)(Calendar);
+const ConnectedCalendar = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return <Calendar {...ownProps} {...stateProps} dispatch={dispatch} />;
+};
+
+export default ConnectedCalendar;

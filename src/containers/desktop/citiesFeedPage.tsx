@@ -1,15 +1,14 @@
-import React, { useCallback, useEffect, useRef } from 'react';
-import { connect, useSelector } from 'react-redux';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCityCode as getZCurrentCityCode,
 	getNearByCitiesMap as getZNearByCitiesMap,
 } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 import { Masthead } from '@headout/espeon/components/Masthead';
@@ -28,6 +27,8 @@ import PromoBannersSection from 'Components/desktop/promoBannersSection';
 import { TopAttractionSectionContainer } from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
@@ -40,6 +41,7 @@ import { getGlobalPageUrlAsPath, getSectionTabInfos } from 'Utils/cityUtils';
 import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
+	EMPTY_ARRAY,
 	getAvailableProductIds,
 	getBanners,
 	getBlogsByCityCode,
@@ -259,7 +261,7 @@ const CitiesPageElements = ({
 	const intl = useIntlAdapter();
 	const recommendedProductsCarouselRef = useRef<TSwiperRefActions>(null);
 	const recommendedSwiperProps = useSwiperArrows();
-	const { language } = useSelector((state: any) => ({
+	const { language } = useAppSelector(state => ({
 		language: getCurrentLanguageCode(state),
 	}));
 
@@ -604,73 +606,6 @@ const CitiesPageElements = ({
 	);
 };
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const { query, pathname, asPath } = ownProps.router;
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const lang = getCurrentLanguageCode(state);
-	const zState = ownProps?.zState ?? {};
-	const routeCityCode = getApiString(query.city);
-	const zCurrentCityCode = getZCurrentCityCode(zState);
-	const cityCode =
-		routeCityCode || ownProps.cityCode || zCurrentCityCode || '';
-	const currentCityCode = zCurrentCityCode ?? cityCode;
-	const citiesMap = zState?.citiesMap ?? {};
-	const sections = getCategoryFeedSections(state, cityCode) || [];
-	sections.forEach((section: any) => {
-		section.title = section.title ?? '';
-	});
-
-	const cityInfo = citiesMap?.[cityCode];
-	const cityDisplayName = cityInfo?.displayName;
-	const cityDescription = cityInfo?.description;
-	const cityId = cityInfo?.id;
-
-	// Get first banner for header media
-	const banners = getBanners({
-		state,
-		platform: BANNERS_PLATFORM.DESKTOP,
-		cityCode,
-	});
-	const firstBanner = banners?.[0];
-	const isVideoBanner = firstBanner?.type === LANDING_PAGE_BANNER_TYPES.VIDEO;
-	const headerVideoUrl = isVideoBanner ? firstBanner?.url : undefined;
-	const headerImageUrl = isVideoBanner
-		? firstBanner?.info?.videoFallbackUrl
-		: firstBanner?.url;
-	const recommendedProductIds =
-		state?.productList?.[cityCode]?.[`sort-type=${SORT_TYPE.RECOMMENDED}`]
-			?.productIdList || [];
-	const blogPosts = getBlogsByCityCode({ state, cityCode: cityCode });
-	const pageType = getCurrentPage(state);
-
-	const shouldShowPersonaSection =
-		(getPersonas(state, cityCode)?.personaAffinities ?? []).length > 2;
-
-	return {
-		location,
-		lang,
-		query,
-		cityCode,
-		cityDisplayName,
-		headerImageUrl,
-		headerVideoUrl,
-		cityDescription,
-		cityId,
-		recommendedProductIds,
-		availableRecommendedProductIds: getAvailableProductIds(
-			state,
-			recommendedProductIds,
-		),
-		host: getHost(state),
-		countryCode: citiesMap?.[currentCityCode]?.country?.code || '',
-		nearByCityCodes: zState?.nearByCities?.[currentCityCode] ?? [],
-		sections,
-		blogPosts,
-		pageType,
-		shouldShowPersonaSection,
-	};
-};
-
 const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	// @ts-expect-error TS(7031): Binding element 'cityCode' implicitly has an 'any'... Remove this comment to see the full error message
 	onMountDispatch({ cityCode, lang: dispatchLang }) {
@@ -752,20 +687,117 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 });
 
-const connectCitiesPage = connect(mapStateToProps, mapDispatchToProps);
+const CitiesPageWithCookies = withCookies(CitiesPageElements);
 
-const CitiesPageWithZStore = withZustandStore(
-	connectCitiesPage(withCookies(CitiesPageElements)),
-	{
-		selector: state => ({
-			citiesMap: getZCitiesMap(state),
-			currentCityCode: getZCurrentCityCode(state),
-			nearByCities: getZNearByCitiesMap(state),
-			changeCity: state.changeCity,
-		}),
-	},
-);
+/**
+ * Hook-based replacement for `connect(mapStateToProps, mapDispatchToProps)`.
+ * react-redux v8 `connect` uses the nested-subscription tree (`notifyNestedSubs`)
+ * which, combined with next-redux-wrapper dispatching HYDRATE during render on
+ * client navigation, spirals into React #185 on SPA transitions. `useSelector`/
+ * `useDispatch` go through `useSyncExternalStore` instead and avoid that cascade.
+ */
+const CitiesPageConnected = (ownProps: any) => {
+	const { query, pathname, asPath } = ownProps.router;
 
-const CitiesPage = withRouter(CitiesPageWithZStore);
+	// Subscribe to the zustand store directly (replaces the withZustandStore HOC
+	// and the previous ownProps.zState reads). useZStore defaults to `shallow`.
+	const {
+		citiesMap,
+		currentCityCode: zCurrentCityCode,
+		nearByCities,
+		changeCity,
+	} = useZStore(state => ({
+		citiesMap: getZCitiesMap(state),
+		currentCityCode: getZCurrentCityCode(state),
+		nearByCities: getZNearByCitiesMap(state),
+		changeCity: state.changeCity,
+	}));
+
+	const routeCityCode = getApiString(query.city);
+	const cityCode =
+		routeCityCode || ownProps.cityCode || zCurrentCityCode || '';
+	const currentCityCode = zCurrentCityCode ?? cityCode;
+	const cityInfo = citiesMap?.[cityCode];
+
+	const location = useMemo(
+		() => getLocationObjectFromRouter(query, pathname, asPath),
+		[query, pathname, asPath],
+	);
+
+	// Combined redux selector (useAppSelector defaults to shallowEqual). Using
+	// hooks keeps this page out of react-redux's `connect` nested-subscription
+	// tree (`notifyNestedSubs`), which loops (React #185) when next-redux-wrapper
+	// dispatches HYDRATE during render on client navigation.
+	const stateProps = useAppSelector(state => {
+		const sections =
+			getCategoryFeedSections(state, cityCode) || EMPTY_ARRAY;
+		// Preserve legacy behaviour: ensure every section has a title.
+		sections.forEach((section: any) => {
+			section.title = section.title ?? '';
+		});
+		const banners = getBanners({
+			state,
+			platform: BANNERS_PLATFORM.DESKTOP,
+			cityCode,
+		});
+		const firstBanner = banners?.[0];
+		const isVideoBanner =
+			firstBanner?.type === LANDING_PAGE_BANNER_TYPES.VIDEO;
+		const recommendedProductIds =
+			state?.productList?.[cityCode]?.[
+				`sort-type=${SORT_TYPE.RECOMMENDED}`
+			]?.productIdList || EMPTY_ARRAY;
+
+		return {
+			lang: getCurrentLanguageCode(state),
+			host: getHost(state),
+			pageType: getCurrentPage(state),
+			sections,
+			headerVideoUrl: isVideoBanner ? firstBanner?.url : undefined,
+			headerImageUrl: isVideoBanner
+				? firstBanner?.info?.videoFallbackUrl
+				: firstBanner?.url,
+			recommendedProductIds,
+			availableRecommendedProductIds: getAvailableProductIds(
+				state,
+				recommendedProductIds,
+			),
+			blogPosts: getBlogsByCityCode({ state, cityCode }),
+			shouldShowPersonaSection:
+				(getPersonas(state, cityCode)?.personaAffinities ?? []).length >
+				2,
+		};
+	});
+
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() =>
+			mapDispatchToProps(dispatch, {
+				...ownProps,
+				zState: { changeCity },
+			}),
+		// dispatch is stable; recompute when changeCity / ownProps change
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch, changeCity, ownProps],
+	);
+
+	return (
+		<CitiesPageWithCookies
+			{...ownProps}
+			{...stateProps}
+			location={location}
+			query={query}
+			cityCode={cityCode}
+			cityDisplayName={cityInfo?.displayName}
+			cityDescription={cityInfo?.description}
+			cityId={cityInfo?.id}
+			countryCode={citiesMap?.[currentCityCode]?.country?.code || ''}
+			nearByCityCodes={nearByCities?.[currentCityCode] ?? []}
+			{...dispatchProps}
+		/>
+	);
+};
+
+const CitiesPage = withRouter(CitiesPageConnected);
 
 export default CitiesPage;

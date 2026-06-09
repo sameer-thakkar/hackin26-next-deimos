@@ -1,5 +1,4 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -18,6 +17,7 @@ import PopUpSlide from 'Components/mobile/popUpSlide';
 import { CloseIconWithoutBackground } from 'Assets/svg/checkout/CloseIcon';
 import { ArrowLeft } from 'Assets/svg/header/ArrowLeft';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useIsOverflowing } from 'Hooks/useIsOverflowing';
 import { trackEvent } from 'Utils/analytics';
 import { getBookingTgids } from 'Utils/stateUtils';
@@ -99,7 +99,7 @@ const CartOrderDetailsSwipeSheet = memo(
 		isAddOnFlow = false,
 	}: TSwipeSheetProps) => {
 		const intl = useIntlAdapter();
-		const { bookingTgids } = useSelector(state => ({
+		const { bookingTgids } = useAppSelector(state => ({
 			bookingTgids: [
 				baseTgid,
 				...getBookingTgids(state).filter(tgid => tgid != baseTgid),

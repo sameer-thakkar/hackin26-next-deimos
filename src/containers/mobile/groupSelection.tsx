@@ -1,14 +1,14 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCity as getZCurrentCity,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -16,6 +16,8 @@ import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
@@ -315,21 +317,35 @@ const GroupSelectionWithIntl = (
 	return <GroupSelectionElements {...props} intl={intl} />;
 };
 
-const GroupSelection = withRouter(
-	withCookies(
-		withZustandStore(
-			connect(
-				mapStateToProps,
-				mapDispatchToProps,
-			)(GroupSelectionWithIntl),
-			{
-				selector: state => ({
-					currentCityCode: getZCurrentCityCode(state),
-					cities: getZCitiesMap(state),
-				}),
-			},
-		),
-	),
-);
+const selectGroupSelectionZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+	cities: getZCitiesMap(state),
+});
+
+const ConnectedGroupSelection = (ownProps: any) => {
+	const zState = useZStore(selectGroupSelectionZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps)) {
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		}
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<GroupSelectionWithIntl
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+const GroupSelection = withRouter(withCookies(ConnectedGroupSelection));
 
 export default GroupSelection;

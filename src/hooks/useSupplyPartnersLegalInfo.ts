@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { useQuery } from '@tanstack/react-query';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import fetch from 'Utils/fetchWrapper';
 import { QUERY_KEYS } from 'Utils/queryClient';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
@@ -35,7 +35,7 @@ export const useSupplyPartnersLegalInfo = ({
 		id => id && (typeof id === 'string' ? id.trim() !== '' : true),
 	);
 	const vendorIdsAsString = filteredVendorIds.join(',');
-	const { hostName } = useSelector(state => ({
+	const { hostName } = useAppSelector(state => ({
 		hostName: getApiCDNBaseUrl({ state }),
 	}));
 	const {

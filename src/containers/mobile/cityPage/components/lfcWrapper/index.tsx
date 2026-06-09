@@ -1,11 +1,11 @@
 import React, { useCallback } from 'react';
-import { useSelector } from 'react-redux';
 import { getCitiesMap, getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import Conditional from 'Components/common/conditional';
 import Blocks from 'Components/common/longformBlocks';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
@@ -20,7 +20,7 @@ export const LfcWrapper: React.FC<TLfcWrapperProps> = ({
 	const currentCityCode = useZStore(getCurrentCityCode) || '';
 	const citiesMap = useZStore(getCitiesMap);
 	const cityDisplayName = citiesMap?.[currentCityCode]?.displayName;
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 
 	const payloadLongFormUID = `city-${currentCityCode}`;
 	const fetcher = useCallback(async () => {

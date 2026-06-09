@@ -1,5 +1,4 @@
 import { useCallback, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { shallow } from 'zustand/shallow';
 import { generateGlobalReviewKey } from 'Zustand/slices/reviewList/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -7,6 +6,7 @@ import { useZStore } from 'Zustand/ZustandProvider';
 import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
 import { toEspeonReview } from '@headout/espeon/utils/reviews';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getReviewCardStrings } from 'Utils/reviewUtils';
 import { getCurrentLanguageCode, isBot } from 'Utils/stateUtils';
@@ -16,9 +16,9 @@ import { DEFAULT_LANG, GLOBAL_REVIEWS_FETCH_COUNT } from 'Constants/constants';
 
 export const useGlobalReviews = () => {
 	const intl = useIntlAdapter();
-	const langCode = useSelector(getCurrentLanguageCode);
+	const langCode = useAppSelector(getCurrentLanguageCode);
 	const lang = getSupportedLanguage(langCode);
-	const isBotRequest = useSelector(isBot);
+	const isBotRequest = useAppSelector(isBot);
 
 	const loadGlobalReviews = useZStore(state => state.loadGlobalReviews);
 

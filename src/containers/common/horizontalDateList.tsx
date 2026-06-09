@@ -1,11 +1,11 @@
-import React, { PureComponent } from 'react';
-import { connect } from 'react-redux';
+import React, { PureComponent, useMemo } from 'react';
 /* eslint-disable-next-line import/no-named-as-default -- next/router default export */
 import Router from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import { getCitiesMap as getZCitiesMap } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { DateStrip } from '@headout/eevee';
 
@@ -15,6 +15,8 @@ import Calendar from 'Containers/common/calendar';
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import { arrayMedian } from 'Utils/arrayUtils';
 import {
@@ -820,15 +822,31 @@ const HorizontalDateListWithIntl = (
 	return <HorizontalDateList {...props} intl={intl} />;
 };
 
-const ConnectedDateList = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(HorizontalDateListWithIntl);
-
-const DateList = withZustandStore(ConnectedDateList, {
-	selector: state => ({
-		cities: getZCitiesMap(state),
-	}),
+const selectHorizontalDateListZState = (state: TStoreState) => ({
+	cities: getZCitiesMap(state),
 });
 
-export default withCookies(DateList);
+const ConnectedDateList = (ownProps: any) => {
+	const zState = useZStore(selectHorizontalDateListZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<HorizontalDateListWithIntl
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+export default withCookies(ConnectedDateList);

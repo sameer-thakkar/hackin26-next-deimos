@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { connect, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { groupBy } from 'lodash-es';
 
@@ -11,6 +10,8 @@ import TimeListItem from 'Components/common/timeListItem';
 
 import { Chevron } from 'Assets/commonSvgs';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { shouldTriggerScarcityBoosterExperiment } from 'Hooks/useScarcityBoosters';
 import {
 	getFlexiTours,
@@ -90,7 +91,7 @@ const TimeListDropdown = ({
 	const { selectedTourTime, selectedTourDate } =
 		comboSelections?.[tourId as string] ?? {};
 
-	const { hsid } = useSelector((state: any) => ({
+	const { hsid } = useAppSelector(state => ({
 		hsid: getSandboxID(state),
 	}));
 
@@ -174,7 +175,7 @@ const TimeListDropdown = ({
 
 	const [hasContentScroll, setHasContentScroll] = useState(false);
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const router = useRouter();
 
 	const timeSlotsList = isCombo
@@ -789,4 +790,14 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	product: getProduct(state, ownProps.id),
 });
 
-export default connect(mapStateToProps)(TimeListDropdown);
+const ConnectedTimeListDropdown = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<TimeListDropdown {...ownProps} {...stateProps} dispatch={dispatch} />
+	);
+};
+
+export default ConnectedTimeListDropdown;

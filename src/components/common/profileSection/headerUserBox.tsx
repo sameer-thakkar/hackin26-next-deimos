@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -9,6 +8,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 import { ViewSavedCard } from 'Components/common/profileSection/savedCardSection/viewSavedCard';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { convertibleFormatPrice } from 'Utils/currencyUtils';
 import { isWhitelabel as isWhitelabelledHost } from 'Utils/hostUtils';
@@ -228,6 +228,7 @@ type HeaderUserBoxProps = {
 	user?: any;
 	onSignOut?: (...args: any[]) => any;
 	currentPage?: string;
+	checkoutFlow?: boolean;
 	host?: string;
 	loginConfig?: any;
 	router: any;
@@ -434,9 +435,15 @@ const HeaderUserBoxWithIntl = (props: Omit<HeaderUserBoxProps, 'intl'>) => {
 	return <HeaderUserBox {...props} intl={intl} />;
 };
 
-export default withRouter(
-	connect(
-		mapStateToProps,
-		null,
-	)(enhanceWithClickOutside(HeaderUserBoxWithIntl)),
-);
+const EnhancedHeaderUserBox = enhanceWithClickOutside(
+	HeaderUserBoxWithIntl,
+) as unknown as React.ComponentType<Omit<HeaderUserBoxProps, 'intl'>>;
+
+const ConnectedHeaderUserBox = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	return <EnhancedHeaderUserBox {...ownProps} {...stateProps} />;
+};
+
+export default withRouter(ConnectedHeaderUserBox) as React.ComponentType<
+	Omit<HeaderUserBoxProps, 'intl' | 'router'> & { router?: any }
+>;

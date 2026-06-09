@@ -1,10 +1,9 @@
-import { useSelector } from 'react-redux';
-
 import { Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import { MoneyToken } from 'Assets/svg/MoneyToken';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getProduct } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -65,7 +64,7 @@ const ComboDiscountingBanner = ({
 	id: string;
 }) => {
 	const intl = useIntlAdapter();
-	const bestDiscount = useSelector(state => {
+	const bestDiscount = useAppSelector(state => {
 		const product = getProduct(state, id);
 		return product?.listingPrice?.bestDiscount;
 	});

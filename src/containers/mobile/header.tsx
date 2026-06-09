@@ -1,14 +1,13 @@
 /* eslint-disable react/no-is-mounted */
-import { Component, createRef } from 'react';
-import { connect } from 'react-redux';
+import { Component, createRef, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 import type { TWithZustandStoreProps } from 'Zustand/hocs/withZustandStore';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import type { TCityContext } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Text } from '@headout/eevee';
@@ -22,6 +21,8 @@ import Conditional from 'Components/common/conditional';
 import { Chevron } from 'Assets/commonSvgs';
 import { SearchIcon } from 'Assets/svg/header/SearchIcon';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { scheduleIdleTask } from 'Utils/deferUtils';
 import { isServer } from 'Utils/envUtils';
@@ -440,7 +441,7 @@ class HeaderElementsInner extends Component<
 				cities?.[currentCityCode]?.country?.currency?.code ||
 				USD_CURRENCY_CODE;
 			if (currencyCode !== this.props.currencyCode) {
-				this.props.changeCurrency({ currencyCode });
+				this.props.changeCurrency?.({ currencyCode });
 			}
 		}
 	}
@@ -749,7 +750,6 @@ class HeaderElementsInner extends Component<
 						</Conditional>
 
 						<Conditional if={!this.shouldShowBackButton()}>
-							{/* @ts-expect-error */}
 							<Logo
 								forceFullyWhitewash={transparentBar}
 								opaqueBgOnWhitewash={isTheatrelandHost}
@@ -889,13 +889,38 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-const Header = withRouter(
-	withZustandStore(
-		connect(mapStateToProps, mapDispatchToProps)(HeaderElements),
-		{
-			selector: selectCityContext,
-		},
-	),
-);
+/**
+ * Hook-based replacement for `connect` + `withZustandStore` to avoid react-redux
+ * v8 nested-subscription re-render loops (React #185) on client navigation.
+ */
+const ConnectedHeader = (ownProps: any) => {
+	const zState = useZStore(selectCityContext);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
 
-export default Header;
+	return (
+		<HeaderElements
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+			zState={zState}
+		/>
+	);
+};
+
+export default withRouter(ConnectedHeader) as unknown as React.FC<{
+	className?: string;
+	transparentBar?: any;
+	cookies?: any;
+	isAtTop?: boolean;
+	hideHeader?: boolean;
+	location?: any;
+	lang?: string;
+}>;

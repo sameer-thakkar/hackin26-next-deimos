@@ -5,7 +5,6 @@ import React, {
 	useRef,
 	useState,
 } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import type { TProduct } from 'Zustand/entityTypes/product';
 import { shallow } from 'zustand/shallow';
@@ -32,6 +31,7 @@ import { TMultiSelectionFilterPosition } from 'Components/common/multiSelectionF
 import RenderOneOf from 'Components/common/renderOneOf';
 import { getLegacyReviewsSectionStrings } from 'Components/common/reviewSection/intlAdapter';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { generateLimitOffsetByPageNumber } from 'Utils/cityUtils';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
@@ -111,7 +111,7 @@ const CityPageProductFeed = ({
 			}),
 		shallow,
 	);
-	const currentLang = useSelector(state => getCurrentLanguageCode(state));
+	const currentLang = useAppSelector(state => getCurrentLanguageCode(state));
 
 	const reviews = useZStore(state => {
 		return state.reviewList[cityCode]?.map(id => state.reviews[id]) || [];
@@ -123,10 +123,10 @@ const CityPageProductFeed = ({
 				subText: blog.subtext,
 			})) || [],
 	);
-	const currenciesMap = useSelector(state => getCurrenciesMap(state));
+	const currenciesMap = useAppSelector(state => getCurrenciesMap(state));
 	const loadProductsByCity = useZStore(state => state.loadProductsByCity);
-	const currencyCode = useSelector(state => getCurrentCurrency(state));
-	const currencyParam = useSelector(state =>
+	const currencyCode = useAppSelector(state => getCurrentCurrency(state));
+	const currencyParam = useAppSelector(state =>
 		getApiCurrencyParameter(state, currencyCode),
 	);
 	const [isFetching, setIsFetching] = useState(false);

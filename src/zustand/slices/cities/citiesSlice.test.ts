@@ -1,5 +1,6 @@
 import { CITY_SORT_TYPE } from 'Services/city/fetchCitiesByParams';
 import { fetchCityByCode } from 'Services/city/fetchCityByCode';
+import { fetchCityById } from 'Services/city/fetchCityById';
 import { createZStore } from 'Zustand/createStore';
 import type { TCity } from 'Zustand/entityTypes/city';
 
@@ -18,16 +19,23 @@ jest.mock('nookies', () => ({
 jest.mock('Services/city/fetchCityByCode', () => ({
 	fetchCityByCode: jest.fn(),
 }));
+jest.mock('Services/city/fetchCityById', () => ({
+	fetchCityById: jest.fn(),
+}));
 
 describe('zustand/slices/cities', () => {
 	const mockFetchCityByCode = fetchCityByCode as jest.MockedFunction<
 		typeof fetchCityByCode
+	>;
+	const mockFetchCityById = fetchCityById as jest.MockedFunction<
+		typeof fetchCityById
 	>;
 
 	beforeEach(() => {
 		mockCookiesSet.mockReset();
 		mockCookiesDestroy.mockReset();
 		mockFetchCityByCode.mockReset();
+		mockFetchCityById.mockReset();
 	});
 
 	it('stores cities keyed by cityCode', () => {
@@ -305,6 +313,99 @@ describe('zustand/slices/cities', () => {
 		);
 		expect(mockFetchCityByCode).not.toHaveBeenCalled();
 		expect(store.getState().currentCityCode).toBe('paris');
+	});
+
+	it('passes URL city id fallbacks when changing city with detail loading', async () => {
+		const store = createZStore();
+		mockFetchCityByCode.mockResolvedValueOnce({
+			result: {
+				city: {
+					id: 23209,
+					cityCode: 'SINGAPORE',
+					displayName: 'Singapore',
+					name: 'Singapore',
+					imageURL: 'https://cdn.test/singapore.jpg',
+					country: {
+						code: 'SG',
+						displayName: 'Singapore',
+						currency: {
+							code: 'SGD',
+							currencyName: 'Singapore Dollar',
+							symbol: 'SG$',
+							localSymbol: 'S$',
+							precision: 2,
+							currency: 'SGD',
+						},
+					},
+					discoverable: true,
+					noIndex: false,
+					timeZone: 'Asia/Singapore',
+					latitude: 1.3521,
+					longitude: 103.8198,
+					urlSlugs: {
+						IT: '/it/cose-da-fare-a-city-singapore/',
+					},
+				},
+			},
+		});
+
+		await store.getState().changeCity({
+			cityCode: 'SINGAPORE',
+			cityId: '23209',
+			language: 'it',
+		});
+
+		expect(mockFetchCityByCode).toHaveBeenCalledWith({
+			cityCode: 'SINGAPORE',
+			cityId: '23209',
+			lang: 'it',
+		});
+		expect(store.getState().cities.SINGAPORE.id).toBe(23209);
+	});
+
+	it('returns city detail loaded by id so callers can derive city code', async () => {
+		const store = createZStore();
+		const dubai = {
+			id: 6,
+			cityCode: 'DUBAI',
+			displayName: 'Dubai',
+			name: 'Dubai',
+			imageURL: 'https://cdn.test/dubai.jpg',
+			country: {
+				code: 'AE',
+				displayName: 'United Arab Emirates',
+				currency: {
+					code: 'AED',
+					currencyName: 'UAE Dirham',
+					symbol: 'AED',
+					localSymbol: 'AED',
+					precision: 2,
+					currency: 'AED',
+				},
+			},
+			discoverable: true,
+			noIndex: false,
+			timeZone: 'Asia/Dubai',
+			latitude: 25.2048,
+			longitude: 55.2708,
+			urlSlugs: {
+				fr: '/fr/que-faire-a-city-dubai/',
+			},
+		} as TCity;
+		mockFetchCityById.mockResolvedValueOnce(dubai);
+
+		const city = await store.getState().loadCityDetailById({
+			cityId: '6',
+			language: 'fr',
+		});
+
+		expect(mockFetchCityById).toHaveBeenCalledWith({
+			cityId: '6',
+			language: 'fr',
+		});
+		expect(city?.cityCode).toBe('DUBAI');
+		expect(store.getState().cities.DUBAI.id).toBe(6);
+		expect(store.getState().cityDetailLoaded.DUBAI).toBe(true);
 	});
 
 	it('destroys the current city cookie when the city is cleared', async () => {

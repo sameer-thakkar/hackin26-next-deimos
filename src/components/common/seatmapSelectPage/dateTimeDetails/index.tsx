@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
@@ -10,6 +9,8 @@ import SeatmapDateTimeSelectionDrawer from 'Components/mobile/seatmapDateTimeSel
 import { CalendarIcon } from 'Assets/svg/bookingPage';
 import { RightArrowIconSvg } from 'Assets/svg/product';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getHumanReadableDate, getHumanReadableTime } from 'Utils/dateUtils';
 import {
 	getBooking,
@@ -31,15 +32,15 @@ const DateTimeDetails = ({
 	openDateTimeDrawerOnClick,
 	isSeatmapSelectPage,
 }: dateTimeDetailsProps) => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const [isDrawerOpen, openDrawer] = useState(isSeatmapSelectPage);
 	const [isCalendarOpenFirst, setCalendarOpenFirst] =
 		useState(isSeatmapSelectPage);
-	const booking = useSelector(state => getBooking(state, id));
-	const inventoryData = useSelector(state =>
+	const booking = useAppSelector(state => getBooking(state, id));
+	const inventoryData = useAppSelector(state =>
 		getCalendarInventories(state, id),
 	);
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 
 	const { selectedDate, selectedTime } = booking ?? {};
 

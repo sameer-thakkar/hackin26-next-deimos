@@ -1,9 +1,9 @@
 import { type MutableRefObject, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import type { TPoi } from 'Zustand/entityTypes/poi';
 import { shallow } from 'zustand/shallow';
 import { useZStore } from 'Zustand/ZustandProvider';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getCurrentLanguageCode, isBot } from 'Utils/stateUtils';
 
@@ -66,8 +66,8 @@ export const usePoisByCollectionId = (
 		operatingSchedules = true,
 		fetchRef,
 	} = options;
-	const lang = useSelector(getCurrentLanguageCode);
-	const isBotRequest = useSelector(isBot);
+	const lang = useAppSelector(getCurrentLanguageCode);
+	const isBotRequest = useAppSelector(isBot);
 	const language = options.language ?? lang;
 
 	// Get POI IDs from store

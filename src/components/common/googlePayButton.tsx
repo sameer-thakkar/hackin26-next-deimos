@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from 'react';
-import { connect } from 'react-redux';
+import React, { useEffect, useMemo, useRef } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getGooglePayClient } from 'Utils/paymentUtils';
 import { getSandboxID } from 'Utils/stateUtils';
 
@@ -73,9 +74,17 @@ const mapStateToProps = (state: any) => ({
 	hsid: getSandboxID(state),
 });
 
-const GooglePayButton = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(GPayButton);
+const GooglePayButton = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+	}, [dispatch]);
+	return <GPayButton {...ownProps} {...stateProps} {...dispatchProps} />;
+};
 
 export default GooglePayButton;

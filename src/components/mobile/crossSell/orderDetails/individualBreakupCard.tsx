@@ -1,6 +1,5 @@
 import type { MutableRefObject, TouchEvent } from 'react';
 import React, { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -14,6 +13,7 @@ import { DefaultFlowSheet } from 'Components/mobile/compactBookingItineraryCard/
 import { TotalPayable } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/totalPayable';
 import { ViewMoreOverlay } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/viewMoreOverlay';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { getBookingPriceBreakup } from 'Utils/breakupUtils';
 import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
@@ -46,7 +46,7 @@ export const IndividualBreakupCard = ({
 }) => {
 	const [tourPriceAsString, setTourPriceAsString] = useState('');
 	const [customDiscountAsString, setCustomDiscountAsString] = useState('');
-	const { bookingTgids } = useSelector(state => ({
+	const { bookingTgids } = useAppSelector(state => ({
 		bookingTgids: getBookingTgids(state),
 	}));
 	const { getBookingCardInfo, isAddOnFlow } = useBookingCardCheckoutContext({
@@ -72,7 +72,7 @@ export const IndividualBreakupCard = ({
 	const showViewLessButton = !!(
 		elRef.current && elRef.current?.scrollTop > 0
 	);
-	const { selectedTourId } = useSelector(state => ({
+	const { selectedTourId } = useAppSelector(state => ({
 		selectedTourId: getSelectedTourId(state, tgid),
 	}));
 

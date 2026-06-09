@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import {
 	getAppCommonPageProps,
@@ -36,6 +35,7 @@ import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { removeCategoryDefaultParamsKeys } from 'Utils/categoryUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from 'Utils/cityUtils';
@@ -166,7 +166,7 @@ const PersonaPage = ({
 	const currentCity = useZStore(getZCurrentCity);
 	const currentCityCode = useZStore(getZCurrentCityCode);
 	const { currentPersonaName, shouldShowReviewSection, currentPersonaType } =
-		useSelector(state => {
+		useAppSelector(state => {
 			const {
 				displayName: currentPersonaName,
 				name: currentPersonaType,

@@ -1,6 +1,4 @@
 import { useId } from 'react';
-import type { RootStateOrAny } from 'react-redux';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -14,6 +12,7 @@ import TermsSection, {
 import Conditional from 'Components/common/conditional';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getVendorIdsForTours } from 'Utils/bookingUtils';
 import { getPriceSaved } from 'Utils/breakupUtils';
 import { isWhatsAppUser } from 'Utils/gen';
@@ -23,6 +22,8 @@ import {
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
+
+import type { TRootState } from 'ReduxTypes/rootState';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -83,8 +84,8 @@ export const CheckoutFootnote = ({
 }: CheckoutFootnoteProps) => {
 	const intl = useIntlAdapter();
 	const { pricing, booking } = useBookingState();
-	const { domainConfig, userCountryCode, breakup } = useSelector(
-		(state: RootStateOrAny) => ({
+	const { domainConfig, userCountryCode, breakup } = useAppSelector(
+		(state: TRootState) => ({
 			domainConfig: getDomainConfig(state),
 			userCountryCode: getUserGeoLocation(state)?.userCountryCode,
 			breakup: getBreakup(state),

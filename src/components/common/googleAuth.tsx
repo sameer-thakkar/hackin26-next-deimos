@@ -1,6 +1,6 @@
 import React from 'react';
-import { connect } from 'react-redux';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
 import { getHost, showGoogleLoginButton } from 'Utils/stateUtils';
 
@@ -48,4 +48,9 @@ const mapStateToProps = (state: any) => ({
 	showGoogleLogin: showGoogleLoginButton(state),
 });
 
-export default connect(mapStateToProps, null)(GoogleAuth);
+const ConnectedGoogleAuth = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	return <GoogleAuth {...ownProps} {...stateProps} />;
+};
+
+export default ConnectedGoogleAuth;

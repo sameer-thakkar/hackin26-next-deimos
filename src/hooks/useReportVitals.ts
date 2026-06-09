@@ -1,18 +1,17 @@
-import { useSelector } from 'react-redux';
-
 import { useReportVitals } from '@headout/espeon/hooks/useReportVitals';
 import {
 	detectBrowser,
 	sendWebVitalsToOmniscient,
 } from '@headout/espeon/utils/webVitals';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
 import { ANALYTICS_EVENTS, PAGE_SUB_TYPE } from 'Constants/analytics';
 
 const useReportVitalsWithOmniscient = () => {
-	const currentPage = useSelector((state: any) => state?.page?.currentPage);
+	const currentPage = useAppSelector(state => state?.page?.currentPage);
 	const isDesktop = PlatformUtils.isDesktop();
 	const platform = isDesktop ? 'desktop' : 'mobile';
 	const pageType = currentPage || 'unknown';

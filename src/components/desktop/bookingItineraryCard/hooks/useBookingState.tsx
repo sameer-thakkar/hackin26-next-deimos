@@ -1,9 +1,8 @@
-import type { RootStateOrAny } from 'react-redux';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { getCurrentCityTimeZone } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getCurrency } from 'Utils/breakupUtils';
 import {
@@ -22,6 +21,8 @@ import {
 	getUser,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
+
+import type { TRootState } from 'ReduxTypes/rootState';
 
 const mappedProps = ({
 	state,
@@ -77,7 +78,7 @@ const mappedProps = ({
 	};
 };
 
-export const getTourGroupIdFromState = (state: RootStateOrAny) =>
+export const getTourGroupIdFromState = (state: TRootState) =>
 	Object.keys(state.bookings)?.[0];
 
 export const useBookingState = ({ id }: { id?: string } = {}) => {
@@ -86,7 +87,7 @@ export const useBookingState = ({ id }: { id?: string } = {}) => {
 	} = useRouter() as unknown as { query: { id: string; lang?: string } };
 
 	const experienceTimeZone = useZStore(getCurrentCityTimeZone);
-	return useSelector(state =>
+	return useAppSelector(state =>
 		mappedProps({
 			state,
 			id: id ?? idFromQuery ?? getTourGroupIdFromState(state),

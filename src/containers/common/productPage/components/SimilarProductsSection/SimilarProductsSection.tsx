@@ -1,9 +1,9 @@
-import { useDispatch, useSelector } from 'react-redux';
-
 import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
 
 import RenderOneOf from 'Components/common/renderOneOf';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import { isBot as selectIsBot } from 'Utils/stateUtils';
@@ -25,14 +25,14 @@ export const SimilarProductsSection = ({
 	isInWebviewMode = false,
 }: TSimilarProductsSectionProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const similarExperiencesTitle = intl.getMessage<string>(
 		'SIMILAR_EXPERIENCES',
 	);
 
-	const isBotRequest = useSelector(selectIsBot);
-	const storeEntry = useSelector(
-		(state: any) => state?.similarProductStore?.[id],
+	const isBotRequest = useAppSelector(selectIsBot);
+	const storeEntry = useAppSelector(
+		state => state?.similarProductStore?.[id],
 	);
 	const similarProductIds: number[] = storeEntry?.productIdList ?? [];
 	const dataLoaded = !!storeEntry && storeEntry.isFetching === false;

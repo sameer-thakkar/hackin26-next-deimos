@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import type { TCollection } from 'Zustand/entityTypes/collection';
 import { shallow } from 'zustand/shallow';
 import { getCitiesMap } from 'Zustand/slices/cities/utils';
@@ -15,6 +14,7 @@ import { HighlightsSectionSkeleton } from '@headout/espeon/components/PoiCompone
 
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { scheduleIdleTask } from 'Utils/deferUtils';
@@ -41,9 +41,9 @@ export const NearByDestinationsSection = ({
 	isDesktop = true,
 }: TNearByDestinationsSectionProps) => {
 	const intl = useIntlAdapter();
-	const lang = useSelector(getCurrentLanguageCode);
-	const currencyCode = useSelector(getCurrentCurrency);
-	const isBotRequest = useSelector(isBot);
+	const lang = useAppSelector(getCurrentLanguageCode);
+	const currencyCode = useAppSelector(getCurrentCurrency);
+	const isBotRequest = useAppSelector(isBot);
 
 	const citiesMap = useZStore(getCitiesMap);
 	const cityDisplayName = citiesMap?.[cityCode]?.displayName;

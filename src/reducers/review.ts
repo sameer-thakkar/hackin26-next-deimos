@@ -1,5 +1,8 @@
 import { generateFilterKey } from 'Utils/gen';
-import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
+import {
+	evaluatePinnedReviewStoreKey,
+	evaluateReviewStoreKey,
+} from 'Utils/reviewUtils';
 
 import { ActionTypes } from 'Actions/actions';
 import type {
@@ -449,7 +452,9 @@ export const reviewStore = (
 		}
 
 		case ActionTypes.REQUEST_PINNED_REVIEWS_BY_TGID: {
-			const { tgId } = <TReviewActionTGIDParam>action.payload;
+			const { lang, tgId } = <TReviewActionTGIDParam>action.payload;
+			const reviewStoreKey = evaluatePinnedReviewStoreKey(tgId, lang);
+
 			return {
 				...state,
 				status: {
@@ -458,7 +463,7 @@ export const reviewStore = (
 						...state.status.isFetching,
 						byTgIdAndFilter: {
 							...state.status.isFetching.byTgIdAndFilter,
-							[evaluateReviewStoreKey(tgId, 'pinned')]: true,
+							[reviewStoreKey]: true,
 						},
 					},
 				},
@@ -466,12 +471,14 @@ export const reviewStore = (
 		}
 
 		case ActionTypes.RECEIVE_PINNED_REVIEWS_BY_TGID: {
-			const { result, tgId } = <TPinnedReviewActionTGIDParam>(
+			const { lang, result, tgId } = <TPinnedReviewActionTGIDParam>(
 				action.payload
 			);
 			if (!result) return;
 			const { items, displayConfig } = result;
 			const reviewsMap = state?.byTgIdAndFilter;
+			const reviewStoreKey = evaluatePinnedReviewStoreKey(tgId, lang);
+
 			return {
 				...state,
 				status: {
@@ -480,17 +487,17 @@ export const reviewStore = (
 						...state.status.isFetching,
 						byTgIdAndFilter: {
 							...state.status.isFetching.byTgIdAndFilter,
-							[evaluateReviewStoreKey(tgId, 'pinned')]: false,
+							[reviewStoreKey]: false,
 						},
 					},
 				},
 				byTgIdAndFilter: {
 					...reviewsMap,
-					[evaluateReviewStoreKey(tgId, 'pinned')]: items,
+					[reviewStoreKey]: items,
 				},
 				pinnedReviewsConfig: {
 					...(state.pinnedReviewsConfig ?? {}),
-					[tgId]: displayConfig,
+					[reviewStoreKey]: displayConfig,
 				},
 			};
 		}

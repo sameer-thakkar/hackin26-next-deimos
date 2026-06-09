@@ -1,5 +1,3 @@
-import { useSelector } from 'react-redux';
-
 import { Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
@@ -10,6 +8,7 @@ import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 
 import { DiscountTagOpener } from 'Assets/svg/discountTagOpener';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useDvtPicker } from 'Hooks/useDvtPicker';
 import { getProduct, getSelectedVariantId } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -57,7 +56,7 @@ export const OnlyPriceSummary = ({
 	resetBookingResponseOnError,
 }: OnlyPriceSummaryProps) => {
 	const intl = useIntlAdapter();
-	const { product, selectedVariantId } = useSelector(state => ({
+	const { product, selectedVariantId } = useAppSelector(state => ({
 		product: getProduct(state, productID),
 		selectedVariantId: getSelectedVariantId(state, productID),
 	}));

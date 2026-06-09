@@ -1,5 +1,4 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 import Router, { withRouter } from 'next/router';
 import cookie from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
@@ -37,6 +36,8 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { RightArrowSvg } from 'Assets/svg/product';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	doesCurrentTimeslotHaveLikelyToSellOutBooster,
 	doesCurrentTimeslotHaveTicketsRemainingBooster,
@@ -971,10 +972,29 @@ function SelectPaxScreenWithIntl(props: Omit<SelectPaxScreenProps, 'intl'>) {
 	return <SelectPaxScreen {...props} intl={intl} />;
 }
 
-const SelectPaxPage = withCookies(
-	withRouter(
-		connect(mapStateToProps, mapDispatchToProps)(SelectPaxScreenWithIntl),
-	),
-);
+const ConnectedSelectPaxScreen = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const bound: any = {};
+		for (const key of Object.keys(mapDispatchToProps)) {
+			bound[key] = (...args: any[]) =>
+				dispatch((mapDispatchToProps as any)[key](...args));
+		}
+		return bound;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<SelectPaxScreenWithIntl
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+const SelectPaxPage = withCookies(withRouter(ConnectedSelectPaxScreen));
 
 export default SelectPaxPage;

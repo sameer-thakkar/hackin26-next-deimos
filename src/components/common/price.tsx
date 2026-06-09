@@ -1,6 +1,7 @@
 import React from 'react';
-import { connect } from 'react-redux';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { getCurrenciesMap, getCurrentLanguageCode } from 'Utils/stateUtils';
 
@@ -34,6 +35,12 @@ const mapStateToProps = (state: any, _ownProps: any) => ({
 	lang: getCurrentLanguageCode(state),
 });
 
-const Price = connect(mapStateToProps)(PriceElements);
+const Price = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return <PriceElements {...ownProps} {...stateProps} dispatch={dispatch} />;
+};
 
 export default Price;

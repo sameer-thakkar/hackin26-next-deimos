@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -17,6 +16,7 @@ import { DateCard, PlaceholderDateCard } from 'Components/common/dateCard';
 import LinkCTA from 'Components/common/linkCTA';
 import RenderOneOf from 'Components/common/renderOneOf';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getPricePayableBreakup } from 'Utils/bookingFlowUtils';
 import {
@@ -238,7 +238,7 @@ const TourSelectionDetail = ({
 	shouldTriggerDateAnimation: boolean;
 }) => {
 	const intl = useIntlAdapter();
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 	const {
 		name: tourName = '',
 		primaryVariantName = '',

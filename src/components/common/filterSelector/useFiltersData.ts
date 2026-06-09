@@ -1,7 +1,8 @@
 import { useCallback, useLayoutEffect, useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePreviousProps from 'Hooks/usePreviousProps';
 import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
@@ -59,7 +60,7 @@ export const useFiltersData = ({
 	onDefaultTourNotAvailable,
 	shouldAutoSelect,
 }: TUseFiltersData) => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const router = useRouter();
 	const { lang } = router.query;
 
@@ -74,7 +75,7 @@ export const useFiltersData = ({
 			selectedDate,
 			filterValue: bookingFilterValue,
 		},
-	} = useSelector(state => ({
+	} = useAppSelector(state => ({
 		selectedTourId: getSelectedTourId(state, id),
 		selectedVariantId: getSelectedVariantId(state, id),
 		booking: getBooking(state, id),

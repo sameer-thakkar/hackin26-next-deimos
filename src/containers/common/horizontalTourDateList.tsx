@@ -1,13 +1,13 @@
-import { Component } from 'react';
-import { connect } from 'react-redux';
+import { Component, useMemo } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCityCode as getZCurrentCityCode,
 	getCurrentCityTimeZone as getZCurrentCityTimeZone,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import { DateStrip } from '@headout/eevee';
@@ -18,6 +18,8 @@ import Calendar from 'Containers/common/calendar';
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackDateSelected } from 'Utils/analytics';
 import {
 	isComboVariant,
@@ -485,18 +487,34 @@ const HorizontalTourDateListWithIntl = (
 	return <HorizontalTourDateList {...props} intl={intl} />;
 };
 
-const ConnectedHorizontalTourDateList = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(HorizontalTourDateListWithIntl);
+const selectHorizontalTourDateListZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+	cities: getZCitiesMap(state),
+});
 
-const TourDateList = withCookies(
-	withZustandStore(ConnectedHorizontalTourDateList, {
-		selector: state => ({
-			currentCityCode: getZCurrentCityCode(state),
-			cities: getZCitiesMap(state),
-		}),
-	}),
-);
+const ConnectedHorizontalTourDateList = (ownProps: any) => {
+	const zState = useZStore(selectHorizontalTourDateListZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<HorizontalTourDateListWithIntl
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+const TourDateList = withCookies(ConnectedHorizontalTourDateList);
 
 export default TourDateList;

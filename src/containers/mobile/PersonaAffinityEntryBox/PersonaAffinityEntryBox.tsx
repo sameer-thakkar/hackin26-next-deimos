@@ -1,4 +1,4 @@
-import { shallowEqual, useSelector } from 'react-redux';
+import { shallowEqual } from 'react-redux';
 import { useRouter } from 'next/router';
 import {
 	getCurrentCity,
@@ -9,6 +9,7 @@ import { useZStore } from 'Zustand/ZustandProvider';
 import { PageSection } from '@headout/espeon/components/common/PageSection';
 import { PersonaGallery } from '@headout/espeon/components/PersonaGallery';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getPersonaAffinityTrackingContext } from 'Utils/analytics';
 import { getCurrentLanguageCode, getDeviceType } from 'Utils/stateUtils';
 import type { TIntlMessageKey } from 'I18n/messageKeyTypes';
@@ -28,7 +29,7 @@ const PersonaAffinityEntryBox = ({
 	sectionTitle,
 }: TPersonaEntryBoxProps) => {
 	const intl = useIntlAdapter();
-	const { isDesktop, lang } = useSelector(state => {
+	const { isDesktop, lang } = useAppSelector(state => {
 		const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
 		const lang = (getCurrentLanguageCode(state) as string).toUpperCase();
 		return { isDesktop, lang };

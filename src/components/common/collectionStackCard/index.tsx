@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import Link from 'next/link';
 
 import type { TCollectionStackCardProps } from 'Components/common/collectionStackCard/interface';
@@ -10,6 +9,7 @@ import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import Video from 'Components/common/video';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
@@ -60,7 +60,9 @@ const CollectionStackCard = ({
 
 	const { altText: cardImageAltText } = metadata ?? { altText: '' };
 
-	const currencyObj = useSelector(state => getCurrenciesMap(state)[currency]);
+	const currencyObj = useAppSelector(
+		state => getCurrenciesMap(state)[currency],
+	);
 
 	const handleCardMouseEnter = () => {
 		if (videos?.[0]) {

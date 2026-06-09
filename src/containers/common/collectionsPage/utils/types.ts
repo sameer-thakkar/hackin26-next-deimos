@@ -1,4 +1,3 @@
-import type { RootStateOrAny } from 'react-redux';
 import type { NextPageContext } from 'next';
 import type { AnyAction, Dispatch } from 'redux';
 import type { TCollection } from 'Zustand/entityTypes/collection';
@@ -8,12 +7,14 @@ import type { TProductCard } from '@headout/espeon/types';
 
 import type { TIntlAdapter } from 'I18n/types';
 
+import type { TRootState } from 'ReduxTypes/rootState';
+
 export type TBannerImageData =
 	| Record<string, never>
 	| { imageUrl: string; width: number; height: string | number };
 
 export type TOpenGraphImageParams = {
-	state: RootStateOrAny;
+	state: TRootState;
 	id: string | number;
 	url: string;
 	title: string;

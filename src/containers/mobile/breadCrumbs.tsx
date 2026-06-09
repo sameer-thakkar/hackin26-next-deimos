@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 import { shallow } from 'zustand/shallow';
@@ -7,6 +6,8 @@ import { useZStore } from 'Zustand/ZustandProvider';
 
 import BreadCrumb from 'Components/common/breadCrumb';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
@@ -88,6 +89,15 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	product: getProduct(state, ownProps.params.id),
 });
 
-const createBreadCrumbsPage = (comp: any) => connect(mapStateToProps)(comp);
+const createBreadCrumbsPage = (Comp: any) => {
+	const ConnectedBreadCrumbs = (ownProps: any) => {
+		const stateProps = useAppSelector((state: any) =>
+			mapStateToProps(state, ownProps),
+		);
+		const dispatch = useAppDispatch();
+		return <Comp {...ownProps} {...stateProps} dispatch={dispatch} />;
+	};
+	return ConnectedBreadCrumbs;
+};
 
 export default createBreadCrumbsPage(BreadCrumbs);

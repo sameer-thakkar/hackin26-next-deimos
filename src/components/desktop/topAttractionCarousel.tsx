@@ -1,5 +1,4 @@
 import React, { type MutableRefObject } from 'react';
-import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 
 import {
@@ -12,6 +11,8 @@ import { css, cx } from '@headout/pixie/css';
 
 import CollectionCard from 'Components/desktop/collectionCard';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
@@ -136,9 +137,19 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	return { collectionIds };
 };
 
-const TopAttractionCarousel = connect(mapStateToProps)(
-	TopAttractionCarouselElement,
-);
+const TopAttractionCarousel = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<TopAttractionCarouselElement
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
 
 (TopAttractionCarousel as any).propTypes = {
 	renderImagesInServer: PropTypes.bool,

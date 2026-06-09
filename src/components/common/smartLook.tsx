@@ -1,8 +1,9 @@
 import React from 'react';
-import { connect } from 'react-redux';
 
-import { isProductionEnvironment, isServer } from 'Utils/envUtils';
+import { useAppSelector } from 'Hooks/useAppSelector';
+import { isProductionEnvironment } from 'Utils/envUtils';
 import { getSmartLookKey } from 'Utils/keyUtils';
+import { identifySmartLookUser } from 'Utils/smartLookUtils';
 import { getCurrentPage, getSandboxID, isBot } from 'Utils/stateUtils';
 
 import { getExperiment } from 'Reducers/experiments';
@@ -20,21 +21,7 @@ type SmartLookProps = {
 type SmartLookState = any;
 
 class SmartLook extends React.Component<SmartLookProps, SmartLookState> {
-	static identifyUser(userTraits: any) {
-		if (
-			!isServer() &&
-			(window as any).smartlook &&
-			(window as any).smartlook.identify &&
-			userTraits.email &&
-			userTraits.userId
-		) {
-			(window as any)?.smartlook?.identify(userTraits.userId, {
-				displayName: userTraits.name,
-				email: userTraits.email,
-				userTraits,
-			});
-		}
-	}
+	static identifyUser = identifySmartLookUser;
 
 	state = {
 		initialized: false,
@@ -94,4 +81,11 @@ const mapStateToProps = (state: any, _ownProps: any) => ({
 		) === VARIANTS.TREATMENT,
 });
 
-export default connect(mapStateToProps, null)(SmartLook);
+const ConnectedSmartLook = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	return <SmartLook {...ownProps} {...stateProps} />;
+};
+
+export default ConnectedSmartLook;

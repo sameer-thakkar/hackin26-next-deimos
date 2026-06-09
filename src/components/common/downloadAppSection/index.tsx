@@ -1,5 +1,4 @@
 import React, { useCallback, useState } from 'react';
-import { useSelector } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -7,6 +6,7 @@ import { toBase64 } from 'Components/common/image/util';
 import { NewLH2 } from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getDownloadAppAssets } from 'Utils/downloadAppAssets';
 import PlatformUtils from 'Utils/platformUtils';
@@ -39,7 +39,7 @@ const DownloadAppSection = ({
 		setBackgroundLoaded(_ => true);
 	};
 
-	const languageCode = useSelector(state =>
+	const languageCode = useAppSelector(state =>
 		getCurrentLanguageCode(state),
 	)?.toLowerCase();
 

@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
 import Cookies from 'js-cookie';
 import {
 	setExperimentsData,
@@ -7,6 +6,7 @@ import {
 	setIsClientSideExperimentResolutionPending,
 } from 'src/actions/experiments';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 
 import type { EXPERIMENT_VARIANTS } from 'Reducers/experiments';
@@ -59,7 +59,7 @@ const getAndSetExperimentFromCookies = ({
 };
 
 export const useGetAndSetExperiments = () => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	useEffect(() => {
 		try {

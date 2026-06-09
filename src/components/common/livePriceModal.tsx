@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
@@ -19,6 +18,7 @@ import {
 	PriceIncreaseIcon,
 } from 'Assets/svg/desktop/bookingPage';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import {
@@ -209,7 +209,7 @@ const LivePriceModal = ({
 		host,
 		product,
 		paxTypes,
-	} = useSelector(state => {
+	} = useAppSelector(state => {
 		const booking = getBooking(state, id);
 		const pricing = getPricing(state, id);
 		const breakup = getBreakup(state);

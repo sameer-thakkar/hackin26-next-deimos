@@ -1,11 +1,10 @@
-import { useEffect, useRef } from 'react';
-import { connect } from 'react-redux';
+import { useEffect, useMemo, useRef } from 'react';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 import type { TWithZustandStoreProps } from 'Zustand/hocs/withZustandStore';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import {
 	Swiper,
@@ -19,6 +18,8 @@ import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ProductCardComponent from 'Components/common/productCardComponent';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
@@ -181,9 +182,26 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-export default withZustandStore(
-	connect(mapStateToProps, mapDispatchToProps)(RecentlyViewedListWrapper),
-	{
-		selector: getCurrentCityCode,
-	},
-);
+const selectRecentlyViewedListZState = getCurrentCityCode;
+
+const ConnectedRecentlyViewedListWrapper = (ownProps: any) => {
+	const zState = useZStore(selectRecentlyViewedListZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return (
+		<RecentlyViewedListWrapper
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+export default ConnectedRecentlyViewedListWrapper;

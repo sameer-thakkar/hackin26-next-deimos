@@ -1,10 +1,10 @@
-import { useSelector } from 'react-redux';
 import type { TBlog } from 'Zustand/entityTypes/blog';
 import { generateCollectionBlogKey } from 'Zustand/slices/blogs/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { COLLECTIONS_PAGE_BLOGS_LIMIT } from 'Containers/common/collectionsPage/constants';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
@@ -25,7 +25,7 @@ export const useBlogsByCollection = (
 	collectionId: string,
 	options?: { enabled?: boolean },
 ): TUseBlogsByCollectionReturn => {
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 
 	// Get Zustand loader function
 	const loadBlogsByCollection = useZStore(

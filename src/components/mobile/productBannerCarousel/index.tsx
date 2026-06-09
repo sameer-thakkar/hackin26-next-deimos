@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -14,6 +13,7 @@ import {
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getThumbnailFromYTVideoUrl } from 'Utils/productUtils';
 import { isBot as isBotFromStateUtils } from 'Utils/stateUtils';
 
@@ -95,7 +95,7 @@ const ProductBannerCarousel: React.FC<
 	onGalleryChange,
 	onGalleryMediaClick,
 }) => {
-	const { isBot } = useSelector(state => ({
+	const { isBot } = useAppSelector(state => ({
 		isBot: isBotFromStateUtils(state),
 	}));
 

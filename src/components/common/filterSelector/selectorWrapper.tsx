@@ -5,7 +5,6 @@ import {
 	useMemo,
 	useState,
 } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import { Dropdown, Text } from '@headout/eevee';
 import { Conditional } from '@headout/espeon/components/common/Conditional';
@@ -22,6 +21,8 @@ import {
 
 import { Chevron } from 'Assets/commonSvgs';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { trackEvent } from 'Utils/analytics';
@@ -51,7 +52,7 @@ export const FilterSelectorWrapper = ({
 	isNewSelectPage = false,
 }: commonProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const [isErrorState, toggleErrorState] = useState(false);
 	const [isOpen, toggleDropdown] = useState(false);
 
@@ -64,7 +65,7 @@ export const FilterSelectorWrapper = ({
 			isDefaultFilterValue,
 			filterValue: filterSelected,
 		},
-	} = useSelector(state => ({
+	} = useAppSelector(state => ({
 		pricing: getPricing(state, id),
 		booking: getBooking(state, id),
 		isPricingFetchInProgress: getPriceFetchingStatusByProductId(

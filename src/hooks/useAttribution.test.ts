@@ -12,7 +12,7 @@ const mockCookiesSet = jest.fn();
 jest.mock('nookies', () => ({
 	__esModule: true,
 	default: {
-		get: (...args: unknown[]) => mockCookiesGet(),
+		get: (..._args: unknown[]) => mockCookiesGet(),
 		set: (...args: unknown[]) => mockCookiesSet(...args),
 	},
 }));

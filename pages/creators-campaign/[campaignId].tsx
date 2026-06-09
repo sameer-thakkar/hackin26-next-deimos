@@ -47,11 +47,7 @@ const CreatorsCampaignPage = ({
 			<link rel='prefetch' href={SWIPESHEET_DUPLICATE_URL} as='image' />
 			<link rel='prefetch' href={SWIPESHEET_ERROR_URL} as='image' />
 		</Head>
-		<HelmetUtilities
-			// @ts-expect-error TS(2322): Type '{ title: string; isNoIndex: boolean; }' is not assignable to type 'IntrinsicAttributes & Omit<any, string | number | symbol>'.
-			title='Headout Creators Campaign'
-			isNoIndex={true}
-		/>
+		<HelmetUtilities title='Headout Creators Campaign' isNoIndex={true} />
 		<CreatorsCampaign
 			campaignId={campaignId}
 			isSlotAvailable={isSlotAvailable}

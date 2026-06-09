@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -13,6 +12,7 @@ import { CheckoutLikelyToSellBooster } from 'Components/common/scarcityBoosters/
 import { CheckoutTicketsLeftBooster } from 'Components/common/scarcityBoosters/CheckoutTicketsLeftBooster';
 import { usePromoContext } from 'Components/mobile/bookingItineraryCard/hooks/usePromoContext';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	shouldTriggerScarcityBoosterExperiment,
 	useScarcityBoosters,
@@ -167,7 +167,7 @@ export const BookingItineraryCard = ({
 		},
 	} = useScarcityBoosters();
 
-	const { hsid, selectedDate } = useSelector((state: any) => ({
+	const { hsid, selectedDate } = useAppSelector(state => ({
 		hsid: getSandboxID(state),
 		selectedDate: getSelectedDate(state, id),
 	}));

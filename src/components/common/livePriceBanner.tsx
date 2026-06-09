@@ -1,4 +1,3 @@
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -9,6 +8,7 @@ import DismissableBanner, {
 
 import { GlobeIcon } from 'Assets/svg/header/GlobeIcon';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getCurrency, getPriceDelta } from 'Utils/breakupUtils';
 import { formatPrice as formatPriceUtil } from 'Utils/currencyUtils';
@@ -49,7 +49,7 @@ const LivePriceBanner = () => {
 	const isMobile = PlatformUtils.isDesktop();
 	const { query } = useRouter();
 	const { [QUERY_PARAM.LIVE_PRICE_DISMISS]: livePriceDismiss } = query;
-	const { priceDelta, currency } = useSelector(state => {
+	const { priceDelta, currency } = useAppSelector(state => {
 		const breakup = getBreakup(state);
 		const priceDelta = getPriceDelta(breakup);
 		const currency = getCurrency(breakup);

@@ -3,13 +3,13 @@ import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCityCode as getZCurrentCityCode,
 	getNearByCitiesMap as getZNearByCitiesMap,
 } from 'Zustand/slices/cities/utils';
 import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box, Button, Text } from '@headout/eevee';
@@ -1811,16 +1811,22 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-const ProductPage = withZustandStore<
-	ComponentProps<typeof ProductPageElements>,
-	TProductPageZState
->(connectProductPage(wrapProductPageWithIntl(ProductPageElements)), {
-	selector: (state: TStoreState) => ({
-		productMeetingPointDetails: state.productMeetingPointDetails,
-		cities: getZCitiesMap(state),
-		currentCityCode: getZCurrentCityCode(state),
-		nearByCities: getZNearByCitiesMap(state),
-	}),
+const ConnectedProductPageElements = connectProductPage(
+	wrapProductPageWithIntl(ProductPageElements),
+);
+
+const selectProductPageZState = (state: TStoreState): TProductPageZState => ({
+	productMeetingPointDetails: state.productMeetingPointDetails,
+	cities: getZCitiesMap(state),
+	currentCityCode: getZCurrentCityCode(state),
+	nearByCities: getZNearByCitiesMap(state),
 });
+
+const ProductPage = (
+	ownProps: ComponentProps<typeof ConnectedProductPageElements>,
+) => {
+	const zState = useZStore(selectProductPageZState);
+	return <ConnectedProductPageElements {...ownProps} zState={zState} />;
+};
 
 export default withRouter(ProductPage);

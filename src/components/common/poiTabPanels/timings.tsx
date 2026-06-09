@@ -1,5 +1,4 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -8,6 +7,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { TableOutline } from 'Components/desktop/operatingHoursTable';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
@@ -60,7 +60,7 @@ const StyledTableContainer = styled.div`
 
 const TimingsPanel = ({ data, description }: TTimingsPanelProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
-	const lang = useSelector(state => getCurrentLanguageCode(state));
+	const lang = useAppSelector(state => getCurrentLanguageCode(state));
 	return (
 		<StyledPanelContainer>
 			<StyledTableContainer>

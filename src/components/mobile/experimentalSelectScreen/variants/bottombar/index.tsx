@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import Router from 'next/router';
 import { getCurrentCityTimeZone } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -10,6 +9,8 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import { useVariantCard } from 'Contexts/variantContext';
 import { trackEvent } from 'Utils/analytics';
@@ -83,19 +84,19 @@ const BottomBar = ({
 
 	const [showCard, setShowCard] = useState(false);
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const { changeBookingState, bookingStage } = useVariantCard();
 
-	const booking = useSelector(state => getBooking(state, id));
-	const pricing = useSelector(state => getPricing(state, id));
-	const product = useSelector(state => getProduct(state, id));
+	const booking = useAppSelector(state => getBooking(state, id));
+	const pricing = useAppSelector(state => getPricing(state, id));
+	const product = useAppSelector(state => getProduct(state, id));
 
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile?.priceProfileType;
 
 	const experienceTimeZone = useZStore(getCurrentCityTimeZone);
 
-	const checkoutMetadata = useSelector(state =>
+	const checkoutMetadata = useAppSelector(state =>
 		getCheckoutMetadataById({ state, id }),
 	);
 

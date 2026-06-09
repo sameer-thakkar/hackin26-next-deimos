@@ -1,13 +1,13 @@
 import { Fragment, useEffect, useState } from 'react';
-import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCity as getZCurrentCity,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -20,6 +20,8 @@ import DummyCalendar from 'Components/desktop/dummyCalendar';
 
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import { getCurrenciesMap, getCurrentCurrency } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -421,11 +423,20 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const ConnectedSevenDaysCalendar = connect(mapStateToProps)(SevenDaysCalendar);
-
-export default withZustandStore(ConnectedSevenDaysCalendar, {
-	selector: state => ({
-		currentCityCode: getZCurrentCityCode(state),
-		cities: getZCitiesMap(state),
-	}),
+const selectSevenDaysCalendarZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+	cities: getZCitiesMap(state),
 });
+
+const ConnectedSevenDaysCalendar = (ownProps: any) => {
+	const zState = useZStore(selectSevenDaysCalendarZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<SevenDaysCalendar {...ownProps} {...stateProps} dispatch={dispatch} />
+	);
+};
+
+export default ConnectedSevenDaysCalendar;

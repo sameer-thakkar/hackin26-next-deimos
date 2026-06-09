@@ -1,8 +1,6 @@
 /* eslint-disable no-console */
 import FingerprintJS from '@fingerprintjs/fingerprintjs-pro';
 
-import SmartLook from 'Components/common/smartLook';
-
 import type { TExperimentationInfoByType } from 'Hooks/useSearchResults.types';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import {
@@ -21,6 +19,7 @@ import {
 	getPrimaryCollectionName,
 } from 'Utils/productUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
+import { identifySmartLookUser } from 'Utils/smartLookUtils';
 import { capitalizeOnlyFirstLetter, getFirstLastName } from 'Utils/stringUtils';
 
 import {
@@ -219,7 +218,7 @@ export const identifyUser = ({
 			email: (traits as any).email,
 			traits,
 		});
-		(SmartLook as any).identifyUser(traits);
+		identifySmartLookUser(traits);
 	});
 };
 

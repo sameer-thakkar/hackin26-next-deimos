@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
-import { connect } from 'react-redux';
+import { useEffect, useMemo } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { getBaseUrl } from 'Utils/urlUtils';
 
 import { changePage } from 'Actions/page';
@@ -248,7 +248,21 @@ export const getCancellationPolicyCanonicalUrl = () =>
 
 export const isNoIndexForCancellationPolicy = () => false;
 
-const connectCancellationPolicyPage = connect(null, mapDispatchToProps);
+const connectCancellationPolicyPage = (
+	comp: React.FC<CancellationPolicyElementsProps>,
+) => {
+	const ConnectedCancellationPolicyPage = (ownProps: any) => {
+		const dispatch = useAppDispatch();
+		const dispatchProps = useMemo(
+			() => mapDispatchToProps(dispatch),
+			// eslint-disable-next-line react-hooks/exhaustive-deps
+			[dispatch],
+		);
+		const Comp = comp;
+		return <Comp {...ownProps} {...dispatchProps} />;
+	};
+	return ConnectedCancellationPolicyPage;
+};
 
 type CancellationPolicyPageType = React.FC<CancellationPolicyElementsProps> & {
 	getTitle: () => string;

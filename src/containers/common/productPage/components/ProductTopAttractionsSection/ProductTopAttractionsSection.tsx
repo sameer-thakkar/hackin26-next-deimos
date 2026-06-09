@@ -1,8 +1,9 @@
-import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import {
 	getCollectionCardIdsByCityCode,
@@ -36,9 +37,9 @@ export const ProductTopAttractionsSection = ({
 	lang = DEFAULT_LANGUAGE,
 	showPrice,
 }: TProductTopAttractionsSectionProps) => {
-	const dispatch = useDispatch<any>();
-	const isBotRequest = useSelector(selectIsBot);
-	const collectionIds = useSelector((state: any) =>
+	const dispatch = useAppDispatch();
+	const isBotRequest = useAppSelector(selectIsBot);
+	const collectionIds = useAppSelector(state =>
 		cityCode ? getCollectionCardIdsByCityCode(state, cityCode) : undefined,
 	);
 	const visibleCollectionIds = (collectionIds || []).filter(

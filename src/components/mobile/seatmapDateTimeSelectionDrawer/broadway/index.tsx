@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import Calendar from 'Containers/common/calendar';
 import HorizontalDateList from 'Containers/common/horizontalDateList';
@@ -19,6 +18,8 @@ import {
 import type { ISlideUpPopupRef } from 'Components/mobile/slideUpPopup';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getTotalGuestCount } from 'Utils/bookingUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
@@ -65,10 +66,10 @@ const BroadwayDateTimeSelectionDrawer = ({
 	const drawerRef = useRef<HTMLDivElement>(null);
 	const popupRef = useRef<ISlideUpPopupRef>(null);
 
-	const pricing = useSelector(state => getPricing(state, id));
-	const booking = useSelector(state => getBooking(state, id));
+	const pricing = useAppSelector(state => getPricing(state, id));
+	const booking = useAppSelector(state => getBooking(state, id));
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const { selectedDate, selectedTime } = booking;
 
 	const [contentLoading, setContentLoading] = useState(false);

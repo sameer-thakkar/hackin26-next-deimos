@@ -703,4 +703,26 @@ describe('middlewareRedirects', () => {
 			),
 		).toBeNull();
 	});
+
+	it('does not inject locale into FE API paths', () => {
+		const payloadUrl = new URL(
+			`https://www.headout.com/feapi/payload-longform/?uid=sc-1002-DUBAI&lang=it&${LANGUAGE_CODE_QUERY_PARAM}=de`,
+		);
+
+		expect(
+			getCookieLanguageRedirect(payloadUrl, { cookieLang: 'it' }),
+		).toBeNull();
+		expect(
+			getBrowserLanguageRedirect(payloadUrl, {
+				acceptLanguageHeader: 'fr-CA,fr;q=0.9,en;q=0.8',
+			}),
+		).toBeNull();
+		expect(getLanguageRedirect(payloadUrl)).toBeNull();
+		expect(
+			getMiddlewareRedirect(payloadUrl, 'www.headout.com', {
+				acceptLanguageHeader: 'fr-CA,fr;q=0.9,en;q=0.8',
+				cookieLang: 'it',
+			}),
+		).toBeNull();
+	});
 });

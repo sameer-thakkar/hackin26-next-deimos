@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { shallowEqual, useSelector } from 'react-redux';
+import { shallowEqual } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { getCityByCode, getCurrentCityCode } from 'Zustand/slices/cities/utils';
@@ -12,6 +12,7 @@ import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RenderOneOf from 'Components/common/renderOneOf';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getCountryFlagUrl, getPersonaIconById } from 'Utils/imageUtils';
@@ -85,22 +86,25 @@ const Header = ({ currentPersonaId }: TProps) => {
 		getCityByCode(state, currentCityCode),
 	);
 
-	const { personas, currentPersona, isDesktop, lang } = useSelector(state => {
-		const currentPersona = getPersonaByCityAndId(
-			state,
-			currentCityCode,
-			currentPersonaId,
-		);
-		const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
-		const lang = getCurrentLanguageCode(state);
-		const personas = getPersonas(state, currentCityCode);
-		return {
-			personas,
-			currentPersona,
-			isDesktop,
-			lang,
-		};
-	}, shallowEqual);
+	const { personas, currentPersona, isDesktop, lang } = useAppSelector(
+		state => {
+			const currentPersona = getPersonaByCityAndId(
+				state,
+				currentCityCode,
+				currentPersonaId,
+			);
+			const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
+			const lang = getCurrentLanguageCode(state);
+			const personas = getPersonas(state, currentCityCode);
+			return {
+				personas,
+				currentPersona,
+				isDesktop,
+				lang,
+			};
+		},
+		shallowEqual,
+	);
 	const isFetching = personas?.isFetching;
 	const personaAffinities = personas?.personaAffinities;
 	const currentCityName = currentCity?.displayName || '';

@@ -1,7 +1,5 @@
-import type { RootStateOrAny } from 'react-redux';
 import type { customUserFieldType } from 'Models/customField';
 import cookies from 'nookies';
-import type { Dispatch } from 'redux';
 import { getCurrentCityTimeZone as getZCurrentCityTimeZone } from 'Zustand/slices/cities/utils';
 
 import { notify } from 'Components/common/notify';
@@ -36,6 +34,7 @@ import {
 	requestPricingForRange,
 } from 'Actions/pricing';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import type { TAppDispatch, TRootState } from 'ReduxTypes/rootState';
 
 import {
 	DEFAULT_TIMEZONE,
@@ -71,7 +70,7 @@ export const fetchPricingForRange =
 		shouldSkipEarlyReturn?: boolean;
 		shouldFetchLiveInventory?: boolean;
 	}) =>
-	(dispatch: any, getState: any) => {
+	(dispatch: TAppDispatch, getState: () => TRootState) => {
 		const state = getState();
 		const fetchStatus = getPriceFetchingStatusForDate({
 			status: getPriceStoreStatus(state),
@@ -186,9 +185,9 @@ export const fetchAndSetCustomFieldsToPricingStore = async ({
 	dispatch,
 	id,
 }: {
-	state: RootStateOrAny;
+	state: TRootState;
 	id: string;
-	dispatch: Dispatch<any>;
+	dispatch: TAppDispatch;
 }) => {
 	if (!id) {
 		sendException({
@@ -261,7 +260,7 @@ export type TUserFieldsAPIResponse = Record<
 // TODO: move this function to somewhere more appropriate since this is not a thunk or (directly) related to pricing
 const fetchBulkUserFields = async (
 	productIds: (number | string)[],
-	state: RootStateOrAny,
+	state: TRootState,
 ) => {
 	const hostName = getApiCDNBaseUrl({
 		state,
@@ -291,7 +290,7 @@ export const fetchSeatmapInventory = async ({
 	time,
 	currencyCode,
 }: {
-	state: RootStateOrAny;
+	state: TRootState;
 	id: string;
 	includeExtraCharges?: boolean;
 	date: string;

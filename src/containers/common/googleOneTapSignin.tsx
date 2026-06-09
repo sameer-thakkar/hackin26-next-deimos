@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import withCookies from 'HOC/withCookies';
 
 import embedScript from 'Components/common/embedScript';
 import { notify } from 'Components/common/notify';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { isDevelopmentEnvironment } from 'Utils/envUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
@@ -30,8 +31,8 @@ type GoogleOneTapSignInHandlerProps = {
 const GoogleOneTapSignInHandler = ({
 	cookies,
 }: GoogleOneTapSignInHandlerProps) => {
-	const showGoogleLogin = useSelector(showGoogleLoginButton);
-	const dispatch = useDispatch();
+	const showGoogleLogin = useAppSelector(showGoogleLoginButton);
+	const dispatch = useAppDispatch();
 
 	const getPromptStatus = (
 		prompt: any,

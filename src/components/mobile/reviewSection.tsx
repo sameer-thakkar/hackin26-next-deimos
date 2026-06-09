@@ -1,5 +1,4 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 
 import { EReviewRatingFilter, EReviewSortType } from '@headout/espeon/types';
 
@@ -9,6 +8,8 @@ import type {
 	TProps as TTravelerMediaProps,
 } from 'Components/common/travelerMediaTiles/interface';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { fetchFilteredReviews, getRatingFilterLabel } from 'Utils/reviewUtils';
 import { getTravelerMedia } from 'Utils/stateUtils';
@@ -371,4 +372,17 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(ReviewSection);
+const ConnectedReviewSection = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return <ReviewSection {...ownProps} {...stateProps} {...dispatchProps} />;
+};
+
+export default ConnectedReviewSection;

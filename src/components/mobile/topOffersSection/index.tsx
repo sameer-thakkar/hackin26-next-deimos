@@ -1,6 +1,5 @@
 import { useMemo, useRef } from 'react';
 import Marquee from 'react-light-marquee';
-import { useSelector } from 'react-redux';
 import type { MediaType, TMedia } from 'Zustand/entityTypes/generics';
 import type { TProduct } from 'Zustand/entityTypes/product';
 import { shallow } from 'zustand/shallow';
@@ -17,6 +16,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import StarIcon from 'Assets/svg/starIcon';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { getProductListDataByCityCode } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -62,7 +62,7 @@ const TopOffers = ({
 			) ?? []
 		);
 	}, shallow);
-	const { isFetching } = useSelector(
+	const { isFetching } = useAppSelector(
 		state => getProductListDataByCityCode(state, cityCode, paramKey) ?? {},
 	);
 

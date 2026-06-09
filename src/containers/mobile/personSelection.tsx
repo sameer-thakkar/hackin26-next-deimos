@@ -1,15 +1,15 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 import { withRouter } from 'next/router';
 import cookie from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCity as getZCurrentCity,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -26,6 +26,8 @@ import BookingPriceBreakup from 'Components/mobile/priceSummary/bookingPriceBrea
 
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getPaxLevelTicketsRemainingBooster,
 	shouldTriggerScarcityBoosterExperiment,
@@ -954,21 +956,31 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 });
 
-const PersonSelection = withCookies(
-	withRouter(
-		withZustandStore(
-			connect(
-				mapStateToProps,
-				mapDispatchToProps,
-			)(PersonSelectionWithIntl),
-			{
-				selector: state => ({
-					currentCityCode: getZCurrentCityCode(state),
-					cities: getZCitiesMap(state),
-				}),
-			},
-		),
-	),
-);
+const selectPersonSelectionZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+	cities: getZCitiesMap(state),
+});
+
+const ConnectedPersonSelection = (ownProps: any) => {
+	const zState = useZStore(selectPersonSelectionZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch, ownProps),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return (
+		<PersonSelectionWithIntl
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+const PersonSelection = withCookies(withRouter(ConnectedPersonSelection));
 
 export default PersonSelection;

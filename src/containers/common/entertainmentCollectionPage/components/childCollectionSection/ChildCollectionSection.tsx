@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { Box, Text } from '@headout/eevee';
@@ -33,6 +32,7 @@ import {
 } from 'Containers/common/entertainmentCollectionPage/constants';
 import { useSectionProducts } from 'Containers/common/entertainmentCollectionPage/hooks/useSectionProducts';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getCurrenciesMap } from 'Utils/stateUtils';
@@ -53,7 +53,7 @@ export const ChildCollectionSection = ({
 	const router = useRouter();
 	const swiperRef = useRef<TSwiperRefActions | null>(null);
 	const containerRef = useRef<HTMLDivElement | null>(null);
-	const currenciesMap = useSelector(state => getCurrenciesMap(state));
+	const currenciesMap = useAppSelector(state => getCurrenciesMap(state));
 	const { displayName: title } = sectionMetadata;
 	const isFirstView = useOnScreen({
 		ref: containerRef,

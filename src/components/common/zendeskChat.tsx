@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { initializeZenchat, ZendeskApi } from '@headout/aqua'; // TODO: Remove this dependency
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import {
@@ -31,7 +31,7 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 	const isEmbeddableVoucherPage = pathname === '/voucher/embed';
 	const isDexPnPage = pathname === DEX_PN_ROUTE;
 
-	const { zendeskChatDisableStatusFromStore } = useSelector(state => ({
+	const { zendeskChatDisableStatusFromStore } = useAppSelector(state => ({
 		zendeskChatDisableStatusFromStore:
 			getDomainConfig(state)?.disableLiveChat,
 	}));

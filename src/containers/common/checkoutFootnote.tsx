@@ -1,5 +1,4 @@
 import React, { useId } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -11,6 +10,7 @@ import TermsSection from 'Containers/common/termsSection';
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { isWhatsAppUser } from 'Utils/gen';
 import { getDomainConfig, getUserGeoLocation } from 'Utils/stateUtils';
@@ -52,8 +52,8 @@ const CheckoutFootnote = ({
 	productTags,
 }: CheckoutFootnoteProps) => {
 	const intl = useIntlAdapter();
-	const domainConfig = useSelector(getDomainConfig);
-	const userCountryCode = useSelector(getUserGeoLocation)?.userCountryCode;
+	const domainConfig = useAppSelector(getDomainConfig);
+	const userCountryCode = useAppSelector(getUserGeoLocation)?.userCountryCode;
 	const showUserSubscriptionCheckbox =
 		domainConfig?.userSubscriptionBox?.show;
 	const showTermsSection = domainConfig?.termsOfUsage?.show;

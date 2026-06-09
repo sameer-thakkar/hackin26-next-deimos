@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import Cookies from 'nookies';
 import { getCurrentCountryCode } from 'Zustand/slices/cities/utils';
@@ -12,6 +11,7 @@ import { getConsentFallback } from 'Components/common/consent/utils';
 import Image from 'Components/common/image';
 import { notify } from 'Components/common/notify';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { getUserCountryCode } from 'Utils/stateUtils';
@@ -49,7 +49,7 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const pageCountryCode = useZStore(getCurrentCountryCode);
 
-	const { isGDPRApplicable, countryCode } = useSelector(state => {
+	const { isGDPRApplicable, countryCode } = useAppSelector(state => {
 		const countryCode = getUserCountryCode(state);
 
 		const isGDPRApplicable = countryCode

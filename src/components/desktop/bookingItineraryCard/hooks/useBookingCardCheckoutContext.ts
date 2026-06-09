@@ -1,7 +1,7 @@
-import { useDispatch, useSelector } from 'react-redux';
-
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
 import {
 	getAdditionalProperty,
@@ -62,19 +62,24 @@ export const useBookingCardCheckoutContext = (props: {
 	}: any = useBookingState({ id: props.id });
 	const { seatNumbers } = props;
 	const { flowType } = product ?? {};
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const { priorityFilterType } = usePriorityFilter({
 		id,
 	});
 	const intl = useIntlAdapter();
 
-	const onFetchBreakup = dispatch(fetchBreakup);
-	const onFetchSeatmapBreakup = dispatch(fetchSeatmapBreakup);
-	const changeTourId = dispatch(setBookingTourId);
-	const changeVariantId = dispatch(setBookingVariantId);
+	const onFetchBreakup = (args: Parameters<typeof fetchBreakup>[0]) =>
+		dispatch(fetchBreakup(args));
+	const onFetchSeatmapBreakup = (
+		args: Parameters<typeof fetchSeatmapBreakup>[0],
+	) => dispatch(fetchSeatmapBreakup(args));
+	const changeTourId = (args: Parameters<typeof setBookingTourId>[0]) =>
+		dispatch(setBookingTourId(args));
+	const changeVariantId = (args: Parameters<typeof setBookingVariantId>[0]) =>
+		dispatch(setBookingVariantId(args));
 
-	const { addOnEnabled, crossSellEnabled } = useSelector(state =>
+	const { addOnEnabled, crossSellEnabled } = useAppSelector(state =>
 		getProductFeatureFlags(state, id),
 	);
 

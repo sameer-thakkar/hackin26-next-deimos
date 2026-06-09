@@ -68,12 +68,15 @@ export const getCollectionCardDetails = ({
 		);
 	}
 
-	let subHeading =
+	const shouldShowCitySpecificPrice =
+		appendCityCode &&
 		currentCityCode &&
 		currentCityCode !== GLOBAL_CITY_CODE &&
-		collectionStartingPrice
-			? `${intl.t('FROM')} ${collectionStartingPrice}`
-			: cityDisplayName;
+		collectionStartingPrice;
+
+	let subHeading = shouldShowCitySpecificPrice
+		? `${intl.t('FROM')} ${collectionStartingPrice}`
+		: cityDisplayName;
 
 	if (isSearch)
 		subHeading = collectionStartingPrice
@@ -95,7 +98,7 @@ export const getCollectionCardDetailsV2 = ({
 	intl,
 	lang,
 	currentCityCode,
-	appendCityCode: _appendCityCode,
+	appendCityCode,
 	currenciesMap,
 	isSearch,
 }: {
@@ -120,12 +123,15 @@ export const getCollectionCardDetailsV2 = ({
 		);
 	}
 
-	let subHeading =
+	const shouldShowCitySpecificPrice =
+		appendCityCode &&
 		currentCityCode &&
 		currentCityCode !== GLOBAL_CITY_CODE &&
-		collectionStartingPrice
-			? `${intl.t('FROM')} ${collectionStartingPrice}`
-			: primaryCity.displayName;
+		collectionStartingPrice;
+
+	let subHeading = shouldShowCitySpecificPrice
+		? `${intl.t('FROM')} ${collectionStartingPrice}`
+		: primaryCity.displayName;
 
 	if (isSearch) {
 		subHeading = collectionStartingPrice

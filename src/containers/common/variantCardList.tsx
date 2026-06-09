@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -15,6 +14,7 @@ import VariantCard from 'Components/common/variantCard';
 
 import { ChevronBordered } from 'Assets/commonSvgs';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
@@ -133,7 +133,7 @@ const VariantCardList = ({
 
 	const { skipFilterSelection } = usePriorityFilter({ id });
 
-	const { selectedDate, isSelectPageExperimentalFlow } = useSelector(
+	const { selectedDate, isSelectPageExperimentalFlow } = useAppSelector(
 		state => ({
 			selectedDate: getSelectedDate(state, id),
 			isSelectPageExperimentalFlow: getSelectPageExperimentFlow(

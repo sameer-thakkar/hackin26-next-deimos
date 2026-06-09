@@ -1,6 +1,5 @@
 import type { ComponentProps } from 'react';
-import React, { Component } from 'react';
-import { connect } from 'react-redux';
+import React, { Component, useMemo } from 'react';
 
 import { Button } from '@headout/eevee';
 
@@ -13,6 +12,8 @@ import { notify } from 'Components/common/notify';
 
 import { GoogleIconSvg } from 'Assets/svg/signIn';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getGoogleLoginErrorMessage } from 'Utils/errorUtils';
@@ -260,7 +261,6 @@ class GoogleLoginButtonElements extends Component<
 		const { host, showGoogleLogin } = this.props;
 		return (
 			<Conditional if={showGoogleLogin}>
-				{/* @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'. */}
 				<GoogleAuth key='google-auth' host={host} />
 				<Button
 					as={'button'}
@@ -296,10 +296,25 @@ const mapDispatchToProps = {
 	handleSignIn: signInUser,
 };
 
-const GoogleLoginButtonConnected = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(GoogleLoginButtonElements);
+const GoogleLoginButtonConnected = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<GoogleLoginButtonElements
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
 
 function GoogleLoginButtonWithIntl(
 	props: Omit<ComponentProps<typeof GoogleLoginButtonConnected>, 'intl'>,

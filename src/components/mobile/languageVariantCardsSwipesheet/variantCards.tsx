@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
 import Button from '@headout/aer/src/atoms/Button';
@@ -21,6 +20,8 @@ import {
 
 import { Chevron } from 'Assets/commonSvgs';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import {
 	cleanupVariantInfo,
@@ -67,7 +68,7 @@ export const VariantCard = ({
 	langSelected,
 }: VariantCardProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const variantCardRef = useRef<HTMLDivElement | null>(null);
 
 	const [isReadMoreOpen, toggleReadMore] = useState(false);
@@ -76,7 +77,7 @@ export const VariantCard = ({
 		pricing,
 		booking: { selectedDate, selectedTourId, selectedVariantId },
 		lang,
-	} = useSelector(state => ({
+	} = useAppSelector(state => ({
 		pricing: getPricing(state, tgid),
 		booking: getBooking(state, tgid),
 		lang: getCurrentLanguageCode(state),

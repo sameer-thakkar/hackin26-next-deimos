@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { Box, Button, Text } from '@headout/eevee';
@@ -19,6 +18,7 @@ import {
 	QAID_TOP_SHOWS_SHOW_MORE_BUTTON,
 } from 'Containers/common/entertainmentCollectionPage/constants';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { smoothScrollToElement } from 'Utils/scrollUtils';
@@ -48,8 +48,8 @@ export const TopShows = ({
 }: TTopShowsProps) => {
 	const intl = useIntlAdapter();
 	const router = useRouter();
-	const isUser = useSelector(state => !isBot(state));
-	const currenciesMap = useSelector(state => getCurrenciesMap(state));
+	const isUser = useAppSelector(state => !isBot(state));
+	const currenciesMap = useAppSelector(state => getCurrenciesMap(state));
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const isFirstView = useOnScreen({
 		ref: containerRef,

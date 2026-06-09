@@ -48,9 +48,7 @@ import { userGeoLocation } from 'Reducers/userGeoLocation';
 
 import { experimentsReducer } from './experiments';
 
-export type TReducers = Record<string, any>;
-
-export const reducers: TReducers = {
+export const reducers = {
 	page,
 	currencies,
 	domainConfig,
@@ -101,6 +99,8 @@ export const reducers: TReducers = {
 };
 
 const combinedReducer = combineReducers(reducers);
+
+export type RootState = ReturnType<typeof combinedReducer>;
 
 // Slices that accumulate meaningful client-side state after mount and must NOT
 // be overwritten when a HYDRATE action fires (e.g. during client-side

@@ -76,7 +76,7 @@ const LoginWrapper = ({
 					<LP className='login-modal-divider'>{intl.t('OR')}</LP>
 				</Conditional>
 				<Conditional if={!hideEmailButton}>
-					<EmailLoginButton {...emailProps} />
+					<EmailLoginButton />
 				</Conditional>
 			</LoginButtonContainer>
 			<Conditional

@@ -5,10 +5,8 @@ import PlatformUtils from 'Utils/platformUtils';
 
 import DownloadAppSection from './index';
 
-// Mock the react-redux hooks and HOC
-jest.mock('react-redux', () => ({
-	useSelector: () => 'en',
-	connect: () => (Component: React.ComponentType) => Component,
+jest.mock('Hooks/useAppSelector', () => ({
+	useAppSelector: () => 'en',
 }));
 
 describe('Desktop > DownloadAppSection', () => {

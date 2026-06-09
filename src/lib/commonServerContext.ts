@@ -418,7 +418,6 @@ export const loadCommonData = async (
 		userAgent,
 		loaders: {
 			loadCitiesByParams: zStore.getState().loadCitiesByParams,
-			loadCityDetailById: zStore.getState().loadCityDetailById,
 			changeCity: zStore.getState().changeCity,
 		},
 		skipCookieCityHydration: options?.skipCookieCityHydration,

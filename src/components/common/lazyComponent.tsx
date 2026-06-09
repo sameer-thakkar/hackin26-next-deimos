@@ -1,6 +1,5 @@
 import type { PropsWithChildren, ReactElement } from 'react';
 import React, { useMemo, useRef } from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -8,6 +7,7 @@ import { Box } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import {
 	getLazyloadOverrideStatus,
@@ -48,8 +48,8 @@ const LazyComponent = ({
 		ref: lazyElementRef,
 		disconnectAfterOneIntersection: true,
 	});
-	const isBot = useSelector(checkIfBot);
-	const overrideLazyLoad = useSelector(getLazyloadOverrideStatus);
+	const isBot = useAppSelector(checkIfBot);
+	const overrideLazyLoad = useAppSelector(getLazyloadOverrideStatus);
 
 	const shouldRender = useMemo(() => {
 		switch (true as boolean) {

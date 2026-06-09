@@ -65,11 +65,11 @@ const getParams = (category: any) => {
 };
 
 const getCategoryId = ({ location, params }: any) => {
-	return (params && params.id) || location.query.id;
+	return (params && params.id) || location?.query?.id;
 };
 
 export const getCityFromLocationObject = (location: any) => {
-	return getApiString(location.query.city);
+	return getApiString(location?.query?.city);
 };
 
 export const getCategoryUrl = ({
@@ -263,13 +263,80 @@ type OwnPropsType = {
 	};
 };
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-const getCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
-	`/[lang]/category/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
+type TFilterViewCityId = string | number | null | undefined;
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
-	`/[lang]/subcategory/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
+const hasValidFilterViewCityId = (cityId: TFilterViewCityId) =>
+	cityId !== null &&
+	cityId !== undefined &&
+	cityId !== '' &&
+	cityId !== 'undefined';
+
+/**
+ * Extracts the city id from city category/subcategory pretty URLs.
+ *
+ * City filter-view slugs encode city id as the trailing `~<cityId>` segment,
+ * and client-side Next data requests can expose the same slug with a `.json`
+ * suffix. Query strings and hashes are ignored before parsing.
+ */
+export const getCityIdFromFilterViewUrlSlug = (urlSlug?: string | null) =>
+	urlSlug
+		?.split(/[?#]/)[0]
+		?.replace(/\.json$/, '')
+		?.match(/~(\d+)\/?$/)?.[1];
+
+const getResolvedFilterViewCityId = ({
+	cityId,
+	urlSlug,
+}: {
+	cityId: TFilterViewCityId;
+	urlSlug?: string | null;
+}) =>
+	hasValidFilterViewCityId(cityId)
+		? cityId
+		: getCityIdFromFilterViewUrlSlug(urlSlug);
+
+const getFilterViewUrlHref = ({
+	route,
+	id,
+	lang = 'en',
+	cityId,
+}: {
+	route: 'category' | 'subcategory';
+	id: string | number;
+	lang?: string;
+	cityId: TFilterViewCityId;
+}) => {
+	const queryParams = new URLSearchParams({
+		id: String(id),
+		lang,
+	});
+
+	if (hasValidFilterViewCityId(cityId)) {
+		queryParams.set('cityId', String(cityId));
+	}
+
+	return `/[lang]/${route}/[id]/?${queryParams.toString()}`;
+};
+
+const getCategoryUrlHref = ({
+	id,
+	lang = 'en',
+	cityId,
+}: {
+	id: string | number;
+	lang?: string;
+	cityId: TFilterViewCityId;
+}) => getFilterViewUrlHref({ route: 'category', id, lang, cityId });
+
+const getSubCategoryUrlHref = ({
+	id,
+	lang = 'en',
+	cityId,
+}: {
+	id: string | number;
+	lang?: string;
+	cityId: TFilterViewCityId;
+}) => getFilterViewUrlHref({ route: 'subcategory', id, lang, cityId });
 
 const getTourListPageAsPath = ({ lang, cityCode }: any) =>
 	cityCode &&
@@ -381,7 +448,15 @@ export const getCategoriesAndSubCategoriesInfo = (
 			const { name, subCategories, urlSlugs, displayName, heading } =
 				categoryInfoById || {};
 			const categoryUrlAsPath = getUrlSlugByLang({ urlSlugs, lang });
-			const categoryUrlHref = getCategoryUrlHref({ id, lang, cityId });
+			const categoryUrlCityId = getResolvedFilterViewCityId({
+				cityId,
+				urlSlug: categoryUrlAsPath,
+			});
+			const categoryUrlHref = getCategoryUrlHref({
+				id,
+				lang,
+				cityId: categoryUrlCityId,
+			});
 
 			categoriesAndSubCategoriesInfo.push({
 				actualName: name,
@@ -414,6 +489,14 @@ export const getCategoriesAndSubCategoriesInfo = (
 				);
 				const { name, urlSlugs, displayName, heading } =
 					subCategoryInfoById || {};
+				const subCategoryUrlAsPath = getUrlSlugByLang({
+					urlSlugs,
+					lang,
+				});
+				const subCategoryUrlCityId = getResolvedFilterViewCityId({
+					cityId,
+					urlSlug: subCategoryUrlAsPath,
+				});
 				categoriesAndSubCategoriesInfo.push({
 					actualName: name,
 					name: displayName || name,
@@ -422,9 +505,9 @@ export const getCategoriesAndSubCategoriesInfo = (
 					href: getSubCategoryUrlHref({
 						id: subCategory,
 						lang,
-						cityId,
+						cityId: subCategoryUrlCityId,
 					}),
-					as: getUrlSlugByLang({ urlSlugs, lang }),
+					as: subCategoryUrlAsPath,
 					categoryId: id,
 					heading,
 				});
@@ -474,26 +557,29 @@ export const getBreadCrumbsForFilterViewPage = ({
 
 	const globalPageHref = getGlobalPageUrlHref({ lang });
 	const globalPageAsPath = getGlobalPageUrlAsPath({ lang });
-	const cityUrlHref = cityDisplayName
-		? getCityUrlHref({ lang, cityCode })
-		: '';
 	const cityUrlAsPath = cityDisplayName
 		? getCityUrlAsPath({
 				lang,
 				urlSlugs: cityUrlSlugs,
 		  })
 		: '';
-	const categoryUrlHref = categoryId
-		? getCategoryUrlHref({
-				lang,
-				id: categoryId,
-				cityId,
-		  })
-		: null;
+	const cityUrlHref = cityDisplayName
+		? cityUrlAsPath || getCityUrlHref({ lang, cityCode })
+		: '';
 	const categoryUrlAsPath = categoryUrlSlugs
 		? getUrlSlugByLang({
 				lang,
 				urlSlugs: categoryUrlSlugs,
+		  })
+		: null;
+	const categoryUrlHref = categoryId
+		? getCategoryUrlHref({
+				lang,
+				id: categoryId,
+				cityId: getResolvedFilterViewCityId({
+					cityId,
+					urlSlug: categoryUrlAsPath,
+				}),
 		  })
 		: null;
 	switch (pageType) {

@@ -1,6 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
 import { useMemo, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import Image from 'next/image';
 import { CurrencyDecisionSource } from 'src/types/booking';
 // eslint-disable-next-line no-restricted-imports
@@ -18,6 +17,7 @@ import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/h
 import { Navbar } from 'Components/mobile/bookingItineraryCard/components/navbar';
 import { CartOrderDetailsSwipeSheet } from 'Components/mobile/crossSell/orderDetails';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useBackButtonSwipeSheet } from 'Hooks/useBackAddressableSheet';
 import { useHasScrolled } from 'Hooks/useHasScrolled';
 import { useItineraryInfo } from 'Hooks/useItineararyInfo';
@@ -179,7 +179,7 @@ export const BookingItineraryCard = ({
 			rootMargin,
 		},
 	});
-	const currencyDecisionSource = useSelector((state: any) =>
+	const currencyDecisionSource = useAppSelector(state =>
 		getCurrencyDecisionSource(getBreakup(state)),
 	);
 	const isCurrencyDecisionSourceCardCountry =
@@ -192,7 +192,7 @@ export const BookingItineraryCard = ({
 
 	const { imageUrl, name } = getBookingCardInfo();
 	const paymentButton = renderPaymentButton?.();
-	const { bookingTgids } = useSelector(state => ({
+	const { bookingTgids } = useAppSelector(state => ({
 		bookingTgids: getBookingTgids(state),
 	}));
 
@@ -255,7 +255,7 @@ export const BookingItineraryCard = ({
 		},
 	} = useScarcityBoosters();
 
-	const { pricing, selectedDate, hsid, booking } = useSelector(state => {
+	const { pricing, selectedDate, hsid, booking } = useAppSelector(state => {
 		return {
 			hsid: getSandboxID(state),
 			booking: getBooking(state, id) ?? {},

@@ -118,14 +118,33 @@ export const getReviewsFromStore = (
 	store: any,
 	tourGroupId: any,
 	filterType: string = 'TOP',
+	lang?: string,
 ) => {
-	return store?.byTgIdAndFilter?.[
-		evaluateReviewStoreKey(tourGroupId, filterType)
-	];
+	const reviewStoreKey =
+		filterType === 'pinned'
+			? evaluatePinnedReviewStoreKey(tourGroupId, lang)
+			: evaluateReviewStoreKey(tourGroupId, filterType);
+	const legacyReviewStoreKey = evaluateReviewStoreKey(
+		tourGroupId,
+		filterType,
+	);
+	const shouldReadLegacyPinnedReviews =
+		filterType !== 'pinned' || !lang || lang.toLowerCase() === 'en';
+
+	return (
+		store?.byTgIdAndFilter?.[reviewStoreKey] ??
+		(shouldReadLegacyPinnedReviews
+			? store?.byTgIdAndFilter?.[legacyReviewStoreKey]
+			: undefined)
+	);
 };
 
 export const evaluateReviewStoreKey = (tourGroupId: any, filterType: any) => {
 	return `${tourGroupId}-${filterType}`;
+};
+
+export const evaluatePinnedReviewStoreKey = (tourGroupId: any, lang = 'en') => {
+	return evaluateReviewStoreKey(tourGroupId, `pinned-${lang.toLowerCase()}`);
 };
 
 export const getRatingFilterLabel = (
@@ -250,8 +269,21 @@ export const getTopReviews = (allReviews: TReview[], limit = 5) => {
 	return sortedReviews?.slice(0, limit);
 };
 
-export const getPinnedReviewsConfig = (state: any, id: string) => {
-	return state?.reviewStore?.pinnedReviewsConfig?.[id];
+export const getPinnedReviewsConfig = (
+	state: any,
+	id: string,
+	lang?: string,
+) => {
+	const shouldReadLegacyPinnedReviews = !lang || lang.toLowerCase() === 'en';
+
+	return (
+		state?.reviewStore?.pinnedReviewsConfig?.[
+			evaluatePinnedReviewStoreKey(id, lang)
+		] ??
+		(shouldReadLegacyPinnedReviews
+			? state?.reviewStore?.pinnedReviewsConfig?.[id]
+			: undefined)
+	);
 };
 
 export const getReviewCardStrings = (intl: TIntlAdapter) => {

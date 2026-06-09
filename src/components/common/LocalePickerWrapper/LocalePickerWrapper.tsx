@@ -1,5 +1,4 @@
 import { useCallback, useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import Router, { useRouter } from 'next/router';
 import { getDestinationCurrencyCode } from 'Zustand/slices/cities/utils';
 import { getAllCollectionBasicInfos } from 'Zustand/slices/collectionBasicInfo';
@@ -13,6 +12,8 @@ import { LanguageAndCurrencyPicker } from '@headout/espeon/components/common/Lan
 
 import { notify } from 'Components/common/notify';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getPageDataFromLocation } from 'Utils/appUtils';
 import { setCurrencyCookie } from 'Utils/cookieUtils';
 import { resolveLang } from 'Utils/localizationUtils';
@@ -46,7 +47,7 @@ export const LocalePickerWrapper = ({
 	location: locationProp,
 	paramLang,
 }: TLocalePickerWrapperProps) => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const router = useRouter();
 	const intl = useIntlAdapter();
 	const pickerStrings = useMemo(() => getPickerStrings(intl), [intl]);
@@ -63,15 +64,15 @@ export const LocalePickerWrapper = ({
 	);
 	const resolvedParamLang = resolveLang(paramLang ?? router.query?.lang);
 
-	const rawCurrenciesMap = useSelector(getCurrenciesMap);
-	const locationCurrency = useSelector(getLocationCurrency);
-	const currentCurrencyCode = useSelector(getCurrentCurrency);
+	const rawCurrenciesMap = useAppSelector(getCurrenciesMap);
+	const locationCurrency = useAppSelector(getLocationCurrency);
+	const currentCurrencyCode = useAppSelector(getCurrentCurrency);
 	const destinationCurrency = useZStore(getDestinationCurrencyCode);
 	const { cities, cityCodes } = useZStore(selectCityLookupContext);
 	const collectionBasicInfo = useZStore(getAllCollectionBasicInfos);
-	const languageMap = useSelector(getLanguages);
-	const languageCode = useSelector(getCurrentLanguageCode);
-	const pageData = useSelector((state: any) =>
+	const languageMap = useAppSelector(getLanguages);
+	const languageCode = useAppSelector(getCurrentLanguageCode);
+	const pageData = useAppSelector(state =>
 		getPageDataFromLocation(state, location, {
 			cities,
 			cityCodes,

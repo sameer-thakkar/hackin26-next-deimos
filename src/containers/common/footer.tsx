@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useState } from 'react';
-import { connect } from 'react-redux';
 import { useRouter } from 'next/router';
 import { CITY_SORT_TYPE } from 'Services/city/fetchCitiesByParams';
 /* eslint-disable-next-line no-restricted-imports */
@@ -33,6 +32,7 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SocialMedia from 'Components/common/socialMedia';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	trackCallInitiated,
 	trackChatInitiated,
@@ -575,7 +575,6 @@ const FooterElements = (props: FooterElementsProps) => {
 			<GlobalStyle />
 			<Conditional if={hideFooterLists}>
 				<FooterHeader>
-					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; whitewash: false; }' is ... Remove this comment to see the full error message */}
 					<Logo clickUrl={landingUrl || '/'} whitewash={false} />
 				</FooterHeader>
 
@@ -802,16 +801,26 @@ const FooterElements = (props: FooterElementsProps) => {
 	);
 };
 
-const mapStateToProps = (state: any) => ({
-	host: getHost(state),
-	landingUrl: getUserLandingUrl(state),
-	currentPage: getCurrentPage(state),
-	languageCode: getCurrentLanguageCode(state),
-	logo: getDomainLogoConfig(state),
-	showCitiesList: getDomainConfig(state)?.['showCitiesList'],
-	showFooter: getDomainConfig(state)?.['showFooter'],
-});
+/**
+ * Hook-based replacement for `connect(mapStateToProps, null)`. Uses individual
+ * selectors (each returning a primitive / stable value) combined into props, so
+ * the footer only re-renders when a value it actually uses changes — and it
+ * stays out of react-redux's `connect` nested-subscription tree, which is what
+ * loops (React #185) when next-redux-wrapper dispatches HYDRATE during render on
+ * client-side navigation.
+ */
+const Footer = (props: any) => {
+	const stateProps = useAppSelector(state => ({
+		host: getHost(state),
+		landingUrl: getUserLandingUrl(state),
+		currentPage: getCurrentPage(state),
+		languageCode: getCurrentLanguageCode(state),
+		logo: getDomainLogoConfig(state),
+		showCitiesList: getDomainConfig(state)?.['showCitiesList'],
+		showFooter: getDomainConfig(state)?.['showFooter'],
+	}));
 
-const Footer = connect(mapStateToProps, null)(FooterElements);
+	return <FooterElements {...props} {...stateProps} />;
+};
 
 export default Footer;

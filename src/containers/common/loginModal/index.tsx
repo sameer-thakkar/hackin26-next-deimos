@@ -1,6 +1,4 @@
-import type { ComponentProps } from 'react';
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 
 import { Box, Icon, Text } from '@headout/eevee';
 import { Modal } from '@headout/espeon/components/modals/Modal';
@@ -25,6 +23,8 @@ import LoginEmailSent from 'Components/common/loginEmailSent';
 import LoginWrapper from 'Components/common/loginWrapper';
 import RenderOneOf from 'Components/common/renderOneOf';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getUser,
@@ -230,14 +230,21 @@ const mapDispatchToProps = {
 	resetIsSaveCardFlowEnabled: resetIsSaveCardFlowEnabled,
 };
 
-const ConnectedLoginModal = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(LoginModal);
+const ConnectedLoginModal = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return <LoginModal {...ownProps} {...stateProps} {...dispatchProps} />;
+};
 
-function LoginModalWithIntl(
-	props: Omit<ComponentProps<typeof ConnectedLoginModal>, 'intl'>,
-) {
+function LoginModalWithIntl(props: Pick<LoginModalProps, 'location'>) {
 	const intl = useIntlAdapter();
 	return <ConnectedLoginModal {...props} intl={intl} />;
 }

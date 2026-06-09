@@ -1,5 +1,4 @@
-import { Component, type ComponentType } from 'react';
-import { connect } from 'react-redux';
+import { Component, type ComponentType,useMemo } from 'react';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCityByCode,
@@ -8,6 +7,8 @@ import {
 
 import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
 import { formatPrice } from 'Utils/currencyUtils';
@@ -382,8 +383,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		itineraryData: getItineraries(state, id)?.itineraries,
 		languageCode: getCurrentLanguageCode(state),
 		pricing: getPricing(state, id),
-		pinnedReviews: getReviewsFromStore(state?.reviewStore, id, 'pinned'),
-		pinnedReviewsConfig: getPinnedReviewsConfig(state, id),
+		pinnedReviews: getReviewsFromStore(
+			state?.reviewStore,
+			id,
+			'pinned',
+			lang,
+		),
+		pinnedReviewsConfig: getPinnedReviewsConfig(state, id, lang),
 	};
 };
 
@@ -398,7 +404,27 @@ const mapDispatchToProps = {
 	changeLocalizedContentLanguage: changeLocalizedContentLanguage,
 };
 
-const connectProductPage = connect(mapStateToProps, mapDispatchToProps);
+const connectProductPage = (Inner: any) => {
+	const ConnectedProductPage = (ownProps: any) => {
+		const stateProps = useAppSelector((state: any) =>
+			mapStateToProps(state, ownProps),
+		);
+		const dispatch = useAppDispatch();
+		const dispatchProps = useMemo(() => {
+			const b: any = {};
+			for (const k of Object.keys(mapDispatchToProps))
+				b[k] = (...a: any[]) =>
+					dispatch((mapDispatchToProps as any)[k](...a));
+			return b;
+			// eslint-disable-next-line react-hooks/exhaustive-deps
+		}, [dispatch]);
+		return <Inner {...ownProps} {...stateProps} {...dispatchProps} />;
+	};
+	ConnectedProductPage.displayName = `ConnectProductPage(${
+		Inner.displayName || (Inner as { name?: string }).name || 'ProductPage'
+	})`;
+	return ConnectedProductPage;
+};
 
 export default ProductPageElements;
 

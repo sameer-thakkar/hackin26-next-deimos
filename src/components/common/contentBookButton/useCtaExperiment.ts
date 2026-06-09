@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
 import { useABTesting } from 'Hooks/useABTesting';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { resolveCtaCopy } from 'Utils/ctaCopyExperimentUtils';
 import { resolveLang } from 'Utils/localizationUtils';
 import { getIsClientSideExperimentResolutionPending } from 'Utils/stateUtils';
@@ -31,10 +31,10 @@ export function useCtaExperiment({
 }: TUseCtaExperimentParams): TUseCtaExperimentResult {
 	const intl = useIntlAdapter();
 
-	const ctaCopyBucket = useSelector((state: any) =>
+	const ctaCopyBucket = useAppSelector(state =>
 		getExperiment(state, EXPERIMENT_NAMES.CTA_COPY_LOCALE_EXPERIMENT),
 	);
-	const isClientSideExperimentResolutionPending = useSelector(
+	const isClientSideExperimentResolutionPending = useAppSelector(
 		getIsClientSideExperimentResolutionPending,
 	);
 

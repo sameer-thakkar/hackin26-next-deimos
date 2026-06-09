@@ -1,10 +1,8 @@
 import { setCookie } from 'nookies';
 import { CITY_SORT_TYPE } from 'Services/city/fetchCitiesByParams';
-import type { TAppDispatch } from 'src/types/app/types';
 
 import { DEFAULT_LANGUAGE } from '@headout/espeon/constants/localisation';
 
-import { isValidCityId } from 'Utils/cityUtils';
 import { isValidCookieValue } from 'Utils/cookieUtils';
 import initCookies from 'Utils/initialiseCookies';
 import PlatformUtils from 'Utils/platformUtils';
@@ -17,6 +15,7 @@ import { fetchLanguages } from 'Thunks/language';
 import { changeCurrency } from 'Actions/currency';
 import { setCloudFrontCountry, setUserAgent } from 'Actions/device';
 import { changeUserProfileType } from 'Actions/user';
+import type { TAppDispatch } from 'ReduxTypes/rootState';
 
 import {
 	COOKIE,
@@ -141,18 +140,8 @@ export async function getCommonData({
 			  })
 		: Promise.resolve();
 
-	const queryCityId = query?.cityId;
-	const cityDetailByIdPromise =
-		isServerRequest && isValidCityId(queryCityId)
-			? loaders.loadCityDetailById({
-					cityId: queryCityId,
-					language: currentLanguageCode,
-			  })
-			: Promise.resolve();
-
 	const commonDataPromises: Array<PromiseLike<unknown> | unknown> = [
 		cityPromise,
-		cityDetailByIdPromise,
 		loaders.loadCitiesByParams({
 			sortType: CITY_SORT_TYPE.FOOTER_CITIES,
 			language: currentLanguageCode,

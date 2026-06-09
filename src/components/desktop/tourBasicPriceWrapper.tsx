@@ -1,5 +1,4 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -10,6 +9,7 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PriceVariesByGroupSize from 'Components/common/priceVariesByGroupSize';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { getProductDiscountString } from 'Utils/productUtils';
 import { getCurrentLanguageCode, getSelectedVariantId } from 'Utils/stateUtils';
@@ -92,7 +92,7 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 	const intl = useIntlAdapter();
 	const { currency, listingPrice, variants } = product;
 
-	const { language, selectedVariantId } = useSelector(state => ({
+	const { language, selectedVariantId } = useAppSelector(state => ({
 		language: getCurrentLanguageCode(state),
 		selectedVariantId: getSelectedVariantId(state, product.id),
 	}));

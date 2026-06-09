@@ -4,12 +4,13 @@ import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
 import type { TProductMeetingPointDetailsSliceState } from 'Zustand/slices/productMeetingPointDetails/type';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import type { IItinerary } from '@headout/espeon/components/ItineraryV2';
@@ -2355,19 +2356,28 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-const ProductPage = withZustandStore<
-	React.ComponentProps<typeof ProductPageElements>,
-	TProductMeetingPointDetailsSliceState & {
-		cities: Record<string, any>;
-		currentCityCode: string | null;
-	}
->(connectProductPage(wrapProductPageWithIntl(ProductPageElements)), {
-	selector: state => ({
-		productMeetingPointDetails: state.productMeetingPointDetails,
-		cities: getZCitiesMap(state),
-		currentCityCode: getZCurrentCityCode(state),
-		nearByCities: state.nearByCities,
-	}),
+const ConnectedProductPageElements = connectProductPage(
+	wrapProductPageWithIntl(ProductPageElements),
+);
+
+const selectProductPageZState = (
+	state: TStoreState,
+): TProductMeetingPointDetailsSliceState & {
+	cities: Record<string, any>;
+	currentCityCode: string | null;
+	nearByCities: TStoreState['nearByCities'];
+} => ({
+	productMeetingPointDetails: state.productMeetingPointDetails,
+	cities: getZCitiesMap(state),
+	currentCityCode: getZCurrentCityCode(state),
+	nearByCities: state.nearByCities,
 });
+
+const ProductPage = (
+	ownProps: React.ComponentProps<typeof ConnectedProductPageElements>,
+) => {
+	const zState = useZStore(selectProductPageZState);
+	return <ConnectedProductPageElements {...ownProps} zState={zState} />;
+};
 
 export default withRouter(withCookies(ProductPage));

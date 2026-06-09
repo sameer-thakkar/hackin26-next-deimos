@@ -1,6 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
 import { useEffect, useRef } from 'react';
-import { useDispatch } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -14,6 +13,7 @@ import { DisabledWallet, WalletSmall } from 'Assets/svg/rnpl';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { useRnplPGResolution } from 'Hooks/reserveNowPayLater/useRnplPGResolution';
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -219,7 +219,7 @@ export const ReserveNowPaymentSection = ({
 		getAmendableDateAndTime,
 		getChargedOnDate,
 	} = useRnpl();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const { priceAsString } = useBreakupContext();
 	const isRnplFlowEnabled = isReserveNowPayLaterFlowEnabled();
 	const containerRef = useRef<HTMLDivElement | null>(null);

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { shallowEqual, useSelector } from 'react-redux';
+import { shallowEqual } from 'react-redux';
 import dynamic from 'next/dynamic';
 import {
 	getCurrentCity,
@@ -31,6 +31,7 @@ import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -97,7 +98,7 @@ const PersonaAffinityEntryBox = ({
 		isDesktop,
 		lang,
 		personas: { isFetching = true, personaAffinities = [] } = {},
-	} = useSelector(state => {
+	} = useAppSelector(state => {
 		const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
 		const personas = getPersonas(state, currentCityCode);
 		const lang = (getCurrentLanguageCode(state) as string).toUpperCase();

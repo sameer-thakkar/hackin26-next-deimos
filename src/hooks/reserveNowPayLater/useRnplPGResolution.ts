@@ -1,10 +1,10 @@
 import { useCallback, useRef } from 'react';
-import type { RootStateOrAny } from 'react-redux';
-import { useDispatch, useSelector } from 'react-redux';
 import Cookies from 'js-cookie';
 
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getGooglePayMerchantInfo,
 	getPaymentMethodInfo,
@@ -27,16 +27,15 @@ import {
 import { useRnpl } from './useRnpl';
 
 export const useRnplPGResolution = () => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
 	const isRnplFlowEnabled = isReserveNowPayLaterFlowEnabled();
 	const { host, id, lang, product, userCountryCode } = useBookingState();
-	const { supportedPaymentMethods, paymentGatewayCredentials } = useSelector(
-		(state: RootStateOrAny) => ({
+	const { supportedPaymentMethods, paymentGatewayCredentials } =
+		useAppSelector(state => ({
 			supportedPaymentMethods: getSupportedPaymentMethods(state),
 			paymentGatewayCredentials: getPaymentGatewayCredentials(state),
-		}),
-	);
+		}));
 	const paymentMethodInfo = getPaymentMethodInfo({
 		supportedPaymentMethods,
 		paymentMethod: PAYMENT_METHOD.CARD,

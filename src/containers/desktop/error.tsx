@@ -1,10 +1,11 @@
 import React from 'react';
-import { connect } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
 
 import { ErrorSvg } from 'Assets/svg/alert/ErrorSvg';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import { getErrorInfo } from 'Utils/stateUtils';
 
@@ -43,6 +44,10 @@ const mapStateToProps = (state: any) => ({
 	errorInfo: getErrorInfo(state),
 });
 
-const Error = connect(mapStateToProps)(ErrorElements);
+const Error = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	const dispatch = useAppDispatch();
+	return <ErrorElements {...ownProps} {...stateProps} dispatch={dispatch} />;
+};
 
 export default Error;

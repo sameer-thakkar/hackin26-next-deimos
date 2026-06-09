@@ -1,9 +1,9 @@
-import { useSelector } from 'react-redux';
 import type { TReview } from 'Zustand/entityTypes/review';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { generateCollectionReviewKey } from 'Zustand/slices/reviewList/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
@@ -24,7 +24,7 @@ type TUseCollectionReviewsReturn = {
 export const useCollectionReviews = (
 	collectionId: string,
 ): TUseCollectionReviewsReturn => {
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 	const currentCityCode = useZStore(getCurrentCityCode);
 
 	// Get Zustand loader function

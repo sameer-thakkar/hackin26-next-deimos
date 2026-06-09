@@ -59,6 +59,7 @@ export type CollectionByIdStoreType = {
 export type CollectionListStoreType = {
 	byCityCode: any;
 	byCityCodeAndSubCategoryId: any;
+	[params: string]: any;
 };
 export type ProductsListStoreType = {
 	[cityCode: string]: any;

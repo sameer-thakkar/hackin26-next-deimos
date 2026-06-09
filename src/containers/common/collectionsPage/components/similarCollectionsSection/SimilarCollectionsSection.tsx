@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import type { TCollection } from 'Zustand/entityTypes/collection';
 import { shallow } from 'zustand/shallow';
@@ -18,6 +17,7 @@ import { PageSection } from '@headout/espeon/components/common/PageSection';
 import { useSwiperArrows } from '@headout/espeon/hooks/useSwiperArrows';
 import { token } from '@headout/pixie/tokens';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { scheduleIdleTask } from 'Utils/deferUtils';
@@ -51,13 +51,13 @@ export const SimilarCollectionsSection = ({
 	secondaryCityCode,
 }: TSimilarCollectionsSectionProps) => {
 	const intl = useIntlAdapter();
-	const lang = useSelector(getCurrentLanguageCode);
-	const currencyCode = useSelector(getCurrentCurrency);
-	const isBotRequest = useSelector(isBot);
+	const lang = useAppSelector(getCurrentLanguageCode);
+	const currencyCode = useAppSelector(getCurrentCurrency);
+	const isBotRequest = useAppSelector(isBot);
 	const swiperRef = useRef<TSwiperRefActions | null>(null);
 	const router = useRouter();
 	const { onSlideChanged, showLeftArrow, showRightArrow } = useSwiperArrows();
-	const currenciesMap = useSelector(getCurrenciesMap);
+	const currenciesMap = useAppSelector(getCurrenciesMap);
 
 	const currencyList = useMemo(
 		() => Object.keys(currenciesMap).map(key => currenciesMap[key]),

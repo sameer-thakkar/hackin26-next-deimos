@@ -1,11 +1,11 @@
 import { useMemo, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import { getCurrentCity } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
 import { SliceThingsToDoSection } from '@headout/espeon/components/SliceThingsToDoSection';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { isBot as isBotSelector } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -34,7 +34,7 @@ const ThingsToDoSection = ({
 		state => getCurrentCity(state)?.displayName || '',
 	);
 	const wrapperRef = useRef<HTMLHeadingElement>(null);
-	const isBot = useSelector(isBotSelector);
+	const isBot = useAppSelector(isBotSelector);
 	const categoriesAndSubCategoriesInfo = useCategoriesAndSubCategoryData();
 
 	const starredCategoriesInfo = useZStore(

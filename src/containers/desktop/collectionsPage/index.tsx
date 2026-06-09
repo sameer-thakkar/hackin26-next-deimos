@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import type { TCollectionMedia } from 'Zustand/entityTypes/collection';
 import { shallow } from 'zustand/shallow';
@@ -21,6 +20,7 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFloatingActionButton } from 'Hooks/useFloatingActionButton';
 import { usePopupTracking } from 'Hooks/usePopupTracking';
 import {
@@ -176,7 +176,7 @@ const CollectionsPage = ({
 			cityUrlSlugs: city?.urlSlugs,
 		};
 	}, shallow);
-	const isBot = useSelector(isBotSelector);
+	const isBot = useAppSelector(isBotSelector);
 	const { payloadData } = payloadLongFormContent || {};
 	const payloadBlocks = payloadData?.data?.content?.blocks;
 

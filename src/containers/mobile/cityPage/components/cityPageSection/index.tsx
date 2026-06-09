@@ -1,11 +1,11 @@
 import React, { useCallback, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { shallow } from 'zustand/shallow';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { ComponentRegistry } from 'Containers/mobile/cityPage/componentRegistry';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import {
@@ -24,12 +24,12 @@ export const CityPageSection: React.FC<TCityPageSectionProps> = ({
 }) => {
 	const section = ComponentRegistry[sectionType];
 	const currentCityCode = useZStore(getCurrentCityCode) || '';
-	const lang = useSelector(getCurrentLanguageCode);
-	const currentCurrency = useSelector(getCurrentCurrency);
-	const currencyParam = useSelector(state =>
+	const lang = useAppSelector(getCurrentLanguageCode);
+	const currentCurrency = useAppSelector(getCurrentCurrency);
+	const currencyParam = useAppSelector(state =>
 		getApiCurrencyParameter(state, currentCurrency),
 	);
-	const isBot = useSelector(isBotSelector);
+	const isBot = useAppSelector(isBotSelector);
 	const { Component, componentPropsSelector, ComponentLoader } =
 		section ?? {};
 
@@ -88,7 +88,7 @@ export const CityPageSection: React.FC<TCityPageSectionProps> = ({
 		[section?.zStoreLoadedDataPropsSelector],
 	);
 
-	const storeLoadedDataProps = useSelector(rStoreSelector);
+	const storeLoadedDataProps = useAppSelector(rStoreSelector);
 	const zStoreLoadedDataProps = useZStore(zStoreSelector, shallow);
 
 	const combinedStoreProps = useMemo(

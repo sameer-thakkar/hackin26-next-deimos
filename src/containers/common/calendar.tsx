@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
-import { connect } from 'react-redux';
+import type { ComponentType } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 
 import { notify } from 'Components/common/notify';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { trackEvent } from 'Utils/analytics';
 import { arrayMedian } from 'Utils/arrayUtils';
@@ -810,6 +812,22 @@ const mapDispatchToProps = {
 	onFilterChange: setBookingFilterValue,
 };
 
+const ConnectedCalendar = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return <Calendar {...ownProps} {...stateProps} {...dispatchProps} />;
+};
+
 export default withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(Calendar),
-);
+	ConnectedCalendar as ComponentType<any>,
+) as ComponentType<any>;

@@ -1,5 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { connect } from 'react-redux';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -13,6 +12,8 @@ import Conditional from 'Components/common/conditional';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import TourDetailsSelection from 'Components/mobile/oldTourDetailsSelection';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useLiveInventoryPopup } from 'Hooks/useLiveInventoryPopup';
 import { trackPageLoaded } from 'Utils/analytics';
 import {
@@ -274,8 +275,25 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const ComboSelectPage = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(ComboSelectScreen),
-);
+const ConnectedComboSelectScreen = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const bound: any = {};
+		for (const key of Object.keys(mapDispatchToProps)) {
+			bound[key] = (...args: any[]) =>
+				dispatch((mapDispatchToProps as any)[key](...args));
+		}
+		return bound;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return (
+		<ComboSelectScreen {...ownProps} {...stateProps} {...dispatchProps} />
+	);
+};
+
+const ComboSelectPage = withRouter(ConnectedComboSelectScreen);
 
 export default ComboSelectPage;

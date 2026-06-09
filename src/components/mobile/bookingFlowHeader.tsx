@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -13,6 +12,7 @@ import DateTimeDetails from 'Components/common/seatmapSelectPage/dateTimeDetails
 import { HelpIconMobileSvg } from 'Assets/svg/feedPage';
 import { HelpIconLight } from 'Assets/svg/header/HelpIconLight';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { isExternalSeatmapProduct } from 'Utils/bookingFlowUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
@@ -173,6 +173,9 @@ const mapStateToProps = (state: any) => ({
 	showHelpLink: getDomainConfig(state)?.['showHelpLink'],
 });
 
-export default withRouter(
-	connect(mapStateToProps, null)(BookingFlowHeader) as any,
-) as any; // TODO: Define return type
+const ConnectedBookingFlowHeader = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	return <BookingFlowHeader {...ownProps} {...stateProps} />;
+};
+
+export default withRouter(ConnectedBookingFlowHeader as any) as any; // TODO: Define return type

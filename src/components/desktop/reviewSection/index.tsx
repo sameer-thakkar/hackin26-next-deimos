@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { connect } from 'react-redux';
 
 import { AllReviewsModal } from '@headout/espeon/components/modals/AllReviewsModal';
 import type { EReviewRatingFilter } from '@headout/espeon/types';
@@ -14,6 +13,8 @@ import type {
 	TReviewContentProps,
 } from 'Components/desktop/reviewSection/components/EspeonContent/types';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getRatingFilterLabel, getSortTypeLabel } from 'Utils/reviewUtils';
 import { getTravelerMedia } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -286,4 +287,17 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(ReviewSection);
+const ConnectedReviewSection = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return <ReviewSection {...ownProps} {...stateProps} {...dispatchProps} />;
+};
+
+export default ConnectedReviewSection;

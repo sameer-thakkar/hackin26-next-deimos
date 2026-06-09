@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { useMessages } from 'next-intl';
 import { createLegalPolicyGetServerSideProps } from 'Lib/legalPagesGetServerSideProps';
 
 import { GuaranteeTemplate } from '@headout/espeon/components/GuaranteeTemplate';
 import { getSupportedLanguage } from '@headout/espeon/constants/localisation';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getGuaranteeReviewsData,
 	getGuaranteeTemplateStrings,
@@ -25,7 +25,7 @@ type TGuaranteePageProps = {
 const GuaranteePage = ({
 	deviceType = DEVICE_TYPE.DESKTOP,
 }: TGuaranteePageProps) => {
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 	const messages = useMessages() as TIntlMessages;
 	const intl = useIntlAdapter();
 	const guaranteeStrings = useMemo<TGuaranteeTemplateStrings>(
@@ -41,7 +41,6 @@ const GuaranteePage = ({
 
 	return (
 		<>
-			{/* @ts-expect-error TS(2322): Type '{ title: string; isNoIndex: boolean; }' is not assignable to type 'IntrinsicAttributes & Omit<any, string | number | symbol>'. */}
 			<HelmetUtilities title='Headout Guarantee' isNoIndex={true} />
 			<GuaranteeTemplate
 				strings={guaranteeStrings}

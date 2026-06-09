@@ -1,5 +1,4 @@
 import { type KeyboardEvent, type MouseEvent, useCallback } from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -10,6 +9,7 @@ import { token } from '@headout/pixie/tokens';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -69,7 +69,7 @@ const ExperienceCategoryRating = ({
 	const { reviewsCount, ratingsCount, averageRating, showRatings } =
 		reviewsDetails;
 
-	const lang = useSelector(state => getCurrentLanguageCode(state));
+	const lang = useAppSelector(state => getCurrentLanguageCode(state));
 
 	const onRatingClick = useCallback(() => {
 		if (!showRatings) return;

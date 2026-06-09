@@ -1,6 +1,5 @@
 import type { MutableRefObject } from 'react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Router from 'next/router';
@@ -18,6 +17,7 @@ import { CloseSVGIcon } from 'Assets/svg/feedPage';
 import { SmallSearchIconSvg } from 'Assets/svg/feedPage/SmallSearchIconSvg';
 import { Arrow } from 'Assets/svg/homePage';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useFetchCloseByCities from 'Hooks/useFetchCloseByCities';
 import useSearchResults from 'Hooks/useSearchResults';
 import {
@@ -72,7 +72,7 @@ const UniversalSearch = ({
 }: TProps) => {
 	const intl = useIntlAdapter();
 	const currentCity = useZStore(getCurrentCity);
-	const { showCitiesList, lang } = useSelector(state => ({
+	const { showCitiesList, lang } = useAppSelector(state => ({
 		lang: getCurrentLanguageCode(state),
 		showCitiesList: getDomainConfig(state)?.['showCitiesList'],
 	})) as Pick<TReduxStateProps, 'showCitiesList' | 'lang'>;

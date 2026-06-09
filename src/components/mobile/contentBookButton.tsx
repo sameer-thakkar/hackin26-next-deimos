@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { connect, useDispatch } from 'react-redux';
 import { withRouter } from 'next/router';
 import { noop } from 'lodash-es';
 
@@ -8,6 +7,8 @@ import { Button } from '@headout/eevee';
 import { buildExpClickTrackingProps } from 'Components/common/contentBookButton/helper';
 import { useCtaExperiment } from 'Components/common/contentBookButton/useCtaExperiment';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
@@ -44,7 +45,7 @@ type ContentBookButtonElementsProps = {
 	params?: any;
 	selectedVariantId?: any;
 	setLoaderView?: (arg: boolean) => void;
-	handleNextStepModalClick?: (...args: any[]) => any;
+	handleNextStepModalClick?: false | ((...args: any[]) => any);
 	scrollToVariantSection?: (...args: any[]) => any;
 	inventoryData?: any;
 	showLoader?: boolean;
@@ -63,7 +64,7 @@ const ContentBookButtonElements = ({
 	isBot = false,
 }: ContentBookButtonElementsProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const [isLoading, setLoading] = useState(false);
 
 	const isProductAvailable = () => {
@@ -255,8 +256,22 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
+const ConnectedContentBookButton = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<ContentBookButtonElements
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
+
 const ContentBookButton = withRouter(
-	connect(mapStateToProps)(ContentBookButtonElements),
-);
+	ConnectedContentBookButton,
+) as React.ComponentType<ContentBookButtonElementsProps>;
 
 export default ContentBookButton;

@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { noop } from 'lodash-es';
 /* eslint-disable-next-line no-restricted-imports */
@@ -16,6 +15,8 @@ import PriceBlock from 'Components/common/priceBlock';
 
 import { TickSvg } from 'Assets/svg/selectScreen';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import {
 	shouldTriggerScarcityBoosterExperiment,
@@ -301,8 +302,8 @@ const VariantCard = ({
 		},
 	} = useScarcityBoosters();
 
-	const { selectedVariantId, pricing, product, hsid, flowType } = useSelector(
-		state => {
+	const { selectedVariantId, pricing, product, hsid, flowType } =
+		useAppSelector(state => {
 			const selectedVariantId = getSelectedVariantId(state, id);
 			const pricing = getPricing(state, id);
 			const product = getProduct(state, id);
@@ -316,8 +317,7 @@ const VariantCard = ({
 				hsid,
 				flowType,
 			};
-		},
-	);
+		});
 
 	const usingScarcityBoosters =
 		isFGT ||
@@ -532,7 +532,7 @@ const VariantCard = ({
 		if (!preventScroll) scrollToTop();
 	};
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	useLayoutEffect(() => {
 		if (
@@ -603,7 +603,7 @@ const VariantCard = ({
 	};
 
 	const resolveGuideProfilesExperiment =
-		useSelector(state => getGuideProfilesExperimentBucket(state)) ===
+		useAppSelector(state => getGuideProfilesExperimentBucket(state)) ===
 		VARIANTS.SHOW_GUIDE_PROFILES;
 	const isEligibleForGuideProfiles =
 		eligibleVariantIdsForGuideProfiles.includes(variantId);

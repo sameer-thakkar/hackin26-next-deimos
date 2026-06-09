@@ -7,7 +7,6 @@ import React, {
 	useRef,
 	useState,
 } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -31,6 +30,7 @@ import ProductCardMediaCarousel from 'Components/common/productMediaCarousel';
 
 import { InstantConfirmationSvg } from 'Assets/svg/product';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { useProductCardContext } from 'Contexts/productCardContext';
 import { trackEvent } from 'Utils/analytics';
@@ -598,7 +598,7 @@ const ProductCardComponent = (props: Props) => {
 		pageType,
 		currentLang,
 		currenciesMap,
-	} = useSelector(state => {
+	} = useAppSelector(state => {
 		let resolvedProductCard = cardData
 			? cardData
 			: getProductCard(state, id);
@@ -681,7 +681,7 @@ const ProductCardWithRef = forwardRef<JSX.Element, Props>(function Product(
 
 export const ProductCardComponentV2 = forwardRef<JSX.Element, Props>(
 	function ProductV2(props, ref) {
-		const productData = useSelector(state =>
+		const productData = useAppSelector(state =>
 			getProductCardV2(state, props.id),
 		);
 		const {

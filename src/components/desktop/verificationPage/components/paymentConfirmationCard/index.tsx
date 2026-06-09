@@ -1,4 +1,3 @@
-import { useSelector } from 'react-redux';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import Cookies from 'js-cookie';
@@ -8,6 +7,7 @@ import { cx } from '@headout/pixie/css';
 
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { formatPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrenciesMap } from 'Utils/stateUtils';
@@ -33,7 +33,7 @@ export const PaymentConfirmationCard = ({
 	const intl = useIntlAdapter();
 	const isMobile = !PlatformUtils.isDesktop();
 	const { booking } = useBookingState();
-	const currencyMap = useSelector(state => getCurrenciesMap(state));
+	const currencyMap = useAppSelector(state => getCurrenciesMap(state));
 	const router = useRouter();
 	const { piid } = router.query;
 

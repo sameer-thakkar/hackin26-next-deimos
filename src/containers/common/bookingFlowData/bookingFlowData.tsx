@@ -1,14 +1,14 @@
-import React, { Component } from 'react';
-import { connect } from 'react-redux';
+import React, { Component, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCityByCode as getZCityByCode,
 	getCurrentCity as getZCurrentCity,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import withCookies from 'HOC/withCookies';
 
@@ -17,6 +17,8 @@ import embedScript from 'Components/common/embedScript';
 
 import { RightArrowSvg } from 'Assets/svg/product';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	doesCurrentTimeslotHaveLikelyToSellOutBooster,
 	doesCurrentTimeslotHaveTicketsRemainingBooster,
@@ -833,18 +835,26 @@ const mapDispatchToProps = {
 	onPaymentError: setPaymentError,
 };
 
-const ConnectedBookingFlowData = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(BookingFlowData);
+const selectBookingFlowDataZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+	cities: getZCitiesMap(state),
+});
 
-export default withCookies(
-	withRouter(
-		withZustandStore(ConnectedBookingFlowData, {
-			selector: state => ({
-				currentCityCode: getZCurrentCityCode(state),
-				cities: getZCitiesMap(state),
-			}),
-		}),
-	),
-);
+const ConnectedBookingFlowData = (ownProps: any) => {
+	const zState = useZStore(selectBookingFlowDataZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return <BookingFlowData {...ownProps} {...stateProps} {...dispatchProps} />;
+};
+
+export default withCookies(withRouter(ConnectedBookingFlowData));

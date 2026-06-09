@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCity as getZCurrentCity,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Modal } from '@headout/espeon/components/modals/Modal';
@@ -20,6 +20,8 @@ import DummyCalendar from 'Components/desktop/dummyCalendar';
 
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
 import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
@@ -489,13 +491,24 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	};
 };
 
-const ConnectedRegularCalendarForBroadway = connect(mapStateToProps)(
-	RegularCalendarForBroadway,
-);
-
-export default withZustandStore(ConnectedRegularCalendarForBroadway, {
-	selector: state => ({
-		currentCityCode: getZCurrentCityCode(state),
-		cities: getZCitiesMap(state),
-	}),
+const selectRegularCalendarForBroadwayZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+	cities: getZCitiesMap(state),
 });
+
+const ConnectedRegularCalendarForBroadway = (ownProps: any) => {
+	const zState = useZStore(selectRegularCalendarForBroadwayZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<RegularCalendarForBroadway
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
+
+export default ConnectedRegularCalendarForBroadway;

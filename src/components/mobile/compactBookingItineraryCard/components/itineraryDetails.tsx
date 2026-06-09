@@ -1,5 +1,4 @@
 import type { MouseEventHandler } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -19,6 +18,7 @@ import { BinIcon } from 'Assets/svg/binIcon';
 import { Chevron, RnplChevron } from 'Assets/svg/checkout/chevron';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { getBookingTgids, getProduct } from 'Utils/stateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
@@ -280,7 +280,7 @@ interface IMultipleTGIDItinerary {
 
 const MultipleTGIDItinerary = ({ baseTgid }: IMultipleTGIDItinerary) => {
 	const intl = useIntlAdapter();
-	const { products, bookingTgids } = useSelector(state => {
+	const { products, bookingTgids } = useAppSelector(state => {
 		const bookingTgids = [
 			baseTgid,
 			...getBookingTgids(state).filter(tgid => tgid != baseTgid),
@@ -399,7 +399,7 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 		id,
 	});
 
-	const { bookingTgids } = useSelector((state: any) => ({
+	const { bookingTgids } = useAppSelector(state => ({
 		bookingTgids: getBookingTgids(state),
 	}));
 

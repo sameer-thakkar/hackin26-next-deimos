@@ -1,7 +1,8 @@
 import React, { createContext, useCallback, useState } from 'react';
-import { shallowEqual, useSelector } from 'react-redux';
+import { shallowEqual } from 'react-redux';
 import cookie from 'nookies';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { debounce } from 'Utils/gen';
 import { getBookingTgids } from 'Utils/stateUtils';
@@ -187,7 +188,7 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 
 	const [numberOfRecommendationsPresent, setRecommendationsPresent] =
 		useState<number>(0);
-	const { numberOfCartItems } = useSelector(
+	const { numberOfCartItems } = useAppSelector(
 		state => ({
 			numberOfCartItems: (getBookingTgids(state) ?? []).length,
 		}),

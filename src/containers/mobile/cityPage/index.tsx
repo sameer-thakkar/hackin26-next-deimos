@@ -1,9 +1,8 @@
 import { useEffect, useMemo } from 'react';
-import { connect, useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import { shallow } from 'zustand/shallow';
 import { getCitiesMap, getCurrentCityCode } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { ProductCardGroupProvider } from '@headout/espeon/components/ProductCard';
@@ -20,6 +19,8 @@ import LazyComponent from 'Components/common/lazyComponent';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import { RecentlyViewedSection } from 'Components/mobile/recentlyViewedSection';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { trackPageView, trackSectionViews } from 'Utils/analytics';
 import { getGlobalPageUrlAsPath } from 'Utils/cityUtils';
@@ -69,12 +70,12 @@ const CitiesPageElements = ({
 	onMountDispatch,
 	onCityChange,
 }: any) => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const intl = useIntlAdapter();
 
 	const currentCityCode = useZStore(getCurrentCityCode);
 	const cityCode = currentCityCode || pageCityCode || '';
-	const paramLang = useSelector(getCurrentLanguageCode) || 'en';
+	const paramLang = useAppSelector(getCurrentLanguageCode) || 'en';
 	const citiesMap = useZStore(getCitiesMap);
 	const cityDisplayName = citiesMap?.[cityCode]?.displayName || '';
 
@@ -235,15 +236,21 @@ const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 });
 
-const connectCitiesPage = connect(null, mapDispatchToProps);
+const CitiesPageWithCookies = withCookies(CitiesPageElements);
 
-const CitiesPage = withZustandStore(
-	connectCitiesPage(withCookies(CitiesPageElements)),
-	{
-		selector: state => ({
-			changeCity: state.changeCity,
-		}),
-	},
-);
+const selectCitiesPageZState = (state: TStoreState) => ({
+	changeCity: state.changeCity,
+});
 
-export default CitiesPage;
+const ConnectedCitiesPage = (ownProps: any) => {
+	const zState = useZStore(selectCitiesPageZState);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch, { ...ownProps, zState }),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch, zState, ownProps],
+	);
+	return <CitiesPageWithCookies {...ownProps} {...dispatchProps} />;
+};
+
+export default ConnectedCitiesPage;

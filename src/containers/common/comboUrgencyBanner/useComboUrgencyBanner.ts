@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { getAvailableInventory } from 'Utils/pricingUtils';
 import { getBooking, getPricing } from 'Utils/stateUtils';
@@ -15,7 +15,7 @@ export const useComboUrgencyBanner = ({ tourId }: { tourId: string }) => {
 		query: { id },
 	} = useRouter();
 
-	const { booking, pricing } = useSelector(state => ({
+	const { booking, pricing } = useAppSelector(state => ({
 		booking: getBooking(state, id),
 		pricing: getPricing(state, id),
 	}));

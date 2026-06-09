@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { useSelector } from 'react-redux';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useVariantCard } from 'Contexts/variantContext';
 import { parseMarkdownToList } from 'Utils/gen';
 import { getBooking } from 'Utils/stateUtils';
@@ -19,7 +19,7 @@ export const PaxInfoSection = ({ markdown }: any) => {
 
 	const isSingleItem = parseMarkdownToList(markdown)?.length <= 1;
 	const { selectedTourId } =
-		useSelector(state => getBooking(state, tgid)) ?? {};
+		useAppSelector(state => getBooking(state, tgid)) ?? {};
 
 	return (
 		<InfoBox

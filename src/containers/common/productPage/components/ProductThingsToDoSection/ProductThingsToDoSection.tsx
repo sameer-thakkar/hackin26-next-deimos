@@ -1,7 +1,7 @@
-import { useDispatch, useSelector } from 'react-redux';
-
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { isBot as selectIsBot } from 'Utils/stateUtils';
 
@@ -19,9 +19,9 @@ export const ProductThingsToDoSection = ({
 	primaryCategory,
 	showStarredCategories = false,
 }: TProductThingsToDoSectionProps) => {
-	const dispatch = useDispatch<any>();
-	const isBotRequest = useSelector(selectIsBot);
-	const categoryIds = useSelector((state: any) =>
+	const dispatch = useAppDispatch();
+	const isBotRequest = useAppSelector(selectIsBot);
+	const categoryIds = useAppSelector(state =>
 		cityCode ? state?.categoriesStore?.byCityCode?.[cityCode] : undefined,
 	);
 

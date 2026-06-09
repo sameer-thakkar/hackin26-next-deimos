@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -14,6 +13,7 @@ import { DateCard } from 'Components/common/dateCard';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getComboTourTime,
 	getPeopleDisplayDescription,
@@ -79,7 +79,7 @@ const TourDetails = ({
 	tourNumber: number;
 }) => {
 	const intl = useIntlAdapter();
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
 	const {
@@ -88,7 +88,7 @@ const TourDetails = ({
 		parentProductName: productName = '',
 	} = tour ?? {};
 	const variantName = primaryVariantName || tourName;
-	const paxTypes = useSelector(getAllPaxTypes);
+	const paxTypes = useAppSelector(getAllPaxTypes);
 
 	const { selectedTourDate, selectedTourTime } = selectionState;
 

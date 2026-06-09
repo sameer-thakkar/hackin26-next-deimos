@@ -1,5 +1,4 @@
 import { useCallback, useEffect } from 'react';
-import { connect, useDispatch } from 'react-redux';
 import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css, type CSSObject } from 'styled-components';
@@ -14,6 +13,8 @@ import TopAttractionCarousel from 'Components/mobile/topAttractionCarousel';
 
 import { ChevronRight } from 'Assets/svg/productCard';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getAllPlacesToVisitURL } from 'Utils/categoryUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
@@ -164,7 +165,7 @@ const TopAttractionSection = ({
 	showPrice,
 }: TopAttractionSectionProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	useEffect(() => {
 		if (!showRevampedCityPage || !cityCode) return;
 		dispatch(
@@ -276,7 +277,6 @@ const TopAttractionSection = ({
 						</FeedSectionHeader>
 					</TrackScrollIntoView>
 					<TopAttractionCarousel
-						lang={lang}
 						cityCode={cityCode || GLOBAL_CITY_CODE}
 						personaId={personaId}
 						isCategoriesPage={isCategoriesPage}
@@ -341,4 +341,18 @@ const mapStateToProps = (state: any, ownProps: TopAttractionSectionProps) => {
 	return { collectionIds };
 };
 
-export default connect(mapStateToProps)(TopAttractionSection);
+const ConnectedTopAttractionSection = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<TopAttractionSection
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
+
+export default ConnectedTopAttractionSection;

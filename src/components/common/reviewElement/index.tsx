@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 
 import { Link, Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
@@ -15,6 +14,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import ReviewStoryWrapper from 'Components/common/reviewCarouselStoryWrapper';
 import type { TReviewStoryRef } from 'Components/common/reviewCarouselStoryWrapper/interface';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import dayjs from 'Utils/dayjsUtil';
 import { onEnterKeyPress } from 'Utils/gen';
@@ -192,7 +192,7 @@ export default function ReviewElement({
 		</MobileCarouselWrapper>
 	));
 
-	const currentPage = useSelector(state => getCurrentPage(state));
+	const currentPage = useAppSelector(state => getCurrentPage(state));
 	const hideCountryFlag =
 		!showCountryFlag || currentPage === PAGE_TYPE.EXPERIENCE;
 

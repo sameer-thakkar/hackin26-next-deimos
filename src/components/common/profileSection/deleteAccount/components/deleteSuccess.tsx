@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
-import { useDispatch } from 'react-redux';
 
 import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { signOut } from 'Thunks/user';
@@ -16,7 +16,7 @@ export const DeleteSuccessContainer = ({
 	onClose,
 }: IDeleteSuccessContainerProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const handleCloseModal = useCallback(() => {
 		dispatch(signOut());

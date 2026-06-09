@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
@@ -12,6 +11,7 @@ import { css as pixiecss, cx } from '@headout/pixie/css';
 
 import { RightNoTailArrow } from 'Assets/svg/profilePage';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
@@ -46,7 +46,7 @@ const AccountSettings = () => {
 		null,
 	);
 	const router = useRouter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const postDeleteAccount = async () => {
 		const url = `${getApiBaseUrl()}${ENDPOINTS.REQUEST_ACCOUNT_DELETION}`;
 		setModalVisibleName('LOADING-MODAL');

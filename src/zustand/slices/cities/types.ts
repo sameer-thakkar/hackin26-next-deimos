@@ -30,6 +30,7 @@ export type TCitiesSliceActions = {
 	) => void;
 	changeCity: (params: {
 		cityCode: string | null;
+		cityId?: number | string | null;
 		context?: any;
 		language?: string;
 		loadDetail?: boolean;
@@ -49,12 +50,13 @@ export type TCitiesSliceLoaders = {
 	}) => Promise<void>;
 	loadCityDetail: (params: {
 		cityCode: string;
+		cityId?: number | string | null;
 		language?: string;
 	}) => Promise<void>;
 	loadCityDetailById: (params: {
 		cityId: number | string;
 		language?: string;
-	}) => Promise<void>;
+	}) => Promise<TCity | undefined>;
 };
 
 export type TCitiesSlice = TCitiesSliceState &

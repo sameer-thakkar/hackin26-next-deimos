@@ -23,7 +23,6 @@ const mockGetFirstValidLocale = jest.fn(() => 'fr');
 const mockCreateServerZustandStore = jest.fn(() => ({
 	getState: () => ({
 		loadCitiesByParams: jest.fn(),
-		loadCityDetailById: jest.fn(),
 		changeCity: jest.fn(),
 	}),
 	serialize: jest.fn(() => ({ cityMap: {} })),

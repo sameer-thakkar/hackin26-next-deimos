@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 
 import LikeSvg from '@headout/onix/web/ui/fill/LikeFilled';
 import PhoneSvg from '@headout/onix/web/ui/fill/PhoneFilled';
@@ -14,6 +13,7 @@ import {
 	ExternalLinkHovered,
 } from 'Assets/svg/trustMarkers/PromiseCardSvgs';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
@@ -29,7 +29,7 @@ export const HOPromiseCard = () => {
 	const [showShimmer, setShowShimmer] = useState(false);
 	const isMobile = useMemo(() => !PlatformUtils.isDesktop(), []);
 	const styles = hoPromiseCardRecipe.raw({ isMobile });
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 	const intl = useIntlAdapter();
 
 	const cardRef = useRef(null);

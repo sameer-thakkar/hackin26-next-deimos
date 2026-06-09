@@ -1,6 +1,5 @@
 // @ts-nocheck
 import React from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 import { getCitiesMap as getZCitiesMap } from 'Zustand/slices/cities/utils';
@@ -16,6 +15,7 @@ import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import CollectionCard from 'Components/desktop/collectionCard';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from 'Utils/cityUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -85,7 +85,7 @@ interface Props {
 const CityCollectionsPage = ({ cityCode, helmetFunctions, query }: Props) => {
 	const intl = useIntlAdapter();
 	const lang = query?.lang;
-	const collectionIds = useSelector(state =>
+	const collectionIds = useAppSelector(state =>
 		getCollectionCardIdsByCityCode(state, cityCode),
 	);
 	const city = useZStore(state => getZCitiesMap(state)[cityCode]);

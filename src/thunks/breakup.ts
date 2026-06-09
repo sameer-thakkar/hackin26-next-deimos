@@ -1,5 +1,3 @@
-import type { RootStateOrAny } from 'react-redux';
-
 import { notify } from 'Components/common/notify';
 
 import { isComboVariant } from 'Utils/bookingFlowUtils';
@@ -26,6 +24,7 @@ import {
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 import { getExperiment } from 'Reducers/experiments';
+import type { TAppDispatch, TRootState } from 'ReduxTypes/rootState';
 
 import {
 	COUPON_ERROR,
@@ -37,7 +36,7 @@ import { EXPERIMENT_NAMES } from 'Constants/experiments';
 export const triggerBreakupRequest = async (
 	breakupRequestObject: Exclude<ReturnType<typeof getBreakupRequest>, null> &
 		Exclude<ReturnType<typeof getComboBreakupRequest>, null>,
-	state: RootStateOrAny,
+	state: TRootState,
 	abortController?: AbortController,
 ) => {
 	const baseRequest = getPostRequest(breakupRequestObject);
@@ -88,7 +87,7 @@ export const fetchBreakup =
 		fetchBreakupForAllBookings?: boolean;
 		flexiCancellationOptInOverride?: boolean;
 	}) =>
-	(dispatch: any, getState: () => any) => {
+	(dispatch: TAppDispatch, getState: () => TRootState) => {
 		const promoCode = booking?.promoObject?.promoCode;
 		const { selectedVariantId } = booking;
 		const isCombo = isComboVariant(pricing, selectedVariantId);
@@ -225,7 +224,7 @@ export const fetchSeatmapBreakup =
 		shouldShowErrorToast?: boolean;
 		fetchBreakupWithInsurance?: boolean;
 	}) =>
-	(dispatch: any, getState: any) => {
+	(dispatch: TAppDispatch, getState: () => TRootState) => {
 		const promoCode = booking?.promoObject?.promoCode;
 		const timestamp = new Date().getTime();
 

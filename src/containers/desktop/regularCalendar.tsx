@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { connect } from 'react-redux';
+import React, { useEffect, useMemo, useState } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { withZustandStore } from 'Zustand/hocs/withZustandStore';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCity as getZCurrentCity,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
+import type { TStoreState } from 'Zustand/type';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button, Text } from '@headout/eevee';
@@ -28,6 +28,8 @@ import { InfoIcon } from 'Assets/svg/infoIcon';
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 import { PromoIcon } from 'Assets/svg/promoIcon';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
 import { getTotalGuestCount } from 'Utils/bookingUtils';
 import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
@@ -912,14 +914,23 @@ const mapDispatchToProps = (dispatch: any) => {
 	};
 };
 
-const ConnectedRegularCalendar = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(RegularCalendar);
-
-export default withZustandStore(ConnectedRegularCalendar, {
-	selector: state => ({
-		currentCityCode: getZCurrentCityCode(state),
-		cities: getZCitiesMap(state),
-	}),
+const selectRegularCalendarZState = (state: TStoreState) => ({
+	currentCityCode: getZCurrentCityCode(state),
+	cities: getZCitiesMap(state),
 });
+
+const ConnectedRegularCalendar = (ownProps: any) => {
+	const zState = useZStore(selectRegularCalendarZState);
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, { ...ownProps, zState }),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(
+		() => mapDispatchToProps(dispatch),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[dispatch],
+	);
+	return <RegularCalendar {...ownProps} {...stateProps} {...dispatchProps} />;
+};
+
+export default ConnectedRegularCalendar;

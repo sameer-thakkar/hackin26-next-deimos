@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import { ItemCarouselSection } from '@headout/espeon/components/ItemCarouselSection';
 
@@ -7,6 +6,8 @@ import LazyComponent from 'Components/common/lazyComponent';
 import { ProductCardComponentV2 } from 'Components/common/productCardComponent';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import { getProductFeedSortKey } from 'Utils/productUtils';
@@ -44,7 +45,7 @@ const ExperiencesSection = ({
 	limit,
 }: TExperiencesSectionProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const hasFetchedRef = useRef(false);
 
 	const paramKey = getProductFeedSortKey({
@@ -52,12 +53,12 @@ const ExperiencesSection = ({
 		ids: [filterType],
 	});
 
-	const productListData = useSelector((state: any) =>
+	const productListData = useAppSelector(state =>
 		getProductListDataByCityCode(state, cityCode, paramKey),
 	);
 	const productIdList: number[] = productListData?.productIdList ?? [];
 
-	const availableProductIds = useSelector((state: any) =>
+	const availableProductIds = useAppSelector(state =>
 		productIdList.filter(
 			(id: number) => getProductCardV2(state, id)?.listingPrice,
 		),

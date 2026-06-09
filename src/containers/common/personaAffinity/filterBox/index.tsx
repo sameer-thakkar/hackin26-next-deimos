@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+import { shallowEqual } from 'react-redux';
 import dynamic from 'next/dynamic';
 import {
 	getCurrentCity,
@@ -20,6 +20,8 @@ import { TMultiSelectionFilterPosition } from 'Components/common/multiSelectionF
 import ProductCardGrid from 'Components/common/productCardGrid';
 import RenderOneOf from 'Components/common/renderOneOf';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getCategoryIconUrl } from 'Utils/imageUtils';
@@ -73,7 +75,7 @@ const FilterBox = ({
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
 
-	const { categories, isDesktop, isBot } = useSelector(state => {
+	const { categories, isDesktop, isBot } = useAppSelector(state => {
 		const categories = getCategoriesByPersonaId(
 			state,
 			currentCityCode,
@@ -100,7 +102,7 @@ const FilterBox = ({
 		[categories, selectedCategories],
 	);
 
-	const productCardsInfo = useSelector(state =>
+	const productCardsInfo = useAppSelector(state =>
 		getProductListByPersona(
 			state,
 			currentCityCode,
@@ -109,7 +111,7 @@ const FilterBox = ({
 		),
 	);
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const productListLimit = isBot
 		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
 		: NEXT_NEW_PRODUCTS_PAGINATION;

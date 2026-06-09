@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -14,6 +13,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	constructCityURL,
 	getFilters,
@@ -121,8 +122,22 @@ const mapStateToProps = (_: any, ownProps: any) => ({
 	city: ownProps.router.query.city,
 });
 
+const ConnectedProductsNotFoundElements = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<ProductsNotFoundElements
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
+
 const ProductsNotFound = withRouter(
-	connect(mapStateToProps)(ProductsNotFoundElements),
-);
+	ConnectedProductsNotFoundElements,
+) as React.ComponentType<{ location?: any }>;
 
 export default ProductsNotFound;

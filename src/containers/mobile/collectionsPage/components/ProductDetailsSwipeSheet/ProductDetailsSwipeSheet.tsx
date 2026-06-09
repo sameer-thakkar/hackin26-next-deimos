@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -8,6 +7,7 @@ import { getLanguage } from '@headout/espeon/constants/localisation';
 
 import { getProductCardClickUrl } from 'Containers/common/collectionsPage/components/productCardsSection/components/ProductCard/utils';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getBasicStageFromFlowType,
 	getBookingFlowUrl,
@@ -31,7 +31,7 @@ export const ProductDetailsSwipeSheet = ({
 	const product = useZStore(state => state.products[productId ?? '']);
 
 	// Fetch data from Redux
-	const currenciesMap = useSelector(getCurrenciesMap);
+	const currenciesMap = useAppSelector(getCurrenciesMap);
 	const labels = useMemo(
 		() => getProductDetailsSwipeSheetLabels(intl),
 		[intl],

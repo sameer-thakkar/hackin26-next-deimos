@@ -17,7 +17,7 @@ import {
 	setCartSelectionItemPax,
 	setCartSelectionItemVariantId,
 } from 'Actions/cart';
-import type { reducers } from 'Reducers/rootReducer';
+import type { TRootState } from 'ReduxTypes/rootState';
 
 import type { IPeople } from './types';
 
@@ -34,9 +34,7 @@ export const getBooking = (
 };
 
 const getSelectedDate = (
-	state: {
-		[key: keyof typeof reducers]: any;
-	},
+	state: TRootState,
 	id: string | number,
 	isCrossSell: boolean = false,
 ) => {

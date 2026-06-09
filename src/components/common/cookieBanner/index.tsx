@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
@@ -8,6 +7,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Cookie from 'Assets/svg/cookie';
 import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getDeviceType, getUserCountryCode } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -37,7 +37,7 @@ const CookieBanner = ({ hideCookieBanner }: TProps) => {
 		setIsHidden(true);
 	};
 
-	const { isDesktop, isGDPRCompliant } = useSelector(state => {
+	const { isDesktop, isGDPRCompliant } = useAppSelector(state => {
 		const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
 		const countryCode = getUserCountryCode(state);
 		const isGDPRCompliant =

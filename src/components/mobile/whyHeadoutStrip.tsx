@@ -1,4 +1,3 @@
-import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import type { NextRouter } from 'next/router';
 import { withRouter } from 'next/router';
@@ -12,6 +11,7 @@ import {
 	HappyCustomersMobile,
 } from 'Assets/svg/trust';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getCurrentLanguageCode,
 	getDomainConfig,
@@ -109,11 +109,11 @@ const WhyHeadoutStrip = ({
 	variant,
 }: WhyHeadoutStripProps) => {
 	const intl = useIntlAdapter();
-	const lang = useSelector(state => {
+	const lang = useAppSelector(state => {
 		return getCurrentLanguageCode(state);
 	});
 
-	const guestCount = useSelector(state => {
+	const guestCount = useAppSelector(state => {
 		return getGuestCount(state);
 	});
 
@@ -227,9 +227,12 @@ const mapStateToProps = (state: any) => ({
 	showWhyHeadoutBlock: getDomainConfig(state)?.['showWhyHeadoutBlock'],
 });
 
-const createWhyHeadoutStrip = (comp: any) =>
-	connect(mapStateToProps, null)(comp);
+const createWhyHeadoutStrip = (comp: any) => (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	const Inner = comp;
+	return <Inner {...ownProps} {...stateProps} />;
+};
 
 export default withRouter(
-	createWhyHeadoutStrip(WhyHeadoutStrip),
+	createWhyHeadoutStrip(WhyHeadoutStrip) as any,
 ) as React.ComponentType<WhyHeadoutStripOwnProps>;

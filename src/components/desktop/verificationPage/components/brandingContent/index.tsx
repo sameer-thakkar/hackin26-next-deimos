@@ -1,4 +1,3 @@
-import { useSelector } from 'react-redux';
 import Image from 'next/image';
 
 import { Box, Text } from '@headout/eevee';
@@ -6,6 +5,7 @@ import { css, cx } from '@headout/pixie/css';
 
 import { logoShineOverlayStyles } from 'Components/desktop/verificationPage/styles';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { convertToMillions } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getGuestCount } from 'Utils/stateUtils';
@@ -139,7 +139,7 @@ export const UpcomingExperienceMessage = () => {
 
 export const WorldwideExperiencesMessage = () => {
 	const intl = useIntlAdapter();
-	const guestCount = useSelector(state => getGuestCount(state));
+	const guestCount = useAppSelector(state => getGuestCount(state));
 	const formattedGuestCount = convertToMillions(guestCount);
 
 	return (
@@ -164,7 +164,7 @@ export const WorldwideExperiencesMessage = () => {
 
 export const TrustMetricsMessage = () => {
 	const intl = useIntlAdapter();
-	const guestCount = useSelector(state => getGuestCount(state));
+	const guestCount = useAppSelector(state => getGuestCount(state));
 	const formattedGuestCount = convertToMillions(guestCount);
 
 	return (

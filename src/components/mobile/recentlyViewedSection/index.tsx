@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { shallow } from 'zustand/shallow';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -12,6 +11,8 @@ import {
 
 import { MiniVerticalCardFromId } from 'Components/mobile/miniProductCard/verticalCard';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import { getProductCard, getRecentlyViewedProductIds } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
@@ -32,7 +33,7 @@ export const RecentlyViewedSection = ({
 	lang = 'en',
 }: TRecentlyViewedSectionProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const cityCode = useZStore(getCurrentCityCode);
 	const pageHeading = intl.t('CONTINUE_BOOKING');
 
@@ -46,7 +47,7 @@ export const RecentlyViewedSection = ({
 		[parentIdentifier],
 	);
 
-	let productIds = useSelector(
+	let productIds = useAppSelector(
 		state =>
 			getRecentlyViewedProductIds(state, cityCode || GLOBAL_CITY_CODE)
 				?.map((id: string | number) => getProductCard(state, id))

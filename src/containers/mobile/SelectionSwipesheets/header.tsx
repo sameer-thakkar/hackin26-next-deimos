@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 
 import { Icon } from '@headout/eevee';
 import CloseIcon from '@headout/onix/web/ui/cross/Cross';
@@ -7,6 +6,7 @@ import { css } from '@headout/pixie/css';
 
 import { ArrowLeft } from 'Assets/svg/header/ArrowLeft';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	checkNonFilterToursExist,
 	getFilterVsTourIdMapping,
@@ -89,7 +89,7 @@ export const SwipesheetTitle = ({
 			filterValue,
 			isSelectPageExperimentalFlow: { mweb },
 		},
-	} = useSelector(state => ({
+	} = useAppSelector(state => ({
 		product: getProduct(state, id),
 		pricing: getPricing(state, id),
 		booking: getBooking(state, id),

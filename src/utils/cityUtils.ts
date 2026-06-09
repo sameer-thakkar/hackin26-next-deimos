@@ -40,11 +40,18 @@ export const getCityUrl = ({
 };
 
 export const getCityPageHref = ({ city, paramLang }: any) => {
-	const cityCode = city?.cityCode.toLowerCase();
-	const langQueryParam = paramLang ? `&lang=${paramLang}` : '';
-	return `${
-		paramLang ? `/[lang]` : ''
-	}/cities/[city]?city=${cityCode}${langQueryParam}`;
+	const cityUrl = getCityUrl({ city, paramLang });
+	if (cityUrl) return cityUrl;
+
+	const cityCode = city?.cityCode?.toLowerCase();
+	const queryParams = new URLSearchParams();
+	if (cityCode) queryParams.set('city', cityCode);
+	if (paramLang) queryParams.set('lang', paramLang);
+
+	const queryString = queryParams.toString();
+	return `${paramLang ? `/[lang]` : ''}/cities/[city]${
+		queryString ? `?${queryString}` : ''
+	}`;
 };
 
 export const getDefaultCurrency = (city: any) =>

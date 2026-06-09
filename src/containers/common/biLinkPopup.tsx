@@ -1,6 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import {
@@ -9,6 +8,8 @@ import {
 	UrgencyBannerPopup,
 } from '@headout/aqua'; // TODO: Remove this dependency
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { shouldShowBiLinkSuccessPopup } from 'Utils/biLinkHelperUtils';
 import { getTgidBilink } from 'Utils/productUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
@@ -47,8 +48,8 @@ const BiLinkPopup = ({
 
 	const [biLink, setBiLink] = useState(biQuery);
 
-	const { tgidBilink, isBiLinkCouponApplied, currentPage } = useSelector(
-		(state: any) => {
+	const { tgidBilink, isBiLinkCouponApplied, currentPage } = useAppSelector(
+		state => {
 			const tgidBilink = getTgidBilink(state, router);
 			const isBiLinkCouponApplied =
 				state?.biLinkStore?.isBiLinkCouponApplied;
@@ -62,7 +63,7 @@ const BiLinkPopup = ({
 		},
 	);
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const requestBilinkConfig = useCallback(
 		() => dispatch(fetchTgidBilinkConfig()),
 		[],

@@ -1,9 +1,9 @@
 import { useCallback, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
 import type { TVerticalReviewsSectionProps } from '@headout/espeon/components/ReviewsSection';
 import { EReviewSortType } from '@headout/espeon/types';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { fetchFilteredReviews } from 'Utils/reviewUtils';
 import { getTravelerMedia } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -46,7 +46,7 @@ export const useEspeonReviews = ({
 	const { reviewsDetails } = product ?? {};
 	const { ratingsCount, ratingsSplit, averageRating } = reviewsDetails ?? {};
 
-	const travelerMediaData = useSelector(state =>
+	const travelerMediaData = useAppSelector(state =>
 		getTravelerMedia(state, Number(id)),
 	);
 

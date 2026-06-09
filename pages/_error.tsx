@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import cookie from 'nookies';
 import { CITY_SORT_TYPE } from 'Services/city/fetchCitiesByParams';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -11,6 +10,8 @@ import DesktopNotFound from 'Containers/desktop/notFound';
 import MobileError from 'Containers/mobile/error';
 import MobileNotFound from 'Containers/mobile/notFound';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { sendException } from 'Utils/coralogix/log';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import { getFirstValidLocale } from 'Utils/localizationUtils';
@@ -34,10 +35,10 @@ import {
 
 const ErrorPage = (props: any) => {
 	const { statusCode, err, error, deviceType } = props;
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const hasLoggedRef = useRef(false);
 	const loadCitiesByParams = useZStore(s => s.loadCitiesByParams);
-	const language = useSelector(getCurrentLanguageCode) ?? 'en';
+	const language = useAppSelector(getCurrentLanguageCode) ?? 'en';
 
 	useEffect(() => {
 		dispatch(changePage(PAGE_TYPE.ERROR));

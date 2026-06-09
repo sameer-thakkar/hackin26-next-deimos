@@ -1,5 +1,4 @@
 import React, { memo, useCallback, useEffect, useRef } from 'react';
-import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -15,6 +14,7 @@ import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { HourGlassIcon } from 'Assets/svg/scarcityBoosters';
 import { ClockMin } from 'Assets/svg/selectScreen';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	shouldTriggerScarcityBoosterExperiment,
 	useScarcityBoosters,
@@ -728,7 +728,7 @@ const TimeListItem = memo(
 			shouldShowTimeslotLevelTicketsRemainingBooster({ inventory });
 
 		const { pricing, selectedDate, hsid, selectedTourId, product } =
-			useSelector(state => {
+			useAppSelector(state => {
 				return {
 					hsid: getSandboxID(state),
 					pricing: getPricing(state, tour?.productId) ?? {},
@@ -824,13 +824,13 @@ const TimeListItem = memo(
 				  )
 				: null;
 
-		const isSharedAirportTransferFlow = useSelector(
+		const isSharedAirportTransferFlow = useAppSelector(
 			state =>
 				getProduct(state, tour?.productId)?.flowType ===
 				BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER,
 		);
 
-		const isPointToPointTransferFlow = useSelector(
+		const isPointToPointTransferFlow = useAppSelector(
 			state =>
 				getProduct(state, tour?.productId)?.flowType ===
 				BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT,

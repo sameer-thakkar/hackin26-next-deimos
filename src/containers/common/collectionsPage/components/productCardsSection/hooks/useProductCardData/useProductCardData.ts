@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import type { TProduct } from 'Zustand/entityTypes/product';
 import { shallow } from 'zustand/shallow';
@@ -11,6 +10,7 @@ import { useZStore } from 'Zustand/ZustandProvider';
 import { PRODUCT_CARDS_FETCH_LIMIT } from 'Containers/common/collectionsPage/components/productCardsSection/constants';
 import { SUB_CATEGORY_ID_DAY_TRIPS } from 'Containers/common/collectionsPage/constants';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { useProductAvailabilityFilter } from 'Hooks/useProductAvailabilityFilter';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
@@ -37,15 +37,15 @@ export const useProductCardData = ({
 	onAvailableFiltersChange,
 }: UseProductCardDataProps) => {
 	// Redux selectors - combined to reduce subscription overhead
-	const currenciesMap = useSelector(getCurrenciesMap);
-	const lang = useSelector(getCurrentLanguageCode);
-	const currencyParam = useSelector((state: any) => {
+	const currenciesMap = useAppSelector(getCurrenciesMap);
+	const lang = useAppSelector(getCurrentLanguageCode);
+	const currencyParam = useAppSelector(state => {
 		const currency = getCurrentCurrency(state);
 		return getApiCurrencyParameter(state, currency?.code || '');
 	});
 	const isMobile = !PlatformUtils.isDesktop();
 
-	const isBotDetected = useSelector(isBot);
+	const isBotDetected = useAppSelector(isBot);
 
 	// Filter change loading state
 	const [isFilterChanging, setIsFilterChanging] = useState(false);

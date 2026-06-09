@@ -1,13 +1,13 @@
-import type { RootStateOrAny } from 'react-redux';
-
 import {
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsByCityCode,
 	getCollectionCardIdsBySubcategoryId,
 } from 'Utils/stateUtils';
 
+import type { TRootState } from 'ReduxTypes/rootState';
+
 export const getTopCollectionIds = (
-	state: RootStateOrAny,
+	state: TRootState,
 	{ collectionsIds, subcategoryId, categoryId, cityCode }: any,
 ) => {
 	return (

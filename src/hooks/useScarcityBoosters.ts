@@ -1,6 +1,6 @@
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getAvailableInventory,
 	getRemainingAvailabilityForPersonType,
@@ -28,7 +28,7 @@ export const useScarcityBoosters = () => {
 		pricing,
 		selectedTourId,
 		isPriceFetchInProgress,
-	} = useSelector(state => {
+	} = useAppSelector(state => {
 		const pricing = getPricing(state, id);
 		const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 		const selectedDate = getSelectedDate(state, String(id));

@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
-import type { RootStateOrAny } from 'react-redux';
-import { useSelector } from 'react-redux';
 import { CurrencyDecisionSource } from 'src/types/booking';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import {
 	getBillableCurrency,
@@ -11,6 +10,8 @@ import {
 	getUserBillablePriceV2,
 } from 'Utils/breakupUtils';
 import { getBreakup } from 'Utils/stateUtils';
+
+import type { TRootState } from 'ReduxTypes/rootState';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
@@ -33,7 +34,7 @@ export const useCardCurrencyCharge = ({
 		cardCurrencyChargeExperiment,
 		cardCurrency,
 		billableCurrency,
-	} = useSelector((state: RootStateOrAny) => {
+	} = useAppSelector((state: TRootState) => {
 		const breakup = getBreakup(state);
 		const selectedCurrency = getCurrency(breakup)?.code;
 		const billableCurrency = getBillableCurrency(breakup)?.code;

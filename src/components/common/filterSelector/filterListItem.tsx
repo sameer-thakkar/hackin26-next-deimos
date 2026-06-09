@@ -1,5 +1,4 @@
 import { useLayoutEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
 import { Dropdown, Link } from '@headout/eevee';
@@ -12,6 +11,8 @@ import { FilterSelectorListItem } from 'Components/common/filterSelector/styles'
 import Price from 'Components/common/price';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { isHeadoutHost } from 'Utils/hostUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import {
@@ -43,14 +44,14 @@ export const FilterListItem = ({
 	isDesktop,
 }: FilterListItemProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const {
 		lang,
 		product,
 		host,
 		booking: { isSelectPageExperimentalFlow },
-	} = useSelector(state => ({
+	} = useAppSelector(state => ({
 		lang: getCurrentLanguageCode(state),
 		product: getProduct(state, id),
 		host: getHost(state),

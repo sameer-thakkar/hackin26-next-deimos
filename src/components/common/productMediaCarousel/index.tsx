@@ -1,6 +1,5 @@
 import type { MouseEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import {
@@ -14,6 +13,7 @@ import type { TCollectionVideo } from 'Containers/mobile/collectionsPage/types';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import usePageLoaded from 'Hooks/usePageLoaded';
 import PlatformUtils from 'Utils/platformUtils';
@@ -64,7 +64,7 @@ const ProductCardMediaCarousel = ({
 	isVisibleInCarousel = true,
 }: Props) => {
 	const isDesktop = PlatformUtils.isDesktop();
-	const { isBot } = useSelector(state => ({
+	const { isBot } = useAppSelector(state => ({
 		isBot: isBotfromStateUtils(state),
 	}));
 

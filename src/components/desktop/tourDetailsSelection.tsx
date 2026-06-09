@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -16,6 +15,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
 import { getCalendarInventories, getProduct } from 'Utils/stateUtils';
@@ -120,7 +120,7 @@ const TourDetailsSelection = ({
 	const { inventoryMapByTourDate, tourMap } = pricing;
 	const [isUserTriggered, setIsUserTriggered] = useState(false);
 	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
-	const { tourMinInventoryData, product } = useSelector(state => {
+	const { tourMinInventoryData, product } = useAppSelector(state => {
 		return {
 			tourMinInventoryData:
 				getCalendarInventories(state, id, tourId) ?? {},

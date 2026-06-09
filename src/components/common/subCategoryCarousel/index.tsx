@@ -1,8 +1,6 @@
 import type { FC } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { connect, useSelector } from 'react-redux';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
 import classNames from 'classnames';
 
 import {
@@ -29,6 +27,8 @@ import {
 	SubCategoryCarouselWrapper,
 } from 'Components/common/subCategoryCarousel/styles';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	getCategoriesAndSubCategoriesInfo,
 	getSubCategoriesInfoByCategoryId,
@@ -39,10 +39,10 @@ import {
 	getCurrentLanguageCode,
 	getSubCategoryFiltersDataByCategoryId,
 } from 'Utils/stateUtils';
-import { getUrlSlugByLang } from 'Utils/urlUtils';
+import { getApiString, getUrlSlugByLang } from 'Utils/urlUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
-import { ALL_SUB_CATEGORIES } from 'Constants/constants';
+import { ALL_SUB_CATEGORIES, DEFAULT_LANG } from 'Constants/constants';
 
 import { DWEB_TOP_THRESHOLD, MWEB_TOP_THRESHOLD } from './constants';
 
@@ -72,9 +72,10 @@ const SubCategoryCarousel: FC<
 	const scrollEventRef = useRef<NodeJS.Timeout>();
 	const swiperRef = useRef<TSwiperRefActions | null>(null);
 	const containerRef = useRef<HTMLDivElement | null>(null);
-	const lang = useSelector(state => getCurrentLanguageCode(state));
+	const lang = useAppSelector(state => getCurrentLanguageCode(state));
+	const langSlugKey = getApiString(lang) || getApiString(DEFAULT_LANG);
 	const ticketSubCategoryData: TCategoriesAndSubCategoriesInfoItem[] =
-		useSelector(state =>
+		useAppSelector(state =>
 			getSubCategoryFiltersDataByCategoryId(
 				state,
 				Number(selectedCategoryId),
@@ -85,7 +86,7 @@ const SubCategoryCarousel: FC<
 					actualName: name,
 					isCategory: false,
 					id: id.toString(),
-					as: urlSlugs[lang.toUpperCase()],
+					as: urlSlugs?.[langSlugKey],
 				};
 			}),
 		);
@@ -348,7 +349,6 @@ const SubCategoryCarouselTab = ({
 	rank,
 	url,
 }: TSubCategoryCarouselTabProps) => {
-	const router = useRouter();
 	const { name, id } = subCategory;
 
 	const isSelected = getSectionId(id) === activeTab;
@@ -372,9 +372,9 @@ const SubCategoryCarouselTab = ({
 				onTabClick?.(subCategory, rank);
 			}
 		} else {
-			if (url) {
-				router.push(url);
-			}
+			// The <Link> handles navigation; a second router.push here caused a
+			// double navigation (two GSSP fetches) that intermittently left the
+			// destination mounted with empty props.
 			if (id === ALL_SUB_CATEGORIES && onAllTabClick) {
 				onAllTabClick(subCategory, rank);
 			} else {
@@ -404,7 +404,7 @@ const SubCategoryCarouselTab = ({
 			)}
 			<RenderOneOf positionalConditions={[!useAsLink, useAsLink]}>
 				<LSpan className={'sub-category-name'}>{name}</LSpan>
-				<Link prefetch={false} href={url!} aria-label={name}>
+				<Link prefetch={true} href={url!} aria-label={name}>
 					<LSpan className={'sub-category-name'}>{name}</LSpan>
 				</Link>
 			</RenderOneOf>
@@ -427,4 +427,18 @@ const mapStateToProps = (
 	),
 });
 
-export default connect(mapStateToProps)(SubCategoryCarousel);
+const ConnectedSubCategoryCarousel = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	return (
+		<SubCategoryCarousel
+			{...ownProps}
+			{...stateProps}
+			dispatch={dispatch}
+		/>
+	);
+};
+
+export default ConnectedSubCategoryCarousel;

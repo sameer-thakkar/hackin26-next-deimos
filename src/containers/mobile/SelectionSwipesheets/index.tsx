@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { css } from '@headout/pixie/css';
@@ -12,6 +11,7 @@ import Conditional from 'Components/common/conditional';
 import { DraggableBottomSheet } from 'Components/common/draggableBottomSheet';
 import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { checkIsMicroband, trackMwebDrawer } from 'Utils/analytics';
 import { getAnalyticsFlowType, isComboVariant } from 'Utils/bookingFlowUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
@@ -109,7 +109,7 @@ const SelectionSwipesheets = ({
 		}
 	}, [isBaseSelectPath]);
 
-	const { id, booking, pricing, product, mbName } = useSelector(state => {
+	const { id, booking, pricing, product, mbName } = useAppSelector(state => {
 		const id = routeId || getBookingTgids(state)?.[0] || '';
 
 		return {

@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -8,6 +7,7 @@ import { css } from '@headout/pixie/css';
 import Conditional from 'Components/common/conditional';
 import LinkCTA from 'Components/common/linkCTA';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { isWhitelabel as isWhitelabelledHost } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode, getDomainConfig } from 'Utils/stateUtils';
@@ -89,7 +89,7 @@ const TermsSection = ({
 			: undefined;
 	const isDesktop = PlatformUtils.isDesktop();
 
-	const language = useSelector(state => getCurrentLanguageCode(state));
+	const language = useAppSelector(state => getCurrentLanguageCode(state));
 
 	return (
 		<StyledTermsSection $isWhitelabel={isWhitelabel}>
@@ -171,4 +171,9 @@ const mapStateToProps = (state: any) => ({
 	cancellationPolicyLink: getDomainConfig(state)?.cancellationPolicy?.link,
 });
 
-export default connect(mapStateToProps, null)(TermsSection);
+const ConnectedTermsSection = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	return <TermsSection {...ownProps} {...stateProps} />;
+};
+
+export default ConnectedTermsSection;

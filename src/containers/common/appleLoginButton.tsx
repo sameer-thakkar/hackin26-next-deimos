@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { connect } from 'react-redux';
+import React, { useEffect, useMemo, useState } from 'react';
 import { withRouter } from 'next/router';
 
 import { Button } from '@headout/eevee';
@@ -12,6 +11,8 @@ import { notify } from 'Components/common/notify';
 
 import { AppleLogoSvg } from 'Assets/svg/trust/AppleLogoSvg';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getAppleLoginErrorMessage } from 'Utils/errorUtils';
@@ -184,10 +185,27 @@ const mapDispatchToProps = {
 	handleSignIn: signInUser,
 };
 
-const AppleLoginButton = withCookies(
-	withRouter(
-		connect(mapStateToProps, mapDispatchToProps)(AppleLoginButtonElements),
-	),
-);
+const ConnectedAppleLoginButton = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) =>
+		mapStateToProps(state, ownProps),
+	);
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+	}, [dispatch]);
+	return (
+		<AppleLoginButtonElements
+			{...ownProps}
+			{...stateProps}
+			{...dispatchProps}
+		/>
+	);
+};
+
+const AppleLoginButton = withCookies(withRouter(ConnectedAppleLoginButton));
 
 export default AppleLoginButton;

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import SubCategoryCarousel from 'src/components/common/subCategoryCarousel';
 import { getCityByCode } from 'Zustand/slices/cities/utils';
@@ -26,6 +25,8 @@ import Conditional from 'Components/common/conditional';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import { SubCategoryCarouselTabVariant } from 'Components/common/subCategoryCarousel/interface';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import {
 	checkIfTicketCategory,
@@ -84,15 +85,15 @@ const CityCategoryPage = ({
 	const [pageSortingParams, setPageSortingParams] = useState(
 		pageSortingParamsProp,
 	);
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
-	const categoryDetails = useSelector(state =>
+	const categoryDetails = useAppSelector(state =>
 		getCategoriesInfoById(state, categoryId, cityCode),
 	);
-	const collectionCardIds = useSelector(
+	const collectionCardIds = useAppSelector(
 		state => getCollectionCardIdsByCategoryId(state, categoryId) ?? [],
 	);
-	const isBot = useSelector(state => isBotFromStateUtils(state));
+	const isBot = useAppSelector(state => isBotFromStateUtils(state));
 	const PRODUCT_LIST_LIMIT = isBot
 		? 2 * NEXT_NEW_PRODUCTS_PAGINATION
 		: isDesktop

@@ -1,9 +1,9 @@
 import type { ForwardedRef } from 'react';
 import React, { forwardRef } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrenciesMap, getPoiInfoById } from 'Utils/stateUtils';
@@ -35,7 +35,7 @@ const PopularCollectionContentBodyWithRef = (
 
 	const isDesktop = PlatformUtils.isDesktop();
 	const { displayName, subtext, poiId, personaAffinityTags } = collection;
-	const poiInfo = useSelector(state => getPoiInfoById(state, poiId!));
+	const poiInfo = useAppSelector(state => getPoiInfoById(state, poiId!));
 
 	const personaTagsLabel = personaAffinityTags
 		?.slice(0, 2)
@@ -93,7 +93,7 @@ export const PopularCollectionCardPrice = ({
 	language: string;
 }) => {
 	const intl = useIntlAdapter();
-	const currencyObj = useSelector(
+	const currencyObj = useAppSelector(
 		state => getCurrenciesMap(state)?.[currency],
 	);
 	return (

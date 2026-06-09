@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import React, { useEffect, useState } from 'react';
 import type { ReactElement } from 'react-markdown/lib/react-markdown';
-import { useSelector } from 'react-redux';
 import type { TSavedCard } from 'src/types/pricing';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -34,6 +33,7 @@ import MobileMultiPaymentMethodSelection from 'Components/mobile/paymentMethods/
 import { FPXSvg } from 'Assets/svg/payment/FPX';
 import { PayPalSvg } from 'Assets/svg/payment/PayPalSvg';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import {
 	trackCheckoutDropdownClicked,
 	trackEvent,
@@ -347,7 +347,7 @@ const MultiPaymentMethodSelection = ({
 }: Props) => {
 	const intlAdapter = useIntlAdapter();
 	const [cardKey, setCardKey] = useState<number>(Date.now());
-	const isCheckoutFlowSDKEnabledForCard = useSelector(
+	const isCheckoutFlowSDKEnabledForCard = useAppSelector(
 		hasCheckoutFlowSDKEnabledForCard,
 	);
 
@@ -360,7 +360,7 @@ const MultiPaymentMethodSelection = ({
 		supportedPaymentMethods,
 		paymentMethod: selectedPaymentMethod ?? null,
 	});
-	const { user, bnplSavedCard } = useSelector((state: any) => ({
+	const { user, bnplSavedCard } = useAppSelector(state => ({
 		user: getUser(state),
 		bnplSavedCard: getBnplSavedCard(
 			state,

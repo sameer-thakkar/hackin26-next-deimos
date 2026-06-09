@@ -1,5 +1,4 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -7,6 +6,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import dayjs from 'Utils/dayjsUtil';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -113,6 +113,17 @@ const mapDispatchToProps = {
 	changeTourTime: setTourTime,
 };
 
-const SingleTourDate = connect(null, mapDispatchToProps)(SingleTourDateSection);
+const SingleTourDate = (ownProps: any) => {
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return <SingleTourDateSection {...ownProps} {...dispatchProps} />;
+};
 
 export default SingleTourDate;

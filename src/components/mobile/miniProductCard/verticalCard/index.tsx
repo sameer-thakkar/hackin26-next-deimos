@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -7,6 +6,7 @@ import { EOrientation } from '@headout/espeon/components/MiniProductCard';
 
 import MiniProductCard from 'Components/mobile/miniProductCard';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import type { MCrossSellRecommendations } from 'Utils/crossSell/types';
 import {
 	getCityParamForProductUrl,
@@ -33,7 +33,7 @@ export const MiniVerticalCardFromId = ({
 	cardType?: string;
 	enableProductCardViewEvent?: boolean;
 }) => {
-	const productCardData: MCrossSellRecommendations.IProduct = useSelector(
+	const productCardData: MCrossSellRecommendations.IProduct = useAppSelector(
 		state => getProductCard(state, id),
 	);
 	const currentCityCode = useZStore(getCurrentCityCode) || '';
@@ -65,7 +65,9 @@ export const MiniVerticalCardFromId = ({
 			},
 		}),
 	);
-	const currentLanguage = useSelector(state => getCurrentLanguageCode(state));
+	const currentLanguage = useAppSelector(state =>
+		getCurrentLanguageCode(state),
+	);
 	const currentProductUrl = useMemo(
 		() =>
 			getProductCardClickUrl({

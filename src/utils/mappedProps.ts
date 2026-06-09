@@ -83,6 +83,7 @@ import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
 import { getAllPaxTypes } from 'Reducers/paxStore';
 import type { PaxTypes } from 'ReduxTypes/paxStore';
+import type { TAppDispatch, TRootState } from 'ReduxTypes/rootState';
 
 import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 import {
@@ -109,7 +110,7 @@ const getCitiesMapFromState = (state: any) => {
 	return Object.keys(citiesMap).length > 0 ? citiesMap : undefined;
 };
 
-export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
+export const mapDispatchToProps = (dispatch: TAppDispatch, ownProps: any) => ({
 	fetchUserDetails({ cookies }: any) {
 		dispatch(fetchUserDetails({ cookies }));
 	},
@@ -419,7 +420,7 @@ export type mappedStateTypes = {
 };
 
 export const mapStateToProps = (
-	state: any,
+	state: TRootState,
 	ownProps: any,
 ): mappedStateTypes => {
 	const { id, lang } = ownProps.router.query;
@@ -442,19 +443,26 @@ export const mapStateToProps = (
 	const currentCityKey = currentCityCode || '';
 	const pricing = getPricing(state, id);
 	const breakup = getBreakup(state);
-	const seatMap = state?.seatMap?.[Number(id)]
-		? state?.seatMap?.[Number(id)]
-		: null;
+	// `seatMap` is not a Redux slice — this lookup is always undefined at runtime.
+	// Kept for legacy callers; consumers that care should migrate to `seatSVGs`.
+	const seatMap =
+		(state as any)?.seatMap?.[Number(id)] !== undefined
+			? (state as any).seatMap[Number(id)]
+			: null;
 	const trendingProductIds =
 		state?.productList?.[currentCityKey]?.[
 			`sort-type=${SORT_TYPE.TRENDING}`
 		]?.productIdList || [];
-	const paymentCard = state?.paymentCard;
+	// `state.paymentCard` is a union across booking stages; consumer expects the
+	// fully-populated `TPaymentCard` shape, so widen here.
+	const paymentCard = state?.paymentCard as TPaymentCard | undefined;
 	const supportedPaymentMethods = getSupportedPaymentMethods(state);
 	const savedCards = getSavedCards(state);
 	const paymentGatewayCredentials = getPaymentGatewayCredentials(state);
 	const customPaymentFieldValues = getCustomPaymentFieldValues(state);
-	const seatSVG = state?.seatSVGs?.[String(id)]?.svg;
+	const seatSVG = (state?.seatSVGs as Record<string, { svg?: unknown }>)?.[
+		String(id)
+	]?.svg;
 	const user = getUser(state);
 	const currencies = state?.currencies;
 	const currencyCode =

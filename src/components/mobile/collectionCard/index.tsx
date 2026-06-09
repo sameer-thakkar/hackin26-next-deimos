@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import type { NextRouter } from 'next/router';
 import { useRouter } from 'next/router';
@@ -27,6 +26,7 @@ import {
 	StyledCollectionRankContainer,
 } from 'Components/mobile/collectionCard/styles';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -246,7 +246,7 @@ export const CollectionCardV2 = ({
 	index: number;
 	parentIdentifier?: string;
 }) => {
-	const collectionCardData = useSelector((state: any) =>
+	const collectionCardData = useAppSelector(state =>
 		getCollectionCardByIdV2(state, id),
 	);
 	const {
@@ -309,8 +309,8 @@ const CollectionCardWithData = ({
 }: TCollectionCardWithDataProps) => {
 	const router = useRouter();
 	const currentCityCode = useZStore(getCurrentCityCode);
-	const currenciesMap = useSelector(getCurrenciesMap);
-	const storeLang = useSelector(getCurrentLanguageCode);
+	const currenciesMap = useAppSelector(getCurrenciesMap);
+	const storeLang = useAppSelector(getCurrentLanguageCode);
 	const lang = useMemo(
 		() =>
 			String(
@@ -320,7 +320,7 @@ const CollectionCardWithData = ({
 			).toLowerCase(),
 		[pageLang, storeLang],
 	);
-	const collectionCardInfoFromStore = useSelector((state: any) =>
+	const collectionCardInfoFromStore = useAppSelector(state =>
 		useV2CollectionFormat
 			? getCollectionCardByIdV2(state, id)
 			: getCollectionCardById(state, id),

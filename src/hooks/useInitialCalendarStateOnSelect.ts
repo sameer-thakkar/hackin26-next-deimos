@@ -1,6 +1,5 @@
-import type { RootStateOrAny } from 'react-redux';
-import { useDispatch, useSelector } from 'react-redux';
-
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getHost } from 'Utils/stateUtils';
@@ -11,16 +10,16 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 export const useInitialCalendarStateOnSelect = (id: string) => {
-	const host = useSelector(getHost);
-	const calendarOpenOnSelectPageExperimentVariant = useSelector(
-		(state: RootStateOrAny) =>
+	const host = useAppSelector(getHost);
+	const calendarOpenOnSelectPageExperimentVariant = useAppSelector(
+		state =>
 			state?.experiments?.experiments?.[
 				EXPERIMENT_NAMES.CALENDAR_OPEN_ON_SELECT_PAGE
 			],
 	);
-	const dispatch = useDispatch();
-	const isCalendarOpenOnSelectPageExperimentTracked = useSelector(
-		(state: RootStateOrAny) =>
+	const dispatch = useAppDispatch();
+	const isCalendarOpenOnSelectPageExperimentTracked = useAppSelector(
+		state =>
 			state?.experiments?.experimentTracked?.[
 				EXPERIMENT_NAMES.CALENDAR_OPEN_ON_SELECT_PAGE
 			],

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { useDispatch } from 'react-redux';
 
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 
@@ -13,7 +13,7 @@ export const useFetchAndUpdateBreakupStore = ({
 }: {
 	skipFetchBreakup?: boolean;
 } = {}) => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const { id: productId, booking, pricing } = useBookingState();
 

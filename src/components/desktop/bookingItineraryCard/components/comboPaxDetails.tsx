@@ -1,8 +1,7 @@
-import { useSelector } from 'react-redux';
-
 import Conditional from 'Components/common/conditional';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/currencyUtils';
 import { getAvailableInventory } from 'Utils/pricingUtils';
@@ -30,7 +29,7 @@ export const ComboPaxDetails = ({
 }) => {
 	const intl = useIntlAdapter();
 	const { pricing, product } = useBookingState({ id });
-	const { breakup, paxTypes } = useSelector(state => ({
+	const { breakup, paxTypes } = useAppSelector(state => ({
 		breakup: getBreakup(state),
 		paxTypes: getAllPaxTypes(state),
 	}));

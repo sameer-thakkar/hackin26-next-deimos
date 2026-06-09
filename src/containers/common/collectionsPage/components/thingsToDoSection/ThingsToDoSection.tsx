@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import {
 	getCurrentCity,
 	getCurrentCityCode,
@@ -11,6 +10,7 @@ import { SliceThingsToDoSection } from '@headout/espeon/components/SliceThingsTo
 
 import { ThingsToDoSectionSkeletonWrapper } from 'Containers/common/collectionsPage/components/thingsToDoSection/components/ThingsToDoSectionSkeletonWrapper';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { useFetchQuery } from 'Hooks/useFetchQuery';
 import { trackSectionViews } from 'Utils/analytics';
 import {
@@ -36,8 +36,8 @@ export const ThingsToDoSection = ({
 		state => getCurrentCity(state)?.displayName || '',
 	);
 	const currentCityCode = useZStore(getCurrentCityCode) || '';
-	const lang = useSelector(getCurrentLanguageCode);
-	const isBot = useSelector(isBotSelector);
+	const lang = useAppSelector(getCurrentLanguageCode);
+	const isBot = useAppSelector(isBotSelector);
 	const { loadCategoriesByCity, categoryListExists, dataLoaded } = useZStore(
 		state => ({
 			loadCategoriesByCity: state.loadCategoriesByCity,

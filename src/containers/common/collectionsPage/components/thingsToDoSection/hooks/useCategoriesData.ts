@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { getCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -13,6 +12,7 @@ import {
 	processCategoriesToEntities,
 } from 'Containers/common/collectionsPage/components/thingsToDoSection/utils';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 type TUseCategoriesDataReturn = {
@@ -26,7 +26,7 @@ type TUseCategoriesDataReturn = {
  */
 export const useCategoriesData = (): TUseCategoriesDataReturn => {
 	const currentCityCode = useZStore(getCurrentCityCode) || '';
-	const lang = useSelector(getCurrentLanguageCode);
+	const lang = useAppSelector(getCurrentLanguageCode);
 
 	// Get raw data from Zustand
 	const { categoryList, categories, subCategories, starredCategoriesInfo } =

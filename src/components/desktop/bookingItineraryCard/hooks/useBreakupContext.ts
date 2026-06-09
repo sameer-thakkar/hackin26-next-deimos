@@ -1,7 +1,6 @@
-import { useSelector } from 'react-redux';
-
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { getPeopleDisplayDescription } from 'Utils/bookingUtils';
 import {
 	getBillableCurrency,
@@ -35,8 +34,8 @@ export const useBreakupContext = ({
 	showTourIdBasedBreakup?: boolean;
 } = {}) => {
 	const { booking, breakup, pricing } = useBookingState({ id });
-	const currencyMap = useSelector(state => getCurrenciesMap(state));
-	const paxTypes = useSelector(getAllPaxTypes);
+	const currencyMap = useAppSelector(state => getCurrenciesMap(state));
+	const paxTypes = useAppSelector(getAllPaxTypes);
 	const selectedTourId = showTourIdBasedBreakup
 		? booking.selectedTourId
 		: null;

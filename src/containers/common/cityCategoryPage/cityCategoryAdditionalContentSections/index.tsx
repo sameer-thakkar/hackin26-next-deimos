@@ -1,5 +1,4 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import {
 	getCitiesMap as getZCitiesMap,
@@ -21,6 +20,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { isBlogSupportedLang } from 'Utils/gen';
 import {
 	getBlogsByCategoryId,
@@ -88,7 +88,7 @@ const CityCategoryAdditionalContentSections = ({
 	);
 	const citiesMap = useZStore(getZCitiesMap);
 	const city = useZStore(state => getCityByCode(state, cityCode));
-	const blogPosts = useSelector(state => {
+	const blogPosts = useAppSelector(state => {
 		if (subCategoryId) {
 			return getBlogsBySubCategoryId({
 				state,

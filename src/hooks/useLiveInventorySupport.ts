@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { setCookie } from 'nookies';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getDateRangeForCombos } from 'Utils/bookingUtils';
 import { sendException } from 'Utils/coralogix/log';
@@ -35,10 +36,10 @@ export const useLiveInventorySupport = ({
 }: {
 	tourGroupId: number | string;
 }) => {
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const [isLiveInventoryCheckInProgress, updateLiveInventoryProgress] =
 		useState(false);
-	const hostName = useSelector(state => getApiCDNBaseUrl({ state }));
+	const hostName = useAppSelector(state => getApiCDNBaseUrl({ state }));
 	const cookies = useCookies();
 
 	const cacheFailedTourGroup = useCallback(() => {

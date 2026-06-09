@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 
 import { Icon as EeveeIcon } from '@headout/eevee';
 import Plus from '@headout/onix/web/ui/symbols/stroke/Plus';
@@ -9,6 +8,7 @@ import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
@@ -137,7 +137,7 @@ const AmenitiesPanel = ({
 	const isMobile = !PlatformUtils.isDesktop();
 	const [modalOpenIndex, setModalOpenIndex] = useState<number | null>(null);
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
-	const lang: string = useSelector(state => getCurrentLanguageCode(state));
+	const lang: string = useAppSelector(state => getCurrentLanguageCode(state));
 
 	const handleClose = () => {
 		setModalOpen(false);

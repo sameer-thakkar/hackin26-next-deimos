@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { Button } from '@headout/eevee';
@@ -20,6 +19,8 @@ import {
 import { Sandclock } from 'Assets/svg/desktop/sandclock';
 import { RightArrowIconSvg } from 'Assets/svg/product';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import { formatPrice } from 'Utils/currencyUtils';
@@ -571,16 +572,16 @@ class FilterTimeComponent extends Component<FilterTimeComponentProps> {
 
 const FilterTime = (props: FilterTimeProps) => {
 	const intl = useIntlAdapter();
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 	const { query, pathname, asPath } = useRouter();
 	const id = props.id ?? query.id;
 
-	const inventoryData = useSelector(state =>
+	const inventoryData = useAppSelector(state =>
 		getCalendarInventories(state, id),
 	);
-	const product = useSelector(state => getProduct(state, id));
-	const pricing = useSelector(state => getPricing(state, id));
-	const booking = useSelector(state => getBooking(state, id));
+	const product = useAppSelector(state => getProduct(state, id));
+	const pricing = useAppSelector(state => getPricing(state, id));
+	const booking = useAppSelector(state => getBooking(state, id));
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 
 	return (

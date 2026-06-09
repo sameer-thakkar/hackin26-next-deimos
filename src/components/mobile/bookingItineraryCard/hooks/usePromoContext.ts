@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import usePreviousProps from 'Hooks/usePreviousProps';
 import { isExternalSeatmapProduct, isSeatmap } from 'Utils/bookingFlowUtils';
 import { getTourSelectionState } from 'Utils/bookingUtils';
@@ -26,13 +27,15 @@ export const usePromoContext = ({
 }) => {
 	const bookingContext = useBookingState({ id });
 	const previousBookingContext = usePreviousProps(bookingContext);
-	const fetchingStatus = useSelector(state =>
+	const fetchingStatus = useAppSelector(state =>
 		getBreakupFetchingStatus(state),
 	);
 
-	const product = useSelector(state => getProduct(state, bookingContext.id));
+	const product = useAppSelector(state =>
+		getProduct(state, bookingContext.id),
+	);
 
-	const dispatch = useDispatch();
+	const dispatch = useAppDispatch();
 
 	const onSetPromoCode = (promoCode: any) =>
 		dispatch(setPromoCode({ id: bookingContext.id, promoCode }));

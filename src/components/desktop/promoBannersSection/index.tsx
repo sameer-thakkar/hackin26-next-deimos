@@ -1,5 +1,4 @@
 import { useCallback, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { getCurrentCityCode as getZCurrentCityCode } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
@@ -9,6 +8,7 @@ import { ItemCarouselSection } from '@headout/espeon/components/ItemCarouselSect
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import Banner from 'Components/desktop/banner';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getBanners } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
@@ -30,7 +30,7 @@ const PromoBannersSection = ({
 }: TPromoBannersSectionProps) => {
 	const intl = useIntlAdapter();
 	const currentCityCode = useZStore(getZCurrentCityCode) || undefined;
-	const allBanners = useSelector(state =>
+	const allBanners = useAppSelector(state =>
 		getBanners({
 			state,
 			platform: BANNERS_PLATFORM.DESKTOP,

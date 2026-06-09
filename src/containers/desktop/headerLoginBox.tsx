@@ -1,5 +1,4 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -10,6 +9,8 @@ import withCookies from 'HOC/withCookies';
 import LoadingDots from 'Components/common/loadingDots';
 import HeaderUserBox from 'Components/common/profileSection/headerUserBox';
 
+import { useAppDispatch } from 'Hooks/useAppDispatch';
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import {
 	getCurrentPage,
@@ -156,7 +157,6 @@ const HeaderLogin = ({
 	if (user) {
 		return (
 			<HeaderUserBox
-				// @ts-expect-error TS(2322): Type '{ user: any; onSignOut: () => any... Remove this comment to see the full error message
 				user={user}
 				// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 				onSignOut={() => onSignOut({ cookies })}
@@ -198,8 +198,20 @@ const mapDispatchToProps = {
 	openModal: openLoginModal,
 };
 
-const HeaderLoginBox = withCookies(
-	connect(mapStateToProps, mapDispatchToProps)(HeaderLogin),
-);
+const ConnectedHeaderLogin = (ownProps: any) => {
+	const stateProps = useAppSelector((state: any) => mapStateToProps(state));
+	const dispatch = useAppDispatch();
+	const dispatchProps = useMemo(() => {
+		const b: any = {};
+		for (const k of Object.keys(mapDispatchToProps))
+			b[k] = (...a: any[]) =>
+				dispatch((mapDispatchToProps as any)[k](...a));
+		return b;
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [dispatch]);
+	return <HeaderLogin {...ownProps} {...stateProps} {...dispatchProps} />;
+};
+
+const HeaderLoginBox = withCookies(ConnectedHeaderLogin);
 
 export default HeaderLoginBox;
