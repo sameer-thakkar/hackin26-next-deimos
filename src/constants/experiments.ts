@@ -19,12 +19,9 @@ const USER_RECORDING_SCRIPT_RANDOMIZATION =
 const USER_FIELDS_REVAMP = 'User Fields Revamp';
 const CARD_CURRENCY_CHARGE_EXPERIMENT = 'card-currency-charge';
 const CALENDAR_OPEN_ON_SELECT_PAGE = 'calendar-open-on-select-page';
-const CTA_COPY_LOCALE_EXPERIMENT = 'deimos-cta-copy-locale-experiment-v2';
-
 export const EXPERIMENT_NAMES = {
 	CALENDAR_OPEN_ON_SELECT_PAGE,
 	CARD_CURRENCY_CHARGE_EXPERIMENT,
-	CTA_COPY_LOCALE_EXPERIMENT,
 	GUIDE_PROFILES_EXPERIMENT,
 	SCARCITY_BOOSTERS,
 	SEARCH_SORT_CAT_SUB_CAT,
@@ -45,12 +42,3 @@ export const EXPERIMENTS = {
 		[0, 100],
 	),
 };
-
-export const CTA_COPY_VARIANTS = {
-	CONTROL: 'Control',
-	TREATMENT_A: 'Treatment_A',
-	TREATMENT_B: 'Treatment_B',
-} as const;
-
-export type TCtaCopyVariant =
-	(typeof CTA_COPY_VARIANTS)[keyof typeof CTA_COPY_VARIANTS];

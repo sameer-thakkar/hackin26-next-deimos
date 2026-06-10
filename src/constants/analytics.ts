@@ -63,7 +63,6 @@ export const ANALYTICS_PROPERTIES = {
 	TYPE: 'Type',
 	FB_PIXEL_CURRENCY: 'FB Pixel Currency',
 	HAS_COMBO_VARIANTS: 'Has Combo Variants',
-	HAS_TREATMENT_B_COPY: 'Has Treatment B Copy',
 	NO_OF_TOUS: 'No of Tours',
 	ITINERARY_ID: 'Itinerary ID',
 	COUNTRY: 'Country',
@@ -157,8 +156,6 @@ export const ANALYTICS_PROPERTIES = {
 	},
 	PLACEMENT: 'Placement',
 	CTA_TYPE: 'CTA Type',
-	CONTENT_COPY: 'Content Copy',
-	CONTAINER: 'Container',
 	COMBO_UPSELL: {
 		AVERAGE_RATING: 'Upsell Average Rating',
 		COMBO_DISCOUNT: 'Combo Discount',
@@ -269,10 +266,6 @@ export const ANALYTICS_PROPERTIES = {
 		PRODUCT_SOURCE: 'Product Source',
 	},
 	SCREEN_NAME: 'Screen Name',
-};
-
-export const ANALYTICS_CONTAINER_NAMES = {
-	CONTENT_BOOK_BUTTON: 'ContentBookButton',
 };
 
 export const ANALYTICS_EVENTS = {
