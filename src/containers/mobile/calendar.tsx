@@ -25,6 +25,7 @@ import { format } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { isLttCollectionId } from 'Utils/productUtils';
 import {
+	hideScarcityBoosters,
 	isCalendarDateScarce,
 	isSomeCalendarDateScarce,
 } from 'Utils/scarcityBoosters/common';
@@ -387,7 +388,8 @@ const Calendar = ({
 
 	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 	const isLtt = isLttCollectionId(product);
-	const shouldShowScarcityBooster = isSomeCalendarDateScarce(inventoryMap);
+	const shouldShowScarcityBooster =
+		!hideScarcityBoosters(id) && isSomeCalendarDateScarce(inventoryMap);
 
 	const toggleBodyOverflow = (overflow: any) => {
 		if (window?.document?.body)

@@ -1,3 +1,5 @@
+import { HIDE_SCARCITY_BOOSTERS_TGIDS } from 'Constants/constants';
+
 export const isCalendarDateScarce = (
 	inventory:
 		| { boosters?: { scarcity?: { show?: boolean } } }
@@ -11,3 +13,6 @@ export const isSomeCalendarDateScarce = (
 	Object.values(inventoryMap).some((inventory: any) =>
 		isCalendarDateScarce(inventory),
 	);
+
+export const hideScarcityBoosters = (id: number | undefined): boolean =>
+	id !== undefined && HIDE_SCARCITY_BOOSTERS_TGIDS.includes(id);

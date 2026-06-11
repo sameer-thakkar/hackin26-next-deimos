@@ -38,6 +38,7 @@ import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
+	hideScarcityBoosters,
 	isCalendarDateScarce,
 	isSomeCalendarDateScarce,
 } from 'Utils/scarcityBoosters/common';
@@ -392,7 +393,8 @@ const RegularCalendar = ({
 	const [dateSelectedInSecondMonth, setDateSelectedInSecondMonth] =
 		useState(false);
 
-	const shouldShowScarcityBooster = isSomeCalendarDateScarce(inventoryMap);
+	const shouldShowScarcityBooster =
+		!hideScarcityBoosters(id) && isSomeCalendarDateScarce(inventoryMap);
 
 	useEffect(() => {
 		if (isBroadwayTimeSlot && selectedDate) {
