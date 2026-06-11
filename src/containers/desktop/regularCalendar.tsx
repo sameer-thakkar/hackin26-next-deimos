@@ -493,7 +493,9 @@ const RegularCalendar = ({
 					const selectedDateAsString = String(selectedDate);
 					const fullDateAsString = format(date, 'yyyy-mm-dd', true);
 					const inventory = inventoryMap[date];
-					const showScarcity = isCalendarDateScarce(inventory);
+					const showScarcity =
+						shouldShowScarcityBooster &&
+						isCalendarDateScarce(inventory);
 					const { listingPrice, retailPrice, discountAvailable } =
 						inventory ?? {};
 					let displayCurrency,

@@ -571,7 +571,9 @@ const Calendar = ({
 			{truncatedInvListsMap.get(month).map(invDetails => {
 				const { priceTag, date } = invDetails;
 				const inventory = inventoryMap[date];
-				const showScarcity = isCalendarDateScarce(inventory);
+				const showScarcity =
+					shouldShowScarcityBooster &&
+					isCalendarDateScarce(inventory);
 				const { listingPrice, retailPrice, discountAvailable } =
 					inventory ?? {};
 

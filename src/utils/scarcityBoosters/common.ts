@@ -14,5 +14,5 @@ export const isSomeCalendarDateScarce = (
 		isCalendarDateScarce(inventory),
 	);
 
-export const hideScarcityBoosters = (id: number | undefined): boolean =>
-	id !== undefined && HIDE_SCARCITY_BOOSTERS_TGIDS.includes(id);
+export const hideScarcityBoosters = (id: string | undefined): boolean =>
+	id != null && HIDE_SCARCITY_BOOSTERS_TGIDS.includes(id.toString());
