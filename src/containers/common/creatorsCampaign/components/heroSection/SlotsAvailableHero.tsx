@@ -9,6 +9,7 @@ import {
 	HERO_STAR_DESKTOP_URL,
 } from 'Containers/common/creatorsCampaign/constants';
 
+import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import RenderOneOf from 'Components/common/renderOneOf';
 
@@ -26,12 +27,19 @@ export const SlotsAvailableHero = ({
 	email,
 	emailError,
 	isLoading,
+	signup,
+	creditAmount,
 	onEmailChange,
 	onEmailBlur,
 	onClaim,
 }: TSlotsAvailableHeroProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const intl = useIntlAdapter();
+	const signupText =
+		signup ?? intl.t('CREATORS_CAMPAIGN.HERO.HEADOUT_EXCLUSIVE');
+	const formattedCreditAmount = creditAmount
+		? `₹${creditAmount}`
+		: intl.t('CREATORS_CAMPAIGN.HERO.CREDITS_AMOUNT');
 
 	if (isDesktop) {
 		return (
@@ -47,19 +55,21 @@ export const SlotsAvailableHero = ({
 							'CREATORS_CAMPAIGN.HERO.FREE_CREDITS_DESKTOP_PREFIX',
 						)}
 						<span className={styles.desktopHeroTitleHighlight}>
-							{intl.t('CREATORS_CAMPAIGN.HERO.CREDITS_AMOUNT')}
+							{formattedCreditAmount}
 						</span>
 						{intl.t(
 							'CREATORS_CAMPAIGN.HERO.FREE_CREDITS_DESKTOP_SUFFIX',
 						)}
 					</Text>
 					<Box className={styles.desktopBadgesRow}>
-						<Text className={styles.desktopBadgeText}>
-							{intl.t('CREATORS_CAMPAIGN.HERO.HEADOUT_EXCLUSIVE')}
-						</Text>
-						<Box className={styles.desktopStarIcon}>
-							<StarIcon />
-						</Box>
+						<Conditional if={!!signupText}>
+							<Text className={styles.desktopBadgeText}>
+								{signupText}
+							</Text>
+							<Box className={styles.desktopStarIcon}>
+								<StarIcon />
+							</Box>
+						</Conditional>
 						<Text className={styles.desktopBadgeText}>
 							{intl.t('CREATORS_CAMPAIGN.HERO.ONE_YEAR_VALIDITY')}
 						</Text>
@@ -151,6 +161,7 @@ export const SlotsAvailableHero = ({
 						<Text className={styles.creditsOfferDescription}>
 							{intl.t(
 								'CREATORS_CAMPAIGN.HERO.FREE_CREDITS_TITLE',
+								{ amount: formattedCreditAmount },
 							)}
 						</Text>
 						<Box className={styles.creditsOfferBadge}>

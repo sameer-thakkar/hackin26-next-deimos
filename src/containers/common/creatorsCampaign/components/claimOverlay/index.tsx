@@ -39,6 +39,7 @@ const isSafeDeepLink = (url?: string): url is string => {
 const getSwipesheetContent = (
 	claimStatus: ClaimStatus,
 	intl: ReturnType<typeof useIntlAdapter>,
+	skipMinCartCheck?: boolean,
 ) => {
 	switch (claimStatus) {
 		case ClaimStatus.SUCCESS:
@@ -47,7 +48,9 @@ const getSwipesheetContent = (
 					'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.SUCCESS_TITLE',
 				),
 				subtitle: intl.t(
-					'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.SUCCESS_SUBTITLE',
+					skipMinCartCheck
+						? 'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.SUCCESS_SUBTITLE_NO_MIN_CART'
+						: 'CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.SUCCESS_SUBTITLE',
 				),
 				cta: intl.t('CREATORS_CAMPAIGN.CLAIM_SWIPESHEET.SUCCESS_CTA'),
 				iconUrl: SWIPESHEET_SUCCESS_URL,
@@ -111,6 +114,7 @@ export const ClaimOverlay = ({
 	campaignId,
 	email,
 	deepLink,
+	skipMinCartCheck,
 }: TClaimOverlayProps) => {
 	const intl = useIntlAdapter();
 	const contentWrapperRef = useRef<HTMLDivElement>(null);
@@ -122,7 +126,7 @@ export const ClaimOverlay = ({
 	};
 
 	const content = claimStatus
-		? getSwipesheetContent(claimStatus, intl)
+		? getSwipesheetContent(claimStatus, intl, skipMinCartCheck)
 		: null;
 	const lastContentRef = useRef(content);
 	if (content) lastContentRef.current = content;

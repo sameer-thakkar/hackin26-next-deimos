@@ -10,7 +10,7 @@ import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { styles } from './styles';
 
-export const OffersMarquee = () => {
+export const OffersMarquee = ({ marqueeLabel }: { marqueeLabel?: string }) => {
 	const intl = useIntlAdapter();
 	const wrapperRef = useRef<HTMLDivElement | null>(null);
 	const isOnScreen = useOnScreen({
@@ -19,7 +19,8 @@ export const OffersMarquee = () => {
 		disconnectAfterOneIntersection: true,
 	});
 
-	const label = intl.t('CREATORS_CAMPAIGN.HERO.MARQUEE_LABEL');
+	const label =
+		marqueeLabel ?? intl.t('CREATORS_CAMPAIGN.HERO.MARQUEE_LABEL');
 
 	return (
 		<div ref={wrapperRef} className={styles.marqueeContainer}>

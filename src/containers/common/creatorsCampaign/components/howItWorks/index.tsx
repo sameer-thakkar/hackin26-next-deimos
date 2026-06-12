@@ -13,11 +13,15 @@ import { getSteps } from './constants';
 import { DesktopStepItem } from './DesktopStepItem';
 import { StepItem } from './StepItem';
 import { styles } from './styles';
+import type { THowItWorksProps } from './types';
 
-export const HowItWorks = () => {
+export const HowItWorks = ({ step1, step2, step3 }: THowItWorksProps = {}) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const intl = useIntlAdapter();
-	const steps = useMemo(() => getSteps(intl), [intl]);
+	const steps = useMemo(
+		() => getSteps(intl, { step1, step2, step3 }),
+		[intl, step1, step2, step3],
+	);
 
 	return (
 		<>

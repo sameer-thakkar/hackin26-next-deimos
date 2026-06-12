@@ -2286,6 +2286,7 @@ export const EXPERIENCE_PAGE_CONTENT_START_ID = 'experience-page-content-start';
 export const CITY_PAGE_CONTENT_START_ID = 'city-page-content-start';
 export const GUARANTEE_PAGE_CONTENT_START_ID = 'guarantee-page-content-start';
 export const CREATORS_CAMPAIGN_ROUTE = '/creators-campaign';
+export const PARTNER_CAMPAIGN_ROUTE = '/campaign';
 export const DEX_PN_ROUTE = '/dex-pn';
 export const CREATORS_CAMPAIGN_API_PATH = '/api/v1/creators-monetary-campaign';
 export const CREATORS_CAMPAIGN_PAGE_CONTENT_START_ID =

@@ -14,4 +14,5 @@ export type TClaimOverlayProps = {
 	campaignId?: string;
 	email?: string;
 	deepLink?: string;
+	skipMinCartCheck?: boolean;
 };

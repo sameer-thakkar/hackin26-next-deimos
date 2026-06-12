@@ -71,6 +71,7 @@ import {
 	getQueryFromURLByName,
 	getSanitizedPaxQuery,
 	getStringifiedQueryFromObject,
+	isCreatorsCampaignRoute,
 } from 'Utils/urlUtils';
 import type { TIntlAdapter } from 'I18n/types';
 
@@ -89,7 +90,6 @@ import {
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
 	COOKIE,
 	COOKIE_DELIMITER,
-	CREATORS_CAMPAIGN_ROUTE,
 	DEVICE_TYPE,
 	DEX_PN_ROUTE,
 	FLEXIBLE_START_TIME,
@@ -478,7 +478,7 @@ export const hideMobileStickyFooter = ({ currentPage, location }: any) =>
 	doesCurrentRouteIncludeString(DEX_PN_ROUTE, location) ||
 	doesCurrentRouteIncludeString('/audio-guide', location) ||
 	doesCurrentRouteIncludeString('/confirmation', location) ||
-	doesCurrentRouteIncludeString(CREATORS_CAMPAIGN_ROUTE, location) ||
+	isCreatorsCampaignRoute(location) ||
 	doesCurrentRouteIncludeString(APP_ROUTES.GUARANTEE, location);
 
 const getTitle = ({ store, params }: any) => {

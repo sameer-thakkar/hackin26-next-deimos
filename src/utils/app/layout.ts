@@ -12,9 +12,11 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
-import { doesCurrentRouteIncludeString, isHomePageUrl } from 'Utils/urlUtils';
-
-import { CREATORS_CAMPAIGN_ROUTE } from 'Constants/constants';
+import {
+	doesCurrentRouteIncludeString,
+	isCreatorsCampaignRoute,
+	isHomePageUrl,
+} from 'Utils/urlUtils';
 
 import { APP_ROUTES } from './constants';
 
@@ -71,10 +73,7 @@ export function getPageChromeState(
 		APP_ROUTES.GUARANTEE,
 		location,
 	);
-	const isCreatorsCampaignPage = doesCurrentRouteIncludeString(
-		CREATORS_CAMPAIGN_ROUTE,
-		location,
-	);
+	const isCreatorsCampaignPage = isCreatorsCampaignRoute(location);
 	const isTTDPage =
 		doesCurrentRouteIncludeString(APP_ROUTES.TTD, location) ||
 		doesCurrentRouteIncludeString(APP_ROUTES.TTD_LANDING, location);

@@ -5,12 +5,10 @@ import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 
+import { isCreatorsCampaignRoute } from 'Utils/urlUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
-import {
-	CREATORS_CAMPAIGN_ROUTE,
-	HOW_IT_WORKS_SECTION_ID,
-} from 'Constants/constants';
+import { HOW_IT_WORKS_SECTION_ID } from 'Constants/constants';
 
 type HeaderExperimentLinksProps = {
 	isAtTop: boolean | undefined;
@@ -42,8 +40,8 @@ export const HeaderExperimentLinks = ({
 	isAtTop,
 }: HeaderExperimentLinksProps) => {
 	const intl = useIntlAdapter();
-	const { pathname } = useRouter();
-	const isCreatorsCampaignPage = pathname.includes(CREATORS_CAMPAIGN_ROUTE);
+	const router = useRouter();
+	const isCreatorsCampaignPage = isCreatorsCampaignRoute(router);
 
 	const shouldShowHowItWorks =
 		isCreatorsCampaignPage &&

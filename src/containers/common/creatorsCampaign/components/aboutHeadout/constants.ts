@@ -11,7 +11,7 @@ import type { TAboutCard } from './types';
 export const ABOUT_CARD_ALT_TEXTS = {
 	experiences: 'Your gateway to experiences',
 	globalReach: 'Headout to 196+ countries',
-	guestsSatisfaction: 'Loved by 47M+ guests',
+	guestsSatisfaction: 'Loved by 51M+ guests',
 	trustpilot: 'Trustpilot reviews',
 } as const;
 

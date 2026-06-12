@@ -17,6 +17,7 @@ import {
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 	isCityPageUrl,
+	isCreatorsCampaignRoute,
 	isExperiencePageUrl,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
@@ -24,7 +25,6 @@ import {
 import {
 	CITY_PAGE_CONTENT_START_ID,
 	CREATORS_CAMPAIGN_PAGE_CONTENT_START_ID,
-	CREATORS_CAMPAIGN_ROUTE,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	GUARANTEE_PAGE_CONTENT_START_ID,
 	HOME_PAGE_CONTENT_START_ID,
@@ -82,10 +82,7 @@ const CommonHeader = (props: any) => {
 		'/guarantee',
 		location,
 	);
-	const isCreatorsCampaignPage = doesCurrentRouteIncludeString(
-		CREATORS_CAMPAIGN_ROUTE,
-		location,
-	);
+	const isCreatorsCampaignPage = isCreatorsCampaignRoute(location);
 
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);

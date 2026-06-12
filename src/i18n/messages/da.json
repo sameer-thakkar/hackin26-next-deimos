@@ -3925,7 +3925,7 @@
 			"NO_SLOTS_AVAILABLE_TITLE": "Well, everyone wanted in — all 100 spots are filled",
 			"NO_SLOTS_AVAILABLE_DESCRIPTION": "Follow Headout for exclusive offers, best deals, and amazing travel tips.",
 			"MARQUEE_LABEL": "Exclusive reward for first 100 signups",
-			"FREE_CREDITS_TITLE": "Free ₹1000 in your Headout account",
+			"FREE_CREDITS_TITLE": "Free {amount} in your Headout account",
 			"FREE_CREDITS_DESKTOP_PREFIX": "Free ",
 			"FREE_CREDITS_DESKTOP_SUFFIX": " in your Headout account",
 			"CREDITS_AMOUNT": "₹1000",
@@ -3944,7 +3944,7 @@
 			"EXPERIENCES_DESCRIPTION": "Book tours, attractions, shows, and activities across the world — all in one place.",
 			"COUNTRIES_TITLE": "196+ countries globally",
 			"COUNTRIES_DESCRIPTION": "Discover experiences across the globe, with 24/7 support whenever you need it.",
-			"GUESTS_TITLE": "Trusted by 47M+ guests",
+			"GUESTS_TITLE": "Trusted by 51M+ guests",
 			"GUESTS_DESCRIPTION": "Read 43K+ verified reviews from guests who've booked with us.",
 			"TRUSTPILOT_DESCRIPTION": "See authentic reviews from real travelers on Trustpilot."
 		},
@@ -3979,6 +3979,7 @@
 		"CLAIM_SWIPESHEET": {
 			"SUCCESS_TITLE": "₹1000 added to your account",
 			"SUCCESS_SUBTITLE": "Sign in with your email on Headout to use the reward. Valid for 1 year for all bookings above $50",
+				"SUCCESS_SUBTITLE_NO_MIN_CART": "Sign in with your email on Headout to use the reward. Valid for 1 year",
 			"SUCCESS_CTA": "Download the app",
 			"BROWSE_WEBSITE": "Browse the website",
 			"DUPLICATE_TITLE": "Headout credits already claimed",

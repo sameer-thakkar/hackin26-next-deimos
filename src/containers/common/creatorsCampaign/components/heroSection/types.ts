@@ -3,6 +3,10 @@ export type THeroSectionProps = {
 	showHowItWorks?: boolean;
 	isSlotAvailable?: boolean;
 	deepLink?: string;
+	signup?: string;
+	creditAmount?: number;
+	skipMinCartCheck?: boolean;
+	marqueeLabel?: string;
 	onClaimSuccess?: () => Promise<void>;
 };
 
@@ -10,6 +14,8 @@ export type TSlotsAvailableHeroProps = {
 	email: string;
 	emailError: string | null;
 	isLoading: boolean;
+	signup?: string;
+	creditAmount?: number;
 	onEmailChange: (value: string) => void;
 	onEmailBlur: () => void;
 	onClaim: () => void;

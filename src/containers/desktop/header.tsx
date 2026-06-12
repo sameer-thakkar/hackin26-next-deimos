@@ -71,6 +71,7 @@ import {
 import {
 	doesCurrentRouteIncludeString,
 	getWebPathString,
+	isCreatorsCampaignRoute,
 	isExperiencePageUrl,
 	isHomePageUrl,
 } from 'Utils/urlUtils';
@@ -84,7 +85,6 @@ import { changeCurrency } from 'Actions/currency';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ALL_COLLECTIONS,
-	CREATORS_CAMPAIGN_ROUTE,
 	DESKTOP_HEADER_CLASSNAME,
 	DESKTOP_HEADER_Z_INDEX,
 	GLOBAL_CITY_CODE,
@@ -1153,7 +1153,7 @@ class HeaderElementsInner extends React.Component<
 
 	isCreatorsCampaignPage = () => {
 		const { location } = this.props;
-		return doesCurrentRouteIncludeString(CREATORS_CAMPAIGN_ROUTE, location);
+		return isCreatorsCampaignRoute(location);
 	};
 
 	hideHeaderSecondRow = () => {

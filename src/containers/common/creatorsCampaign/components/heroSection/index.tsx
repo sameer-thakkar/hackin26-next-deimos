@@ -47,6 +47,10 @@ export const HeroSection = ({
 	showHowItWorks = true,
 	isSlotAvailable,
 	deepLink,
+	signup,
+	creditAmount,
+	skipMinCartCheck,
+	marqueeLabel,
 	onClaimSuccess,
 }: THeroSectionProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
@@ -221,6 +225,8 @@ export const HeroSection = ({
 						email={email}
 						emailError={emailError}
 						isLoading={isLoading}
+						signup={signup}
+						creditAmount={creditAmount}
 						onEmailChange={handleEmailChange}
 						onEmailBlur={handleEmailBlur}
 						onClaim={handleClaim}
@@ -245,7 +251,7 @@ export const HeroSection = ({
 			</Conditional>
 
 			<Conditional if={isSlotAvailable && !isDesktop}>
-				<OffersMarquee />
+				<OffersMarquee marqueeLabel={marqueeLabel} />
 			</Conditional>
 
 			<Conditional if={isSlotAvailable && !isDesktop}>
@@ -266,6 +272,7 @@ export const HeroSection = ({
 				campaignId={campaignId}
 				email={email}
 				deepLink={deepLink}
+				skipMinCartCheck={skipMinCartCheck}
 			/>
 		</>
 	);

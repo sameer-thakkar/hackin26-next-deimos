@@ -317,6 +317,12 @@ const internalRewrites = [
 		source: '/tours/:city',
 		destination: '/en/tours/:city?isRWFallbackLang=true',
 	},
+	// /campaign/:campaignId is a generic alias for /creators-campaign/:campaignId.
+	// The rewrite keeps the original URL in the browser (no redirect).
+	{
+		source: '/campaign/:campaignId',
+		destination: '/creators-campaign/:campaignId',
+	},
 ];
 
 // Add in server.js too

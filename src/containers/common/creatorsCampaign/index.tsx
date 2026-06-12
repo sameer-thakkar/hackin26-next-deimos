@@ -50,6 +50,9 @@ export const CreatorsCampaign = ({
 	campaignId,
 	isSlotAvailable: initialIsSlotAvailable,
 	deepLink,
+	creditAmount,
+	skipMinCartCheck,
+	metadata,
 }: TCreatorsCampaignProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const [isSlotAvailable, setIsSlotAvailable] = useState(
@@ -79,11 +82,21 @@ export const CreatorsCampaign = ({
 				campaignId={campaignId}
 				isSlotAvailable={isSlotAvailable}
 				deepLink={deepLink}
+				signup={metadata?.signup}
+				creditAmount={creditAmount}
+				skipMinCartCheck={skipMinCartCheck}
+				marqueeLabel={metadata?.marqueeLabel}
 				onClaimSuccess={refreshCampaignStatus}
 			/>
 			<Box className={styles.sectionsWrapper}>
 				<AboutHeadout />
-				{isSlotAvailable && <HowItWorks />}
+				<Conditional if={isSlotAvailable}>
+					<HowItWorks
+						step1={metadata?.howItWorks?.step1}
+						step2={metadata?.howItWorks?.step2}
+						step3={metadata?.howItWorks?.step3}
+					/>
+				</Conditional>
 				<PopularDestinations campaignId={campaignId} />
 				<Conditional if={isDesktop}>
 					<>

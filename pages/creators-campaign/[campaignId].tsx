@@ -12,6 +12,7 @@ import {
 	SWIPESHEET_ERROR_URL,
 	SWIPESHEET_SUCCESS_URL,
 } from 'Containers/common/creatorsCampaign/constants';
+import type { TCampaignMetadata } from 'Containers/common/creatorsCampaign/types';
 
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -34,12 +35,18 @@ type TCreatorsCampaignPageProps = {
 	campaignId?: string;
 	isSlotAvailable?: boolean;
 	deepLink?: string;
+	creditAmount?: number;
+	skipMinCartCheck?: boolean;
+	metadata?: TCampaignMetadata;
 };
 
 const CreatorsCampaignPage = ({
 	campaignId,
 	isSlotAvailable,
 	deepLink,
+	creditAmount,
+	skipMinCartCheck,
+	metadata,
 }: TCreatorsCampaignPageProps) => (
 	<>
 		<Head>
@@ -52,6 +59,9 @@ const CreatorsCampaignPage = ({
 			campaignId={campaignId}
 			isSlotAvailable={isSlotAvailable}
 			deepLink={deepLink}
+			creditAmount={creditAmount}
+			skipMinCartCheck={skipMinCartCheck}
+			metadata={metadata}
 		/>
 	</>
 );
@@ -84,6 +94,9 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
 		let isSlotAvailable = true;
 		let deepLink: string | undefined;
+		let creditAmount: number | undefined;
+		let skipMinCartCheck: boolean | undefined;
+		let metadata: TCampaignMetadata | undefined;
 
 		if (campaignIdValue) {
 			try {
@@ -96,6 +109,9 @@ export const getServerSideProps = wrapper.getServerSideProps(
 					const data = await res.json();
 					isSlotAvailable = data.status === 'ACTIVE';
 					deepLink = data.deepLink ?? undefined;
+					creditAmount = data.creditAmount ?? undefined;
+					skipMinCartCheck = data.skipMinCartCheck ?? undefined;
+					metadata = data.metadata ?? undefined;
 				}
 			} catch (error) {
 				sendCoralogixLog({
@@ -118,6 +134,9 @@ export const getServerSideProps = wrapper.getServerSideProps(
 				campaignId: campaignIdValue,
 				isSlotAvailable,
 				...(deepLink !== undefined ? { deepLink } : {}),
+				...(creditAmount !== undefined ? { creditAmount } : {}),
+				...(skipMinCartCheck !== undefined ? { skipMinCartCheck } : {}),
+				...(metadata !== undefined ? { metadata } : {}),
 			},
 		};
 	},

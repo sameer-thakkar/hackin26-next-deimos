@@ -50,6 +50,7 @@ import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
+	isCreatorsCampaignRoute,
 	isExperiencePageUrl,
 } from 'Utils/urlUtils';
 import { selectCityContext } from 'Utils/zustandUtils';
@@ -62,7 +63,6 @@ import { changeCurrency } from 'Actions/currency';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
-	CREATORS_CAMPAIGN_ROUTE,
 	HOW_IT_WORKS_SECTION_ID,
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
@@ -545,12 +545,7 @@ class HeaderElementsInner extends Component<
 
 	checkHowItWorksSection = () => {
 		if (isServer()) return;
-		if (
-			!doesCurrentRouteIncludeString(
-				CREATORS_CAMPAIGN_ROUTE,
-				this.props.location,
-			)
-		) {
+		if (!isCreatorsCampaignRoute(this.props.location)) {
 			if (this.state.showHowItWorksSection) {
 				this.setState({ showHowItWorksSection: false });
 			}
@@ -709,10 +704,7 @@ class HeaderElementsInner extends Component<
 			'/guarantee',
 			location,
 		);
-		const isCreatorsCampaignPage = doesCurrentRouteIncludeString(
-			CREATORS_CAMPAIGN_ROUTE,
-			location,
-		);
+		const isCreatorsCampaignPage = isCreatorsCampaignRoute(location);
 
 		const showHowItWorksButton =
 			isCreatorsCampaignPage && !transparentBar && showHowItWorksSection;

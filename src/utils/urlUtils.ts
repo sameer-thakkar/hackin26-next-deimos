@@ -12,11 +12,13 @@ import {
 	BOOKING_FLOW_STAGE,
 	CANONICAL_QUERY_WHITELIST,
 	COOKIE,
+	CREATORS_CAMPAIGN_ROUTE,
 	FILTER_AND_SORT_KEYS,
 	FILTER_SORT_AND_OFFSET_KEYS,
 	FLEXIBLE_START_TIME,
 	HEADOUT_HOST,
 	NEXT_NEW_PRODUCTS_PAGINATION,
+	PARTNER_CAMPAIGN_ROUTE,
 	QUERY_PARAM,
 	SORT_FILTER_KEYS,
 } from 'Constants/constants';
@@ -1286,3 +1288,7 @@ export const getScreenName = (pathname: string): string => {
 			return pathname;
 	}
 };
+
+export const isCreatorsCampaignRoute = (location: any) =>
+	doesCurrentRouteIncludeString(CREATORS_CAMPAIGN_ROUTE, location) ||
+	doesCurrentRouteIncludeString(PARTNER_CAMPAIGN_ROUTE, location);
