@@ -84,3 +84,17 @@ export const concatenateWith = (
 ): string => {
 	return items.join(concatWith);
 };
+
+/**
+ * Shallow equality check for two arrays — same length and `===` at every index.
+ * Useful for value-based memoization where the result is an array of primitives
+ * and we want to reuse the previous reference when the values match.
+ */
+export const arraysEqual = (a: any[], b: any[]) => {
+	if (a === b) return true;
+	if (a.length !== b.length) return false;
+	for (let i = 0; i < a.length; i++) {
+		if (a[i] !== b[i]) return false;
+	}
+	return true;
+};

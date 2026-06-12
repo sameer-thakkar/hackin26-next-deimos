@@ -36,6 +36,7 @@ import {
 } from 'Constants/constants';
 
 import type { MCartStore } from './crossSell/types';
+import { arraysEqual } from './arrayUtils';
 import { getCollectionListSortKey } from './collectionsUtils';
 
 /**
@@ -517,11 +518,10 @@ export const shouldEnableApplePay = (state: any) =>
 
 export const getDomainConfig = (state: any) => getConfigs(state);
 
-let availableProductIdsCache: {
-	byCardId: unknown;
-	productIds: unknown;
-	result: any[];
-} | null = null;
+// Filter runs every call (so the answer is always current) and we only
+// reuse the previous array reference when its values match — keeping
+// `shallowEqual` consumers stable without an unsafe ref-only cache.
+const availableProductIdsByList = new WeakMap<object, any[]>();
 
 export const getAvailableProductIds = (state: any, productIds: any) => {
 	if (!productIds || productIds.length === 0) {
@@ -529,20 +529,13 @@ export const getAvailableProductIds = (state: any, productIds: any) => {
 	}
 
 	const byCardId = state?.productStore?.byCardId;
-	const cache = availableProductIdsCache;
-	if (
-		cache &&
-		cache.byCardId === byCardId &&
-		cache.productIds === productIds
-	) {
-		return cache.result;
+	const result = productIds.filter((id: any) => byCardId?.[id]?.listingPrice);
+
+	const previous = availableProductIdsByList.get(productIds);
+	if (previous && arraysEqual(previous, result)) {
+		return previous;
 	}
-
-	const result = productIds.filter(
-		(id: any) => getProductCard(state, id)?.listingPrice,
-	);
-	availableProductIdsCache = { byCardId, productIds, result };
-
+	availableProductIdsByList.set(productIds, result);
 	return result;
 };
 
