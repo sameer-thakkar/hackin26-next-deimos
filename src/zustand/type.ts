@@ -1,6 +1,7 @@
 import type { StateCreator } from 'zustand';
 
 import type { TCitiesMap, TCity } from './entityTypes/city';
+import type { TAppSlice } from './slices/app';
 import type { TBlogsSlice } from './slices/blogs';
 import type { TCategoriesSlice } from './slices/categories';
 import type { TCategoryListSlice } from './slices/categoryList';
@@ -23,11 +24,13 @@ import type { TProductMeetingPointDetailsSlice } from './slices/productMeetingPo
 import type { TRequestContextSlice } from './slices/requestContext';
 import type { TReviewListSlice } from './slices/reviewList';
 import type { TReviewsSlice } from './slices/reviews';
+import type { TSearchResultsSlice } from './slices/searchResults';
 import type { TStarredCategoriesAndSubCategoriesSlice } from './slices/starredCategoriesAndSubCategories';
 import type { TSubCategorySlice } from './slices/subCategories';
 import type { TSubCategoryListSlice } from './slices/subCategoryList';
 
-export type TStoreState = TProductSlice &
+export type TStoreState = TAppSlice &
+	TProductSlice &
 	TCollectionSlice &
 	TCollectionBasicInfoSlice &
 	TCollectionSectionsMetadataSlice &
@@ -46,6 +49,7 @@ export type TStoreState = TProductSlice &
 	TSubCategoryListSlice &
 	TReviewsSlice &
 	TReviewListSlice &
+	TSearchResultsSlice &
 	TBlogsSlice &
 	TCitiesSlice &
 	TNearByCitiesSlice &

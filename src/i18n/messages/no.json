@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "Vi er like forundret som du er",
 		"NO_RESULT_SUBTITLE": "Prøv andre søkeord, eller ta en titt på de beste opplevelsene våre i stedet.",
 		"NO_RESULT_SUBTEXT": "Vi kunne ikke finne noe. Vil du prøve noe annet?",
-		"GO_HOME": "Tilbake til hjemmesiden"
+		"GO_HOME": "Tilbake til hjemmesiden",
+		"SHOWING_TOP_RESULTS": "Viser beste treff",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Lignende utvalg globalt",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Viser beste treff i {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Lignende treff utenfor {city}",
+		"CITY": "By"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "Denne nettleseren støttes ikke.",

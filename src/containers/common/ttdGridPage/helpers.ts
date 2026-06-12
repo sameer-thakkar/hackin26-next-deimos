@@ -49,9 +49,9 @@ export const mapProductToGridItem = ({
 			listingPrice: product.listingPrice,
 			urlSlug: product.urlSlug,
 		},
-		descriptor: extractProductCardDescriptors(
-			product.descriptors as TProductDescriptor[],
-		),
+		descriptor: extractProductCardDescriptors({
+			descriptors: product.descriptors as TProductDescriptor[],
+		}),
 		l1Booster: isHighlighted ? intl.t('PRODUCT_CARD.YOUR_PICK') : undefined,
 		href: bookingUrl,
 		onClick: onCardClick,

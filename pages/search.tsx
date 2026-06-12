@@ -41,6 +41,13 @@ const SearchListPageMobile = dynamic(
 		),
 	{ ssr: false },
 );
+const SearchPageV2 = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "search-page-v2" */ 'Containers/common/searchPageV2'
+		).then(m => m.SearchPageV2),
+	{ ssr: false },
+);
 
 const SearchListPageElements = (props: any) => {
 	const router = useRouter();
@@ -55,10 +62,24 @@ const SearchListPageElements = (props: any) => {
 	);
 	const mergedProps = { ...props, params: mergedParams };
 
-	if (props.deviceType === DEVICE_TYPE.DESKTOP)
-		return <SearchListPageDesktop {...mergedProps} />;
+	// TODO: Temporary change for investor presentations  :')
+	// const { variant, isLoading } = useABTesting({
+	// 	experimentName: EXPERIMENT_NAMES.SRP_REVAMP_EXPERIMENT,
+	// });
 
-	return <SearchListPageMobile {...mergedProps} />;
+	// if (isLoading && !props.isBot) return <BrandLoader isLoading />;
+
+	const isMobile = props.deviceType !== DEVICE_TYPE.DESKTOP;
+
+	// if (variant === VARIANTS.TREATMENT) {
+	return <SearchPageV2 {...mergedProps} isMobile={isMobile} />;
+	// }
+
+	// if (!isMobile) {
+	// 	return <SearchListPageDesktop {...mergedProps} />;
+	// }
+
+	// return <SearchListPageMobile {...mergedProps} />;
 };
 
 export const getServerSideProps = wrapper.getServerSideProps(

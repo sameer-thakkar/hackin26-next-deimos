@@ -36,7 +36,11 @@ import { getDetailedCollectionData } from 'Utils/categoryUtils';
 import { getCollectionLimit } from 'Utils/collectionsUtils';
 import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
 import { endSearchSession } from 'Utils/searchSession';
-import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
+import {
+	getCombinedSearchResults,
+	getSearchPageUrl,
+	searchInputFocusHandler,
+} from 'Utils/searchUtils';
 import {
 	getActiveModal,
 	getAllCollectionIds,
@@ -96,6 +100,8 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		currentPage: getCurrentPage(state),
 	}));
 	const dispatch = useAppDispatch();
+	const searchPrefillQuery = useZStore(s => s.searchPrefillQuery);
+	const setSearchPrefillQuery = useZStore(s => s.setSearchPrefillQuery);
 
 	const inputRef = useRef() as MutableRefObject<HTMLInputElement>;
 	const resultsContainerRef = useRef() as MutableRefObject<HTMLDivElement>;
@@ -262,6 +268,18 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 	}, [shouldFetchClosebyCities, currentCity?.cityCode, dispatch, lang]);
 
 	useDidUpdateEffect(() => {
+		if (searchPrefillQuery) {
+			setUniversalInputValue(searchPrefillQuery);
+			setIsUniversalSearchInputFocused(true);
+			setSearchPrefillQuery(null);
+			if (inputRef.current) {
+				searchInputFocusHandler({
+					searchInput: inputRef.current,
+					timeout: 320,
+				});
+			}
+			return;
+		}
 		inputRef.current?.blur();
 		setUniversalInputValue('');
 	}, [activeModal]);
@@ -404,7 +422,12 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 							handleResultsClick={handleResultsClick}
 						/>
 
-						<Conditional if={combinedSearchResults.length}>
+						<Conditional
+							if={
+								combinedSearchResults.length &&
+								universalInputValue?.trim()?.length
+							}
+						>
 							<Link
 								prefetch={false}
 								href={searchPageUrl}

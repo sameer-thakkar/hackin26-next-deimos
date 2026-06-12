@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "We're as puzzled as you are",
 		"NO_RESULT_SUBTITLE": "Try different keywords or explore our top experiences instead.",
 		"NO_RESULT_SUBTEXT": "我们什么也找不到。试试别的？",
-		"GO_HOME": "回主页"
+		"GO_HOME": "回主页",
+		"SHOWING_TOP_RESULTS": "Showing top results",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Related collections worldwide",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Showing top results in {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Similar results beyond {city}",
+		"CITY": "城市"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "啊哦.不支持此浏览器",

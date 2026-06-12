@@ -12,6 +12,7 @@ export const APP_ROUTES = {
 	VOUCHER: '/voucher',
 	TTD: '-ttd-',
 	TTD_LANDING: '/ttd/',
+	SEARCH: '/search',
 } as const;
 
 export const APP_DURATION_MS = {

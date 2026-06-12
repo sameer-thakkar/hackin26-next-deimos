@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "Jesteśmy tak samo zdziwieni jak Ty",
 		"NO_RESULT_SUBTITLE": "Wypróbuj inne słowa kluczowe lub zapoznaj się z naszymi popularnymi wycieczkami.",
 		"NO_RESULT_SUBTEXT": "Nie mogliśmy nic znaleźć. Spróbować czegoś innego?",
-		"GO_HOME": "Wróć na stronę główną"
+		"GO_HOME": "Wróć na stronę główną",
+		"SHOWING_TOP_RESULTS": "Wyświetlanie najlepszych wyników",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Powiązane kolekcje z całego świata",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Najlepsze wyniki w: {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Podobne wyniki poza: {city}",
+		"CITY": "Miasto"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "Oj, ta przeglądarka nie jest obsługiwana.",

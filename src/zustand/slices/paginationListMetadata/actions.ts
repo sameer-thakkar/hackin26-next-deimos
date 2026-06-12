@@ -2,6 +2,7 @@ import type { TStateCreator } from 'Zustand/type';
 
 import type {
 	TPaginationListMetadataActions,
+	TPaginationListType,
 	TPaginationMetadata,
 } from './types';
 
@@ -9,7 +10,7 @@ export const paginationListMetadataStoreActions: TStateCreator<
 	TPaginationListMetadataActions
 > = set => ({
 	setPaginationMetadata: (
-		listType: 'productList',
+		listType: TPaginationListType,
 		key: string,
 		metadata: TPaginationMetadata,
 	) => {
@@ -17,7 +18,7 @@ export const paginationListMetadataStoreActions: TStateCreator<
 			state.paginationListMetadata[listType][key] = metadata;
 		});
 	},
-	clearPaginationMetadata: (listType: 'productList', key: string) => {
+	clearPaginationMetadata: (listType: TPaginationListType, key: string) => {
 		set(state => {
 			delete state.paginationListMetadata[listType][key];
 		});

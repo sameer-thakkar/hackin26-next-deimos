@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "Biz de sizin kadar şaşkınız",
 		"NO_RESULT_SUBTITLE": "Farklı arama terimleri kullanın ya da popüler deneyimlerimizi inceleyin.",
 		"NO_RESULT_SUBTEXT": "Sonuç bulamadık. Farklı bir arama yapalım mı?",
-		"GO_HOME": "Ana Sayfaya Git"
+		"GO_HOME": "Ana Sayfaya Git",
+		"SHOWING_TOP_RESULTS": "Öne çıkan sonuçlar",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Dünya geneli koleksiyonlar",
+		"SHOWING_TOP_RESULTS_IN_CITY": "{city} öne çıkanları",
+		"SIMILAR_RESULTS_BEYOND_CITY": "{city} dışı benzer sonuçlar",
+		"CITY": "Şehir"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "Maalesef bu tarayıcı desteklenmiyor.",

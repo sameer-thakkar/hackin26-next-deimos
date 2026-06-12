@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "Estamos tão surpresos quanto você",
 		"NO_RESULT_SUBTITLE": "Tente usar palavras-chave diferentes ou explore nossas principais experiências.",
 		"NO_RESULT_SUBTEXT": "Não encontramos nenhuma experiência que coincida com a sua busca. Quer tentar outro termo?",
-		"GO_HOME": "Ir para a Página Inicial"
+		"GO_HOME": "Ir para a Página Inicial",
+		"SHOWING_TOP_RESULTS": "Principais resultados",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Experiências semelhantes",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Melhores resultados em {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Experiências perto de {city}",
+		"CITY": "Cidade"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "Ops, este navegador não é compatível.",

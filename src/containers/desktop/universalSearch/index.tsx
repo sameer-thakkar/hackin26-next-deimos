@@ -1,5 +1,11 @@
 import type { MutableRefObject } from 'react';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Router from 'next/router';
@@ -10,6 +16,7 @@ import { ScreenReaderOnlyText } from '@headout/espeon/components/common/ScreenRe
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { PrefilledSearchBar } from 'Components/common/prefilledSearchBar';
 import RenderOneOf from 'Components/common/renderOneOf';
 import SearchPlaceholder from 'Components/common/searchPlaceholder';
 
@@ -24,12 +31,17 @@ import {
 	handleSearchBarDropdownEvent,
 	handleSearchResultsClick,
 } from 'Utils/analytics';
+import { APP_ROUTES } from 'Utils/app/constants';
 import { scrollElementToBelowHeader } from 'Utils/gen';
 import { getRecentEntitiesFromLocalStore } from 'Utils/localStorageUtils';
 import { endSearchSession } from 'Utils/searchSession';
 import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
 import { getCurrentLanguageCode, getDomainConfig } from 'Utils/stateUtils';
-import { isHomePageUrl } from 'Utils/urlUtils';
+import {
+	checkRouteMatch,
+	getFirstQueryValue,
+	isHomePageUrl,
+} from 'Utils/urlUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -88,6 +100,14 @@ const UniversalSearch = ({
 		useState(false);
 	const [searchResultsAnnouncement, setSearchResultsAnnouncement] =
 		useState('');
+	const isSearchResultsPage = checkRouteMatch(APP_ROUTES.SEARCH, location);
+	const prefillText = useMemo(
+		() =>
+			isSearchResultsPage
+				? getFirstQueryValue(location?.query?.q) || undefined
+				: undefined,
+		[isSearchResultsPage, location?.query?.q],
+	);
 
 	const {
 		isFetchingResults,
@@ -198,7 +218,8 @@ const UniversalSearch = ({
 				? ANALYTICS_PROPERTIES.ENTER_KEY
 				: ANALYTICS_PROPERTIES.SEARCH_BUTTON,
 		});
-		if (searchPageUrl && universalInputValue) Router.push(searchPageUrl);
+		if (searchPageUrl && universalInputValue?.trim()?.length)
+			Router.push(searchPageUrl);
 	};
 
 	const handleResultsClick = ({
@@ -229,6 +250,12 @@ const UniversalSearch = ({
 		handleResultsClick({
 			searchType: ANALYTICS_PROPERTIES.SEARCH_QUERY,
 		});
+
+	const handlePrefillClick = () => {
+		if (!prefillText) return;
+		setUniversalInputValue(prefillText);
+		handleSearchFocus();
+	};
 
 	const handleKeyBoardKeys = (event: React.KeyboardEvent) => {
 		const { key } = event;
@@ -305,12 +332,14 @@ const UniversalSearch = ({
 		universalInputValue,
 	});
 	const showSearchResultsPageLink =
-		universalInputValue && combinedSearchResults.length;
+		universalInputValue?.trim()?.length && combinedSearchResults.length;
 	const noResultsFound =
 		universalInputValue.length > 0 &&
 		!isFetchingResults &&
 		!combinedSearchResults.length;
 	const isLeftLayout = searchLocation === SEARCH_LOCATION.LEFT;
+	const showPrefillBar =
+		!isUniversalSearchInputFocused && !universalInputValue && !!prefillText;
 
 	// Update ARIA live region announcements for search results
 	useEffect(() => {
@@ -372,9 +401,18 @@ const UniversalSearch = ({
 				<Conditional
 					if={!isUniversalSearchInputFocused && !universalInputValue}
 				>
-					<SearchPlaceholder
-						itemFontLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-					/>
+					<RenderOneOf
+						positionalConditions={[!!prefillText, !prefillText]}
+					>
+						<PrefilledSearchBar
+							query={prefillText ?? ''}
+							variant='overlay'
+							onClick={handlePrefillClick}
+						/>
+						<SearchPlaceholder
+							itemFontLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						/>
+					</RenderOneOf>
 				</Conditional>
 				<input
 					id={UNIVERSAL_SEARCH_ID}
@@ -388,22 +426,24 @@ const UniversalSearch = ({
 					ref={inputRef}
 					aria-label={intl.t('CITY_SEARCH_PAGE.HEADING')}
 				/>
-				<RenderOneOf
-					positionalConditions={[
-						!universalInputValue,
-						Boolean(universalInputValue),
-					]}
-				>
-					<SmallSearchIconSvg
-						onClick={handleSearchFocus}
-						className={'search-helper-icon'}
-					/>
-					<CloseSVGIcon
-						onClick={handleClearInput}
-						role='button'
-						className={'search-helper-icon'}
-					/>
-				</RenderOneOf>
+				<Conditional if={!showPrefillBar}>
+					<RenderOneOf
+						positionalConditions={[
+							!universalInputValue,
+							Boolean(universalInputValue),
+						]}
+					>
+						<SmallSearchIconSvg
+							onClick={handleSearchFocus}
+							className={'search-helper-icon'}
+						/>
+						<CloseSVGIcon
+							onClick={handleClearInput}
+							role='button'
+							className={'search-helper-icon'}
+						/>
+					</RenderOneOf>
+				</Conditional>
 			</StyledUniversalSearchWrapper>
 
 			{/* ARIA live region for announcing dynamic search result changes */}

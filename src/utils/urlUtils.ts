@@ -953,6 +953,16 @@ export const getCurrentUrl = (req: any) =>
 		req.originalUrl
 	}`;
 
+export const appendQueryValueToURL = (
+	url: string | null | undefined,
+	queryName: string,
+	queryValue: string,
+): string | null | undefined => {
+	if (!url) return url;
+	const separator = url.includes('?') ? '&' : '?';
+	return `${url}${separator}${queryName}=${encodeURIComponent(queryValue)}`;
+};
+
 export const addFilterAndSortingKeys = (query: Record<string, any>) => {
 	const newQuery = {};
 	FILTER_SORT_AND_OFFSET_KEYS.forEach(key => {

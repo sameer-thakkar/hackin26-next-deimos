@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "We're as puzzled as you are",
 		"NO_RESULT_SUBTITLE": "Try different keywords or explore our top experiences instead.",
 		"NO_RESULT_SUBTEXT": "We couldn’t find anything. Try something else?",
-		"GO_HOME": "Go Home"
+		"GO_HOME": "Go Home",
+		"SHOWING_TOP_RESULTS": "Showing top results",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Related collections worldwide",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Showing top results in {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Similar results beyond {city}",
+		"CITY": "City"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "Uh oh, this browser is not supported.",

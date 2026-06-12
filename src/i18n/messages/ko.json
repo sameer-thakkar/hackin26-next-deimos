@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "We're as puzzled as you are",
 		"NO_RESULT_SUBTITLE": "Try different keywords or explore our top experiences instead.",
 		"NO_RESULT_SUBTEXT": "아무것도 찾을 수 없었습니다. 다른 것을 시도해 보시겠습니까?",
-		"GO_HOME": "홈"
+		"GO_HOME": "홈",
+		"SHOWING_TOP_RESULTS": "Showing top results",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Related collections worldwide",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Showing top results in {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Similar results beyond {city}",
+		"CITY": "도시"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "해당 브라우저는 지원되지 않습니다.",

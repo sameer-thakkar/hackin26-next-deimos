@@ -7,5 +7,6 @@ export const paginationListMetadataStoreState: TStateCreator<
 > = () => ({
 	paginationListMetadata: {
 		productList: {},
+		collectionList: {},
 	},
 });

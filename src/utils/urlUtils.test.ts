@@ -2,6 +2,7 @@ import Router from 'next/router';
 import MockDate from 'mockdate';
 
 import {
+	appendQueryValueToURL,
 	getCouponCodeFromUrl,
 	getDateFromUrl,
 	getLocationObjectFromRouter,
@@ -126,6 +127,23 @@ describe('test urlUtils', () => {
 		expect(getLocationObjectFromRouter(query, pathname, asPath)).toEqual(
 			expected,
 		);
+	});
+
+	it('util > appendQueryValueToURL', () => {
+		expect(appendQueryValueToURL('/path/', 'ref', 'search')).toBe(
+			'/path/?ref=search',
+		);
+		expect(appendQueryValueToURL('/path?q=foo', 'ref', 'search')).toBe(
+			'/path?q=foo&ref=search',
+		);
+		expect(
+			appendQueryValueToURL('/path/', 'sq', 'Boat tours & cruises'),
+		).toBe('/path/?sq=Boat%20tours%20%26%20cruises');
+		expect(appendQueryValueToURL('', 'ref', 'search')).toBe('');
+		expect(
+			appendQueryValueToURL(undefined, 'ref', 'search'),
+		).toBeUndefined();
+		expect(appendQueryValueToURL(null, 'ref', 'search')).toBeNull();
 	});
 
 	describe('page query navigation helpers', () => {

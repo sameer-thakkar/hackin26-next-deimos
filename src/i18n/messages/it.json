@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "Anche noi siamo perplessi",
 		"NO_RESULT_SUBTITLE": "Prova con parole chiave diverse o scopri le nostre migliori esperienze.",
 		"NO_RESULT_SUBTEXT": "Non abbiamo trovato nessuna esperienza che corrisponda alla tua ricerca.",
-		"GO_HOME": "Torna alla Home page"
+		"GO_HOME": "Torna alla Home page",
+		"SHOWING_TOP_RESULTS": "Le esperienze più amate",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Esperienze simili",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Le esperienze più amate a {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Continua a esplorare oltre {city}",
+		"CITY": "Città"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "Ops, questo browser non è supportato.",

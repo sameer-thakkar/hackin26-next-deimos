@@ -1,6 +1,7 @@
+import type { TProductCard } from '@headout/espeon/types';
+
 export type {
 	TListingPrice,
-	TProductCard as TProduct,
 	TProductCancellationPolicy,
 	TProductCardCity as TProductCity,
 	TProductCardContent as TProductContent,
@@ -9,6 +10,20 @@ export type {
 	TProductCardRatings as TProductRatings,
 	TProductCardSchedule as TProductSchedule,
 } from '@headout/espeon/types';
+
+/**
+ * Origin of a search product card result, returned by
+ * `/api/v3/search/product-cards/`. `ALGOLIA` = query match from the Algolia
+ * index; `SYNC_STORE` = appended from the city-popularity (city list) source.
+ */
+export type TProductCardSource = 'ALGOLIA' | 'SYNC_STORE';
+
+/**
+ * Espeon's `TProductCard` plus the optional SRP-only `source` field
+ */
+export type TProduct = TProductCard & {
+	source?: TProductCardSource;
+};
 
 export type TMediaResourceType =
 	| 'CITY_BANNER_IMAGE'

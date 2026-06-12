@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "Wir sind ebenso verwirrt wie Sie",
 		"NO_RESULT_SUBTITLE": "Versuchen Sie es mit anderen Suchbegriffen oder durchstöbern Sie unsere Top-Erlebnisse.",
 		"NO_RESULT_SUBTEXT": "Wir konnten keine Erlebnisse zu Ihrer Suche finden.",
-		"GO_HOME": "Zurück zur Homepage"
+		"GO_HOME": "Zurück zur Homepage",
+		"SHOWING_TOP_RESULTS": "Top-Ergebnisse",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Ähnliche Erlebnisse weltweit",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Top-Ergebnisse in {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Ergebnisse außerhalb von {city}",
+		"CITY": "Stadt"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "Oh nein, dieser Browser wird leider nicht unterstützt.",

@@ -4,6 +4,7 @@ import { immer } from 'zustand/middleware/immer';
 
 import { isProductionEnvironment } from 'Utils/envUtils';
 
+import { appSlice } from './slices/app';
 import { blogsSlice } from './slices/blogs';
 import { categoriesSlice } from './slices/categories';
 import { categoryListSlice } from './slices/categoryList';
@@ -26,12 +27,14 @@ import { productMeetingPointDetailsSlice } from './slices/productMeetingPointDet
 import { requestContextSlice } from './slices/requestContext';
 import { reviewListSlice } from './slices/reviewList';
 import { reviewsSlice } from './slices/reviews';
+import { searchResultsSlice } from './slices/searchResults';
 import { starredCategoriesAndSubCategoriesSlice } from './slices/starredCategoriesAndSubCategories';
 import { subCategorySlice } from './slices/subCategories';
 import { subCategoryListSlice } from './slices/subCategoryList';
 import type { TStoreState } from './type';
 
 const slices = [
+	appSlice,
 	productSlice,
 	collectionSlice,
 	collectionBasicInfoSlice,
@@ -51,6 +54,7 @@ const slices = [
 	subCategoryListSlice,
 	reviewsSlice,
 	reviewListSlice,
+	searchResultsSlice,
 	blogsSlice,
 	citiesSlice,
 	nearByCitiesSlice,

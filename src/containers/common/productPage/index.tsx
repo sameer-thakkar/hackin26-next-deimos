@@ -1,4 +1,4 @@
-import { Component, type ComponentType,useMemo } from 'react';
+import { Component, type ComponentType, useMemo } from 'react';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCityByCode,

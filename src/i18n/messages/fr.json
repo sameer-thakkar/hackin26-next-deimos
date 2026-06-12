@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "Nous sommes aussi confus que vous...",
 		"NO_RESULT_SUBTITLE": "Essayez d'autres mots-clés ou découvrez nos meilleures expériences à la place.",
 		"NO_RESULT_SUBTEXT": "Nous n'avons pas trouvé d'expériences correspondant à votre recherche.",
-		"GO_HOME": "Retour au menu principal"
+		"GO_HOME": "Retour au menu principal",
+		"SHOWING_TOP_RESULTS": "Meilleurs résultats",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Expériences similaires",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Meilleurs résultats à {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Autres expériences à {city}",
+		"CITY": "Ville"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "Oh oh, ce navigateur n'est pas supporté.",

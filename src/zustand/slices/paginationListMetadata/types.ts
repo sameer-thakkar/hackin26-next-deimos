@@ -4,9 +4,11 @@ export type TPaginationMetadata = {
 	nextOffset: number | null;
 };
 
+export type TPaginationListType = 'productList' | 'collectionList';
+
 export type TPaginationListMetadataState = {
 	paginationListMetadata: {
-		productList: {
+		[K in TPaginationListType]: {
 			[key: string]: TPaginationMetadata;
 		};
 	};
@@ -14,11 +16,14 @@ export type TPaginationListMetadataState = {
 
 export type TPaginationListMetadataActions = {
 	setPaginationMetadata: (
-		listType: 'productList',
+		listType: TPaginationListType,
 		key: string,
 		metadata: TPaginationMetadata,
 	) => void;
-	clearPaginationMetadata: (listType: 'productList', key: string) => void;
+	clearPaginationMetadata: (
+		listType: TPaginationListType,
+		key: string,
+	) => void;
 };
 
 export type TPaginationListMetadataSlice = TPaginationListMetadataState &

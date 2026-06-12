@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "We're as puzzled as you are",
 		"NO_RESULT_SUBTITLE": "Try different keywords or explore our top experiences instead.",
 		"NO_RESULT_SUBTEXT": "何も見つからなかった。何か他のことを試してみる？",
-		"GO_HOME": "ホームページに戻る"
+		"GO_HOME": "ホームページに戻る",
+		"SHOWING_TOP_RESULTS": "Showing top results",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Related collections worldwide",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Showing top results in {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Similar results beyond {city}",
+		"CITY": "都市"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "エラー.このブラウザをサポートしません",

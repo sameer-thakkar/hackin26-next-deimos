@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "Vi er lige så forundrede som dig",
 		"NO_RESULT_SUBTITLE": "Prøv andre søgeord, eller udforsk vores topoplevelser i stedet.",
 		"NO_RESULT_SUBTEXT": "Vi kunne ikke finde noget. Vil du prøve noget andet?",
-		"GO_HOME": "Gå til start"
+		"GO_HOME": "Gå til start",
+		"SHOWING_TOP_RESULTS": "Viser populære resultater",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Relaterede samlinger",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Viser bedste resultater i {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Lignende steder ud over {city}",
+		"CITY": "By"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "Åh nej, denne browser understøttes ikke.",

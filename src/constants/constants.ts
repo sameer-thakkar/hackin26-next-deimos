@@ -454,6 +454,7 @@ export const CUSTOM_HEADER = {
 	UK_EXTRA_CHARGE_PRICE_TRANSPARENCY_HEADER:
 		'x-headout-price-transparency-enabled',
 	SEARCH_SORT_CAT_SUB_CAT: 'x-headout-search-sort-cat-subcat',
+	SRP_REVAMP: 'x-headout-srp-revamp',
 };
 
 export const CHANNEL_NAME_ID_MAP = {
@@ -3774,6 +3775,8 @@ export const EMPTY_STATE_IMAGS = {
 	NO_SAVED_CARD_DESKTOP: '/static/svg/desktop/cardImg.svg',
 	NO_SEARCH_RESULTS:
 		'https://cdn-imgix-open.headout.com/portal-illustrations/search-results-not-found.png',
+	NO_SEARCH_RESULTS_NEW:
+		'https://cdn-imgix-open.headout.com/portal-illustrations/search_no_results_illustration.png',
 };
 
 export const CURRENT_PAGE_URL = '#';

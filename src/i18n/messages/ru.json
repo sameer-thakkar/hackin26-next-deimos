@@ -827,7 +827,12 @@
 		"NO_RESULT_TITLE": "Мы озадачены так же, как и вы",
 		"NO_RESULT_SUBTITLE": "Попробуйте другие ключевые слова или посмотрите наши лучшие предложения.",
 		"NO_RESULT_SUBTEXT": "Мы ничего не смогли найти. Найти что-то другое?",
-		"GO_HOME": "Перейти на главную"
+		"GO_HOME": "Перейти на главную",
+		"SHOWING_TOP_RESULTS": "Лучшие результаты для вас",
+		"RELATED_COLLECTIONS_WORLDWIDE": "Похожие коллекции в мире",
+		"SHOWING_TOP_RESULTS_IN_CITY": "Лучшие результаты в {city}",
+		"SIMILAR_RESULTS_BEYOND_CITY": "Похожие результаты вне {city}",
+		"CITY": "Город"
 	},
 	"NOT_SUPPORTED_POPUP": {
 		"TITLE": "Ох, этот браузер не поддерживается.",

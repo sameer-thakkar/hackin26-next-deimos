@@ -8,7 +8,7 @@ import {
 } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box } from '@headout/eevee';
 
 import type {
 	TProductSectionShowMoreArgs,
@@ -18,6 +18,7 @@ import type {
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
+import { PrefilledSearchBar } from 'Components/common/prefilledSearchBar';
 
 import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { useAppSelector } from 'Hooks/useAppSelector';
@@ -32,11 +33,8 @@ import {
 	sendAnalyticsSearchEvents,
 } from 'Utils/searchListPage';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
-import type { TIntlAdapter } from 'I18n/types';
-import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductSection = dynamic(
 	() =>
@@ -63,29 +61,9 @@ const SearchPageWrapper = styled.div`
 	})}
 `;
 
-const SearchedQueryContainer = styled.div`
-	${getRemValuesForStyling({
-		'margin-left': 24,
-		'margin-bottom': 24,
-	})}
-`;
-
-const SearchedQueryTranslated = styled.article`
-	display: inline;
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-	color: ${colors.GREY_DS.G2};
-`;
-
-const SearchedQuery = styled.article`
-	display: inline;
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-	color: ${colors.GREY_DS.G2};
-`;
-
 type TProps = TSearchListPageProps;
 
 type TSearchListPageInnerProps = TProps & {
-	intl: TIntlAdapter;
 	zState: TSearchListZState;
 };
 
@@ -168,7 +146,6 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
 			zState: { cities },
-			intl,
 			helmetFunctions,
 			cityCode = '',
 			params: { lang = 'en' } = {},
@@ -213,12 +190,9 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 		return (
 			<SearchPageWrapper>
 				<HelmetUtilities {...helmetFunctions} />
-				<SearchedQueryContainer>
-					<SearchedQueryTranslated>
-						{intl.t('SEARCH_LIST_PAGE.SHOWING_RESULTS')}{' '}
-					</SearchedQueryTranslated>
-					<SearchedQuery>{query}</SearchedQuery>
-				</SearchedQueryContainer>
+				<Box padding='[0 token(spacing.space.20)]'>
+					<PrefilledSearchBar query={searchQuery} />
+				</Box>
 				<Conditional if={hasCityBasedSearchResults}>
 					<ProductSection
 						searchResults={cityBasedSearchResults}
@@ -275,14 +249,12 @@ const ConnectedSearchListPage = (ownProps: any) => {
 };
 
 const SearchListPage = (props: TProps) => {
-	const intl = useIntlAdapter();
 	const currentCityCode = useZStore(getZCurrentCityCode);
 	const cities = useZStore(getZCitiesMap);
 
 	return (
 		<ConnectedSearchListPage
 			{...props}
-			intl={intl}
 			zState={{
 				currentCityCode,
 				cities,

@@ -51,7 +51,10 @@ const SearchPageWrapper = styled.div`
 		}
 	}
 
+	padding-top: ${token('spacing.space.32')};
+
 	@media (max-width: 768px) {
+		padding-top: 0px;
 		/* 60px gap between every section on mobile */
 		gap: 3.75rem;
 

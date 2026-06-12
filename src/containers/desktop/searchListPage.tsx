@@ -1,15 +1,10 @@
 import React, { Component, useMemo } from 'react';
 import dynamic from 'next/dynamic';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 import {
 	getCitiesMap as getZCitiesMap,
 	getCurrentCityCode as getZCurrentCityCode,
 } from 'Zustand/slices/cities/utils';
 import { useZStore } from 'Zustand/ZustandProvider';
-
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { token } from '@headout/pixie/tokens';
 
 import type {
 	TProductSectionShowMoreArgs,
@@ -19,7 +14,6 @@ import type {
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
 
 import { useAppDispatch } from 'Hooks/useAppDispatch';
 import { useAppSelector } from 'Hooks/useAppSelector';
@@ -33,10 +27,6 @@ import {
 	mapStateToProps,
 	sendAnalyticsSearchEvents,
 } from 'Utils/searchListPage';
-import type { TIntlAdapter } from 'I18n/types';
-import { useIntlAdapter } from 'I18n/useIntlAdapter';
-
-import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductCollectionSection = dynamic(
 	() =>
@@ -51,23 +41,9 @@ const NoSearchResultFound = dynamic(
 		),
 );
 
-const SearchedQueryHeading = styled.div`
-	width: 75rem;
-	margin: 1.5rem auto 1rem;
-	h2 {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
-		color: ${token('colors.semantic.text.grey.1')};
-		span.bold-text {
-			font-size: inherit;
-			font-weight: 500;
-		}
-	}
-`;
-
 type TProps = TSearchListPageProps;
 
 type TSearchListPageInnerProps = TProps & {
-	intl: TIntlAdapter;
 	zState: TSearchListZState;
 };
 
@@ -148,7 +124,6 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
 			zState: { cities },
-			intl,
 			helmetFunctions,
 			query,
 			cityCode = '',
@@ -192,15 +167,6 @@ class SearchListPageElementsInner extends Component<TSearchListPageInnerProps> {
 		return (
 			<div className='search-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-
-				<Conditional if={query}>
-					<SearchedQueryHeading>
-						<LH2>
-							{intl.t('SEARCH_LIST_PAGE.SHOWING_RESULTS')}{' '}
-							<span className='bold-text'>{query}</span>{' '}
-						</LH2>
-					</SearchedQueryHeading>
-				</Conditional>
 
 				<Conditional if={!!hasCityBasedSearchResults}>
 					<ProductCollectionSection
@@ -258,14 +224,12 @@ const ConnectedSearchListPage = (ownProps: any) => {
 };
 
 const SearchListPage = (props: TProps) => {
-	const intl = useIntlAdapter();
 	const currentCityCode = useZStore(getZCurrentCityCode);
 	const cities = useZStore(getZCitiesMap);
 
 	return (
 		<ConnectedSearchListPage
 			{...props}
-			intl={intl}
 			zState={{
 				currentCityCode,
 				cities,

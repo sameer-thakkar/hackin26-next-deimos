@@ -764,7 +764,8 @@ class HeaderElementsInner extends Component<
 								!isGuaranteePage &&
 								!isStudentDiscountPage &&
 								!this.showHeaderLanguageOnly() &&
-								!isCreatorsCampaignPage
+								!isCreatorsCampaignPage &&
+								currentPage !== PAGE_TYPE.SEARCH_LIST
 							}
 						>
 							<HeaderElementSection

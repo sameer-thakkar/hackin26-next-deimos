@@ -266,6 +266,9 @@ export const ANALYTICS_PROPERTIES = {
 		PRODUCT_SOURCE: 'Product Source',
 	},
 	SCREEN_NAME: 'Screen Name',
+	OFFSET: 'Offset',
+	CITY_CONTEXT: 'City Context',
+	ZONE: 'Zone',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -278,6 +281,10 @@ export const ANALYTICS_EVENTS = {
 	EXPERIENCE_CARD_CLICKED: 'Experience Card Clicked',
 	CATEGORY_TAB_CLICKED: 'Category Tab Clicked',
 	POPUP_SHOWN: 'Popup Shown',
+	FILTER_PILL_CLICKED: 'Filter Pill Clicked',
+	OVERALL_FILTER_APPLIED: 'Overall Filter Applied',
+	PRODUCT_CAROUSEL_SCROLLED: 'Product Carousel Scrolled',
+	COLLECTION_CAROUSEL_SCROLLED: 'Collection Carousel Scrolled',
 	CHECKOUT_PAGE: {
 		PRICE_CHANGE_BANNER_CLOSED: 'Price Change Banner Closed',
 		POPUP_CTA_CLICKED: 'Checkout Page Popup CTA Clicked',

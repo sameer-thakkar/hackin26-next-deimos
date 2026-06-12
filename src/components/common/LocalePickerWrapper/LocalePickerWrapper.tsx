@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import Router, { useRouter } from 'next/router';
+import { useRouter } from 'next/router';
 import { getDestinationCurrencyCode } from 'Zustand/slices/cities/utils';
 import { getAllCollectionBasicInfos } from 'Zustand/slices/collectionBasicInfo';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -103,9 +103,7 @@ export const LocalePickerWrapper = ({
 			// Patch to handle choose alternative screen breaking until it is shifted to zapdos
 			if (location?.pathname?.includes?.('/choose-alternative')) {
 				window.location.href = newLanguagePath;
-			}
-			else
-				router.replace(newLanguagePath);
+			} else router.replace(newLanguagePath);
 
 			notify.showConfirmation({
 				text: intl.formatMessage(

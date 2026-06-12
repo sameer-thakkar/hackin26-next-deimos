@@ -30,3 +30,6 @@ export const getAppleLoginErrorMessage = (error: any): string => {
 		'Unknown error'
 	);
 };
+
+export const isAbortError = (err: unknown): boolean =>
+	err instanceof DOMException && err.name === 'AbortError';
