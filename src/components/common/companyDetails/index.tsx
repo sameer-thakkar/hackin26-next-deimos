@@ -6,7 +6,7 @@ import { getBaseUrl } from 'Utils/urlUtils';
 import CompanyDetailsContent from './CompanyDetailsContent';
 
 const title = 'Company details';
-const canonicalUrl = `${getBaseUrl()}/company details/`;
+const canonicalUrl = `${getBaseUrl()}/company-details/`;
 const isIndexed = true;
 
 const CompanyDetails = () => {
