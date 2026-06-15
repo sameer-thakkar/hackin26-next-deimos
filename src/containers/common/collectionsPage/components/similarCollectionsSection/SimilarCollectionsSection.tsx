@@ -37,6 +37,7 @@ import {
 
 import { SimilarCollectionsSectionSkeleton } from './components/SimilarCollectionsSectionSkeleton';
 import {
+	collectionCardOverrideStyles,
 	pageSectionHeadingRightElementStyles,
 	pageSectionOverrideStyles,
 	similarCollectionsSectionStyles,
@@ -217,6 +218,7 @@ export const SimilarCollectionsSection = ({
 								}
 								pricePrefix={intl.t('FROM')}
 								isBot={isBotRequest}
+								overrideStyles={collectionCardOverrideStyles}
 							/>
 						</Box>
 					))}

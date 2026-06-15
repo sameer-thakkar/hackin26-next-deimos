@@ -1,4 +1,4 @@
-import { sva } from '@headout/pixie/css';
+import { css, sva } from '@headout/pixie/css';
 
 export const pageSectionOverrideStyles = sva({
 	slots: ['root', 'content'],
@@ -128,3 +128,11 @@ export const similarCollectionsSectionStyles = sva({
 		},
 	},
 });
+
+export const collectionCardOverrideStyles = {
+	image: css.raw({
+		_desktop: {
+			width: '[100%]',
+		},
+	}),
+};
