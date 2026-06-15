@@ -85,6 +85,7 @@ import { changeCurrency } from 'Actions/currency';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ALL_COLLECTIONS,
+	DEFAULT_LANG,
 	DESKTOP_HEADER_CLASSNAME,
 	DESKTOP_HEADER_Z_INDEX,
 	GLOBAL_CITY_CODE,
@@ -965,7 +966,8 @@ class HeaderElementsInner extends React.Component<
 
 	getProductClickUrl = () => {
 		const { paramLang, currentCityCode } = this.props;
-		const langPrefix = paramLang ? `/${paramLang}` : '';
+		const langPrefix =
+			paramLang && paramLang !== DEFAULT_LANG ? `/${paramLang}` : '';
 		return `${langPrefix}/tours/${getWebPathString(
 			currentCityCode || 'NEW_YORK',
 		)}?sort-type=${SORT_TYPE.POPULARITY}`;

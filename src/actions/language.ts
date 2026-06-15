@@ -1,5 +1,6 @@
 import cookie from 'nookies';
 
+import { remove } from 'Utils/localStorageUtils';
 import {
 	getBaseUrl,
 	getNakedDomain,
@@ -8,7 +9,11 @@ import {
 
 import { ActionTypes } from 'Actions/actions';
 
-import { ACTIVE_LANGUAGE_CODES, COOKIE } from 'Constants/constants';
+import {
+	ACTIVE_LANGUAGE_CODES,
+	COOKIE,
+	RECENTLY_VIEWED_ENTITIES,
+} from 'Constants/constants';
 
 export const requestLanguages = () => ({
 	type: ActionTypes.REQUEST_LANGUAGES,
@@ -50,6 +55,9 @@ export const changeLanguage = ({
 			path: '/',
 			domain: nakedDomain,
 		});
+		// Recent searches cache localized entity names, so drop them when the
+		// content language changes. No-op on the server (localStorage disabled).
+		remove(RECENTLY_VIEWED_ENTITIES);
 	}
 
 	return {

@@ -501,9 +501,10 @@ class ProductPageElements extends ProductPageBase {
 	componentDidUpdate(prevProps, prevState) {
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
-		const { product, inventoryData } = this.props;
-		const { inventoryData: prevInventoryData } = prevProps;
+		const { product, inventoryData, lang } = this.props;
+		const { inventoryData: prevInventoryData, lang: prevLang } = prevProps;
 		const { isSwitchedToOriginalLang } = prevState;
+		const hasLangChanged = lang !== prevLang;
 		if (
 			inventoryData &&
 			inventoryData?.flowType !== prevInventoryData?.flowType
@@ -515,7 +516,10 @@ class ProductPageElements extends ProductPageBase {
 
 		if (product) {
 			this.preCalculate();
-			this.initialiseSectionNavigator(isSwitchedToOriginalLang);
+			this.initialiseSectionNavigator(
+				isSwitchedToOriginalLang,
+				hasLangChanged,
+			);
 		}
 
 		const { hasScrolled } = this.state;
@@ -575,7 +579,10 @@ class ProductPageElements extends ProductPageBase {
 		this.stickySectionNavigationObserver?.disconnect();
 	}
 
-	initialiseSectionNavigator = (prevIsSwitchedToOriginalLang: boolean) => {
+	initialiseSectionNavigator = (
+		prevIsSwitchedToOriginalLang: boolean,
+		hasLangChanged = false,
+	) => {
 		const {
 			isSectionNavigatorInitialized,
 			isStickySectionNavigationObservableInitialized,
@@ -584,7 +591,8 @@ class ProductPageElements extends ProductPageBase {
 		if (
 			(!isSectionNavigatorInitialized &&
 				!isStickySectionNavigationObservableInitialized) ||
-			prevIsSwitchedToOriginalLang !== currentIsSwitchedToOriginalLang
+			prevIsSwitchedToOriginalLang !== currentIsSwitchedToOriginalLang ||
+			hasLangChanged
 		) {
 			const navigatorSections = this.generateNavigationSections();
 			const element = document.querySelector(
