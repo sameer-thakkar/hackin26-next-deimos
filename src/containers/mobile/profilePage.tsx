@@ -501,7 +501,7 @@ class ProfilePageElements extends React.Component<
 		if (!user) return null;
 
 		return (
-			<a href={`${lang ? '/[lang]' : ''}/profile/[profileTypePage]`}>
+			<a href={`${lang ? `/${lang}` : ''}/profile/credits`}>
 				<div className='profile-page-item wallet'>
 					<div className='left-side'>
 						<LSpan>{intl.t('UPP_TABS.CREDITS')}</LSpan>
