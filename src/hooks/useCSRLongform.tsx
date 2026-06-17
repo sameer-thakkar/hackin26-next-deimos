@@ -5,8 +5,9 @@ import type { TLanguages } from '@headout/espeon/constants/localisation';
 
 import { useAppSelector } from 'Hooks/useAppSelector';
 import { scheduleIdleTask } from 'Utils/deferUtils';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
-import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getHost } from 'Utils/stateUtils';
 
 type PayloadResponse = Awaited<
 	Promise<ReturnType<typeof getPayloadLongFormContent>>
@@ -29,12 +30,14 @@ const useCSRLongform = (
 	);
 	const { payloadPreview } = query;
 	const lang = useAppSelector(state => getCurrentLanguageCode(state));
+	const host = useAppSelector(state => getHost(state));
 
 	useEffect(() => {
 		if (
 			!currentLFCUID ||
 			serverLFC?.payloadData?.data?.uid === currentLFCUID ||
-			(serverLFC?.error && !payloadPreview)
+			(serverLFC?.error && !payloadPreview) ||
+			isExternalWhitelabel({ host })
 		)
 			return;
 
@@ -52,7 +55,7 @@ const useCSRLongform = (
 		}
 
 		fetchPayload();
-	}, [lang, currentLFCUID, payloadPreview, deferToIdle, serverLFC]);
+	}, [lang, host, currentLFCUID, payloadPreview, deferToIdle, serverLFC]);
 
 	const { payloadData } = lfcContent ?? {};
 
