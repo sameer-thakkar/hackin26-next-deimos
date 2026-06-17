@@ -20,6 +20,7 @@ const USER_FIELDS_REVAMP = 'User Fields Revamp';
 const CARD_CURRENCY_CHARGE_EXPERIMENT = 'card-currency-charge';
 const CALENDAR_OPEN_ON_SELECT_PAGE = 'calendar-open-on-select-page';
 const SRP_REVAMP_EXPERIMENT = 'srp-revamp-experiment';
+const TTD_GRID = 'ttd-grid-experiment';
 
 export const EXPERIMENT_NAMES = {
 	CALENDAR_OPEN_ON_SELECT_PAGE,
@@ -28,6 +29,7 @@ export const EXPERIMENT_NAMES = {
 	SCARCITY_BOOSTERS,
 	SEARCH_SORT_CAT_SUB_CAT,
 	SRP_REVAMP_EXPERIMENT,
+	TTD_GRID,
 	UK_EXTRA_CHARGE_EXPERIMENT,
 	USER_FIELDS_REVAMP,
 	USER_RECORDING_SCRIPT_RANDOMIZATION,

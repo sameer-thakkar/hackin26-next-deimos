@@ -1,3 +1,5 @@
+import type { TProductCardTrackingContext } from 'Containers/common/collectionsPage/components/productCardsSection/types';
+
 import type { ECollectionType } from 'ReduxTypes/collection';
 
 export type TCollectionsPageProps = {
@@ -19,6 +21,12 @@ export enum ECollectionCardFilter {
 	TODAY = 'today',
 	TOMORROW = 'tomorrow',
 }
+
+export type TProductSwipeSheetState = {
+	productId: number | null;
+	tracking?: TProductCardTrackingContext;
+	isOpen: boolean;
+};
 
 export type TCollectionVideo = {
 	url: string;

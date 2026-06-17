@@ -5,11 +5,15 @@ import type {
 	TUseTTDGridTrackingParams,
 } from 'Containers/common/ttdGridPage/types';
 
+import { useAppSelector } from 'Hooks/useAppSelector';
 import { trackEvent } from 'Utils/analytics';
 import { getProductSourceCounts } from 'Utils/ttdUtils';
 
+import { getExperimentTracked } from 'Reducers/experiments';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 export const useTTDGridTracking = ({
 	products,
@@ -19,9 +23,12 @@ export const useTTDGridTracking = ({
 }: TUseTTDGridTrackingParams) => {
 	const showMoreClickCountRef = useRef(0);
 	const hasTrackedPageViewRef = useRef(false);
+	const tracked = useAppSelector(state =>
+		getExperimentTracked(state, EXPERIMENT_NAMES.TTD_GRID),
+	);
 
 	useEffect(() => {
-		if (hasTrackedPageViewRef.current) return;
+		if (hasTrackedPageViewRef.current || !tracked) return;
 		hasTrackedPageViewRef.current = true;
 
 		const {
@@ -43,7 +50,7 @@ export const useTTDGridTracking = ({
 					[ANALYTICS_PROPERTIES.CLUSTER_ID]: clusterId,
 				}),
 		});
-	}, [products, highlightedProductId, cityCode, clusterId]);
+	}, [products, highlightedProductId, cityCode, clusterId, tracked]);
 
 	const onCardClick = useCallback(
 		({

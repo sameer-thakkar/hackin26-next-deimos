@@ -10,8 +10,6 @@ export const APP_ROUTES = {
 	TOUR: '/tour',
 	COLLECTION: '/collection',
 	VOUCHER: '/voucher',
-	TTD: '-ttd-',
-	TTD_LANDING: '/ttd/',
 	SEARCH: '/search',
 } as const;
 

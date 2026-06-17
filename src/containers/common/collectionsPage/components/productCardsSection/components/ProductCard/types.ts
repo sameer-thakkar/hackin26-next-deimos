@@ -1,6 +1,8 @@
 import type { TCurrency } from 'Zustand/entityTypes/generics';
 import type { TProduct } from 'Zustand/entityTypes/product';
 
+import type { TProductInfoClickParams } from 'Containers/common/collectionsPage/components/productCardsSection/types';
+
 /**
  * Labels configuration for product card components
  */
@@ -66,7 +68,7 @@ export type TProductCardProps = {
 	/** Callback when descriptors are hovered */
 	onDescriptorsHover: (length: number) => void;
 	/** Optional callback when info/more details button is clicked */
-	onInfoClick?: (productId: number) => void;
+	onInfoClick?: (params: TProductInfoClickParams) => void;
 	/** Whether the product is a multi-variant combo product */
 	isMultiVariantComboProduct: boolean;
 	/** If its a bot */

@@ -20,24 +20,31 @@ import type {
 	TTourGroupBasicInfo,
 } from './types';
 
+export const isTTDTraffic = (query: Record<string, any>): boolean => {
+	const productId = Number(query.product_id);
+	return (
+		query.utm_source === 'google' &&
+		(query.utm_medium === 'ttd' || query.channel === 'ttd') &&
+		Number.isInteger(productId)
+	);
+};
+
 /**
  * Determine which product to highlight.
- * Google query param product takes priority if valid UTM;
- * otherwise falls back to the product ID from the URL slug.
+ * Returns the product ID when the UTM params are valid, otherwise undefined.
  */
 export const getHighlightedProductId = (
-	queryProductId: string | undefined,
+	productId: number | undefined,
 	utmSource: string | undefined,
 	utmMedium: string | undefined,
-	slugProductId: number,
-): number => {
-	if (isValidUTM(queryProductId ?? '', utmSource ?? '', utmMedium ?? '')) {
-		const parsedId = Number(queryProductId);
+): number | undefined => {
+	if (isValidUTM(productId ?? '', utmSource ?? '', utmMedium ?? '')) {
+		const parsedId = Number(productId);
 		if (Number.isFinite(parsedId)) {
 			return parsedId;
 		}
 	}
-	return slugProductId;
+	return undefined;
 };
 
 /**
@@ -46,7 +53,7 @@ export const getHighlightedProductId = (
  */
 export const reorderWithHighlight = <T extends { id: number }>(
 	products: T[],
-	highlightedId: number,
+	highlightedId: number | undefined,
 ): T[] => {
 	const idx = products.findIndex(p => p.id === highlightedId);
 	if (idx === -1) return products;
@@ -86,7 +93,6 @@ export const getTTDGridProducts = async ({
 	lang,
 	currency,
 	state,
-	queryProductId,
 	utmSource,
 	utmMedium,
 }: TGetTTDGridProductsParams): Promise<TTDGridProductsResult> => {
@@ -98,10 +104,9 @@ export const getTTDGridProducts = async ({
 	}).catch(() => null);
 
 	const highlightedProductId = getHighlightedProductId(
-		queryProductId,
+		productId,
 		utmSource,
 		utmMedium,
-		productId,
 	);
 
 	return {

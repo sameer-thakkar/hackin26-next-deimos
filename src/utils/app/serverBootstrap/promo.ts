@@ -33,9 +33,7 @@ export function syncTtdPromoState({
 
 	const activeTTDTgid =
 		pathname.includes(APP_ROUTES.TOUR) ||
-		pathname.includes(APP_ROUTES.COLLECTION) ||
-		pathname.includes(APP_ROUTES.TTD_LANDING) ||
-		pathname.includes(APP_ROUTES.TTD)
+		pathname.includes(APP_ROUTES.COLLECTION)
 			? ttdProductId || queryId
 			: null;
 	const ttdTgidCookie = cookies[COOKIE.TTD_TGIDS];

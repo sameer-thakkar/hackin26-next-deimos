@@ -12,6 +12,7 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
+import { isTTDTraffic } from 'Utils/ttdUtils';
 import {
 	doesCurrentRouteIncludeString,
 	isCreatorsCampaignRoute,
@@ -74,9 +75,7 @@ export function getPageChromeState(
 		location,
 	);
 	const isCreatorsCampaignPage = isCreatorsCampaignRoute(location);
-	const isTTDPage =
-		doesCurrentRouteIncludeString(APP_ROUTES.TTD, location) ||
-		doesCurrentRouteIncludeString(APP_ROUTES.TTD_LANDING, location);
+	const isTTDPage = isTTDTraffic(location.query);
 	const shouldShowCookieBanner = showCookieBanner && !isPrivacyPolicyPage;
 
 	return {

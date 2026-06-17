@@ -21,6 +21,7 @@ import {
 } from 'Containers/common/collectionsPage/components/dateFilters';
 import { MastheadSection } from 'Containers/common/collectionsPage/components/mastheadSection';
 import { ProductCardsSection } from 'Containers/common/collectionsPage/components/productCardsSection';
+import type { TProductInfoClickParams } from 'Containers/common/collectionsPage/components/productCardsSection/types';
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
@@ -50,7 +51,11 @@ import {
 import { PAGE_TYPE } from 'Constants/constants';
 
 import { collectionsPageRecipe, whitelabelBreadCrumbStyle } from './styles';
-import type { TCollectionsPageProps, TIdleWindow } from './types';
+import type {
+	TCollectionsPageProps,
+	TIdleWindow,
+	TProductSwipeSheetState,
+} from './types';
 import { ECollectionCardFilter } from './types';
 
 const ProductDetailsSwipeSheet = dynamic(
@@ -119,9 +124,12 @@ const CollectionsPage = ({
 	const [productFilter, setProductFilter] = useState<ECollectionCardFilter>(
 		ECollectionCardFilter.ALL,
 	);
-	const [highlightTourId, setHighlightTourId] = useState<number | null>(null);
-	const [isProductDetailsSwipeSheetOpen, setIsProductDetailsSwipeSheetOpen] =
-		useState(false);
+	const [productSwipeSheetState, setProductSwipeSheetState] =
+		useState<TProductSwipeSheetState>({
+			productId: null,
+			tracking: undefined,
+			isOpen: false,
+		});
 	const experiencesSectionRef = useRef<HTMLDivElement>(null);
 	const collectionPoisFetchRef = useRef(false);
 	const trackedCollectionIdRef = useRef<TCollectionsPageProps['id'] | null>(
@@ -256,10 +264,21 @@ const CollectionsPage = ({
 	>(['all']);
 	const [fetchingData, setFetchingData] = useState(true);
 
-	const handleProductCardInfoClick = useCallback((productId: number) => {
-		setHighlightTourId(productId);
-		setIsProductDetailsSwipeSheetOpen(true);
-	}, []);
+	const handleProductCardInfoClick = useCallback(
+		({
+			productId,
+			position,
+			hasBooster,
+			boosterVolume,
+		}: TProductInfoClickParams) => {
+			setProductSwipeSheetState({
+				productId,
+				tracking: { position, hasBooster, boosterVolume },
+				isOpen: true,
+			});
+		},
+		[],
+	);
 
 	const handleAvailableFiltersChange = useCallback(
 		(filters: TAvailabilityFilter[]) => {
@@ -402,10 +421,16 @@ const CollectionsPage = ({
 					isBot={isBot}
 				/>
 				<ProductDetailsSwipeSheet
-					productId={highlightTourId}
+					productId={productSwipeSheetState.productId}
 					lang={lang as TLanguageCode}
-					open={isProductDetailsSwipeSheetOpen}
-					setOpen={setIsProductDetailsSwipeSheetOpen}
+					open={productSwipeSheetState.isOpen}
+					setOpen={isOpen =>
+						setProductSwipeSheetState(prev => ({
+							...prev,
+							isOpen,
+						}))
+					}
+					trackingContext={productSwipeSheetState.tracking}
 				/>
 			</Box>
 

@@ -81,9 +81,14 @@ export const ProductCard = memo(
 				event => {
 					event.stopPropagation();
 					event.preventDefault();
-					onInfoClick?.(Number(product.id));
+					onInfoClick?.({
+						productId: Number(product.id),
+						position,
+						hasBooster,
+						boosterVolume,
+					});
 				},
-				[onInfoClick, product.id],
+				[onInfoClick, product.id, position, hasBooster, boosterVolume],
 			);
 
 		const generateBookingFlowUrl = useCallback((): string => {

@@ -1,5 +1,19 @@
 export type TAvailabilityFilter = 'all' | 'today' | 'tomorrow';
 
+/** Params passed when a product's info/details CTA is clicked */
+export type TProductInfoClickParams = {
+	productId: number;
+	position: number;
+	hasBooster?: boolean;
+	boosterVolume?: string;
+};
+
+/** Tracking context for a product card interaction, without the product ID */
+export type TProductCardTrackingContext = Omit<
+	TProductInfoClickParams,
+	'productId'
+>;
+
 export type TProductCardsSectionProps = {
 	/** Collection ID to fetch products for */
 	collectionId: string;
@@ -24,7 +38,7 @@ export type TProductCardsSectionProps = {
 	availabilityFilter?: TAvailabilityFilter;
 
 	/** Callback when product info/details is clicked (mobile only) */
-	onInfoClick?: (productId: number) => void;
+	onInfoClick?: (params: TProductInfoClickParams) => void;
 
 	/**
 	 * Callback when available filters change.

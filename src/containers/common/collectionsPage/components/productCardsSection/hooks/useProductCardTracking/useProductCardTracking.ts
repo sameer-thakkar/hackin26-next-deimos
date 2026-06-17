@@ -57,11 +57,24 @@ export const useProductCardTracking = ({
 
 	const handleCardClick = useCallback(
 		(product: TProduct & { position: number }) => {
+			const price = product.listingPrice?.finalPrice;
+
 			scheduleIdleTask(() =>
 				trackEvent({
 					eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
+					[ANALYTICS_PROPERTIES.AVERAGE_RATING]:
+						product.ratings?.value ?? 0,
+					[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: product.displayName,
+					[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
+					...(price != null && {
+						[ANALYTICS_PROPERTIES.PRICE]: price,
+					}),
+					[ANALYTICS_PROPERTIES.RANKING]: product.position,
+					[ANALYTICS_PROPERTIES.NUMBER_OF_RATINGS]:
+						product.ratings?.count ?? 0,
 					[ANALYTICS_PROPERTIES.TGID]: Number(product.id),
 					[ANALYTICS_PROPERTIES.POSITION]: product.position,
+					[ANALYTICS_PROPERTIES.CITY]: product.primaryCity?.code,
 				}),
 			);
 		},

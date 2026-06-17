@@ -5,7 +5,11 @@ import { useZStore } from 'Zustand/ZustandProvider';
 import { ProductDetailsSwipeSheet as EspeonProductDetailsSwipeSheet } from '@headout/espeon/components/ProductDetailsSwipeSheet';
 import { getLanguage } from '@headout/espeon/constants/localisation';
 
-import { getProductCardClickUrl } from 'Containers/common/collectionsPage/components/productCardsSection/components/ProductCard/utils';
+import { PRODUCT_CARD_EVENTS } from 'Containers/common/collectionsPage/components/productCardsSection/components/ProductCard/constants';
+import {
+	getProductCardClickUrl,
+	trackProductCardEvent,
+} from 'Containers/common/collectionsPage/components/productCardsSection/components/ProductCard/utils';
 
 import { useAppSelector } from 'Hooks/useAppSelector';
 import {
@@ -23,7 +27,9 @@ export const ProductDetailsSwipeSheet = ({
 	lang,
 	open,
 	setOpen,
+	trackingContext,
 }: TProductDetailsSwipeSheetProps) => {
+	const { position, hasBooster, boosterVolume } = trackingContext ?? {};
 	const router = useRouter();
 	const intl = useIntlAdapter();
 
@@ -50,6 +56,15 @@ export const ProductDetailsSwipeSheet = ({
 			product.multiVariant && product.combo,
 		);
 
+		trackProductCardEvent({
+			eventType: PRODUCT_CARD_EVENTS.CHECK_AVAILABILITY,
+			productCardInfo: product,
+			productCardPosition: position,
+			lang,
+			hasBooster,
+			boosterVolume,
+		});
+
 		if (isMultiVariantComboProduct) {
 			router.push({
 				pathname: clickUrl,
@@ -67,6 +82,15 @@ export const ProductDetailsSwipeSheet = ({
 	};
 
 	const handleHighlightsMoreDetailsClick = () => {
+		trackProductCardEvent({
+			eventType: PRODUCT_CARD_EVENTS.MORE_DETAILS,
+			productCardInfo: product,
+			productCardPosition: position,
+			lang,
+			hasBooster,
+			boosterVolume,
+		});
+
 		router.push({
 			pathname: getClickUrl(),
 			query: { scrollTo: intl.t('PP_HEADING_HIGHLIGHTS') },

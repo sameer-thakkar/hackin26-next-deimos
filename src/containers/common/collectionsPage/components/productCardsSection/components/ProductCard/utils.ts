@@ -33,37 +33,52 @@ export const trackProductCardEvent = ({
 }: {
 	eventType: TProductCardEvents;
 	productCardInfo: TProduct;
-	productCardPosition: number;
+	productCardPosition?: number;
 	lang: string;
 	hasBooster?: boolean;
 	boosterVolume?: string;
 }) => {
+	const price = productCardInfo?.listingPrice?.finalPrice;
+
+	const commonProperties = {
+		[ANALYTICS_PROPERTIES.TGID]: Number(productCardInfo?.id),
+		[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
+		[ANALYTICS_PROPERTIES.RANKING]: productCardPosition,
+		[ANALYTICS_PROPERTIES.AVERAGE_RATING]:
+			productCardInfo?.ratings?.value ?? 0,
+		[ANALYTICS_PROPERTIES.NUMBER_OF_RATINGS]:
+			productCardInfo?.ratings?.count ?? 0,
+		[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: productCardInfo?.displayName,
+		[ANALYTICS_PROPERTIES.CITY]: productCardInfo?.primaryCity?.code,
+		...(price != null && {
+			[ANALYTICS_PROPERTIES.PRICE]: price,
+		}),
+		...(hasBooster !== undefined && {
+			[ANALYTICS_PROPERTIES.HAS_BOOSTER]: hasBooster
+				? BOOLEAN_VALUES.TRUE
+				: BOOLEAN_VALUES.FALSE,
+		}),
+		...(boosterVolume && {
+			[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,
+		}),
+	};
+
 	switch (eventType) {
 		case 'MORE_DETAILS':
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.EXPERIENCE_MORE_DETAILS_VIEWED,
-				[ANALYTICS_PROPERTIES.TGID]: Number(productCardInfo?.id),
-				[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
+				...commonProperties,
 				[ANALYTICS_PROPERTIES.CARD_TYPE]:
 					ANALYTICS_PROPERTIES.PRODUCT_CARD,
 				[ANALYTICS_PROPERTIES.SECTION]:
 					ANALYTICS_PROPERTIES.PRODUCT_LIST,
-				...(hasBooster !== undefined && {
-					[ANALYTICS_PROPERTIES.HAS_BOOSTER]: hasBooster
-						? BOOLEAN_VALUES.TRUE
-						: BOOLEAN_VALUES.FALSE,
-				}),
-				...(boosterVolume && {
-					[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,
-				}),
 			});
 			break;
 
 		case 'CHECK_AVAILABILITY':
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.CHECK_AVAILABILITY_CLICKED,
-				[ANALYTICS_PROPERTIES.TGID]: Number(productCardInfo?.id),
-				[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
+				...commonProperties,
 				[ANALYTICS_PROPERTIES.DISCOUNT]:
 					Number(productCardInfo?.listingPrice?.originalPrice) >
 					Number(productCardInfo?.listingPrice?.finalPrice),
@@ -76,20 +91,6 @@ export const trackProductCardEvent = ({
 					productCardInfo?.listingPrice?.finalPrice,
 				),
 				[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
-				[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: String(
-					productCardInfo?.displayName,
-				),
-				[ANALYTICS_PROPERTIES.CITY]: String(
-					productCardInfo?.primaryCity?.code,
-				),
-				...(hasBooster !== undefined && {
-					[ANALYTICS_PROPERTIES.HAS_BOOSTER]: hasBooster
-						? BOOLEAN_VALUES.TRUE
-						: BOOLEAN_VALUES.FALSE,
-				}),
-				...(boosterVolume && {
-					[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,
-				}),
 			});
 			break;
 	}

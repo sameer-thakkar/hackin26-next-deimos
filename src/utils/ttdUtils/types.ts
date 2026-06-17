@@ -23,14 +23,13 @@ export type TGetTTDGridProductsParams = {
 	lang: string;
 	currency?: string;
 	state: unknown;
-	queryProductId?: string;
 	utmSource?: string;
 	utmMedium?: string;
 };
 
 export type TTDGridProductsResult = {
 	products: TProductCard[];
-	highlightedProductId: number;
+	highlightedProductId: number | undefined;
 };
 
 export type TGetTTDGridHelmetParams = {
