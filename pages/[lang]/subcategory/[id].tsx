@@ -27,6 +27,7 @@ import {
 	removeCategoryDefaultParamsKeys,
 } from 'Utils/categoryUtils';
 import { isCityCodeNotGlobal, isValidCityId } from 'Utils/cityUtils';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import {
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
@@ -36,6 +37,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getLangAlternateTags, isNoIndex } from 'Utils/seoUtils';
 import {
 	getDeviceType,
+	getHost,
 	getSubCategoriesInfoById,
 	isBot,
 } from 'Utils/stateUtils';
@@ -177,6 +179,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 		const common = getCommonProps(context);
 		let zustandState = getZState(zStore);
 		const isBotUser = common.isBot;
+		const host = getHost(store.getState());
 
 		const cityCode: string | undefined = hasCityId
 			? cityFromUrl?.cityCode
@@ -279,7 +282,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 			),
 		);
 
-		if (isBotUser) {
+		if (isBotUser && !isExternalWhitelabel({ host })) {
 			pagePromisesList.push(
 				getPayloadLongFormContent({
 					uid: payloadLongFormUID,

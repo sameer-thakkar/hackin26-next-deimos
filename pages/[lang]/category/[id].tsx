@@ -28,6 +28,7 @@ import {
 	removeCategoryDefaultParamsKeys,
 } from 'Utils/categoryUtils';
 import { isCityCodeNotGlobal, isValidCityId } from 'Utils/cityUtils';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import {
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
@@ -40,6 +41,7 @@ import {
 	getCollectionCardById,
 	getCollectionCardIdsByCategoryId,
 	getDeviceType,
+	getHost,
 	getSubCategoryFiltersDataByCategoryId,
 	isBot,
 } from 'Utils/stateUtils';
@@ -213,6 +215,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 		const { changeCity, loadNearByCitiesByCity } = zustandState ?? {};
 
 		const deviceType = getDeviceType(store.getState());
+		const host = getHost(store.getState());
 		let productListLimit = NEXT_NEW_PRODUCTS_PAGINATION;
 		const isUser = !isBot(store.getState());
 		if (!isUser) {
@@ -311,7 +314,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 		}
 
 		let payloadLongFormPromise: Promise<any> = Promise.resolve({});
-		if (!isUser) {
+		if (!isUser && !isExternalWhitelabel({ host })) {
 			payloadLongFormPromise = getPayloadLongFormContent({
 				uid: payloadLongFormUID,
 				draft: false,

@@ -30,7 +30,9 @@ import {
 } from 'Containers/common/entertainmentCollectionPage/constants';
 
 import { isValidUTM } from 'Utils/collectionsUtils';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
+import { getHost } from 'Utils/stateUtils';
 
 import {
 	COLLECTION_PAGE_PRODUCT_CARD_COUNT,
@@ -123,7 +125,8 @@ export const getPOICollectionsPageData = async (
 	const shouldFetchPayloadLongFormContent =
 		isServer &&
 		isBot &&
-		!UNSUPPORTED_COLLECTION_LFC_LANGUAGES.includes(lang);
+		!UNSUPPORTED_COLLECTION_LFC_LANGUAGES.includes(lang) &&
+		!isExternalWhitelabel({ host: getHost(getState()) });
 
 	const payloadLongFormContentPromise = shouldFetchPayloadLongFormContent
 		? getPayloadLongFormContent({
@@ -269,7 +272,8 @@ export const getEntertainmentCollectionsPageData = async (
 	const shouldFetchPayloadLongFormContent =
 		isServer &&
 		isBot &&
-		!UNSUPPORTED_COLLECTION_LFC_LANGUAGES.includes(lang);
+		!UNSUPPORTED_COLLECTION_LFC_LANGUAGES.includes(lang) &&
+		!isExternalWhitelabel({ host: getHost(getState()) });
 
 	const payloadLongFormContentPromise = shouldFetchPayloadLongFormContent
 		? getPayloadLongFormContent({
@@ -480,7 +484,8 @@ export const getDayTripCollectionsPageData = async (
 	const shouldFetchPayloadLongFormContent =
 		isServer &&
 		isBot &&
-		!UNSUPPORTED_COLLECTION_LFC_LANGUAGES.includes(lang);
+		!UNSUPPORTED_COLLECTION_LFC_LANGUAGES.includes(lang) &&
+		!isExternalWhitelabel({ host: getHost(getState()) });
 
 	const payloadLongFormContentPromise = shouldFetchPayloadLongFormContent
 		? getPayloadLongFormContent({

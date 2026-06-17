@@ -35,6 +35,7 @@ import { validateCitySlug } from 'Utils/cityUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import { getSanitizedCityName } from 'Utils/gen';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
@@ -226,7 +227,7 @@ const loadForDesktop = async ({
 	];
 
 	const payloadLongFormUID = `city-${cityCode}`;
-	if (isBot) {
+	if (isBot && !isExternalWhitelabel({ host })) {
 		pagePromisesList.push(
 			getPayloadLongFormContent({
 				uid: payloadLongFormUID,
@@ -405,7 +406,8 @@ const loadForMobile = async ({
 	// === LOAD PAYLOAD LONGFORM CONTENT ===
 	let serverPayloadLongFormContent: any = {};
 	const payloadLongFormUID = `city-${cityCode}`;
-	if (isBot) {
+	const host = getHost(store.getState());
+	if (isBot && !isExternalWhitelabel({ host })) {
 		pagePromisesList.push(
 			getPayloadLongFormContent({
 				uid: payloadLongFormUID,

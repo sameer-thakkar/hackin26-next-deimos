@@ -29,11 +29,12 @@ import {
 	getTitle,
 } from 'Utils/citiesFeedPage';
 import { getSanitizedCityName } from 'Utils/gen';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { getBannerImage, getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
 import { getPayloadLongFormContent } from 'Utils/payloadUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getHost } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getCurrentUrl,
@@ -195,6 +196,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
 		const currentCityCode = getSanitizedCityName(city);
 		const payloadLongFormUID = `city-${cityCode}`;
+		const host = getHost(store.getState());
 
 		await loadCommonData(context, store, {
 			skipCookieCityHydration: true,
@@ -250,7 +252,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 			store.dispatch(fetchReviewsByCity({ city: currentCityCode })),
 		];
 
-		if (isBot) {
+		if (isBot && !isExternalWhitelabel({ host })) {
 			pagePromisesList.push(
 				getPayloadLongFormContent({
 					uid: payloadLongFormUID,
