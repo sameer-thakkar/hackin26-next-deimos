@@ -2,7 +2,12 @@ import { getFlexiTours } from 'Utils/bookingFlowUtils';
 import { takeOutKeys } from 'Utils/gen';
 import type { TIntlAdapter } from 'I18n/types';
 
-import { FLEXIBLE_START_TIME, INVENTORY_TYPE } from 'Constants/constants';
+import {
+	FLEXIBLE_START_TIME,
+	GEO_RESTRICTED_COUNTRIES,
+	GEO_RESTRICTED_TGIDS,
+	INVENTORY_TYPE,
+} from 'Constants/constants';
 
 export const getDuration = (
 	duration: any,
@@ -151,4 +156,14 @@ export const isFreeGuidedTourGroup = (_productId: string) => {
 	// TODO: remove this during freeGT code cleanup
 	*/
 	return false;
+};
+
+export const isGeoRestrictedTgid = (props: {
+	countryCode: string;
+	tgid: string;
+}): boolean => {
+	return (
+		GEO_RESTRICTED_COUNTRIES.includes(props.countryCode.toUpperCase()) &&
+		GEO_RESTRICTED_TGIDS.includes(props.tgid)
+	);
 };

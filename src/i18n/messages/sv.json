@@ -4030,5 +4030,6 @@
 		"CURATION_DESCRIPTION": "Vi erbjuder dig upplevelser som är värda din tid, inte hundratals alternativ att sortera igenom.",
 		"PROMISE_TITLE": "Vår garanti",
 		"PROMISE_DESCRIPTION": "Alla upplevelser kvalitetsgranskas. Om något inte håller måttet så tar vi hand om det."
-	}
+	},
+	"GEO_RESTRICTED_SUBTITLE": "Den här upplevelsen är inte längre tillgänglig. Utforska våra populäraste upplevelser i stället."
 }

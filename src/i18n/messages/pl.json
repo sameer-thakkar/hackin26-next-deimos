@@ -4030,5 +4030,6 @@
 		"CURATION_DESCRIPTION": "Oferujemy tylko aktywności warte Twojego czasu, nie setki opcji do przejrzenia.",
 		"PROMISE_TITLE": "Nasza gwarancja",
 		"PROMISE_DESCRIPTION": "Weryfikujemy jakość wszystkich wycieczek. Jeśli coś pójdzie nie tak, naprawiamy to."
-	}
+	},
+	"GEO_RESTRICTED_SUBTITLE": "Ta atrakcja nie jest już dostępna. Zobacz zamiast tego nasze najpopularniejsze atrakcje."
 }

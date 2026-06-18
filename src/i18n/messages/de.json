@@ -4030,5 +4030,6 @@
 		"CURATION_DESCRIPTION": "Statt hunderter Angebote finden Sie nur Erlebnisse, die sich wirklich lohnen.",
 		"PROMISE_TITLE": "Qualität garantiert",
 		"PROMISE_DESCRIPTION": "Geprüfte Erlebnisse für Sie – und schnelle Hilfe, wenn einmal etwas nicht passt."
-	}
+	},
+	"GEO_RESTRICTED_SUBTITLE": "Dieses Erlebnis ist nicht mehr verfügbar. Entdecke stattdessen unsere beliebtesten Erlebnisse."
 }

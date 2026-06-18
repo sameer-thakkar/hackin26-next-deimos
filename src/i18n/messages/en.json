@@ -4030,5 +4030,6 @@
 		"CURATION_DESCRIPTION": "We bring you experiences worth your time, not hundreds of options to sort through.",
 		"PROMISE_TITLE": "Our guarantee",
 		"PROMISE_DESCRIPTION": "Every experience is vetted for quality. If something falls short, we fix it."
-	}
+	},
+	"GEO_RESTRICTED_SUBTITLE": "This experience is no longer available. Browse our top experiences instead."
 }

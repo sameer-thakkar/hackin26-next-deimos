@@ -95,7 +95,12 @@ const SearchPageWrapper = styled.div<{ $isMobile: boolean }>`
 
 const isDesktop = PlatformUtils.isDesktop();
 
-const NoSearchResultFound = ({ helmetFunctions }: any) => {
+const NoSearchResultFound = ({
+	helmetFunctions,
+	title,
+	subtext,
+	ctaTitle,
+}: any) => {
 	const intl = useIntlAdapter();
 	const lottieContainerRef = useRef(null);
 
@@ -133,14 +138,16 @@ const NoSearchResultFound = ({ helmetFunctions }: any) => {
 					<LottieContainer ref={lottieContainerRef} />
 					<div>
 						<NotFoundHeading>
-							{intl.t('SEARCH_LIST_PAGE.NO_RESULT_FOUND')}
+							{title ??
+								intl.t('SEARCH_LIST_PAGE.NO_RESULT_FOUND')}
 						</NotFoundHeading>
 						<NotFoundText>
-							{intl.t('SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT')}
+							{subtext ??
+								intl.t('SEARCH_LIST_PAGE.NO_RESULT_SUBTEXT')}
 						</NotFoundText>
 						<Link prefetch={false} href={'/'}>
 							<GoHomeButton>
-								{intl.t('SEARCH_LIST_PAGE.GO_HOME')}
+								{ctaTitle ?? intl.t('SEARCH_LIST_PAGE.GO_HOME')}
 							</GoHomeButton>
 						</Link>
 					</div>

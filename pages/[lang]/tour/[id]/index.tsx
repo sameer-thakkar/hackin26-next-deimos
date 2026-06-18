@@ -41,6 +41,7 @@ import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/categoryUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { isServer } from 'Utils/envUtils';
+import { getCountryCodeFromRequestContext } from 'Utils/fetchUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -53,6 +54,7 @@ import {
 } from 'Utils/productUtils';
 import { getServerTracer } from 'Utils/serverTrace';
 import { getProduct, getSlots } from 'Utils/stateUtils';
+import { isGeoRestrictedTgid } from 'Utils/tourUtils';
 import {
 	getApiString,
 	getBaseUrl,
@@ -108,6 +110,16 @@ const ProductPageMobile = dynamic(
 		loading: () => <BrandLoader isLoading />,
 	},
 );
+const NoSearchResultFound = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "tour-page-geo-restricted" */
+			'Containers/common/noSearchResultFound'
+		),
+	{
+		loading: () => <BrandLoader isLoading />,
+	},
+);
 
 const getCollectionIdFromUrl = (url: string): number | null => {
 	const match = url.match(/-c-(\d+)/);
@@ -131,9 +143,10 @@ class ProductPageElements extends ProductPageBase {
 			// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
 			error,
 			countryCode,
+			isGeoRestricted,
 		} = this.props;
 
-		if (error) return;
+		if (error || isGeoRestricted) return;
 
 		super.componentDidMount();
 
@@ -228,6 +241,20 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	render() {
+		// @ts-expect-error TS(2339)
+		const { isGeoRestricted, helmetFunctions, intl } = this.props;
+
+		if (isGeoRestricted) {
+			return (
+				<NoSearchResultFound
+					helmetFunctions={helmetFunctions}
+					subtext={intl.t('GEO_RESTRICTED_SUBTITLE')}
+					title={intl.t('SEARCH_LIST_PAGE.NO_RESULT_TITLE')}
+					ctaTitle={intl.t('SEARCH_LIST_PAGE.BROWSE_EXPERIENCES')}
+				/>
+			);
+		}
+
 		const isDesktop = PlatformUtils.isDesktop();
 
 		return isDesktop ? (
@@ -497,6 +524,16 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
 			const country = currentCity?.country;
 			const countryCode = country?.code ?? null;
+			const userCountryCode = getCountryCodeFromRequestContext(
+				(req?.headers as Record<string, string>) ?? {},
+				store.getState(),
+			);
+			const isGeoRestricted = userCountryCode
+				? isGeoRestrictedTgid({
+						countryCode: userCountryCode,
+						tgid: String(id),
+				  })
+				: false;
 			const { urlSlugs, canonicalUrl } = product;
 			// In case of multiple nested url and english lang. Lang will be coming wrong.
 			const correctLangUrl =
@@ -619,6 +656,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 					},
 					isBot,
 					countryCode,
+					isGeoRestricted,
 				},
 			};
 		} finally {

@@ -3941,3 +3941,22 @@ export const HIDE_SCARCITY_BOOSTERS_TGIDS: string[] = [
 	'38869',
 	'39154',
 ];
+
+export const GEO_RESTRICTED_COUNTRIES = ['GB', 'IE', 'DE'];
+
+export const GEO_RESTRICTED_TGIDS = [
+	'45057',
+	'45055',
+	'44667',
+	'44666',
+	'44662',
+	'37029',
+	'36013',
+	'36011',
+	'36009',
+	'34620',
+	'34618',
+	'34617',
+	'34616',
+	'34607',
+];

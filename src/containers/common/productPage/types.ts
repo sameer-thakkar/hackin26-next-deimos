@@ -57,6 +57,7 @@ export type TProductPageElementsProps = {
 	hideDownloadSection?: boolean;
 	zState: TProductPageZState;
 	intl: TIntlAdapter;
+	isGeoRestricted: boolean;
 };
 
 export type TProductPageCityStateArgs = {

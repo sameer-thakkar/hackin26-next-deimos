@@ -4030,5 +4030,6 @@
 		"CURATION_DESCRIPTION": "Hos os finder du oplevelser, der er din tid værd, ikke hundredvis af muligheder, du skal gennemgå.",
 		"PROMISE_TITLE": "Vores garanti",
 		"PROMISE_DESCRIPTION": "Alle oplevelser kvalitetskontrolleres. Hvis noget ikke lever op til forventningerne, ordner vi det."
-	}
+	},
+	"GEO_RESTRICTED_SUBTITLE": "Denne oplevelse er ikke længere tilgængelig. Se vores mest populære oplevelser i stedet."
 }

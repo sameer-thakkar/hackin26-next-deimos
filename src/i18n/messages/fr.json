@@ -4030,5 +4030,6 @@
 		"CURATION_DESCRIPTION": "Nous ne vous proposons que des expériences qui en valent vraiment la peine.",
 		"PROMISE_TITLE": "Qualité garantie",
 		"PROMISE_DESCRIPTION": "Chaque expérience est vérifiée et nous vous aidons en cas de problème."
-	}
+	},
+	"GEO_RESTRICTED_SUBTITLE": "Cette expérience n’est plus disponible. Découvrez plutôt nos expériences les plus populaires."
 }
