@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { FOCUSABLE_SELECTOR } from 'Constants/accessibility';
+
 import colors from 'Static/typography/colors';
 
 const CoreModalContainer = styled.div<{
@@ -108,6 +110,8 @@ type OwnProps = {
 	animateClosing?: boolean;
 	close?: boolean;
 	allowPageScroll?: boolean;
+	ariaLabel?: string;
+	ariaLabelledby?: string;
 	children: React.ReactNode;
 };
 
@@ -129,25 +133,105 @@ class Modal extends React.Component<Props> {
 		children: null,
 	};
 
+	contentRef = React.createRef<HTMLDivElement>();
+
+	previouslyFocusedElement: HTMLElement | null = null;
+
 	componentDidMount() {
 		this.toggleBodyOverflow(this.props.open);
 		window.addEventListener('keydown', this.handleKeyDown);
+		if (this.props.open) {
+			this.captureAndMoveFocus();
+		}
+	}
+
+	componentDidUpdate(prevProps: Props) {
+		if (prevProps.open !== this.props.open) {
+			if (this.props.open) {
+				this.captureAndMoveFocus();
+			} else {
+				this.restoreFocus();
+			}
+		}
 	}
 
 	componentWillUnmount() {
 		this.toggleBodyOverflow(false);
 		window.removeEventListener('keydown', this.handleKeyDown);
+		if (this.props.open) {
+			this.restoreFocus();
+		}
 	}
 
 	bodyHasOverflowHidden() {
 		return window.document.body.className.includes('overflow-hidden');
 	}
 
+	getFocusableElements = (): HTMLElement[] => {
+		const container = this.contentRef.current;
+		if (!container) return [];
+		return Array.from(
+			container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+		);
+	};
+
+	captureAndMoveFocus = () => {
+		if (typeof document === 'undefined') return;
+		this.previouslyFocusedElement =
+			document.activeElement as HTMLElement | null;
+
+		window.setTimeout(() => {
+			const container = this.contentRef.current;
+			if (!container) return;
+			const focusable = this.getFocusableElements();
+			if (focusable.length > 0) {
+				focusable[0].focus();
+			} else {
+				container.focus();
+			}
+		}, 0);
+	};
+
+	restoreFocus = () => {
+		const previous = this.previouslyFocusedElement;
+		if (previous && typeof previous.focus === 'function') {
+			previous.focus();
+		}
+		this.previouslyFocusedElement = null;
+	};
+
 	handleKeyDown = (event: KeyboardEvent) => {
 		const { open, onRequestClose } = this.props;
+		if (!open) return;
 
-		if (event.key === 'Escape' && open && onRequestClose) {
+		if (event.key === 'Escape' && onRequestClose) {
 			onRequestClose();
+			return;
+		}
+
+		if (event.key === 'Tab') {
+			const focusable = this.getFocusableElements();
+			if (focusable.length === 0) {
+				event.preventDefault();
+				this.contentRef.current?.focus();
+				return;
+			}
+			const first = focusable[0];
+			const last = focusable[focusable.length - 1];
+			const active = document.activeElement;
+
+			if (event.shiftKey) {
+				if (
+					active === first ||
+					!this.contentRef.current?.contains(active)
+				) {
+					event.preventDefault();
+					last.focus();
+				}
+			} else if (active === last) {
+				event.preventDefault();
+				first.focus();
+			}
 		}
 	};
 
@@ -178,6 +262,8 @@ class Modal extends React.Component<Props> {
 			animateOpening,
 			animateClosing,
 			close,
+			ariaLabel,
+			ariaLabelledby,
 		} = this.props;
 		return ReactDOM.createPortal(
 			open ? (
@@ -196,6 +282,12 @@ class Modal extends React.Component<Props> {
 					close={close}
 				>
 					<CoreModalContent
+						ref={this.contentRef}
+						role='dialog'
+						aria-modal='true'
+						aria-label={ariaLabelledby ? undefined : ariaLabel}
+						aria-labelledby={ariaLabelledby}
+						tabIndex={-1}
 						className={` ${contentClassName}`}
 						onClick={e => {
 							// need both as one was not enough

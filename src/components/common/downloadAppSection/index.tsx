@@ -1,9 +1,10 @@
 import React, { useCallback, useState } from 'react';
 
+import { Text } from '@headout/eevee';
+
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import { toBase64 } from 'Components/common/image/util';
-import { NewLH2 } from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { useAppSelector } from 'Hooks/useAppSelector';
@@ -76,7 +77,7 @@ const DownloadAppSection = ({
 						isMobile ? 'mobile' : 'desktop'
 					]
 				}
-				alt='Download app section background'
+				alt=''
 				width={dimensions.width}
 				height={dimensions.height}
 				className={styles.background}
@@ -92,9 +93,13 @@ const DownloadAppSection = ({
 			<Conditional if={backgroundLoaded}>
 				<div className={styles.appDetails}>
 					<div className={styles.appDetailsContent}>
-						<NewLH2 className={styles.sectionTitle}>
+						<Text
+							as='p'
+							data-qa-marker='qaid-heading-2'
+							className={styles.sectionTitle}
+						>
 							{intl.t('DOWNLOAD_APPS.TITLE')}
-						</NewLH2>
+						</Text>
 						<LSpan className={styles.sectionSubtitle}>
 							{intl.t('DOWNLOAD_APPS.SUB_HEADING')}
 						</LSpan>

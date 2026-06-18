@@ -72,13 +72,26 @@ const RatingBar = ({ rating, count, totalCount }: Props) => {
 	const displayLength =
 		percentage <= 2 && percentage !== 0 ? 2 : Math.min(percentage, 100);
 
+	const starWord = rating === 1 ? 'star' : 'stars';
+	const ratingWord = count === 1 ? 'rating' : 'ratings';
+	const accessibleLabel = `${rating} ${starWord}, ${
+		count ?? 0
+	} ${ratingWord}`;
+
 	return (
 		<RatingWrapper>
 			<RatingLabel data-qa-marker='ratings-bar-label'>
 				<Rating value={rating} fillColor={colors.CANDY_1} />
 			</RatingLabel>
 			<BarWrapper>
-				<BarBase>
+				<BarBase
+					role='progressbar'
+					aria-label={accessibleLabel}
+					aria-valuenow={Math.round(percentage) || 0}
+					aria-valuemin={0}
+					aria-valuemax={100}
+					aria-valuetext={accessibleLabel}
+				>
 					<BarFill style={{ width: `${displayLength}%` }} />
 				</BarBase>
 			</BarWrapper>

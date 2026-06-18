@@ -30,8 +30,8 @@ importers:
         specifier: 7.0.4
         version: 7.0.4(@headout/pixie@2.3.0)(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(country-telephone-data@0.6.3)(libphonenumber-js@1.12.37)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.71.1(react@18.3.1))(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 2.90.2
-        version: 2.90.2(3d00b9074f715b3a267802aea0295a6b)
+        specifier: 2.93.2
+        version: 2.93.2(3d00b9074f715b3a267802aea0295a6b)
       '@headout/onix':
         specifier: 4.3.1
         version: 4.3.1(react-native-svg@15.15.3(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.29.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -2290,8 +2290,8 @@ packages:
       react-pdf: 7.7.3
       swiper: ^11.1.12
 
-  '@headout/espeon@2.90.2':
-    resolution: {integrity: sha512-M/8mUYBGwpP12n5FbiE4tVCq7x3abJSmagdgc9wFw2GZQ+9kwExQjGwmV78gahM2YoSMAen0D935BnWSCFmvww==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.90.2/422babde6f33ad30d5a2611b405b77a5ccea47ed}
+  '@headout/espeon@2.93.2':
+    resolution: {integrity: sha512-fzqX5EgzpaZZnIJv/nCdhlNLEtbIyuNU7ZdBrz/3PWIKredfp2QXISWOE7hmQnOgwuD8g0i4oPZFYwx3yFf/DA==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.93.2/e72a6a3a1cfc14b2c20478dc4df925e304217565}
     peerDependencies:
       '@headout/eevee': 7.0.4
       '@headout/onix': 4.3.1
@@ -15554,7 +15554,7 @@ snapshots:
       - '@types/react'
       - webpack
 
-  '@headout/espeon@2.90.2(3d00b9074f715b3a267802aea0295a6b)':
+  '@headout/espeon@2.93.2(3d00b9074f715b3a267802aea0295a6b)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.10
       '@googlemaps/polyline-codec': 1.0.28

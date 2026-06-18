@@ -102,7 +102,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 						: null
 				}
 				isEmpty={false}
-				currency={{ localSymbol: displayLocalSymbol }}
+				currency={displayLocalSymbol}
 				key={key}
 				isSvgOrSeatmap={true}
 				selectedDate={String(selectedDate)}

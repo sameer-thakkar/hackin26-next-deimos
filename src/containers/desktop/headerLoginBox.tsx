@@ -17,6 +17,7 @@ import {
 	getDomainConfig,
 	getUser,
 	getUserFetchStatus,
+	isLoginModalOpen,
 } from 'Utils/stateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
@@ -124,6 +125,7 @@ type HeaderLoginProps = {
 	isUserInfoLoading?: boolean;
 	secondaryButton?: any;
 	showWrapper?: boolean;
+	isModalOpen?: boolean;
 };
 
 const HeaderLogin = ({
@@ -137,13 +139,27 @@ const HeaderLogin = ({
 	checkoutFlow,
 	secondaryButton,
 	showWrapper = true,
+	isModalOpen,
 }: HeaderLoginProps) => {
 	const intl = useIntlAdapter();
+	const signInButtonRef = React.useRef<HTMLButtonElement>(null);
+	const wasModalOpenRef = React.useRef(false);
 
 	React.useEffect(() => {
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onFetchUserDetails({ cookies });
 	}, []);
+
+	React.useEffect(() => {
+		if (isModalOpen) {
+			wasModalOpenRef.current = true;
+		} else if (wasModalOpenRef.current) {
+			wasModalOpenRef.current = false;
+			requestAnimationFrame(() => {
+				signInButtonRef.current?.focus();
+			});
+		}
+	}, [isModalOpen]);
 
 	const handleSignInButtonClick = () => {
 		trackEvent({
@@ -169,6 +185,7 @@ const HeaderLogin = ({
 	return !isUserInfoLoading ? (
 		<HeaderLoginBoxWrapper className='header-login-box-wrapper'>
 			<Button
+				ref={signInButtonRef}
 				as={'button'}
 				size={'small'}
 				variant='primary'
@@ -190,6 +207,7 @@ const mapStateToProps = (state: any) => ({
 	user: getUser(state),
 	isUserInfoLoading: getUserFetchStatus(state),
 	showWrapper: getDomainConfig(state)?.login?.showWrapper ?? true,
+	isModalOpen: isLoginModalOpen(state),
 });
 
 const mapDispatchToProps = {

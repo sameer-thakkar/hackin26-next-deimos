@@ -52,6 +52,7 @@ const SearchResultsElements = ({
 	isTopCollections,
 	handleResultsClick,
 	lang,
+	optionIdPrefix,
 }: {
 	title: string;
 	results: any;
@@ -62,6 +63,7 @@ const SearchResultsElements = ({
 	isTopCollections?: boolean;
 	handleResultsClick: any;
 	lang?: string;
+	optionIdPrefix?: string;
 }) => {
 	const onSearchItemClick = ({ rank, searchType, entityId }: any) => {
 		handleResultsClick({
@@ -222,6 +224,11 @@ const SearchResultsElements = ({
 								entityId={id ?? code ?? cityCode}
 								onSearchItemClick={onSearchItemClick}
 								countExperiences={countExperiencesValue}
+								{...(optionIdPrefix && {
+									optionId: `${optionIdPrefix}-${searchType}-${
+										id ?? code ?? cityCode
+									}`,
+								})}
 							/>
 						);
 					})}

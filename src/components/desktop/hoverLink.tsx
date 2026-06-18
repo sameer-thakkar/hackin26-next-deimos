@@ -61,6 +61,42 @@ class HoverLink extends React.Component<Props, State> {
 		}
 	}
 
+	handleKeyDown = (e: React.KeyboardEvent) => {
+		const { showPopup } = this.state;
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			if (showPopup) {
+				this.hidePopupBox();
+			} else {
+				this.showPopupBox();
+				requestAnimationFrame(() => {
+					requestAnimationFrame(() => {
+						const firstItem = document.querySelector(
+							'#categories-dropdown-menu [role="menuitem"]',
+						) as HTMLElement;
+						firstItem?.focus();
+					});
+				});
+			}
+		}
+		if (e.key === 'Escape' && showPopup) {
+			e.preventDefault();
+			if ((this as any).timer) clearTimeout((this as any).timer);
+			const { changeCategory } = this.props;
+			if (changeCategory) changeCategory(ALL_COLLECTIONS);
+			this.setState({ showPopup: false });
+			removeBodyScroll(false);
+			(e.currentTarget as HTMLElement)?.focus();
+		}
+		if (e.key === 'Tab' && showPopup) {
+			if ((this as any).timer) clearTimeout((this as any).timer);
+			const { changeCategory } = this.props;
+			if (changeCategory) changeCategory(ALL_COLLECTIONS);
+			this.setState({ showPopup: false });
+			removeBodyScroll(false);
+		}
+	};
+
 	getLinkTextElement = () => {
 		// @ts-expect-error TS(2339): Property 'to' does not exist on type 'Readonly<Pro... Remove this comment to see the full error message
 		const { to, className, text, children, isLink, href } = this.props;
@@ -72,6 +108,12 @@ class HoverLink extends React.Component<Props, State> {
 					onClick={this.onClick}
 					onMouseEnter={this.showPopupBox}
 					onMouseLeave={this.hidePopupBox}
+					onKeyDown={this.handleKeyDown}
+					tabIndex={0}
+					role='button'
+					aria-haspopup='true'
+					aria-expanded={showPopup}
+					aria-controls='categories-dropdown-menu'
 				>
 					<div className='header-element'>
 						<span className={showPopup ? 'highlightText' : ''}>
@@ -79,6 +121,7 @@ class HoverLink extends React.Component<Props, State> {
 						</span>
 					</div>
 					<div
+						id='categories-dropdown-menu'
 						className={`popup-container ${
 							showPopup ? 'show-popup' : ''
 						}`}

@@ -116,6 +116,8 @@ export const LeftArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 			height='12'
 			fill='none'
 			viewBox='0 0 12 12'
+			aria-hidden='true'
+			focusable='false'
 			{...props}
 		>
 			<path
@@ -163,6 +165,8 @@ export const RightArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 			height='12'
 			fill='none'
 			viewBox='0 0 12 12'
+			aria-hidden='true'
+			focusable='false'
 			{...props}
 		>
 			<path

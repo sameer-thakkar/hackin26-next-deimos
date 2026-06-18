@@ -2276,6 +2276,10 @@ export const MAX_RESULTS_SEARCH_DROPDOWN = 7;
 
 export const UNIVERSAL_SEARCH_ID = 'universal-search-input';
 
+export const UNIVERSAL_SEARCH_LISTBOX_ID = 'universal-search-listbox';
+
+export const UNIVERSAL_SEARCH_OPTION_ID_PREFIX = 'universal-search-option';
+
 export const DESKTOP_HEADER_CLASSNAME = 'header-wrapper';
 
 export const DESKTOP_HEADER_Z_INDEX = 100;

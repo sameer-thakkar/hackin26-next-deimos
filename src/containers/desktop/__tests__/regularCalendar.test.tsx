@@ -11,12 +11,13 @@ jest.mock('Utils/currencyUtils', () => ({
 
 jest.mock('Utils/dateUtils', () => ({
 	format: jest.fn((date, _fmt, _utc) => date),
+	formatUsingDayJS: jest.fn((date, _fmt) => date),
 	formatInMonthTitleFormat: jest.fn(() => 'january 2024'),
 }));
 
 jest.mock('Utils/dayjsUtil', () => {
 	const dayjsFn = (date?: any) => ({
-		format: (fmt: string) => date || 'Jan 01, 2024',
+		format: (_fmt: string) => date || 'Jan 01, 2024',
 	});
 	dayjsFn.weekdaysShort = () => [
 		'Sun',

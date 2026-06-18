@@ -623,7 +623,7 @@ const FooterElements = (props: FooterElementsProps) => {
 								src={DOWNLOAD_APP_QR}
 								width={DOWNLOAD_APP_QR_DIM}
 								height={DOWNLOAD_APP_QR_DIM}
-								alt={''}
+								alt='QR code to download the Headout app'
 							/>{' '}
 							<LSpan>{intl.t('CMN_DOWNLOAD_HEADOUT')}</LSpan>
 						</StoreLinks>

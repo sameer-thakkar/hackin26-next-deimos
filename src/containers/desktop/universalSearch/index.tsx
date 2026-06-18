@@ -52,6 +52,8 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_LOCATION,
 	UNIVERSAL_SEARCH_ID,
+	UNIVERSAL_SEARCH_LISTBOX_ID,
+	UNIVERSAL_SEARCH_OPTION_ID_PREFIX,
 } from 'Constants/constants';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -96,6 +98,7 @@ const UniversalSearch = ({
 	const [isUniversalSearchInputFocused, setIsUniversalSearchInputFocused] =
 		useState(false);
 	const [hoveredItem, setHoveredItem] = useState(0);
+	const [activeDescendantId, setActiveDescendantId] = useState('');
 	const [shouldFetchClosebyCities, setShouldFetchClosebyCities] =
 		useState(false);
 	const [searchResultsAnnouncement, setSearchResultsAnnouncement] =
@@ -169,6 +172,8 @@ const UniversalSearch = ({
 
 		setIsUniversalSearchInputFocused(false);
 		setUniversalInputValue('');
+		setActiveDescendantId('');
+		setHoveredItem(0);
 	}, [searchLocation]);
 
 	const handleClearInput = () => {
@@ -178,7 +183,11 @@ const UniversalSearch = ({
 
 	const handleUniversalSearchInput = (
 		event: React.ChangeEvent<HTMLInputElement>,
-	) => setUniversalInputValue(event.target.value);
+	) => {
+		setUniversalInputValue(event.target.value);
+		setHoveredItem(0);
+		setActiveDescendantId('');
+	};
 
 	const handleSearchFocus = () => {
 		let initialState;
@@ -285,6 +294,7 @@ const UniversalSearch = ({
 				currentHoveredElement[0].classList.remove('hovered');
 			}
 			currentDropdownItem.classList.add('hovered');
+			setActiveDescendantId(currentDropdownItem.id ?? '');
 		};
 
 		if (key === 'ArrowDown') {
@@ -306,7 +316,10 @@ const UniversalSearch = ({
 				const currentDropdownItem = getDropdownItem(hoveredItem);
 				currentDropdownItem?.click();
 			}
-		} else if (key === 'Escape' || key === 'Tab') {
+		} else if (key === 'Escape') {
+			onSearchFocusOut();
+			endSearchSession();
+		} else if (key === 'Tab') {
 			onSearchFocusOut();
 			endSearchSession();
 		} else {
@@ -379,12 +392,26 @@ const UniversalSearch = ({
 		recentCitySearches?.length,
 	]);
 
+	const handleContainerBlur = useCallback(
+		(event: React.FocusEvent<HTMLDivElement>) => {
+			const isMovingWithinContainer = containerRef.current?.contains(
+				event.relatedTarget as Node,
+			);
+			if (!isMovingWithinContainer && isUniversalSearchInputFocused) {
+				onSearchFocusOut();
+				endSearchSession();
+			}
+		},
+		[onSearchFocusOut, isUniversalSearchInputFocused],
+	);
+
 	if (!showCitiesList) return null;
 
 	return (
 		<StyledUniversalSearchStrip
 			$leftLayout={isLeftLayout}
 			ref={containerRef}
+			onBlur={handleContainerBlur}
 		>
 			<Conditional if={isUniversalSearchInputFocused}>
 				<ModalOverlay
@@ -425,6 +452,11 @@ const UniversalSearch = ({
 					onMouseEnter={handleCloseByCities}
 					ref={inputRef}
 					aria-label={intl.t('CITY_SEARCH_PAGE.HEADING')}
+					role='combobox'
+					aria-autocomplete='list'
+					aria-expanded={isUniversalSearchInputFocused}
+					aria-controls={UNIVERSAL_SEARCH_LISTBOX_ID}
+					aria-activedescendant={activeDescendantId || undefined}
 				/>
 				<Conditional if={!showPrefillBar}>
 					<RenderOneOf
@@ -461,7 +493,8 @@ const UniversalSearch = ({
 				<UniversalSearchResultsDropdown
 					$leftLayout={isLeftLayout}
 					$isSearchFocused={isUniversalSearchInputFocused}
-					role='region'
+					id={UNIVERSAL_SEARCH_LISTBOX_ID}
+					role='listbox'
 					aria-label='Search results'
 				>
 					<Conditional if={showCloseByCities}>
@@ -471,6 +504,7 @@ const UniversalSearch = ({
 							numberOfResults={3}
 							isNearBy
 							handleResultsClick={handleResultsClick}
+							optionIdPrefix={UNIVERSAL_SEARCH_OPTION_ID_PREFIX}
 						/>
 					</Conditional>
 
@@ -481,6 +515,7 @@ const UniversalSearch = ({
 							numberOfResults={5}
 							isRecentSearches
 							handleResultsClick={handleResultsClick}
+							optionIdPrefix={UNIVERSAL_SEARCH_OPTION_ID_PREFIX}
 						/>
 					</Conditional>
 
@@ -491,6 +526,7 @@ const UniversalSearch = ({
 							numberOfResults={MAX_RESULTS_SEARCH_DROPDOWN}
 							isSearchResults
 							handleResultsClick={handleResultsClick}
+							optionIdPrefix={UNIVERSAL_SEARCH_OPTION_ID_PREFIX}
 						/>
 					</Conditional>
 
@@ -503,6 +539,10 @@ const UniversalSearch = ({
 						>
 							<SearchResultLinks
 								className={'result-link-desktop'}
+								id={`${UNIVERSAL_SEARCH_OPTION_ID_PREFIX}-search-all`}
+								role='option'
+								tabIndex={-1}
+								aria-selected={false}
 								onClick={handleSearchPageLinkClick}
 							>
 								<div className={'search-item-container'}>
@@ -513,7 +553,7 @@ const UniversalSearch = ({
 										{universalInputValue}
 									</LSpan>
 								</div>
-								<Arrow />
+								<Arrow aria-hidden='true' />
 							</SearchResultLinks>
 						</Link>
 					</Conditional>

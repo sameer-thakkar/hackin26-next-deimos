@@ -1,7 +1,13 @@
 import * as React from 'react';
 
 export const HamburgerIcon = (props: any) => (
-	<svg viewBox='0 0 16 16' fill='none' {...props}>
+	<svg
+		viewBox='0 0 16 16'
+		fill='none'
+		aria-hidden='true'
+		focusable='false'
+		{...props}
+	>
 		<line
 			x1='1.6'
 			y1='3.4'

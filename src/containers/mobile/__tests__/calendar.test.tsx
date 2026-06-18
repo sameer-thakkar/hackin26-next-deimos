@@ -11,6 +11,7 @@ jest.mock('Utils/currencyUtils', () => ({
 
 jest.mock('Utils/dateUtils', () => ({
 	format: jest.fn((date, _fmt, _utc) => date),
+	formatUsingDayJS: jest.fn((date, _fmt) => date),
 }));
 
 jest.mock('Utils/dayjsUtil', () => {

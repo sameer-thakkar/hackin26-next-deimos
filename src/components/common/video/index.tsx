@@ -75,6 +75,10 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 	const isMountedRef = useRef(true);
 	const [isAutoplayDisabled, setIsAutoplayDisabled] = useState(false);
 	const [isPaused, setIsPaused] = useState(true);
+	const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
+		if (typeof window === 'undefined' || !window.matchMedia) return false;
+		return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	});
 	const [videoLoaded, setVideoLoaded] = useState(false);
 	const [shouldLoadVideo, setShouldLoadVideo] = useState(!deferVideoLoad);
 	const isOnScreen = useOnScreen({
@@ -88,6 +92,23 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 			isMountedRef.current = false;
 		};
 	}, []);
+
+	useEffect(() => {
+		if (typeof window === 'undefined' || !window.matchMedia) return;
+		const mediaQuery = window.matchMedia(
+			'(prefers-reduced-motion: reduce)',
+		);
+		setPrefersReducedMotion(mediaQuery.matches);
+		const handleChange = (event: MediaQueryListEvent) => {
+			setPrefersReducedMotion(event.matches);
+		};
+		mediaQuery.addEventListener?.('change', handleChange);
+		return () => {
+			mediaQuery.removeEventListener?.('change', handleChange);
+		};
+	}, []);
+
+	const effectiveAutoPlay = shouldAutoPlay && !prefersReducedMotion;
 
 	useEffect(() => {
 		if (videoLoaded) return;
@@ -261,7 +282,7 @@ const Video: React.FC<React.PropsWithChildren<VideoTypeProps>> = ({
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<StyledVideo
 					ref={videoRef}
-					autoPlay={shouldAutoPlay}
+					autoPlay={effectiveAutoPlay}
 					muted={isMuted}
 					playsInline
 					disablePictureInPicture

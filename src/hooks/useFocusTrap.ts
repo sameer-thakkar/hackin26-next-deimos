@@ -1,6 +1,8 @@
 import type { RefObject } from 'react';
 import { useEffect } from 'react';
 
+import { FOCUSABLE_SELECTOR } from 'Constants/accessibility';
+
 type TUseFocusTrapOptions = {
 	/**
 	 * Whether the focus trap is active (e.g., when modal is open)
@@ -48,12 +50,8 @@ export const useFocusTrap = (
 	useEffect(() => {
 		if (!isActive || !containerRef.current) return;
 
-		// Selector for all focusable elements
-		const focusableSelector =
-			'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 		const focusableElements = Array.from(
-			containerRef.current.querySelectorAll(focusableSelector),
+			containerRef.current.querySelectorAll(FOCUSABLE_SELECTOR),
 		) as HTMLElement[];
 
 		if (focusableElements.length === 0) return;

@@ -27,6 +27,8 @@ import LinkCTA from '../linkCTA';
 import { DeleteAccountSection } from './deleteAccount/deleteAccountSection';
 import { DESKTOP_DELETE_SAVED_CARD_MODAL_ID } from './savedCardSection/deleteSavedCard/desktopDeleteModal';
 
+const HEADER_USER_MENU_ID = 'header-user-account-menu';
+
 const HeaderUserBoxWrapper = styled.div`
 	position: relative;
 	margin-left: 12px;
@@ -329,12 +331,15 @@ class HeaderUserBox extends React.Component<
 						<button
 							className='user-info-wrapper'
 							onClick={this.handleUserInfoDropdown}
-							aria-label='User profile menu'
+							aria-label='User profile'
+							aria-expanded={this.state.showUserInfo}
+							aria-controls={HEADER_USER_MENU_ID}
 							type='button'
 						>
 							{this.getUserImage()}
 						</button>
 						<div
+							id={HEADER_USER_MENU_ID}
 							className={`user-popup ${
 								this.state.showUserInfo ? 'hovered' : ''
 							}`}

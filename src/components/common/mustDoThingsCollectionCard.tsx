@@ -298,7 +298,7 @@ const MustDoThingsCollectionCard = ({
 					width={isDesktop ? 180 : 343}
 					height={isDesktop ? 240 : 218}
 					density={2.1}
-					alt={displayName}
+					alt=''
 				/>
 			</ImageContainer>
 			<CollectionDetails topAttrVariant={topAttrVariant}>

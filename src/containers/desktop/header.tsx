@@ -1014,7 +1014,6 @@ class HeaderElementsInner extends React.Component<
 
 	getHeaderLeftItems = () => {
 		const {
-			host,
 			currentPage,
 			currentCityCode,
 			isBot: isBotFromProps,
@@ -1447,16 +1446,6 @@ class HeaderElementsInner extends React.Component<
 							<div className='right'>
 								<Conditional if={showDownloadHeadoutApp}>
 									<AppDownloadSection
-										onFocus={() => {
-											this.setShowAppDownloadDropdown(
-												true,
-											);
-										}}
-										onBlur={() => {
-											this.setShowAppDownloadDropdown(
-												false,
-											);
-										}}
 										onMouseEnter={() =>
 											this.setShowAppDownloadDropdown(
 												true,
@@ -1467,11 +1456,52 @@ class HeaderElementsInner extends React.Component<
 												false,
 											)
 										}
+										onBlur={(e: React.FocusEvent) => {
+											if (
+												!e.currentTarget.contains(
+													e.relatedTarget as Node,
+												)
+											) {
+												this.setShowAppDownloadDropdown(
+													false,
+												);
+											}
+										}}
+										onKeyDown={(e: React.KeyboardEvent) => {
+											if (
+												e.key === 'Enter' ||
+												e.key === ' '
+											) {
+												e.preventDefault();
+												this.setShowAppDownloadDropdown(
+													!this.state
+														.showAppDownloadDropdown,
+												);
+											}
+											if (
+												e.key === 'Escape' &&
+												this.state
+													.showAppDownloadDropdown
+											) {
+												e.preventDefault();
+												if ((this as any).timer) {
+													clearTimeout(
+														(this as any).timer,
+													);
+												}
+												this.setState({
+													showAppDownloadDropdown:
+														false,
+												});
+												removeBodyScroll(false);
+											}
+										}}
 										role='button'
 										tabIndex={0}
 										aria-expanded={
 											this.state.showAppDownloadDropdown
 										}
+										aria-controls='app-download-dropdown'
 									>
 										<AppIconSvg className='app-icon' />
 										<span className='elementText'>
@@ -1480,6 +1510,7 @@ class HeaderElementsInner extends React.Component<
 											)}
 										</span>
 										<DropdownContainer
+											id='app-download-dropdown'
 											className={`full-width app-download-section ${
 												showAppDownloadDropdown
 													? 'show-app-section'

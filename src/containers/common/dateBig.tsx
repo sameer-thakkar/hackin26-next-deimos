@@ -11,6 +11,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { PromoIcon } from 'Assets/svg/promoIcon';
 
+import { formatUsingDayJS } from 'Utils/dateUtils';
 import { useIntlAdapter } from 'I18n/useIntlAdapter';
 
 /* Colors, Labels, Constants */
@@ -232,6 +233,7 @@ interface DateBigProps {
 	dateAsString?: string;
 	cutPrice?: string;
 	price?: string;
+	currency?: string;
 	isAvailable?: boolean;
 	isEmpty?: boolean;
 	isMinPrice?: boolean;
@@ -248,6 +250,7 @@ const DateBig = ({
 	dateAsString,
 	cutPrice,
 	price,
+	currency,
 	isAvailable,
 	isEmpty,
 	isMinPrice,
@@ -266,6 +269,30 @@ const DateBig = ({
 
 	const handleClick = () => {
 		if (onClick) onClick();
+	};
+
+	const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+		if (event.key === 'Enter' || event.key === ' ') {
+			event.preventDefault();
+			handleClick();
+		}
+	};
+
+	// Build a human-readable accessible name, e.g. "Date Jun 7, price € 94".
+	const getAccessibleLabel = () => {
+		const readableDate = fullDate
+			? formatUsingDayJS(fullDate, 'MMM D')
+			: dateAsString;
+		if (!isAvailable) {
+			return `Date ${readableDate}, ${intl
+				.t('CMN_SOLD_OUT')
+				.toLowerCase()}`;
+		}
+		if (price) {
+			const priceText = currency ? `${currency} ${price}` : price;
+			return `Date ${readableDate}, price ${priceText}`;
+		}
+		return `Date ${readableDate}`;
 	};
 
 	const getPriceDiv = () => {
@@ -315,14 +342,16 @@ const DateBig = ({
 				unavailable: !isAvailable,
 				'selected-date': highlightSelectedDate && selected,
 			})}
-			aria-label={dateAsString}
+			aria-label={getAccessibleLabel()}
 			role='button'
-			aria-hidden={!isAvailable}
+			tabIndex={isAvailable ? 0 : -1}
+			aria-disabled={!isAvailable}
 			onClick={handleClick}
+			onKeyDown={handleKeyDown}
 		>
 			<div className='date-label'>
 				<Conditional if={hasDiscount && isAvailable}>
-					<span className='promo-icon'>
+					<span className='promo-icon' aria-hidden='true'>
 						<PromoIcon />
 					</span>
 				</Conditional>

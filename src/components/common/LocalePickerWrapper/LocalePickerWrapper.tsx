@@ -121,6 +121,7 @@ export const LocalePickerWrapper = ({
 			location,
 			onClose,
 			resolvedParamLang,
+			router,
 			urlSlugsLanguageMap,
 		],
 	);

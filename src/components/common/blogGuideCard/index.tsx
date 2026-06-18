@@ -158,7 +158,7 @@ const BlogGuideCard = ({
 			<BlogGuideCardImageContainer lightVariant={isLightVariant}>
 				<Image
 					src={imageUrl}
-					alt={postTitle}
+					alt=''
 					width={imageWidth}
 					height={imageHeight}
 					className='guide-cover-image'
@@ -182,7 +182,8 @@ const BlogGuideCard = ({
 										<img
 											className='info-icon'
 											src={icon.url}
-											alt={icon.alt}
+											alt=''
+											aria-hidden='true'
 										/>
 										<p className='info-text'>
 											{description}
@@ -217,7 +218,7 @@ const BlogGuideCard = ({
 				<BlogBgMapImageContainer>
 					<Image
 						src={mapIcon}
-						alt='map'
+						alt=''
 						width={mapIconWidth}
 						height={mapIconHeight}
 						className='map-img'
@@ -227,7 +228,7 @@ const BlogGuideCard = ({
 				<BlogBgBubbleImageContainer>
 					<Image
 						src={bubbleIcon}
-						alt='bubble'
+						alt=''
 						width={16}
 						height={18}
 						className='bubble'

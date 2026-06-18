@@ -38,6 +38,12 @@ const SearchResultLinks = styled.a`
 		&.hovered {
 			background: ${colors.GREY['F8']};
 		}
+
+		&:focus-visible {
+			outline: 2px solid ${colors.PURPS};
+			outline-offset: -2px;
+			border-radius: 0.25rem;
+		}
 	}
 
 	&.result-link {
@@ -93,6 +99,7 @@ const SearchItem = ({
 	entityId,
 	onSearchItemClick,
 	countExperiences,
+	optionId,
 }: any) => {
 	const intl = useIntlAdapter();
 	const resultLinkClassNames = classNames({
@@ -118,6 +125,12 @@ const SearchItem = ({
 		<Link prefetch={false} href={pageLinkHref} passHref legacyBehavior>
 			<SearchResultLinks
 				className={resultLinkClassNames}
+				id={optionId}
+				{...(optionId && {
+					role: 'option',
+					tabIndex: -1,
+					'aria-selected': false as const,
+				})}
 				onClick={() =>
 					onSearchItemClick({ rank, searchType, entityId })
 				}
@@ -125,7 +138,8 @@ const SearchItem = ({
 			>
 				<SearchItemImage
 					imageUrl={imageUrl}
-					alt={displayName || name}
+					// Explicitly pass empty string to alt to avoid accessibility issues. The image is decorative and doesn't add additional context to the search result.
+					alt={''}
 					searchType={searchType}
 				/>
 				<ResultDescription>

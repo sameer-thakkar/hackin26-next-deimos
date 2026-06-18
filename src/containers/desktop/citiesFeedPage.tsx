@@ -370,7 +370,7 @@ const CitiesPageElements = ({
 					}
 					dataQAPrefix='qaid-city-header'
 					badges={[]}
-					bannerImageAlt={headerDisplayName as string}
+					bannerImageAlt={''}
 					bannerImageURL={headerImageUrl}
 					bannerVideoUrl={headerVideoUrl}
 					isMobile={false}

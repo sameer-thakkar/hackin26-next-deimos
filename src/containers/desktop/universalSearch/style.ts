@@ -126,6 +126,12 @@ export const SearchResultLinks = styled.a`
 		background: ${colors.GREY['F8']};
 	}
 
+	&:focus-visible {
+		outline: 2px solid ${colors.PURPS};
+		outline-offset: -2px;
+		border-radius: 0.25rem;
+	}
+
 	.search-item-container {
 		display: flex;
 

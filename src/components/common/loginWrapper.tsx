@@ -45,9 +45,6 @@ type Props = {
 		onSuccess?: (...args: any[]) => any;
 		flowType?: string;
 	};
-	emailProps?: {
-		onClickCallback?: (...args: any[]) => any;
-	};
 };
 
 const LoginWrapper = ({
@@ -60,7 +57,6 @@ const LoginWrapper = ({
 	addDividerBeforeEmailLoginBtn = false,
 	googleProps = {},
 	appleProps = {},
-	emailProps = {},
 	...commonProps
 }: Props) => {
 	const intl = useIntlAdapter();

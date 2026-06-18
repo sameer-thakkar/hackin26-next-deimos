@@ -620,6 +620,7 @@ const LongDescriptors = ({
 										<ChevronRightSvg
 											className='descriptor-icon'
 											stroke={labelColor}
+											aria-hidden={true}
 										/>
 									</DescriptorActionTitle>
 								</RenderOneOf>

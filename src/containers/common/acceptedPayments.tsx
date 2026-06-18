@@ -27,27 +27,58 @@ const idealGridItem = css({
 
 const ICON_LIST: { key: string; icon: React.ReactNode; className?: string }[] =
 	[
-		{ key: 'VISA', icon: <Icon iconName='VisaCard' /> },
-		{ key: 'MASTERCARD', icon: <Icon iconName='MastercardCard' /> },
-		{ key: 'AMEX', icon: <Icon iconName='Amex' /> },
-		{ key: 'PAYPAL', icon: <Icon iconName='PaypalCard' /> },
-		{ key: 'MAESTROCARD', icon: <Icon iconName='MaestroCard' /> },
-		{ key: 'APPLEPAY', icon: <Icon iconName='ApplePay' /> },
-		{ key: 'GPAY', icon: <Icon iconName='GPay' /> },
-		{ key: 'DISCOVER', icon: <Icon iconName='Discover' /> },
-		{ key: 'DINERS', icon: <Icon iconName='DinersCard' /> },
-		{ key: 'FPX', icon: <Icon iconName='FpxCard' /> },
-		{ key: 'REVOLUT', icon: <Icon iconName='RevolutCardDark' /> },
+		{ key: 'VISA', icon: <Icon iconName='VisaCard' ariaLabel='Visa' /> },
+		{
+			key: 'MASTERCARD',
+			icon: <Icon iconName='MastercardCard' ariaLabel='Mastercard' />,
+		},
+		{
+			key: 'AMEX',
+			icon: <Icon iconName='Amex' ariaLabel='American Express' />,
+		},
+		{
+			key: 'PAYPAL',
+			icon: <Icon iconName='PaypalCard' ariaLabel='PayPal' />,
+		},
+		{
+			key: 'MAESTROCARD',
+			icon: <Icon iconName='MaestroCard' ariaLabel='Maestro' />,
+		},
+		{
+			key: 'APPLEPAY',
+			icon: <Icon iconName='ApplePay' ariaLabel='Apple Pay' />,
+		},
+		{
+			key: 'GPAY',
+			icon: <Icon iconName='GPay' ariaLabel='Google Pay' />,
+		},
+		{
+			key: 'DISCOVER',
+			icon: <Icon iconName='Discover' ariaLabel='Discover' />,
+		},
+		{
+			key: 'DINERS',
+			icon: <Icon iconName='DinersCard' ariaLabel='Diners Club' />,
+		},
+		{ key: 'FPX', icon: <Icon iconName='FpxCard' ariaLabel='FPX' /> },
+		{
+			key: 'REVOLUT',
+			icon: <Icon iconName='RevolutCardDark' ariaLabel='Revolut' />,
+		},
 		{
 			key: 'IDEAL',
-			icon: <Icon iconName='IDeal' />,
+			icon: <Icon iconName='IDeal' ariaLabel='iDEAL' />,
 			className: idealGridItem,
 		},
 	];
 
 const AcceptedMethods = () => {
 	return (
-		<div className={grid}>
+		<div
+			className={grid}
+			role='group'
+			aria-label='Accepted payment methods'
+		>
 			{ICON_LIST.map(({ key, icon, className }) => (
 				<div key={key} className={className ?? gridItem}>
 					{icon}

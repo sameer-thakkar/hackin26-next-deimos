@@ -478,7 +478,9 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               class="c1"
             >
               <svg
+                aria-hidden="true"
                 fill="none"
+                focusable="false"
                 height="12"
                 viewBox="0 0 12 12"
                 width="12"
@@ -498,7 +500,9 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
               class="c1"
             >
               <svg
+                aria-hidden="true"
                 fill="none"
+                focusable="false"
                 height="12"
                 viewBox="0 0 12 12"
                 width="12"

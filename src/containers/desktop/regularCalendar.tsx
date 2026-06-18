@@ -804,6 +804,7 @@ const RegularCalendar = ({
 		<ModalWrapper>
 			<Modal
 				open={true}
+				ariaLabel='Select a date'
 				containerClassName={'calendar-modal-container'}
 				contentClassName={'calendar-content-wrapper'}
 				animateOpening={animateOpening}

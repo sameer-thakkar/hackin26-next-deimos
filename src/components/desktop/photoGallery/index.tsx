@@ -188,7 +188,11 @@ const PhotoGallery = ({
 
 	return (
 		<PhotoGalleryWrapper>
-			<Modal open={showGallery} onRequestClose={handleCloseGallery}>
+			<Modal
+				open={showGallery}
+				onRequestClose={handleCloseGallery}
+				ariaLabel='Image gallery'
+			>
 				<div className='gallery-modal' ref={modalRef}>
 					<TopWrapper>
 						<PhotoGalleryHeader

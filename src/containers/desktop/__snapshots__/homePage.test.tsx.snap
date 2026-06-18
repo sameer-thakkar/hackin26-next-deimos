@@ -1391,9 +1391,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               </div>
             </div>
             <input
+              aria-autocomplete="list"
+              aria-controls="universal-search-listbox"
+              aria-expanded="false"
               aria-label="Search all experiences and destinations"
               autocomplete="off"
               id="universal-search-input"
+              role="combobox"
               type="search"
               value=""
             />
@@ -2788,7 +2792,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 disabled=""
               >
                 <svg
+                  aria-hidden="true"
                   fill="none"
+                  focusable="false"
                   height="12"
                   viewBox="0 0 12 12"
                   width="12"
@@ -2809,7 +2815,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 disabled=""
               >
                 <svg
+                  aria-hidden="true"
                   fill="none"
+                  focusable="false"
                   height="12"
                   viewBox="0 0 12 12"
                   width="12"
@@ -6193,7 +6201,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   disabled=""
                 >
                   <svg
+                    aria-hidden="true"
                     fill="none"
+                    focusable="false"
                     height="12"
                     viewBox="0 0 12 12"
                     width="12"
@@ -6214,7 +6224,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   disabled=""
                 >
                   <svg
+                    aria-hidden="true"
                     fill="none"
+                    focusable="false"
                     height="12"
                     viewBox="0 0 12 12"
                     width="12"
@@ -6271,7 +6283,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   disabled=""
                 >
                   <svg
+                    aria-hidden="true"
                     fill="none"
+                    focusable="false"
                     height="12"
                     viewBox="0 0 12 12"
                     width="12"
@@ -6292,7 +6306,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   disabled=""
                 >
                   <svg
+                    aria-hidden="true"
                     fill="none"
+                    focusable="false"
                     height="12"
                     viewBox="0 0 12 12"
                     width="12"
@@ -6477,7 +6493,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       disabled=""
                     >
                       <svg
+                        aria-hidden="true"
                         fill="none"
+                        focusable="false"
                         height="12"
                         viewBox="0 0 12 12"
                         width="12"
@@ -6498,7 +6516,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                       disabled=""
                     >
                       <svg
+                        aria-hidden="true"
                         fill="none"
+                        focusable="false"
                         height="12"
                         viewBox="0 0 12 12"
                         width="12"
@@ -14422,7 +14442,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         data-qa-marker="download-app-section"
       >
         <img
-          alt="Download app section background"
+          alt=""
           class="grid-area_1_/_1 h_auto obj-fit_contain w_100%"
           css="[object Object]"
           data-nimg="1"

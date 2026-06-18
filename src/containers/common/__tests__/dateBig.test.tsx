@@ -121,7 +121,10 @@ describe('DateBig', () => {
 		const { container } = render(<DateBig {...defaultProps} />);
 		const dateWrapper = container.querySelector('[role="button"]');
 		expect(dateWrapper).toBeInTheDocument();
-		expect(dateWrapper).toHaveAttribute('aria-label', '15');
+		expect(dateWrapper).toHaveAttribute(
+			'aria-label',
+			'Date Jan 15, price $25',
+		);
 	});
 
 	it('renders promo icon when hasDiscount and available', () => {

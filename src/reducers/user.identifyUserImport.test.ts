@@ -4,6 +4,8 @@
  */
 import { ActionTypes } from 'Actions/actions';
 
+import { HSID_DEFAULT_VALUE } from 'Constants/constants';
+
 jest.mock('Utils/deferUtils', () => ({
 	__esModule: true,
 	default: (fn: () => void) => fn(),
@@ -29,7 +31,11 @@ describe('identifyUser import safety', () => {
 
 			expect(() =>
 				userStore(
-					{ attributes: {} },
+					{
+						hsid: HSID_DEFAULT_VALUE,
+						attributes: {},
+						resetAffiliatePassword: {},
+					},
 					{
 						type: ActionTypes.UPDATE_USER_ATTRIBUTES,
 						attributes: {

@@ -101,7 +101,10 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 				/>
 
 				<Conditional if={!this.props.shouldHideEmailLogin}>
-					<EmailLoginBox onSend={this.onSend} autoFocus={false} />
+					<EmailLoginBox
+						onSend={this.onSend}
+						autoFocus={!this.state.isMobile}
+					/>
 				</Conditional>
 			</>
 		);

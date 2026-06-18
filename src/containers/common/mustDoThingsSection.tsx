@@ -85,6 +85,20 @@ const MustDoThingsSection = ({
 	const [shownCardsCount, setShownCardsCount] = React.useState<number>(
 		MUST_DO_THINGS_CARDS_COUNT.MIN,
 	);
+	const firstNewCardRef = React.useRef<HTMLDivElement>(null);
+	const prevShownCount = React.useRef(MUST_DO_THINGS_CARDS_COUNT.MIN);
+
+	React.useEffect(() => {
+		if (
+			prevShownCount.current === MUST_DO_THINGS_CARDS_COUNT.MIN &&
+			shownCardsCount === MUST_DO_THINGS_CARDS_COUNT.MAX
+		) {
+			requestAnimationFrame(() => {
+				firstNewCardRef.current?.focus({ preventScroll: true });
+			});
+		}
+		prevShownCount.current = shownCardsCount;
+	}, [shownCardsCount]);
 
 	const showMaxCards = () => {
 		setShownCardsCount(MUST_DO_THINGS_CARDS_COUNT.MAX);
@@ -121,24 +135,37 @@ const MustDoThingsSection = ({
 					{filteredCollections
 						.slice(0, shownCardsCount)
 						.map((collection, index) => (
-							<CollectionCard
+							<div
 								key={collection.id}
-								index={index + 1}
-								lang={lang}
-								collectionInfo={collection}
-								parentIdentifier={createSanitisedIdentifer(
-									sectionHeading,
-								)}
-								sectionDataPayload={
-									cityCategoryRank
-										? {
-												[ANALYTICS_PROPERTIES.CITY_CATEGORY_RANK]:
-													cityCategoryRank,
-										  }
-										: {}
+								ref={
+									index === MUST_DO_THINGS_CARDS_COUNT.MIN
+										? firstNewCardRef
+										: undefined
 								}
-								variant='default'
-							/>
+								tabIndex={
+									index === MUST_DO_THINGS_CARDS_COUNT.MIN
+										? -1
+										: undefined
+								}
+							>
+								<CollectionCard
+									index={index + 1}
+									lang={lang}
+									collectionInfo={collection}
+									parentIdentifier={createSanitisedIdentifer(
+										sectionHeading,
+									)}
+									sectionDataPayload={
+										cityCategoryRank
+											? {
+													[ANALYTICS_PROPERTIES.CITY_CATEGORY_RANK]:
+														cityCategoryRank,
+											  }
+											: {}
+									}
+									variant='default'
+								/>
+							</div>
 						))}
 				</CollectionsWrapper>
 				{filteredCollections.length >= MUST_DO_THINGS_CARDS_COUNT.MAX &&

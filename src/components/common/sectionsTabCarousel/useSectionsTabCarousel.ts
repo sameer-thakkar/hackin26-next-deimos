@@ -234,6 +234,8 @@ export const useSectionsTabCarousel = ({
 			if (isMobile) {
 				scrollToTabByLazyContainerId(target.id);
 			}
+			target.setAttribute('tabindex', '-1');
+			target.focus({ preventScroll: true });
 		}
 
 		onSectionTabClickFromProps?.({ sectionTabInfo, index });

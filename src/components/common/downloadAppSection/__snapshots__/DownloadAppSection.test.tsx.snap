@@ -7,7 +7,7 @@ exports[`Desktop > DownloadAppSection matches snapshot after background is loade
     data-qa-marker="download-app-section"
   >
     <img
-      alt="Download app section background"
+      alt=""
       class="grid-area_1_/_1 h_auto obj-fit_contain w_100%"
       css="[object Object]"
       data-nimg="1"
@@ -24,12 +24,12 @@ exports[`Desktop > DownloadAppSection matches snapshot after background is loade
       <div
         class="d_flex flex_column gap_space.5"
       >
-        <h2
-          class="p_0 mx_0 my_0 text-align_initial notranslate text_semantic.text.grey.1 cursor_default textStyle_display.small"
+        <p
+          class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.1 cursor_default textStyle_display.small"
           data-qa-marker="qaid-heading-2"
         >
           Get the Headout app, save up to 80%
-        </h2>
+        </p>
         <span
           class="notranslate cursor_default text_semantic.text.grey.2 textStyle_para.large"
         >
@@ -48,7 +48,7 @@ exports[`Desktop > DownloadAppSection matches snapshot before background is load
     data-qa-marker="download-app-section"
   >
     <img
-      alt="Download app section background"
+      alt=""
       class="grid-area_1_/_1 h_auto obj-fit_contain w_100%"
       css="[object Object]"
       data-nimg="1"
@@ -70,7 +70,7 @@ exports[`Mobile > DownloadAppSection matches snapshot after background is loaded
     data-qa-marker="download-app-section"
   >
     <img
-      alt="Download app section background"
+      alt=""
       class="grid-area_1_/_1 h_auto obj-fit_cover w_100% [@media_(min-width:_768px)_and_(max-width:_1024px)]:w_60%"
       css="[object Object]"
       data-nimg="1"
@@ -87,12 +87,12 @@ exports[`Mobile > DownloadAppSection matches snapshot after background is loaded
       <div
         class="d_flex flex_column"
       >
-        <h2
-          class="p_0 mx_0 my_0 text-align_initial notranslate text_semantic.text.grey.1 cursor_default textStyle_heading.regular"
+        <p
+          class="p_0 mx_0 my_0 text-align_initial text_semantic.text.grey.1 cursor_default textStyle_heading.regular"
           data-qa-marker="qaid-heading-2"
         >
           Get the Headout app, save up to 80%
-        </h2>
+        </p>
         <span
           class="notranslate cursor_default text_semantic.text.grey.1 textStyle_para.small"
         >
@@ -150,7 +150,7 @@ exports[`Mobile > DownloadAppSection matches snapshot before background is loade
     data-qa-marker="download-app-section"
   >
     <img
-      alt="Download app section background"
+      alt=""
       class="grid-area_1_/_1 h_auto obj-fit_cover w_100% [@media_(min-width:_768px)_and_(max-width:_1024px)]:w_60%"
       css="[object Object]"
       data-nimg="1"

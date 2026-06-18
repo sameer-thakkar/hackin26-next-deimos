@@ -98,7 +98,7 @@ const SocialMedia = ({
 							href={item.href}
 							text=''
 							leadingIcon={item.icon}
-							aria-label={item.label}
+							ariaLabel={item.label}
 						/>
 					</li>
 				);

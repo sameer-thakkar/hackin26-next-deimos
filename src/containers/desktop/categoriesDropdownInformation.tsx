@@ -218,11 +218,41 @@ const CategoryNamesSection = ({
 		onCategoryClick?.(name);
 		Router.push(as);
 	};
+	const handleKeyDown = (e: React.KeyboardEvent) => {
+		if (e.key === 'ArrowDown') {
+			e.preventDefault();
+			const next = (e.currentTarget as HTMLElement)
+				.nextElementSibling as HTMLElement;
+			next?.focus();
+		}
+		if (e.key === 'ArrowUp') {
+			e.preventDefault();
+			const prev = (e.currentTarget as HTMLElement)
+				.previousElementSibling as HTMLElement;
+			prev?.focus();
+		}
+		if (e.key === 'ArrowRight') {
+			e.preventDefault();
+			const firstRightItem = document.querySelector<HTMLElement>(
+				'[data-subcategory-item], [data-collection-item]',
+			);
+			firstRightItem?.focus();
+		}
+		if ((e.key === 'Enter' || e.key === ' ') && id !== ALL_COLLECTIONS) {
+			e.preventDefault();
+			handleCategoryClick();
+		}
+	};
 	return (
 		<CategoryContainer
 			onMouseEnter={() => onHoverCategory(id)}
+			onFocus={() => onHoverCategory(id)}
 			className={categoryClassName}
 			onClick={id !== ALL_COLLECTIONS ? handleCategoryClick : null}
+			role='menuitem'
+			tabIndex={-1}
+			onKeyDown={handleKeyDown}
+			data-category-item
 		>
 			<LSpan className={'category-name'}>{name}</LSpan>
 			<ChevronRight />
@@ -236,15 +266,48 @@ const SubCategoryNamesSection = ({ category, onSubCategoryClick }) => {
 		onSubCategoryClick?.(name);
 		Router.push(as);
 	};
+	const handleKeyDown = (e: React.KeyboardEvent) => {
+		if (e.key === 'ArrowDown') {
+			e.preventDefault();
+			const wrapper = (e.currentTarget as HTMLElement).closest(
+				'[data-subcategory-wrapper]',
+			);
+			const nextBtn = (
+				wrapper?.nextElementSibling as HTMLElement
+			)?.querySelector<HTMLElement>('[data-subcategory-item]');
+			nextBtn?.focus();
+		}
+		if (e.key === 'ArrowUp') {
+			e.preventDefault();
+			const wrapper = (e.currentTarget as HTMLElement).closest(
+				'[data-subcategory-wrapper]',
+			);
+			const prevBtn = (
+				wrapper?.previousElementSibling as HTMLElement
+			)?.querySelector<HTMLElement>('[data-subcategory-item]');
+			prevBtn?.focus();
+		}
+		if (e.key === 'ArrowLeft') {
+			e.preventDefault();
+			const selectedCat = document.querySelector<HTMLElement>(
+				'[data-category-item].selected',
+			);
+			selectedCat?.focus();
+		}
+	};
 	return (
-		<SubcategoryNameWrapper>
+		<SubcategoryNameWrapper data-subcategory-wrapper>
 			<LinkCTA
 				className={'subcategory-section'}
 				onClick={handleSubCategoryClick}
+				onKeyDown={handleKeyDown}
 				as='button'
 				text={name}
 				underline={false}
 				size='medium'
+				role='menuitem'
+				tabIndex={-1}
+				data-subcategory-item
 			/>
 		</SubcategoryNameWrapper>
 	);
@@ -291,17 +354,42 @@ const CollectionCard = ({
 		window.open(collectionUrlAsPath, '_blank');
 	};
 
+	const handleKeyDown = (e: React.KeyboardEvent) => {
+		if (e.key === 'ArrowDown') {
+			e.preventDefault();
+			const next = (e.currentTarget as HTMLElement)
+				.nextElementSibling as HTMLElement;
+			next?.focus();
+		}
+		if (e.key === 'ArrowUp') {
+			e.preventDefault();
+			const prev = (e.currentTarget as HTMLElement)
+				.previousElementSibling as HTMLElement;
+			prev?.focus();
+		}
+		if (e.key === 'ArrowLeft') {
+			e.preventDefault();
+			const selectedCat = document.querySelector<HTMLElement>(
+				'[data-category-item].selected',
+			);
+			selectedCat?.focus();
+		}
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			handleCollectionClick();
+		}
+	};
+
 	return (
 		<CollectionCardWrapper
 			className={'collection-card'}
 			onClick={handleCollectionClick}
+			onKeyDown={handleKeyDown}
+			tabIndex={-1}
+			role='menuitem'
+			data-collection-item
 		>
-			<Image
-				src={cardImageUrl}
-				width={48}
-				height={48}
-				alt={displayName}
-			/>
+			<Image src={cardImageUrl} width={48} height={48} alt='' />
 			<CollectionContentInfo>
 				<LSpan className={'collection-name'}>{displayName}</LSpan>
 				<LSpan className={'collection-price'}>{subHeading}</LSpan>
@@ -340,7 +428,7 @@ const CategoriesDropdownInformation = (props: Props) => {
 	return (
 		<CategoriesDropdownWrapper>
 			<CategoriesDropdownContainer>
-				<CategoryNamesContainer>
+				<CategoryNamesContainer role='menu' aria-label='Categories'>
 					<div className={'categoryList'}>
 						{categoriesAndSubCategoriesInfo
 							.filter(({ isCategory }) => isCategory)

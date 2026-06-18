@@ -21,10 +21,12 @@ describe('Desktop > DownloadAppSection', () => {
 	});
 
 	it('matches snapshot after background is loaded', async () => {
-		const { container, getByAltText } = render(<DownloadAppSection />);
-		const img = getByAltText('Download app section background');
+		const { container } = render(<DownloadAppSection />);
+		const img = container.querySelector(
+			'[data-qa-marker="download-app-section"] img',
+		);
 		await act(async () => {
-			fireEvent.load(img);
+			fireEvent.load(img!);
 		});
 		await waitFor(() => {
 			expect(container).toMatchSnapshot();
@@ -44,10 +46,12 @@ describe('Mobile > DownloadAppSection', () => {
 	});
 
 	it('matches snapshot after background is loaded', async () => {
-		const { container, getByAltText } = render(<DownloadAppSection />);
-		const img = getByAltText('Download app section background');
+		const { container } = render(<DownloadAppSection />);
+		const img = container.querySelector(
+			'[data-qa-marker="download-app-section"] img',
+		);
 		await act(async () => {
-			fireEvent.load(img);
+			fireEvent.load(img!);
 		});
 		await waitFor(() => {
 			expect(container).toMatchSnapshot();

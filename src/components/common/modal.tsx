@@ -10,6 +10,7 @@ import Conditional from 'Components/common/conditional';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
+import { FOCUSABLE_SELECTOR } from 'Constants/accessibility';
 import { MODAL_CLOSE_REASON } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
@@ -148,6 +149,8 @@ type OwnProps = {
 	showCloseButton?: boolean;
 	onRequestClose?: (...args: any[]) => any;
 	children?: ReactNode;
+	ariaLabel?: string;
+	ariaLabelledby?: string;
 };
 
 class Modal extends React.Component<OwnProps> {
@@ -157,9 +160,16 @@ class Modal extends React.Component<OwnProps> {
 		contentClassName: '',
 	};
 
+	// Ref to the dialog content element for focus management.
+	contentRef = React.createRef<HTMLDivElement>();
+
+	// Element that had focus before the dialog opened, so we can restore it.
+	previouslyFocusedElement: HTMLElement | null = null;
+
 	componentDidMount() {
 		if (this.props.open) {
 			this.toggleBodyOverflow(true);
+			this.captureAndMoveFocus();
 		}
 		window.addEventListener('keydown', this.handleKeyDown);
 	}
@@ -167,20 +177,89 @@ class Modal extends React.Component<OwnProps> {
 	componentDidUpdate(prevProps: OwnProps) {
 		if (prevProps.open !== this.props.open) {
 			this.toggleBodyOverflow(this.props.open ?? false);
+			if (this.props.open) {
+				this.captureAndMoveFocus();
+			} else {
+				this.restoreFocus();
+			}
 		}
 	}
 
 	componentWillUnmount() {
 		if (this.props.open) {
 			this.toggleBodyOverflow(false);
+			this.restoreFocus();
 		}
 		window.removeEventListener('keydown', this.handleKeyDown);
 	}
 
+	getFocusableElements = (): HTMLElement[] => {
+		const container = this.contentRef.current;
+		if (!container) return [];
+		return Array.from(
+			container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+		);
+	};
+
+	captureAndMoveFocus = () => {
+		if (typeof document === 'undefined') return;
+		this.previouslyFocusedElement =
+			document.activeElement as HTMLElement | null;
+
+		// Defer to allow the CSSTransition content to mount.
+		window.setTimeout(() => {
+			const container = this.contentRef.current;
+			if (!container) return;
+			const focusable = this.getFocusableElements();
+			if (focusable.length > 0) {
+				focusable[0].focus();
+			} else {
+				container.focus();
+			}
+		}, 0);
+	};
+
+	restoreFocus = () => {
+		const previous = this.previouslyFocusedElement;
+		if (previous && typeof previous.focus === 'function') {
+			previous.focus();
+		}
+		this.previouslyFocusedElement = null;
+	};
+
 	handleKeyDown = (event: KeyboardEvent) => {
 		const { open, onRequestClose } = this.props;
-		if (event.key === 'Escape' && open && onRequestClose) {
+		if (!open) return;
+
+		if (event.key === 'Escape' && onRequestClose) {
 			onRequestClose();
+			return;
+		}
+
+		if (event.key === 'Tab') {
+			const focusable = this.getFocusableElements();
+			if (focusable.length === 0) {
+				// Keep focus on the dialog container.
+				event.preventDefault();
+				this.contentRef.current?.focus();
+				return;
+			}
+			const first = focusable[0];
+			const last = focusable[focusable.length - 1];
+			const active = document.activeElement;
+
+			if (event.shiftKey) {
+				if (
+					active === first ||
+					!this.contentRef.current?.contains(active)
+				) {
+					event.preventDefault();
+					last.focus();
+				}
+			} else if (active === last) {
+				event.preventDefault();
+				first.focus();
+			}
 		}
 	};
 
@@ -205,6 +284,8 @@ class Modal extends React.Component<OwnProps> {
 			// @ts-expect-error TS(2339): Property 'dimensionsStyle' does not exist on type ... Remove this comment to see the full error message
 			dimensionsStyle,
 			showCloseButton,
+			ariaLabel,
+			ariaLabelledby,
 		} = this.props;
 
 		return (
@@ -230,6 +311,12 @@ class Modal extends React.Component<OwnProps> {
 						classNames='content'
 					>
 						<ModalContent
+							ref={this.contentRef}
+							role='dialog'
+							aria-modal='true'
+							aria-label={ariaLabelledby ? undefined : ariaLabel}
+							aria-labelledby={ariaLabelledby}
+							tabIndex={-1}
 							className={`core-modal-content ${contentClassName}`}
 							onClick={e => {
 								e.stopPropagation();

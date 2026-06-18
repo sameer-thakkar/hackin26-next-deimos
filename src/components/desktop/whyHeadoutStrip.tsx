@@ -140,24 +140,18 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 				return (
 					<HappyCustomersSvg
 						className='block-svg'
-						aria-label='Happy customers icon'
-						role='img'
+						aria-hidden='true'
 					/>
 				);
 			case 'feature-media':
 				return (
-					<FeatureMediaSvg
-						className='block-svg'
-						aria-label='TechCrunch and Apple logo'
-						role='img'
-					/>
+					<FeatureMediaSvg className='block-svg' aria-hidden='true' />
 				);
 			default:
 				return (
 					<CustomerSupportLogoSvg
 						className='block-svg'
-						aria-label='24x7 Help Center icon'
-						role='img'
+						aria-hidden='true'
 					/>
 				);
 		}
