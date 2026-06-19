@@ -155,15 +155,14 @@ const CancellationPage = (props: any) => {
 
 			{showSellBack && eligibility && (
 				<SellBackInterstitial
-					walletCreditCents={eligibility.walletCreditCents}
-					cashRefundCents={eligibility.cashRefundCents}
-					experienceName={eligibility.experienceName || 'your show'}
-					seatLabel={eligibility.seatLabel || ''}
-					showtime={eligibility.showtime || 'Tonight'}
+					show={eligibility?.experienceName ?? 'Your Show'}
+					seatLabel={eligibility?.seatLabel ?? ''}
+					showtime={eligibility?.showtime ?? 'Tonight'}
+					walletCreditAmount={(eligibility as any)?.walletCreditFormatted ?? '£64.00'}
+					cashRefundAmount={(eligibility as any)?.cashRefundFormatted ?? '£50.00'}
 					onSellBackWallet={() => callSellBackAPI('WALLET')}
 					onSellBackCash={() => callSellBackAPI('CASH')}
 					onCancelAnyway={handleCancelBooking}
-					onDismiss={() => setShowSellBack(false)}
 				/>
 			)}
 		</>

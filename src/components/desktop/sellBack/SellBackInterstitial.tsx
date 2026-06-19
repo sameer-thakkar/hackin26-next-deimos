@@ -6,217 +6,318 @@ import { Text } from '@headout/eevee';
 type RefundMode = 'WALLET' | 'CASH';
 
 type SellBackInterstitialProps = {
-	walletCreditCents: number;
-	cashRefundCents: number;
-	experienceName: string;
+	show: boolean;
 	seatLabel: string;
 	showtime: string;
+	walletCreditAmount: string;
+	cashRefundAmount: string;
 	onSellBackWallet: () => void;
 	onSellBackCash: () => void;
 	onCancelAnyway: () => void;
-	onDismiss: () => void;
-	currencySymbol?: string;
 };
 
-const overlay = css({
-	position: 'fixed',
-	inset: 0,
-	background: 'rgba(0,0,0,0.5)',
-	zIndex: 1000,
+/* ─── Card shell ─────────────────────────────────────────────────────────── */
+
+const cardStyle = css({
+	background: '#ffffff',
+	borderRadius: '16px',
+	boxShadow: '0 4px 24px rgba(0,0,0,0.13)',
+	overflow: 'hidden',
+	width: '480px',
+	maxWidth: '100%',
+});
+
+/* ─── Header bar ─────────────────────────────────────────────────────────── */
+
+const headerStyle = css({
+	background: '#7C3AED',
+	padding: '20px 28px 18px',
+	display: 'flex',
+	flexDirection: 'row',
+	alignItems: 'center',
+	justifyContent: 'space-between',
+});
+
+const headerLeftStyle = css({
+	display: 'flex',
+	flexDirection: 'row',
+	alignItems: 'center',
+	gap: '8px',
+});
+
+const headerLabelStyle = css({
+	color: '#ffffff',
+	fontSize: '13px',
+	fontWeight: '600',
+});
+
+const closeButtonStyle = css({
+	width: '28px',
+	height: '28px',
+	borderRadius: '50%',
+	background: 'rgba(255,255,255,0.15)',
+	border: 'none',
 	display: 'flex',
 	alignItems: 'center',
 	justifyContent: 'center',
-});
-
-const modal = css({
-	background: '#ffffff',
-	borderRadius: 'radius.16',
-	padding: 'space.32',
-	width: '32rem',
-	boxShadow: '0px 4px 24px rgba(0,0,0,0.18)',
-	position: 'relative',
-	display: 'flex',
-	flexDirection: 'column',
-	gap: 'space.20',
-});
-
-const dismissBtn = css({
-	position: 'absolute',
-	top: 'space.16',
-	right: 'space.16',
-	background: 'transparent',
-	border: 'none',
 	cursor: 'pointer',
-	fontSize: 'font.size.20',
-	color: 'semantic.text.grey.3',
-	lineHeight: 1,
-	'&:hover': { color: 'semantic.text.grey.1' },
+	padding: '0',
+	flexShrink: '0',
 });
 
-const headingStyle = css({
-	fontSize: 'font.size.22',
-	fontWeight: 'font.weight.700',
-	lineHeight: 'lh.28',
-	color: 'semantic.text.grey.1',
+/* ─── Body ───────────────────────────────────────────────────────────────── */
+
+const bodyStyle = css({
+	padding: '28px',
 });
 
-const subTextStyle = css({
-	fontSize: 'font.size.14',
-	fontWeight: 'font.weight.400',
-	lineHeight: 'lh.20',
-	color: 'semantic.text.grey.3',
-	marginTop: 'space.6',
+const headlineStyle = css({
+	fontSize: '22px',
+	fontWeight: '700',
+	color: '#1A1A1A',
+	lineHeight: '1.25',
+	margin: '0 0 8px',
 });
 
-const contextPillStyle = css({
-	display: 'inline-flex',
-	alignItems: 'center',
-	gap: 'space.6',
-	padding: 'space.6 space.12',
-	background: '#f3f4f6',
-	borderRadius: 'radius.20',
-	fontSize: 'font.size.13',
-	fontWeight: 'font.weight.500',
-	color: 'semantic.text.grey.2',
+const subheadlineStyle = css({
+	fontSize: '14px',
+	color: '#6B6B6B',
+	lineHeight: '1.55',
+	margin: '0 0 20px',
 });
 
-const optionsWrapper = css({
+/* ─── Ticket info pill ───────────────────────────────────────────────────── */
+
+const ticketPillStyle = css({
 	display: 'flex',
-	flexDirection: 'column',
-	gap: 'space.12',
+	flexDirection: 'row',
+	alignItems: 'center',
+	gap: '8px',
+	background: '#F7F7F7',
+	borderRadius: '10px',
+	padding: '12px 14px',
+	marginBottom: '24px',
 });
 
-const optionCard = (selected: boolean, recommended: boolean) =>
+const ticketSeparatorStyle = css({
+	color: '#D1D5DB',
+});
+
+const ticketShowStyle = css({
+	fontSize: '13px',
+	fontWeight: '700',
+	color: '#1A1A1A',
+});
+
+const ticketMetaStyle = css({
+	fontSize: '13px',
+	color: '#6B6B6B',
+});
+
+/* ─── Option cards ───────────────────────────────────────────────────────── */
+
+const walletOptionStyle = (selected: boolean) =>
 	css({
-		display: 'flex',
-		alignItems: 'center',
-		justifyContent: 'space-between',
-		padding: 'space.16',
-		borderRadius: 'radius.12',
-		border: selected || recommended
-			? '2px solid #8000ff'
-			: '2px solid #e5e7eb',
+		border: selected ? '2px solid #7C3AED' : '2px solid #E5E7EB',
+		background: selected ? '#F5F3FF' : '#ffffff',
+		borderRadius: '12px',
+		padding: '18px 20px',
+		marginBottom: '12px',
 		cursor: 'pointer',
-		background: selected ? '#faf5ff' : '#ffffff',
-		transition: 'border-color 0.15s, background 0.15s',
-		'&:hover': {
-			borderColor: '#8000ff',
-		},
+		position: 'relative',
 	});
 
-const optionLeft = css({
+const cashOptionStyle = (selected: boolean) =>
+	css({
+		border: selected ? '2px solid #7C3AED' : '2px solid #E5E7EB',
+		background: selected ? '#F5F3FF' : '#ffffff',
+		borderRadius: '12px',
+		padding: '18px 20px',
+		marginBottom: '24px',
+		cursor: 'pointer',
+		position: 'relative',
+	});
+
+const recommendedChipStyle = css({
+	position: 'absolute',
+	top: '-1px',
+	right: '14px',
+	background: '#7C3AED',
+	color: '#ffffff',
+	fontSize: '10px',
+	fontWeight: '700',
+	letterSpacing: '0.06em',
+	textTransform: 'uppercase',
+	padding: '3px 10px',
+	borderRadius: '0 0 8px 8px',
+});
+
+const optionInnerStyle = css({
+	display: 'flex',
+	flexDirection: 'row',
+	alignItems: 'flex-start',
+	justifyContent: 'space-between',
+});
+
+const optionLeftStyle = css({
 	display: 'flex',
 	flexDirection: 'column',
-	gap: 'space.2',
+	gap: '4px',
+});
+
+const radioRowStyle = css({
+	display: 'flex',
+	flexDirection: 'row',
+	alignItems: 'center',
+	gap: '8px',
 });
 
 const optionLabelStyle = css({
-	fontSize: 'font.size.15',
-	fontWeight: 'font.weight.600',
-	color: 'semantic.text.grey.1',
+	fontSize: '15px',
+	fontWeight: '700',
+	color: '#1A1A1A',
 });
 
-const optionSubLabelStyle = css({
-	fontSize: 'font.size.12',
-	fontWeight: 'font.weight.400',
-	color: 'semantic.text.grey.3',
+const walletSubLabelStyle = css({
+	fontSize: '12px',
+	fontWeight: '600',
+	color: '#7C3AED',
+	paddingLeft: '28px',
 });
 
-const recommendedBadge = css({
-	display: 'inline-block',
-	padding: 'space.2 space.8',
-	background: '#8000ff',
-	color: '#ffffff',
-	fontSize: 'font.size.11',
-	fontWeight: 'font.weight.600',
-	borderRadius: 'radius.20',
-	marginBottom: 'space.4',
+const cashSubLabelStyle = css({
+	fontSize: '12px',
+	color: '#6B6B6B',
+	paddingLeft: '28px',
 });
 
-const amountStyle = css({
-	fontSize: 'font.size.20',
-	fontWeight: 'font.weight.700',
-	color: 'semantic.text.grey.1',
+const optionRightStyle = css({
+	display: 'flex',
+	flexDirection: 'column',
+	alignItems: 'flex-end',
+	gap: '2px',
 });
 
-const radioCircle = (selected: boolean) =>
+const walletAmountStyle = (selected: boolean) =>
 	css({
-		width: '1.25rem',
-		height: '1.25rem',
-		borderRadius: 'radius.full',
-		border: selected ? '6px solid #8000ff' : '2px solid #d1d5db',
-		flexShrink: 0,
-		background: '#ffffff',
-		transition: 'border 0.15s',
+		fontSize: '24px',
+		fontWeight: '700',
+		color: selected ? '#7C3AED' : '#1A1A1A',
 	});
 
-const primaryCta = css({
-	display: 'flex',
-	alignItems: 'center',
-	justifyContent: 'center',
-	padding: 'space.14 space.24',
-	background: '#8000ff',
+const cashAmountStyle = (selected: boolean) =>
+	css({
+		fontSize: '24px',
+		fontWeight: '700',
+		color: selected ? '#7C3AED' : '#1A1A1A',
+	});
+
+const walletInstantStyle = css({
+	fontSize: '11px',
+	fontWeight: '500',
+	color: '#7C3AED',
+});
+
+const cashDaysStyle = css({
+	fontSize: '11px',
+	fontWeight: '500',
+	color: '#6B6B6B',
+});
+
+/* ─── CTA ────────────────────────────────────────────────────────────────── */
+
+const ctaButtonStyle = css({
+	width: '100%',
+	background: '#7C3AED',
 	color: '#ffffff',
-	fontSize: 'font.size.16',
-	fontWeight: 'font.weight.600',
-	lineHeight: 'lh.24',
-	borderRadius: 'radius.10',
 	border: 'none',
+	borderRadius: '8px',
+	padding: '15px 24px',
+	fontSize: '15px',
+	fontWeight: '700',
 	cursor: 'pointer',
-	width: '100%',
-	'&:hover': { background: '#6b00d6' },
-	'&:disabled': { opacity: 0.5, cursor: 'not-allowed' },
+	marginBottom: '14px',
+	display: 'block',
 });
 
-const ghostCta = css({
-	display: 'flex',
-	alignItems: 'center',
-	justifyContent: 'center',
-	padding: 'space.12 space.24',
-	background: 'transparent',
-	color: 'semantic.text.grey.3',
-	fontSize: 'font.size.14',
-	fontWeight: 'font.weight.400',
-	lineHeight: 'lh.20',
-	border: 'none',
-	cursor: 'pointer',
-	width: '100%',
-	textDecoration: 'underline',
-	'&:hover': { color: 'semantic.text.grey.1' },
-});
-
-const finePrintStyle = css({
-	fontSize: 'font.size.12',
-	fontWeight: 'font.weight.400',
-	color: 'semantic.text.grey.4',
+const secondaryLinkStyle = css({
+	display: 'block',
 	textAlign: 'center',
+	marginBottom: '16px',
+	fontSize: '13px',
+	color: '#6B6B6B',
+	cursor: 'pointer',
+	borderBottom: '1px solid #D1D5DB',
+	borderLeft: 'none',
+	borderRight: 'none',
+	borderTop: 'none',
+	paddingBottom: '1px',
+	background: 'none',
+	width: '100%',
 });
 
-const divider = css({
-	height: '1px',
-	background: '#f3f4f6',
-	margin: 'space.4 0',
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
+
+const footerStyle = css({
+	borderTop: '1px solid #F3F4F6',
+	paddingTop: '14px',
 });
 
-const formatCents = (cents: number, symbol: string) =>
-	`${symbol}${(cents / 100).toFixed(2)}`;
+const footerTextStyle = css({
+	fontSize: '11px',
+	color: '#9CA3AF',
+	lineHeight: '1.6',
+	textAlign: 'center',
+	margin: '0',
+});
+
+/* ─── Radio dot ──────────────────────────────────────────────────────────── */
+
+const RadioDot = ({ selected }: { selected: boolean }) => (
+	<div
+		style={{
+			width: '20px',
+			height: '20px',
+			borderRadius: '50%',
+			border: '2px solid #7C3AED',
+			background: selected ? '#7C3AED' : '#ffffff',
+			display: 'flex',
+			alignItems: 'center',
+			justifyContent: 'center',
+			flexShrink: 0,
+		}}
+	>
+		{selected && (
+			<div
+				style={{
+					width: '8px',
+					height: '8px',
+					borderRadius: '50%',
+					background: '#ffffff',
+				}}
+			/>
+		)}
+	</div>
+);
+
+/* ─── Component ──────────────────────────────────────────────────────────── */
 
 export const SellBackInterstitial = ({
-	walletCreditCents,
-	cashRefundCents,
-	experienceName,
+	show,
 	seatLabel,
 	showtime,
+	walletCreditAmount,
+	cashRefundAmount,
 	onSellBackWallet,
 	onSellBackCash,
 	onCancelAnyway,
-	onDismiss,
-	currencySymbol = '£',
 }: SellBackInterstitialProps) => {
-	const [selected, setSelected] = useState<RefundMode>('WALLET');
+	const [mode, setMode] = useState<RefundMode>('WALLET');
+
+	if (!show) return null;
 
 	const handleConfirm = () => {
-		if (selected === 'WALLET') {
+		if (mode === 'WALLET') {
 			onSellBackWallet();
 		} else {
 			onSellBackCash();
@@ -224,113 +325,134 @@ export const SellBackInterstitial = ({
 	};
 
 	return (
-		<div className={overlay} role='dialog' aria-modal='true' aria-labelledby='sb-heading'>
-			<div className={modal}>
+		<div className={cardStyle} role='dialog' aria-modal='true' aria-labelledby='sb-headline'>
+			{/* Header bar */}
+			<div className={headerStyle}>
+				<div className={headerLeftStyle}>
+					<svg width='22' height='22' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+						<path
+							d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'
+							fill='white'
+							fillOpacity='0.9'
+						/>
+					</svg>
+					<span className={headerLabelStyle}>Before you cancel…</span>
+				</div>
 				<button
-					className={dismissBtn}
-					onClick={onDismiss}
-					aria-label='Dismiss'
+					className={closeButtonStyle}
+					onClick={onCancelAnyway}
+					aria-label='Close'
 					type='button'
 				>
-					✕
+					<svg width='14' height='14' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+						<path
+							d='M18 6L6 18M6 6l12 12'
+							stroke='white'
+							strokeWidth='2.5'
+							strokeLinecap='round'
+						/>
+					</svg>
+				</button>
+			</div>
+
+			{/* Body */}
+			<div className={bodyStyle}>
+				{/* Headline */}
+				<Text id='sb-headline' className={headlineStyle}>
+					Get money back for your ticket
+				</Text>
+
+				{/* Subheadline */}
+				<Text className={subheadlineStyle}>
+					We&apos;ll buy your ticket back. Choose how you&apos;d like to be paid — you&apos;ll receive it once your seat is claimed.
+				</Text>
+
+				{/* Ticket info pill */}
+				<div className={ticketPillStyle}>
+					<svg width='16' height='16' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+						<path d='M20 12V22H4V12' stroke='#7C3AED' strokeWidth='2' />
+						<path d='M22 7H2v5h20V7z' stroke='#7C3AED' strokeWidth='2' />
+					</svg>
+					<span className={ticketShowStyle}>{show}</span>
+					<span className={ticketSeparatorStyle}>·</span>
+					<span className={ticketMetaStyle}>{seatLabel}</span>
+					<span className={ticketSeparatorStyle}>·</span>
+					<span className={ticketMetaStyle}>{showtime}</span>
+				</div>
+
+				{/* Wallet Credit option */}
+				<div
+					className={walletOptionStyle(mode === 'WALLET')}
+					onClick={() => setMode('WALLET')}
+					role='radio'
+					aria-checked={mode === 'WALLET'}
+					tabIndex={0}
+					onKeyDown={e => e.key === 'Enter' && setMode('WALLET')}
+				>
+					<span className={recommendedChipStyle}>Recommended</span>
+					<div className={optionInnerStyle}>
+						<div className={optionLeftStyle}>
+							<div className={radioRowStyle}>
+								<RadioDot selected={mode === 'WALLET'} />
+								<span className={optionLabelStyle}>Wallet Credit</span>
+							</div>
+							<span className={walletSubLabelStyle}>✦ Best value</span>
+						</div>
+						<div className={optionRightStyle}>
+							<span className={walletAmountStyle(mode === 'WALLET')}>{walletCreditAmount}</span>
+							<span className={walletInstantStyle}>+instant credit</span>
+						</div>
+					</div>
+				</div>
+
+				{/* Cash Refund option */}
+				<div
+					className={cashOptionStyle(mode === 'CASH')}
+					onClick={() => setMode('CASH')}
+					role='radio'
+					aria-checked={mode === 'CASH'}
+					tabIndex={0}
+					onKeyDown={e => e.key === 'Enter' && setMode('CASH')}
+				>
+					<div className={optionInnerStyle}>
+						<div className={optionLeftStyle}>
+							<div className={radioRowStyle}>
+								<RadioDot selected={mode === 'CASH'} />
+								<span className={optionLabelStyle}>Cash Refund</span>
+							</div>
+							<span className={cashSubLabelStyle}>Back to original payment method</span>
+						</div>
+						<div className={optionRightStyle}>
+							<span className={cashAmountStyle(mode === 'CASH')}>{cashRefundAmount}</span>
+							<span className={cashDaysStyle}>3–5 business days</span>
+						</div>
+					</div>
+				</div>
+
+				{/* CTA button */}
+				<button
+					className={ctaButtonStyle}
+					onClick={handleConfirm}
+					type='button'
+				>
+					Sell Back My Ticket →
 				</button>
 
-				{/* Header */}
-				<div>
-					<Text id='sb-heading' className={headingStyle}>
-						Get money back for your ticket
+				{/* Secondary link */}
+				<button
+					className={secondaryLinkStyle}
+					onClick={onCancelAnyway}
+					type='button'
+				>
+					Cancel without selling back
+				</button>
+
+				{/* Footer disclaimer */}
+				<div className={footerStyle}>
+					<Text className={footerTextStyle}>
+						Seat listed at 20% off original price. Payout on match.
 					</Text>
-					<Text className={subTextStyle}>
-						We&apos;ll buy your ticket back. Paid out when your seat is
-						claimed.
-					</Text>
 				</div>
-
-				{/* Context pill */}
-				<div>
-					<span className={contextPillStyle}>
-						🎭 {experienceName} — {seatLabel} · {showtime}
-					</span>
-				</div>
-
-				{/* Payout options */}
-				<div className={optionsWrapper}>
-					{/* Option A — Wallet Credit */}
-					<div
-						className={optionCard(selected === 'WALLET', true)}
-						onClick={() => setSelected('WALLET')}
-						role='radio'
-						aria-checked={selected === 'WALLET'}
-						tabIndex={0}
-						onKeyDown={e =>
-							e.key === 'Enter' && setSelected('WALLET')
-						}
-					>
-						<div className={optionLeft}>
-							<span className={recommendedBadge}>Recommended</span>
-							<Text className={optionLabelStyle}>Wallet Credit</Text>
-							<Text className={optionSubLabelStyle}>
-								Best value · Instant on match
-							</Text>
-						</div>
-						<div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-							<Text className={amountStyle}>
-								{formatCents(walletCreditCents, currencySymbol)}
-							</Text>
-							<div className={radioCircle(selected === 'WALLET')} />
-						</div>
-					</div>
-
-					{/* Option B — Cash Refund */}
-					<div
-						className={optionCard(selected === 'CASH', false)}
-						onClick={() => setSelected('CASH')}
-						role='radio'
-						aria-checked={selected === 'CASH'}
-						tabIndex={0}
-						onKeyDown={e =>
-							e.key === 'Enter' && setSelected('CASH')
-						}
-					>
-						<div className={optionLeft}>
-							<Text className={optionLabelStyle}>Cash Refund</Text>
-							<Text className={optionSubLabelStyle}>
-								Back to original payment method
-							</Text>
-						</div>
-						<div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-							<Text className={amountStyle}>
-								{formatCents(cashRefundCents, currencySymbol)}
-							</Text>
-							<div className={radioCircle(selected === 'CASH')} />
-						</div>
-					</div>
-				</div>
-
-				<div className={divider} />
-
-				{/* CTAs */}
-				<div>
-					<button
-						className={primaryCta}
-						onClick={handleConfirm}
-						type='button'
-					>
-						Sell Back My Ticket
-					</button>
-					<button
-						className={ghostCta}
-						onClick={onCancelAnyway}
-						type='button'
-					>
-						Cancel without selling back
-					</button>
-				</div>
-
-				{/* Fine print */}
-				<Text className={finePrintStyle}>
-					Seat listed at 20% off. Payout on match.
-				</Text>
 			</div>
 		</div>
 	);

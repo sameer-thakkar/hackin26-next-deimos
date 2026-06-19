@@ -1,5 +1,4 @@
 import { css } from '@headout/pixie/css';
-import { Text } from '@headout/eevee';
 
 type DayOfSellBackBannerProps = {
 	show: string;
@@ -7,60 +6,71 @@ type DayOfSellBackBannerProps = {
 	onSellBack: () => void;
 };
 
-const bannerContainer = css({
+const bannerWrapper = css({
 	display: 'flex',
 	alignItems: 'center',
 	justifyContent: 'space-between',
-	padding: 'space.16',
-	marginBottom: 'space.16',
-	background: 'linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%)',
-	border: '1px solid #c4b5fd',
-	borderRadius: 'radius.12',
-	gap: 'space.12',
+	gap: '16px',
+	padding: '18px 20px',
+	marginBottom: '16px',
+	background: '#FFFBEB',
+	borderLeft: '4px solid #F59E0B',
+	borderRadius: '12px',
+	boxShadow: '0 2px 12px rgba(245,158,11,0.12)',
 });
 
-const contentStyle = css({
+const leftSection = css({
 	display: 'flex',
-	flexDirection: 'column',
-	gap: 'space.4',
-	flex: 1,
+	flexDirection: 'row',
+	alignItems: 'center',
+	gap: '14px',
 });
 
-const headingStyle = css({
-	fontSize: 'font.size.16',
-	fontWeight: 'font.weight.600',
-	lineHeight: 'lh.24',
-	color: 'semantic.text.grey.2',
-});
-
-const subTextStyle = css({
-	fontSize: 'font.size.13',
-	fontWeight: 'font.weight.400',
-	lineHeight: 'lh.20',
-	color: 'semantic.text.grey.3',
-});
-
-const ctaButtonStyle = css({
-	display: 'inline-flex',
+const iconContainer = css({
+	display: 'flex',
 	alignItems: 'center',
 	justifyContent: 'center',
-	padding: 'space.10 space.20',
-	background: '#8000ff',
+	width: '40px',
+	height: '40px',
+	borderRadius: '10px',
+	background: 'rgba(245,158,11,0.15)',
+	flexShrink: 0,
+});
+
+const textBlock = css({
+	display: 'flex',
+	flexDirection: 'column',
+});
+
+const headline = css({
+	fontSize: '15px',
+	fontWeight: '700',
+	color: '#1A1A1A',
+	margin: '0 0 3px',
+});
+
+const subText = css({
+	fontSize: '13px',
+	color: '#6B6B6B',
+	margin: '0',
+});
+
+const creditAmount = css({
+	color: '#F59E0B',
+	fontWeight: '700',
+});
+
+const ctaButton = css({
+	background: '#7C3AED',
 	color: '#ffffff',
-	fontSize: 'font.size.14',
-	fontWeight: 'font.weight.600',
-	lineHeight: 'lh.20',
-	borderRadius: 'radius.8',
 	border: 'none',
+	borderRadius: '8px',
+	padding: '11px 20px',
+	fontSize: '14px',
+	fontWeight: '700',
 	cursor: 'pointer',
 	whiteSpace: 'nowrap',
 	flexShrink: 0,
-	'&:hover': { background: '#6b00d6' },
-});
-
-const boltIconStyle = css({
-	marginRight: 'space.8',
-	fontSize: 'font.size.16',
 });
 
 export const DayOfSellBackBanner = ({
@@ -69,24 +79,33 @@ export const DayOfSellBackBanner = ({
 	onSellBack,
 }: DayOfSellBackBannerProps) => {
 	return (
-		<div className={bannerContainer} role='region' aria-label='Sell Back offer'>
-			<div className={contentStyle}>
-				<Text className={headingStyle}>
-					Can&apos;t make it to {show} tonight?
-				</Text>
-				<Text className={subTextStyle}>
-					Sell Back your ticket — get {walletCreditAmount} back.
-					Paid out when your seat is claimed.
-				</Text>
+		<div className={bannerWrapper} role='region' aria-label='Flash Deal sell-back offer'>
+			<div className={leftSection}>
+				<div className={iconContainer}>
+					<svg
+						viewBox='0 0 24 24'
+						width={22}
+						height={22}
+						fill='#F59E0B'
+						aria-hidden='true'
+					>
+						<path d='M13 2L3 14h9l-1 8 10-12h-9l1-8z' />
+					</svg>
+				</div>
+				<div className={textBlock}>
+					<p className={headline}>Flash Deal available for {show}</p>
+					<p className={subText}>
+						Sell back your ticket · Get{' '}
+						<span className={creditAmount}>{walletCreditAmount}</span> wallet credit
+					</p>
+				</div>
 			</div>
 			<button
-				className={ctaButtonStyle}
+				className={ctaButton}
 				onClick={onSellBack}
 				type='button'
-				aria-label={`Sell back your ${show} ticket for ${walletCreditAmount}`}
 			>
-				<span className={boltIconStyle}>⚡</span>
-				Sell Back
+				Sell Back My Ticket
 			</button>
 		</div>
 	);

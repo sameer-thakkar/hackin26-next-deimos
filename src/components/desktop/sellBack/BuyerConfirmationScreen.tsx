@@ -1,5 +1,4 @@
 import { css } from '@headout/pixie/css';
-import { Text } from '@headout/eevee';
 
 type BuyerConfirmationScreenProps = {
 	bookingRef: string;
@@ -91,121 +90,128 @@ const MockQr = ({ seed }: { seed: string }) => {
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
-const wrapper = css({
-	maxWidth: '36rem',
-	margin: '4rem auto',
-	padding: 'space.40',
+// Card wrapper
+const wrapperStyle = css({
 	background: '#ffffff',
-	border: '1px solid #e5e7eb',
-	borderRadius: 'radius.16',
-	display: 'flex',
-	flexDirection: 'column',
-	alignItems: 'center',
-	gap: 'space.24',
+	borderRadius: '16px',
+	boxShadow: '0 4px 24px rgba(0,0,0,0.13)',
+	overflow: 'hidden',
+	width: '480px',
+	maxWidth: '100%',
+	margin: '4rem auto',
+});
+
+// Green gradient header
+const headerStyle = css({
+	background: 'linear-gradient(135deg, #16A34A 0%, #15803D 100%)',
+	padding: '36px 28px 32px',
 	textAlign: 'center',
 });
 
-const successBadge = css({
-	display: 'inline-flex',
+const headerEmojiStyle = css({
+	fontSize: '3rem',
+	marginBottom: '12px',
+	display: 'block',
+});
+
+const headlineStyle = css({
+	fontSize: '24px',
+	fontWeight: '700',
+	color: '#ffffff',
+	margin: '0 0 8px',
+});
+
+const headerSubStyle = css({
+	fontSize: '14px',
+	color: 'rgba(255,255,255,0.85)',
+	lineHeight: '1.5',
+	margin: '0',
+});
+
+// Body section
+const bodyStyle = css({
+	padding: '24px 28px',
+	display: 'flex',
+	flexDirection: 'column',
+	gap: '20px',
 	alignItems: 'center',
-	gap: 'space.8',
-	padding: 'space.8 space.16',
-	background: '#d1fae5',
-	borderRadius: 'radius.20',
-	fontSize: 'font.size.14',
-	fontWeight: 'font.weight.600',
-	color: '#065f46',
 });
 
-const headingStyle = css({
-	fontSize: 'font.size.24',
-	fontWeight: 'font.weight.700',
-	lineHeight: 'lh.32',
-	color: 'semantic.text.grey.1',
-});
-
-const subTextStyle = css({
-	fontSize: 'font.size.15',
-	fontWeight: 'font.weight.400',
-	lineHeight: 'lh.22',
-	color: 'semantic.text.grey.3',
-	marginTop: 'space.4',
-});
-
-const qrWrapper = css({
-	padding: 'space.16',
+// QR wrapper
+const qrWrapperStyle = css({
+	padding: '16px',
 	background: '#ffffff',
-	border: '2px solid #e5e7eb',
-	borderRadius: 'radius.12',
+	border: '2px solid #E5E7EB',
+	borderRadius: '12px',
 	display: 'inline-block',
 	boxShadow: '0 1px 4px rgba(0,0,0,0.08)',
 });
 
-const qrCaption = css({
-	fontSize: 'font.size.12',
-	fontWeight: 'font.weight.500',
-	color: 'semantic.text.grey.4',
-	marginTop: 'space.8',
+// QR caption
+const qrCaptionStyle = css({
+	fontSize: '12px',
+	color: '#9CA3AF',
+	marginTop: '8px',
 	letterSpacing: '0.04em',
 	textTransform: 'uppercase',
+	textAlign: 'center',
 });
 
-const detailsCard = css({
+// Details card
+const detailsCardStyle = css({
 	width: '100%',
-	background: '#f9fafb',
-	borderRadius: 'radius.12',
-	padding: 'space.16',
-	display: 'flex',
-	flexDirection: 'column',
-	gap: 'space.10',
-	textAlign: 'left',
+	background: '#F7F7F7',
+	borderRadius: '12px',
+	padding: '16px',
 });
 
-const detailRow = css({
+const detailRowStyle = css({
 	display: 'flex',
 	justifyContent: 'space-between',
 	alignItems: 'center',
-	fontSize: 'font.size.14',
+	fontSize: '14px',
 });
 
-const detailLabel = css({
-	color: 'semantic.text.grey.3',
-	fontWeight: 'font.weight.400',
+const detailLabelStyle = css({
+	color: '#6B6B6B',
+	fontWeight: '400',
 });
 
-const detailValue = css({
-	color: 'semantic.text.grey.1',
-	fontWeight: 'font.weight.600',
+const detailValueStyle = css({
+	color: '#1A1A1A',
+	fontWeight: '600',
 	textAlign: 'right',
 });
 
-const divider = css({
-	width: '100%',
+const dividerStyle = css({
 	height: '1px',
-	background: '#e5e7eb',
+	background: '#E5E7EB',
+	margin: '4px 0',
 });
 
-const infoBox = css({
+// Amber info box
+const infoBoxStyle = css({
 	width: '100%',
-	padding: 'space.16',
-	background: '#fffbeb',
-	border: '1px solid #fde68a',
-	borderRadius: 'radius.10',
+	padding: '16px',
+	background: '#FFFBEB',
+	border: '1px solid #FDE68A',
+	borderRadius: '10px',
 	display: 'flex',
-	gap: 'space.10',
-	textAlign: 'left',
+	flexDirection: 'row',
+	gap: '10px',
 });
 
-const infoText = css({
-	fontSize: 'font.size.13',
-	lineHeight: 'lh.20',
-	color: '#92400e',
+const infoTextStyle = css({
+	fontSize: '13px',
+	lineHeight: '1.55',
+	color: '#92400E',
 });
 
-const refText = css({
-	fontSize: 'font.size.12',
-	color: 'semantic.text.grey.4',
+// Booking ref
+const refTextStyle = css({
 	fontFamily: 'monospace',
+	fontSize: '12px',
+	color: '#9CA3AF',
 	letterSpacing: '0.08em',
 });
 
@@ -219,56 +225,61 @@ export const BuyerConfirmationScreen = ({
 	venueName,
 	pricePaid,
 }: BuyerConfirmationScreenProps) => (
-	<div className={wrapper}>
-		<span className={successBadge}>✅ Booking Confirmed</span>
-
-		<div>
-			<Text className={headingStyle}>You&apos;re going tonight!</Text>
-			<Text className={subTextStyle}>
-				Your Flash Deal ticket is confirmed. Show the QR code at the venue.
-			</Text>
+	<div className={wrapperStyle}>
+		{/* Green gradient header */}
+		<div className={headerStyle}>
+			<span className={headerEmojiStyle}>🎟️</span>
+			<p className={headlineStyle}>You&apos;re going tonight!</p>
+			<p className={headerSubStyle}>Your Flash Deal ticket is confirmed.</p>
 		</div>
 
-		<div>
-			<div className={qrWrapper}>
-				<MockQr seed={bookingRef} />
+		{/* Body */}
+		<div className={bodyStyle}>
+			{/* QR code block */}
+			<div>
+				<div className={qrWrapperStyle}>
+					<MockQr seed={bookingRef} />
+				</div>
+				<p className={qrCaptionStyle}>Scan at entrance · valid once</p>
 			</div>
-			<p className={qrCaption}>Scan at entrance · valid once</p>
-		</div>
 
-		<div className={detailsCard}>
-			<div className={detailRow}>
-				<span className={detailLabel}>Show</span>
-				<span className={detailValue}>{experienceName}</span>
+			{/* Details card */}
+			<div className={detailsCardStyle}>
+				<div className={detailRowStyle}>
+					<span className={detailLabelStyle}>Show</span>
+					<span className={detailValueStyle}>{experienceName}</span>
+				</div>
+				<div className={detailRowStyle}>
+					<span className={detailLabelStyle}>Seat</span>
+					<span className={detailValueStyle}>{seatLabel}</span>
+				</div>
+				<div className={detailRowStyle}>
+					<span className={detailLabelStyle}>Time</span>
+					<span className={detailValueStyle}>{showtime}</span>
+				</div>
+				<div className={detailRowStyle}>
+					<span className={detailLabelStyle}>Venue</span>
+					<span className={detailValueStyle}>{venueName}</span>
+				</div>
+				<div className={dividerStyle} />
+				<div className={detailRowStyle}>
+					<span className={detailLabelStyle}>Paid</span>
+					<span className={detailValueStyle}>{pricePaid}</span>
+				</div>
 			</div>
-			<div className={detailRow}>
-				<span className={detailLabel}>Seat</span>
-				<span className={detailValue}>{seatLabel}</span>
-			</div>
-			<div className={detailRow}>
-				<span className={detailLabel}>Time</span>
-				<span className={detailValue}>{showtime}</span>
-			</div>
-			<div className={detailRow}>
-				<span className={detailLabel}>Venue</span>
-				<span className={detailValue}>{venueName}</span>
-			</div>
-			<div className={divider} />
-			<div className={detailRow}>
-				<span className={detailLabel}>Paid</span>
-				<span className={detailValue}>{pricePaid}</span>
-			</div>
-		</div>
 
-		<div className={infoBox}>
-			<span style={{ fontSize: '1.25rem', flexShrink: 0 }}>⚠️</span>
-			<Text className={infoText}>
-				This is a transferred ticket. Arrive 15 minutes early — venue staff
-				will verify the original booking. Your name will be on the updated
-				guest list.
-			</Text>
-		</div>
+			{/* Amber info box */}
+			<div className={infoBoxStyle}>
+				<span style={{ fontSize: '1.25rem', flexShrink: 0 }}>⚠️</span>
+				<p className={infoTextStyle}>
+					This is a transferred ticket. Arrive 15 minutes early — venue staff
+					will verify the original booking. Your name will be on the updated
+					guest list.
+				</p>
+			</div>
 
-		<p className={refText}>Ref: {bookingRef}</p>
+			{/* Booking ref */}
+			<p className={refTextStyle}>Ref: {bookingRef}</p>
+		</div>
 	</div>
 );
